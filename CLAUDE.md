@@ -1,0 +1,65 @@
+# Ayrıntı — Video Üretim Rehberi
+
+Bu depo, "Ayrıntı" YouTube kanalının uzun (yatay) videolarını üretir. Kanal sahibi kod bilmiyor ve telefondan çalışıyor: ona teknik terimlerle değil, sade Türkçeyle yaz; her işin sonunda neyin hazır olduğunu ve ondan ne beklediğini tek paragrafta söyle.
+
+Kanalın vaadi: "Bildiğin şeylerin bilmediğin hikâyeleri." Slogan: "Asıl hikâye ayrıntıda gizli."
+
+## Dosya düzeni
+
+Kullanıcı dosyaları telefondan, depo köküne karışık yükleyebilir. İlk iş olarak onları bu düzene taşı:
+
+```
+CLAUDE.md
+marka/logo.png
+videolar/01-dunya-haritasi/
+    seslendirme.md        (kullanıcının yüklediği 01-seslendirme.md)
+    gorsel-senaryo.md     (kullanıcının yüklediği 01-gorsel-senaryo.md)
+    sesler/bolum1.mp3 … bolum8.mp3   (ya da tek dosya: sesler/tam.mp3)
+src/                      (yeniden kullanılabilir üretim kodu)
+cikti/                    (üretilen videolar; git'e ekleme, .gitignore'a yaz)
+```
+
+Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (src/) bir kez kurulur ve her videoda yeniden kullanılır; yeni videoda yalnızca o videoya özel sahneler eklenir.
+
+## Görsel kimlik (her videoda aynı)
+
+- Format: 1920×1080, 16:9, 30 kare/sn; H.264 (yuv420p) + AAC 192k, MP4.
+- Zemin krem #FAEEDD (çok hafif kâğıt dokusu); ana renk bordo #700405; metin koyu kahve #3B2A20; denizler soluk mavi #8FA9B8; küçük vurgular hardal #C9962E.
+- Yazı tipleri: başlıklar Cinzel, diğer ekran yazıları Cormorant Garamond (ikisi de Google Fonts, OFL lisanslı). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster.
+- Logo: marka/logo.png. Video boyunca sağ üst köşede küçük (yükseklik ~90 px) ve %70 opak. Logonun krem zemini videonun zeminiyle aynı renk; gerekiyorsa daire şeklinde kırp.
+- Hareket dili: yavaş yakınlaşma, kayma, çizginin çizilmesi, yumuşak geçişler. Hızlı kesme, parlak efekt, emoji yok.
+- Her bölümün başında 2 sn bölüm kartı: krem zemin, ince bordo çizgi, ortada Cinzel ile bölüm adı.
+- Kapanış: logo + "Asıl hikâye ayrıntıda gizli." ve 15 sn bitiş ekranı (iki video kutusu + abone alanı için boş yer).
+
+## Ses
+
+- Seslendirme ElevenLabs'te üretilip sesler/ klasörüne konur. Bölüm başlıkları seslendirilmez: ses dosyaları yalnızca metni içerir; bölüm adları ekranda bölüm kartıyla gösterilir. Seslendirme metnindeki köşeli parantezli etiketler ([pause], [curious] …) seslendirme yönergesidir: ekrana ve altyazıya asla yazma.
+- Bölüm sesleri ayrıysa sırayla birleştir, bölümler arasına 0,6 sn sessizlik koy. Tek dosya geldiyse sahne sürelerini ona göre böl.
+- Sahne zamanlaması: görsel senaryodaki her satır, seslendirmedeki bir cümleye karşılık gelir. Sürelerini ses dosyasından çıkar: kurulu ise kelime zamanlı bir konuşma tanıma aracı (ör. faster-whisper) kullan; değilse bölüm süresini cümlelerin karakter sayısına oranla dağıt ve sessizlik algılama (ffmpeg silencedetect) ile düzelt.
+- Müzik: fon müziğini kendin besteleyip üret; internetten müzik indirme. Kanal için bir kez "Ayrıntı teması" oluştur ve her videoda kullan: sakin, merak uyandıran, belgesel havasında; 60–70 BPM, piyano ağırlıklı, altında yumuşak yaylı/pad; minör ya da modal akorlar; davul yok ya da çok hafif. Notaları kodla yaz (ör. MIDI) ve bir General MIDI ses bankasıyla (FluidSynth + soundfont kurulabiliyorsa) ya da kendi sentezinle sese çevir. 2–3 dakikalık, ucu ucuna eklenebilen (döngü) bir parça olsun; intro (1.6) ve kapanış (8.3) için kısa açılış/kapanış varyasyonları da üret. Konuşmanın altında yaklaşık −22 dB, konuşma sırasında hafifçe kısılarak (ducking) kullan; görsel senaryodaki "müzik bir an kesilir / susar / yükselir" notlarına uy. Müzik dosyalarını marka/muzik/ altında sakla. Kullanıcı ileride kendi muzik.mp3 dosyasını verirse onu kullan.
+- Ses efektleri isteğe bağlıdır; telifsiz kaynak yoksa koyma. Toplam ses −14 LUFS civarına normalize edilsin.
+
+## Görseller
+
+- Haritalar: Natural Earth (kamu malı) ülke sınırları, 1:50m. Projeksiyonlar için pyproj/shapely kullan.
+- Kanalın imza efekti "gerçek boy": bir ülkeyi Mercator haritasında başka bir enleme taşırken gerçek boyunu göstermek için, ülke şeklini küre üzerinde döndürüp (merkezini hedef enlem/boylama götürerek) sonra Mercator ile yeniden çiz. Böylece ülke ekvatora yaklaştıkça doğru oranda küçülür. Bu animasyonu düzgün ve akıcı yap; videonun en önemli görseli bu.
+- Çizim gereken sahneler (portakal, gemi, sınıf duvarı, telefon vb.): kodla çizilmiş sade, düz renkli illüstrasyonlar; aynı renk paletinde, ince bordo kontur.
+- Tarihî portreler (Mercator, Gauss) ve eski haritalar için yalnızca kamu malı görseller kullan (ör. Wikimedia Commons'taki eski gravürler); kaynak bağlantılarını cikti/kaynaklar.txt dosyasına yaz. Bulamazsan gravür tarzı bir siluet çiz.
+- Sayılar ve tarihler seslendirme metnindekilerle birebir aynı olmalı.
+
+## Çıktılar (her video için)
+
+1. cikti/NN-video.mp4 — tam video
+2. cikti/NN-altyazi.srt — seslendirmeden, etiketler temizlenmiş Türkçe altyazı (videoya gömme; YouTube'a ayrı yüklenecek)
+3. cikti/NN-kapak.png — 1280×720 kapak görseli, görsel senaryonun sonundaki tarife göre
+4. Kısa bir özet: video süresi, eksik kalan ya da kullanıcının vermesi gereken şeyler
+
+Kullanıcı videoyu telefonuna indirecek: dosya boyutunu makul tut (10 dakikalık video için ~200–400 MB üst sınır).
+
+## Çalışma sırası
+
+1. Dosyaları düzene taşı, eksikleri kontrol et (ses dosyaları, logo). Eksik varsa üretime başlamadan kullanıcıya sade bir dille söyle.
+2. Üretim kodunu src/ altında kur.
+3. Önce yalnızca Bölüm 1'in test videosunu üret (yaklaşık 30–40 sn) ve kullanıcının onayını bekle. Onaydan sonra tüm videoyu üret.
+4. Kullanıcı bir sahneyi beğenmezse sadece o sahneyi değiştir; her şeyi baştan yapma.
+5. Kod değişikliklerini commit'le ki bir sonraki video aynı şablonla çıksın.
