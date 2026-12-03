@@ -109,7 +109,8 @@ def kure_ciz(c: skia.Canvas, cx: float, cy: float, r: float, lon0: float, lat0: 
     c.saveLayerAlpha(skia.Rect(cx - r - 60, cy - r - 60, cx + r + 60, cy + r + 60), int(255 * alfa))
     if golge:
         p = skia.Paint(AntiAlias=True, Color=renk("#000000", 0.16))
-        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.06))
+        if (r * 0.06) > 0:
+            p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.06))
         c.drawCircle(cx + r * 0.05, cy + r * 0.08, r, p)
     c.drawCircle(cx, cy, r, skia.Paint(AntiAlias=True, Color=renk(deniz_renk)))
     c.save()

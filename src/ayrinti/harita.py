@@ -315,7 +315,8 @@ def yol_ciz(c: skia.Canvas, kam: Kamera, yol: skia.Path, dolgu: str | None = Non
     if dolgu and dolgu_alfa > 0:
         p = skia.Paint(AntiAlias=True, Color=renk(dolgu, dolgu_alfa))
         if golge_px:
-            p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, golge_px / kam.s))
+            if (golge_px / kam.s) > 0:
+                p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, golge_px / kam.s))
         c.drawPath(yol, p)
     if kontur and kontur_alfa > 0 and iz_orani > 0:
         p = skia.Paint(AntiAlias=True, Color=renk(kontur, kontur_alfa),
@@ -334,7 +335,8 @@ def parlama(c: skia.Canvas, kam: Kamera, yol: skia.Path, hex_: str, alfa: float,
     c.save()
     c.concat(kam.matris())
     p = skia.Paint(AntiAlias=True, Color=renk(hex_, alfa))
-    p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, yaricap_px / kam.s))
+    if (yaricap_px / kam.s) > 0:
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, yaricap_px / kam.s))
     p.setStyle(skia.Paint.kStrokeAndFill_Style)
     p.setStrokeWidth(yaricap_px * 0.6 / kam.s)
     c.drawPath(yol, p)

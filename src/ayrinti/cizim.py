@@ -359,7 +359,8 @@ def yuvarlak_kutu(c, r: skia.Rect, yaricap: float, dolgu: str | None, kontur: st
 def golge(c, r: skia.Rect, yaricap: float, alfa: float = 0.18, bulanik: float = 18,
           dx: float = 6, dy: float = 10) -> None:
     p = boya("#000000", alfa * 0.8)
-    p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, bulanik / 2))
+    if (bulanik / 2) > 0:
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, bulanik / 2))
     c.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(dx, dy), yaricap, yaricap), p)
 
 

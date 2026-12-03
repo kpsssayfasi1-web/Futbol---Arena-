@@ -55,7 +55,8 @@ def atlas_masa(c: skia.Canvas, cx: float, cy: float, o: float = 1.0) -> None:
     sag = skia.Path()
     sag.moveTo(150, -20); sag.lineTo(0, -10); sag.lineTo(0, -150); sag.lineTo(140, -160); sag.close()
     golge_p = boya("#000000", 0.16)
-    golge_p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
+    if (6) > 0:
+        golge_p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 6))
     c.save(); c.translate(6, 8); c.drawPath(sol, golge_p); c.drawPath(sag, golge_p); c.restore()
     for sayfa in (sol, sag):
         c.drawPath(sayfa, boya(ZEMIN))

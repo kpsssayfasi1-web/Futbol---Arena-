@@ -35,11 +35,12 @@ def karisim(a: str, b: str, x: float) -> str:
 def portakal(c: skia.Canvas, cx: float, cy: float, r: float, alfa: float = 1.0,
              yaprak: bool = True) -> None:
     """Tam portakal: hacimli turuncu küre, gözenekler, sap ve yaprak."""
-    if alfa <= 0:
+    if alfa <= 0 or r < 1:  # sıfır boyutta bulanıklık filtresi oluşmaz
         return
     c.saveLayerAlpha(skia.Rect(cx - r * 1.6, cy - r * 1.6, cx + r * 1.6, cy + r * 1.6), int(255 * alfa))
     p = boya("#000000", 0.15)
-    p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.08))
+    if (r * 0.08) > 0:
+        p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.08))
     c.drawOval(skia.Rect(cx - r * 0.9, cy + r * 0.82, cx + r * 0.9, cy + r * 1.08), p)
     g = skia.Paint(AntiAlias=True)
     g.setShader(skia.GradientShader.MakeRadial(
