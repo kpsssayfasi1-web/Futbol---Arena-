@@ -2,17 +2,17 @@
 
 ## Başlık önerileri
 
-1. **Dünya Haritası Size Yıllardır Yalan Söylüyor**
-2. **Grönland Neden Afrika Kadar Büyük Görünüyor? Haritadaki Büyük Yanılgı**
-3. **Okulda Gördüğümüz Harita Yanlış mı? Türkiye'nin Gerçek Boyu Sizi Şaşırtacak**
+1. **Haritadaki Büyük Yalan: Grönland Afrika'dan 14 Kat Küçük** ← önerilen
+2. **Dünya Haritası Size Yıllardır Yalan Söylüyor**
+3. **Okulda Gördüğümüz Harita Yanlış mı? Türkiye'nin Gerçek Boyu**
 
-> Benim tercihim 1 numara: kısa, merak uyandırıyor ve kapaktaki "HARİTA YALAN SÖYLÜYOR" yazısıyla aynı sözü söylüyor.
+> Önerilen 1 numara: telefonda kesilmeyecek kadar kısa, içinde şaşırtıcı bir rakam var ve kapaktaki "HARİTA YALAN SÖYLÜYOR" yazısıyla aynı sözü söylüyor.
 
 ## Açıklama
 
-Duvarlarda, atlaslarda, telefonlarımızda gördüğümüz dünya haritasında Grönland neredeyse Afrika kadar büyük. Oysa Afrika, Grönland'dan tam 14 kat daha büyük.
+Dünya haritası bize yalan söylüyor: Grönland haritada neredeyse Afrika kadar büyük görünüyor, oysa Afrika Grönland'dan tam 14 kat büyük. Türkiye hakkında da şaşırtıcı bir ayrıntı var.
 
-Bu videoda dünya haritasının neden bizi yanılttığını, 1569'da bu haritayı çizen Gerardus Mercator'un aslında kimin için çalıştığını ve "kusursuz bir dünya haritası" neden hiçbir zaman çizilemeyeceğini anlatıyoruz. Sonunda da Türkiye'nin haritada nasıl göründüğüne ve gerçekte ne kadar büyük olduğuna bakıyoruz.
+Bu videoda dünya haritasının neden bizi yanılttığını, 1569'da bu haritayı çizen Gerardus Mercator'un bu haritayı kimler için çizdiğini ve "kusursuz bir dünya haritası" neden hiçbir zaman çizilemeyeceğini anlatıyoruz. Sonunda da Türkiye'nin haritada nasıl göründüğüne ve gerçekte ne kadar büyük olduğuna bakıyoruz.
 
 Bildiğin şeylerin bilmediğin hikâyeleri. Asıl hikâye ayrıntıda gizli.
 
@@ -27,7 +27,7 @@ Bildiğin şeylerin bilmediğin hikâyeleri. Asıl hikâye ayrıntıda gizli.
 7:11 Kapanış
 
 📌 Videoda geçen birkaç ayrıntı
-• Afrika ≈ 14 Grönland · Brezilya ≈ 5 Alaska · Hindistan ≈ 3 İskandinavya
+• Afrika ≈ 14 Grönland · Brezilya ≈ 5 Alaska · Hindistan ≈ 3 (İsveç + Norveç + Finlandiya)
 • 1827: Gauss, bir küreyi bozmadan düz bir yüzeye sermenin imkânsız olduğunu kanıtladı.
 • 1569: Mercator, denizciler için yeni dünya haritasını yayımladı.
 • 1973: Arno Peters, ülkelerin gerçek büyüklüklerini gösteren haritayı savundu.
@@ -39,19 +39,21 @@ Harita verisi: Natural Earth (kamu malı) — https://www.naturalearthdata.com
 Mercator projeksiyonu — https://en.wikipedia.org/wiki/Mercator_projection
 Gall–Peters projeksiyonu — https://en.wikipedia.org/wiki/Gall%E2%80%93Peters_projection
 Gauss'un Theorema Egregium'u — https://en.wikipedia.org/wiki/Theorema_Egregium
+Görseller (kamu malı, Wikimedia Commons): Gauss portresi (Bendixen, 1828), Mercator portresi (Hogenberg, 1574), Mercator'un 1569 dünya haritası, İdrisi'nin dünya haritası
+Fon müziği: Ayrıntı teması (kanal için bestelendi)
 
 Aklınıza takılan bir "Bu neden böyle?" sorusu varsa yorumlara yazın. Belki bir sonraki videonun konusu sizin sorunuz olur.
 
 🔔 Yeni hikâyeleri kaçırmamak için abone olun.
 
-#Ayrıntı #DünyaHaritası #Mercator
+#DünyaHaritası #Mercator #Grönland
 
 ## Etiketler
 
 (YouTube Studio'da "Etiketler" kutusuna olduğu gibi yapıştırın, 500 karakterin altında.)
 
 ```
-dünya haritası, harita yalan söylüyor, mercator, mercator projeksiyonu, grönland, afrika, grönland afrika, gerçek boyutlar, ülkelerin gerçek büyüklüğü, türkiye gerçek boyutu, harita projeksiyonu, gall peters, arno peters, gauss, coğrafya, ilginç bilgiler, bilinmeyen gerçekler, belgesel, ayrıntı, ayrıntı kanalı, bunları biliyor muydunuz, true size
+dünya haritası, dünya haritası yanlış mı, harita yalan söylüyor, harita neden yanlış, mercator, mercator projeksiyonu, mercator haritası, mercator yanılgısı, gerçek dünya haritası, gerçek boyutlar, ülkelerin gerçek büyüklüğü, grönland, afrika, grönland afrika, grönland gerçek boyutu, afrika ne kadar büyük, türkiye gerçek boyutu, türkiye ne kadar büyük, harita projeksiyonu, gall peters, arno peters, coğrafya, bilinmeyen gerçekler, ayrıntı
 ```
 
 ## Hashtagler
@@ -65,7 +67,7 @@ Açıklamanın sonunda üç tanesi var (başlığın üstünde bu üçü görün
 ## Sabit yorum
 
 ```
-🔎 Videoya sığmayan bir ayrıntı: Mercator haritasını 1569'da çizdi ama haritanın arkasındaki matematiği kendisi yayımlamadı. Formülü otuz yıl sonra, 1599'da İngiliz matematikçi Edward Wright yayımladı ve denizciler haritayı ancak o zaman tam anlamıyla kullanabildi.
+🔎 Videoya sığmayan bir ayrıntı: Mercator haritasını 1569'da çizdi ama haritanın arkasındaki matematiği kendisi yayımlamadı. Formülü otuz yıl sonra, 1599'da İngiliz matematikçi Edward Wright, "Certaine Errors in Navigation" adlı kitabında yayımladı. Böylece denizciler bu haritayı doğru biçimde çizip kullanabildi.
 
 Peki siz okulda hangi haritayı görerek büyüdünüz? Sizce sınıf duvarlarında hangi harita asılı olmalı?
 

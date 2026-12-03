@@ -67,6 +67,8 @@ DENIZ, KARA, SINIR, YUZEY = _R["DENIZ"], _R["KARA"], _R["SINIR"], _R["YUZEY"]
 METIN_ACIK, AHSAP, AHSAP_KOYU = _R["METIN_ACIK"], _R["AHSAP"], _R["AHSAP_KOYU"]
 CIZGI, LOGO_RENK, ETIKET_YAZI = _R["CIZGI"], _R["LOGO"], _R["ETIKET_YAZI"]
 HARF_ARALIGI = TEMA["harf_araligi"]
+# Işık ve gölge tonları: her temada aynı; renkleri açmak/koyulaştırmak için karıştırılır.
+ISIK, GOLGE = "#FFFFFF", "#000000"
 
 
 def renk(hex_: str, alfa: float = 1.0) -> int:

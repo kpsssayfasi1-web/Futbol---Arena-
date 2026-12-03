@@ -511,7 +511,7 @@ def kapak(yol: str) -> None:
         if k == "YALAN":
             r = skia.Rect(x - 18, y0 - boy * 0.83, x + g + 18, y0 + boy * 0.19)
             c.drawRRect(skia.RRect.MakeRectXY(r, 18, 18), cz.boya(VURGU))
-            cz.yazi(c, k, x, y0, f, "#FFFFFF", hiza="sol")
+            cz.yazi(c, k, x, y0, f, ETIKET_YAZI, hiza="sol")
         else:
             cz.yazi(c, k, x, y0, f, hiza="sol", p=cz.boya(ZEMIN, 1, 18))
             cz.yazi(c, k, x, y0, f, METIN, hiza="sol")
@@ -521,6 +521,6 @@ def kapak(yol: str) -> None:
     yuzey.makeImageSnapshot().save(yol)
 
 
-from ayrinti.stil import IKINCIL  # noqa: E402
+from ayrinti.stil import ETIKET_YAZI, IKINCIL  # noqa: E402
 
 _ = (tr_buyuk,)

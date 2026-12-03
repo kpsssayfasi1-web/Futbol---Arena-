@@ -8,7 +8,7 @@ import os
 import numpy as np
 import skia
 
-from .stil import (VURGU, ETIKET_YAZI, H, IKINCIL, LOGO_RENK, METIN, ZEMIN, MARKA, W, font, koyu_tema, renk, rgb,
+from .stil import (VURGU, ETIKET_YAZI, H, LOGO_RENK, METIN, ZEMIN, MARKA, W, font, koyu_tema, renk, rgb,
                    tr_buyuk)
 
 # ---------------------------------------------------------------- zaman eğrileri

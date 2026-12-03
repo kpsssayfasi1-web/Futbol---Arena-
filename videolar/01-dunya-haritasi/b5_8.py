@@ -15,9 +15,9 @@ from ayrinti import cizimler as il
 from ayrinti import harita as hr
 from ayrinti import nesneler as nz
 from ayrinti import projeksiyon as pj
-from ayrinti.stil import (CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, YUZEY,
+from ayrinti.stil import (ISIK, CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, YUZEY,
                           ZEMIN, font)
-from b_ortak import DUNYA, GORSEL, gb, geom, ic_ice, kam, nefes_payi, tek_cumle, vurgulu_ulke, yol
+from b_ortak import GORSEL, gb, geom, ic_ice, kam, nefes_payi, tek_cumle, vurgulu_ulke, yol
 
 # ================================================================== BÖLÜM 5
 
@@ -115,6 +115,17 @@ def s5_algi(c, t, s):
               olcek=cz.geri_yay(cz.ilerleme(t, t_e + 0.4, 0.5)))
 
 
+def _cift_ok(c, cx: float, cy: float, alfa: float) -> None:
+    """İki harita arasında karşılıklı iki ok (→ üstte, ← altta)."""
+    p = cz.boya(VURGU, alfa, 7)
+    for dy, yon in ((-22, 1), (22, -1)):
+        y = cy + dy
+        c.drawLine(cx - 42, y, cx + 42, y, p)
+        uc = cx + 42 * yon
+        c.drawLine(uc, y, uc - 16 * yon, y - 13, p)
+        c.drawLine(uc, y, uc - 16 * yon, y + 13, p)
+
+
 def s5_peters(c, t, s):
     """5.3 + 5.4: '1973 · Arno Peters'; Mercator Peters'e dönüşür; Afrika parlar;
     sonra iki harita yan yana: büyük tartışma."""
@@ -147,8 +158,7 @@ def s5_peters(c, t, s):
         cz.etiket(c, "Mercator", 510, 880, 28, METIN, olcek=cz.geri_yay(ayr))
         cz.etiket(c, "Peters", 1410, 880, 28, METIN, olcek=cz.geri_yay(ayr))
         cz.etiket(c, "Büyük tartışma", 960, 140, 34, olcek=cz.geri_yay(cz.ilerleme(t, t_tar, 0.5)))
-        f = font("baslik_kalin", 90)
-        cz.yazi(c, "⇄", 960, 560, f, VURGU, ayr)
+        _cift_ok(c, 960, 525, ayr)
     elif af > 0:
         x, y = pj.SilindirikHarita(r).nokta(np.array([20.0]), np.array([2.0]), a)
         cz.etiket(c, "Afrika", float(x[0]), float(y[0]), 30, olcek=cz.geri_yay(cz.ilerleme(t, t_af + 0.2, 0.5)))
@@ -188,11 +198,11 @@ def s5_boston(c, t, s):
 
 
 def _sokak_haritasi(c, r: skia.Rect, t: float, rota: float, aci: float):
-    c.drawRect(r, cz.boya(nz._karisim(KARA, YUZEY, 0.35)))
+    c.drawRect(r, cz.boya(nz.karisim(KARA, YUZEY, 0.35)))
     cx, cy = r.centerX(), r.centerY()
-    yol_p = cz.boya("#FFFFFF", 1, 16)
+    yol_p = cz.boya(ISIK, 1, 16)
     yol_p.setStrokeCap(skia.Paint.kButt_Cap)
-    kenar = cz.boya(nz._karisim(YUZEY, METIN_ACIK, 0.4), 1, 20)
+    kenar = cz.boya(nz.karisim(YUZEY, METIN_ACIK, 0.4), 1, 20)
     kenar.setStrokeCap(skia.Paint.kButt_Cap)
     for p_ in (kenar, yol_p):
         for k in range(-3, 4):
@@ -202,7 +212,7 @@ def _sokak_haritasi(c, r: skia.Rect, t: float, rota: float, aci: float):
         for j in range(-3, 3):
             if (i + j) % 3 == 0:
                 blok = skia.Rect(cx + i * 70 + 12, cy + j * 80 + 12, cx + i * 70 + 58, cy + j * 80 + 68)
-                c.drawRRect(skia.RRect.MakeRectXY(blok, 4, 4), cz.boya(nz._karisim(DENIZ, KARA, 0.4)))
+                c.drawRRect(skia.RRect.MakeRectXY(blok, 4, 4), cz.boya(nz.karisim(DENIZ, KARA, 0.4)))
     # rota: aşağıdan kavşağa, sonra sağa
     yolu = skia.Path()
     yolu.moveTo(cx, r.bottom())
@@ -215,7 +225,7 @@ def _sokak_haritasi(c, r: skia.Rect, t: float, rota: float, aci: float):
         c.drawPath(yay, cz.boya(IKINCIL, 1, 5))
         c.drawRect(skia.Rect(cx, cy, cx + 22 * aci, cy + 22 * aci), cz.boya(IKINCIL, 1, 3))
     c.drawCircle(cx, r.bottom() - 40 + (cy - r.bottom() + 40) * min(1, rota * 1.8), 12, cz.boya(IKINCIL))
-    c.drawCircle(cx, r.bottom() - 40 + (cy - r.bottom() + 40) * min(1, rota * 1.8), 12, cz.boya("#FFFFFF", 1, 3))
+    c.drawCircle(cx, r.bottom() - 40 + (cy - r.bottom() + 40) * min(1, rota * 1.8), 12, cz.boya(ISIK, 1, 3))
 
 
 def s5_telefon(c, t, s):
@@ -241,8 +251,7 @@ def s5_telefon(c, t, s):
               olcek=cz.geri_yay(cz.ilerleme(t, s.z("haklı bir sebeple"), 0.5)))
     cz.etiket(c, "Açılar doğru", x0, 540, 26, IKINCIL, hiza="sol",
               olcek=cz.geri_yay(cz.ilerleme(t, s.z("açıları doğru"), 0.5)))
-    o = cz.sayac(c, t, t_90 - 0.1, 90, x0 + 170, 760, 170, ek="°", sure=0.9)
-    _ = o
+    cz.sayac(c, t, t_90 - 0.1, 90, x0 + 170, 760, 170, ek="°", sure=0.9)
 
 
 def s5_kure(c, t, s):
@@ -262,7 +271,6 @@ def s5_kure(c, t, s):
               olcek=cz.geri_yay(cz.ilerleme(t, s.z("İki bin on sekiz"), 0.5)))
     cz.etiket(c, "Dönen bir küre", 960, 1000, 28, METIN,
               olcek=cz.geri_yay(cz.ilerleme(t, s.z("dönen bir küre"), 0.5)))
-    _ = DUNYA
 
 
 s5_sorun = tek_cumle([("Sorun Mercator'da değil.", "sorun Mercator'da değil.", {2}, 84),

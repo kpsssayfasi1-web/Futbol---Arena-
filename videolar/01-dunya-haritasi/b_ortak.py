@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 
 from ayrinti import cizim as cz
 from ayrinti import harita as hr
-from ayrinti.stil import H, METIN, METIN_ACIK, VURGU, W, ZEMIN, font
+from ayrinti.stil import H, METIN, METIN_ACIK, VURGU, W, font
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 GORSEL = os.path.join(KLASOR, "gorseller")
@@ -136,7 +136,7 @@ def gercek_boy_sahnesi(kaynak: str, hedef: str, kameralar, cap_kaynak: str, cap_
             hr.yol_ciz(c, kam_, y, VURGU, 0.3 + 0.5 * kay, VURGU, 3.0, 1.0)
             kx, ky = kam_.ekran(*konum_kaynak)
             hx, hy = kam_.ekran(mlon, mlat)
-            kx, ky = kx + (hx - kx) * kay, ky + (hy - ky) * kay - 0 * kay
+            kx, ky = kx + (hx - kx) * kay, ky + (hy - ky) * kay
         cz.etiket(c, ad_kaynak, kx, ky, 26, olcek=cz.geri_yay(cz.ilerleme(t, t_k + 0.3, 0.5)))
         hx, hy = kam_.ekran(*konum_hedef)
         cz.etiket(c, ad_hedef, hx, hy, 26, METIN, olcek=cz.geri_yay(cz.ilerleme(t, t_h + 0.3, 0.5)))
@@ -168,7 +168,8 @@ def tek_cumle(satirlar: list[tuple[str, str, set, int]], alt: str | None = None)
             except KeyError:
                 anlar = [s.t0 + 0.2 + 0.1 * k for k in range(len(gor.split()))]
             if len(anlar) != len(gor.split()):
-                anlar = [anlar[0] + 0.12 * k for k in range(len(gor.split()))]
+                ilk = anlar[0] if anlar else s.t0 + 0.2
+                anlar = [ilk + 0.12 * k for k in range(len(gor.split()))]
             cz.kelime_kelime(c, gor, W / 2, y - boy * 0.25, f, anlar, t, METIN, vurgu=vurgu)
         if alt:
             q = cz.yumusak(cz.ilerleme(t, s.t0 + 0.8, 0.8))
@@ -184,5 +185,3 @@ def nefes_payi(c, t: float, merkez=(W / 2, H / 2), genlik: float = 0.02, hiz: fl
     c.scale(o, o)
     c.translate(-merkez[0], -merkez[1])
 
-
-_ = (ZEMIN,)

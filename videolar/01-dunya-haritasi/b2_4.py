@@ -12,7 +12,7 @@ from ayrinti import cizimler as il
 from ayrinti import harita as hr
 from ayrinti import nesneler as nz
 from ayrinti import projeksiyon as pj
-from ayrinti.stil import (CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, ZEMIN,
+from ayrinti.stil import (ISIK, CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, ZEMIN,
                           font)
 from b_ortak import (DUNYA, GORSEL, gb, gercek_boy_sahnesi, ic_ice, kam, kutu, nefes_payi,
                      tek_cumle, vurgulu_ulke, yol)
@@ -166,7 +166,7 @@ def s3_kure_kagit(c, t, s):
         c.scale(q, q)
         r = skia.Rect(-230, -300, 230, 300)
         cz.golge(c, r, 6, 0.2, 18, 8, 12)
-        c.drawRect(r, cz.boya(nz._karisim(ZEMIN, "#FFFFFF", 0.6)))
+        c.drawRect(r, cz.boya(nz.karisim(ZEMIN, ISIK, 0.6)))
         c.drawRect(r, cz.boya(CIZGI, 1, 3))
         a = cz.geri_yay(cz.ilerleme(t, s.z("nasıl sığdırırsınız") - 0.2, 0.6))
         if a > 0:
@@ -195,7 +195,7 @@ def _dilim_ciz(c, d: pj.Dilimler, a, yay, dolgu, kontur_alfa=1.0, kara=False, gr
             g = skia.Paint(AntiAlias=True)
             g.setShader(skia.GradientShader.MakeRadial(
                 skia.Point(d.cx - d.r * 0.35, d.cy - d.r * 0.4), d.r * 1.6 + 400 * a,
-                [cz.renk(nz._karisim(nz.PORTAKAL, "#FFFFFF", 0.2)), cz.renk(nz.PORTAKAL),
+                [cz.renk(nz.karisim(nz.PORTAKAL, ISIK, 0.2)), cz.renk(nz.PORTAKAL),
                  cz.renk(nz.PORTAKAL_KOYU)], [0, 0.5, 1]))
             c.drawPath(gy, g)
         else:
@@ -215,7 +215,7 @@ def s3_portakal(c, t, s):
     t_soy = s.z("soyup") - 0.2
     p = cz.geri_yay(cz.ilerleme(t, s.t0 + 0.1, 0.7))
     a = cz.yumusak(cz.ilerleme(t, t_soy, 3.2))
-    d = pj.Dilimler(960, 540, 250, skia.Rect(160, 230, 1760, 850), lon0=15, lat0=20)
+    d = pj.Dilimler(960, 540, 250, skia.Rect(260, 230, 1660, 850), lon0=15, lat0=20)
     c.save()
     nefes_payi(c, t, genlik=0.012)
     if a <= 0:
@@ -253,7 +253,7 @@ def s3_portakal(c, t, s):
                     c.drawLine(x + sgn * u, y, x + sgn * (u - 14), y + 12, cz.boya(VURGU, 1, 5))
     c.restore()
     for k, (an, yz) in enumerate(zip(anlar, yazilar)):
-        cz.etiket(c, yz, 960 + (k - 1) * 300, 950, 30, olcek=cz.geri_yay(cz.ilerleme(t, an, 0.5)))
+        cz.etiket(c, yz, 960 + (k - 1) * 300, 990, 30, olcek=cz.geri_yay(cz.ilerleme(t, an, 0.5)))
     if a <= 0:
         q = cz.geri_yay(cz.ilerleme(t, s.z("Bir portakal") + 0.3, 0.5))
         cz.etiket(c, "Bir portakal düşünün", 960, 900, 28, METIN, olcek=q)
@@ -269,7 +269,7 @@ def s3_dunya_dilim(c, t, s):
     c.save()
     nefes_payi(c, t, genlik=0.01)
     if a <= 0:
-        pj.kure_ciz(c, 960, 520, 300 * (0.85 + 0.15 * p), 20 + 0 * t, 18, alfa=p)
+        pj.kure_ciz(c, 960, 520, 300 * (0.85 + 0.15 * p), 20, 18, alfa=p)
     else:
         _dilim_ciz(c, d, a, 0, DENIZ, 0.9, kara=True)
     c.restore()
@@ -325,7 +325,7 @@ def s3_ikonlar(c, t, s):
         c.scale(o, o)
         c.translate(-x, -510)
         cz.golge(c, r, 28, 0.14, 18, 6, 10)
-        cz.yuvarlak_kutu(c, r, 28, nz._karisim(ZEMIN, "#FFFFFF", 0.55), CIZGI, 3)
+        cz.yuvarlak_kutu(c, r, 28, nz.karisim(ZEMIN, ISIK, 0.55), CIZGI, 3)
         f(c, x, 510, 1.0, cz.ilerleme(t, anlar[k] + 0.3, 0.9))
         c.restore()
         cz.etiket(c, ad[k], x, 800, 30, olcek=cz.geri_yay(cz.ilerleme(t, anlar[k] + 0.1, 0.5)))
@@ -388,7 +388,7 @@ s3_kusursuz = tek_cumle([("Kusursuz harita yoktur.", "Yani kusursuz bir dünya h
 
 def _parsomen_harita(c, r: skia.Rect, ilerleme: float, t: float):
     """Parşömen üstünde soldan sağa çizilmekte olan eski dünya haritası."""
-    pars = nz._karisim(il.AHSAP, "#FFFFFF", 0.62)
+    pars = nz.karisim(il.AHSAP, ISIK, 0.62)
     cz.golge(c, r, 8, 0.25, 20, 8, 12)
     c.drawRect(r, cz.boya(pars))
     ic = r.makeInset(26, 26)
@@ -398,8 +398,8 @@ def _parsomen_harita(c, r: skia.Rect, ilerleme: float, t: float):
     kam_ = hr.Kamera.kutu(-169, -58, 191, 80)
     c.translate(ic.centerX() - W / 2, ic.centerY() - H / 2)
     kam_.s = min(ic.width() / (2 * math.pi), ic.height() / float(hr.merc_y(80) - hr.merc_y(-58)))
-    hr.harita_ciz(c, kam_, 1.0, kara_renk=nz._karisim(pars, "#FFFFFF", 0.35),
-                  deniz_renk=nz._karisim(pars, DENIZ, 0.35), sinir_alfa=0.25, kiyi=False)
+    hr.harita_ciz(c, kam_, 1.0, kara_renk=nz.karisim(pars, ISIK, 0.35),
+                  deniz_renk=nz.karisim(pars, DENIZ, 0.35), sinir_alfa=0.25, kiyi=False)
     c.restore()
     c.drawRect(ic, cz.boya(CIZGI, 0.7, 2))
     c.drawRect(r, cz.boya(CIZGI, 1, 3))
@@ -570,7 +570,7 @@ def s4_gemi(c, t, s):
     firt = 1.0 + 0.5 * cz.yumusak(cz.ilerleme(t, s.z("ölüm kalım") - 0.5, 1.5))
     ust = skia.Paint(AntiAlias=True)
     ust.setShader(skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 700)],
-                                                 [cz.renk(nz._karisim(ZEMIN, METIN_ACIK, 0.45)),
+                                                 [cz.renk(nz.karisim(ZEMIN, METIN_ACIK, 0.45)),
                                                   cz.renk(ZEMIN)]))
     c.drawRect(skia.Rect(0, 0, W, 700), ust)
     nz.yagmur(c, t, 0.18 * firt)

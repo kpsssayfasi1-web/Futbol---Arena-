@@ -24,7 +24,7 @@ PORTAKAL_IC = "#FBE3B8"
 YAPRAK = "#5E8C5A"
 
 
-def _karisim(a: str, b: str, x: float) -> str:
+def karisim(a: str, b: str, x: float) -> str:
     ra, rb = rgb(a), rgb(b)
     return "#" + "".join(f"{round(p + (q - p) * x):02X}" for p, q in zip(ra, rb))
 
@@ -44,7 +44,7 @@ def portakal(c: skia.Canvas, cx: float, cy: float, r: float, alfa: float = 1.0,
     g = skia.Paint(AntiAlias=True)
     g.setShader(skia.GradientShader.MakeRadial(
         skia.Point(cx - r * 0.35, cy - r * 0.4), r * 1.5,
-        [renk(_karisim(PORTAKAL, "#FFFFFF", 0.25)), renk(PORTAKAL), renk(PORTAKAL_KOYU)], [0, 0.5, 1]))
+        [renk(karisim(PORTAKAL, "#FFFFFF", 0.25)), renk(PORTAKAL), renk(PORTAKAL_KOYU)], [0, 0.5, 1]))
     c.drawCircle(cx, cy, r, g)
     rng = np.random.default_rng(5)
     nokta = boya(PORTAKAL_KOYU, 0.35)
@@ -115,13 +115,13 @@ def dalgalar(c: skia.Canvas, t: float, y0: float, genlik: float = 26, katman: in
             yol.lineTo(float(x), float(yy))
         yol.lineTo(W + 40, 2000)
         yol.close()
-        renk_ = _karisim(DENIZ, IKINCIL, 0.25 + 0.22 * k)
+        renk_ = karisim(DENIZ, IKINCIL, 0.25 + 0.22 * k)
         c.drawPath(yol, boya(renk_))
         kopuk = skia.Path()
         kopuk.moveTo(float(xs[0]), float(ys[0]))
         for x, yy in zip(xs[1:], ys[1:]):
             kopuk.lineTo(float(x), float(yy))
-        c.drawPath(kopuk, boya(_karisim(renk_, "#FFFFFF", 0.55), 0.8, 3))
+        c.drawPath(kopuk, boya(karisim(renk_, "#FFFFFF", 0.55), 0.8, 3))
 
 
 def gemi(c: skia.Canvas, cx: float, cy: float, o: float = 1.0, egim: float = 0.0,
@@ -189,18 +189,18 @@ def hucre(c: skia.Canvas, cx: float, cy: float, o: float, parmaklik: float, t: f
     dis = skia.Rect(-420, -300, 420, 300)
     c.save()
     c.clipRRect(skia.RRect.MakeRectXY(dis, 22, 22), True)
-    c.drawRect(dis, boya(_karisim(YUZEY, METIN_ACIK, 0.25)))
+    c.drawRect(dis, boya(karisim(YUZEY, METIN_ACIK, 0.25)))
     rng = np.random.default_rng(4)
     for sira, y in enumerate(range(-300, 300, 60)):
         kay = 0 if sira % 2 else 55
         for x in range(-470 + kay, 470, 110):
             r = skia.Rect(x + 4, y + 4, x + 106, y + 56)
-            ton = _karisim(YUZEY, METIN_ACIK, rng.uniform(0.05, 0.35))
+            ton = karisim(YUZEY, METIN_ACIK, rng.uniform(0.05, 0.35))
             c.drawRRect(skia.RRect.MakeRectXY(r, 8, 8), boya(ton))
             c.drawRRect(skia.RRect.MakeRectXY(r, 8, 8), boya(CIZGI, 0.35, 1.5))
     # pencere ve ışık huzmesi
     pen = skia.Rect(-90, -220, 90, -90)
-    c.drawRect(pen, boya(_karisim(ZEMIN, "#FFFFFF", 0.4)))
+    c.drawRect(pen, boya(karisim(ZEMIN, "#FFFFFF", 0.4)))
     huzme = skia.Path()
     huzme.moveTo(-90, -90)
     huzme.lineTo(90, -90)
@@ -289,7 +289,7 @@ def cetvel(c: skia.Canvas, x0, y0, x1, y1, kalin: float = 46, alfa: float = 1.0)
     c.rotate(a)
     r = skia.Rect(-40, 6, L + 40, 6 + kalin)
     golge(c, r, 6, 0.18 * alfa, 10, 4, 6)
-    c.drawRRect(skia.RRect.MakeRectXY(r, 6, 6), boya(_karisim(AHSAP, "#FFFFFF", 0.35), alfa))
+    c.drawRRect(skia.RRect.MakeRectXY(r, 6, 6), boya(karisim(AHSAP, "#FFFFFF", 0.35), alfa))
     for i, x in enumerate(np.arange(-30, L + 31, 14)):
         h = 16 if i % 5 == 0 else 9
         c.drawLine(float(x), 6, float(x), 6 + h, boya(CIZGI, 0.8 * alfa, 1.5))
@@ -393,12 +393,12 @@ def to_haritasi(c: skia.Canvas, cx: float, cy: float, r: float, alfa: float = 1.
         return
     c.saveLayerAlpha(skia.Rect(cx - r * 1.3, cy - r * 1.3, cx + r * 1.3, cy + r * 1.3), int(255 * alfa))
     golge(c, skia.Rect(cx - r, cy - r, cx + r, cy + r), r, 0.2, 20, 6, 10)
-    parsomen = _karisim(AHSAP, "#FFFFFF", 0.62)
+    parsomen = karisim(AHSAP, "#FFFFFF", 0.62)
     c.drawCircle(cx, cy, r * 1.08, boya(parsomen))
     c.drawCircle(cx, cy, r * 1.08, boya(CIZGI, 1, KONTUR))
-    c.drawCircle(cx, cy, r, boya(_karisim(DENIZ, IKINCIL, 0.2)))
-    c.drawCircle(cx, cy, r * 0.88, boya(_karisim(parsomen, "#FFFFFF", 0.3)))
-    su = boya(_karisim(DENIZ, IKINCIL, 0.2), 1, r * 0.07)
+    c.drawCircle(cx, cy, r, boya(karisim(DENIZ, IKINCIL, 0.2)))
+    c.drawCircle(cx, cy, r * 0.88, boya(karisim(parsomen, "#FFFFFF", 0.3)))
+    su = boya(karisim(DENIZ, IKINCIL, 0.2), 1, r * 0.07)
     su.setStrokeCap(skia.Paint.kButt_Cap)
     c.drawLine(cx - r * 0.88, cy, cx + r * 0.88, cy, su)
     c.drawLine(cx, cy, cx, cy + r * 0.88, su)
@@ -587,7 +587,7 @@ def siluet_portre(c: skia.Canvas, r: skia.Rect, alfa: float = 1.0, sakal: bool =
     golge(c, r, 14, 0.2 * alfa, 22, 8, 12)
     c.save()
     c.clipRRect(skia.RRect.MakeRectXY(r, 14, 14), True)
-    c.drawRect(r, boya(_karisim(ZEMIN, AHSAP, 0.25), alfa))
+    c.drawRect(r, boya(karisim(ZEMIN, AHSAP, 0.25), alfa))
     for k in range(0, int(r.height()), 9):
         c.drawLine(r.left(), r.top() + k, r.right(), r.top() + k - 30, boya(METIN, 0.08 * alfa, 1.2))
     cx, cy = r.centerX(), r.top() + r.height() * 0.42
