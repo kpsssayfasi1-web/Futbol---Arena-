@@ -21,7 +21,7 @@ import skia
 from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
 
-from .stil import (DENIZ, H, KAHVE, KARA, KARA_KENAR, KOK, W, renk)
+from .stil import (DENIZ, H, METIN, KARA, SINIR, KOK, W, renk)
 
 VERI = os.path.join(KOK, "veri", "ne_50m_admin_0_countries.geojson")
 DIKIS = -169.0          # harita bu boylamdan kesilir (Bering Boğazı); Rusya bütün kalır
@@ -183,28 +183,39 @@ class Kamera:
 # ---------------------------------------------------------------- çizim
 
 
-def harita_ciz(c: skia.Canvas, kam: Kamera, alfa: float = 1.0, cerceve: bool = True,
+def harita_ciz(c: skia.Canvas, kam: Kamera, alfa: float = 1.0, cerceve: bool = False,
                kara_renk: str = KARA, deniz_renk: str = DENIZ,
                sinir_alfa: float = 0.55, sinir_px: float = 0.9,
                enlem_ust: float = 84.0, enlem_alt: float = -80.0) -> None:
-    """Deniz + kara + sınırlar."""
+    """Deniz + kara + sınırlar. Harita yatayda kesintisizdir (kenarda boşluk kalmaz):
+    görünen alana düşen her dünya kopyası çizilir."""
     kara, sinir = dunya_yollari()
     c.save()
     c.concat(kam.matris())
     s = kam.s
-    deniz = skia.Rect(math.radians(DIKIS), -float(merc_y(enlem_ust)),
-                      math.radians(DIKIS + 360), -float(merc_y(enlem_alt)))
-    c.drawRect(deniz, skia.Paint(AntiAlias=True, Color=renk(deniz_renk, alfa)))
-    c.save()
-    c.clipRect(deniz, skia.ClipOp.kIntersect, True)
-    c.drawPath(kara, skia.Paint(AntiAlias=True, Color=renk(kara_renk, alfa)))
-    p = skia.Paint(AntiAlias=True, Color=renk(KARA_KENAR, alfa * sinir_alfa),
+    tur = 2 * math.pi
+    sol = kam.cx - (W / 2) / s
+    sag = kam.cx + (W / 2) / s
+    ust = kam.cy + (H / 2) / s
+    alt = kam.cy - (H / 2) / s
+    c.drawRect(skia.Rect(sol - 1, -ust - 1, sag + 1, -alt + 1),
+               skia.Paint(AntiAlias=False, Color=renk(deniz_renk, alfa)))
+    x0 = math.radians(DIKIS)
+    p_kara = skia.Paint(AntiAlias=True, Color=renk(kara_renk, alfa))
+    p = skia.Paint(AntiAlias=True, Color=renk(SINIR, alfa * sinir_alfa),
                    Style=skia.Paint.kStroke_Style, StrokeWidth=sinir_px / s)
     p.setStrokeJoin(skia.Paint.kRound_Join)
-    c.drawPath(sinir, p)
-    c.restore()
+    for k in (-1, 0, 1):
+        if x0 + k * tur > sag or x0 + (k + 1) * tur < sol:
+            continue
+        c.save()
+        c.translate(k * tur, 0)
+        c.drawPath(kara, p_kara)
+        c.drawPath(sinir, p)
+        c.restore()
     if cerceve:
-        c.drawRect(deniz, skia.Paint(AntiAlias=True, Color=renk(KAHVE, alfa * 0.8),
+        deniz = skia.Rect(x0, -float(merc_y(enlem_ust)), x0 + tur, -float(merc_y(enlem_alt)))
+        c.drawRect(deniz, skia.Paint(AntiAlias=True, Color=renk(METIN, alfa * 0.8),
                                      Style=skia.Paint.kStroke_Style, StrokeWidth=2.0 / s))
     c.restore()
 
@@ -339,3 +350,15 @@ def _rodrigues(k, aci):
 
 
 _ = (MultiPolygon, H)
+
+
+def kamera_akisi(anahtarlar: list[tuple[float, "Kamera"]], t: float) -> "Kamera":
+    """Zaman anahtarlarındaki kameralar arasında yumuşak geçiş (her aralık ease-in-out)."""
+    if t <= anahtarlar[0][0]:
+        return anahtarlar[0][1]
+    for (t0, k0), (t1, k1) in zip(anahtarlar, anahtarlar[1:]):
+        if t <= t1:
+            x = (t - t0) / max(t1 - t0, 1e-6)
+            x = 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+            return k0.ara(k1, x)
+    return anahtarlar[-1][1]

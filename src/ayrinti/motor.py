@@ -22,7 +22,7 @@ from typing import Callable
 import numpy as np
 
 from . import zamanlama as zm
-from .stil import FPS, H, W
+from .stil import FPS, H, W, ZEMIN, renk
 
 VARSAYILAN_BOSLUK = 0.6
 
@@ -44,6 +44,9 @@ class Sahne:
     def z(self, parca: str, son: bool = False) -> float:
         return self.v.zt(parca, son=son, bolum=self.bolum)
 
+    def kelimeler(self, parca: str) -> list[float]:
+        return self.v.kelime_anlari(parca, self.bolum)
+
     def yerel(self, t: float) -> float:
         return t - self.t0
 
@@ -57,6 +60,7 @@ class Video:
         self.bolumler = zm.seslendirme_oku(os.path.join(self.klasor, "seslendirme.md"))
         self.ses_yolu = self._ses_dosyasi()
         self._zamanla()
+        self.toz = getattr(self.mod, "TOZ", True)
         self.sahne_listesi = self.mod.sahneler(self)
         for s in self.sahne_listesi:
             s.v = self
@@ -80,6 +84,11 @@ class Video:
             self.obekler = zm.obeklere_bol(self.bolumler)
             sess, sure = zm.sessizlikleri_bul(self.ses_yolu)
             zm.hizala(self.obekler, sess, sure)
+            kelime_yolu = os.path.join(self.klasor, "kelimeler.json")
+            if os.path.exists(kelime_yolu):  # konuşma tanıma sonucu varsa kelime hassasiyeti
+                import json
+                oran = zm.kelimelerle_hizala(self.obekler, json.load(open(kelime_yolu)))
+                print(f"kelime hizalama: harflerin %{oran}'i eşleşti")
             zm.kaydet(self.obekler, onbellek)
         # bölüm kesim noktaları (ses dosyası zamanı)
         nolar = sorted({o.bolum for o in self.obekler})
@@ -148,25 +157,55 @@ class Video:
         self.sahne_listesi[-1].t1 = self.sure
 
     def kare_ciz(self, c, t: float) -> None:
-        from .cizim import kose_logosu
+        """Sahneyi çizer; geçişte giden sahne hafifçe büyüyüp solar, gelen sahne
+        hafif küçükten yerine oturur (içinden geçiyormuş hissi)."""
+        from .cizim import kose_logosu, toz
         L = self.sahne_listesi
         i = max(0, max((k for k, s in enumerate(L) if s.t0 <= t), default=0))
         s = L[i]
-        s.ciz(c, t, s)
-        logo = s.logo
-        if i + 1 < len(L):
-            nxt = L[i + 1]
-            if nxt.gecis > 0 and t >= nxt.t0 - nxt.gecis:
-                a = (t - (nxt.t0 - nxt.gecis)) / nxt.gecis
-                a = a * a * (3 - 2 * a)
-                c.saveLayerAlpha(None, int(round(a * 255)))
-                nxt.ciz(c, t, nxt)
-                c.restore()
-                logo = logo + (nxt.logo - logo) * a
-        if i > 0 and s.gecis > 0 and t < s.t0:  # (kullanılmaz; güvenlik)
-            pass
+        nxt = L[i + 1] if i + 1 < len(L) else None
+        a = 0.0
+        if nxt and nxt.gecis > 0 and t >= nxt.t0 - nxt.gecis:
+            a = (t - (nxt.t0 - nxt.gecis)) / nxt.gecis
+            a = a * a * (3 - 2 * a)
+        if a > 0:
+            c.save()
+            _olcekle(c, 1 + 0.05 * a)
+            s.ciz(c, t, s)
+            c.restore()
+            c.saveLayerAlpha(None, int(round(a * 255)))
+            _olcekle(c, 0.96 + 0.04 * a)
+            nxt.ciz(c, t, nxt)
+            c.restore()
+        else:
+            s.ciz(c, t, s)
+        logo = s.logo + ((nxt.logo - s.logo) * a if nxt else 0)
+        if self.toz:
+            toz(c, t, 0.8)
         if logo > 0:
             kose_logosu(c, 0.7 * logo)
+
+    def kelime_anlari(self, parca: str, bolum: int | None = None) -> list[float]:
+        """'parca' içindeki her kelimenin söylenmeye başladığı video anları."""
+        for o in self.obekler:
+            if bolum is not None and o.bolum != bolum:
+                continue
+            i = o.metin.find(parca)
+            if i < 0:
+                continue
+            anlar, k = [], i
+            for kelime in parca.split():
+                j = o.metin.find(kelime, k)
+                anlar.append(self.v_zaman(zm.obek_ici_zaman(o, j), o.bolum))
+                k = j + len(kelime)
+            return anlar
+        raise KeyError(f"Seslendirmede bulunamadı: {parca!r}")
+
+
+def _olcekle(c, o: float) -> None:
+    c.translate(W / 2, H / 2)
+    c.scale(o, o)
+    c.translate(-W / 2, -H / 2)
 
 
 def _modul_yukle(yol: str):
@@ -195,7 +234,7 @@ def _isci(args):
          "-color_trc", "bt709", "-g", str(FPS * 2), cikti],
         stdin=subprocess.PIPE)
     for k in range(k0, k1):
-        c.clear(0xFFFAEEDD)
+        c.clear(renk(ZEMIN))
         v.kare_ciz(c, k / FPS)
         yuzey.flushAndSubmit()
         ff.stdin.write(dizi.tobytes())
@@ -239,7 +278,7 @@ def kare_png(klasor: str, t: float, cikti: str) -> None:
     dizi = np.zeros((H, W, 4), np.uint8)
     yuzey = skia.Surface(dizi)
     c = yuzey.getCanvas()
-    c.clear(0xFFFAEEDD)
+    c.clear(renk(ZEMIN))
     v.kare_ciz(c, t)
     yuzey.makeImageSnapshot().save(cikti)
 

@@ -144,7 +144,19 @@ def kucuk_tik() -> np.ndarray:
     return _stereo(_norm(x, -26))
 
 
+@functools.lru_cache(maxsize=None)
+def gecis(sure: float = 0.7) -> np.ndarray:
+    """Sahne geçişinde yumuşak 'hışş' (yükselen, süzülmüş gürültü)."""
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    x = RNG.normal(0, 1, n)
+    a = _bant(x, 400, 2500) * (t ** 2) * np.exp(-((t - 0.8) / 0.25) ** 2)
+    b = _bant(x, 2500, 9000) * (t ** 3) * np.exp(-((t - 0.85) / 0.15) ** 2) * 0.4
+    return _stereo(_norm(a + b, -22), 0.5)
+
+
 EFEKTLER = {
+    "gecis": gecis,
     "kagit": kagit, "sayfa": sayfa, "kalem": kalem, "vurus": vurus,
     "parilti": parilti, "tik": tik, "kucuk_tik": kucuk_tik,
 }

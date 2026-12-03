@@ -5,3 +5,4 @@ mido
 numpy
 pillow
 fonttools
+faster-whisper

@@ -8,7 +8,7 @@ import os
 import numpy as np
 import skia
 
-from .stil import (BORDO, H, HARDAL, KAHVE, KREM, MARKA, W, font, renk,
+from .stil import (VURGU, ETIKET_YAZI, H, IKINCIL, LOGO_RENK, METIN, ZEMIN, MARKA, W, font, koyu_tema, renk, rgb,
                    tr_buyuk)
 
 # ---------------------------------------------------------------- zaman eğrileri
@@ -66,7 +66,7 @@ def boya(hex_: str, alfa: float = 1.0, cizgi: float | None = None,
 def kagit_dokusu() -> skia.Image:
     """Çok hafif kâğıt dokusu (krem zemin)."""
     rng = np.random.default_rng(7)
-    taban = np.array([0xFA, 0xEE, 0xDD], np.float32)
+    taban = np.array(rgb(ZEMIN), np.float32)
     # düşük frekanslı lekeler + ince gren
     kucuk = rng.normal(0, 1, (H // 24 + 2, W // 24 + 2)).astype(np.float32)
     from PIL import Image
@@ -74,13 +74,13 @@ def kagit_dokusu() -> skia.Image:
     gren = rng.normal(0, 1, (H, W)).astype(np.float32)
     lif = np.asarray(Image.fromarray(rng.normal(0, 1, (H // 2, W // 8)).astype(np.float32))
                      .resize((W, H), Image.BILINEAR))
-    deg = leke * 2.2 + gren * 1.6 + lif * 1.0
+    deg = (leke * 2.2 + gren * 1.6 + lif * 1.0) * (0.6 if koyu_tema() else 1.0)
     # kenarlara doğru çok hafif koyulaşma (vinyet)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     v = ((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2
-    deg -= np.clip(v - 0.6, 0, None) * 7
-    rgb = np.clip(taban[None, None, :] + deg[..., None] * np.array([1, 1, 1.15]), 0, 255)
-    rgba = np.dstack([rgb, np.full((H, W), 255, np.float32)]).astype(np.uint8)
+    deg -= np.clip(v - 0.6, 0, None) * (5 if koyu_tema() else 7)
+    piksel = np.clip(taban[None, None, :] + deg[..., None] * np.array([1, 1, 1.15]), 0, 255)
+    rgba = np.dstack([piksel, np.full((H, W), 255, np.float32)]).astype(np.uint8)
     return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType)
 
 
@@ -98,7 +98,7 @@ def yazi_genisligi(metin: str, f: skia.Font, aralik: float = 0.0) -> float:
 
 
 def yazi(c: skia.Canvas, metin: str, x: float, y: float, f: skia.Font,
-         hex_: str = KAHVE, alfa: float = 1.0, hiza: str = "orta",
+         hex_: str = METIN, alfa: float = 1.0, hiza: str = "orta",
          aralik: float = 0.0, p: skia.Paint | None = None) -> float:
     """Metni (x, y) taban çizgisine yazar. hiza: sol/orta/sag. Genişliği döner."""
     p = p or boya(hex_, alfa)
@@ -126,7 +126,7 @@ def yazi_ortala_dikey(f: skia.Font) -> float:
 
 
 def yazilan_yazi(c: skia.Canvas, metin: str, x: float, y: float, f: skia.Font,
-                 x_ilerleme: float, hex_: str = KAHVE, alfa: float = 1.0,
+                 x_ilerleme: float, hex_: str = METIN, alfa: float = 1.0,
                  hiza: str = "sol", yumusaklik: float = 60.0) -> None:
     """Kalemle yazılıyor etkisi: soldan sağa yumuşak kenarlı açılma."""
     if x_ilerleme <= 0:
@@ -183,12 +183,14 @@ def logo_resmi() -> skia.Image:
     return skia.Image.open(os.path.join(MARKA, "logo-saydam.png"))
 
 
-def logo(c: skia.Canvas, cx: float, cy: float, boy: float, alfa: float = 1.0) -> None:
+def logo(c: skia.Canvas, cx: float, cy: float, boy: float, alfa: float = 1.0,
+         renk_: str | None = None) -> None:
     if alfa <= 0:
         return
     im = logo_resmi()
     p = skia.Paint(AntiAlias=True)
     p.setAlphaf(alfa)
+    p.setColorFilter(skia.ColorFilters.Blend(renk(renk_ or LOGO_RENK), skia.BlendMode.kSrcIn))
     c.drawImageRect(im, skia.Rect.MakeXYWH(cx - boy / 2, cy - boy / 2, boy, boy),
                     skia.SamplingOptions(skia.CubicResampler.Mitchell()), p)
 
@@ -201,27 +203,119 @@ def kose_logosu(c: skia.Canvas, alfa: float = 0.7) -> None:
 # ---------------------------------------------------------------- kartlar
 
 
-def bolum_karti(c: skia.Canvas, ad: str, t: float, sure: float = 2.0) -> None:
-    """Krem zemin, ince bordo çizgi, ortada Cinzel bölüm adı."""
+def bolum_karti(c: skia.Canvas, ad: str, t: float, no: int | None = None) -> None:
+    """Modern bölüm kartı: küçük 'BÖLÜM N' etiketi, iri başlık kelime kelime yükselir,
+    altında vurgu çubuğu süpürülür."""
     zemin(c)
-    f = font("baslik", 76)
-    metin = tr_buyuk(ad)
-    g = yazi_genisligi(metin, f, 6)
-    while g > W - 260:
-        f = font("baslik", f.getSize() - 4)
-        g = yazi_genisligi(metin, f, 6)
-    a = yumusak(ilerleme(t, 0.0, 0.6))
-    cizgi = yumusak(ilerleme(t, 0.1, 1.0))
-    y = H / 2
-    yazi(c, metin, W / 2, y + yazi_ortala_dikey(f) * -1 - 6, f, BORDO, a, "orta", 6)
-    yarim = (g / 2 + 40) * cizgi
-    for dy in (-78, 70):
-        c.drawLine(W / 2 - yarim, y + dy, W / 2 + yarim, y + dy, boya(BORDO, 0.85, 1.6))
-    # küçük hardal elmaslar
-    if cizgi > 0.95:
-        for sx in (-1, 1):
-            _elmas(c, W / 2 + sx * (yarim + 16), y - 78, 5, HARDAL, a)
-            _elmas(c, W / 2 + sx * (yarim + 16), y + 70, 5, HARDAL, a)
+    f = font("baslik_kalin", 104)
+    kelimeler = tr_buyuk(ad).split()
+    satirlar = satirla(kelimeler, f, W - 360)
+    while len(satirlar) > 2 and f.getSize() > 60:
+        f = font("baslik_kalin", f.getSize() - 8)
+        satirlar = satirla(kelimeler, f, W - 360)
+    sat_h = f.getSize() * 1.08
+    y0 = H / 2 - (len(satirlar) - 1) * sat_h / 2 + f.getSize() * 0.36
+    x0 = 180
+    if no is not None:
+        etiket(c, f"BÖLÜM {no}", x0, y0 - sat_h * 0.5 - 70, 30, VURGU,
+               olcek=geri_yay(ilerleme(t, 0.0, 0.5)), hiza="sol")
+    k = 0
+    for i, satir in enumerate(satirlar):
+        kelime_kelime(c, satir, x0, y0 + i * sat_h, f, [0.15 + 0.09 * (k + j) for j in range(len(satir))],
+                      t, METIN, hiza="sol")
+        k += len(satir)
+    cubuk = yumusak(ilerleme(t, 0.35, 0.9))
+    yb = y0 + (len(satirlar) - 1) * sat_h + 46
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, yb, x0 + 260 * cubuk, yb + 10), 5, 5), boya(VURGU))
+
+
+def satirla(kelimeler: list[str], f: skia.Font, genislik: float) -> list[list[str]]:
+    satirlar, simdiki = [], []
+    for k in kelimeler:
+        aday = simdiki + [k]
+        if simdiki and yazi_genisligi(" ".join(aday), f) > genislik:
+            satirlar.append(simdiki)
+            simdiki = [k]
+        else:
+            simdiki = aday
+    if simdiki:
+        satirlar.append(simdiki)
+    return satirlar
+
+
+def geri_yay(x: float, s: float = 1.6) -> float:
+    """ease-out-back: hedefi biraz aşıp yerine oturur."""
+    x = sinirla(x)
+    return 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
+
+
+def kelime_kelime(c: skia.Canvas, kelimeler, x: float, y: float, f: skia.Font,
+                  anlar: list[float], t: float, hex_: str = METIN, hiza: str = "orta",
+                  sure: float = 0.45, yukselme: float = 34, vurgu: set | None = None,
+                  vurgu_renk: str = VURGU, alfa: float = 1.0) -> float:
+    """Kelimeler sırayla aşağıdan yükselerek belirir. anlar: her kelimenin başlangıcı.
+    vurgu: kelime indeksleri; bu kelimelerin arkasında vurgu kalemi süpürülür."""
+    if isinstance(kelimeler, str):
+        kelimeler = kelimeler.split()
+    bosluk = f.measureText(" ")
+    gen = [yazi_genisligi(k, f) for k in kelimeler]
+    toplam = sum(gen) + bosluk * (len(gen) - 1)
+    cx = x - toplam / 2 if hiza == "orta" else x - toplam if hiza == "sag" else x
+    m = f.getMetrics()
+    for i, k in enumerate(kelimeler):
+        p = ilerleme(t, anlar[i], sure)
+        if p > 0:
+            e = yumusak_cikis(p)
+            if vurgu and i in vurgu:
+                q = yumusak(ilerleme(t, anlar[i] + 0.15, 0.5))
+                r = skia.Rect(cx - 10, y + m.fAscent * 0.62, cx - 10 + (gen[i] + 20) * q, y + m.fDescent * 0.55)
+                c.drawRRect(skia.RRect.MakeRectXY(r, 8, 8), boya(vurgu_renk, 0.95 * alfa))
+                renk_ = ETIKET_YAZI if q > 0.5 else hex_
+            else:
+                renk_ = hex_
+            yazi(c, k, cx, y + (1 - e) * yukselme, f, renk_, e * alfa, "sol")
+        cx += gen[i] + bosluk
+    return toplam
+
+
+def etiket(c: skia.Canvas, metin: str, x: float, y: float, boyut: float = 30,
+           dolgu: str = VURGU, yazi_renk: str | None = None, olcek: float = 1.0,
+           hiza: str = "orta", alfa: float = 1.0) -> None:
+    """Yuvarlak köşeli renkli etiket (hap) içinde büyük harfli kısa yazı. (x, y) = merkez/sol-orta."""
+    if olcek <= 0 or alfa <= 0:
+        return
+    f = font("metin_kalin", boyut)
+    metin = tr_buyuk(metin)
+    ara = boyut * 0.12
+    g = yazi_genisligi(metin, f, ara)
+    pw, ph = g + boyut * 1.1, boyut * 1.7
+    c.save()
+    ox = x if hiza == "orta" else x + pw / 2
+    c.translate(ox, y)
+    c.scale(olcek, olcek)
+    r = skia.Rect(-pw / 2, -ph / 2, pw / 2, ph / 2)
+    c.drawRRect(skia.RRect.MakeRectXY(r, ph / 2, ph / 2), boya(dolgu, alfa))
+    yazi(c, metin, 0, boyut * 0.36, f, yazi_renk or ETIKET_YAZI, alfa, "orta", ara)
+    c.restore()
+
+
+@functools.lru_cache(maxsize=1)
+def _toz_noktalari():
+    rng = np.random.default_rng(3)
+    n = 70
+    return (rng.uniform(0, W, n), rng.uniform(0, H, n), rng.uniform(0.8, 2.6, n),
+            rng.uniform(4, 16, n), rng.uniform(0, 6.28, n), rng.uniform(0.05, 0.16, n))
+
+
+def toz(c: skia.Canvas, t: float, alfa: float = 1.0) -> None:
+    """Havada süzülen ince toz zerreleri (ortam hareketi)."""
+    xs, ys, rs, hiz, faz, al = _toz_noktalari()
+    renk_ = METIN if koyu_tema() else METIN
+    for i in range(len(xs)):
+        x = (xs[i] + t * hiz[i] * 1.3 + 18 * math.sin(t * 0.3 + faz[i])) % (W + 40) - 20
+        y = (ys[i] - t * hiz[i] + 12 * math.cos(t * 0.25 + faz[i])) % (H + 40) - 20
+        parla = 0.6 + 0.4 * math.sin(t * 0.8 + faz[i] * 3)
+        c.drawCircle(x, y, rs[i], boya(renk_, al[i] * parla * alfa * (1 if koyu_tema() else 0.5)))
 
 
 def _elmas(c, x, y, r, hex_, alfa):
@@ -234,17 +328,21 @@ def _elmas(c, x, y, r, hex_, alfa):
     c.drawPath(p, boya(hex_, alfa))
 
 
-def tek_cumle(c: skia.Canvas, metin: str, t: float, boyut: float = 84,
-              ad: str = "metin_yari", hex_: str = KAHVE) -> None:
-    """Ekranda ortada tek cümle (sade sahne)."""
+def tek_cumle(c: skia.Canvas, metin: str, t: float, boyut: float = 92,
+              vurgu: set | None = None, anlar: list[float] | None = None) -> None:
+    """Ekranda ortada tek cümle: kelimeler sırayla yükselir, seçili kelimeler vurgulanır."""
     zemin(c)
-    f = font(ad, boyut)
-    a = yumusak(ilerleme(t, 0.1, 0.9))
-    y = H / 2 + f.getSize() * 0.3 + (1 - a) * 14
-    yazi(c, metin, W / 2, y, f, hex_, a)
-    g = yazi_genisligi(metin, f)
-    cz = yumusak(ilerleme(t, 0.5, 1.0))
-    c.drawLine(W / 2 - g * 0.18 * cz, y + 46, W / 2 + g * 0.18 * cz, y + 46, boya(BORDO, 0.9, 2))
+    f = font("baslik", boyut)
+    kelimeler = metin.split()
+    satirlar = satirla(kelimeler, f, W - 300)
+    sat_h = boyut * 1.2
+    y0 = H / 2 - (len(satirlar) - 1) * sat_h / 2 + boyut * 0.35
+    k = 0
+    for i, satir in enumerate(satirlar):
+        an = anlar[k:k + len(satir)] if anlar else [0.1 + 0.1 * (k + j) for j in range(len(satir))]
+        vv = {j - k for j in (vurgu or set()) if k <= j < k + len(satir)}
+        kelime_kelime(c, satir, W / 2, y0 + i * sat_h, f, an, t, METIN, vurgu=vv)
+        k += len(satir)
 
 
 def yuvarlak_kutu(c, r: skia.Rect, yaricap: float, dolgu: str | None, kontur: str | None,
@@ -258,10 +356,10 @@ def yuvarlak_kutu(c, r: skia.Rect, yaricap: float, dolgu: str | None, kontur: st
 
 def golge(c, r: skia.Rect, yaricap: float, alfa: float = 0.18, bulanik: float = 18,
           dx: float = 6, dy: float = 10) -> None:
-    p = boya(KAHVE, alfa)
+    p = boya("#000000", alfa * 0.8)
     p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, bulanik / 2))
     c.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(dx, dy), yaricap, yaricap), p)
 
 
 __all__ = [n for n in dir() if not n.startswith("_")] + ["_elmas"]
-_ = (math, KREM)
+_ = (math, ZEMIN)

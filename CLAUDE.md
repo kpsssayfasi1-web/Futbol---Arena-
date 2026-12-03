@@ -24,11 +24,11 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 ## Görsel kimlik (her videoda aynı)
 
 - Format: 1920×1080, 16:9, 30 kare/sn; H.264 (yuv420p) + AAC 192k, MP4.
-- Zemin krem #FAEEDD (çok hafif kâğıt dokusu); ana renk bordo #700405; metin koyu kahve #3B2A20; denizler soluk mavi #8FA9B8; küçük vurgular hardal #C9962E.
-- Yazı tipleri: başlıklar Cinzel, diğer ekran yazıları Cormorant Garamond (ikisi de Google Fonts, OFL lisanslı). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster.
+- Stil "Modern Kâğıt" (kanal sahibinin seçimi; ayrıntılar src/ayrinti/stil.py, seçim marka/tema.json): zemin kırık beyaz #F3EFE6 (çok hafif kâğıt dokusu), denizler açık turkuaz #A9CFCB, karalar #FFFDF8, ana vurgu mercan #E4572E, metin ve logo koyu petrol #14303A, ikincil vurgu #0F6E6E. Kodda renkler görev adıyla kullanılır (ZEMIN, VURGU, METIN …); sahnelere sabit renk kodu yazma.
+- Yazı tipleri: başlıklar Archivo (kalın, hafif geniş), diğer ekran yazıları Inter (ikisi de Google Fonts, OFL lisanslı; marka/fonts/). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster. Modern yazı dili: kelimeler sırayla yükselerek belirir, anahtar kelimelerin arkasına vurgu rengi süpürülür, kısa bilgiler yuvarlak köşeli renkli etiketlerde büyük harfle yazılır.
 - Logo: marka/logo.png (asıl dosya). Videoda arka planı saydam sürümü kullanılır: marka/logo-saydam.png. Video boyunca sağ üst köşede küçük (yükseklik ~90 px) ve %70 opak; böylece haritanın ya da çizimin üstünde de temiz durur. Kanal sahibi köşede yazı yerine logoyu tercih ediyor.
-- Hareket dili: yavaş yakınlaşma, kayma, çizginin çizilmesi, yumuşak geçişler. Hızlı kesme, parlak efekt, emoji yok.
-- Her bölümün başında 2 sn bölüm kartı: krem zemin, ince bordo çizgi, ortada Cinzel ile bölüm adı.
+- Hareket dili: video durağan kalmasın (kanal sahibinin isteği). Kamera sürekli hafif hareket eder ve söylenen yere uçar (yakınlaşır, takip eder); öğeler hafif yaylanarak gelir; rakamlar sayarak belirir; sahneler arasında içinden geçiyormuş gibi yakınlaşarak geçilir; zeminde çok hafif süzülen toz zerreleri olur. Ani ve sert kesme, göz alan parlak efekt ve emoji yok.
+- Her bölümün başında 2 sn bölüm kartı: küçük "BÖLÜM N" etiketi, altında iri Archivo başlık kelime kelime yükselir, altında vurgu çubuğu.
 - Kapanış: logo + "Asıl hikâye ayrıntıda gizli." ve 15 sn bitiş ekranı (iki video kutusu + abone alanı için boş yer).
 
 ## Ses
@@ -43,7 +43,7 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 
 - Haritalar: Natural Earth (kamu malı) ülke sınırları, 1:50m. Projeksiyonlar için pyproj/shapely kullan.
 - Kanalın imza efekti "gerçek boy": bir ülkeyi Mercator haritasında başka bir enleme taşırken gerçek boyunu göstermek için, ülke şeklini küre üzerinde döndürüp (merkezini hedef enlem/boylama götürerek) sonra Mercator ile yeniden çiz. Böylece ülke ekvatora yaklaştıkça doğru oranda küçülür. Bu animasyonu düzgün ve akıcı yap; videonun en önemli görseli bu.
-- Çizim gereken sahneler (portakal, gemi, sınıf duvarı, telefon vb.): kodla çizilmiş sade, düz renkli illüstrasyonlar; aynı renk paletinde, ince bordo kontur.
+- Çizim gereken sahneler (portakal, gemi, sınıf duvarı, telefon vb.): kodla çizilmiş sade, düz renkli illüstrasyonlar; aynı renk paletinde, ince koyu petrol kontur.
 - Tarihî portreler (Mercator, Gauss) ve eski haritalar için yalnızca kamu malı görseller kullan (ör. Wikimedia Commons'taki eski gravürler); kaynak bağlantılarını cikti/kaynaklar.txt dosyasına yaz. Bulamazsan gravür tarzı bir siluet çiz.
 - Sayılar ve tarihler seslendirme metnindekilerle birebir aynı olmalı.
 
@@ -63,7 +63,7 @@ Kullanıcı videoyu telefonuna indirecek: dosya boyutunu makul tut (10 dakikalı
 - Test: `python3 src/uret.py NN --bolum 1` · Tam video: `python3 src/uret.py NN` · Tek kare: `python3 src/uret.py NN --kare 12.5`
 - Her videonun sahneleri `videolar/NN-kisa-ad/sahneler.py` içinde; ortak kod `src/ayrinti/`.
 - Kanal müziği marka/muzik/ altında hazır (tema, açılış, kapanış); yeniden üretmeye gerek yok.
-- Bu ortamda konuşma tanıma modeli indirilemiyor; zamanlama, sessizlik algılama + harf oranı yöntemiyle yapılıyor (sonuç videolar/NN/zamanlama.json).
+- Kelime zamanları: faster-whisper (medium) ile çıkar; model indirmesi için ortamda HF_HUB_DISABLE_XET=1 gerekir. Sonucu videolar/NN/kelimeler.json olarak kaydet (her öğe {"w", "s", "e"}); motor bunu otomatik kullanır. Yoksa sessizlik algılama + harf oranı yöntemine düşer. Sonuç videolar/NN/zamanlama.json.
 
 ## Çalışma sırası
 

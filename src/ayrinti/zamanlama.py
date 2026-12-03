@@ -35,6 +35,7 @@ class Obek:
     bas: float = 0.0    # ses dosyasındaki başlangıç
     son: float = 0.0
     araliklar: list[tuple[float, float]] = field(default_factory=list)  # konuşma aralıkları
+    harf_zaman: list[float] = field(default_factory=list)  # her harfin söylendiği an (varsa)
 
 
 def seslendirme_oku(yol: str) -> list[Bolum]:
@@ -230,8 +231,10 @@ def _grup_dagit(grup: list[Obek], a: float, b: float, ic_sess) -> None:
 
 
 def obek_ici_zaman(o: Obek, kar_index: int) -> float:
-    """Öbek metnindeki karakter konumunun söylendiği an (harf oranı)."""
+    """Öbek metnindeki karakter konumunun söylendiği an."""
     once = len(HARF.findall(o.metin[:kar_index]))
+    if o.harf_zaman:
+        return o.harf_zaman[min(once, len(o.harf_zaman) - 1)] if once < len(o.harf_zaman) else o.son
     oran = once / max(o.harf, 1)
     konusma = sum(y - x for x, y in o.araliklar)
     hedef = oran * konusma
@@ -250,3 +253,73 @@ def kaydet(obekler: list[Obek], yol: str) -> None:
 def yukle(yol: str) -> list[Obek]:
     return [Obek(**{**d, "araliklar": [tuple(a) for a in d["araliklar"]]})
             for d in json.load(open(yol, encoding="utf-8"))]
+
+
+# ---------------------------------------------------------------- kelime zamanlı hizalama
+
+
+def _norm_harfler(metin: str) -> str:
+    metin = metin.replace("I", "ı").replace("İ", "i").lower()
+    metin = metin.translate(str.maketrans("âîû", "aiu"))
+    return "".join(HARF.findall(metin)).replace("_", "")
+
+
+def kelimelerle_hizala(obekler: list[Obek], kelimeler: list[dict]) -> int:
+    """Konuşma tanıma kelime zamanlarıyla (faster-whisper) her harfe zaman verir.
+    Metin ile tanınan yazı harf harf eşlenir; eşleşmeyen harfler (ör. "beş"/"5")
+    komşu eşleşmeler arasında doğrusal dağıtılır. Eşleşme oranını (%) döndürür."""
+    import difflib
+    # betik harfleri
+    betik, sahip = [], []
+    for oi, o in enumerate(obekler):
+        h = _norm_harfler(o.metin)
+        o.harf = len(HARF.findall(o.metin))
+        betik.append(h)
+        sahip += [(oi, k) for k in range(len(h))]
+    betik_s = "".join(betik)
+    # tanınan harfler ve zamanları
+    tanin, zaman = [], []
+    for w in kelimeler:
+        h = _norm_harfler(w["w"])
+        n = len(h)
+        for k in range(n):
+            tanin.append(h[k])
+            zaman.append(w["s"] + (w["e"] - w["s"]) * (k + 0.5) / n)
+    tanin_s = "".join(tanin)
+    sm = difflib.SequenceMatcher(None, betik_s, tanin_s, autojunk=False)
+    t = [None] * len(betik_s)
+    eslesen = 0
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            t[a + k] = zaman[b + k]
+        eslesen += n
+    # boşlukları doldur
+    bilinen = [i for i, x in enumerate(t) if x is not None]
+    for i in range(len(t)):
+        if t[i] is None:
+            sol = max((j for j in bilinen if j < i), default=None)
+            sag = min((j for j in bilinen if j > i), default=None)
+            if sol is None:
+                t[i] = t[sag]
+            elif sag is None:
+                t[i] = t[sol]
+            else:
+                t[i] = t[sol] + (t[sag] - t[sol]) * (i - sol) / (sag - sol)
+    # öbeklere dağıt (harf sayısı _norm_harfler ile aynı olmalı)
+    i = 0
+    for oi, o in enumerate(obekler):
+        n = len(betik[oi])
+        o.harf_zaman = [float(x) for x in t[i:i + n]]
+        i += n
+    # kelime başı/sonu: tanınan kelime sınırlarına yasla
+    for o in obekler:
+        if not o.harf_zaman:
+            continue
+        o.bas = max(0.0, o.harf_zaman[0] - 0.06)
+        o.son = o.harf_zaman[-1] + 0.08
+        o.araliklar = [(o.bas, o.son)]
+    for a, b in zip(obekler, obekler[1:]):
+        if a.son > b.bas:
+            orta = (a.harf_zaman[-1] + b.harf_zaman[0]) / 2
+            a.son, b.bas = orta, orta
+    return round(100 * eslesen / max(1, len(betik_s)))
