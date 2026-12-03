@@ -17,6 +17,23 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+
+def _video_temasi() -> None:
+    """Videonun kendi tema.json dosyası varsa (videolar/NN-*/tema.json) o tema seçilir.
+    Yoksa marka/tema.json'daki varsayılan kullanılır. Tema, modüller yüklenmeden ve
+    paralel işçiler başlamadan önce ortam değişkenine yazılır."""
+    if os.environ.get("AYRINTI_TEMA"):
+        return
+    no = next((x for x in sys.argv[1:] if not x.startswith("-")), None)
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if no:
+        for yol in glob.glob(os.path.join(kok, "videolar", f"{no}-*", "tema.json")):
+            import json
+            os.environ["AYRINTI_TEMA"] = json.load(open(yol, encoding="utf-8"))["tema"]
+
+
+_video_temasi()
+
 from ayrinti import altyazi, motor, sesmiks  # noqa: E402
 from ayrinti.muzik import SR  # noqa: E402
 from ayrinti.stil import KOK  # noqa: E402

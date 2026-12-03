@@ -21,11 +21,12 @@ cikti/                    (üretilen videolar; git'e ekleme, .gitignore'a yaz)
 
 Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (src/) bir kez kurulur ve her videoda yeniden kullanılır; yeni videoda yalnızca o videoya özel sahneler eklenir.
 
-## Görsel kimlik (her videoda aynı)
+## Görsel kimlik
 
 - Format: 1920×1080, 16:9, 30 kare/sn; H.264 (yuv420p) + AAC 192k, MP4.
-- Stil "Modern Kâğıt" (kanal sahibinin seçimi; ayrıntılar src/ayrinti/stil.py, seçim marka/tema.json): zemin kırık beyaz #F3EFE6 (çok hafif kâğıt dokusu), denizler açık turkuaz #A9CFCB, karalar #FFFDF8, ana vurgu mercan #E4572E, metin ve logo koyu petrol #14303A, ikincil vurgu #0F6E6E. Kodda renkler görev adıyla kullanılır (ZEMIN, VURGU, METIN …); sahnelere sabit renk kodu yazma.
-- Yazı tipleri: başlıklar Archivo (kalın, hafif geniş), diğer ekran yazıları Inter (ikisi de Google Fonts, OFL lisanslı; marka/fonts/). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster. Modern yazı dili: kelimeler sırayla yükselerek belirir, anahtar kelimelerin arkasına vurgu rengi süpürülür, kısa bilgiler yuvarlak köşeli renkli etiketlerde büyük harfle yazılır.
+- Renk ve yazı stili kalıcı değil, videoya göre değişebilir (kanal sahibinin isteği). Her videonun stili videolar/NN-kisa-ad/tema.json dosyasında seçilir ({"tema": "<ad>"}); dosya yoksa marka/tema.json'daki varsayılan kullanılır. Yeni bir videoda kanal sahibi farklı bir görünüm isterse src/ayrinti/stil.py içine yeni bir tema ekle; eski videoların görünümü değişmesin. Logo, bölüm kartı düzeni, hareket dili ve kapanış her videoda aynı kalır.
+- Varsayılan stil "Modern Kâğıt" (01. videoda seçildi): zemin kırık beyaz #F3EFE6 (çok hafif kâğıt dokusu), denizler açık turkuaz #A9CFCB, karalar #FFFDF8, ana vurgu mercan #E4572E, metin ve logo koyu petrol #14303A, ikincil vurgu #0F6E6E. Kodda renkler görev adıyla kullanılır (ZEMIN, VURGU, METIN …); sahnelere sabit renk kodu yazma.
+- Varsayılan yazı tipleri: başlıklar Archivo (kalın, hafif geniş), diğer ekran yazıları Inter (ikisi de Google Fonts, OFL lisanslı; marka/fonts/). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster. Modern yazı dili: kelimeler sırayla yükselerek belirir, anahtar kelimelerin arkasına vurgu rengi süpürülür, kısa bilgiler yuvarlak köşeli renkli etiketlerde büyük harfle yazılır.
 - Logo: marka/logo.png (asıl dosya). Videoda arka planı saydam sürümü kullanılır: marka/logo-saydam.png. Video boyunca sağ üst köşede küçük (yükseklik ~90 px) ve %70 opak; böylece haritanın ya da çizimin üstünde de temiz durur. Kanal sahibi köşede yazı yerine logoyu tercih ediyor.
 - Hareket dili: video durağan kalmasın (kanal sahibinin isteği). Kamera sürekli hafif hareket eder ve söylenen yere uçar (yakınlaşır, takip eder); öğeler hafif yaylanarak gelir; rakamlar sayarak belirir; sahneler arasında içinden geçiyormuş gibi yakınlaşarak geçilir; zeminde çok hafif süzülen toz zerreleri olur. Ani ve sert kesme, göz alan parlak efekt ve emoji yok.
 - Her bölümün başında 2 sn bölüm kartı: küçük "BÖLÜM N" etiketi, altında iri Archivo başlık kelime kelime yükselir, altında vurgu çubuğu.
@@ -41,7 +42,7 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 
 ## Görseller
 
-- Haritalar: Natural Earth (kamu malı) ülke sınırları, 1:50m. Projeksiyonlar için pyproj/shapely kullan.
+- Haritalar: Natural Earth (kamu malı) ülke sınırları, 1:50m. Projeksiyonlar için pyproj/shapely kullan. Harita gerçekçi görünsün: denizde soluk enlem-boylam ağı, kıyı boyunca açık renkli sığ su bandı. Söz edilen ülke ya da kıta ekranda asla kesik kalmasın: kamerayı onun tamamını (biraz payla) gösterecek şekilde ayarla, yakınlaşma sırasında da kontrol et.
 - Kanalın imza efekti "gerçek boy": bir ülkeyi Mercator haritasında başka bir enleme taşırken gerçek boyunu göstermek için, ülke şeklini küre üzerinde döndürüp (merkezini hedef enlem/boylama götürerek) sonra Mercator ile yeniden çiz. Böylece ülke ekvatora yaklaştıkça doğru oranda küçülür. Bu animasyonu düzgün ve akıcı yap; videonun en önemli görseli bu.
 - Çizim gereken sahneler (portakal, gemi, sınıf duvarı, telefon vb.): kodla çizilmiş sade, düz renkli illüstrasyonlar; aynı renk paletinde, ince koyu petrol kontur.
 - Tarihî portreler (Mercator, Gauss) ve eski haritalar için yalnızca kamu malı görseller kullan (ör. Wikimedia Commons'taki eski gravürler); kaynak bağlantılarını cikti/kaynaklar.txt dosyasına yaz. Bulamazsan gravür tarzı bir siluet çiz.

@@ -21,7 +21,7 @@ import skia
 from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
 
-from .stil import (DENIZ, H, METIN, KARA, SINIR, KOK, W, renk)
+from .stil import (DENIZ, H, METIN, KARA, SINIR, KOK, W, renk, rgb)
 
 VERI = os.path.join(KOK, "veri", "ne_50m_admin_0_countries.geojson")
 DIKIS = -169.0          # harita bu boylamdan kesilir (Bering Boğazı); Rusya bütün kalır
@@ -132,13 +132,71 @@ def ulke_yolu(kod: str) -> skia.Path:
 
 
 @functools.lru_cache(maxsize=1)
-def dunya_yollari():
-    """(kara dolgu yolu, sınır çizgisi yolu)"""
-    kara = skia.Path()
-    kara.setFillType(skia.PathFillType.kWinding)
+def _karisim(a: str, b: str, oran: float) -> str:
+    """İki rengin karışımı (oran=0 → a, 1 → b)."""
+    ra, rb = rgb(a), rgb(b)
+    return "#" + "".join(f"{round(x + (y - x) * oran):02X}" for x, y in zip(ra, rb))
+
+
+@functools.lru_cache(maxsize=None)
+def izgara_yolu(adim: int = 15) -> skia.Path:
+    """Enlem-boylam ağı (Mercator birimiyle, tek dünya genişliği)."""
+    y = skia.Path()
+    ust, alt = -float(merc_y(ENLEM_SINIR)), -float(merc_y(-ENLEM_SINIR))
+    for lon in range(-180, 180, adim):
+        x = math.radians(lon)
+        y.moveTo(x, ust)
+        y.lineTo(x, alt)
+    for lat in range(-75, 76, adim):
+        yy = -float(merc_y(lat))
+        y.moveTo(-math.pi, yy)
+        y.lineTo(math.pi, yy)
+    return y
+
+
+# Ayrıntı düzeyleri (piksel/birim). Uzaktayken sadeleştirilmiş kıyılar çizilir:
+# sapma ekranda en fazla ~0,35 piksel olduğundan fark görünmez, çizim çok hızlanır.
+LOD_OLCEKLERI = (75, 150, 300, 600, 1200, 2400)
+LOD_SAPMA_PX = 0.35
+
+
+@functools.lru_cache(maxsize=None)
+def _dunya_merc_halkalari() -> list:
+    """Her ülkenin Mercator halkaları (x, -y)."""
+    ulkeler = []
     for f in _ozellikler():
-        g = shape(f["geometry"]).buffer(0)
-        kara.addPath(geom_yolu(g))
+        g = _dikis_kaydir(shape(f["geometry"]).buffer(0))
+        ulkeler.append([np.column_stack([np.radians(r[:, 0]), -merc_y(r[:, 1])]) for r in _halkalar(g)])
+    return ulkeler
+
+
+@functools.lru_cache(maxsize=None)
+def _lod_yolu(seviye: int | None) -> skia.Path:
+    from shapely.geometry import LinearRing
+    yol = skia.Path()
+    yol.setFillType(skia.PathFillType.kWinding)
+    tol = None if seviye is None else LOD_SAPMA_PX / seviye
+    for halkalar in _dunya_merc_halkalari():
+        for xy in halkalar:
+            if tol is not None and len(xy) > 8:
+                sade = np.asarray(LinearRing(xy).simplify(tol, preserve_topology=False).coords) \
+                    if len(xy) >= 4 else xy
+                # ekranda bir pikselden küçük adacıkları atla
+                if len(sade) < 4 or (np.ptp(sade[:, 0]) + np.ptp(sade[:, 1])) * seviye < 1.0:
+                    continue
+                xy = sade
+            if len(xy) < 3:
+                continue
+            yol.addPoly([skia.Point(float(x), float(y)) for x, y in xy], True)
+    return yol
+
+
+def dunya_yollari(olcek: float | None = None):
+    """(kara dolgu yolu, sınır çizgisi yolu); olcek verilirse o yakınlığa uygun sadeleştirilmiş."""
+    seviye = None
+    if olcek is not None:
+        seviye = next((s for s in LOD_OLCEKLERI if s >= olcek), None)
+    kara = _lod_yolu(seviye)
     return kara, kara
 
 
@@ -186,10 +244,14 @@ class Kamera:
 def harita_ciz(c: skia.Canvas, kam: Kamera, alfa: float = 1.0, cerceve: bool = False,
                kara_renk: str = KARA, deniz_renk: str = DENIZ,
                sinir_alfa: float = 0.55, sinir_px: float = 0.9,
-               enlem_ust: float = 84.0, enlem_alt: float = -80.0) -> None:
+               enlem_ust: float = 84.0, enlem_alt: float = -80.0,
+               izgara: bool = True, kiyi: bool = True) -> None:
     """Deniz + kara + sınırlar. Harita yatayda kesintisizdir (kenarda boşluk kalmaz):
-    görünen alana düşen her dünya kopyası çizilir."""
-    kara, sinir = dunya_yollari()
+    görünen alana düşen her dünya kopyası çizilir.
+
+    Gerçekçilik için: denizde soluk enlem-boylam ağı ve kıyı boyunca açılan sığ su
+    bandı (iki kat, dıştan içe açıklaşır)."""
+    kara, sinir = dunya_yollari(kam.s)
     c.save()
     c.concat(kam.matris())
     s = kam.s
@@ -205,11 +267,33 @@ def harita_ciz(c: skia.Canvas, kam: Kamera, alfa: float = 1.0, cerceve: bool = F
     p = skia.Paint(AntiAlias=True, Color=renk(SINIR, alfa * sinir_alfa),
                    Style=skia.Paint.kStroke_Style, StrokeWidth=sinir_px / s)
     p.setStrokeJoin(skia.Paint.kRound_Join)
-    for k in (-1, 0, 1):
-        if x0 + k * tur > sag or x0 + (k + 1) * tur < sol:
-            continue
+    # ekran pikseli cinsinden sabit kalınlıklar; çok yakınlaşınca biraz kalınlaşır
+    yak = max(1.0, min(2.2, s / 600))
+    sig = _karisim(deniz_renk, "#FFFFFF", 0.22)
+    kiyi_boyalari = []
+    if kiyi:
+        for gen, a in ((14 * yak, 0.35), (6 * yak, 0.6)):
+            kp = skia.Paint(AntiAlias=True, Color=renk(sig, alfa * a), Style=skia.Paint.kStroke_Style,
+                            StrokeWidth=gen / s)
+            kp.setStrokeJoin(skia.Paint.kBevel_Join)
+            kiyi_boyalari.append(kp)
+    p_izgara = skia.Paint(AntiAlias=True, Color=renk(METIN, alfa * 0.07),
+                          Style=skia.Paint.kStroke_Style, StrokeWidth=1.0 / s)
+    kopyalar = [k for k in (-1, 0, 1) if not (x0 + k * tur > sag or x0 + (k + 1) * tur < sol)]
+    if izgara:
+        for k in (-1, 0, 1):
+            if -math.pi + k * tur > sag or math.pi + k * tur < sol:
+                continue
+            c.save()
+            c.translate(k * tur, 0)
+            c.drawPath(izgara_yolu(), p_izgara)
+            c.restore()
+    for k in kopyalar:
         c.save()
         c.translate(k * tur, 0)
+        for kp in kiyi_boyalari:
+            # geniş bant için kaba kıyı yeterli (sapma ~1,5 piksel, bant 6–14 piksel)
+            c.drawPath(dunya_yollari(s / 4)[0], kp)
         c.drawPath(kara, p_kara)
         c.drawPath(sinir, p)
         c.restore()

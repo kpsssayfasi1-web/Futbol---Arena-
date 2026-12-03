@@ -32,6 +32,12 @@ def _kam(lon: float, lat: float, olcek: float) -> hr.Kamera:
 
 TURKIYE_YAKIN = hr.Kamera.kutu(-8, 18, 78, 62)
 
+# Grönland ile Afrika'nın ikisi de tam görünür (Grönland'ın kuzey ucu 83,6°K)
+GENEL = hr.Kamera(float(hr.harita_x(-14)), float((hr.merc_y(-45) + hr.merc_y(85.5)) / 2),
+                  1080 / float(hr.merc_y(85.5) - hr.merc_y(-45)))
+# Grönland yakın plan: adanın tamamı, çevresinde nefes payıyla
+GRONLAND = hr.Kamera.kutu(-80, 57.5, -2, 85.5, pay=0.04)
+
 _onbellek: dict = {}
 
 
@@ -78,12 +84,12 @@ def s1_harita(c, t, s):
     t_14 = s.z("on dört kat")
     KAY = 3.2
     kam = hr.kamera_akisi([
-        (0.0, _kam(-12, 32, 1.02)),
-        (t_gr - 0.4, _kam(-14, 34, 1.08)),
-        (t_gr + 0.9, _kam(-42, 71, 1.7)),
-        (t_af + 0.1, _kam(-40, 71, 1.75)),
-        (t_af + 1.9, _kam(-8, 32, 1.05)),
-        (t_kay, _kam(-8, 32, 1.07)),
+        (0.0, GENEL),
+        (t_gr - 0.4, GENEL.ara(GRONLAND, 0.06)),
+        (t_gr + 0.9, GRONLAND),
+        (t_af + 0.1, hr.Kamera(GRONLAND.cx + 0.03, GRONLAND.cy, GRONLAND.s * 1.03)),
+        (t_af + 1.9, GENEL),
+        (t_kay, hr.Kamera(GENEL.cx + 0.05, GENEL.cy, GENEL.s * 1.01)),
         (t_kay + KAY, _kam(10, 4, 2.55)),
         (t_14 + 0.2, _kam(8, 4, 2.6)),
         (s.t1 + 1.0, _kam(4, 4, 2.8)),
