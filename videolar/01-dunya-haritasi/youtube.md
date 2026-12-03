@@ -20,7 +20,7 @@ Bildiğin şeylerin bilmediğin hikâyeleri. Asıl hikâye ayrıntıda gizli.
 0:00 Bu haritaya bakın
 0:38 Gözümüz nasıl kandırılıyor?
 1:44 Bir portakalı düzleştirmek
-2:38 Mercator'un dâhice çözümü
+2:39 Mercator'un dâhice çözümü
 4:09 Yanlış harita neden hâlâ her yerde?
 5:43 Peki Türkiye?
 6:15 Asıl ayrıntı
@@ -76,5 +76,6 @@ Merak ettiğiniz bir "Bu neden böyle?" sorusunu yazın: en çok beğenilen soru
 
 ## Notlar
 
-- Bölüm zamanları şimdiki kurguya göre hesaplandı. Tam video üretildiğinde kontrol edilip gerekirse düzeltilecek.
+- Bölüm zamanları tam videoyla (7:52) kontrol edildi.
+- Bitiş ekranı (son 15 sn): YouTube Studio'da "Bitiş ekranı" bölümünden iki video kutusu ve abone düğmesi ekleyin; videoda bunlar için boş yer bırakıldı.
 - Altyazı dosyasını (01-altyazi.srt) YouTube Studio'da "Altyazılar → Dosya yükle → Zamanlamalı" ile Türkçe olarak yükleyin.
