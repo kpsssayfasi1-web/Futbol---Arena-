@@ -64,6 +64,7 @@ Kullanıcı videoyu telefonuna indirecek: dosya boyutunu makul tut (10 dakikalı
 - Test: `python3 src/uret.py NN --bolum 1` · Tam video: `python3 src/uret.py NN` · Tek kare: `python3 src/uret.py NN --kare 12.5`
 - Her videonun sahneleri `videolar/NN-kisa-ad/sahneler.py` içinde; ortak kod `src/ayrinti/`.
 - Kanal müziği marka/muzik/ altında hazır (tema, açılış, kapanış); yeniden üretmeye gerek yok.
+- ECC eklentisi (ecc@ecc, .claude/settings.json) kanal sahibinin isteğiyle her oturumda açık; ortamın başlangıç betiği onu kurar. Video işlerinde işe yarayanlar: YouTube başlık/açıklama/etiket için seo ve marketing-agent, metin için content-engine ve article-writing, src/ kodu değişince code-reviewer ve python-reviewer. Eklentinin kodlama kuralları (.claude/rules/ecc/) bu dosyayla çelişirse bu dosya geçerlidir.
 - Kelime zamanları: faster-whisper (medium) ile çıkar; model indirmesi için ortamda HF_HUB_DISABLE_XET=1 gerekir. Sonucu videolar/NN/kelimeler.json olarak kaydet (her öğe {"w", "s", "e"}); motor bunu otomatik kullanır. Yoksa sessizlik algılama + harf oranı yöntemine düşer. Sonuç videolar/NN/zamanlama.json.
 
 ## Çalışma sırası
