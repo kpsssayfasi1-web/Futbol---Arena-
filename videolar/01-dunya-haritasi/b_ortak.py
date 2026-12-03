@@ -11,7 +11,8 @@ from shapely.ops import unary_union
 
 from ayrinti import cizim as cz
 from ayrinti import harita as hr
-from ayrinti.stil import H, METIN, METIN_ACIK, VURGU, W, font
+from ayrinti import karsilastirma as kx
+from ayrinti.stil import H, IKINCIL, METIN, METIN_ACIK, VURGU, W, font
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 GORSEL = os.path.join(KLASOR, "gorseller")
@@ -42,7 +43,8 @@ def ic_ice(kam_: hr.Kamera, x: float) -> hr.Kamera:
 # ---------------------------------------------------------------- geometriler
 
 def _alaska():
-    return hr.parca(hr.geometri("USA"), lambda lon, lat: lat > 50.5 and (lon < -129 or lon > 170))
+    # haritanın dikişini (−169°) aşan en batı Aleut adaları dışarıda: şekil tek parça kalsın
+    return hr.geometri("USA").intersection(box(-168.9, 50.5, -129, 72))
 
 
 def _iskandinavya():
@@ -103,48 +105,96 @@ def vurgulu_ulke(c, kam_, yol_, p: float, dolgu_alfa: float = 0.2, renk_: str = 
     hr.yol_ciz(c, kam_, yol_, renk_, dolgu_alfa * p, renk_, kalin, 1.0, iz_orani=p)
 
 
-def gercek_boy_sahnesi(kaynak: str, hedef: str, kameralar, cap_kaynak: str, cap_hedef: str,
-                       cap_kay: str, varis: tuple[float, float], ad_kaynak: str, ad_hedef: str,
-                       konum_kaynak: tuple[float, float], konum_hedef: tuple[float, float],
-                       sayi: int, cap_sayi: str, sayi_konum: tuple[float, float], alt_yazi: str,
-                       onek: str = "", donus: float = 0.0, kay_sure: float = 3.0,
-                       kuzey_sabit: bool = True, hedef_renk: str = METIN):
-    """Bölüm 2'nin dili: iki yer vurgulanır, sonra kaynak küre üzerinde hedefe taşınır
-    ve gerçek boyuna iner; sayaç ve kısa etiket belirir.
+def _ust_etiket(c, b: skia.Rect, metin: str, renk_: str, olcek: float, alt: bool = False) -> None:
+    """Ekrandaki şeklin üstüne (alt=True: altına) etiket; ekran dışına taşmaz."""
+    x = min(max(b.centerX(), 160), W - 160)
+    y = b.bottom() + 34 if alt else b.top() - 30
+    y = min(max(y, 60), H - 50)
+    cz.etiket(c, metin, x, y, 26, renk_, olcek=olcek)
 
-    kameralar(s) -> [(t, Kamera), ...] (sahne zamanlarını kullanarak)."""
+
+def gercek_boy_sahnesi(kaynak: str, hedef: str, genel: hr.Kamera, cap_kaynak: str, cap_hedef: str,
+                       cap_kay: str, varis: tuple[float, float], ad_kaynak: str, ad_hedef: str,
+                       sayi: int, cap_sayi: str, alt_yazi: str, onek: str = "",
+                       donus: float = 0.0, kay_sure: float = 1.6, kuzey_sabit: bool = True,
+                       hedef_renk: str = IKINCIL, kaynak_pay: float = 1.5):
+    """Karşılaştırma sahnesi (Bölüm 2'nin dili, her ikili için aynı koreografi):
+    1. kaynak anılınca kamera ona uçar; harita söner, kaynak haritadan hafifçe kalkar,
+    2. hedef anılınca kamera ikisini birlikte gösterir, hedefin konturu çizilir,
+    3. taşıma: kaynak kalkar, küre üzerinde hedefe uçar (iz + solan kopyalar), kamera
+       onu izleyerek hedefe iner; inişte halka yayılır, şekil yerine oturur,
+    4. "N kat": diğer kopyalar tek tek düşüp hedefi doldurur, sayaç onlarla birlikte artar."""
+    hazir: dict = {}
+
+    def _hazirla():
+        gb_ = gb(kaynak, kuzey_sabit)
+        konumlar = kx.yerlesim(geom(hedef), sayi, ilk=varis)
+        sinir = kx.birlesim(yol(hedef).computeTightBounds(),
+                            *[kx.tasinmis(gb_, lon, lat, donus).computeTightBounds()
+                              for lon, lat in konumlar])
+        hazir.update(gb=gb_, konumlar=konumlar,
+                     K=kx.cerceve(yol(kaynak).computeTightBounds(), pay=kaynak_pay),
+                     SON=kx.cerceve(sinir, pay=0.3, sag=0.34, ust=0.05, alt=0.12))
+
     def ciz(c, t, s):
+        if not hazir:
+            _hazirla()
+        gb_, konumlar, K, SON = hazir["gb"], hazir["konumlar"], hazir["K"], hazir["SON"]
+        varis_ = konumlar[0]
         cz.zemin(c)
         t_k, t_h, t_kay, t_sayi = s.z(cap_kaynak), s.z(cap_hedef), s.z(cap_kay), s.z(cap_sayi)
-        kam_ = hr.kamera_akisi(kameralar(s), t)
+        t_inis = t_kay + kay_sure
+        anlar = kx.kopya_anlari(t_inis, t_sayi + 0.2, sayi, 0.24)
+        # --- kamera
+        bas_kam = ic_ice(genel, 1.02)
+        if t < t_kay:
+            kam_ = kx.akis([(s.t0, ic_ice(genel, 0.9)), (t_k + 0.55, K),
+                            (t_h - 0.15, ic_ice(K, 1.05)), (t_h + 1.0, genel), (t_kay, bas_kam)], t)
+        else:
+            x = cz.yumusak(cz.ilerleme(t, t_kay, kay_sure + 0.35))
+            kam_ = kx.ucus(bas_kam, SON, x, 0.18)
+            itme = cz.ilerleme(t, t_inis + 0.35, max(1.0, s.t1 + 0.6 - t_inis))
+            kam_ = ic_ice(kam_, 1 + 0.045 * cz.yumusak(itme))
+        kam_ = kx.el(kam_, t)
         hr.harita_ciz(c, kam_)
+        # --- spot: konuşulan iki yer dışındaki harita söner
+        kx.spot(c, kam_, [yol(kaynak), yol(hedef)], cz.yumusak(cz.ilerleme(t, t_k - 0.3, 0.9)))
+        # --- hedef
         p_h = cz.yumusak(cz.ilerleme(t, t_h - 0.1, 1.1))
-        vurgulu_ulke(c, kam_, yol(hedef), p_h, 0.16, hedef_renk, 2.6)
-        p_k = cz.yumusak(cz.ilerleme(t, t_k - 0.1, 1.1))
+        bh = kx.kalkik(c, kam_, yol(hedef), hedef_renk, 0.0, 0.14 * p_h, 2.6, iz_orani=p_h,
+                       alfa=1.0 if p_h > 0 else 0.0)
+        # --- kaynak
+        p_k = cz.yumusak(cz.ilerleme(t, t_k - 0.1, 1.0))
         kay = cz.yumusak(cz.ilerleme(t, t_kay, kay_sure))
         if kay <= 0:
-            nefes = cz.ilerleme(t, t_kay - 0.6, 0.6)
-            if nefes > 0:
-                hr.parlama(c, kam_, yol(kaynak), VURGU, 0.3 * math.sin(math.pi * nefes), 22)
-            vurgulu_ulke(c, kam_, yol(kaynak), p_k, 0.24)
-            kx, ky = kam_.ekran(*konum_kaynak)
+            nabiz = math.sin(math.pi * cz.ilerleme(t, t_k + 0.2, 1.4))
+            hazirlik = cz.yumusak(cz.ilerleme(t, t_kay - 0.5, 0.5))
+            bk = kx.kalkik(c, kam_, yol(kaynak), VURGU, max(0.55 * nabiz, hazirlik),
+                           0.24 * p_k, 3.0, iz_orani=p_k, alfa=1.0 if p_k > 0 else 0.0)
         else:
-            hr.yol_ciz(c, kam_, yol(kaynak), VURGU, 0.05, VURGU, 1.8, 0.35 + 0.5 * (1 - kay),
-                       kesikli=True)
-            y, (mlon, mlat) = gb(kaynak, kuzey_sabit).yol(*varis, kay, donus)
-            hr.parlama(c, kam_, y, VURGU, 0.22 * math.sin(math.pi * kay), 18)
-            hr.yol_ciz(c, kam_, y, VURGU, 0.3 + 0.5 * kay, VURGU, 3.0, 1.0)
-            kx, ky = kam_.ekran(*konum_kaynak)
-            hx, hy = kam_.ekran(mlon, mlat)
-            kx, ky = kx + (hx - kx) * kay, ky + (hy - ky) * kay
-        cz.etiket(c, ad_kaynak, kx, ky, 26, olcek=cz.geri_yay(cz.ilerleme(t, t_k + 0.3, 0.5)))
-        hx, hy = kam_.ekran(*konum_hedef)
-        cz.etiket(c, ad_hedef, hx, hy, 26, METIN, olcek=cz.geri_yay(cz.ilerleme(t, t_h + 0.3, 0.5)))
-        sx, sy = kam_.ekran(*sayi_konum)
-        o = cz.sayac(c, t, t_sayi, sayi, sx, sy, 180, onek)
+            kx.kalkik(c, kam_, yol(kaynak), VURGU, 0.0, 0.05, 1.8, alfa=0.45 + 0.4 * (1 - kay),
+                      kesikli=True)
+            kx.iz(c, kam_, gb_, varis_, kay, alfa=1 - cz.ilerleme(t, t_inis + 0.6, 0.8))
+            kx.yankilar(c, kam_, gb_, varis_, kay, donus)
+            y, _ = gb_.yol(varis_[0], varis_[1], kay, donus)
+            otur = cz.ilerleme(t, t_inis, 0.4)
+            ezil = 1 - 0.06 * math.sin(math.pi * otur)
+            bk = kx.kalkik(c, kam_, y, VURGU, 1 - cz.yumusak(otur), 0.3, 3.0, olcek=ezil)
+            if otur > 0:
+                kx.halka(c, bk.centerX(), bk.centerY(), cz.ilerleme(t, t_inis, 0.9),
+                         r1=max(bk.width(), bk.height()) * 0.9)
+        # --- N kopya
+        kx.kopya_dizisi(c, kam_, gb_, konumlar, anlar, t, VURGU, donus, dolgu_alfa=0.24)
+        # --- etiketler
+        sol = 1 - cz.yumusak(cz.ilerleme(t, anlar[1] if len(anlar) > 1 else t_inis + 1, 0.4))
+        _ust_etiket(c, bk, ad_kaynak, VURGU, cz.geri_yay(cz.ilerleme(t, t_k + 0.3, 0.5)) * sol)
+        if p_h > 0:
+            _ust_etiket(c, bh, ad_hedef, METIN, cz.geri_yay(cz.ilerleme(t, t_h + 0.3, 0.5)), alt=True)
+        sx, sy = W * (1 - 0.17), H * 0.46
+        o = kx.adimli_sayac(c, t, anlar, sx, sy, 170, onek)
         if o > 0:
-            cz.etiket(c, alt_yazi, sx, sy + 70, 26,
-                      olcek=cz.geri_yay(cz.ilerleme(t, t_sayi + 0.45, 0.5)))
+            cz.etiket(c, alt_yazi, sx, sy + 92, 26,
+                      olcek=cz.geri_yay(cz.ilerleme(t, anlar[-1] + 0.15, 0.5)))
     return ciz
 
 

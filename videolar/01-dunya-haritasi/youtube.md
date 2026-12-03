@@ -19,12 +19,12 @@ Bildiğin şeylerin bilmediğin hikâyeleri. Asıl hikâye ayrıntıda gizli.
 ⏱️ Bölümler
 0:00 Bu haritaya bakın
 0:38 Gözümüz nasıl kandırılıyor?
-1:44 Bir portakalı düzleştirmek
-2:39 Mercator'un dâhice çözümü
-4:09 Yanlış harita neden hâlâ her yerde?
-5:43 Peki Türkiye?
-6:15 Asıl ayrıntı
-7:11 Kapanış
+1:46 Bir portakalı düzleştirmek
+2:42 Mercator'un dâhice çözümü
+4:14 Yanlış harita neden hâlâ her yerde?
+5:49 Peki Türkiye?
+6:23 Asıl ayrıntı
+7:21 Kapanış
 
 📌 Videoda geçen birkaç ayrıntı
 • Afrika ≈ 14 Grönland · Brezilya ≈ 5 Alaska · Hindistan ≈ 3 (İsveç + Norveç + Finlandiya)
@@ -76,6 +76,6 @@ Merak ettiğiniz bir "Bu neden böyle?" sorusunu yazın: en çok beğenilen soru
 
 ## Notlar
 
-- Bölüm zamanları tam videoyla (7:52) kontrol edildi.
+- Bölüm zamanları tam videoyla (8:03) kontrol edildi.
 - Bitiş ekranı (son 15 sn): YouTube Studio'da "Bitiş ekranı" bölümünden iki video kutusu ve abone düğmesi ekleyin; videoda bunlar için boş yer bırakıldı.
 - Altyazı dosyasını (01-altyazi.srt) YouTube Studio'da "Altyazılar → Dosya yükle → Zamanlamalı" ile Türkçe olarak yükleyin.

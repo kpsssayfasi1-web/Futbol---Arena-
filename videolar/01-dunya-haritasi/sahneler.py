@@ -12,12 +12,16 @@ import skia
 from ayrinti import cizim as cz
 from ayrinti import cizimler as il
 from ayrinti import harita as hr
+from ayrinti import karsilastirma as kx
 from ayrinti.motor import Sahne
 from ayrinti.sesmiks import EfektIpucu, MuzikIpucu, Otomasyon
-from ayrinti.stil import (H, METIN, METIN_ACIK, VURGU, W, ZEMIN, font, tr_buyuk)
+from ayrinti.stil import (DENIZ, GOLGE, H, IKINCIL, METIN, METIN_ACIK, VURGU, W, ZEMIN, font, tr_buyuk)
 
 BASLANGIC = 0.8
-BOSLUK = {1: 2.4}
+# Bölüm başlıkları seslendirilmedi: her bölümden önce yalnızca müziğin çaldığı bir
+# sessizlik bırakılır, bölüm kartı bu arada okunur (konuşma hiç kesilmez/kaymaz).
+BOSLUK = {1: 4.0, 2: 2.2, 3: 2.2, 4: 2.2, 5: 2.2, 6: 2.2, 7: 2.2}
+KART_ONCE = 1.9   # kart, bölümün ilk sözünden bu kadar önce açılır (okuma süresi)
 SON_EKRAN = 15.0
 
 # ------------------------------------------------------------------ ortak harita
@@ -82,7 +86,11 @@ def s1_harita(c, t, s):
     t_af = s.z("Afrika kadar")
     t_kay = s.z("Oysa gerçekte") + 0.25
     t_14 = s.z("on dört kat")
-    KAY = 3.2
+    KAY = 2.4
+    t_inis = t_kay + KAY
+    afr_geom = hr.kita("Africa")
+    konumlar = kx.yerlesim(afr_geom, 14, ilk=(23.0, 2.0))
+    anlar = kx.kopya_anlari(t_inis, t_14 + 0.5, 14, 0.085)
     kam = hr.kamera_akisi([
         (0.0, GENEL),
         (t_gr - 0.4, GENEL.ara(GRONLAND, 0.06)),
@@ -90,48 +98,62 @@ def s1_harita(c, t, s):
         (t_af + 0.1, hr.Kamera(GRONLAND.cx + 0.03, GRONLAND.cy, GRONLAND.s * 1.03)),
         (t_af + 1.9, GENEL),
         (t_kay, hr.Kamera(GENEL.cx + 0.05, GENEL.cy, GENEL.s * 1.01)),
-        (t_kay + KAY, _kam(10, 4, 2.55)),
-        (t_14 + 0.2, _kam(8, 4, 2.6)),
-        (s.t1 + 1.0, _kam(4, 4, 2.8)),
-    ], t)
+    ], t, salinimli=False)
+    if t > t_kay:
+        son = kx.cerceve(_afrika_yolu().computeTightBounds(), pay=0.1, sol=0.3, ust=0.03, alt=0.03)
+        kam = kx.ucus(hr.Kamera(GENEL.cx + 0.05, GENEL.cy, GENEL.s * 1.01), son,
+                      cz.yumusak(cz.ilerleme(t, t_kay, KAY + 0.3)), 0.12)
+        kam = hr.Kamera(kam.cx, kam.cy, kam.s * (1 + 0.025 * cz.yumusak(
+            cz.ilerleme(t, t_inis + 0.3, max(1.0, s.t1 + 1.0 - t_inis)))))
+    kam = kx.el(kam, t, 0.8)
     c.saveLayerAlpha(None, int(255 * cz.yumusak(cz.ilerleme(t, 0.0, 0.7))))
     hr.harita_ciz(c, kam)
 
     afr = _afrika_yolu()
     grl = hr.ulke_yolu("GRL")
+    kx.spot(c, kam, [afr, grl], cz.yumusak(cz.ilerleme(t, t_gr - 0.3, 0.9)))
     p_af = cz.yumusak(cz.ilerleme(t, t_af, 1.4))
-    hr.yol_ciz(c, kam, afr, VURGU, 0.18 * p_af, VURGU, 3.0, 1.0, iz_orani=p_af)
+    kx.kalkik(c, kam, afr, IKINCIL, 0.0, 0.16 * p_af, 3.0, iz_orani=p_af,
+              alfa=1.0 if p_af > 0 else 0.0)
 
+    gb_ = _gb("GRL")
+    varis = konumlar[0]
     kay = cz.yumusak(cz.ilerleme(t, t_kay, KAY))
     p_gr = cz.yumusak(cz.ilerleme(t, t_gr, 1.2))
     if kay <= 0:
-        # kopmadan önce kısa bir "nefes": parlama
-        nefes = cz.ilerleme(t, t_kay - 0.6, 0.6)
-        if nefes > 0:
-            hr.parlama(c, kam, grl, VURGU, 0.35 * math.sin(math.pi * nefes), 24)
-        hr.yol_ciz(c, kam, grl, VURGU, 0.22 * p_gr, VURGU, 3.0, 1.0, iz_orani=p_gr)
-        gx, gy = kam.ekran(-41, 74.5)
+        nabiz = math.sin(math.pi * cz.ilerleme(t, t_gr + 0.2, 1.4))
+        hazirlik = cz.yumusak(cz.ilerleme(t, t_kay - 0.5, 0.5))
+        bg = kx.kalkik(c, kam, grl, VURGU, max(0.55 * nabiz, hazirlik), 0.22 * p_gr, 3.0,
+                       iz_orani=p_gr, alfa=1.0 if p_gr > 0 else 0.0)
     else:
-        hr.yol_ciz(c, kam, grl, VURGU, 0.06, VURGU, 1.8, 0.4 + 0.5 * (1 - kay), kesikli=True)
-        yol, (mlon, mlat) = _gb("GRL").yol(23.0, 2.0, kay)
-        hr.parlama(c, kam, yol, VURGU, 0.25 * math.sin(math.pi * kay), 20)
-        hr.yol_ciz(c, kam, yol, VURGU, 0.3 + 0.55 * kay, VURGU, 3.0, 1.0)
-        gx, gy = kam.ekran(mlon, mlat)
+        kx.kalkik(c, kam, grl, VURGU, 0.0, 0.05, 1.8, alfa=0.45 + 0.4 * (1 - kay), kesikli=True)
+        kx.iz(c, kam, gb_, varis, kay, alfa=1 - cz.ilerleme(t, t_inis + 0.4, 0.6))
+        kx.yankilar(c, kam, gb_, varis, kay)
+        yol, _ = gb_.yol(varis[0], varis[1], kay)
+        otur = cz.ilerleme(t, t_inis, 0.4)
+        bg = kx.kalkik(c, kam, yol, VURGU, 1 - cz.yumusak(otur), 0.3, 3.0,
+                       olcek=1 - 0.06 * math.sin(math.pi * otur))
+        if otur > 0:
+            kx.halka(c, bg.centerX(), bg.centerY(), cz.ilerleme(t, t_inis, 0.9),
+                     r1=max(bg.width(), bg.height()) * 1.2)
+    kx.kopya_dizisi(c, kam, gb_, konumlar, anlar, t, VURGU, dolgu_alfa=0.26)
     c.restore()
 
     # etiketler
-    a_gr = cz.geri_yay(cz.ilerleme(t, t_gr + 0.2, 0.5))
-    cz.etiket(c, "Grönland", gx, gy - 75, 28,
-              olcek=a_gr)
-    ax, ay = kam.ekran(22, 22)
-    cz.etiket(c, "Afrika", ax, ay, 28, olcek=cz.geri_yay(cz.ilerleme(t, t_af + 0.3, 0.5)))
+    sol = 1 - cz.yumusak(cz.ilerleme(t, anlar[1], 0.4))
+    a_gr = cz.geri_yay(cz.ilerleme(t, t_gr + 0.2, 0.5)) * sol
+    cz.etiket(c, "Grönland", bg.centerX(), max(60.0, bg.top() - 30), 28, olcek=a_gr)
+    ba = kx.ekran_yolu(afr, kam).computeTightBounds()
+    ax, ay = ba.centerX() + ba.width() * 0.12, min(H - 50.0, ba.bottom() + 36)
+    cz.etiket(c, "Afrika", ax, ay, 28, IKINCIL,
+              olcek=cz.geri_yay(cz.ilerleme(t, t_af + 0.3, 0.5)) * sol)
 
-    # 14×
-    x14, y14 = kam.ekran(-24, 9)
-    o = _sayac(c, t, t_14, 14, x14, y14, 230)
+    # 14× — Grönland kopyalarıyla birlikte bir bir sayar
+    x14, y14 = W * 0.17, H * 0.5
+    o = kx.adimli_sayac(c, t, anlar, x14, y14, 230)
     if o > 0:
         cz.etiket(c, "Afrika = 14 × Grönland", x14, y14 + 80, 26,
-                  olcek=cz.geri_yay(cz.ilerleme(t, t_14 + 0.5, 0.5)))
+                  olcek=cz.geri_yay(cz.ilerleme(t, anlar[-1] + 0.15, 0.5)))
 
 
 def s1_cizimler(c, t, s):
@@ -280,10 +302,10 @@ KART = {2: "Gözümüz Nasıl Kandırılıyor?", 3: "Bir Portakalı Düzleştirm
 # (no, çapa metni, çizim, öne alma, geçiş, logo)
 PLAN = [
     ("2.2", "Haritada Alaska'ya bakın.", b2.s2_alaska, 0.4, 0.6, 1.0),
-    ("2.3", "İskandinavya'ya bakın.", b2.s2_iskandinavya, 0.4, 0.6, 1.0),
-    ("2.4", "Şimdi Grönland'ı", b2.s2_cin, 0.3, 0.6, 1.0),
-    ("2.5", "Rusya mı?", b2.s2_rusya, 0.4, 0.6, 1.0),
-    ("2.6", "Ve işin en çarpıcı", b2.s2_antarktika, 0.3, 0.6, 1.0),
+    ("2.3", "İskandinavya'ya bakın.", b2.s2_iskandinavya, 0.1, 0.6, 1.0),
+    ("2.4", "Şimdi Grönland'ı", b2.s2_cin, 0.1, 0.6, 1.0),
+    ("2.5", "Rusya mı?", b2.s2_rusya, 0.1, 0.6, 1.0),
+    ("2.6", "Ve işin en çarpıcı", b2.s2_antarktika, 0.1, 0.6, 1.0),
     ("2.7", "Fark ettiniz mi?", b2.s2_ekvator, 0.3, 0.6, 1.0),
     ("2.8", "Bu bir hata değil.", b2.s2_hata, 0.35, 0.4, 1.0),
     ("3.1", "basit bir soru", b2.s3_kure_kagit, 0.2, 0.5, 1.0),
@@ -333,8 +355,8 @@ def sahneler(v):
         Sahne("1.6", "Ayrıntı'ya hoş geldiniz.", s1_logo, gecis=0.7, once=0.45, logo=0.0, bolum=1),
     ]
     for b in v.bolumler[1:]:
-        L.append(Sahne(f"{b.no}.0", v.bolum_bas(b.no) - 0.3, kart(KART[b.no], b.no), gecis=0.5,
-                       bolum=b.no))
+        L.append(Sahne(f"{b.no}.0", v.bolum_bas(b.no) - KART_ONCE, kart(KART[b.no], b.no),
+                       gecis=0.5, bolum=b.no))
     for no, capa, ciz, once, gecis, logo in PLAN:
         L.append(Sahne(no, capa, ciz, gecis=gecis, once=once, logo=logo, bolum=int(no[0])))
     L.append(Sahne("8.4", v.ses_sonu - 0.2, b5.bitis_ekrani, gecis=0.8, logo=0.0, bolum=8))
@@ -351,14 +373,14 @@ def ses_plani(v):
     muzik = [
         MuzikIpucu(0.0, "tema", tema_bas=96.0, giris=3.0),
         MuzikIpucu(t_logo, "acilis"),
-        MuzikIpucu(v.bolum_bas(2) - 0.4, "tema", giris=2.5),
+        MuzikIpucu(v.bolum_bas(2) - KART_ONCE - 0.3, "tema", giris=2.5),
         MuzikIpucu(v.ses_sonu - 3.0, "kapanis"),
     ]
     oto = [
         Otomasyon(0, -7),                                                   # kanca: çok kısık yatak
         Otomasyon(t_logo - 0.4, 0, 0.4),
         Otomasyon(v.zt("Ayrıntı'ya hoş geldiniz", son=True), 9, 0.8),
-        Otomasyon(v.bolum_bas(2) - 0.6, 0, 1.2),
+        Otomasyon(v.bolum_bas(2) - KART_ONCE - 0.5, 0, 1.2),
         Otomasyon(z("Bu bir hata değil.", 2) - 0.15, -30, 0.25),             # 2.8 müzik bir an kesilir
         Otomasyon(v.bolum_bas(3) - 0.4, 0, 1.5),
         Otomasyon(z("Yani kusursuz", 3) - 0.2, -5, 1.0),                    # 3.6 müzik alçalır
@@ -389,7 +411,7 @@ def ses_plani(v):
         EfektIpucu(z1("Ayrıntı'ya hoş") - 1.0, "gecis", -9),
     ]
     for b in v.bolumler[1:]:
-        ef.append(EfektIpucu(v.bolum_bas(b.no) - 0.45, "sayfa", -6))
+        ef.append(EfektIpucu(v.bolum_bas(b.no) - KART_ONCE - 0.1, "sayfa", -6))
     for no, capa, *_ in PLAN:
         if no in ("2.8", "3.6", "5.8"):
             continue
@@ -459,68 +481,143 @@ def ses_plani(v):
     return muzik, oto, ef
 
 
+def _yerlestir(yol: skia.Path, s: float, x: float, y: float) -> tuple[skia.Path, skia.Matrix]:
+    """Mercator yolunu s ölçeğinde, sınır merkezi (x, y) olacak şekilde ekrana koyar."""
+    b = yol.computeTightBounds()
+    m = skia.Matrix()
+    m.setTranslate(x - b.centerX() * s, y - b.centerY() * s)
+    m.preScale(s, s)
+    e = skia.Path(yol)
+    e.transform(m)
+    return e, m
+
+
+def _parilti(c: skia.Canvas, x: float, y: float, r: float, hex_: str, alfa: float) -> None:
+    p = skia.Paint(AntiAlias=True)
+    p.setShader(skia.GradientShader.MakeRadial(
+        (x, y), r, [cz.renk(hex_, alfa), cz.renk(hex_, 0.0)], [0.0, 1.0]))
+    c.drawCircle(x, y, r, p)
+
+
+def _kapak_basligi(c: skia.Canvas, x: float, y_ust: float, genislik: float) -> None:
+    """Üç satır, hepsi aynı genişliğe yaslanmış: HARİTA / eğik mercan kutuda YALAN / SÖYLÜYOR."""
+    def boyut(metin: str, gen: float) -> skia.Font:
+        f = font("baslik_kalin", 100)
+        return font("baslik_kalin", 100 * gen / cz.yazi_genisligi(metin, f))
+    f1, f2, f3 = boyut("HARİTA", genislik), boyut("YALAN", genislik - 60), boyut("SÖYLÜYOR", genislik)
+    y = y_ust + f1.getSize() * 0.74
+    cz.yazi(c, "HARİTA", x, y, f1, ZEMIN, hiza="sol")
+    b2 = f2.getSize()
+    y += 26 + b2 * 0.86
+    c.save()
+    c.rotate(-4, x + genislik / 2, y - b2 * 0.36)
+    r = skia.Rect(x, y - b2 * 0.84, x + genislik, y + b2 * 0.16)
+    golge = cz.boya(GOLGE, 0.35)
+    golge.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14))
+    c.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(10, 14), 20, 20), golge)
+    c.drawRRect(skia.RRect.MakeRectXY(r, 20, 20), cz.boya(VURGU))
+    cz.yazi(c, "YALAN", x + 30, y - b2 * 0.07, f2, ETIKET_YAZI, hiza="sol")
+    c.restore()
+    y += 40 + f3.getSize() * 0.74
+    cz.yazi(c, "SÖYLÜYOR", x, y, f3, ZEMIN, hiza="sol")
+
+
 def kapak(yol: str) -> None:
-    """1280×720 kapak: solda haritadaki dev Grönland, sağda gerçek boyu, ortada ok;
-    üstte 'HARİTA YALAN SÖYLÜYOR'. Tasarım 1920×1080 ölçüsünde çizilip küçültülür."""
+    """1280×720 kapak (1920×1080'de çizilip küçültülür). Koyu zeminde haritadaki dev
+    Grönland haritadan kalkar, kesikli bir yay boyunca küçülerek Afrika'ya uçar; Afrika'nın
+    içi gerçek boy Grönland'larla döşeli. Sağda üç satırlık 'HARİTA YALAN SÖYLÜYOR'."""
     import numpy as np
-    from b2_4 import _yol_sigdir
     from b_ortak import gb
     KW, KH = 1280, 720
     dizi = np.zeros((KH, KW, 4), np.uint8)
     yuzey = skia.Surface(dizi)
     c = yuzey.getCanvas()
     c.scale(KW / W, KH / H)
-    cz.zemin(c)
-    # soluk harita dokusu
-    c.saveLayerAlpha(None, 70)
-    hr.harita_ciz(c, _kam(-30, 50, 1.6), kiyi=False)
+    # koyu zemin + çok soluk dünya haritası dokusu
+    c.drawRect(skia.Rect(0, 0, W, H), cz.boya(METIN))
+    c.saveLayerAlpha(None, 46)
+    hr.harita_ciz(c, _kam(-10, 30, 1.25), kara_renk=IKINCIL, deniz_renk=METIN, kiyi=False)
     c.restore()
-    S = 520.0
-    buyuk = _yol_sigdir(c, hr.ulke_yolu("GRL"), 520, 640, S)
-    p = skia.Paint(AntiAlias=True, Color=cz.renk(VURGU, 0.25))
-    c.drawPath(buyuk, p)
-    c.drawPath(buyuk, cz.boya(VURGU, 1, 7))
-    y, _ = gb("GRL").yol(-41, 2, 1.0)
-    kucuk = _yol_sigdir(c, y, 1500, 700, S)
-    c.drawPath(kucuk, cz.boya(IKINCIL, 0.35))
-    c.drawPath(kucuk, cz.boya(IKINCIL, 1, 7))
-    # ok
-    ok = cz.boya(VURGU, 1, 26)
-    c.drawLine(930, 700, 1240, 700, ok)
-    uc = skia.Path()
-    uc.moveTo(1300, 700)
-    uc.lineTo(1215, 645)
-    uc.lineTo(1215, 755)
-    uc.close()
-    c.drawPath(uc, cz.boya(VURGU))
-    cz.etiket(c, "Haritada", 520, 1010, 44, METIN)
-    cz.etiket(c, "Gerçekte", 1500, 1010, 44, IKINCIL)
-    # başlık
-    kel = ["HARİTA", "YALAN", "SÖYLÜYOR"]
-    boy = 150.0
-    f = font("baslik_kalin", boy)
-    toplam = sum(cz.yazi_genisligi(k, f) for k in kel) + f.measureText(" ") * 2 + 36
-    if toplam > W - 120:  # başlık kenarlardan taşmasın
-        boy *= (W - 120) / toplam
-        f = font("baslik_kalin", boy)
-    gen = [cz.yazi_genisligi(k, f) for k in kel]
-    bos = f.measureText(" ")
-    x = W / 2 - (sum(gen) + bos * 2) / 2
-    y0 = 200
-    for k, g in zip(kel, gen):
-        if k == "YALAN":
-            r = skia.Rect(x - 18, y0 - boy * 0.83, x + g + 18, y0 + boy * 0.19)
-            c.drawRRect(skia.RRect.MakeRectXY(r, 18, 18), cz.boya(VURGU))
-            cz.yazi(c, k, x, y0, f, ETIKET_YAZI, hiza="sol")
-        else:
-            cz.yazi(c, k, x, y0, f, hiza="sol", p=cz.boya(ZEMIN, 1, 18))
-            cz.yazi(c, k, x, y0, f, METIN, hiza="sol")
-        x += g + bos
-    cz.logo(c, W - 110, H - 110, 150, 0.85)
+
+    S = 370.0
+    G, _ = _yerlestir(hr.ulke_yolu("GRL"), S, 250, 340)
+    A, m_af = _yerlestir(hr.geom_yolu(hr.kita("Africa")), S, 700, 735)
+    g0, a0 = G.computeTightBounds(), A.computeTightBounds()
+    gb_ = gb("GRL")
+    kopyalar = []
+    for lon, lat in kx.yerlesim(hr.kita("Africa"), 14, ilk=(23, 2)):
+        k = skia.Path(kx.tasinmis(gb_, lon, lat))
+        k.transform(m_af)
+        kopyalar.append(k)
+    k0 = kopyalar[0].computeTightBounds()
+    oran = k0.height() / g0.height()
+    _parilti(c, g0.centerX(), g0.centerY(), 480, VURGU, 0.30)
+    _parilti(c, a0.centerX(), a0.centerY(), 470, DENIZ, 0.14)
+
+    # Afrika: açık turkuaz; içi gerçek boy Grönland'larla döşeli (Afrika'ya kırpılmış)
+    kx.sekil(c, A, DENIZ, kalkis=0.6, dolgu_alfa=0.95, kontur_px=0)
+    c.save()
+    c.clipPath(A, skia.ClipOp.kIntersect, True)
+    for i, k in enumerate(kopyalar):
+        c.drawPath(k, cz.boya(VURGU, 0.62 if i % 2 else 0.8))
+        c.drawPath(k, cz.boya(ZEMIN, 0.9, 2.2))
+    c.restore()
+    c.drawPath(A, cz.boya(ZEMIN, 0.95, 5))
+
+    # uçuş yayı: Grönland'dan Afrika'daki ilk kopyaya; yol boyunca küçülen hayaletler
+    p0 = (g0.right() - 70, g0.centerY() - 40)
+    p2 = (k0.centerX(), k0.centerY())
+    p1 = (p2[0] + 330, g0.top() - 40)
+    yay = skia.Path()
+    yay.moveTo(*p0)
+    yay.quadTo(*p1, *p2)
+    py = cz.boya(ZEMIN, 0.9, 7)
+    py.setStrokeCap(skia.Paint.kRound_Cap)
+    py.setPathEffect(skia.DashPathEffect.Make([1.0, 20.0], 0))
+    c.drawPath(yay, py)
+    for i, u in enumerate((0.22, 0.45, 0.66)):
+        bx = (1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0]
+        by = (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]
+        o = 1 + (oran - 1) * (0.45 + 0.55 * u)
+        h = skia.Path(G)
+        m = skia.Matrix()
+        m.setTranslate(bx, by)
+        m.preScale(o, o)
+        m.preTranslate(-g0.centerX(), -g0.centerY())
+        h.transform(m)
+        c.drawPath(h, cz.boya(VURGU, 0.16 + 0.1 * i))
+        ph = cz.boya(VURGU, 0.55 + 0.2 * i, 3.5)
+        ph.setPathEffect(skia.DashPathEffect.Make([12.0, 9.0], 0))
+        c.drawPath(h, ph)
+
+    # dev (Mercator) Grönland: haritadan kalkmış, parlak mercan
+    golge = skia.Path(G)
+    golge.offset(20, 28)
+    pg = cz.boya(GOLGE, 0.35)
+    pg.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))
+    c.drawPath(golge, pg)
+    c.drawPath(G, cz.boya(VURGU))
+    pk = cz.boya(ZEMIN, 0.95, 6)
+    pk.setStrokeJoin(skia.Paint.kRound_Join)
+    c.drawPath(G, pk)
+
+    cz.etiket(c, "HARİTADA", g0.left() + 150, g0.bottom() + 50, 40, ZEMIN, METIN)
+    cz.etiket(c, "GERÇEKTE", a0.left() + 30, a0.bottom() - 70, 40, VURGU, hiza="sag")
+    # "14×" rozeti
+    rx, ry = a0.right() + 10, a0.top() + 330
+    c.save()
+    c.rotate(8, rx, ry)
+    c.drawCircle(rx, ry, 96, cz.boya(ZEMIN))
+    c.drawCircle(rx, ry, 96, cz.boya(VURGU, 1, 9))
+    cz.yazi(c, "14×", rx - 4, ry + 30, font("baslik_kalin", 86), VURGU)
+    c.restore()
+
+    _kapak_basligi(c, 1100, 270, 760)
+    cz.logo(c, W - 105, H - 100, 130, 0.9, ZEMIN)
     yuzey.flushAndSubmit()
     yuzey.makeImageSnapshot().save(yol)
 
 
-from ayrinti.stil import ETIKET_YAZI, IKINCIL  # noqa: E402
+from ayrinti.stil import ETIKET_YAZI  # noqa: E402
 
 _ = (tr_buyuk,)

@@ -207,6 +207,12 @@ def bolum_karti(c: skia.Canvas, ad: str, t: float, no: int | None = None) -> Non
     """Modern bölüm kartı: küçük 'BÖLÜM N' etiketi, iri başlık kelime kelime yükselir,
     altında vurgu çubuğu süpürülür."""
     zemin(c)
+    # okunurken de durağan kalmasın: başlık çok yavaş yaklaşır ve hafifçe sağa süzülür
+    itme = yumusak_cikis(ilerleme(t, 0.0, 4.0))
+    c.save()
+    c.translate(180, H / 2)
+    c.scale(1 + 0.035 * itme, 1 + 0.035 * itme)
+    c.translate(-180 + 14 * itme, -H / 2)
     f = font("baslik_kalin", 104)
     kelimeler = tr_buyuk(ad).split()
     satirlar = satirla(kelimeler, f, W - 360)
@@ -227,6 +233,7 @@ def bolum_karti(c: skia.Canvas, ad: str, t: float, no: int | None = None) -> Non
     cubuk = yumusak(ilerleme(t, 0.35, 0.9))
     yb = y0 + (len(satirlar) - 1) * sat_h + 46
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, yb, x0 + 260 * cubuk, yb + 10), 5, 5), boya(VURGU))
+    c.restore()
 
 
 def satirla(kelimeler: list[str], f: skia.Font, genislik: float) -> list[list[str]]:

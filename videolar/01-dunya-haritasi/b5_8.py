@@ -13,6 +13,7 @@ from shapely.ops import unary_union
 from ayrinti import cizim as cz
 from ayrinti import cizimler as il
 from ayrinti import harita as hr
+from ayrinti import karsilastirma as kx
 from ayrinti import nesneler as nz
 from ayrinti import projeksiyon as pj
 from ayrinti.stil import (ISIK, CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, YUZEY,
@@ -284,54 +285,84 @@ AVRUPA = hr.Kamera.kutu(-26, 32, 52, 72, pay=0.04)
 TUR_ALMANYA = hr.Kamera.kutu(-2, 32.5, 47, 58.5, pay=0.04)
 
 
-def _tur_gercek() -> skia.Path:
-    """Türkiye'nin 'gerçek boyu' (ekvator ölçeğinde), kendi yerine oturtulmuş."""
-    y, (mlon, mlat) = gb("TUR").yol(35.2, 0.0, 1.0)
+def _tur_sonmus(d: float) -> skia.Path:
+    """Türkiye'nin 'sönen' hâli: d=0 Mercator'daki şekli, d=1 gerçek boyu (ekvator ölçeği);
+    şekil küre üzerinde ekvatora indirilip yeniden çizilir, sonra kendi yerine oturtulur."""
+    g = gb("TUR")
+    lon0, lat0 = g.merkez
+    y, _ = g.yol(lon0, lat0 + (0.0 - lat0) * d, 1.0)
     b = hr.ulke_yolu("TUR").computeTightBounds()
-    g = y.computeTightBounds()
+    gb_ = y.computeTightBounds()
     out = skia.Path(y)
-    out.offset(b.centerX() - g.centerX(), b.centerY() - g.centerY())
+    out.offset(b.centerX() - gb_.centerX(), b.centerY() - gb_.centerY())
     return out
 
 
 def s6_turkiye(c, t, s):
-    """6.1 + 6.2: harita Türkiye'ye yakınlaşır; Mercator hâli ile gerçek boyu üst üste; %65."""
+    """6.1 + 6.2: harita Türkiye'ye uçar, Türkiye kâğıttan kalkar; 'gerçek alanından' sözüyle
+    bir balon gibi söner ve gerçek boyuna iner (Mercator hâli kesikli iz olarak kalır); %65."""
     cz.zemin(c)
     t_uz = s.z("Türkiye ekvatordan")
-    kam_ = hr.kamera_akisi([(s.t0, kam(20, 20, 1.0)), (s.t0 + 2.2, TUR_YAKIN),
-                            (s.t1 + 0.6, ic_ice(TUR_YAKIN, 1.05))], t)
+    t_def = s.z("gerçek alanından") - 0.2
+    kam_ = kx.akis([(s.t0, kam(20, 20, 1.0)), (s.t0 + 2.2, TUR_YAKIN),
+                    (s.t1 + 0.6, ic_ice(TUR_YAKIN, 1.05))], t)
+    kam_ = kx.el(kam_, t)
     hr.harita_ciz(c, kam_)
+    kx.spot(c, kam_, [hr.ulke_yolu("TUR")], cz.yumusak(cz.ilerleme(t, s.t0 + 0.8, 1.0)))
     p = cz.yumusak(cz.ilerleme(t, s.t0 + 1.2, 1.2))
-    hr.parlama(c, kam_, hr.ulke_yolu("TUR"), VURGU, 0.25 * p, 24)
-    vurgulu_ulke(c, kam_, hr.ulke_yolu("TUR"), p, 0.28)
-    g = cz.yumusak(cz.ilerleme(t, s.z("gerçek alanından") - 0.2, 1.6))
-    if g > 0:
-        hr.yol_ciz(c, kam_, _tur_gercek(), IKINCIL, 0.3 * g, IKINCIL, 3.2, 1.0, iz_orani=g)
+    d = cz.yumusak(cz.ilerleme(t, t_def, 1.8))
+    if d <= 0:
+        nabiz = math.sin(math.pi * cz.ilerleme(t, t_uz - 0.2, 1.6))
+        hazirlik = cz.yumusak(cz.ilerleme(t, t_def - 0.5, 0.5))
+        hr.parlama(c, kam_, hr.ulke_yolu("TUR"), VURGU, 0.22 * p, 24)
+        kx.kalkik(c, kam_, hr.ulke_yolu("TUR"), VURGU, max(0.6 * nabiz, hazirlik), 0.28 * p, 3.0,
+                  iz_orani=p, alfa=1.0 if p > 0 else 0.0)
+    else:
+        kx.kalkik(c, kam_, hr.ulke_yolu("TUR"), VURGU, 0.0, 0.08 * (1 - d) + 0.04, 2.2,
+                  alfa=0.5 + 0.5 * (1 - d), kesikli=True)
+        otur = cz.ilerleme(t, t_def + 1.8, 0.4)
+        renk_ = VURGU if d < 0.5 else IKINCIL
+        b = kx.kalkik(c, kam_, _tur_sonmus(d), renk_, 1 - cz.yumusak(otur), 0.3, 3.2,
+                      olcek=1 - 0.05 * math.sin(math.pi * otur))
+        if otur > 0:
+            kx.halka(c, b.centerX(), b.centerY(), cz.ilerleme(t, t_def + 1.8, 0.9),
+                     r0=40, r1=b.width() * 0.45, renk_=IKINCIL)
     x, y = kam_.ekran(35.2, 46.5)
     y = max(y, 70.0)
     cz.etiket(c, "Mercator'da Türkiye", x, y, 26, olcek=cz.geri_yay(cz.ilerleme(t, t_uz, 0.5)))
     x2, y2 = kam_.ekran(35.2, 38.7)
-    cz.etiket(c, "Gerçek boyu", x2, y2, 24, IKINCIL, olcek=cz.geri_yay(cz.ilerleme(t, s.z("gerçek alanından") + 1.0, 0.5)))
+    cz.etiket(c, "Gerçek boyu", x2, y2, 24, IKINCIL,
+              olcek=cz.geri_yay(cz.ilerleme(t, t_def + 1.6, 0.5)))
     sx, sy = kam_.ekran(35.2, 33.2)
     o = cz.sayac(c, t, s.z("yüzde altmış beş"), 65, sx, sy, 150, onek="%", ek="", sure=1.0)
     if o > 0:
-        cz.etiket(c, "Daha büyük görünüyor", sx, sy + 60, 24, olcek=cz.geri_yay(cz.ilerleme(t, s.z("daha büyük görünüyor"), 0.5)))
+        cz.etiket(c, "Daha büyük görünüyor", sx, sy + 60, 24,
+                  olcek=cz.geri_yay(cz.ilerleme(t, s.z("daha büyük görünüyor"), 0.5)))
 
 
 KUZEY = ("NOR", "SWE", "FIN", "ISL", "GBR", "IRL", "DNK", "EST", "LVA", "LTU", "NLD", "DEU", "POL", "BLR")
 
 
 def s6_avrupa(c, t, s):
-    """6.3: Türkiye ile kuzey Avrupa aynı karede; kuzeydekiler şişkin."""
+    """6.3: Türkiye ile kuzey Avrupa aynı karede; kuzeydeki ülkeler sırayla 'şişerek'
+    (küçükten yaylanarak büyür) belirir, kuzeye gittikçe renkleri koyulaşır."""
     cz.zemin(c)
-    kam_ = hr.kamera_akisi([(s.t0 - 0.6, TUR_YAKIN), (s.t0 + 1.6, AVRUPA), (s.t1 + 0.6, ic_ice(AVRUPA, 1.04))], t)
+    kam_ = kx.akis([(s.t0 - 0.6, TUR_YAKIN), (s.t0 + 1.6, AVRUPA), (s.t1 + 0.6, ic_ice(AVRUPA, 1.04))], t)
+    kam_ = kx.el(kam_, t)
     hr.harita_ciz(c, kam_)
-    vurgulu_ulke(c, kam_, hr.ulke_yolu("TUR"), 1.0, 0.28)
-    for k, kod in enumerate(KUZEY):
+    yollar = [hr.ulke_yolu(k) for k in KUZEY]
+    kx.spot(c, kam_, [hr.ulke_yolu("TUR")] + yollar, cz.yumusak(cz.ilerleme(t, s.t0 + 0.6, 0.9)))
+    kx.kalkik(c, kam_, hr.ulke_yolu("TUR"), VURGU, 0.0, 0.28, 3.0)
+    sirali = sorted(zip(KUZEY, yollar), key=lambda k: geom(k[0]).centroid.y)
+    for k, (kod, y) in enumerate(sirali):
         lat = geom(kod).centroid.y
-        p = cz.yumusak(cz.ilerleme(t, s.t0 + 1.0 + 0.08 * k, 0.8))
+        p = cz.ilerleme(t, s.t0 + 1.0 + 0.09 * k, 0.7)
+        if p <= 0:
+            continue
         sis = (1 / math.cos(math.radians(lat))) ** 2
-        hr.yol_ciz(c, kam_, hr.ulke_yolu(kod), IKINCIL, min(0.75, 0.1 * sis) * p, IKINCIL, 1.4, 0.8 * p)
+        o = cz.geri_yay(p)
+        kx.kalkik(c, kam_, y, IKINCIL, 0.5 * (1 - cz.yumusak(p)), min(0.6, 0.09 * sis), 1.4,
+                  olcek=0.45 + 0.55 * o)
     x, y = kam_.ekran(16, 66)
     cz.etiket(c, "Çok daha fazla şişkin", x, y, 26, IKINCIL,
               olcek=cz.geri_yay(cz.ilerleme(t, s.z("çok daha fazla şiştiği"), 0.5)))
@@ -343,34 +374,61 @@ def s6_avrupa(c, t, s):
 
 ALMANYA_HEDEF = [(30.6, 39.4), (38.9, 38.8)]
 BK_HEDEF = [(29.1, 39.3), (34.6, 39.2), (40.4, 38.9)]
+UCUS = 1.3
+
+
+def _sigan_kopyalar(c, kam_, t, kod, hedefler, t0, aralik, renk_, donus, alfa):
+    """Ülke kopyaları gerçek yerlerinden kalkıp Türkiye'nin içine uçar; iner, halka yayılır.
+    Her inişin anını döner (sayaç için)."""
+    anlar = []
+    for k, (lon, lat) in enumerate(hedefler):
+        tb = t0 + aralik * k
+        anlar.append(tb + UCUS)
+        x = cz.yumusak(cz.ilerleme(t, tb, UCUS))
+        if x <= 0 or alfa <= 0:
+            continue
+        g = gb(kod)
+        kx.iz(c, kam_, g, (lon, lat), x, renk_, alfa * (1 - cz.ilerleme(t, tb + UCUS, 0.6)))
+        kx.yankilar(c, kam_, g, (lon, lat), x, donus, renk_, 0.1, 2)
+        y, _ = g.yol(lon, lat, x, donus)
+        otur = cz.ilerleme(t, tb + UCUS, 0.35)
+        b = kx.kalkik(c, kam_, y, renk_, (1 - cz.yumusak(otur)) * min(1.0, x * 4), 0.45, 2.4,
+                      alfa=alfa, olcek=1 - 0.07 * math.sin(math.pi * otur))
+        if otur > 0:
+            kx.halka(c, b.centerX(), b.centerY(), cz.ilerleme(t, tb + UCUS, 0.7), 10, 120, renk_)
+    return anlar
 
 
 def s6_sigdir(c, t, s):
-    """6.4 + 6.5: Almanya iki kez, Birleşik Krallık üç kez Türkiye'nin içine sığar;
-    sonra kamera tüm dünyaya geri çekilir."""
+    """6.4 + 6.5: Almanya iki kez, Birleşik Krallık üç kez kendi yerinden kalkıp Türkiye'nin
+    içine uçar; sayaç inişlerle birlikte artar; sonra kamera tüm dünyaya geri çekilir."""
     cz.zemin(c)
     t_de, t_uk = s.z("Almanya'nın iki katından"), s.z("Birleşik Krallık'ın ise")
     t_geri = s.z("Haritaya bir de bu gözle")
-    kam_ = hr.kamera_akisi([(s.t0 - 0.6, AVRUPA), (s.t0 + 0.8, TUR_ALMANYA),
-                            (t_geri, ic_ice(TUR_ALMANYA, 1.04)), (t_geri + 3.2, kam(15, 25, 1.02))], t)
+    kam_ = kx.akis([(s.t0 - 0.6, AVRUPA), (s.t0 + 0.8, TUR_ALMANYA),
+                    (t_geri, ic_ice(TUR_ALMANYA, 1.04)), (t_geri + 3.2, kam(15, 25, 1.02))], t)
+    kam_ = kx.el(kam_, t)
     hr.harita_ciz(c, kam_)
-    vurgulu_ulke(c, kam_, hr.ulke_yolu("TUR"), 1.0, 0.25)
-    de_sol = 1 - cz.yumusak(cz.ilerleme(t, t_uk - 0.3, 0.6))
-    for k, (lon, lat) in enumerate(ALMANYA_HEDEF):
-        x = cz.yumusak(cz.ilerleme(t, t_de + 0.1 + 0.55 * k, 1.0))
-        if x > 0 and de_sol > 0:
-            y, _ = gb("DEU").yol(lon, lat, x)
-            hr.yol_ciz(c, kam_, y, IKINCIL, 0.45 * de_sol, CIZGI, 2.2, de_sol)
     gs = 1 - cz.yumusak(cz.ilerleme(t, t_geri + 0.5, 0.8))
-    for k, (lon, lat) in enumerate(BK_HEDEF):
-        x = cz.yumusak(cz.ilerleme(t, t_uk + 0.25 + 0.45 * k, 1.0))
-        if x > 0 and gs > 0:
-            y, _ = gb("GBR").yol(lon, lat, x, -90)
-            hr.yol_ciz(c, kam_, y, nz.PORTAKAL, 0.5 * gs, CIZGI, 2.2, gs)
+    kx.spot(c, kam_, [hr.ulke_yolu("TUR"), hr.ulke_yolu("DEU"), hr.ulke_yolu("GBR")],
+            cz.yumusak(cz.ilerleme(t, s.t0 + 0.2, 0.9)) * gs)
+    kx.kalkik(c, kam_, hr.ulke_yolu("TUR"), VURGU, 0.0, 0.22, 3.0)
+    de_sol = 1 - cz.yumusak(cz.ilerleme(t, t_uk - 0.3, 0.6))
+    # kaynak ülkeler: anıldıklarında konturları çizilir, kopyalar onlardan kalkar
+    p_de = cz.yumusak(cz.ilerleme(t, t_de - 0.6, 0.6)) * de_sol
+    kx.kalkik(c, kam_, hr.ulke_yolu("DEU"), IKINCIL, 0.0, 0.12 * p_de, 2.2, alfa=p_de, kesikli=True)
+    p_uk = cz.yumusak(cz.ilerleme(t, t_uk - 0.5, 0.6)) * gs
+    kx.kalkik(c, kam_, hr.ulke_yolu("GBR"), nz.PORTAKAL_KOYU, 0.0, 0.12 * p_uk, 2.2, alfa=p_uk,
+              kesikli=True)
+    a_de = _sigan_kopyalar(c, kam_, t, "DEU", ALMANYA_HEDEF, t_de - 0.2, 0.55, IKINCIL, 0.0, de_sol)
+    a_uk = _sigan_kopyalar(c, kam_, t, "GBR", BK_HEDEF, t_uk + 0.0, 0.45, nz.PORTAKAL, -90, gs)
+    sx, sy = 1560, 300
+    kx.adimli_sayac(c, t, a_de, sx, sy, 150, alfa=de_sol)
+    kx.adimli_sayac(c, t, a_uk, sx, sy, 150, renk_=nz.PORTAKAL_KOYU, alfa=gs)
     cz.etiket(c, "Türkiye > 2 Almanya", 960, 110, 30,
-              olcek=cz.geri_yay(cz.ilerleme(t, t_de + 0.8, 0.5)) * de_sol)
+              olcek=cz.geri_yay(cz.ilerleme(t, a_de[-1], 0.5)) * de_sol)
     cz.etiket(c, "Türkiye > 3 Birleşik Krallık", 960, 110, 30,
-              olcek=cz.geri_yay(cz.ilerleme(t, t_uk + 1.0, 0.5)) * gs)
+              olcek=cz.geri_yay(cz.ilerleme(t, a_uk[-1], 0.5)) * gs)
     q = cz.geri_yay(cz.ilerleme(t, s.z("her şey biraz farklı"), 0.5))
     cz.etiket(c, "Her şey biraz farklı", 960, 1000, 30, METIN, olcek=q)
 
@@ -566,8 +624,13 @@ def s8_gronland(c, t, s):
                             (s.z("Eğer bu hikâye") + 2.0, GR_GENIS), (s.t1 + 0.6, ic_ice(GR_GENIS, 1.04))], t)
     hr.harita_ciz(c, kam_)
     p = cz.yumusak(cz.ilerleme(t, s.t0 + 0.3, 1.0))
-    vurgulu_ulke(c, kam_, hr.ulke_yolu("GRL"), p, 0.18)
+    kx.spot(c, kam_, [hr.ulke_yolu("GRL")], p)
+    # Grönland nefes alır gibi kalkıp iner; gülümseme anında bir kez sıçrar
+    nefes = 0.35 + 0.25 * math.sin(2 * math.pi * 0.25 * (t - s.t0))
     t_g = s.z("gülümseyin")
+    sicra = math.sin(math.pi * cz.ilerleme(t, t_g, 0.7))
+    kx.kalkik(c, kam_, hr.ulke_yolu("GRL"), VURGU, max(nefes * p, sicra), 0.2 * p, 3.0, iz_orani=p,
+              alfa=1.0 if p > 0 else 0.0, olcek=1 + 0.03 * sicra)
     a = cz.geri_yay(cz.ilerleme(t, t_g - 0.3, 0.6))
     if a > 0:
         x, y = kam_.ekran(-14, 81)

@@ -385,6 +385,17 @@ class GercekBoy:
         self.merkez = merkez or esit_alan_merkezi(geom)
         self.c = _xyz(*self.merkez)
 
+    def merkez_konumu(self, hedef_lon: float, hedef_lat: float, x: float) -> tuple[float, float]:
+        """Taşıma sırasında şeklin merkezinin (lon, lat) konumu; halkaları dönüştürmez (ucuz)."""
+        g = _xyz(hedef_lon, hedef_lat)
+        eksen = np.cross(self.c, g)
+        n = np.linalg.norm(eksen)
+        if n < 1e-12:
+            return self.merkez
+        aci = math.atan2(n, float(np.dot(self.c, g))) * x
+        lon, lat = _lonlat(_rodrigues(eksen / n, aci) @ self.c)
+        return float(lon), float(lat)
+
     def yol(self, hedef_lon: float, hedef_lat: float, x: float = 1.0,
             donus: float = 0.0) -> tuple[skia.Path, tuple[float, float]]:
         """x ∈ [0,1]: kaynak → hedef büyük daire üzerindeki ilerleme.
@@ -438,13 +449,27 @@ def _rodrigues(k, aci):
 _ = (MultiPolygon, H)
 
 
-def kamera_akisi(anahtarlar: list[tuple[float, "Kamera"]], t: float) -> "Kamera":
-    """Zaman anahtarlarındaki kameralar arasında yumuşak geçiş (her aralık ease-in-out)."""
+def salinim(kam: "Kamera", t: float, genlik: float = 1.0) -> "Kamera":
+    """Çok hafif, hiç durmayan el kamerası salınımı (birkaç piksel, binde birkaç yakınlaşma):
+    harita hiçbir an tamamen durağan kalmaz."""
+    px = genlik * (5.0 * math.sin(0.37 * t) + 2.5 * math.sin(0.83 * t + 1.1))
+    py = genlik * (4.0 * math.sin(0.29 * t + 2.0) + 2.0 * math.sin(0.71 * t + 0.4))
+    z = 1 + genlik * 0.006 * math.sin(0.23 * t + 0.7)
+    return Kamera(kam.cx + px / kam.s, kam.cy + py / kam.s, kam.s * z)
+
+
+def kamera_akisi(anahtarlar: list[tuple[float, "Kamera"]], t: float,
+                 salinimli: bool = True) -> "Kamera":
+    """Zaman anahtarlarındaki kameralar arasında yumuşak geçiş (her aralık ease-in-out);
+    üstüne hafif el kamerası salınımı eklenir (salinimli=False ile kapatılır)."""
+    k = anahtarlar[-1][1]
     if t <= anahtarlar[0][0]:
-        return anahtarlar[0][1]
-    for (t0, k0), (t1, k1) in zip(anahtarlar, anahtarlar[1:]):
-        if t <= t1:
-            x = (t - t0) / max(t1 - t0, 1e-6)
-            x = 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
-            return k0.ara(k1, x)
-    return anahtarlar[-1][1]
+        k = anahtarlar[0][1]
+    else:
+        for (t0, k0), (t1, k1) in zip(anahtarlar, anahtarlar[1:]):
+            if t <= t1:
+                x = (t - t0) / max(t1 - t0, 1e-6)
+                x = 4 * x ** 3 if x < 0.5 else 1 - (-2 * x + 2) ** 3 / 2
+                k = k0.ara(k1, x)
+                break
+    return salinim(k, t) if salinimli else k

@@ -18,8 +18,8 @@
 | Görünüm: "Modern Kâğıt" renkleri, Archivo + Inter yazı tipleri | Hazır, bu videoya özel |
 | Bölüm 1 test videosu | **Onaylandı** |
 | Bölüm 2–8 sahneleri | Hazır (`b2_4.py`, `b5_8.py`, ortak parçalar `b_ortak.py`) |
-| Tam video (7 dk 52 sn, 195 MB, fon müziğiyle) | Hazır, `cikti/01-video.mp4` (her oturumda `python3 src/uret.py 01` ile yeniden üretilir) |
-| Kapak görseli (1280×720) | Hazır, `cikti/01-kapak.png` |
+| Tam video (8 dk 3 sn, fon müziğiyle; animasyonlar ve bölüm başlıkları yenilendi) | Hazır, `cikti/01-video.mp4` (her oturumda `python3 src/uret.py 01` ile yeniden üretilir) |
+| Kapak görseli (1280×720, koyu zeminli yeni tasarım) | Hazır, `cikti/01-kapak.png` |
 | Tam altyazı, `kaynaklar.txt` | Hazır |
 | YouTube paketi (`youtube.md`) | Hazır, bölüm zamanları tam videoyla kontrol edildi |
 
@@ -30,6 +30,9 @@
 - Önce **Bölüm 1 testi** yapılır, onay gelince tam video.
 - **Renk ve yazı stili kalıcı değil**, videoya göre değişebilir (`videolar/NN-.../tema.json`).
 - Video **durağan olmasın**: kamera hareketli, yazılar kelime kelime gelir, rakamlar sayarak çıkar.
+- **Harita karşılaştırmaları canlı olsun** (yalnızca kamera gezdirmek yetmez): ülke haritadan kalkar, iz bırakarak uçar, iner; "N kat" denince kopyalar tek tek düşer ve sayaç bir bir artar (`src/ayrinti/karsilastirma.py`).
+- **Bölüm başlıklarının hepsi kalır, numaralı**; her başlık seslendirmeden önce ~2 sn okunur (bölümler arasına ~2,2 sn müzikli boşluk). Seslendirme kesilmez.
+- Yazı tipi (Archivo + Inter) kanal sahibinin hoşuna gitti.
 - Haritada söz edilen ülke ya da kıta **asla kesik görünmesin**; harita gerçekçi dursun.
 - **ECC eklentisi** her oturumda açık olsun (ortamın başlangıç ayarı kuruyor).
 - **Fon müziği** video boyunca çalar (kanal teması, konuşmanın altında kısık); bölüm başlarında hafif ses efektleri var.

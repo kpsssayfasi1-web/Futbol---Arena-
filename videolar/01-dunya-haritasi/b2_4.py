@@ -10,6 +10,7 @@ import skia
 from ayrinti import cizim as cz
 from ayrinti import cizimler as il
 from ayrinti import harita as hr
+from ayrinti import karsilastirma as kx
 from ayrinti import nesneler as nz
 from ayrinti import projeksiyon as pj
 from ayrinti.stil import (ISIK, CIZGI, DENIZ, H, IKINCIL, KARA, METIN, METIN_ACIK, VURGU, W, ZEMIN,
@@ -20,37 +21,25 @@ from b_ortak import (DUNYA, GORSEL, gb, gercek_boy_sahnesi, ic_ice, kam, kutu, n
 # ================================================================== BÖLÜM 2
 
 
-def _kameralar(kutu_, kay_cap):
-    k = kutu(*kutu_)
-
-    def f(s):
-        return [(s.t0, ic_ice(k, 0.95)), (s.z(kay_cap) - 0.3, k), (s.t1 + 0.6, ic_ice(k, 1.06))]
-    return f
-
-
 s2_alaska = gercek_boy_sahnesi(
-    "alaska", "BRA", _kameralar((-192, -37, -28, 75), "Ama Brezilya"),
-    "Haritada Alaska'ya", "Brezilya ile", "Ama Brezilya", (-92, -6),
-    "Alaska", "Brezilya", (-152, 64.5), (-52, -9), 5, "beş kat", (-130, 22),
-    "Brezilya ≈ 5 Alaska")
+    "alaska", "BRA", kutu(-192, -37, -28, 75),
+    "Haritada Alaska'ya", "Brezilya ile", "Ama Brezilya", (-55, -8),
+    "Alaska", "Brezilya", 5, "beş kat", "Brezilya ≈ 5 Alaska")
 
 s2_iskandinavya = gercek_boy_sahnesi(
-    "iskandinavya", "IND", _kameralar((-12, 3, 104, 73), "Oysa Hindistan"),
-    "İskandinavya'ya bakın", "Hindistan'dan bile", "Oysa Hindistan", (79, 22),
-    "İskandinavya", "Hindistan", (17, 64), (78, 13), 3, "üç kat", (50, 6),
-    "Hindistan ≈ 3 İskandinavya")
+    "iskandinavya", "IND", kutu(-12, 3, 104, 73),
+    "İskandinavya'ya bakın", "Hindistan'dan bile", "Oysa Hindistan", (78, 22),
+    "İskandinavya", "Hindistan", 3, "üç kat", "Hindistan ≈ 3 İskandinavya")
 
 s2_cin = gercek_boy_sahnesi(
-    "GRL", "CHN", _kameralar((-78, 15, 140, 85.5), "Gerçekte ise Çin"),
-    "Şimdi Grönland'ı", "Çin'in yanına", "Gerçekte ise Çin", (104, 35),
-    "Grönland", "Çin", (-41, 74), (103, 30), 4, "dört kattan", (-32, 38),
-    "Çin > 4 Grönland")
+    "GRL", "CHN", kutu(-78, 15, 140, 85.5),
+    "Şimdi Grönland'ı", "Çin'in yanına", "Gerçekte ise Çin", (100, 36),
+    "Grönland", "Çin", 4, "dört kattan", "Çin > 4 Grönland")
 
 s2_rusya = gercek_boy_sahnesi(
-    "RUS", "afrika", _kameralar((-22, -38, 194, 83), "Gerçekte ise Afrika"),
-    "Rusya mı?", "Afrika'yı ezip", "Gerçekte ise Afrika", (21, 4),
-    "Rusya", "Afrika", (100, 62), (20, -20), 2, "iki kat", (100, -14),
-    "Afrika ≈ 2 Rusya")
+    "RUS", "afrika", kutu(-22, -38, 194, 83),
+    "Rusya mı?", "Afrika'yı ezip", "Gerçekte ise Afrika", (21, 8),
+    "Rusya", "Afrika", 2, "iki kat", "Afrika ≈ 2 Rusya", kaynak_pay=0.5)
 
 ANT_ALT = hr.Kamera(float(hr.harita_x(11)), float(hr.merc_y(-85)) + 1080 / 2 / (DUNYA.s * 1.0) - 0.04,
                     DUNYA.s * 1.0)
@@ -58,33 +47,57 @@ AVRUPA_YAN = hr.Kamera.kutu(-88, 18, 66, 78, pay=0.04)
 
 
 def s2_antarktika(c, t, s):
-    """2.6: kamera aşağı iner, dev beyaz Antarktika; sonra Avrupa'nın yanında gerçek boyu."""
+    """2.6: kamera aşağı iner, dev beyaz Antarktika kalkar; küre üzerinde Avrupa'nın yanına
+    uçar ve gerçek boyuna iner (iz, solan kopyalar, iniş halkası)."""
     cz.zemin(c)
     t_ant, t_gercek, t_ok = s.z("Antarktika."), s.z("Ama gerçekte Avrupa'dan"), s.z("o kadar.")
-    KAY = 3.0
-    kam_ = hr.kamera_akisi([
+    KAY = 2.6
+    hedef = (-44.0, 47.0)
+    kam_ = kx.akis([
         (s.t0, kam(11, 20, 1.0)),
         (s.z("Haritanın tabanına") + 1.2, ANT_ALT),
         (t_gercek - 0.2, ic_ice(ANT_ALT, 1.03)),
-        (t_gercek + KAY, AVRUPA_YAN),
-        (s.t1 + 0.6, ic_ice(AVRUPA_YAN, 1.04)),
     ], t)
+    if t > t_gercek - 0.2:
+        x = cz.yumusak(cz.ilerleme(t, t_gercek - 0.2, KAY + 0.4))
+        kam_ = kx.ucus(ic_ice(ANT_ALT, 1.03), AVRUPA_YAN, x, 0.15)
+        kam_ = ic_ice(kam_, 1 + 0.04 * cz.yumusak(cz.ilerleme(t, t_gercek + KAY, max(1.0, s.t1 - t_gercek - KAY))))
+    kam_ = kx.el(kam_, t)
     hr.harita_ciz(c, kam_)
+    gb_ = gb("ATA", False)
+    kx.spot(c, kam_, [yol("ATA"), yol("avrupa")], cz.yumusak(cz.ilerleme(t, t_ant - 0.9, 0.9)))
     kay = cz.yumusak(cz.ilerleme(t, t_gercek, KAY))
     p = cz.yumusak(cz.ilerleme(t, t_ant - 0.8, 1.4))
     if kay <= 0:
-        hr.parlama(c, kam_, yol("ATA"), VURGU, 0.25 * p, 26)
-        vurgulu_ulke(c, kam_, yol("ATA"), p, 0.22)
-        ax, ay = kam_.ekran(11, -76)
+        nabiz = math.sin(math.pi * cz.ilerleme(t, t_ant - 0.2, 1.6))
+        hazirlik = cz.yumusak(cz.ilerleme(t, t_gercek - 0.5, 0.5))
+        hr.parlama(c, kam_, yol("ATA"), VURGU, 0.2 * p, 26)
+        b = kx.kalkik(c, kam_, yol("ATA"), VURGU, max(0.6 * nabiz, hazirlik), 0.22 * p, 3.0,
+                      iz_orani=p, alfa=1.0 if p > 0 else 0.0)
+        ax, ay = b.centerX(), min(b.top() + 120, H - 120)
     else:
-        hr.yol_ciz(c, kam_, yol("ATA"), VURGU, 0.05, VURGU, 1.8, 0.4 * (1 - kay), kesikli=True)
-        y, (mlon, mlat) = gb("ATA", False).yol(-44, 47, kay, 0)
-        hr.yol_ciz(c, kam_, y, VURGU, 0.25 + 0.3 * kay, VURGU, 3.0, 1.0)
-        ax, ay = kam_.ekran(mlon, mlat)
+        y, _ = gb_.yol(hedef[0], hedef[1], kay, 0)
+        if kx.kutupta(y):
+            # kopya hâlâ kutbu kapsıyor (Mercator'da sonsuz şerit olurdu): asıl şekil kalkık kalır
+            b = kx.kalkik(c, kam_, yol("ATA"), VURGU, 1.0, 0.22, 3.0)
+        else:
+            kx.kalkik(c, kam_, yol("ATA"), VURGU, 0.0, 0.04, 1.8, alfa=0.4 * (1 - kay) + 0.2,
+                      kesikli=True)
+        kx.iz(c, kam_, gb_, hedef, kay, alfa=1 - cz.ilerleme(t, t_gercek + KAY + 0.5, 0.8))
+        kx.yankilar(c, kam_, gb_, hedef, kay)
+        otur = cz.ilerleme(t, t_gercek + KAY, 0.4)
+        if not kx.kutupta(y):
+            b = kx.kalkik(c, kam_, y, VURGU, 1 - cz.yumusak(otur), 0.3, 3.0,
+                          olcek=1 - 0.06 * math.sin(math.pi * otur))
+        if otur > 0:
+            kx.halka(c, b.centerX(), b.centerY(), cz.ilerleme(t, t_gercek + KAY, 0.9),
+                     r1=max(b.width(), b.height()) * 0.9)
+        ax, ay = b.centerX(), max(60.0, b.top() - 30)
         pa = cz.yumusak(cz.ilerleme(t, t_gercek + KAY * 0.6, 0.9))
-        vurgulu_ulke(c, kam_, yol("avrupa"), pa, 0.16, METIN, 2.4)
-        ex, ey = kam_.ekran(22, 52)
-        cz.etiket(c, "Avrupa", ex, ey, 26, METIN, olcek=cz.geri_yay(pa))
+        be = kx.kalkik(c, kam_, yol("avrupa"), IKINCIL, 0.0, 0.16 * pa, 2.6, iz_orani=pa,
+                       alfa=1.0 if pa > 0 else 0.0)
+        cz.etiket(c, "Avrupa", be.centerX(), max(60.0, be.top() - 28), 26, IKINCIL,
+                  olcek=cz.geri_yay(pa))
     cz.etiket(c, "Antarktika", ax, ay, 30, olcek=cz.geri_yay(cz.ilerleme(t, t_ant, 0.5)))
     q = cz.geri_yay(cz.ilerleme(t, t_ok - 0.6, 0.6))
     if q > 0:
@@ -694,27 +707,42 @@ def _yol_sigdir(c, yol_, cx, cy, s_):
 
 
 def s4_gronland(c, t, s):
-    """4.7: haritadaki Grönland ile gerçek Grönland yan yana; '10 katından fazla'."""
+    """4.7: haritadaki Grönland kâğıttan kalkar; kopyası küre üzerinde ekvatora inerken
+    gerçek boyuna küçülerek yanına süzülür (solan izler, iniş halkası); '10 katından fazla'."""
     cz.zemin(c)
     S = 470.0
     t_kuz = s.z("Kuzeye o kadar")
+    KAY = 2.2
+    c.save()
+    nefes_payi(c, t, genlik=0.012, hiz=0.2)
     p = cz.yumusak(cz.ilerleme(t, s.t0, 1.2))
+    k = cz.yumusak(cz.ilerleme(t, t_kuz - 0.6, KAY))
+    kalk = max(0.6 * math.sin(math.pi * cz.ilerleme(t, s.t0 + 0.4, 1.6)),
+               cz.yumusak(cz.ilerleme(t, t_kuz - 1.1, 0.5)) * (1 - k))
     buyuk = _yol_sigdir(c, hr.ulke_yolu("GRL"), 600, 560, S)
-    c.drawPath(buyuk, cz.boya(VURGU, 0.18 * p))
-    c.drawPath(cz.kismi_yol(buyuk, p), cz.boya(VURGU, 1, 3))
+    kx.sekil(c, buyuk, VURGU, kalk, 0.18 * p, 3.0, iz_orani=p, alfa=1.0 if p > 0 else 0.0)
     cz.etiket(c, "Haritada", 600, 150, 30, METIN, olcek=cz.geri_yay(cz.ilerleme(t, s.t0 + 0.5, 0.5)))
-    k = cz.yumusak(cz.ilerleme(t, t_kuz - 0.6, 2.2))
+
+    def _kopya(x_):
+        y, _ = gb("GRL").yol(-41, 2, x_)
+        return _yol_sigdir(c, y, 600 + (1380 - 600) * x_, 560 + 40 * x_, S)
+
     if k > 0:
-        y, _ = gb("GRL").yol(-41, 2, k)
-        x = 600 + (1380 - 600) * k
-        kucuk = _yol_sigdir(c, y, x, 560 + 40 * k, S)
-        c.drawPath(kucuk, cz.boya(IKINCIL, 0.25))
-        c.drawPath(kucuk, cz.boya(IKINCIL, 1, 3))
+        guc = math.sin(math.pi * k)
+        for j in (3, 2, 1):
+            if k - 0.09 * j > 0:
+                kx.sekil(c, _kopya(k - 0.09 * j), IKINCIL, 0.0, 0.0, 1.6, alfa=0.3 * guc * (1 - j / 4))
+        otur = cz.ilerleme(t, t_kuz - 0.6 + KAY, 0.4)
+        b = kx.sekil(c, _kopya(k), IKINCIL, 1 - cz.yumusak(otur), 0.25, 3.0,
+                     olcek=1 - 0.07 * math.sin(math.pi * otur))
+        if otur > 0:
+            kx.halka(c, b.centerX(), b.centerY(), cz.ilerleme(t, t_kuz - 0.6 + KAY, 0.9),
+                     r0=20, r1=180, renk_=IKINCIL)
         cz.etiket(c, "Gerçekte", 1380, 150, 30, IKINCIL, olcek=cz.geri_yay(cz.ilerleme(t, t_kuz + 1.2, 0.5)))
+    c.restore()
     o = cz.sayac(c, t, s.z("on katından") - 0.1, 10, 1380, 880, 140, ek="×", sure=0.9)
     if o > 0:
         cz.etiket(c, "10 katından fazla", 1380, 950, 26, olcek=cz.geri_yay(cz.ilerleme(t, s.z("fazlasına"), 0.5)))
-    _ = c
 
 
 def s4_arac(c, t, s):
