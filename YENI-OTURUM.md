@@ -4,7 +4,7 @@
 
 ## 1. Yeni oturumda bunu kopyalayıp yapıştır
 
-> Ayrıntı kanalı için çalışıyoruz. Depodaki `claude/amazing-feynman-ju5o0q` dalını al ve orada çalış. Önce `CLAUDE.md` ve `YENI-OTURUM.md` dosyalarını oku. Bölüm 1 testini onayladım. Şimdi 01 videosunun (Dünya haritası) tamamını üret: Bölüm 2–8 sahneleri, kapak görseli, altyazı, kaynaklar listesi ve YouTube paketi. Bitince bana sade bir dille ne hazır, benden ne bekleniyor, söyle.
+> Ayrıntı kanalı için çalışıyoruz. Her şey ana dalda (main). Önce `CLAUDE.md` ve `YENI-OTURUM.md` dosyalarını oku. Bölüm 1 testini onayladım. Şimdi 01 videosunun (Dünya haritası) tamamını üret: Bölüm 2–8 sahneleri, kapak görseli, altyazı, kaynaklar listesi ve YouTube paketi. Bitince bana sade bir dille ne hazır, benden ne bekleniyor, söyle.
 
 ## 2. Nerede kaldık
 
@@ -36,7 +36,6 @@
 ## 4. Senden beklenenler
 
 - [ ] GitHub'dan eski 9 dalı elle sil: `amazing-gauss-btfh8s`, `confident-sagan-ol1hgo`, `cool-ritchie-th3th8`, `nifty-turing-imppqp`, `plugin-list-ecc-8cujsk`, `plugin-marketplace-ecc-fnz7o2`, `quirky-galileo-l1hutm`, `youtube-shorts-concept-7kcmob`, `youtube-video-remotion-kb67hs`. (Saklananlar: `intelligent-albattani-eficmo`, `meyve-kesme-folder-5twyhd`.)
-- [ ] Karar ver: bu çalışma ana dala (main) geçirilsin mi? Geçirilirse yeni oturumlarda dal adını yazmana gerek kalmaz.
 - [ ] Yeni video için şu üç dosyayı yükle: `NN-seslendirme.md`, `NN-gorsel-senaryo.md`, ses dosyası (mp3).
 
 ## 5. Dosyalar nerede
