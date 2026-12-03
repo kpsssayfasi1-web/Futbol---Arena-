@@ -26,7 +26,7 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 - Format: 1920×1080, 16:9, 30 kare/sn; H.264 (yuv420p) + AAC 192k, MP4.
 - Zemin krem #FAEEDD (çok hafif kâğıt dokusu); ana renk bordo #700405; metin koyu kahve #3B2A20; denizler soluk mavi #8FA9B8; küçük vurgular hardal #C9962E.
 - Yazı tipleri: başlıklar Cinzel, diğer ekran yazıları Cormorant Garamond (ikisi de Google Fonts, OFL lisanslı). Türkçe karakterleri (ı, İ, ğ, ş, ç, ö, ü, â) mutlaka doğru göster.
-- Logo: marka/logo.png. Video boyunca sağ üst köşede küçük (yükseklik ~90 px) ve %70 opak. Logonun krem zemini videonun zeminiyle aynı renk; gerekiyorsa daire şeklinde kırp.
+- Logo: marka/logo.png (asıl dosya). Videoda arka planı saydam sürümü kullanılır: marka/logo-saydam.png. Video boyunca sağ üst köşede küçük (yükseklik ~90 px) ve %70 opak; böylece haritanın ya da çizimin üstünde de temiz durur. Kanal sahibi köşede yazı yerine logoyu tercih ediyor.
 - Hareket dili: yavaş yakınlaşma, kayma, çizginin çizilmesi, yumuşak geçişler. Hızlı kesme, parlak efekt, emoji yok.
 - Her bölümün başında 2 sn bölüm kartı: krem zemin, ince bordo çizgi, ortada Cinzel ile bölüm adı.
 - Kapanış: logo + "Asıl hikâye ayrıntıda gizli." ve 15 sn bitiş ekranı (iki video kutusu + abone alanı için boş yer).
@@ -52,9 +52,18 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 1. cikti/NN-video.mp4 — tam video
 2. cikti/NN-altyazi.srt — seslendirmeden, etiketler temizlenmiş Türkçe altyazı (videoya gömme; YouTube'a ayrı yüklenecek)
 3. cikti/NN-kapak.png — 1280×720 kapak görseli, görsel senaryonun sonundaki tarife göre
-4. Kısa bir özet: video süresi, eksik kalan ya da kullanıcının vermesi gereken şeyler
+4. videolar/NN-kisa-ad/youtube.md — YouTube paketi (her videoda sabit istek): üç güçlü başlık önerisi (biri önerilen olarak işaretli), video açıklaması (bölüm zaman damgaları, videodaki önemli sayılar, kaynaklar, abone çağrısı; sonunda 3 hashtag), etiket listesi (500 karakterin altında, virgülle ayrılmış), hashtag listesi ve sabit yorum metni (videoya sığmayan doğru bir ek ayrıntı + izleyiciye soru). Bölüm zamanlarını tam video üretildikten sonra kontrol et. Aynı dosyayı cikti/ klasörüne de kopyala.
+5. Kısa bir özet: video süresi, eksik kalan ya da kullanıcının vermesi gereken şeyler
 
 Kullanıcı videoyu telefonuna indirecek: dosya boyutunu makul tut (10 dakikalık video için ~200–400 MB üst sınır).
+
+## Kurulum ve komutlar
+
+- Gerekenler: `bash src/kurulum.sh` (FluidSynth + GM ses bankası, skia, pyproj, shapely …). Yazı tipleri marka/fonts/, harita verisi veri/ altında depoda.
+- Test: `python3 src/uret.py NN --bolum 1` · Tam video: `python3 src/uret.py NN` · Tek kare: `python3 src/uret.py NN --kare 12.5`
+- Her videonun sahneleri `videolar/NN-kisa-ad/sahneler.py` içinde; ortak kod `src/ayrinti/`.
+- Kanal müziği marka/muzik/ altında hazır (tema, açılış, kapanış); yeniden üretmeye gerek yok.
+- Bu ortamda konuşma tanıma modeli indirilemiyor; zamanlama, sessizlik algılama + harf oranı yöntemiyle yapılıyor (sonuç videolar/NN/zamanlama.json).
 
 ## Çalışma sırası
 
