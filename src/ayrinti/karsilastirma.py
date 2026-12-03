@@ -145,9 +145,15 @@ def iz(c: skia.Canvas, kam: hr.Kamera, gb: hr.GercekBoy, hedef: tuple[float, flo
     if kay <= 0.02 or alfa <= 0:
         return
     yol = skia.Path()
+    tur = 2 * math.pi * kam.s   # bir dünya genişliği (piksel)
+    onceki = None
     for k, x in enumerate(np.linspace(0, kay, 36)):
         lon, lat = gb.merkez_konumu(hedef[0], hedef[1], float(x))
         sx, sy = kam.ekran(lon, lat)
+        if onceki is not None:
+            # harita dikişini (boylam -169) geçerken iz ekranın öbür ucuna sıçramasın
+            sx -= tur * round((sx - onceki) / tur)
+        onceki = sx
         if k == 0:
             yol.moveTo(sx, sy)
         else:
@@ -263,9 +269,12 @@ def kopya_dizisi(c: skia.Canvas, kam: hr.Kamera, gb: hr.GercekBoy,
         p = cz.ilerleme(t, ta, 0.5)
         if p <= 0:
             continue
+        y = tasinmis(gb, lon, lat, donus)
+        if kutupta(y):   # kutbu içeren kopya Mercator'da sonsuz şerit olur: çizme
+            continue
         o = cz.geri_yay(p)
         dus = -60 * (1 - cz.yumusak_cikis(p))
-        kalkik(c, kam, tasinmis(gb, lon, lat, donus), renk_, kalkis=1 - cz.yumusak(p),
+        kalkik(c, kam, y, renk_, kalkis=1 - cz.yumusak(p),
                dolgu_alfa=dolgu_alfa, kontur_px=2.6, alfa=min(1.0, p * 3) * alfa,
                olcek=0.6 + 0.4 * o, kay=(0.0, dus))
 
