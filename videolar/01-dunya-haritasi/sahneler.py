@@ -267,14 +267,62 @@ def s1_logo(c, t, s):
                 cz.boya(VURGU, q))
 
 
-# ------------------------------------------------------------------ taslak sahneler
-# (Bölüm 2–8: onaydan sonra gerçek sahnelerle değiştirilecek)
+# ------------------------------------------------------------------ Bölüm 2–8
 
+import b2_4 as b2  # noqa: E402
+import b5_8 as b5  # noqa: E402
+from b_ortak import kart  # noqa: E402
 
-def _taslak(ad, no):
-    def ciz(c, t, s):
-        cz.bolum_karti(c, ad, t - s.t0, no)
-    return ciz
+KART = {2: "Gözümüz Nasıl Kandırılıyor?", 3: "Bir Portakalı Düzleştirmek",
+        4: "Mercator'un Dâhice Çözümü", 5: "Yanlış Harita Neden Hâlâ Her Yerde?",
+        6: "Peki Türkiye?", 7: "Asıl Ayrıntı", 8: "Kapanış"}
+
+# (no, çapa metni, çizim, öne alma, geçiş, logo)
+PLAN = [
+    ("2.2", "Haritada Alaska'ya bakın.", b2.s2_alaska, 0.4, 0.6, 1.0),
+    ("2.3", "İskandinavya'ya bakın.", b2.s2_iskandinavya, 0.4, 0.6, 1.0),
+    ("2.4", "Şimdi Grönland'ı", b2.s2_cin, 0.3, 0.6, 1.0),
+    ("2.5", "Rusya mı?", b2.s2_rusya, 0.4, 0.6, 1.0),
+    ("2.6", "Ve işin en çarpıcı", b2.s2_antarktika, 0.3, 0.6, 1.0),
+    ("2.7", "Fark ettiniz mi?", b2.s2_ekvator, 0.3, 0.6, 1.0),
+    ("2.8", "Bu bir hata değil.", b2.s2_hata, 0.35, 0.4, 1.0),
+    ("3.1", "basit bir soru", b2.s3_kure_kagit, 0.2, 0.5, 1.0),
+    ("3.2", "Bir portakal düşünün.", b2.s3_portakal, 0.4, 0.6, 1.0),
+    ("3.3", "Dünya da tam olarak", b2.s3_dunya_dilim, 0.4, 0.6, 1.0),
+    ("3.4", "Ya şekiller bozulur", b2.s3_ikonlar, 0.6, 0.5, 1.0),
+    ("3.5", "Bu sadece bir his", b2.s3_gauss, 0.4, 0.6, 1.0),
+    ("3.6", "Yani kusursuz", b2.s3_kusursuz, 0.35, 0.5, 1.0),
+    ("3.7", "Her harita aslında", b2.s3_masa, 0.4, 0.6, 1.0),
+    ("4.1", "topraklarında doğmuş", b2.s4_mercator, 0.6, 0.6, 1.0),
+    ("4.2", "Genç yaşında", b2.s4_hucre, 0.4, 0.6, 1.0),
+    ("4.2b", "kendini tamamen", b2.s4_kureler, 0.3, 0.6, 1.0),
+    ("4.3", "Yıl bin beş yüz", b2.s4_1569, 0.6, 0.6, 1.0),
+    ("4.3b", "Ama bu harita okullar", b2.s4_degil, 0.3, 0.5, 1.0),
+    ("4.4", "Bu harita…", b2.s4_gemi, 0.3, 0.6, 1.0),
+    ("4.5", "Kaptanlar pusulayla", b2.s4_rota, 0.4, 0.6, 1.0),
+    ("4.6", "Ama bunun bir bedeli", b2.s4_bedel, 0.3, 0.6, 1.0),
+    ("4.7", "İşte Grönland", b2.s4_gronland, 0.3, 0.6, 1.0),
+    ("4.8", "Mercator yalan söylemek", b2.s4_arac, 0.3, 0.6, 1.0),
+    ("5.1", "o kadar yaygınlaştı", b5.s5_yayginlik, 0.2, 0.6, 1.0),
+    ("5.2", "Ve fark etmeden", b5.s5_algi, 0.3, 0.6, 1.0),
+    ("5.3", "Bin dokuz yüz yetmiş üç", b5.s5_peters, 0.3, 0.6, 1.0),
+    ("5.5", "Bu tartışma bugün bile", b5.s5_boston, 0.3, 0.6, 1.0),
+    ("5.6", "Peki telefonunuzdaki", b5.s5_telefon, 0.3, 0.6, 1.0),
+    ("5.7", "Üstelik Google", b5.s5_kure, 0.4, 0.6, 1.0),
+    ("5.8", "Yani sorun Mercator'da", b5.s5_sorun, 0.3, 0.4, 1.0),
+    ("6.1", "Bu haritada Türkiye", b5.s6_turkiye, 0.6, 0.6, 1.0),
+    ("6.3", "Ama Avrupa'nın kuzeyindeki", b5.s6_avrupa, 0.3, 0.5, 1.0),
+    ("6.4", "Gerçekte Türkiye", b5.s6_sigdir, 0.3, 0.5, 1.0),
+    ("7.2", "Haritada kuzeyin", b5.s7_kuzey, 0.6, 0.6, 1.0),
+    ("7.3", "Uzayda yukarı", b5.s7_uzay, 0.3, 0.7, 0.0),
+    ("7.4", "Orta Çağ Avrupa'sında", b5.s7_to, 0.3, 0.7, 1.0),
+    ("7.5", "Hatta bugün kullandığımız", b5.s7_kelime, 0.3, 0.6, 1.0),
+    ("7.6", "On ikinci yüzyılda", b5.s7_idrisi, 0.3, 0.6, 1.0),
+    ("7.7", "Bugün bile,", b5.s7_ters, 0.3, 0.6, 1.0),
+    ("7.8", "Belki de haritaların", b5.s7_geri, 0.3, 0.6, 1.0),
+    ("8.1", "Grönland'ı gördüğünüzde", b5.s8_gronland, 1.2, 0.6, 1.0),
+    ("8.3", "Çünkü unutmayın", b5.s8_logo, 0.4, 0.7, 0.0),
+]
 
 
 def sahneler(v):
@@ -285,45 +333,194 @@ def sahneler(v):
         Sahne("1.6", "Ayrıntı'ya hoş geldiniz.", s1_logo, gecis=0.7, once=0.45, logo=0.0, bolum=1),
     ]
     for b in v.bolumler[1:]:
-        L.append(Sahne(f"{b.no}.1", v.bolum_bas(b.no) - 0.3, _taslak(b.ad, b.no), gecis=0.5,
+        L.append(Sahne(f"{b.no}.0", v.bolum_bas(b.no) - 0.3, kart(KART[b.no], b.no), gecis=0.5,
                        bolum=b.no))
+    for no, capa, ciz, once, gecis, logo in PLAN:
+        L.append(Sahne(no, capa, ciz, gecis=gecis, once=once, logo=logo, bolum=int(no[0])))
+    L.append(Sahne("8.4", v.ses_sonu - 0.2, b5.bitis_ekrani, gecis=0.8, logo=0.0, bolum=8))
     return L
 
 
 def ses_plani(v):
-    t_logo = v.zt("Ayrıntı'ya hoş geldiniz") - 0.35
+    """Müzik: kancanın altında çok kısık başlar (kanal sahibinin isteği: arka plan müziği
+    videonun tamamında), logo anında açılış öne çıkar, 2. bölümden sonuna kadar tema
+    konuşmanın altında (−22 dB, ducking) sürer. Senaryodaki 'kesilir / alçalır / yükselir'
+    notları seviye otomasyonuyla uygulanır."""
+    z = lambda p, b=None: v.zt(p, bolum=b)  # noqa: E731
+    t_logo = z("Ayrıntı'ya hoş geldiniz", 1) - 0.35
     muzik = [
+        MuzikIpucu(0.0, "tema", tema_bas=96.0, giris=3.0),
         MuzikIpucu(t_logo, "acilis"),
         MuzikIpucu(v.bolum_bas(2) - 0.4, "tema", giris=2.5),
         MuzikIpucu(v.ses_sonu - 3.0, "kapanis"),
     ]
-    # logo anında konuşma yok: müzik öne çıkar, 2. bölümde konuşmanın altına iner
-    oto = [Otomasyon(0, 0),
-           Otomasyon(v.zt("Ayrıntı'ya hoş geldiniz", son=True), 9, 0.8),
-           Otomasyon(v.bolum_bas(2) - 0.6, 0, 1.2)]
-    z = lambda p: v.zt(p, bolum=1)  # noqa: E731
+    oto = [
+        Otomasyon(0, -7),                                                   # kanca: çok kısık yatak
+        Otomasyon(t_logo - 0.4, 0, 0.4),
+        Otomasyon(v.zt("Ayrıntı'ya hoş geldiniz", son=True), 9, 0.8),
+        Otomasyon(v.bolum_bas(2) - 0.6, 0, 1.2),
+        Otomasyon(z("Bu bir hata değil.", 2) - 0.15, -30, 0.25),             # 2.8 müzik bir an kesilir
+        Otomasyon(v.bolum_bas(3) - 0.4, 0, 1.5),
+        Otomasyon(z("Yani kusursuz", 3) - 0.2, -5, 1.0),                    # 3.6 müzik alçalır
+        Otomasyon(z("Her harita aslında", 3) - 0.2, 0, 1.5),
+        Otomasyon(z("onu tek doğru", 5) - 0.6, -30, 0.3),                  # 5.8 müzik bir an susar
+        Otomasyon(v.bolum_bas(6) - 0.4, 0, 1.5),
+        Otomasyon(z("Haritaya bir de bu gözle", 6), 4, 2.0),                # 6.5 müzik yükselir
+        Otomasyon(v.bolum_bas(7) - 0.2, -4, 1.5),                           # 7.1 müzik alçalır
+        Otomasyon(z("Belki de haritaların", 7), 0, 2.0),
+        Otomasyon(z("Gördüğümüz şey", 7), 3, 2.0),                          # 7.8 müzik yükselir
+        Otomasyon(v.bolum_bas(8) - 0.4, 0, 1.5),
+        Otomasyon(v.ses_sonu, 6, 2.0),                                      # bitiş ekranı
+    ]
+    z1 = lambda p: v.zt(p, bolum=1)  # noqa: E731
     ef = [
         EfektIpucu(0.25, "kagit", -8),
-        EfektIpucu(z("Grönland…") + 0.2, "kucuk_tik", -4),
-        EfektIpucu(z("Afrika kadar") + 0.3, "kucuk_tik", -4),
-        EfektIpucu(z("Oysa gerçekte") - 0.1, "gecis", -6),
-        EfektIpucu(z("on dört kat") - 0.05, "vurus", -6),
-        EfektIpucu(z("Yıllarca okul") - 0.85, "gecis", -9),
-        EfektIpucu(z("okul sıralarında") - 0.15, "kucuk_tik", -4),
-        EfektIpucu(z("duvarlarda") - 0.15, "kucuk_tik", -4),
-        EfektIpucu(z("telefonlarımızda") - 0.15, "kucuk_tik", -4),
-        EfektIpucu(z("Peki bu yalanı") - 1.0, "gecis", -9),
-        EfektIpucu(z("Sonuna kadar kalın") - 0.6, "gecis", -8),
-        EfektIpucu(z("Türkiye hakkında") - 0.15, "parilti", -9),
-        EfektIpucu(z("Ayrıntı'ya hoş") - 1.0, "gecis", -9),
+        EfektIpucu(z1("Grönland…") + 0.2, "kucuk_tik", -4),
+        EfektIpucu(z1("Afrika kadar") + 0.3, "kucuk_tik", -4),
+        EfektIpucu(z1("Oysa gerçekte") - 0.1, "gecis", -6),
+        EfektIpucu(z1("on dört kat") - 0.05, "vurus", -6),
+        EfektIpucu(z1("Yıllarca okul") - 0.85, "gecis", -9),
+        EfektIpucu(z1("okul sıralarında") - 0.15, "kucuk_tik", -4),
+        EfektIpucu(z1("duvarlarda") - 0.15, "kucuk_tik", -4),
+        EfektIpucu(z1("telefonlarımızda") - 0.15, "kucuk_tik", -4),
+        EfektIpucu(z1("Peki bu yalanı") - 1.0, "gecis", -9),
+        EfektIpucu(z1("Sonuna kadar kalın") - 0.6, "gecis", -8),
+        EfektIpucu(z1("Türkiye hakkında") - 0.15, "parilti", -9),
+        EfektIpucu(z1("Ayrıntı'ya hoş") - 1.0, "gecis", -9),
     ]
     for b in v.bolumler[1:]:
-        ef.append(EfektIpucu(v.bolum_bas(b.no) - 0.6, "gecis", -10))
+        ef.append(EfektIpucu(v.bolum_bas(b.no) - 0.45, "sayfa", -6))
+    for no, capa, *_ in PLAN:
+        if no in ("2.8", "3.6", "5.8"):
+            continue
+        ef.append(EfektIpucu(v.zt(capa, bolum=int(no[0])) - 0.55, "gecis", -11))
+
+    def e(parca, b, ad, db, kay=0.0):
+        ef.append(EfektIpucu(v.zt(parca, bolum=b) + kay, ad, db))
+
+    # Bölüm 2: her taşımada geçiş sesi, rakamlarda hafif vuruş
+    for kay_, sayi in (("Ama Brezilya", "beş kat"), ("Oysa Hindistan", "üç kat"),
+                       ("Gerçekte ise Çin", "dört kattan"), ("Gerçekte ise Afrika", "iki kat")):
+        e(kay_, 2, "gecis", -8, -0.1)
+        e(sayi, 2, "vurus", -9, -0.05)
+    e("Antarktika.", 2, "parilti", -12)
+    e("Ama gerçekte Avrupa'dan", 2, "gecis", -8)
+    e("Bir yer ekvatordan", 2, "kalem", -10, 0.2)
+    for p in ("haritada o kadar şişiyor",):
+        e(p, 2, "kucuk_tik", -6)
+    # Bölüm 3
+    e("soyup", 3, "kagit", -9, -0.2)
+    e("ya yırtılır", 3, "kagit", -10)
+    e("Yuvarlak bir yüzeyi", 3, "kagit", -10)
+    for p in ("Ya şekiller", "ya alanlar", "ya da mesafeler"):
+        e(p, 3, "kucuk_tik", -4)
+    e("Bin sekiz yüz yirmi yedi", 3, "kalem", -10)
+    e("Her harita aslında", 3, "kalem", -11, 0.3)
+    e("dört yüz elli yıl önce", 3, "vurus", -12)
+    # Bölüm 4
+    e("tutuklandı", 4, "kapi", -10, -0.1)
+    e("Yıl bin beş yüz", 4, "kalem", -9, 0.1)
+    e("okullar için değil", 4, "kucuk_tik", -4, 0.6)
+    e("Duvarlar için de", 4, "kucuk_tik", -4, 0.6)
+    e("Bu harita…", 4, "dalga", -9, -0.3)
+    e("ölüm kalım", 4, "dalga", -9, -0.5)
+    e("düz bir çizgi çekebilmek", 4, "kalem", -10)
+    e("pusulayı o açıya", 4, "tik", -6, 1.0)
+    e("katlanarak arttı", 4, "kucuk_tik", -5)
+    e("on katından", 4, "vurus", -10, -0.1)
+    e("biz o aracı", 4, "sayfa", -7)
+    # Bölüm 5
+    for p in ("Okul kitaplarına", "sınıf duvarlarına", "atlaslara basıldı"):
+        e(p, 5, "kucuk_tik", -4, -0.1)
+    e("gerçek büyüklüklerini gösteren bir harita savundu", 5, "gecis", -8)
+    e("Afrika'ya hak ettiği", 5, "parilti", -11)
+    e("haritalarını indirip", 5, "kagit", -9)
+    e("yerine ülkelerin gerçek", 5, "sayfa", -8)
+    e("Peki telefonunuzdaki", 5, "tik", -8, 0.3)
+    e("doksan derece", 5, "vurus", -11, -0.1)
+    e("dünya artık düz", 5, "gecis", -8)
+    # Bölüm 6
+    e("yüzde altmış beş", 6, "vurus", -10)
+    e("Almanya'nın iki katından", 6, "kucuk_tik", -3, 0.6)
+    e("Almanya'nın iki katından", 6, "kucuk_tik", -3, 1.15)
+    for k in range(3):
+        e("Birleşik Krallık'ın ise", 6, "kucuk_tik", -3, 0.8 + 0.45 * k)
+    # Bölüm 7
+    e("Haritada kuzeyin", 7, "gecis", -8, 0.4)
+    e("Uzayda yukarı", 7, "ugultu", -10, -0.4)
+    e("Orta Çağ Avrupa'sında", 7, "sayfa", -8, -0.3)
+    e("oryantasyon", 7, "kucuk_tik", -5)
+    e("orient", 7, "kucuk_tik", -5)
+    e("On ikinci yüzyılda", 7, "sayfa", -8, -0.3)
+    # Bölüm 8
+    e("gülümseyin", 8, "parilti", -12, 0.3)
+    e("abone olmayı", 8, "tik", -6, 0.55)
+    e("Bu neden böyle?", 8, "kucuk_tik", -5, -0.3)
     return muzik, oto, ef
 
 
 def kapak(yol: str) -> None:
-    raise NotImplementedError("Kapak tam videoda üretilecek")
+    """1280×720 kapak: solda haritadaki dev Grönland, sağda gerçek boyu, ortada ok;
+    üstte 'HARİTA YALAN SÖYLÜYOR'. Tasarım 1920×1080 ölçüsünde çizilip küçültülür."""
+    import numpy as np
+    from b2_4 import _yol_sigdir
+    from b_ortak import gb
+    KW, KH = 1280, 720
+    dizi = np.zeros((KH, KW, 4), np.uint8)
+    yuzey = skia.Surface(dizi)
+    c = yuzey.getCanvas()
+    c.scale(KW / W, KH / H)
+    cz.zemin(c)
+    # soluk harita dokusu
+    c.saveLayerAlpha(None, 70)
+    hr.harita_ciz(c, _kam(-30, 50, 1.6), kiyi=False)
+    c.restore()
+    S = 520.0
+    buyuk = _yol_sigdir(c, hr.ulke_yolu("GRL"), 520, 640, S)
+    p = skia.Paint(AntiAlias=True, Color=cz.renk(VURGU, 0.25))
+    c.drawPath(buyuk, p)
+    c.drawPath(buyuk, cz.boya(VURGU, 1, 7))
+    y, _ = gb("GRL").yol(-41, 2, 1.0)
+    kucuk = _yol_sigdir(c, y, 1500, 700, S)
+    c.drawPath(kucuk, cz.boya(IKINCIL, 0.35))
+    c.drawPath(kucuk, cz.boya(IKINCIL, 1, 7))
+    # ok
+    ok = cz.boya(VURGU, 1, 26)
+    c.drawLine(930, 700, 1240, 700, ok)
+    uc = skia.Path()
+    uc.moveTo(1300, 700)
+    uc.lineTo(1215, 645)
+    uc.lineTo(1215, 755)
+    uc.close()
+    c.drawPath(uc, cz.boya(VURGU))
+    cz.etiket(c, "Haritada", 520, 1010, 44, METIN)
+    cz.etiket(c, "Gerçekte", 1500, 1010, 44, IKINCIL)
+    # başlık
+    kel = ["HARİTA", "YALAN", "SÖYLÜYOR"]
+    boy = 150.0
+    f = font("baslik_kalin", boy)
+    toplam = sum(cz.yazi_genisligi(k, f) for k in kel) + f.measureText(" ") * 2 + 36
+    if toplam > W - 120:  # başlık kenarlardan taşmasın
+        boy *= (W - 120) / toplam
+        f = font("baslik_kalin", boy)
+    gen = [cz.yazi_genisligi(k, f) for k in kel]
+    bos = f.measureText(" ")
+    x = W / 2 - (sum(gen) + bos * 2) / 2
+    y0 = 200
+    for k, g in zip(kel, gen):
+        if k == "YALAN":
+            r = skia.Rect(x - 18, y0 - boy * 0.83, x + g + 18, y0 + boy * 0.19)
+            c.drawRRect(skia.RRect.MakeRectXY(r, 18, 18), cz.boya(VURGU))
+            cz.yazi(c, k, x, y0, f, "#FFFFFF", hiza="sol")
+        else:
+            cz.yazi(c, k, x, y0, f, hiza="sol", p=cz.boya(ZEMIN, 1, 18))
+            cz.yazi(c, k, x, y0, f, METIN, hiza="sol")
+        x += g + bos
+    cz.logo(c, W - 110, H - 110, 150, 0.85)
+    yuzey.flushAndSubmit()
+    yuzey.makeImageSnapshot().save(yol)
 
+
+from ayrinti.stil import IKINCIL  # noqa: E402
 
 _ = (tr_buyuk,)

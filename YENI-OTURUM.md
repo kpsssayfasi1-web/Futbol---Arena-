@@ -4,7 +4,7 @@
 
 ## 1. Yeni oturumda bunu kopyalayıp yapıştır
 
-> Ayrıntı kanalı için çalışıyoruz. Her şey ana dalda (main). Önce `CLAUDE.md` ve `YENI-OTURUM.md` dosyalarını oku. Bölüm 1 testini onayladım. Şimdi 01 videosunun (Dünya haritası) tamamını üret: Bölüm 2–8 sahneleri, kapak görseli, altyazı, kaynaklar listesi ve YouTube paketi. Bitince bana sade bir dille ne hazır, benden ne bekleniyor, söyle.
+> Ayrıntı kanalı için çalışıyoruz. Önce `CLAUDE.md` ve `YENI-OTURUM.md` dosyalarını oku. 01 videosu (Dünya haritası) tamamlandı. [Buraya yeni isteğini yaz: ör. "01'de şu sahneyi değiştir" ya da "02 videosuna başla, dosyalarını yükledim".] Bitince bana sade bir dille ne hazır, benden ne bekleniyor, söyle.
 
 ## 2. Nerede kaldık
 
@@ -17,10 +17,11 @@
 | Üretim kodu (harita, gerçek boy efekti, müzik, ses karışımı, altyazı) | Hazır, `src/` |
 | Görünüm: "Modern Kâğıt" renkleri, Archivo + Inter yazı tipleri | Hazır, bu videoya özel |
 | Bölüm 1 test videosu | **Onaylandı** |
-| Bölüm 2–8 sahneleri | Yapılacak (şu an yalnızca bölüm kartları var) |
-| Kapak görseli (1280×720) | Yapılacak |
-| Tam altyazı, `kaynaklar.txt` | Yapılacak |
-| YouTube paketi (`youtube.md`) | Taslak hazır, bölüm zamanları tam videodan sonra kontrol edilecek |
+| Bölüm 2–8 sahneleri | Hazır (`b2_4.py`, `b5_8.py`, ortak parçalar `b_ortak.py`) |
+| Tam video (7 dk 52 sn, fon müziğiyle) | Hazır, `cikti/01-video.mp4` (her oturumda `python3 src/uret.py 01` ile yeniden üretilir) |
+| Kapak görseli (1280×720) | Hazır, `cikti/01-kapak.png` |
+| Tam altyazı, `kaynaklar.txt` | Hazır |
+| YouTube paketi (`youtube.md`) | Hazır, bölüm zamanları tam videoyla kontrol edildi |
 
 ## 3. Verilmiş kararlar (tekrar sorma)
 
@@ -31,7 +32,7 @@
 - Video **durağan olmasın**: kamera hareketli, yazılar kelime kelime gelir, rakamlar sayarak çıkar.
 - Haritada söz edilen ülke ya da kıta **asla kesik görünmesin**; harita gerçekçi dursun.
 - **ECC eklentisi** her oturumda açık olsun (ortamın başlangıç ayarı kuruyor).
-- Müzik ve ses efektleri için ayrı bir istek gelmedi: Bölüm 1 testindeki gibi kalıyor.
+- **Fon müziği** video boyunca çalar (kanal teması, konuşmanın altında kısık); bölüm başlarında hafif ses efektleri var.
 
 ## 4. Senden beklenenler
 

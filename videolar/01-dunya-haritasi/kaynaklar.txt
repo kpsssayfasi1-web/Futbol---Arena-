@@ -1,0 +1,20 @@
+Ayrıntı #01 — Dünya haritası: kullanılan görseller ve veriler
+
+HARİTA VERİSİ
+- Natural Earth, 1:50m ülke sınırları ve kıyı çizgileri (kamu malı)
+  https://www.naturalearthdata.com
+
+TARİHÎ GÖRSELLER (hepsi Wikimedia Commons'ta kamu malı)
+- Carl Friedrich Gauss, Siegfried Detlev Bendixen'in 1828 tarihli taş baskı portresi
+  https://commons.wikimedia.org/wiki/File:Bendixen_-_Carl_Friedrich_Gau%C3%9F,_1828.jpg
+- Gerardus Mercator, Frans Hogenberg'in 1574 tarihli gravürü
+  https://commons.wikimedia.org/wiki/File:Gerardo_Mercatore_-_Gerardus_Mercator.jpg
+- Mercator'un 1569 dünya haritası (birleştirilmiş tarama)
+  https://commons.wikimedia.org/wiki/File:Mercator_1569_world_map_composite.jpg
+- İdrisi'nin dünya haritası (güney yukarıda)
+  https://commons.wikimedia.org/wiki/File:Al-Idrisi%27s_world_map.JPG
+
+DİĞER
+- Çizimler (portakal, gemi, pusula, sınıf duvarı, telefon vb.) kodla çizilmiştir.
+- Fon müziği ("Ayrıntı teması") kanal için kodla bestelenmiştir; telif yoktur.
+- Yazı tipleri: Archivo ve Inter (Google Fonts, SIL Open Font License).

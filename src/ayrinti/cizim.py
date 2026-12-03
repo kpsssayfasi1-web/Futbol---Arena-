@@ -268,7 +268,9 @@ def kelime_kelime(c: skia.Canvas, kelimeler, x: float, y: float, f: skia.Font,
             e = yumusak_cikis(p)
             if vurgu and i in vurgu:
                 q = yumusak(ilerleme(t, anlar[i] + 0.15, 0.5))
-                r = skia.Rect(cx - 10, y + m.fAscent * 0.62, cx - 10 + (gen[i] + 20) * q, y + m.fDescent * 0.55)
+                bh = m.fCapHeight or f.getSize() * 0.72
+                r = skia.Rect(cx - 10, y - bh - f.getSize() * 0.12, cx - 10 + (gen[i] + 20) * q,
+                              y + max(m.fDescent * 0.55, f.getSize() * 0.12))
                 c.drawRRect(skia.RRect.MakeRectXY(r, 8, 8), boya(vurgu_renk, 0.95 * alfa))
                 renk_ = ETIKET_YAZI if q > 0.5 else hex_
             else:
@@ -359,6 +361,28 @@ def golge(c, r: skia.Rect, yaricap: float, alfa: float = 0.18, bulanik: float = 
     p = boya("#000000", alfa * 0.8)
     p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, bulanik / 2))
     c.drawRRect(skia.RRect.MakeRectXY(r.makeOffset(dx, dy), yaricap, yaricap), p)
+
+
+def sayac(c: skia.Canvas, t: float, t0: float, hedef: int, x: float, y: float, boy: float,
+          onek: str = "", ek: str = "×", sure: float = 0.8, alfa: float = 1.0,
+          renk_: str = VURGU) -> float:
+    """Sayarak beliren iri rakam (1 → hedef), yerine otururken hafif yaylanır.
+    Yaylanma ölçeğini döner (0: henüz görünmüyor)."""
+    p = ilerleme(t, t0, sure)
+    if p <= 0 or alfa <= 0:
+        return 0.0
+    n = max(1, round(1 + (hedef - 1) * yumusak_cikis(p)))
+    o = geri_yay(ilerleme(t, t0, 0.55))
+    c.save()
+    c.translate(x, y)
+    c.scale(o, o)
+    f = font("baslik_kalin", boy)
+    metin = f"{onek}{n}{ek}"
+    hale = boya(ZEMIN, 0.85 * alfa, boy * 0.12)
+    yazi(c, metin, 0, 0, f, p=hale)
+    yazi(c, metin, 0, 0, f, renk_, alfa)
+    c.restore()
+    return o
 
 
 __all__ = [n for n in dir() if not n.startswith("_")] + ["_elmas"]

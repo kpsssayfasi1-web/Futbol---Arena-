@@ -155,10 +155,42 @@ def gecis(sure: float = 0.7) -> np.ndarray:
     return _stereo(_norm(a + b, -22), 0.5)
 
 
+@functools.lru_cache(maxsize=None)
+def dalga(sure: float = 4.0) -> np.ndarray:
+    """Kabaran ve çekilen deniz dalgası (süzülmüş gürültü, yavaş zarf)."""
+    n = int(sure * SR)
+    t = np.linspace(0, 1, n)
+    x = _bant(RNG.normal(0, 1, n), 120, 2200, 0.5)
+    zarf = np.sin(np.pi * t) ** 1.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 1.7 * t))
+    return _stereo(_norm(x * zarf, -22), 0.6)
+
+
+@functools.lru_cache(maxsize=None)
+def kapi() -> np.ndarray:
+    """Uzaktan duyulan ağır demir kapı kapanışı (boğuk darbe + kısa metal çınlama)."""
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    darbe = _bant(RNG.normal(0, 1, n), 40, 400) * np.exp(-t / 0.09)
+    cin = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / d) for f, d in ((180, 0.5), (412, 0.3), (733, 0.18)))
+    return _stereo(_norm(darbe + cin * 0.05, -16), 0.2)
+
+
+@functools.lru_cache(maxsize=None)
+def ugultu(sure: float = 5.0) -> np.ndarray:
+    """Uzay için derin, yumuşak uğultu."""
+    n = int(sure * SR)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t + k) for k, f in enumerate((55, 55.4, 82.5, 110.3)))
+    x += _bant(RNG.normal(0, 1, n), 60, 300) * 0.6
+    zarf = np.minimum(1, t / 1.2) * np.minimum(1, (sure - t) / 1.5)
+    return _stereo(_norm(x * zarf, -20), 0.5)
+
+
 EFEKTLER = {
     "gecis": gecis,
     "kagit": kagit, "sayfa": sayfa, "kalem": kalem, "vurus": vurus,
     "parilti": parilti, "tik": tik, "kucuk_tik": kucuk_tik,
+    "dalga": dalga, "kapi": kapi, "ugultu": ugultu,
 }
 
 
