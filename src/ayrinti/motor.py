@@ -62,6 +62,8 @@ class Video:
         self._zamanla()
         self.toz = getattr(self.mod, "TOZ", True)
         self.sahne_listesi = self.mod.sahneler(self)
+        kisa = os.path.join(self.klasor, "shorts.py")
+        self.shorts = _modul_yukle(kisa).SHORTS if os.path.exists(kisa) else []
         for s in self.sahne_listesi:
             s.v = self
         self._sahneleri_yerlestir()

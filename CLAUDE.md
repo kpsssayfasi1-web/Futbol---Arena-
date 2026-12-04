@@ -56,13 +56,14 @@ Sonraki her video `videolar/NN-kisa-ad/` klasörüne aynı adlarla gelir. Kod (s
 3. cikti/NN-kapak.png — 1280×720 kapak görseli, görsel senaryonun sonundaki tarife göre
 4. videolar/NN-kisa-ad/youtube.md — YouTube paketi (her videoda sabit istek): üç güçlü başlık önerisi (biri önerilen olarak işaretli), video açıklaması (bölüm zaman damgaları, videodaki önemli sayılar, kaynaklar, abone çağrısı; sonunda 3 hashtag), etiket listesi (500 karakterin altında, virgülle ayrılmış), hashtag listesi ve sabit yorum metni (videoya sığmayan doğru bir ek ayrıntı + izleyiciye soru). Bölüm zamanlarını tam video üretildikten sonra kontrol et. Aynı dosyayı cikti/ klasörüne de kopyala.
 5. Kısa bir özet: video süresi, eksik kalan ya da kullanıcının vermesi gereken şeyler
+6. İstenirse Shorts (kanal sahibi 01'de 3 tane istedi): cikti/NN-shorts-K-ad.mp4, dikey 1080×1920, 30–60 sn. Uzun videonun kendi içinden, tek başına anlaşılan bir hikâye seçilir (kanca + çarpıcı sayı + merak bırakan son). Tanım videolar/NN-kisa-ad/shorts.py (SHORTS listesi: başlık satırları, uzun video zaman aralıkları), yayın metinleri videolar/NN-kisa-ad/shorts.md (başlık #shorts ile, açıklama + uzun video bağlantısı yeri, 3 hashtag, sabit yorum). Görünüm src/ayrinti/shorts.py: koyu zemin, üstte iri kanca başlığı, ortada uzun videonun görüntüsü, altında kelime kelime iri altyazı (Shorts'ta altyazı görüntüye gömülür), "TAMAMI KANALDA" etiketi.
 
 Kullanıcı videoyu telefonuna indirecek: dosya boyutunu makul tut (10 dakikalık video için ~200–400 MB üst sınır).
 
 ## Kurulum ve komutlar
 
 - Gerekenler: `bash src/kurulum.sh` (FluidSynth + GM ses bankası, skia, pyproj, shapely …). Yazı tipleri marka/fonts/, harita verisi veri/ altında depoda.
-- Test: `python3 src/uret.py NN --bolum 1` · Tam video: `python3 src/uret.py NN` · Tek kare: `python3 src/uret.py NN --kare 12.5`
+- Test: `python3 src/uret.py NN --bolum 1` · Tam video: `python3 src/uret.py NN` · Tek kare: `python3 src/uret.py NN --kare 12.5` · Shorts (tam videodan sonra): `python3 src/uret.py NN --shorts`
 - Her videonun sahneleri `videolar/NN-kisa-ad/sahneler.py` içinde; ortak kod `src/ayrinti/`.
 - Kanal müziği marka/muzik/ altında hazır (tema, açılış, kapanış); yeniden üretmeye gerek yok.
 - ECC eklentisi (ecc@ecc, .claude/settings.json) kanal sahibinin isteğiyle her oturumda açık; ortamın başlangıç betiği onu kurar. Video işlerinde işe yarayanlar: YouTube başlık/açıklama/etiket için seo ve marketing-agent, metin için content-engine ve article-writing, src/ kodu değişince code-reviewer ve python-reviewer. Eklentinin kodlama kuralları (.claude/rules/ecc/) bu dosyayla çelişirse bu dosya geçerlidir.

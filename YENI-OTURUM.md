@@ -22,6 +22,7 @@
 | Kapak görseli (1280×720, koyu zeminli yeni tasarım) | Hazır, `cikti/01-kapak.png` |
 | Tam altyazı, `kaynaklar.txt` | Hazır |
 | YouTube paketi (`youtube.md`) | Hazır, bölüm zamanları tam videoyla kontrol edildi |
+| 3 Shorts (Harita yalan söylüyor, Türkiye, Kuzey neden yukarıda) + metinleri (`shorts.md`) | Hazır, `cikti/01-shorts-*.mp4` (`python3 src/uret.py 01 --shorts`) |
 
 ## 3. Verilmiş kararlar (tekrar sorma)
 
@@ -41,6 +42,7 @@
 
 - [ ] GitHub'dan eski 9 dalı elle sil: `amazing-gauss-btfh8s`, `confident-sagan-ol1hgo`, `cool-ritchie-th3th8`, `nifty-turing-imppqp`, `plugin-list-ecc-8cujsk`, `plugin-marketplace-ecc-fnz7o2`, `quirky-galileo-l1hutm`, `youtube-shorts-concept-7kcmob`, `youtube-video-remotion-kb67hs`. (Saklananlar: `intelligent-albattani-eficmo`, `meyve-kesme-folder-5twyhd`.)
 - [ ] 01 videosunu YouTube'a yükle: `01-video.mp4`, kapak `01-kapak.png`, altyazı `01-altyazi.srt` (Altyazılar → Dosya yükle → Zamanlamalı, Türkçe). Başlık, açıklama, etiketler ve sabit yorum `youtube.md` içinde.
+- [ ] 3 Shorts'u yükle (başlık, açıklama, sabit yorum `shorts.md` içinde); her birinde "İlgili video" olarak uzun videoyu seç.
 - [ ] YouTube Studio'da bitiş ekranına iki video kutusu ve abone düğmesi ekle (son 15 sn'de yerleri boş bırakıldı).
 - [ ] Yeni video için şu üç dosyayı yükle: `NN-seslendirme.md`, `NN-gorsel-senaryo.md`, ses dosyası (mp3).
 

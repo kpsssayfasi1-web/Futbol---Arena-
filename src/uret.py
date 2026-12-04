@@ -6,6 +6,7 @@ Kullanım:
   python3 src/uret.py 01 --bolum 1       # yalnızca 1. bölümün test videosu
   python3 src/uret.py 01 --kare 12.5     # tek kare önizleme (PNG)
   python3 src/uret.py 01 --kapak         # yalnızca kapak
+  python3 src/uret.py 01 --shorts        # dikey Shorts'lar (önce tam video üretilmiş olmalı)
 """
 from __future__ import annotations
 
@@ -83,6 +84,7 @@ def main() -> None:
     ap.add_argument("--bolum", type=int)
     ap.add_argument("--kare", type=float, nargs="*")
     ap.add_argument("--kapak", action="store_true")
+    ap.add_argument("--shorts", action="store_true")
     ap.add_argument("--isci", type=int, default=os.cpu_count() or 4)
     a = ap.parse_args()
 
@@ -100,6 +102,14 @@ def main() -> None:
         return
     if a.kapak:
         v.mod.kapak(os.path.join(cikti_kl, f"{a.no}-kapak.png"))
+        return
+    if a.shorts:
+        from ayrinti import shorts
+        ses = os.path.join(cikti_kl, f"{a.no}-ses.wav")
+        if not os.path.exists(ses):
+            print("ses miksi…")
+            ses_uret(v, ses)
+        shorts.uret(klasor, ses, cikti_kl, a.no, a.isci)
         return
 
     if a.bolum:
