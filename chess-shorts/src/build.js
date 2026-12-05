@@ -124,9 +124,26 @@ async function build(scriptPath, opts = {}) {
   const steps = [];
   let t = TIMING.introPad;
   let line = []; // move list currently on the board
+  const chapters = []; // long videos: a scene with "chapter" + "fen" starts a new position
+  let chapter = null;
 
   script.scenes.forEach((scene, i) => {
     let transition = null;
+    if (scene.chapter) {
+      if (!scene.fen) throw new Error(`Sahne ${i + 1}: "chapter" sahnesinin "fen" alanı olmalı`);
+      chapter = { index: chapters.length, name: scene.chapter };
+      chapters.push(scene.chapter);
+    }
+    if (scene.chaptersDone) chapter = { index: chapters.length, name: null, done: true };
+    if (scene.fen) {
+      try {
+        chess.load(scene.fen);
+      } catch (e) {
+        throw new Error(`Sahne ${i + 1}: geçersiz FEN (${e.message})`);
+      }
+      line = [];
+      transition = 'chapter';
+    }
     if (scene.goto) {
       const m = marks[scene.goto];
       if (!m) throw new Error(`Sahne ${i + 1}: "${scene.goto}" işareti bulunamadı`);
@@ -174,6 +191,7 @@ async function build(scriptPath, opts = {}) {
       cta: !!scene.cta,
       fast: !!scene.fast,
       transition,
+      chapter: chapter && !chapter.done ? chapter : chapter && { index: chapter.index, name: null },
     };
     steps.push(step);
     if (scene.mark) marks[scene.mark] = { fen: chess.fen(), line: line.slice() };
@@ -188,8 +206,10 @@ async function build(scriptPath, opts = {}) {
     s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
   });
 
+  const layout = script.layout === 'landscape' ? 'landscape' : 'portrait';
   return {
     id,
+    chapters,
     meta: {
       title: script.title,
       subtitle: script.subtitle || '',
@@ -200,8 +220,9 @@ async function build(scriptPath, opts = {}) {
       // channel logo watermark in a corner of every frame; "watermark": false turns it off
       watermark: script.watermark !== false,
       fps: opts.fps || 30,
-      width: 1080,
-      height: 1920,
+      layout,
+      width: layout === 'landscape' ? 1920 : 1080,
+      height: layout === 'landscape' ? 1080 : 1920,
       startFen: script.fen,
     },
     duration: t + 0.3,

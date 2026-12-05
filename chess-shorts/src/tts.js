@@ -29,6 +29,8 @@ const MOOD_TAG = {
 
 function speakSquares(text) {
   return text
+    // a lone file letter: "h dosyası" -> "he dosyası", "b piyonuyla" -> "be piyonuyla"
+    .replace(/\b([a-h])(?= (dosya|piyon))/g, (_, f) => LETTERS[f])
     .replace(/\b([a-h])([1-8])(?=$|[\s,.!?'’…:;])/g, (_, f, r) => `${LETTERS[f]} ${DIGITS[+r]}`)
     // join suffixes: "dört'e" -> "dörde" (t softens to d before a vowel), "iki'yi" -> "ikiyi"
     .replace(/dört['’]([aeıioöuü])/g, 'dörd$1')

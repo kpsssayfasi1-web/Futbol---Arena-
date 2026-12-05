@@ -1,13 +1,14 @@
 # Chess Lab: video formatları ve üretim rehberi
 
-Kanalın 5 video formatı var. Yeni bir oturumda Claude'a hangi formatta video istediğini söylemen yeterli;
+Kanalın 6 video formatı var (5 Shorts + 1 yatay uzun ders), ayrıca sırada bekleyen yeni format önerileri var. Yeni bir oturumda Claude'a hangi formatta video istediğini söylemen yeterli;
 Claude bu dosyadaki kurallara göre senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir,
 videoyu ve kapağı hazırlar, YouTube bilgilerini çıkarır, sonra commit edip gönderir.
 
 ## Yeni oturumu başlatma
 
-**Önemli:** `chess-shorts` klasörü şu an yalnızca `claude/youtube-shorts-chess-videos-2fdk9j` dalında.
-Yeni oturumu açarken bu dalı seç, ya da bu dalı önce `main`'e birleştir. Aksi hâlde yeni oturum projeyi bulamaz.
+**Önemli:** `chess-shorts` klasörü `main`'de yok; `claude/youtube-shorts-chess-videos-2fdk9j` ve
+`claude/modest-babbage-8me6ad` dallarında (ikincisi yatay uzun dersi de içerir). Yeni oturumu açarken bu dallardan
+birini seç ya da önce `main`'e birleştir. Aksi hâlde yeni oturum projeyi bulamaz.
 
 Başlangıç cümlesi (kalıp):
 
@@ -27,6 +28,10 @@ Her format için hazır cümleler aşağıda, formatın kendi bölümünde.
 | 3 | **Bulmaca: Sen Bul** | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Var | `bulmaca-01`, `bulmaca-02` |
 | 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 60–90 sn | Yok | `englund` |
 | 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 60–110 sn | Var (tek, kritik anda) | `lasker`, `saavedra` |
+| 6 | **Uzun Ders (yatay)** | Bölümlere ayrılmış uzun ders; her bölüm yeni bir özgün pozisyon | 5–8 dk | Yok | `yedi-mat-deseni` |
+
+> **Tercih (2026-12-05):** izleyiciye "düşün" sayacı ya da soru yöneltmeyen formatlar öncelikli: 1, 2, 4, 6 ve
+> aşağıdaki öneriler. Kapanış ve sabit yorum da soru değil, düz cümle olur ("Yeni dersler için abone ol.").
 
 ### 1. Laboratuvar Dersi
 
@@ -104,6 +109,40 @@ Satranç tarihinden bir oyun ya da etüt.
 > Chess Lab için yeni video üret. Format: Efsane Oyunlar. Konu: Morphy'nin Opera Oyunu.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
+### 6. Uzun Ders (yatay)
+
+YouTube'un normal (yatay) videoları için 1920x1080, 5 dakikadan uzun ders. Senaryoda `"layout": "landscape"`.
+
+* Ekran: tahta ve değerlendirme barı solda; başlık, maskot, konuşma balonu ve **bölüm listesi** sağda.
+  O anki bölüm parlar, bitenler ✓ alır. Hamle şeridi tahtanın altında, logo sağ üst köşede.
+* Bölüm: bir sahneye `"chapter": "<ad>"` ve `"fen": "<pozisyon>"` yazılır. Tahta yeni pozisyona geçer, hamle şeridi
+  sıfırlanır, tahtanın üstünde "BÖLÜM N" kartı çıkar. Kapanış sahnesinde `"chaptersDone": true`.
+* Her bölüm aynı akışı izler:
+  1. fikir
+  2. pozisyon
+  3. hamleler
+  4. MAT
+  Bölüm içinde `mark`/`goto` ile yan varyant gösterilebilir. Mattan sonra özet sahnesi yoktur.
+* `yayin/<id>.md` açıklamasına YouTube bölümleri ("0:00 Giriş", "0:17 1. Merdiven matı"…) kendiliğinden eklenir.
+* Kapak 1280x720 YouTube küçük resmi olarak çıkar.
+* Render: `--fps 30` yeterli; 6 dakikalık video 4 çekirdekte yaklaşık 6 dakika sürer.
+* `#shorts` hashtag'i kullanılmaz.
+
+> Chess Lab için yeni video üret. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
+> "temel oyunsonu matları"). chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+## Yeni format önerileri (soru ve sayaç içermez)
+
+Henüz örneği üretilmedi; her biri Shorts ya da yatay uzun ders olarak yapılabilir.
+
+| Öneri | Ne anlatır | Akış |
+|-------|-----------|------|
+| **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma, aşırı yüklenme | motifi tanıt → özgün pozisyon → kazanç |
+| **Oyunsonu Tekniği** | Vezir + şah ile mat, kale + şah ile mat, Lucena köprüsü | hedef → adım adım teknik → MAT ya da terfi |
+| **Taşın Gücü** | Bir taşın en iyi işi: açık dosyadaki kale, merkezdeki at, fil çifti | taşın kuralı → özgün pozisyon → kazanç |
+| **Hamle Hamle Bir Oyun** | Stockfish'in kendine karşı oynadığı özgün bir oyun | hızlı ileri sarma (`fast`) → 2–3 kritik an → sonuç |
+| **Plan Dersi** | Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu ilerletmek | durum → plan → uygulama → kazanç |
+
 ## Ev kuralları (her formatta)
 
 1. **Her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez.
@@ -127,7 +166,7 @@ Satranç tarihinden bir oyun ya da etüt.
    * sabit yorum
    * `node src/publish.js` sınırları kontrol eder.
 7. **Teslim:** üretilenler şunlardır:
-   * `output/<id>.mp4`
+   * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
    * `output/<id>_kapak.jpg`
    * `yayin/<id>.md`
    * `seslendirme/<id>.md`

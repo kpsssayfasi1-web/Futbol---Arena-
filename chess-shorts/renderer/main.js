@@ -12,6 +12,7 @@
 
   CS.init = async function (timeline, opts = {}) {
     TL = timeline;
+    CS.setLayout(timeline.meta.layout || 'portrait');
     const canvas = document.getElementById('c');
     canvas.width = L.W;
     canvas.height = L.H;
@@ -340,7 +341,8 @@
       if (step.timerStyle === 'overlay') CS.drawTimer(ctx, step.timer, t - step.t0);
       else CS.drawTimerBar(ctx, step.timer, t - step.t0, theme);
     }
-    if (step.transition) CS.drawRewind(ctx, t - step.t0);
+    if (step.transition === 'rewind') CS.drawRewind(ctx, t - step.t0);
+    if (step.transition === 'chapter') CS.drawChapterCard(ctx, step, t - step.t0, theme);
     if (step.fast) CS.drawFastForward(ctx, step, t, theme);
     if (step.banner) CS.drawBanner(ctx, step.banner, t - fx - 0.15, step.t1 - fx - 0.15);
     if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
@@ -364,6 +366,7 @@
     ctx.restore();
     if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
     CS.drawEmote(ctx, step.mood, t - step.t0, t);
+    if (L.chapters && TL.chapters && TL.chapters.length) CS.drawChapterList(ctx, TL.chapters, step.chapter, t, theme);
     ctx.restore();
 
     if (step.fx.includes('confetti')) CS.drawConfetti(ctx, i + 1, fxAge);

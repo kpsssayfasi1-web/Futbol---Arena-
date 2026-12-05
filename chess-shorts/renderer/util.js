@@ -2,18 +2,52 @@
 (function () {
   const CS = (window.CS = window.CS || {});
 
-  CS.LAYOUT = {
-    W: 1080,
-    H: 1920,
-    header: { y: 132, h: 118 },
-    // The board stops at x=950: YouTube Shorts draws its like/comment/share
-    // buttons over the lower-right edge, so nothing important lives there.
-    mascot: { x: 36, y: 292, w: 252, h: 252 },
-    bubble: { x: 316, y: 292, w: 728, h: 252 },
-    bar: { x: 36, y: 590, w: 36 },
-    board: { x: 86, y: 590, size: 864 },
-    ribbon: { y: 1482, h: 64 },
+  // Layouts: "portrait" for Shorts (1080x1920), "landscape" for long YouTube videos
+  // (1920x1080: board on the left, narrator, captions and chapter list on the right).
+  CS.LAYOUTS = {
+    portrait: {
+      W: 1080,
+      H: 1920,
+      header: { y: 140, cx: 540, w: 880 },
+      // The board stops at x=950: YouTube Shorts draws its like/comment/share
+      // buttons over the lower-right edge, so nothing important lives there.
+      mascot: { x: 36, y: 292, w: 252, h: 252 },
+      bubble: { x: 316, y: 292, w: 728, h: 252 },
+      bar: { x: 36, y: 590, w: 36 },
+      board: { x: 86, y: 590, size: 864 },
+      ribbon: { y: 1482, h: 64 },
+      watermark: { x: 34, y: 18, h: 100, alpha: 0.32 },
+      chapters: null,
+      ctaLabel: ['TAKİP ET', '✓ TAKİPTESİN'],
+    },
+    landscape: {
+      W: 1920,
+      H: 1080,
+      header: { y: 56, cx: 1450, w: 820 },
+      mascot: { x: 1046, y: 262, w: 236, h: 236 },
+      bubble: { x: 1312, y: 250, w: 562, h: 262 },
+      bar: { x: 56, y: 72, w: 34 },
+      board: { x: 106, y: 72, size: 864 },
+      ribbon: { y: 974, h: 64 },
+      watermark: { x: 1800, y: 22, h: 92, alpha: 0.32 },
+      chapters: { x: 1046, y: 560, w: 828, h: 440 },
+      ctaLabel: ['ABONE OL', '✓ ABONE OLDUN'],
+    },
   };
+
+  // Copies a layout into CS.LAYOUT in place: every module keeps a reference to it.
+  CS.setLayout = function (name) {
+    const src = CS.LAYOUTS[name] || CS.LAYOUTS.portrait;
+    Object.keys(src).forEach((k) => {
+      const v = src[k];
+      CS.LAYOUT[k] = v && typeof v === 'object' && !Array.isArray(v) ? { ...v } : v;
+    });
+    CS.LAYOUT.name = CS.LAYOUTS[name] ? name : 'portrait';
+    return CS.LAYOUT;
+  };
+
+  CS.LAYOUT = {};
+  CS.setLayout('portrait');
 
   CS.loadImage = (src) => new Promise((resolve, reject) => {
     const img = new Image();

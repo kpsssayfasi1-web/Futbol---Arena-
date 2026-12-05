@@ -121,7 +121,14 @@ async function renderCover(browser, timeline, spec) {
   await page.close();
   fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
   const file = path.join(ROOT, 'output', `${timeline.id}_kapak.jpg`);
-  fs.writeFileSync(file, Buffer.from(data, 'base64'));
+  if (timeline.meta.layout === 'landscape') {
+    // YouTube thumbnails: 1280x720, under 2 MB.
+    const raw = path.join(ROOT, 'build', timeline.id, 'kapak_full.jpg');
+    fs.writeFileSync(raw, Buffer.from(data, 'base64'));
+    await run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', file]);
+  } else {
+    fs.writeFileSync(file, Buffer.from(data, 'base64'));
+  }
   console.log('Kapak hazır: ' + file);
 }
 

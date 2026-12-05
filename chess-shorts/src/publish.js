@@ -11,9 +11,32 @@ function tagsLength(tags) {
   return tags.reduce((n, t) => n + t.length + (t.includes(' ') ? 2 : 0), 0) + Math.max(0, tags.length - 1);
 }
 
-function buildDescription(yt, channel) {
+function stamp(t) {
+  const s = Math.floor(t);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+// YouTube chapter list ("0:00 Giriş", "0:21 Koridor matı" ...) for long videos.
+function chapterLines(timeline, introLabel = 'Giriş') {
+  if (!timeline || !timeline.chapters || !timeline.chapters.length) return [];
+  const out = [];
+  timeline.steps.forEach((s, i) => {
+    const prev = timeline.steps[i - 1];
+    const key = s.chapter ? `${s.chapter.index}|${s.chapter.name}` : 'intro';
+    const prevKey = prev ? (prev.chapter ? `${prev.chapter.index}|${prev.chapter.name}` : 'intro') : null;
+    if (key === prevKey) return;
+    const name = s.chapter ? s.chapter.name : introLabel;
+    if (!name) return;
+    out.push(`${out.length ? stamp(s.t0) : '0:00'} ${s.chapter ? `${s.chapter.index + 1}. ${name}` : name}`);
+  });
+  return out;
+}
+
+function buildDescription(yt, channel, timeline) {
   const parts = [yt.description.trim()];
-  if (channel && channel.handle) parts.push(`Her gün yeni satranç Shorts'u için abone ol: ${channel.handle}`);
+  const chapters = chapterLines(timeline, yt.chapterIntro);
+  if (chapters.length) parts.push(['Bölümler:', ...chapters].join('\n'));
+  if (channel && channel.handle) parts.push(`Yeni satranç dersleri için abone ol: ${channel.handle}`);
   parts.push(CREDITS);
   parts.push(yt.hashtags.join(' '));
   return parts.join('\n\n');
@@ -36,7 +59,7 @@ function writePublishSheet(script, timeline, file) {
   const yt = script.youtube;
   const problems = validate(yt);
   if (problems.length) throw new Error(`YouTube bilgileri (${script.id}): ${problems.join('; ')}`);
-  const description = buildDescription(yt, timeline.meta.channel);
+  const description = buildDescription(yt, timeline.meta.channel, timeline);
   if (description.length > LIMITS.description) throw new Error('Açıklama 5000 karakteri aşıyor');
   const lines = [
     `# YouTube yükleme bilgileri — ${script.id}`,
@@ -71,4 +94,4 @@ function writePublishSheet(script, timeline, file) {
   fs.writeFileSync(file, lines.join('\n'));
 }
 
-module.exports = { writePublishSheet, validate, tagsLength, buildDescription };
+module.exports = { writePublishSheet, validate, tagsLength, buildDescription, chapterLines };

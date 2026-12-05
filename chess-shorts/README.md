@@ -104,10 +104,13 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `timer` | Saniye cinsinden "durdur ve düşün" sayacı |
 | `mark` / `goto` | Pozisyonu işaretle / oraya geri sar (alternatif varyant göstermek için) |
 | `fast` | `true`: çok hamleli sahne hızlı oynar, "HIZLI İLERİ" / "MATA n HAMLE" sayacı görünür |
-| `cta` | `true` ise kapanış "Takip et" kartı |
+| `cta` | `true` ise kapanış kartı ("Takip et"; yatay videoda "Abone ol") |
+| `chapter` + `fen` | Yeni bölüm: tahta bu pozisyona geçer, "BÖLÜM N" kartı çıkar (uzun dersler) |
+| `chaptersDone` | `true`: bölümler bitti, liste hepsini ✓ gösterir (kapanış sahnesi) |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 
-Başlık seviyesinde: `title`, `subtitle`, `fen`, `orientation` (white/black), `theme` (walnut/emerald/ocean),
+Başlık seviyesinde: `layout` (`portrait` = 1080x1920 Shorts, varsayılan; `landscape` = 1920x1080 uzun video,
+bölüm listesi ve 1280x720 kapakla), `title`, `subtitle`, `fen`, `orientation` (white/black), `theme` (walnut/emerald/ocean),
 `pieceSet` (cburnett/merida/chessnut), `channel: {name, handle}`, `style` (calm/energetic) ve:
 
 **`cover`** — Shorts kapağı:

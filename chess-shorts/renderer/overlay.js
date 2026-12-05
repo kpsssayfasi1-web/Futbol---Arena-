@@ -11,13 +11,14 @@
     ctx.translate(0, (1 - p) * -60);
     let size = 54;
     ctx.font = `900 ${size}px Poppins`;
-    while (ctx.measureText(meta.title).width > L.W - 200 && size > 30) {
+    const hd = L.header;
+    while (ctx.measureText(meta.title).width > hd.w - 70 && size > 30) {
       size -= 2;
       ctx.font = `900 ${size}px Poppins`;
     }
     const tw = ctx.measureText(meta.title).width + 70;
-    const x = (L.W - tw) / 2;
-    const y = 140;
+    const x = hd.cx - tw / 2;
+    const y = hd.y;
     const h = 88;
     ctx.shadowColor = CS.hexA(theme.accent, 0.55);
     ctx.shadowBlur = 30;
@@ -43,11 +44,11 @@
     ctx.fillStyle = '#0d1328';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(meta.title, L.W / 2, y + h / 2 + 3);
+    ctx.fillText(meta.title, hd.cx, y + h / 2 + 3);
     if (meta.subtitle) {
       ctx.font = '600 28px Poppins';
       ctx.fillStyle = 'rgba(255,255,255,0.78)';
-      ctx.fillText(meta.subtitle, L.W / 2, y + h + 28);
+      ctx.fillText(meta.subtitle, hd.cx, y + h + 28);
     }
     ctx.restore();
   };
@@ -345,8 +346,8 @@
   // Little comic emotes next to the mascot: ? ! sweat drop, sparkles, tear.
   // Channel logo silhouette, semi-transparent, in the top-left corner (clear of the
   // Shorts UI, which uses the top-right and the bottom of the screen).
-  CS.WATERMARK_SPOT = { x: 34, y: 18, h: 100, alpha: 0.32 };
-  CS.drawWatermark = function (ctx, spot = CS.WATERMARK_SPOT) {
+  // Landscape videos carry it in the top-right corner, beside the title.
+  CS.drawWatermark = function (ctx, spot = L.watermark) {
     const img = CS.WATERMARK;
     if (!img) return;
     const w = (img.width / img.height) * spot.h;
@@ -466,7 +467,7 @@
     ctx.shadowColor = 'transparent';
     ctx.fillStyle = '#fff';
     ctx.font = '900 46px Poppins';
-    ctx.fillText(tapped ? '✓ TAKİPTESİN' : 'TAKİP ET', 0, 4);
+    ctx.fillText(tapped ? L.ctaLabel[1] : L.ctaLabel[0], 0, 4);
     ctx.restore();
     void press;
     // tap ripple
@@ -550,6 +551,107 @@
       ctx.fillStyle = fg;
       ctx.fillRect(left, y - 4, 90, h + 8);
     }
+  };
+
+  // ---------- chapters (long videos) ----------
+  // Card over the board when a new chapter (new position) starts.
+  CS.drawChapterCard = function (ctx, step, age, theme) {
+    const life = 2.4;
+    if (!step.chapter || age < 0 || age > life) return;
+    const p = CS.ease.outBack(CS.prog(age, 0.05, 0.4), 1.6);
+    const out = CS.prog(age, life - 0.4, 0.4);
+    const { x, y, size } = L.board;
+    const cx = x + size / 2;
+    const cy = y + size / 2;
+    ctx.save();
+    ctx.globalAlpha = 1 - out;
+    ctx.fillStyle = `rgba(5,7,15,${0.5 * CS.clamp(p)})`;
+    ctx.fillRect(x, y, size, size);
+    ctx.translate(cx, cy + (1 - p) * 60);
+    const w = size - 120;
+    const h = 250;
+    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = 40;
+    ctx.fillStyle = '#121a34';
+    CS.roundRect(ctx, -w / 2, -h / 2, w, h, 36);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = theme.accent;
+    ctx.font = '800 34px Poppins';
+    ctx.fillText(`BÖLÜM ${step.chapter.index + 1}`, 0, -58);
+    let fs = 78;
+    ctx.font = `900 ${fs}px Poppins`;
+    const name = CS.upperTr(step.chapter.name);
+    while (ctx.measureText(name).width > w - 70 && fs > 36) { fs -= 2; ctx.font = `900 ${fs}px Poppins`; }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(name, 0, 22);
+    ctx.restore();
+  };
+
+  // Table of contents on the right side of landscape videos; the current chapter glows.
+  CS.drawChapterList = function (ctx, chapters, current, t, theme) {
+    const box = L.chapters;
+    const a = CS.ease.outCubic(CS.prog(t, 0.3, 0.6));
+    if (a <= 0) return;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(12,18,38,0.72)';
+    CS.roundRect(ctx, box.x, box.y, box.w, box.h, 28);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    ctx.font = '800 24px Poppins';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('BU VİDEODA', box.x + 30, box.y + 34);
+    const cols = chapters.length > 5 ? 2 : 1;
+    const rows = Math.ceil(chapters.length / cols);
+    const colW = (box.w - 40) / cols;
+    const rowH = Math.min(84, (box.h - 76) / rows);
+    const cur = current ? current.index : -1;
+    chapters.forEach((name, i) => {
+      const col = Math.floor(i / rows);
+      const row = i % rows;
+      const x = box.x + 20 + col * colW;
+      const y = box.y + 64 + row * rowH;
+      const active = i === cur;
+      const done = i < cur;
+      if (active) {
+        const pulse = 0.85 + 0.15 * Math.sin(t * 3);
+        ctx.fillStyle = CS.hexA(theme.accent, 0.22 * pulse);
+        CS.roundRect(ctx, x, y + 4, colW - 12, rowH - 8, 18);
+        ctx.fill();
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+      const r = 21;
+      const cx = x + 18 + r;
+      const cy = y + rowH / 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = active ? theme.accent : done ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.1)';
+      ctx.fill();
+      ctx.fillStyle = active ? '#0d1328' : '#ffffff';
+      ctx.font = '800 22px Poppins';
+      ctx.textAlign = 'center';
+      ctx.fillText(done ? '✓' : String(i + 1), cx, cy + 1);
+      ctx.textAlign = 'left';
+      ctx.font = `${active ? 800 : 700} 28px Poppins`;
+      ctx.fillStyle = active ? '#ffffff' : done ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.78)';
+      let label = CS.upperTr(name);
+      const maxW = colW - 96;
+      while (ctx.measureText(label).width > maxW && label.length > 4) label = label.slice(0, -2) + '…';
+      ctx.fillText(label, cx + r + 16, cy + 2);
+    });
+    ctx.restore();
   };
 
   // ---------- effects ----------

@@ -1,0 +1,778 @@
+{
+  "id": "yedi-mat-deseni",
+  "layout": "landscape",
+  "title": "7 TEMEL MAT DESENİ",
+  "subtitle": "Chess Lab · Uzun ders",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Yedi pozisyonun hepsi bu video için kurgulandı (bilinen bir oyun değil). Her ana varyant Stockfish 16 ile derinlik 26'da doğrulandı: merdiven 4 hamlede, koridor 2, öpücük 2, boğulmuş 2, Arap 3, Anastasya 3, Boden 2 hamlede mat. Öpücük matında siyahın her cevabı 2. hamlede mat yer; videoda 1...Re8 gösterilir.",
+  "scenes": [
+    {
+      "say": "Bu derste yedi temel mat desenini öğreneceğiz. Her desende önce fikri görüyoruz, sonra bir örnek pozisyonda adım adım mata gidiyoruz.",
+      "caption": "7 MAT DESENİ: *ADIM ADIM*",
+      "mood": "smile"
+    },
+    {
+      "say": "Bu desenleri tanıyan oyuncu, oyun sırasında mat fırsatını çok daha çabuk görür. İlk desenle başlayalım.",
+      "caption": "DESENİ TANI, *MATI GÖR*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Merdiven matı",
+      "fen": "8/8/8/8/6k1/8/R7/1R5K w - - 0 1",
+      "say": "Birinci desen: merdiven matı. İki kale, şahı basamak basamak tahtanın kenarına iter. Kalelerden biri bir hattı keser, diğeri bir sonrakini.",
+      "caption": "MERDİVEN MATI: *İKİ KALE*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyah şah g4'te. Beyaz şah h1'de duruyor ve bu işe karışmıyor; matı yalnızca iki kale yapacak. Hedefimiz siyah şahı h dosyasına, yani tahtanın kenarına itmek.",
+      "caption": "HEDEF: *h DOSYASI*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g4",
+          "red"
+        ],
+        [
+          "h1",
+          "yellow"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Rf2",
+      "glyph": "!",
+      "say": "Kale f2'ye geliyor ve f dosyasını kesiyor. Şah artık f dosyasına geçemez.",
+      "caption": "Kf2: *f DOSYASI KAPALI*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "f8",
+          "red"
+        ],
+        [
+          "f5",
+          "red"
+        ],
+        [
+          "f3",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Kg3",
+      "say": "Şah kaleye yaklaşıp ona saldırıyor.",
+      "caption": "Şg3: *KALEYE SALDIRI*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "g3",
+          "f2",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rf7",
+      "glyph": "!",
+      "say": "Merdivenin kuralı şu: şah kaleye yaklaşırsa, kale uzaklaşır. Kale f7'ye çekiliyor ve f dosyası hâlâ kapalı.",
+      "caption": "KURAL: *ŞAH YAKLAŞIRSA KALE UZAKLAŞIR*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "f2",
+          "f7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Kh4",
+      "say": "Şah h4'e geçiyor.",
+      "caption": "Şh4",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rg1",
+      "glyph": "!",
+      "say": "İkinci kale g1'e geliyor ve g dosyasını kesiyor. Şah artık yalnızca h dosyasında hareket edebilir.",
+      "caption": "Kg1: *g DOSYASI DA KAPALI*",
+      "mood": "smug",
+      "highlights": [
+        [
+          "g5",
+          "red"
+        ],
+        [
+          "g4",
+          "red"
+        ],
+        [
+          "g3",
+          "red"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Kh5",
+        "Rh7#"
+      ],
+      "glyph": "!",
+      "say": "Şah h5'e çıkıyor. Kale h7'ye gelip h dosyası boyunca şah çekiyor. g dosyasını öbür kale tutuyor. Mat.",
+      "caption": "Kh7# *MERDİVEN MATI!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "h5",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Koridor matı",
+      "fen": "2r3k1/pp3ppp/1qn5/8/8/4Q2P/PP3PP1/4R1K1 w - - 0 1",
+      "say": "İkinci desen: koridor matı. Şah son sırada ve önündeki kendi piyonları kaçış yolunu kapatıyor. Son sıraya gelen bir kale ya da vezir mat eder.",
+      "caption": "KORİDOR MATI: *SON SIRA*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyah şahın önünde f7, g7 ve h7 piyonları var. Son sırayı koruyan tek taş, c8'deki kale.",
+      "caption": "TEK SAVUNUCU: *c8 KALESİ*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "f7",
+          "yellow"
+        ],
+        [
+          "g7",
+          "yellow"
+        ],
+        [
+          "h7",
+          "yellow"
+        ],
+        [
+          "c8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Beyazın e dosyasında iki taşı var: vezir ve kale. Siyah ise e8'i yalnızca bir taşla koruyor. İki saldıran, bir savunan.",
+      "caption": "İKİ SALDIRAN, *BİR SAVUNAN*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "e3",
+          "e8",
+          "green"
+        ],
+        [
+          "c8",
+          "e8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Qe8+",
+      "glyph": "!!",
+      "say": "Vezir e8'e gelip şah çekiyor ve kendini feda ediyor.",
+      "caption": "Ve8+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Rxe8",
+      "say": "Siyah kaleyle almak zorunda. Böylece son sırayı koruyan kale de e8'e çekilmiş oldu.",
+      "caption": "Kxe8: *SAVUNUCU ÇEKİLDİ*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rxe8#",
+      "glyph": "!",
+      "say": "Beyaz kale e8'de alıyor. Şah, kendi piyonlarının arkasından çıkamıyor. Koridor matı.",
+      "caption": "Kxe8# *KORİDOR MATI!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "f7",
+          "yellow"
+        ],
+        [
+          "g7",
+          "yellow"
+        ],
+        [
+          "h7",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Öpücük matı",
+      "fen": "r1q2rk1/pp3p1p/2n2Bp1/8/8/8/PP1Q1PPP/R2R2K1 w - - 0 1",
+      "say": "Üçüncü desen: öpücük matı. Vezir şahın hemen yanına gelir. Başka bir taş da vezire destek olur, bu yüzden şah veziri alamaz.",
+      "caption": "ÖPÜCÜK MATI: *VEZİR + DESTEK*",
+      "mood": "smile"
+    },
+    {
+      "say": "f6'daki fil g7 karesine bakıyor. Siyahın kara kareli fili yok, bu yüzden g7 karesini savunmak zor. Vezir oraya ulaşırsa, fil onu koruyacak.",
+      "caption": "ZAYIF KARE: *g7*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g7",
+          "red"
+        ]
+      ],
+      "arrows": [
+        [
+          "f6",
+          "g7",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "move": "Qh6",
+      "glyph": "!",
+      "say": "Vezir h6'ya geliyor. Tehdit açık: vezir g7'ye gelirse mat.",
+      "caption": "Vh6! *TEHDİT: Vg7*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "h6",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Re8",
+      "say": "Siyah kalesini e8'e çekip şaha f8 karesini açıyor. Ama bu yetmiyor.",
+      "caption": "Ke8: *f8 AÇILDI*",
+      "mood": "worried",
+      "highlights": [
+        [
+          "f8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Qg7#",
+      "glyph": "!",
+      "say": "Vezir g7'ye geliyor. Fil veziri koruyor, şah alamaz. f8 ve h8 karelerini de vezir tutuyor. Öpücük matı.",
+      "caption": "Vg7# *ÖPÜCÜK MATI!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "f8",
+          "red"
+        ],
+        [
+          "h8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Boğulmuş mat",
+      "fen": "r4r1k/pp4pp/1qn5/3Q2N1/2B5/8/PP3PPP/6K1 w - - 0 1",
+      "say": "Dördüncü desen: boğulmuş mat. Şahın etrafı kendi taşlarıyla dolu. Tek bir at onu mat eder.",
+      "caption": "BOĞULMUŞ MAT: *TEK AT*",
+      "mood": "smile"
+    },
+    {
+      "say": "Şah h8'de. g7 ve h7'de piyonlar, f8'de kale var. Şahın gidebileceği tek boş kare g8.",
+      "caption": "TEK BOŞ KARE: *g8*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g8",
+          "yellow"
+        ],
+        [
+          "g7",
+          "red"
+        ],
+        [
+          "h7",
+          "red"
+        ],
+        [
+          "f8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Qg8+",
+      "glyph": "!!",
+      "say": "Vezir g8'e gelip şah çekiyor. c4'teki fil veziri koruyor, bu yüzden şah veziri alamaz.",
+      "caption": "Vg8+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "c4",
+          "g8",
+          "blue"
+        ]
+      ],
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Rxg8",
+      "say": "Kale veziri almak zorunda. Şahın son boş karesi de böylece kendi kalesiyle kapandı.",
+      "caption": "Kxg8: *SON KARE KAPANDI*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Nf7#",
+      "glyph": "!",
+      "say": "At f7'den şah çekiyor. Şah, kendi taşlarının arasında sıkıştı. Boğulmuş mat.",
+      "caption": "Af7# *BOĞULMUŞ MAT!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "g8",
+          "yellow"
+        ],
+        [
+          "g7",
+          "yellow"
+        ],
+        [
+          "h7",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Arap matı",
+      "fen": "6rk/pp1R3p/b5p1/8/4N3/8/PP3PPP/6K1 w - - 0 1",
+      "say": "Beşinci desen: Arap matı. Kale ve at, şahı köşede yakalar. Kale şahın hemen yanından şah çeker, at da kaleyi korur.",
+      "caption": "ARAP MATI: *KALE + AT*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyah şah h8 köşesinde. Beyazın kalesi yedinci sırada, atı e4'te.",
+      "caption": "ŞAH *KÖŞEDE*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "h8",
+          "red"
+        ],
+        [
+          "d7",
+          "green"
+        ],
+        [
+          "e4",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Nf6",
+      "glyph": "!",
+      "say": "At f6'ya geliyor. Buradan hem g8'deki kaleye hem h7 piyonuna bakıyor. Tehdit: kale h7'yi alırsa mat.",
+      "caption": "Af6! *TEHDİT: Kxh7#*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "f6",
+          "g8",
+          "red"
+        ],
+        [
+          "d7",
+          "h7",
+          "red"
+        ]
+      ],
+      "mark": "arap"
+    },
+    {
+      "moves": [
+        "Rf8",
+        "Rxh7#"
+      ],
+      "glyph": "!",
+      "say": "Siyah h7'yi korumazsa, örneğin kalesini f8'e çekerse, kale h7'yi alır. At kaleyi korur ve g8'i tutar, g7'yi de kale tutar. Arap matının en bilinen şekli budur.",
+      "caption": "Kxh7# *ARAP MATI*",
+      "mood": "smug",
+      "highlights": [
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "g7",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "arap",
+      "move": "Rg7",
+      "say": "Geri saralım. Siyahın doğru savunması, kalesini g7'ye çekip h7'yi korumak.",
+      "caption": "Kg7: *h7 KORUNDU*",
+      "mood": "worried"
+    },
+    {
+      "move": "Rd8+",
+      "glyph": "!",
+      "say": "Bu kez beyaz kale sekizinci sıradan şah çekiyor.",
+      "caption": "Kd8+ *SON SIRADAN ŞAH*",
+      "mood": "smug"
+    },
+    {
+      "move": "Rg8",
+      "say": "Siyah kalesini araya koymak zorunda.",
+      "caption": "Kg8: *TEK ÇARE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rxg8#",
+      "glyph": "!",
+      "say": "Kale g8'de alıyor. At kaleyi koruyor, h7'de de şahın kendi piyonu var. Arap matı.",
+      "caption": "Kxg8# *ARAP MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "f6",
+          "g8",
+          "green"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Anastasya matı",
+      "fen": "1q3rk1/pp3ppp/8/3N3Q/8/4R3/PP3PPP/6K1 w - - 0 1",
+      "say": "Altıncı desen: Anastasya matı. At, şahın yan karelerini kapatır. Kale ya da vezir de açık dosyadan mat eder.",
+      "caption": "ANASTASYA MATI: *AT + KALE*",
+      "mood": "smile"
+    },
+    {
+      "say": "Beyazın üç taşı saldırıya hazır: d5'teki at, h5'teki vezir ve e3'teki kale. Siyah şahın önünde f7, g7 ve h7 piyonları var.",
+      "caption": "AT, VEZİR VE *KALE HAZIR*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "d5",
+          "green"
+        ],
+        [
+          "h5",
+          "green"
+        ],
+        [
+          "e3",
+          "green"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Ne7+",
+        "Kh8"
+      ],
+      "glyph": "!",
+      "say": "At e7'den şah çekiyor. g8 ve g6 karelerini at tutuyor, bu yüzden şah köşeye, h8'e gidiyor.",
+      "caption": "Ae7+ *ŞAH KÖŞEYE*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g6",
+          "red"
+        ],
+        [
+          "g8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Qxh7+",
+      "glyph": "!!",
+      "say": "Vezir h7'deki piyonu alıp şah çekiyor ve kendini feda ediyor. Amaç h dosyasını açmak.",
+      "caption": "Vxh7+!! *h DOSYASINI AÇ*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Kxh7",
+      "say": "Şah veziri almak zorunda. Artık h dosyası açık.",
+      "caption": "Şxh7: *DOSYA AÇIK*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "e3",
+          "h3",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Rh3#",
+      "glyph": "!",
+      "say": "Kale h3'e gelip şah çekiyor. g8 ve g6'yı at tutuyor, g7'de şahın kendi piyonu var. Anastasya matı.",
+      "caption": "Kh3# *ANASTASYA MATI!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "g6",
+          "red"
+        ],
+        [
+          "g7",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chapter": "Boden matı",
+      "fen": "2kr3r/pp1n2pp/2b1p3/8/5B2/5Q2/PPP2PPP/3R1BK1 w - - 0 1",
+      "say": "Yedinci desen: Boden matı. İki fil, çapraz iki hat üzerinden şahı mat eder.",
+      "caption": "BODEN MATI: *İKİ FİL*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyah uzun rok yapmış. f4'teki fil b8 ve c7 karelerini tutuyor. d7 ve d8'de ise siyahın kendi taşları var.",
+      "caption": "f4 FİLİ: *b8 VE c7*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "f4",
+          "b8",
+          "blue"
+        ]
+      ],
+      "highlights": [
+        [
+          "d7",
+          "yellow"
+        ],
+        [
+          "d8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Qxc6+",
+      "glyph": "!!",
+      "say": "Vezir c6'daki fili alıp şah çekiyor ve kendini feda ediyor.",
+      "caption": "Vxc6+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "bxc6",
+      "say": "Siyah b piyonuyla alıyor. Böylece b7 karesi boşaldı ve a6'dan c8'e uzanan çapraz açıldı.",
+      "caption": "bxc6: *ÇAPRAZ AÇILDI*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "f1",
+          "a6",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Ba6#",
+      "glyph": "!",
+      "say": "Fil a6'ya gelip şah çekiyor. Bir fil b7'yi, öbürü b8 ve c7'yi tutuyor. Boden matı.",
+      "caption": "Fa6# *BODEN MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "a6",
+          "c8",
+          "red"
+        ],
+        [
+          "f4",
+          "b8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chaptersDone": true,
+      "say": "Yeni satranç dersleri için Chess Lab'e abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 26,
+    "lines": [
+      "7 TEMEL",
+      "*MAT DESENİ*"
+    ],
+    "chip": "Satranç dersi · Adım adım",
+    "highlights": [
+      [
+        "h8",
+        "red"
+      ],
+      [
+        "g8",
+        "yellow"
+      ],
+      [
+        "g7",
+        "yellow"
+      ],
+      [
+        "h7",
+        "yellow"
+      ]
+    ],
+    "arrows": [
+      [
+        "f7",
+        "h8",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "MAT!",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "excited"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "7 temel mat deseni: Adım adım satranç dersi ♟️",
+      "Her satranççının bilmesi gereken 7 mat deseni | Chess Lab",
+      "Merdivenden Boden'e: 7 mat deseni tek videoda"
+    ],
+    "description": "Satrançta mat desenlerini tanımak, oyun sırasında mat fırsatını çok daha çabuk görmeni sağlar. Bu derste yedi temel deseni, her biri için özel olarak kurgulanmış bir pozisyonda adım adım gösteriyoruz.\n\nBu derste öğrenecekler:\n• Merdiven matı: iki kale ile şahı kenara itmek\n• Koridor matı: son sıra zayıflığı\n• Öpücük matı: destekli vezir\n• Boğulmuş mat: tek atla mat\n• Arap matı: kale ve at köşede\n• Anastasya matı: at ve açık h dosyası\n• Boden matı: iki fil çaprazlama\n\n♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "chapterIntro": "Giriş",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançdersi",
+      "#matdesenleri",
+      "#satrançöğren",
+      "#checkmate"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "satranç dersi",
+      "mat desenleri",
+      "satranç öğren",
+      "yeni başlayanlar için satranç",
+      "merdiven matı",
+      "koridor matı",
+      "öpücük matı",
+      "boğulmuş mat",
+      "arap matı",
+      "anastasya matı",
+      "boden matı",
+      "satranç taktikleri",
+      "chess",
+      "checkmate patterns",
+      "back rank mate",
+      "smothered mate",
+      "arabian mate",
+      "anastasia's mate",
+      "boden's mate"
+    ],
+    "pinnedComment": "Yedi desenin özeti: merdiven, koridor, öpücük, boğulmuş, Arap, Anastasya ve Boden matı. Bölümler açıklamada; istediğin desene doğrudan atlayabilirsin. ♟️"
+  }
+}

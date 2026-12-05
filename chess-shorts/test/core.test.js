@@ -63,3 +63,42 @@ test('both published scripts carry valid YouTube data and a cover', () => {
     assert.ok(s.cover && s.cover.lines.length, id);
   }
 });
+
+test('reads a lone file letter before "dosya" / "piyon" aloud', () => {
+  assert.strictEqual(speakSquares('h dosyası açık'), 'he dosyası açık');
+  assert.strictEqual(speakSquares('Siyah b piyonuyla alıyor'), 'Siyah be piyonuyla alıyor');
+  assert.strictEqual(speakSquares('Bu bir kale'), 'Bu bir kale');
+});
+
+test('builds the landscape long lesson: 7 chapters, each a new position ending in mate', async () => {
+  const tl = await build(path.join(__dirname, '..', 'scripts', 'yedi-mat-deseni.json'), { depth: 10 });
+  assert.strictEqual(tl.meta.layout, 'landscape');
+  assert.deepStrictEqual([tl.meta.width, tl.meta.height], [1920, 1080]);
+  assert.strictEqual(tl.chapters.length, 7);
+  const starts = tl.steps.filter((s) => s.transition === 'chapter');
+  assert.strictEqual(starts.length, 7);
+  starts.forEach((s, i) => {
+    assert.strictEqual(s.chapter.index, i);
+    assert.strictEqual(s.line.length, 0, 'move list resets at a new chapter');
+    const chapterSteps = tl.steps.filter((x) => x.chapter && x.chapter.index === i && x.chapter.name);
+    assert.ok(chapterSteps.some((x) => x.moves.some((m) => m.mate)), `chapter ${i + 1} ends in mate`);
+  });
+  assert.ok(tl.steps.every((s) => !s.timer), 'no think timer in lessons');
+  assert.ok(tl.steps[tl.steps.length - 1].cta);
+});
+
+test('lists YouTube chapters from 0:00 for long videos', () => {
+  const { chapterLines } = require('../src/publish');
+  const step = (t0, chapter) => ({ t0, chapter });
+  const tl = { chapters: ['A', 'B', 'C'], steps: [step(0, null), step(17.4, { index: 0, name: 'A' }), step(30, { index: 0, name: 'A' }), step(66, { index: 1, name: 'B' }), step(130, { index: 2, name: 'C' }), step(200, { index: 3, name: null })] };
+  assert.deepStrictEqual(chapterLines(tl), ['0:00 Giriş', '0:17 1. A', '1:06 2. B', '2:10 3. C']);
+  assert.deepStrictEqual(chapterLines({ steps: [] }), []);
+});
+
+test('the long lesson has valid YouTube data without #shorts and with chess lab first', () => {
+  const s = require('../scripts/yedi-mat-deseni.json');
+  assert.deepStrictEqual(validate(s.youtube), []);
+  assert.ok(!s.youtube.hashtags.includes('#shorts'));
+  assert.ok(s.youtube.hashtags.includes('#chesslab'));
+  assert.strictEqual(s.youtube.tags[0], 'chess lab');
+});
