@@ -247,6 +247,54 @@
 
   // Countdown that keeps the board visible (for puzzles): a draining bar under
   // the board plus a pulsing gold frame on every second.
+  // ---------- fast-forward chip with a "mate in n" countdown ----------
+  // Shown while a "fast" scene plays a long finish move by move.
+  CS.drawFastForward = function (ctx, step, t, theme) {
+    const moves = step.moves;
+    if (!moves.length) return;
+    const end = moves[moves.length - 1].at + CS.MOVE_DUR;
+    const a = CS.prog(t, step.t0, 0.25) * (1 - CS.prog(t, end + 0.6, 0.3));
+    if (a <= 0) return;
+    const last = moves[moves.length - 1];
+    const mating = /#$/.test(last.san || '');
+    const left = moves.filter((m) => m.color === last.color && m.at + CS.MOVE_DUR > t).length;
+    const label = mating && left > 0 ? `MATA ${left} HAMLE` : mating ? 'MAT!' : 'HIZLI İLERİ';
+    const { x, y, size } = L.board;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.font = '900 34px Poppins';
+    const w = ctx.measureText(label).width + 104;
+    const h = 64;
+    const cx = x + size - w - 18;
+    const cy = y + 18;
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = 'rgba(12,18,38,0.92)';
+    CS.roundRect(ctx, cx, cy, w, h, h / 2);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    // two play triangles, pulsing alternately
+    for (let k = 0; k < 2; k++) {
+      const pulse = 0.55 + 0.45 * Math.max(0, Math.sin(t * 9 - k * 1.2));
+      ctx.fillStyle = CS.hexA(theme.accent, pulse);
+      const tx = cx + 26 + k * 22;
+      ctx.beginPath();
+      ctx.moveTo(tx, cy + h / 2 - 14);
+      ctx.lineTo(tx + 20, cy + h / 2);
+      ctx.lineTo(tx, cy + h / 2 + 14);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx + 84, cy + h / 2 + 2);
+    ctx.restore();
+  };
+
   CS.drawTimerBar = function (ctx, secs, age, theme) {
     const start = 0.3;
     const p = CS.clamp((age - start) / secs);

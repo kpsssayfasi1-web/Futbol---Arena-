@@ -17,6 +17,7 @@ const TIMING = {
   tailPad: 0.45, // silence after each line
   firstMoveAt: 0.35,
   moveGap: 0.62, // spacing of moves in multi-move scenes
+  fastGap: 0.5, // fast-forward scenes ("fast": true) that play a long finish
   moveDuration: 0.34,
   ctaMin: 4.2,
   introPad: 0.6, // board intro animation before the first line
@@ -106,7 +107,7 @@ async function evaluateAll(fens, depth) {
 }
 
 function sceneDuration(scene, speech, moveCount) {
-  const moveSpan = moveCount ? TIMING.firstMoveAt + (moveCount - 1) * TIMING.moveGap + TIMING.moveDuration + 0.5 : 0;
+  const moveSpan = moveCount ? TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : TIMING.moveGap) + TIMING.moveDuration + 0.5 : 0;
   let d = Math.max(TIMING.minScene, speech + TIMING.tailPad, moveSpan);
   if (scene.timer) d = Math.max(d, scene.timer + 1.2);
   if (scene.cta) d = Math.max(d, TIMING.ctaMin);
@@ -140,7 +141,9 @@ async function build(scriptPath, opts = {}) {
     const voFile = findVoiceFile(voDir, i);
     const speech = voFile ? audioDuration(voFile) : estimateSpeech(scene.say);
     const dur = sceneDuration(scene, speech, moves.length);
-    const gap = moves.length > 1 ? Math.min(1.1, Math.max(TIMING.moveGap, (speech - 0.4) / moves.length)) : 0;
+    const gap = moves.length > 1
+      ? scene.fast ? TIMING.fastGap : Math.min(1.1, Math.max(TIMING.moveGap, (speech - 0.4) / moves.length))
+      : 0;
 
     moves.forEach((m, k) => {
       m.at = t + (scene.moveAt ?? TIMING.firstMoveAt) + (transition ? 0.9 : 0) + k * gap;
@@ -169,6 +172,7 @@ async function build(scriptPath, opts = {}) {
       zoom: scene.zoom || null,
       timer: scene.timer || 0,
       cta: !!scene.cta,
+      fast: !!scene.fast,
       transition,
     };
     steps.push(step);

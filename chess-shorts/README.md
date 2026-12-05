@@ -58,6 +58,16 @@ Her render şunları da yazar:
   yumuşatılır (`[warmly]`, `[softly]`, `[curious]`), ünlemler noktaya, BÜYÜK HARF kelimeler normale çevrilir.
   Daha coşkulu anlatım için `"style": "energetic"`.
 
+## Pozisyondan mata: devamını kurgulamak
+
+```bash
+node src/mateline.js "<fen>" [--moves "c7 Rd6+"] [--depth 24]
+```
+
+Stockfish her iki tarafı da oynar: saldıran en hızlı matı, savunan en uzun direnişi seçer; çıktıdaki hamleleri
+sahnelere (`moves`, hızlı bitiş için `"fast": true`) koyarak "normal bir pozisyon... birkaç hamle sonra mat"
+videosu kurgulanır. Örnek: `scripts/lasker.json` (Ed. Lasker - Thomas 1912, vezir fedası ve şah avı).
+
 ## Kendi bulmacalarımız
 
 ```bash
@@ -91,6 +101,7 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `zoom` | `{"square":"c8","scale":1.15}` |
 | `timer` | Saniye cinsinden "durdur ve düşün" sayacı |
 | `mark` / `goto` | Pozisyonu işaretle / oraya geri sar (alternatif varyant göstermek için) |
+| `fast` | `true`: çok hamleli sahne hızlı oynar, "HIZLI İLERİ" / "MATA n HAMLE" sayacı görünür |
 | `cta` | `true` ise kapanış "Takip et" kartı |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 

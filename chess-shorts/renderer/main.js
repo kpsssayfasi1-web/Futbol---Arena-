@@ -340,12 +340,21 @@
       else CS.drawTimerBar(ctx, step.timer, t - step.t0, theme);
     }
     if (step.transition) CS.drawRewind(ctx, t - step.t0);
+    if (step.fast) CS.drawFastForward(ctx, step, t, theme);
     if (step.banner) CS.drawBanner(ctx, step.banner, t - fx - 0.15, step.t1 - fx - 0.15);
     if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
 
     const visibleLine = step.line.slice(0, step.line.length - step.moves.filter((m) => landing(m) > t).length);
     const lastLanded = step.moves.filter((m) => landing(m) <= t).pop();
-    CS.drawRibbon(ctx, visibleLine, lastLanded ? t - landing(lastLanded) : 99);
+    // The think-timer bar sits where the move ribbon is: hide the ribbon meanwhile.
+    const timerBar = step.timer && step.timerStyle !== 'overlay';
+    const ribbonAlpha = timerBar ? 1 - CS.prog(t - step.t0, 0, 0.25) + CS.prog(t - step.t0, step.timer + 0.6, 0.35) : 1;
+    if (ribbonAlpha > 0) {
+      ctx.save();
+      ctx.globalAlpha = CS.clamp(ribbonAlpha);
+      CS.drawRibbon(ctx, visibleLine, lastLanded ? t - landing(lastLanded) : 99);
+      ctx.restore();
+    }
 
     const mp = CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
     ctx.save();
