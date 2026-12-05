@@ -1,0 +1,284 @@
+{
+  "id": "zorlayici-hamle",
+  "title": "BİR KALE EKSİK, YİNE DE MAT",
+  "subtitle": "Satranç dersi · Zorlayıcı hamleler",
+  "fen": "1nr2rk1/p4ppp/2p5/q2N4/8/1Q5R/PP3PPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Özgün, kurgulanmış pozisyon (açılış veya bilinen bir oyun değil). Stockfish derinlik 26: 1.Ae7+ ile 4 hamlede mat, siyahın her cevabı zorunlu; beyazın diğer tüm hamleleri -6 ve kaybediyor. Siyah tehdidi: Ve1#.",
+  "scenes": [
+    {
+      "say": "Bu pozisyonu senin için ben kurdum. Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Yine de beyaz dört hamlede mat ediyor. Adım adım bakalım.",
+      "caption": "BİR KALE EKSİK... *AMA MAT VAR*",
+      "mood": "smile"
+    },
+    {
+      "say": "Önce malzemeyi sayalım. Siyahın fazladan bir kalesi var. Üstelik d5'teki at, c6 piyonunun saldırısı altında.",
+      "caption": "SİYAH *BİR KALE* ÖNDE",
+      "mood": "think",
+      "highlights": [
+        [
+          "d5",
+          "red"
+        ]
+      ],
+      "arrows": [
+        [
+          "c6",
+          "d5",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Daha da kötüsü, siyahın bir tehdidi var. Vezir e1'e gelirse bu mat olur, çünkü beyaz şahın önü kendi piyonlarıyla kapalı.",
+      "caption": "TEHDİT: *Ve1 MAT!*",
+      "mood": "worried",
+      "highlights": [
+        [
+          "e1",
+          "red"
+        ],
+        [
+          "f2",
+          "yellow"
+        ],
+        [
+          "g2",
+          "yellow"
+        ],
+        [
+          "h2",
+          "yellow"
+        ]
+      ],
+      "arrows": [
+        [
+          "a5",
+          "e1",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Böyle anlarda kuralımız şu: zorlayıcı hamle oyna. Yani şah çek, rakibe nefes aldırma. Beyazın en güçlü zorlayıcı hamlesi: at e7'den şah.",
+      "caption": "KURAL: *ŞAH ÇEK, NEFES ALDIRMA*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "d5",
+          "e7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "glyph": "!",
+      "say": "At e7'den şah çekiyor. Şimdi kaçış karelerini sayalım. f8'de kendi kalesi, önünde kendi piyonları var. Şahın gidebileceği tek kare h8.",
+      "caption": "Ae7+ *TEK KARE: h8*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "h8",
+          "yellow"
+        ],
+        [
+          "g8",
+          "red"
+        ]
+      ],
+      "move": "Ne7+"
+    },
+    {
+      "move": "Kh8",
+      "say": "Şah köşede. g8'i at tutuyor. h dosyasında şahı koruyan tek taş, h7 piyonu. Onu ortadan kaldırırsak, şah açıkta kalır.",
+      "caption": "HEDEF: *h7 PİYONU*",
+      "mood": "think",
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ],
+        [
+          "g8",
+          "yellow"
+        ]
+      ],
+      "arrows": [
+        [
+          "h3",
+          "h7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Rxh7+",
+      "glyph": "!!",
+      "say": "Kale h7'yi alıyor ve şah çekiyor. Beyaz bir kale daha feda ediyor.",
+      "caption": "Kxh7+!! *KALE FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Kxh7",
+      "say": "Siyahın başka yasal hamlesi yok, şah kaleyi alıyor. Ama dikkat et: kale h3'ten ayrılınca vezirin yolu açıldı.",
+      "caption": "Şxh7: *YOL AÇILDI*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "b3",
+          "h3",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "move": "Qh3+",
+      "glyph": "!",
+      "say": "Vezir h3'e gelip şah çekiyor. Kaçış karelerine bak: g8 ve g6'yı at tutuyor, h6 ve h8 vezirin dosyasında.",
+      "caption": "Vh3+ *KAÇIŞ KARESİ YOK*",
+      "mood": "smug",
+      "highlights": [
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "g6",
+          "red"
+        ],
+        [
+          "h6",
+          "red"
+        ],
+        [
+          "h8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Qh5",
+      "say": "Siyahın tek çaresi, kendi vezirini araya koymak.",
+      "caption": "Vh5: *SON ÇARE*",
+      "mood": "think"
+    },
+    {
+      "move": "Qxh5#",
+      "glyph": "!",
+      "say": "Vezir veziri alıyor ve bu mat. Bir kale eksikken bir kale daha veren beyaz, dört hamlede kazandı.",
+      "caption": "Vxh5# *MAT!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Bugünün dersi üç adım. Bir: rakibin tehdidi varsa, zorlayıcı hamle oyna. İki: şahın kaçış karelerini say. Üç: şahı koruyan son taşı fedayla ortadan kaldır.",
+      "caption": "DERS: *ŞAH ÇEK, KARE SAY, FEDA ET*",
+      "mood": "smile"
+    },
+    {
+      "say": "Sen olsan ilk hamlede ne oynardın? Yorumlara yaz, yeni dersler için takipte kal.",
+      "caption": "YENİ DERSLER: *TAKİPTE KAL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 3,
+    "lines": [
+      "BİR KALE EKSİK",
+      "*4 HAMLEDE MAT!*"
+    ],
+    "chip": "Satranç dersi: Zorlayıcı hamleler",
+    "highlights": [
+      [
+        "g8",
+        "red"
+      ],
+      [
+        "h7",
+        "yellow"
+      ]
+    ],
+    "arrows": [
+      [
+        "d5",
+        "e7",
+        "green"
+      ],
+      [
+        "h3",
+        "h7",
+        "green"
+      ]
+    ],
+    "sticker": {
+      "text": "!!",
+      "color": "red",
+      "x": 300,
+      "y": 1590
+    },
+    "mascot": {
+      "mood": "shock",
+      "x": 560,
+      "y": 1395,
+      "scale": 1.35
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Bir kale eksik, yine de 4 hamlede mat! ♟️",
+      "Şah çek, nefes aldırma! | Zorlayıcı hamleler satranç dersi",
+      "Rakip mat tehdit ediyor... ama ilk mat eden sensin! | Satranç dersi"
+    ],
+    "description": "Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Ama zorlayıcı hamlelerle beyaz, dört hamlede mat ediyor! Bu pozisyonu tamamen kendimiz kurguladık.\n\nBu derste öğrenecekler:\n• Rakibin tehdidini görmek (Ve1 mat tehdidi)\n• Zorlayıcı hamle: şah çek, nefes aldırma\n• Şahın kaçış karelerini saymak\n• Kxh7+!! kale fedası ile savunmayı kaldırmak\n• Vh3+ ve Vxh5# ile matı bitirmek\n\nSen olsan ilk hamlede ne oynardın? Yorumlara yaz!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#satrançdersi",
+      "#mat",
+      "#kalefedası",
+      "#satrançöğren"
+    ],
+    "tags": [
+      "satranç",
+      "satranç shorts",
+      "satranç dersi",
+      "satranç öğren",
+      "zorlayıcı hamleler",
+      "mat kombinasyonu",
+      "kale fedası",
+      "şah çekme",
+      "satranç taktikleri",
+      "yeni başlayanlar için satranç",
+      "satranç bulmaca",
+      "chess",
+      "chess shorts",
+      "checkmate",
+      "rook sacrifice",
+      "forcing moves",
+      "chess tactics"
+    ],
+    "pinnedComment": "Siyahın Ve1 tehdidini fark ettin mi? Sen olsan ilk hamlede ne oynardın? 👇"
+  }
+}
