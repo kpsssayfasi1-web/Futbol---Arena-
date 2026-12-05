@@ -10,30 +10,12 @@
   "source": "Özgün, kurgulanmış pozisyon (açılış veya bilinen bir oyun değil). Stockfish derinlik 26: 1.Ae7+ ile 4 hamlede mat, siyahın her cevabı zorunlu; beyazın diğer tüm hamleleri -6 ve kaybediyor. Siyah tehdidi: Ve1#.",
   "scenes": [
     {
-      "say": "Bu pozisyonu senin için ben kurdum. Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Yine de beyaz dört hamlede mat ediyor. Adım adım bakalım.",
+      "say": "Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Yine de beyaz dört hamlede mat ediyor. Adım adım bakalım.",
       "caption": "BİR KALE EKSİK... *AMA MAT VAR*",
       "mood": "smile"
     },
     {
-      "say": "Önce malzemeyi sayalım. Siyahın fazladan bir kalesi var. Üstelik d5'teki at, c6 piyonunun saldırısı altında.",
-      "caption": "SİYAH *BİR KALE* ÖNDE",
-      "mood": "think",
-      "highlights": [
-        [
-          "d5",
-          "red"
-        ]
-      ],
-      "arrows": [
-        [
-          "c6",
-          "d5",
-          "red"
-        ]
-      ]
-    },
-    {
-      "say": "Daha da kötüsü, siyahın bir tehdidi var. Vezir e1'e gelirse bu mat olur, çünkü beyaz şahın önü kendi piyonlarıyla kapalı.",
+      "say": "Siyahın bir tehdidi var. Vezir e1'e gelirse bu mat olur, çünkü beyaz şahın önü kendi piyonlarıyla kapalı.",
       "caption": "TEHDİT: *Ve1 MAT!*",
       "mood": "worried",
       "highlights": [
@@ -189,11 +171,6 @@
       ]
     },
     {
-      "say": "Bugünün dersi üç adım. Bir: rakibin tehdidi varsa, zorlayıcı hamle oyna. İki: şahın kaçış karelerini say. Üç: şahı koruyan son taşı fedayla ortadan kaldır.",
-      "caption": "DERS: *ŞAH ÇEK, KARE SAY, FEDA ET*",
-      "mood": "smile"
-    },
-    {
       "say": "Sen olsan ilk hamlede ne oynardın? Yorumlara yaz, yeni dersler için takipte kal.",
       "caption": "YENİ DERSLER: *TAKİPTE KAL!*",
       "mood": "smile",
@@ -250,7 +227,7 @@
       "Şah çek, nefes aldırma! | Zorlayıcı hamleler satranç dersi",
       "Rakip mat tehdit ediyor... ama ilk mat eden sensin! | Satranç dersi"
     ],
-    "description": "Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Ama zorlayıcı hamlelerle beyaz, dört hamlede mat ediyor! Bu pozisyonu tamamen kendimiz kurguladık.\n\nBu derste öğrenecekler:\n• Rakibin tehdidini görmek (Ve1 mat tehdidi)\n• Zorlayıcı hamle: şah çek, nefes aldırma\n• Şahın kaçış karelerini saymak\n• Kxh7+!! kale fedası ile savunmayı kaldırmak\n• Vh3+ ve Vxh5# ile matı bitirmek\n\nSen olsan ilk hamlede ne oynardın? Yorumlara yaz!",
+    "description": "Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Ama zorlayıcı hamlelerle beyaz, dört hamlede mat ediyor!\n\nBu derste öğrenecekler:\n• Rakibin tehdidini görmek (Ve1 mat tehdidi)\n• Zorlayıcı hamle: şah çek, nefes aldırma\n• Şahın kaçış karelerini saymak\n• Kxh7+!! kale fedası ile savunmayı kaldırmak\n• Vh3+ ve Vxh5# ile matı bitirmek\n\nSen olsan ilk hamlede ne oynardın? Yorumlara yaz!",
     "hashtags": [
       "#satranç",
       "#shorts",

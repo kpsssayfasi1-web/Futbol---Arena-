@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — zorlayici-hamle
 
-Video: `output/zorlayici-hamle.mp4` (111 sn) · Kapak: `output/zorlayici-hamle_kapak.jpg`
+Video: `output/zorlayici-hamle.mp4` (87 sn) · Kapak: `output/zorlayici-hamle_kapak.jpg`
 
 ## Başlık önerileri
 
@@ -11,7 +11,7 @@ Video: `output/zorlayici-hamle.mp4` (111 sn) · Kapak: `output/zorlayici-hamle_k
 ## Açıklama
 
 ```
-Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Ama zorlayıcı hamlelerle beyaz, dört hamlede mat ediyor! Bu pozisyonu tamamen kendimiz kurguladık.
+Beyaz bir kale eksik ve siyah tek hamlede mat tehdit ediyor. Ama zorlayıcı hamlelerle beyaz, dört hamlede mat ediyor!
 
 Bu derste öğrenecekler:
 • Rakibin tehdidini görmek (Ve1 mat tehdidi)
