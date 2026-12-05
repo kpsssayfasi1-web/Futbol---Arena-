@@ -3,6 +3,19 @@
 const LETTERS = { a: 'a', b: 'be', c: 'ce', d: 'de', e: 'e', f: 'fe', g: 'ge', h: 'he' };
 const DIGITS = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz'];
 
+// Calm narrator (default): warm and steady; mood only tints the delivery.
+const CALM_TAG = {
+  neutral: '[calmly]',
+  smile: '[warmly]',
+  excited: '[warmly]',
+  shock: '[curious]',
+  think: '[curious] [softly]',
+  smug: '[warmly]',
+  worried: '[softly]',
+  sad: '[softly]',
+};
+
+// Energetic style (the old one), kept for scripts that ask for it.
 const MOOD_TAG = {
   neutral: '',
   smile: '[warmly]',
@@ -22,15 +35,24 @@ function speakSquares(text) {
     .replace(/(bir|iki|üç|dört|beş|altı|yedi|sekiz)['’]/g, '$1');
 }
 
-function ttsPrompt(scene) {
-  if (scene.tts) return scene.tts; // hand-written override wins
-  const tag = MOOD_TAG[scene.mood || 'neutral'];
-  return `${tag ? tag + ' ' : ''}${speakSquares(scene.say || '')}`.trim();
+// Calm delivery: no shouting (! -> .), no ALL-CAPS emphasis.
+function calmText(text) {
+  return text
+    .replace(/!+/g, '.')
+    .replace(/\b([A-ZÇĞİÖŞÜ]{2,})\b/g, (w) => w[0] + w.slice(1).toLocaleLowerCase('tr-TR'));
 }
 
-module.exports = { ttsPrompt, speakSquares, MOOD_TAG };
+function ttsPrompt(scene, style = 'calm') {
+  if (scene.tts) return scene.tts; // hand-written override wins
+  const calm = style !== 'energetic';
+  const tag = (calm ? CALM_TAG : MOOD_TAG)[scene.mood || 'neutral'];
+  const text = speakSquares(scene.say || '');
+  return `${tag ? tag + ' ' : ''}${calm ? calmText(text) : text}`.trim();
+}
+
+module.exports = { ttsPrompt, speakSquares, calmText, MOOD_TAG, CALM_TAG };
 
 if (require.main === module) {
   const script = require(require('path').resolve(process.argv[2]));
-  script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s)}`));
+  script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s, script.style)}`));
 }

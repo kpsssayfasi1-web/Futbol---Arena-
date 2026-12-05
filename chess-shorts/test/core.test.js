@@ -19,7 +19,9 @@ test('spells squares for TTS and joins Turkish suffixes', () => {
 });
 
 test('prefixes the mood tag and honours a manual tts override', () => {
-  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'Piyon c7!' }), '[excited] Piyon ce yedi!');
+  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'Piyon c7!' }, 'energetic'), '[excited] Piyon ce yedi!');
+  // calm (default): soft tag, no shouting, no ALL-CAPS emphasis
+  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }), '[warmly] ce sekiz, Kale.');
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'x', tts: 'özel' }), 'özel');
 });
 
@@ -42,4 +44,22 @@ test('builds the Saavedra timeline with a rewind back to the trap', async () => 
   const stalemate = tl.steps.flatMap((s) => s.moves).find((m) => m.san === 'Qxc4');
   assert.ok(stalemate.stalemate);
   for (let i = 1; i < tl.steps.length; i++) assert.ok(tl.steps[i].t0 >= tl.steps[i - 1].t1 - 1e-9);
+});
+
+const { validate, tagsLength } = require('../src/publish');
+
+test('YouTube sheet rejects missing titles, bad hashtags and over-long tags', () => {
+  const ok = { titles: ['a', 'b', 'c'], hashtags: ['#satranç'], tags: ['satranç', 'chess shorts'] };
+  assert.deepStrictEqual(validate(ok), []);
+  assert.strictEqual(tagsLength(['satranç', 'chess shorts']), 7 + 14 + 1);
+  const bad = { titles: ['a'], hashtags: ['satranç', '#iki kelime'], tags: [ 'x'.repeat(501) ] };
+  assert.strictEqual(validate(bad).length, 4);
+});
+
+test('both published scripts carry valid YouTube data and a cover', () => {
+  for (const id of ['saavedra', 'englund']) {
+    const s = require(`../scripts/${id}.json`);
+    assert.deepStrictEqual(validate(s.youtube), [], id);
+    assert.ok(s.cover && s.cover.lines.length, id);
+  }
 });

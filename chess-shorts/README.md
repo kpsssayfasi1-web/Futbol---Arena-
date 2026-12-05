@@ -1,6 +1,7 @@
 # Satranç Shorts Üretici
 
-Senaryo dosyasından (JSON) 1080x1920, 30 fps, seslendirmeli YouTube Shorts videosu üretir.
+Senaryo dosyasından (JSON) 1080x1920, 60 fps, seslendirmeli YouTube Shorts videosu, Shorts kapak görseli ve
+YouTube yükleme bilgileri (3 başlık, açıklama, hashtag, etiket) üretir.
 
 **Ekranda neler var:** animasyonlu kanal maskotu (mimikler, göz kırpma, sese göre ağız hareketi) ·
 kelime kelime açılan konuşma balonu (vurgulu kelimeler) · Stockfish ile hesaplanan, kayan değerlendirme barı ·
@@ -8,6 +9,13 @@ taşların süzülerek oynaması, alma efekti, şah parlaması, mat olan şahın
 `!!` `!` `★` `!?` `?!` `?` `??` rozetleri ve "MUHTEŞEM / BÜYÜK HATA" etiketleri ·
 oklar ve kare vurguları · PAT!/MAT! damgaları · geri sayım · geri sarma · konfeti · kamera zoom ·
 hamle şeridi · "Takip et" kapanışı · telifsiz, kodla üretilmiş ses efektleri ve fon.
+
+**Animasyonlar:** yaylanarak oturan değerlendirme barı ve "+3.2 / −4.1 / M3" değişim çipi · hareket eden taşın
+iz bırakması, inişte esneme ve toz bulutu · tahtada periyodik ışık süzülmesi · nabız gibi parlayan oklar ·
+`!!` `!` `★` için dönen ışın patlaması, `?` `??` için sallanma · tahtayı kapatmayan "DÜŞÜN" süre çubuğu ·
+maskotun üstünde duyguya göre küçük ifadeler (?, !, ter damlası, gözyaşı, pırıltı).
+
+**Shorts güvenli alanı:** tahta sağda x=950'de biter; YouTube'un beğen/yorum/paylaş düğmeleri taşları kapatmaz.
 
 ## Kurulum
 
@@ -25,8 +33,17 @@ node src/render.js scripts/saavedra.json                 # -> output/saavedra.mp
 node src/render.js scripts/englund.json --name "KANAL ADI" --handle @kanaliniz
 node src/render.js scripts/saavedra.json --stills 3,20,45 # sadece kontrol kareleri (PNG)
 node src/render.js scripts/x.json --music none            # fon müziği kapalı (veya --music muzik.mp3)
+node src/render.js scripts/x.json --cover                 # sadece kapak (output/x_kapak.jpg)
+node src/render.js scripts/x.json --no-cover --fps 30     # kapaksız, 30 fps
 npm test
 ```
+
+Her render şunları da yazar:
+
+* `output/<video>_kapak.jpg` — 1080x1920 Shorts kapağı.
+* `yayin/<video>.md` — 3 başlık önerisi (karakter sayısıyla), açıklama, hashtag'ler, etiketler, sabit yorum.
+  YouTube sınırları (başlık ≤100, etiketler ≤500 karakter, ≤15 hashtag) otomatik kontrol edilir.
+* `seslendirme/<video>.md` — seslendirme metni ve ElevenLabs komutları.
 
 Önizleme: render bir kez çalıştıktan sonra `renderer/index.html?video=saavedra` dosyasını tarayıcıda aç
 (oynat/ileri sar).
@@ -37,6 +54,24 @@ npm test
 * Ses dosyalarını `vo/<video>/01.mp3, 02.mp3 ...` olarak koy. Varsa sahne süreleri sese göre ayarlanır,
   maskotun ağzı sesin şiddetine göre hareket eder. Yoksa okuma hızına göre tahmini süre kullanılır.
 * `node src/tts.js scripts/<video>.json` — TTS komutlarını listeler (kare adları "ce sekiz" diye okunur).
+* Ton: senaryoda `"style": "calm"` (varsayılan önerilen) sakin, sıcak bir anlatım verir: duygu etiketleri
+  yumuşatılır (`[warmly]`, `[softly]`, `[curious]`), ünlemler noktaya, BÜYÜK HARF kelimeler normale çevrilir.
+  Daha coşkulu anlatım için `"style": "energetic"`.
+
+## Kendi bulmacalarımız
+
+```bash
+node src/puzzlegen.js --games 80 --seed 1        # Stockfish kendi kendine oynar, taktikleri bulur
+node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03.json üretir
+```
+
+* Üretici, Stockfish'in çeşitli açılışlardan, ara sıra insan gibi hata yaparak oynadığı oyunlardaki her
+  pozisyonu tarar; 2-4 hamlede mat ya da tek kazandıran hamle olan pozisyonları aday seçer.
+* Adaylar derin analizle yeniden kontrol edilir: ilk hamle **tek çözüm** olmalı (ikinci en iyi hamle aynı
+  hızda mat etmemeli / belirgin şekilde zayıf olmalı). Sonuç `puzzles/candidates.json` içinde güzellik
+  puanına göre sıralanır (feda, sessiz hamle, terfi, az taş...).
+* `puzzle2script.js` hazır bir senaryo şablonu yazar (kanca, süre sayacı, adım adım çözüm, MAT damgası,
+  kapanış, kapak). Yayınlamadan önce `say`/`caption` satırlarını ve `youtube` bölümünü elden geçir.
 
 ## Yeni video yazmak
 
@@ -60,7 +95,35 @@ npm test
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 
 Başlık seviyesinde: `title`, `subtitle`, `fen`, `orientation` (white/black), `theme` (walnut/emerald/ocean),
-`pieceSet` (cburnett/merida/chessnut), `channel: {name, handle}`.
+`pieceSet` (cburnett/merida/chessnut), `channel: {name, handle}`, `style` (calm/energetic) ve:
+
+**`cover`** — Shorts kapağı:
+
+```json
+"cover": {
+  "scene": 8,                              // hangi sahnenin sonundaki pozisyon
+  "lines": ["VEZİR ÇIKARMA!", "*KALE ÇIKAR!*"],  // dev başlık, *vurgu* renkli
+  "chip": "1895'in efsane bulmacası",
+  "arrows": [["c7","c8","green"]], "highlights": [["e1","red"]],
+  "sticker": {"text": "PAT?", "color": "red", "side": "left"},   // red gold green blue teal
+  "mascot": {"mood": "shock", "side": "right"},
+  "badge": false, "lastMove": []
+}
+```
+
+**`youtube`** — yükleme bilgileri:
+
+```json
+"youtube": {
+  "titles": ["...", "...", "..."],
+  "description": "...",
+  "hashtags": ["#satranç", "#shorts"],
+  "tags": ["satranç", "satranç bulmacası"],
+  "pinnedComment": "..."
+}
+```
+
+Açıklamanın sonuna kanal satırı, lisans atfı ve hashtag'ler otomatik eklenir.
 
 ## Lisanslar
 

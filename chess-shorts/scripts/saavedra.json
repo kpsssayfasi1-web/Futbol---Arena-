@@ -8,7 +8,7 @@
   "pieceSet": "cburnett",
   "scenes": [
     {
-      "say": "Vezir çıkarırsan berabere. Kale çıkarırsan kazanırsın! Nasıl mı?",
+      "say": "Bu pozisyonda vezir çıkarmak beraberlik getiriyor. Kale çıkarmak ise kazandırıyor. Gel, nedenini birlikte görelim.",
       "caption": "VEZİR ÇIKARIRSAN *BERABERE*. KALE ÇIKARIRSAN *KAZANIRSIN!*",
       "mood": "shock",
       "arrows": [
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "say": "Yıl bin sekiz yüz doksan beş. Siyahın kalesi var. Beyazın tek umudu, bu küçük piyon.",
+      "say": "Yıl bin sekiz yüz doksan beş. Siyahın bir kalesi var, beyazın ise yalnızca bu küçük piyonu.",
       "caption": "SİYAHIN SİLAHI: *KALE*. BEYAZIN UMUDU: *TEK PİYON*.",
       "mood": "think",
       "highlights": [
@@ -35,7 +35,7 @@
       ]
     },
     {
-      "say": "Durdur ve düşün. Beyaz ne oynamalı?",
+      "say": "Videoyu durdur ve bir düşün. Beyaz burada ne oynamalı?",
       "caption": "DURDUR VE DÜŞÜN: *BEYAZ NE OYNAMALI?*",
       "mood": "think",
       "timer": 3
@@ -43,7 +43,7 @@
     {
       "move": "c7",
       "glyph": "!",
-      "say": "Piyon ileri! Vezire tek adım kaldı.",
+      "say": "Piyon c7'ye ilerliyor. Vezir olmasına tek bir adım kaldı.",
       "caption": "c7! VEZİRE *TEK ADIM* KALDI.",
       "mood": "excited",
       "arrows": [
@@ -56,7 +56,7 @@
     },
     {
       "move": "Rd6+",
-      "say": "Ama siyah pes etmiyor. Şah!",
+      "say": "Siyah ise pes etmiyor ve kalesiyle şah çekiyor.",
       "caption": "SİYAH PES ETMİYOR: *ŞAH!*",
       "mood": "worried"
     },
@@ -69,14 +69,14 @@
         "Kb3",
         "Rd3+"
       ],
-      "say": "Şah kaçıyor, kale kovalıyor... Şah, kale, şah, kale!",
+      "say": "Beyaz şah kaçıyor, siyah kale de peşini bırakmıyor.",
       "caption": "ŞAH KAÇIYOR, KALE *KOVALIYOR*...",
       "mood": "think"
     },
     {
       "move": "Kc2",
       "glyph": "!",
-      "say": "Şah c2! Çekecek şah kalmadı. Bitti mi? Hayır!",
+      "say": "Şah c2'ye geldiğinde çekilecek şah kalmıyor. Ama siyahın son bir fikri var.",
       "caption": "Şc2! ŞAHLAR BİTTİ. AMA SİYAH *HÂLÂ DİRENİYOR*.",
       "mood": "smile"
     },
@@ -84,7 +84,7 @@
       "move": "Rd4",
       "glyph": "!",
       "mark": "trap",
-      "say": "Kale d4! Şeytani bir tuzak. Şimdi vezir çıkarırsa...",
+      "say": "Kale d4. Bu, çok ince bir tuzak. Beyaz şimdi vezir çıkarırsa...",
       "caption": "Kd4! SİYAH *ŞEYTANİ BİR TUZAK* KURUYOR.",
       "mood": "smug",
       "arrows": [
@@ -98,14 +98,14 @@
     {
       "move": "c8=Q",
       "glyph": "??",
-      "say": "c8, vezir! Oyun bitti... değil mi?",
+      "say": "c8'de vezir. İlk bakışta oyun bitmiş gibi görünüyor.",
       "caption": "c8=V?? OYUN BİTTİ... *DEĞİL Mİ?*",
       "mood": "excited"
     },
     {
       "move": "Rc4+",
       "glyph": "!!",
-      "say": "Kale c4, şah! Siyah kalesini feda ediyor!",
+      "say": "Ama kale c4'ten şah çekiyor ve kendini feda ediyor.",
       "caption": "Kc4+!! SİYAH KALESİNİ *FEDA EDİYOR!*",
       "mood": "shock",
       "fx": [
@@ -114,7 +114,7 @@
     },
     {
       "move": "Qxc4",
-      "say": "Vezir alıyor ve... PAT! Siyah şahın hiç hamlesi yok. Berabere!",
+      "say": "Vezir kaleyi alıyor ve bu bir pat. Siyah şahın hiç hamlesi yok, oyun berabere.",
       "caption": "Vxc4 VE... *PAT!* SİYAHIN HİÇ HAMLESİ YOK!",
       "mood": "sad",
       "banner": {
@@ -141,14 +141,14 @@
     },
     {
       "goto": "trap",
-      "say": "Geri saralım. Saavedra burada bambaşka bir şey gördü.",
+      "say": "Şimdi geri saralım. Saavedra burada bambaşka bir hamle gördü.",
       "caption": "GERİ SARALIM... SAAVEDRA *BAŞKA BİR ŞEY* GÖRDÜ.",
       "mood": "think"
     },
     {
       "move": "c8=R",
       "glyph": "!!",
-      "say": "c8, KALE! Kale çapraz gidemez, yani pat yok. Ve tehdit: kale a8, mat!",
+      "say": "c8'de kale. Kale çapraz gidemediği için pat ihtimali ortadan kalkıyor. Üstelik a8'den mat tehdidi var.",
       "caption": "c8=K!! VEZİR DEĞİL, *KALE!* TEHDİT: *Ka8 MAT*",
       "mood": "excited",
       "arrows": [
@@ -169,14 +169,14 @@
     },
     {
       "move": "Ra4",
-      "say": "Siyah kalesini a4'e getiriyor. Ama...",
+      "say": "Siyah, kalesini a4'e getirerek bu tehdidi durduruyor.",
       "caption": "Ka4. MAT DURDU... *AMA?*",
       "mood": "worried"
     },
     {
       "move": "Kb3",
       "glyph": "!!",
-      "say": "Şah b3! Çifte tehdit: ya kale düşer, ya kale c1 mat! Beyaz kazanır!",
+      "say": "Ve şah b3. Artık çifte tehdit var: ya siyahın kalesi düşecek, ya da kale c1'den mat edecek. Beyaz kazanıyor.",
       "caption": "Şb3!! *ÇİFTE TEHDİT*: KALE GİDİYOR YA DA *Kc1 MAT!*",
       "mood": "excited",
       "arrows": [
@@ -200,10 +200,75 @@
       ]
     },
     {
-      "say": "Vezir her zaman en güçlü taş değildir. Daha fazlası için takip et!",
+      "say": "Demek ki vezir her zaman en güçlü taş değil. Daha fazlası için takipte kal.",
       "caption": "VEZİR HER ZAMAN *EN GÜÇLÜ TAŞ* DEĞİLDİR.",
       "mood": "smile",
       "cta": true
     }
-  ]
+  ],
+  "style": "calm",
+  "cover": {
+    "scene": 8,
+    "lines": [
+      "VEZİR ÇIKARMA!",
+      "*KALE ÇIKAR!*"
+    ],
+    "chip": "1895'in efsane bulmacası",
+    "arrows": [
+      [
+        "c7",
+        "c8",
+        "green"
+      ]
+    ],
+    "badge": false,
+    "sticker": {
+      "text": "PAT?",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right"
+    },
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Vezir çıkarmak HATA! Kale çıkar ve kazan ♟️",
+      "1895'in efsane satranç bulmacası: Saavedra Pozisyonu",
+      "Piyonu sakın vezir yapma! Satrancın en ünlü tuzağı"
+    ],
+    "description": "Piyon terfi ediyor ve herkes vezir çıkarıyor... Ama bu pozisyonda vezir çıkarmak oyunu berabereye götürüyor! 1895'ten beri satranç tarihinin en ünlü oyun sonu bulmacası: Saavedra Pozisyonu.\n\nBu videoda öğrenecekler:\n• Siyahın kale fedasıyla kurduğu pat tuzağı\n• Neden vezir yerine kale çıkarmak (eksik terfi) kazandırıyor\n• Şah b3 ile kurulan çifte tehdit\n\nVideoyu durdurup önce kendin çözmeyi dene, sonra cevabını yorumlara yaz!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#satrançbulmacası",
+      "#saavedra",
+      "#oyunsonu",
+      "#satrançdersi"
+    ],
+    "tags": [
+      "satranç",
+      "satranç shorts",
+      "saavedra pozisyonu",
+      "saavedra",
+      "kale terfisi",
+      "eksik terfi",
+      "pat",
+      "pat tuzağı",
+      "satranç oyun sonu",
+      "satranç bulmacası",
+      "satranç taktikleri",
+      "satranç öğren",
+      "satranç dersi",
+      "chess",
+      "chess shorts",
+      "saavedra position",
+      "underpromotion",
+      "chess endgame",
+      "chess puzzle"
+    ],
+    "pinnedComment": "Sen olsan c8'de ne çıkarırdın? Vezir mi, kale mi? 👇"
+  }
 }

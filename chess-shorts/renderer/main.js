@@ -8,6 +8,7 @@
   let ctx = null;
   let evalEvents = [];
   let envelope = null;
+  let CURRENT_STEP = null;
 
   CS.init = async function (timeline, opts = {}) {
     TL = timeline;
@@ -46,11 +47,14 @@
     for (let i = 0; i < evalEvents.length; i++) if (evalEvents[i].time <= t) k = i;
     const cur = evalEvents[k];
     const prev = evalEvents[Math.max(0, k - 1)];
-    const p = CS.ease.inOutCubic(CS.prog(t, cur.time, 0.8));
-    const share = CS.lerp(CS.whiteShare(prev.ev), CS.whiteShare(cur.ev), p);
-    const jump = Math.abs(CS.whiteShare(prev.ev) - CS.whiteShare(cur.ev));
+    const p = CS.ease.outBack(CS.prog(t, cur.time, 0.9), 1.25);
+    const from = CS.whiteShare(prev.ev);
+    const to = CS.whiteShare(cur.ev);
+    const share = CS.clamp(CS.lerp(from, to, p), 0.005, 0.995);
+    const jump = Math.abs(from - to);
     const flash = jump > 0.25 ? 1 - CS.prog(t, cur.time, 0.5) : 0;
-    return { share, label: CS.evalLabel(cur.ev), flash: k > 0 ? flash : 0 };
+    const delta = k > 0 && jump > 0.12 ? { text: CS.evalDelta(prev.ev, cur.ev), good: to > from, age: t - cur.time } : null;
+    return { share, label: CS.evalLabel(cur.ev), flash: k > 0 ? flash : 0, delta };
   }
 
   function stepAt(t) {
@@ -108,7 +112,8 @@
       const mk = TL._mateKing;
       const mateKing = mk && mk.sq === sq && t >= mk.t && t < mk.until;
       const rot = mateKing ? CS.ease.outBack(CS.prog(t, TL._mateKing.t + 0.15, 0.6), 2.2) * 1.25 : 0;
-      CS.drawPiece(ctx, code, c.x, c.y + dy + rot * 8, c.s, { alpha: a, rotate: rot });
+      const sq2 = CURRENT_STEP && landingSquash(sq, CURRENT_STEP, t);
+      CS.drawPiece(ctx, code, c.x, c.y + dy + rot * 8 + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, rotate: rot, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
     });
     if (anim) {
       const { m, p } = anim;
@@ -131,9 +136,25 @@
         const rb = CS.squareCenter(m.rook.to, orient);
         CS.drawPiece(ctx, m.color + 'R', CS.lerp(ra.x, rb.x, e), CS.lerp(ra.y, rb.y, e), a.s, {});
       }
+      // motion trail: fading afterimages along the path
+      for (let k = 3; k >= 1; k--) {
+        const pe = CS.ease.inOutCubic(Math.max(0, p - k * 0.06));
+        const gl = Math.sin(Math.PI * Math.max(0, p - k * 0.06));
+        CS.drawPiece(ctx, code, CS.lerp(a.x, b.x, pe), CS.lerp(a.y, b.y, pe) - gl * 18, a.s, { alpha: 0.16 * (4 - k) / 3 * lift, scale: 1 + 0.12 * gl });
+      }
       CS.drawPiece(ctx, code, x, y, a.s, { scale: 1 + 0.12 * lift });
     }
   }
+
+  // Squash & settle right after a piece lands (scale factors for x / y).
+  function landingSquash(sq, step, t) {
+    const m = step.moves.find((mm) => mm.to === sq && t >= landing(mm) && t < landing(mm) + 0.3);
+    if (!m) return null;
+    const age = (t - landing(m)) / 0.3;
+    const k = Math.sin(age * Math.PI) * (1 - age) * 0.16;
+    return { sx: 1 + k, sy: 1 - k };
+  }
+  CS._landingSquash = landingSquash;
 
   // Promotion sparkle + landing ring on the destination square.
   function drawLandingFx(step, t, orient) {
@@ -149,6 +170,19 @@
       ctx.arc(c.x, c.y, c.s * (0.3 + age * 0.9), 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
+      // dust puff at the piece's base
+      const dr = CS.rng(Math.floor(m.at * 977));
+      for (let i = 0; i < 7; i++) {
+        const side = i % 2 ? 1 : -1;
+        const spd = 0.35 + dr() * 0.4;
+        ctx.save();
+        ctx.globalAlpha = 0.35 * (1 - age / 0.6);
+        ctx.fillStyle = '#fff8ea';
+        ctx.beginPath();
+        ctx.arc(c.x + side * c.s * (0.18 + age * spd), c.y + c.s * 0.36 - age * 30 * dr(), c.s * (0.05 + age * 0.09), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
       if (m.captured) {
         const r = CS.rng(m.at * 1000);
         for (let i = 0; i < 16; i++) {
@@ -199,6 +233,7 @@
       if (z > 1.001) CS.drawBoard(ctx, theme, orient);
     }
 
+    CS.drawBoardSheen(ctx, t);
     const last = lastMoveAt(i, t);
     if (last) {
       const g = last.glyph && CS.GLYPHS[last.glyph];
@@ -244,13 +279,13 @@
         const fade = 1 - CS.prog(t, step.t1 - 0.15, 0.15);
         ctx.save();
         ctx.globalAlpha = fade;
-        if (p > 0) CS.drawArrow(ctx, from, to, CS.COLORS[col] || col, orient, p);
+        if (p > 0) CS.drawArrow(ctx, from, to, CS.COLORS[col] || col, orient, p, t);
         ctx.restore();
       });
     }
 
     if (last && last.glyph) {
-      CS.drawBadge(ctx, last.to, last.glyph, orient, CS.prog(t, landing(last) + 0.05, 0.35));
+      CS.drawBadge(ctx, last.to, last.glyph, orient, CS.prog(t, landing(last) + 0.05, 0.35), t - landing(last) - 0.05);
     }
     ctx.restore();
 
@@ -284,6 +319,7 @@
     const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
     const i = stepAt(t);
     const step = TL.steps[i];
+    CURRENT_STEP = step;
     const fx = CS.fxTime(step);
     const fxAge = t - fx;
 
@@ -295,10 +331,14 @@
 
     CS.drawHeader(ctx, TL.meta, theme, t);
     const ev = evalAt(t);
-    CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash);
+    CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash, t);
     drawBoardLayer(step, i, t);
+    if (ev.delta) CS.drawEvalDelta(ctx, ev.share, ev.delta, TL.meta.orientation);
 
-    if (step.timer) CS.drawTimer(ctx, step.timer, t - step.t0);
+    if (step.timer) {
+      if (step.timerStyle === 'overlay') CS.drawTimer(ctx, step.timer, t - step.t0);
+      else CS.drawTimerBar(ctx, step.timer, t - step.t0, theme);
+    }
     if (step.transition) CS.drawRewind(ctx, t - step.t0);
     if (step.banner) CS.drawBanner(ctx, step.banner, t - fx - 0.15, step.t1 - fx - 0.15);
     if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
@@ -313,6 +353,7 @@
     CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'SATRANÇ HOCASI', theme.accent);
     ctx.restore();
     if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
+    CS.drawEmote(ctx, step.mood, t - step.t0, t);
     ctx.restore();
 
     if (step.fx.includes('confetti')) CS.drawConfetti(ctx, i + 1, fxAge);

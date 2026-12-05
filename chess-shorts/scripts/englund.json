@@ -8,7 +8,7 @@
   "pieceSet": "cburnett",
   "scenes": [
     {
-      "say": "Beyaz sadece doğal hamleler yapıyor... ve sekiz hamlede mat oluyor!",
+      "say": "Bu oyunda beyaz son derece doğal hamleler yapıyor. Ama sadece sekiz hamlede mat oluyor.",
       "caption": "DOĞAL HAMLELER... VE *8 HAMLEDE MAT!*",
       "mood": "smug"
     },
@@ -18,7 +18,7 @@
         "e5"
       ],
       "glyph": "?!",
-      "say": "d4'e karşı e5! Englund Gambiti. Şüpheli... ama içinde zehir var.",
+      "say": "d4'e karşı e5. Bu, Englund Gambiti. Şüpheli bir açılış, ama içinde bir tuzak saklı.",
       "caption": "1.d4 e5?! BU *ENGLUND GAMBİTİ*.",
       "mood": "smile"
     },
@@ -27,7 +27,7 @@
         "dxe5",
         "Nc6"
       ],
-      "say": "Beyaz piyonu alıyor. Siyah atıyla saldırıyor.",
+      "say": "Beyaz piyonu alıyor. Siyah da atıyla bu piyona saldırıyor.",
       "caption": "BEDAVA PİYON... *Ac6 İLE SALDIRI*.",
       "mood": "neutral",
       "arrows": [
@@ -43,7 +43,7 @@
         "Nf3",
         "Qe7"
       ],
-      "say": "At f3 koruyor. Vezir bir saldırı daha ekliyor.",
+      "say": "At f3 piyonu koruyor. Siyah veziriyle bir saldırı daha ekliyor.",
       "caption": "Af3 KORUYOR. Ve7 *SALDIRIYOR*.",
       "mood": "think",
       "arrows": [
@@ -61,7 +61,7 @@
     },
     {
       "move": "Bf4",
-      "say": "Fil f4. Her şey yolunda... gibi.",
+      "say": "Fil f4. Şimdilik her şey yolunda görünüyor.",
       "caption": "Ff4. HER ŞEY YOLUNDA... *GİBİ.*",
       "mood": "smug",
       "arrows": [
@@ -75,7 +75,7 @@
     {
       "move": "Qb4+",
       "glyph": "!",
-      "say": "Ve zehir: vezir b4, şah! Hem şah hem b2 hedefte.",
+      "say": "Ve vezir b4'ten şah çekiyor. Hem şah, hem de b2 piyonu hedefte.",
       "caption": "Vb4+! *ÇİFTE HEDEF*: ŞAH VE b2!",
       "mood": "excited",
       "arrows": [
@@ -97,7 +97,7 @@
         "Qxb2"
       ],
       "mark": "lesson",
-      "say": "Fil araya giriyor, vezir b2'yi alıyor. Kale tehlikede!",
+      "say": "Fil araya giriyor, vezir b2'yi alıyor. Şimdi a1'deki kale tehlikede.",
       "caption": "Fd2 Vxb2. *KALE TEHLİKEDE!*",
       "mood": "worried",
       "arrows": [
@@ -111,7 +111,7 @@
     {
       "move": "Bc3",
       "glyph": "??",
-      "say": "Ve kritik hata: fil c3! Vezire saldırıyor ama...",
+      "say": "Burada beyaz kritik bir hata yapıyor: fil c3. Veziri kovalıyor ama...",
       "caption": "Fc3?? VEZİRE SALDIRIYOR AMA...",
       "mood": "shock",
       "arrows": [
@@ -128,7 +128,7 @@
     {
       "move": "Bb4",
       "glyph": "!",
-      "say": "Fil b4! Açmaz! c3'teki fil veziri alamaz, arkasında şah var.",
+      "say": "Fil b4 ile açmaz. c3'teki fil hareket edemiyor, çünkü arkasında şah var.",
       "caption": "Fb4! *AÇMAZ*: c3'TEKİ FİL KIPIRDAYAMAZ!",
       "mood": "smug",
       "arrows": [
@@ -150,7 +150,7 @@
         "Qd2",
         "Bxc3"
       ],
-      "say": "Beyaz vezirle koruyor. Siyah fili alıyor...",
+      "say": "Beyaz veziriyle koruyor, siyah fili alıyor.",
       "caption": "Vd2 Fxc3... *ŞİMDİ DİKKAT!*",
       "mood": "think"
     },
@@ -163,7 +163,7 @@
     },
     {
       "move": "Qc1#",
-      "say": "Vezir c1, MAT! Sadece sekiz hamle.",
+      "say": "Vezir c1. Mat. Sadece sekiz hamlede.",
       "caption": "Vc1# *MAT!* SADECE 8 HAMLE.",
       "mood": "shock",
       "banner": {
@@ -184,7 +184,7 @@
     {
       "move": "Nc3",
       "glyph": "★",
-      "say": "Doğrusu: at c3! Artık vezir kaleyi koruyor. Sırada kale b1 ile siyah veziri kovalamak var.",
+      "say": "Doğrusu at c3'tü. Böylece vezir kaleyi koruyor, sırada da kale b1 ile siyah veziri kovalamak var.",
       "caption": "DOĞRUSU: *Ac3!* VEZİR KALEYİ KORUYOR, BEYAZ ÖNDE.",
       "mood": "smile",
       "arrows": [
@@ -205,10 +205,80 @@
       ]
     },
     {
-      "say": "Bu tuzağı bir arkadaşına gönder. Daha fazla tuzak için takip et!",
+      "say": "Bu tuzağı bir arkadaşına gönder. Daha fazlası için takipte kal.",
       "caption": "BU TUZAĞI *BİR ARKADAŞINA* GÖNDER!",
       "mood": "smile",
       "cta": true
     }
-  ]
+  ],
+  "style": "calm",
+  "cover": {
+    "scene": 12,
+    "lines": [
+      "8 HAMLEDE",
+      "*MAT!*"
+    ],
+    "chip": "Englund Gambiti tuzağı",
+    "highlights": [
+      [
+        "e1",
+        "red"
+      ]
+    ],
+    "arrows": [
+      [
+        "c1",
+        "e1",
+        "red"
+      ]
+    ],
+    "badge": false,
+    "sticker": {
+      "text": "Fc3??",
+      "color": "red",
+      "size": 135
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right"
+    }
+  },
+  "youtube": {
+    "titles": [
+      "8 hamlede MAT! Englund Gambiti tuzağı ♟️",
+      "d4 oynayanlar dikkat: bu tuzağa düşme!",
+      "Tek hata, 8 hamlede mat | Satranç açılış tuzakları"
+    ],
+    "description": "1.d4 e5!? Englund Gambiti şüpheli bir açılış gibi görünüyor ama içinde zehirli bir tuzak saklı. Beyaz tamamen doğal hamleler yapıyor ve sadece 8 hamlede mat oluyor!\n\nBu videoda öğrenecekler:\n• Englund Gambiti'nin ana tuzağı (Vb4+ ve Vxb2)\n• Fc3?? hatası ve Fb4 açmazı\n• Doğru savunma: 6.Ac3 ile kaleyi korumak\n\nBu tuzağı bilmeyen bir arkadaşına gönder!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#satrançtuzakları",
+      "#englundgambiti",
+      "#satrançaçılışları",
+      "#satrançdersi"
+    ],
+    "tags": [
+      "satranç",
+      "satranç shorts",
+      "englund gambiti",
+      "englund",
+      "satranç tuzakları",
+      "açılış tuzağı",
+      "8 hamlede mat",
+      "satranç açılışları",
+      "vezir piyonu açılışı",
+      "satranç dersi",
+      "satranç öğren",
+      "hızlı mat",
+      "chess",
+      "chess shorts",
+      "englund gambit",
+      "chess trap",
+      "chess opening trap",
+      "queen's pawn opening"
+    ],
+    "pinnedComment": "Sen Fc3 yerine ne oynardın? 👇"
+  }
 }

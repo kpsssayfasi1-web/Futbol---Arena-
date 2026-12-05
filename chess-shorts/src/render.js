@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Usage: node src/render.js scripts/saavedra.json [--stills 2,10,20] [--workers 4]
-//        [--music synth|none|path.mp3] [--name "KANAL ADI"] [--handle @kanal] [--fps 30]
+// Usage: node src/render.js scripts/saavedra.json [--stills 2,10,20] [--cover] [--workers 4]
+//        [--music synth|none|path.mp3] [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
 const { build } = require('./build');
 const { mix, writeWav, mouthEnvelope } = require('./audio');
 const { writeVoiceoverSheet } = require('./voiceover');
+const { writePublishSheet } = require('./publish');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
@@ -87,6 +88,36 @@ async function renderStills(browser, timeline, times, dir) {
   }
 }
 
+// Resolves the script's "cover" block against the timeline (position, last move).
+function coverSpec(script, timeline) {
+  const c = script.cover;
+  if (!c) return null;
+  const step = timeline.steps[(c.scene || 1) - 1];
+  if (!step) throw new Error(`Kapak: ${c.scene}. sahne yok`);
+  const last = step.moves[step.moves.length - 1];
+  const glyphBg = { '!!': '#1baca6', '!': '#5c8bb0', '★': '#81b64c', '!?': '#7aa6d6', '?!': '#f0b630', '?': '#ff9a3c', '??': '#fa412d' };
+  return {
+    ...c,
+    fen: c.fen || step.fenEnd,
+    lastMove: c.lastMove ?? (last ? [last.from, last.to] : []),
+    lastColor: last && last.glyph ? glyphBg[last.glyph] : undefined,
+    badge: c.badge ?? (last && last.glyph ? [last.to, last.glyph] : null),
+  };
+}
+
+async function renderCover(browser, timeline, spec) {
+  const page = await openRenderer(browser, timeline);
+  const data = await page.evaluate(([c, meta]) => {
+    window.CS.renderCover(c, meta);
+    return document.getElementById('c').toDataURL('image/jpeg', 0.94).split(',')[1];
+  }, [spec, timeline.meta]);
+  await page.close();
+  fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
+  const file = path.join(ROOT, 'output', `${timeline.id}_kapak.jpg`);
+  fs.writeFileSync(file, Buffer.from(data, 'base64'));
+  console.log('Kapak hazır: ' + file);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const scriptPath = args._[0];
@@ -94,7 +125,8 @@ async function main() {
     console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya]');
     process.exit(1);
   }
-  const fps = parseInt(args.fps || '30', 10);
+  const fps = parseInt(args.fps || '60', 10);
+  const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
   const channel = {};
   if (args.name) channel.name = args.name;
   if (args.handle) channel.handle = args.handle;
@@ -111,11 +143,15 @@ async function main() {
   fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify(timeline, null, 1));
   fs.writeFileSync(path.join(outDir, 'timeline.js'), 'window.TIMELINE = ' + JSON.stringify(timeline) + ';');
   fs.mkdirSync(path.join(ROOT, 'seslendirme'), { recursive: true });
-  writeVoiceoverSheet(timeline, path.join(ROOT, 'seslendirme', `${timeline.id}.md`), JSON.parse(fs.readFileSync(scriptPath, 'utf8')));
+  writeVoiceoverSheet(timeline, path.join(ROOT, 'seslendirme', `${timeline.id}.md`), script);
+  if (script.youtube) writePublishSheet(script, timeline, path.join(ROOT, 'yayin', `${timeline.id}.md`));
   console.log(`Zaman çizelgesi: ${timeline.steps.length} sahne, ${timeline.duration.toFixed(1)} sn${audio.voice ? ' (seslendirme bulundu)' : ' (seslendirme yok, tahmini süreler)'}`);
 
   const browser = await chromium.launch();
   try {
+    const cover = coverSpec(script, timeline);
+    if (cover && !args['no-cover']) await renderCover(browser, timeline, cover);
+    if (args.cover) return;
     if (args.stills) {
       const times = String(args.stills).split(',').map(Number);
       await renderStills(browser, timeline, times, outDir);

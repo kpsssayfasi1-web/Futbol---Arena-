@@ -138,6 +138,28 @@
     ctx.restore();
   };
 
+  // Slow diagonal light sweep across the board (glossy, premium feel).
+  CS.drawBoardSheen = function (ctx, t) {
+    const period = 7;
+    const p = (t % period) / 2.2;
+    if (p > 1) return;
+    const { x, y, size } = L.board;
+    const cx = x - size * 0.6 + p * size * 2.2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, size, size);
+    ctx.clip();
+    ctx.translate(cx, y + size / 2);
+    ctx.rotate(-0.5);
+    const g = ctx.createLinearGradient(-140, 0, 140, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.10)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(-140, -size * 1.2, 280, size * 2.4);
+    ctx.restore();
+  };
+
   // ---------- pieces ----------
   CS.loadPieces = async function (set, base, data) {
     const names = ['K', 'Q', 'R', 'B', 'N', 'P'].flatMap((p) => ['w' + p, 'b' + p]);
@@ -177,6 +199,7 @@
     if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
     ctx.translate(cx, cy);
     if (opts.rotate) ctx.rotate(opts.rotate);
+    if (opts.sx || opts.sy) ctx.scale(opts.sx || 1, opts.sy || 1);
     ctx.drawImage(img, -size / 2, -size / 2, size, size);
     ctx.restore();
   };
@@ -229,7 +252,7 @@
     return [a, b];
   }
 
-  CS.drawArrow = function (ctx, from, to, color, orientation, progress) {
+  CS.drawArrow = function (ctx, from, to, color, orientation, progress, t = 0) {
     const pts = arrowPoints(from, to, orientation);
     const s = L.board.size / 8;
     const shaft = s * 0.2;
@@ -267,8 +290,8 @@
     ctx.fillStyle = color;
     ctx.lineWidth = shaft;
     ctx.lineJoin = 'miter';
-    ctx.shadowColor = 'rgba(0,0,0,0.35)';
-    ctx.shadowBlur = 10;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 14 + 10 * (0.5 + 0.5 * Math.sin(t * 5));
     ctx.beginPath();
     ctx.moveTo(start.x, start.y);
     for (let i = start.seg + 1; i <= base.seg; i++) ctx.lineTo(pts[i].x, pts[i].y);
@@ -295,7 +318,7 @@
     ctx.closePath();
   }
 
-  CS.drawBadge = function (ctx, sq, glyph, orientation, p) {
+  CS.drawBadge = function (ctx, sq, glyph, orientation, p, age = 1) {
     const def = CS.GLYPHS[glyph];
     if (!def || p <= 0) return;
     const q = CS.squareXY(sq, orientation);
@@ -303,9 +326,31 @@
     const cx = Math.min(q.x + q.s - 6, L.board.x + L.board.size - r + 4);
     const cy = Math.max(q.y + 6, L.board.y + r - 4);
     const sc = CS.ease.outBack(CS.clamp(p), 2.6);
+    const good = ['!!', '!', '★'].includes(glyph);
+    if (good && age > 0 && age < 1.4) {
+      // rotating sunburst behind the badge
+      const a = Math.sin(Math.PI * CS.clamp(age / 1.4));
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(age * 1.6);
+      ctx.globalAlpha = 0.75 * a;
+      const rg = ctx.createRadialGradient(0, 0, r * 0.6, 0, 0, r * 3.2);
+      rg.addColorStop(0, def.bg);
+      rg.addColorStop(1, CS.hexA(def.bg, 0));
+      ctx.fillStyle = rg;
+      for (let i = 0; i < 12; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r * 3.2 * (0.6 + 0.4 * a), (i * Math.PI) / 6, (i * Math.PI) / 6 + 0.16);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
     ctx.save();
     ctx.translate(cx, cy);
     ctx.scale(sc, sc);
+    if ((glyph === '??' || glyph === '?') && age > 0 && age < 0.8) ctx.rotate(Math.sin(age * 40) * 0.35 * (1 - age / 0.8));
     ctx.shadowColor = 'rgba(0,0,0,0.45)';
     ctx.shadowBlur = 12;
     ctx.shadowOffsetY = 4;
@@ -365,8 +410,38 @@
     ctx.restore();
   };
 
+  // Floating "+3.2" / "-4.1" chip next to the bar after a big swing.
+  CS.drawEvalDelta = function (ctx, share, delta, orientation) {
+    const life = 1.6;
+    if (delta.age < 0 || delta.age > life) return;
+    const { x, y, w } = L.bar;
+    const h = L.board.size;
+    const edge = orientation === 'white' ? y + h * (1 - share) : y + h * share;
+    const p = CS.ease.outBack(CS.prog(delta.age, 0, 0.3), 2);
+    const out = CS.prog(delta.age, life - 0.35, 0.35);
+    ctx.save();
+    ctx.globalAlpha = 1 - out;
+    ctx.font = '900 30px Poppins';
+    const tw = ctx.measureText(delta.text).width + 28;
+    const cx = x + w + 10 + tw / 2;
+    const cy = CS.clamp(edge, y + 30, y + h - 30) - delta.age * 26;
+    ctx.translate(cx, cy);
+    ctx.scale(p, p);
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = delta.good ? '#2fbf71' : '#f2414b';
+    CS.roundRect(ctx, -tw / 2, -24, tw, 48, 24);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(delta.text, 0, 2);
+    ctx.restore();
+  };
+
   // ---------- evaluation bar ----------
-  CS.drawEvalBar = function (ctx, share, label, orientation, flash) {
+  CS.drawEvalBar = function (ctx, share, label, orientation, flash, t = 0) {
     const { x, y, w } = L.bar;
     const h = L.board.size;
     const whiteBottom = orientation === 'white';
@@ -385,6 +460,21 @@
     wg.addColorStop(1, '#d9dde3');
     ctx.fillStyle = wg;
     ctx.fillRect(x, wy, w, wh);
+    // glowing edge where white meets black
+    const edge = whiteBottom ? wy : wy + wh;
+    const eg = ctx.createLinearGradient(0, edge - 14, 0, edge + 14);
+    eg.addColorStop(0, 'rgba(255,210,90,0)');
+    eg.addColorStop(0.5, `rgba(255,210,90,${0.55 + 0.25 * Math.sin(t * 4)})`);
+    eg.addColorStop(1, 'rgba(255,210,90,0)');
+    ctx.fillStyle = eg;
+    ctx.fillRect(x, edge - 14, w, 28);
+    // glass highlight
+    const gl = ctx.createLinearGradient(x, 0, x + w, 0);
+    gl.addColorStop(0, 'rgba(255,255,255,0.0)');
+    gl.addColorStop(0.3, 'rgba(255,255,255,0.18)');
+    gl.addColorStop(0.55, 'rgba(255,255,255,0.0)');
+    ctx.fillStyle = gl;
+    ctx.fillRect(x, y, w, h);
     // midline
     ctx.fillStyle = 'rgba(255,80,80,0.55)';
     ctx.fillRect(x, y + h / 2 - 1, w, 2);

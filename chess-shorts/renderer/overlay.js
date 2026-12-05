@@ -245,6 +245,117 @@
     ctx.restore();
   };
 
+  // Countdown that keeps the board visible (for puzzles): a draining bar under
+  // the board plus a pulsing gold frame on every second.
+  CS.drawTimerBar = function (ctx, secs, age, theme) {
+    const start = 0.3;
+    const p = CS.clamp((age - start) / secs);
+    const a = CS.prog(age, 0, 0.3) * (1 - CS.prog(age, start + secs + 0.15, 0.35));
+    if (a <= 0) return;
+    const { x, y, size } = L.board;
+    const tick = Math.max(0, age - start) % 1;
+    const beat = age > start && age < start + secs ? Math.max(0, 1 - tick * 3) : 0;
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = theme.accent;
+    ctx.lineWidth = 6 + beat * 6;
+    ctx.shadowColor = theme.accent;
+    ctx.shadowBlur = 20 + beat * 30;
+    CS.roundRect(ctx, x - 10, y - 10, size + 20, size + 20, 18);
+    ctx.stroke();
+    ctx.shadowColor = 'transparent';
+    const by = L.ribbon.y;
+    const bh = L.ribbon.h;
+    const bx = L.bar.x;
+    const bw = x + size - bx;
+    ctx.fillStyle = '#0c1226';
+    CS.roundRect(ctx, bx, by, bw, bh, bh / 2);
+    ctx.fill();
+    ctx.save();
+    CS.roundRect(ctx, bx, by, bw, bh, bh / 2);
+    ctx.clip();
+    const g = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    g.addColorStop(0, '#ff5a5f');
+    g.addColorStop(0.5, '#ffc145');
+    g.addColorStop(1, '#5be08a');
+    ctx.fillStyle = g;
+    ctx.fillRect(bx, by, bw * (1 - p), bh);
+    ctx.restore();
+    const n = Math.max(1, Math.ceil(secs * (1 - p)));
+    ctx.font = '900 36px Poppins';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+    const label = p >= 1 ? 'SÜRE DOLDU!' : `DÜŞÜN · ${n}`;
+    ctx.strokeText(label, bx + bw / 2, by + bh / 2 + 2);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(label, bx + bw / 2, by + bh / 2 + 2);
+    ctx.restore();
+  };
+
+  // Little comic emotes next to the mascot: ? ! sweat drop, sparkles, tear.
+  CS.drawEmote = function (ctx, mood, age, t) {
+    const life = 2.2;
+    if (age < 0 || age > life) return;
+    const m = L.mascot;
+    const ox = m.x + m.w - 30;
+    const oy = m.y + 34;
+    const inP = CS.ease.outBack(CS.prog(age, 0.05, 0.35), 2.4);
+    const out = CS.prog(age, life - 0.4, 0.4);
+    ctx.save();
+    ctx.globalAlpha = CS.clamp(inP) * (1 - out);
+    ctx.lineJoin = 'round';
+    const mark = (ch, color, bounce) => {
+      ctx.translate(ox, oy - bounce);
+      ctx.scale(inP, inP);
+      ctx.rotate(0.18);
+      ctx.font = '900 76px Poppins';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = '#0b0d18';
+      ctx.strokeText(ch, 0, 0);
+      ctx.fillStyle = color;
+      ctx.fillText(ch, 0, 0);
+    };
+    const drop = (x, y, r, color) => {
+      ctx.beginPath();
+      ctx.moveTo(x, y - r * 1.8);
+      ctx.bezierCurveTo(x + r * 1.1, y - r * 0.4, x + r, y + r, x, y + r);
+      ctx.bezierCurveTo(x - r, y + r, x - r * 1.1, y - r * 0.4, x, y - r * 1.8);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#0b0d18';
+      ctx.stroke();
+    };
+    if (mood === 'think') mark('?', '#ffc145', Math.sin(t * 3) * 6);
+    else if (mood === 'shock') mark('!', '#ff4d5e', Math.abs(Math.sin(age * 9)) * 10 * (1 - CS.prog(age, 0, 1)));
+    else if (mood === 'worried') drop(ox - 6, oy + 4 + CS.prog(age, 0.3, 1.6) * 40, 13, '#7cc8ff');
+    else if (mood === 'sad') drop(m.x + 70, m.y + 150 + CS.prog(age, 0.2, 1.8) * 50, 9, '#7cc8ff');
+    else if (mood === 'excited' || mood === 'smile') {
+      [[0, 0, 22], [-48, 34, 14], [26, 52, 11]].forEach(([dx, dy, r], k) => {
+        const tw = 0.6 + 0.4 * Math.sin(t * 8 + k * 2);
+        ctx.save();
+        ctx.translate(ox + dx, oy + dy);
+        ctx.rotate(t * 1.5 + k);
+        ctx.scale(inP * tw, inP * tw);
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.28;
+          const a = (i * Math.PI) / 4;
+          ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath();
+        ctx.fillStyle = mood === 'excited' ? '#ffd84a' : '#ffffff';
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+    ctx.restore();
+  };
+
   // ---------- follow call-to-action ----------
   CS.drawCta = function (ctx, channel, age) {
     if (age < 0) return;

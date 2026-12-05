@@ -6,11 +6,13 @@
     W: 1080,
     H: 1920,
     header: { y: 132, h: 118 },
-    mascot: { x: 56, y: 292, w: 252, h: 252 },
-    bubble: { x: 336, y: 292, w: 688, h: 252 },
-    bar: { x: 56, y: 590, w: 40 },
-    board: { x: 116, y: 590, size: 908 },
-    ribbon: { y: 1524, h: 64 },
+    // The board stops at x=950: YouTube Shorts draws its like/comment/share
+    // buttons over the lower-right edge, so nothing important lives there.
+    mascot: { x: 36, y: 292, w: 252, h: 252 },
+    bubble: { x: 316, y: 292, w: 728, h: 252 },
+    bar: { x: 36, y: 590, w: 36 },
+    board: { x: 86, y: 590, size: 864 },
+    ribbon: { y: 1482, h: 64 },
   };
 
   CS.THEMES = {
@@ -123,6 +125,18 @@
     }
     const v = Math.abs(ev.cp / 100);
     return v >= 10 ? Math.round(v).toString() : v.toFixed(1);
+  };
+
+  // Change in evaluation as a short label, from white's point of view.
+  CS.evalDelta = function (a, b) {
+    const val = (ev) => {
+      if (!ev) return 0;
+      if (ev.mate !== null && ev.mate !== undefined) return ev.mate === 0 ? (ev.winner === 'w' ? 99 : -99) : ev.mate > 0 ? 99 : -99;
+      return ev.cp / 100;
+    };
+    if (b && b.mate !== null && b.mate !== undefined) return b.mate === 0 ? 'MAT' : 'M' + Math.abs(b.mate);
+    const d = val(b) - val(a);
+    return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(1);
   };
 
   CS.upperTr = (s) => s.toLocaleUpperCase('tr-TR');

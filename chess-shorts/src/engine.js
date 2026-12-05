@@ -62,6 +62,31 @@ class Engine {
     return { ...last, best: bestLine.split(' ')[1] };
   }
 
+  /**
+   * Multi-line analysis from the SIDE TO MOVE's point of view.
+   * Returns [{ move: 'e2e4', cp, mate, pv: ['e2e4', ...] }] best first.
+   */
+  async analyse(fen, { depth = 18, multipv = 3 } = {}) {
+    const lines = {};
+    const onInfo = (line) => {
+      if (!line.startsWith('info') || !line.includes(' pv ') || /upperbound|lowerbound/.test(line)) return;
+      const k = parseInt((line.match(/ multipv (\d+)/) || [0, 1])[1], 10);
+      const sc = line.match(/ score (cp|mate) (-?\d+)/);
+      const pv = line.split(' pv ')[1].trim().split(' ');
+      if (!sc) return;
+      const v = parseInt(sc[2], 10);
+      lines[k] = { move: pv[0], cp: sc[1] === 'cp' ? v : null, mate: sc[1] === 'mate' ? v : null, pv };
+    };
+    this.listeners.push(onInfo);
+    this.send(`setoption name MultiPV value ${multipv}`);
+    this.send(`position fen ${fen}`);
+    this.send(`go depth ${depth}`);
+    await this.waitFor((l) => l.startsWith('bestmove'));
+    this.listeners = this.listeners.filter((f) => f !== onInfo);
+    this.send('setoption name MultiPV value 1');
+    return Object.keys(lines).sort((a, b) => a - b).map((k) => lines[k]);
+  }
+
   quit() { this.send('quit'); }
 }
 
