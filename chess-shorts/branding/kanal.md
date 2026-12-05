@@ -7,6 +7,15 @@ Görseller `node branding/render.js` ile yeniden üretilir (kaynak: `branding/br
 | `chess-lab-logo.png` | 800×800 | YouTube Studio → Özelleştirme → Markalama → Resim |
 | `chess-lab-banner.png` | 2560×1440 | YouTube Studio → Özelleştirme → Markalama → Banner resmi |
 
+### Alternatif tasarımlar (v2)
+
+`node branding/render2.js` ile üretilir (kaynak: `branding/brand2.html`).
+
+| Tasarım | Logo | Banner | Fikir |
+|---------|------|--------|-------|
+| A: Atom at | `chess-lab-logo-a.png` | `chess-lab-banner-a.png` | Atom yörüngeleri içinde sarı at; koyu mor, laboratuvar ızgarası; sağda şah çeken at hamlesi |
+| B: L hamlesi | `chess-lab-logo-b.png` | `chess-lab-banner-b.png` | Atın L hamlesi oku; LAB'daki L harfi de bu ok. Açık krem zemin, nane yeşili şerit, maskot |
+
 Banner'daki logo, yazı ve slogan, tüm cihazlarda görünen güvenli alanın (1546×423) içinde. Maskot masaüstünde görünür, telefonda kırpılır.
 
 ## Kanal açıklaması
