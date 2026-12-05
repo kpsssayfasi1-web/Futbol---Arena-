@@ -2,12 +2,12 @@
 
 Görseller `node branding/render.js` ile yeniden üretilir (kaynak: `branding/brand.html`).
 
-| Dosya | Boyut | Nereye |
+| Dosya (SEÇİLEN, kullanılacak) | Boyut | Nereye |
 |-------|-------|--------|
 | `chess-lab-logo.png` | 800×800 | YouTube Studio → Özelleştirme → Markalama → Resim |
 | `chess-lab-banner.png` | 2560×1440 | YouTube Studio → Özelleştirme → Markalama → Banner resmi |
 
-### Alternatif tasarımlar (v2)
+### Denenen alternatifler (kullanılmıyor)
 
 `node branding/render2.js` ile üretilir (kaynak: `branding/brand2.html`).
 

@@ -96,72 +96,87 @@ function drawLogoArt(ctx, knight, { background = true } = {}) {
   [[372, 86, 13], [428, 52, 18], [470, 92, 9]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
 }
 
-function drawBanner(ctx, knight, pieces) {
-  const W = 2560, H = 1440;
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, BRAND.bgTop); g.addColorStop(1, BRAND.bgBottom);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  checker(ctx, 0, 0, W, H, 120, 0.03);
-  const glow = (x, y, r, c) => { const rg = ctx.createRadialGradient(x, y, 10, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); };
-  glow(760, 720, 560, 'rgba(124,242,194,0.22)');
-  glow(2050, 720, 620, 'rgba(255,193,69,0.12)');
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
 
-  // floating pieces in the outer (TV-only) area and faintly at the strip edges
-  const deco = [['wQ', 180, 260, 210, 0.16, -0.2], ['bR', 2330, 230, 190, 0.14, 0.15], ['wP', 330, 1130, 150, 0.14, 0.1],
-    ['bB', 2200, 1150, 180, 0.14, -0.15], ['wK', 90, 700, 170, 0.12, 0.08], ['bN', 1290, 1270, 150, 0.12, -0.1]];
-  deco.forEach(([p, x, y, s, a, rot]) => {
-    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.drawImage(pieces[p], -s / 2, -s / 2, s, s); ctx.restore();
-  });
-
-  // safe area (all devices): x 507..2053, y 508..931 -> logo + wordmark + tagline
-  const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
-  const logoSize = 330;
-  ctx.font = '900 200px Poppins';
-  const wChess = ctx.measureText('CHESS ').width, wLab = ctx.measureText('LAB').width;
-  const gap = 56;
-  const total = logoSize + gap + wChess + wLab;
-  let x = SAFE.x + (SAFE.w - total) / 2;
-  const cy = SAFE.y + SAFE.h / 2;
-
-  // logo badge
-  ctx.save();
-  ctx.translate(x, cy - logoSize / 2);
-  const sc = logoSize / 800;
-  ctx.scale(sc, sc);
-  ctx.beginPath(); ctx.arc(400, 400, 400, 0, Math.PI * 2); ctx.clip();
-  drawLogoArt(ctx, knight);
-  ctx.restore();
-  x += logoSize + gap;
-
-  // wordmark
-  ctx.textBaseline = 'alphabetic';
-  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
-  ctx.font = '900 200px Poppins';
-  ctx.fillStyle = BRAND.white; ctx.fillText('CHESS ', x, cy + 40);
-  ctx.fillStyle = BRAND.mint; ctx.fillText('LAB', x + wChess, cy + 40);
+// Mini 4x4 board: the knight jumps (L-move) to give check to the cornered king.
+function drawMiniBoard(ctx, pieces, x, y, sq, rot) {
+  ctx.save(); ctx.translate(x + 2 * sq, y + 2 * sq); ctx.rotate(rot); ctx.translate(-2 * sq, -2 * sq);
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+  roundRect(ctx, -16, -16, 4 * sq + 32, 4 * sq + 32, 22); ctx.fillStyle = '#0f1a33'; ctx.fill();
   ctx.shadowColor = 'transparent';
-  // tagline
-  ctx.font = '800 58px Poppins'; ctx.fillStyle = BRAND.amber;
-  ctx.fillText('SATRANCI ADIM ADIM ÖĞREN', x + 8, cy + 128);
-  ctx.font = '600 40px Poppins'; ctx.fillStyle = 'rgba(255,255,255,0.82)';
-  ctx.fillText('Mat desenleri  •  Taktikler  •  Özgün pozisyonlar', x + 10, cy - 136);
-
-  // mascot at the right edge of the desktop strip (hidden on phones, that's fine)
-  const s = 1.42;
-  CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 };
-  ctx.save();
-  ctx.translate(2120, SAFE.y + 18);
-  ctx.scale(s, s);
-  CS.drawMascot(ctx, { t: 0.4, mood: 'smile', prevMood: 'smile', moodP: 1, speaking: false, look: null, pop: 0 }, 'CHESS LAB', BRAND.amber);
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(124,242,194,0.5)'; ctx.stroke();
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { ctx.fillStyle = (r + c) % 2 ? '#2fae8c' : '#dff7ee'; ctx.fillRect(c * sq, r * sq, sq, sq); }
+  ctx.fillStyle = 'rgba(250,70,60,0.8)'; ctx.fillRect(3 * sq, 0, sq, sq);
+  const put = (p, c, r, a = 1) => { ctx.globalAlpha = a; ctx.drawImage(pieces[p], c * sq + 7, r * sq + 7, sq - 14, sq - 14); ctx.globalAlpha = 1; };
+  put('bK', 3, 0); put('bP', 2, 1); put('bP', 3, 1); put('wQ', 0, 3); put('wN', 2, 3, 0.4); put('wN', 1, 1);
+  ctx.strokeStyle = BRAND.amber; ctx.lineWidth = 8; roundRect(ctx, sq + 5, sq + 5, sq - 10, sq - 10, 12); ctx.stroke();
+  // L arrow: up two squares, then one to the left
+  const w = 15, sx = 2.5 * sq, sy = 3.3 * sq, ty = 1.5 * sq, tx = 1.9 * sq;
+  ctx.strokeStyle = BRAND.amber; ctx.fillStyle = BRAND.amber; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, ty); ctx.lineTo(tx + w, ty); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(tx - 6, ty); ctx.lineTo(tx + w * 1.6, ty - w * 1.1); ctx.lineTo(tx + w * 1.6, ty + w * 1.1); ctx.closePath(); ctx.fill();
   ctx.restore();
 }
 
+// Banner: chosen flask logo + the "CHESS [LAB]" type treatment, navy/mint/amber palette.
+function drawBanner(ctx, knight, pieces) {
+  const W = 2560, H = 1440;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#1a2754'); g.addColorStop(0.55, '#0f1734'); g.addColorStop(1, BRAND.bgBottom);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  checker(ctx, 0, 0, W, H, 120, 0.028);
+  const glow = (x, y, r, c) => { const rg = ctx.createRadialGradient(x, y, 10, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); };
+  glow(760, 720, 560, 'rgba(124,242,194,0.20)');
+  glow(1500, 720, 760, 'rgba(255,193,69,0.07)');
+  // faint pieces in the TV-only margins
+  [['wQ', 230, 250, 200, -0.18], ['bR', 2330, 250, 190, 0.15], ['wP', 360, 1180, 150, 0.1], ['bB', 2210, 1190, 180, -0.15], ['bN', 1290, 1260, 150, -0.1]]
+    .forEach(([p, x, y, s, r]) => { ctx.save(); ctx.globalAlpha = 0.12; ctx.translate(x, y); ctx.rotate(r); ctx.drawImage(pieces[p], -s / 2, -s / 2, s, s); ctx.restore(); });
+
+  const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
+  const logo = 350, gap = 50;
+  ctx.font = '900 190px Poppins';
+  const wC = ctx.measureText('CHESS').width, wL = ctx.measureText('LAB').width, tagPad = 34, space = 40;
+  const total = logo + gap + wC + space + wL + 2 * tagPad;
+  let x = SAFE.x + (SAFE.w - total) / 2;
+  const cy = SAFE.y + SAFE.h / 2;
+
+  // the chosen logo, as a round badge
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  ctx.beginPath(); ctx.arc(x + logo / 2, cy, logo / 2, 0, Math.PI * 2); ctx.fillStyle = BRAND.bgBottom; ctx.fill();
+  ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.arc(x + logo / 2, cy, logo / 2, 0, Math.PI * 2); ctx.clip();
+  ctx.translate(x, cy - logo / 2); ctx.scale(logo / 800, logo / 800); drawLogoArt(ctx, knight); ctx.restore();
+  x += logo + gap;
+
+  // small caps topics line
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '600 38px Poppins'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillText('MAT DESENLERİ  ·  TAKTİKLER  ·  ÖZGÜN POZİSYONLAR', x + 8, cy - 172);
+  // CHESS + amber LAB tag
+  ctx.font = '900 190px Poppins';
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = BRAND.white; ctx.fillText('CHESS', x, cy + 36);
+  const lx = x + wC + space;
+  roundRect(ctx, lx, cy - 146, wL + 2 * tagPad, 212, 30); ctx.fillStyle = BRAND.amber; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = '#0b0f22'; ctx.fillText('LAB', lx + tagPad, cy + 36);
+  // tagline
+  ctx.font = '800 54px Poppins'; ctx.fillStyle = BRAND.mint;
+  ctx.fillText('SATRANCI ADIM ADIM ÖĞREN', x + 6, cy + 136);
+
+  // mini board on the right of the desktop strip
+  drawMiniBoard(ctx, pieces, 2148, 566, 76, 0.07);
+}
+
 window.renderBrand = async function () {
-  await document.fonts.load('900 200px Poppins'); await document.fonts.load('800 58px Poppins'); await document.fonts.load('600 40px Poppins');
+  await document.fonts.load('900 196px Poppins'); await document.fonts.load('800 54px Poppins'); await document.fonts.load('600 38px Poppins');
   const base = '../assets/pieces/cburnett/';
-  const names = ['wQ', 'bR', 'wP', 'bB', 'wK', 'bN', 'wN'];
   const pieces = {};
-  for (const n of names) pieces[n] = await loadImg(base + n + '.svg');
+  for (const n of ['wQ', 'bR', 'wP', 'bB', 'bN', 'wN', 'bK', 'bP']) pieces[n] = await loadImg(base + n + '.svg');
   drawLogoArt(document.getElementById('logo').getContext('2d'), pieces.wN);
   drawBanner(document.getElementById('banner').getContext('2d'), pieces.wN, pieces);
   return true;
