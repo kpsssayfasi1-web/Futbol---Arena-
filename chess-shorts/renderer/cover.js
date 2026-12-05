@@ -187,7 +187,7 @@
     const right = m.side === 'right';
     ctx.translate(m.x ?? (right ? L.W - 30 - 252 * scale : 30), m.y ?? L.board.y + L.board.size - 252 * scale + 150);
     ctx.scale(scale, scale);
-    CS.drawMascot(ctx, { t: 0.4, mood: m.mood || 'shock', prevMood: m.mood || 'shock', moodP: 1, speaking: false, look: null, pop: 0 }, meta.channel && meta.channel.name || 'SATRANÇ HOCASI', theme.accent);
+    CS.drawMascot(ctx, { t: 0.4, mood: m.mood || 'shock', prevMood: m.mood || 'shock', moodP: 1, speaking: false, look: null, pop: 0 }, meta.channel && meta.channel.name || 'CHESS LAB', theme.accent);
     if (m.emote !== false) CS.drawEmote(ctx, m.mood || 'shock', 0.9, 0.4);
     ctx.restore();
     Object.assign(L.mascot, saved);

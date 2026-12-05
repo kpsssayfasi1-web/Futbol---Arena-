@@ -359,7 +359,7 @@
     const mp = CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
     ctx.save();
     ctx.globalAlpha = CS.clamp(mp);
-    CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'SATRANÇ HOCASI', theme.accent);
+    CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'CHESS LAB', theme.accent);
     ctx.restore();
     if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
     CS.drawEmote(ctx, step.mood, t - step.t0, t);

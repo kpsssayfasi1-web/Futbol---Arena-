@@ -433,7 +433,7 @@
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 54px Poppins';
-    ctx.fillText(channel.name || 'SATRANÇ HOCASI', 0, -110);
+    ctx.fillText(channel.name || 'CHESS LAB', 0, -110);
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.font = '600 34px Poppins';
     ctx.fillText(channel.handle || '@kanaladi', 0, -52);
