@@ -1,0 +1,209 @@
+{
+  "id": "saavedra",
+  "title": "VEZİR ÇIKARMAK = HATA?!",
+  "subtitle": "Saavedra Pozisyonu · 1895",
+  "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "scenes": [
+    {
+      "say": "Vezir çıkarırsan berabere. Kale çıkarırsan kazanırsın! Nasıl mı?",
+      "caption": "VEZİR ÇIKARIRSAN *BERABERE*. KALE ÇIKARIRSAN *KAZANIRSIN!*",
+      "mood": "shock",
+      "arrows": [
+        [
+          "c6",
+          "c8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "say": "Yıl bin sekiz yüz doksan beş. Siyahın kalesi var. Beyazın tek umudu, bu küçük piyon.",
+      "caption": "SİYAHIN SİLAHI: *KALE*. BEYAZIN UMUDU: *TEK PİYON*.",
+      "mood": "think",
+      "highlights": [
+        [
+          "c6",
+          "green"
+        ],
+        [
+          "d5",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Durdur ve düşün. Beyaz ne oynamalı?",
+      "caption": "DURDUR VE DÜŞÜN: *BEYAZ NE OYNAMALI?*",
+      "mood": "think",
+      "timer": 3
+    },
+    {
+      "move": "c7",
+      "glyph": "!",
+      "say": "Piyon ileri! Vezire tek adım kaldı.",
+      "caption": "c7! VEZİRE *TEK ADIM* KALDI.",
+      "mood": "excited",
+      "arrows": [
+        [
+          "c7",
+          "c8",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Rd6+",
+      "say": "Ama siyah pes etmiyor. Şah!",
+      "caption": "SİYAH PES ETMİYOR: *ŞAH!*",
+      "mood": "worried"
+    },
+    {
+      "moves": [
+        "Kb5",
+        "Rd5+",
+        "Kb4",
+        "Rd4+",
+        "Kb3",
+        "Rd3+"
+      ],
+      "say": "Şah kaçıyor, kale kovalıyor... Şah, kale, şah, kale!",
+      "caption": "ŞAH KAÇIYOR, KALE *KOVALIYOR*...",
+      "mood": "think"
+    },
+    {
+      "move": "Kc2",
+      "glyph": "!",
+      "say": "Şah c2! Çekecek şah kalmadı. Bitti mi? Hayır!",
+      "caption": "Şc2! ŞAHLAR BİTTİ. AMA SİYAH *HÂLÂ DİRENİYOR*.",
+      "mood": "smile"
+    },
+    {
+      "move": "Rd4",
+      "glyph": "!",
+      "mark": "trap",
+      "say": "Kale d4! Şeytani bir tuzak. Şimdi vezir çıkarırsa...",
+      "caption": "Kd4! SİYAH *ŞEYTANİ BİR TUZAK* KURUYOR.",
+      "mood": "smug",
+      "arrows": [
+        [
+          "d4",
+          "c4",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "c8=Q",
+      "glyph": "??",
+      "say": "c8, vezir! Oyun bitti... değil mi?",
+      "caption": "c8=V?? OYUN BİTTİ... *DEĞİL Mİ?*",
+      "mood": "excited"
+    },
+    {
+      "move": "Rc4+",
+      "glyph": "!!",
+      "say": "Kale c4, şah! Siyah kalesini feda ediyor!",
+      "caption": "Kc4+!! SİYAH KALESİNİ *FEDA EDİYOR!*",
+      "mood": "shock",
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "move": "Qxc4",
+      "say": "Vezir alıyor ve... PAT! Siyah şahın hiç hamlesi yok. Berabere!",
+      "caption": "Vxc4 VE... *PAT!* SİYAHIN HİÇ HAMLESİ YOK!",
+      "mood": "sad",
+      "banner": {
+        "text": "PAT!",
+        "color": "red"
+      },
+      "highlights": [
+        [
+          "a2",
+          "red"
+        ],
+        [
+          "b1",
+          "red"
+        ],
+        [
+          "b2",
+          "red"
+        ]
+      ],
+      "fx": [
+        "shake"
+      ]
+    },
+    {
+      "goto": "trap",
+      "say": "Geri saralım. Saavedra burada bambaşka bir şey gördü.",
+      "caption": "GERİ SARALIM... SAAVEDRA *BAŞKA BİR ŞEY* GÖRDÜ.",
+      "mood": "think"
+    },
+    {
+      "move": "c8=R",
+      "glyph": "!!",
+      "say": "c8, KALE! Kale çapraz gidemez, yani pat yok. Ve tehdit: kale a8, mat!",
+      "caption": "c8=K!! VEZİR DEĞİL, *KALE!* TEHDİT: *Ka8 MAT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "c8",
+          "a8",
+          "red"
+        ]
+      ],
+      "fx": [
+        "flash",
+        "confetti"
+      ],
+      "zoom": {
+        "square": "c8",
+        "scale": 1.15
+      }
+    },
+    {
+      "move": "Ra4",
+      "say": "Siyah kalesini a4'e getiriyor. Ama...",
+      "caption": "Ka4. MAT DURDU... *AMA?*",
+      "mood": "worried"
+    },
+    {
+      "move": "Kb3",
+      "glyph": "!!",
+      "say": "Şah b3! Çifte tehdit: ya kale düşer, ya kale c1 mat! Beyaz kazanır!",
+      "caption": "Şb3!! *ÇİFTE TEHDİT*: KALE GİDİYOR YA DA *Kc1 MAT!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "b3",
+          "a4",
+          "green"
+        ],
+        [
+          "c8",
+          "c1",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "BEYAZ KAZANIR!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Vezir her zaman en güçlü taş değildir. Daha fazlası için takip et!",
+      "caption": "VEZİR HER ZAMAN *EN GÜÇLÜ TAŞ* DEĞİLDİR.",
+      "mood": "smile",
+      "cta": true
+    }
+  ]
+}

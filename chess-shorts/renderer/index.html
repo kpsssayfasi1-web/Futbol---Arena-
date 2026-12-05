@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chess Shorts Renderer</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; src: url(../assets/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 700; src: url(../assets/fonts/Poppins-Bold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(../assets/fonts/Poppins-ExtraBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 900; src: url(../assets/fonts/Poppins-Black.ttf); }
+  html, body { margin: 0; background: #000; }
+  body.preview { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px; color: #ddd; font-family: sans-serif; }
+  body.preview canvas { height: calc(100vh - 90px); width: auto; border-radius: 12px; }
+  #controls { display: none; gap: 10px; align-items: center; width: 540px; }
+  body.preview #controls { display: flex; }
+  #scrub { flex: 1; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="controls">
+  <button id="play">▶</button>
+  <input id="scrub" type="range" min="0" max="1000" value="0">
+  <span id="time">0.0s</span>
+</div>
+<script src="util.js"></script>
+<script src="board.js"></script>
+<script src="mascot.js"></script>
+<script src="overlay.js"></script>
+<script src="main.js"></script>
+<script>
+  // Preview mode: open renderer/index.html?video=saavedra after `npm run build`.
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const id = params.get('video');
+    if (!id) return; // render mode: driven by Playwright
+    document.body.classList.add('preview');
+    const s = document.createElement('script');
+    s.src = `../build/${id}/timeline.js`;
+    s.onload = async () => {
+      await CS.init(window.TIMELINE);
+      const dur = window.TIMELINE.duration;
+      const scrub = document.getElementById('scrub');
+      const label = document.getElementById('time');
+      let playing = false;
+      let t = 0;
+      let last = 0;
+      const draw = () => { CS.renderFrame(t); label.textContent = t.toFixed(1) + 's'; scrub.value = (t / dur) * 1000; };
+      scrub.oninput = () => { t = (scrub.value / 1000) * dur; draw(); };
+      document.getElementById('play').onclick = () => { playing = !playing; last = performance.now(); };
+      const loop = (now) => {
+        if (playing) { t = (t + (now - last) / 1000) % dur; draw(); }
+        last = now;
+        requestAnimationFrame(loop);
+      };
+      draw();
+      requestAnimationFrame(loop);
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>

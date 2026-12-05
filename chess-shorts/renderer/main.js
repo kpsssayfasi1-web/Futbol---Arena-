@@ -1,0 +1,328 @@
+// Frame composer: turns a timeline + time (seconds) into a finished frame.
+// Pure function of (timeline, t) so frames can be rendered in any order / in parallel.
+(function () {
+  const CS = window.CS;
+  const L = CS.LAYOUT;
+  const MOVE_DUR = 0.34;
+  let TL = null;
+  let ctx = null;
+  let evalEvents = [];
+  let envelope = null;
+
+  CS.init = async function (timeline, opts = {}) {
+    TL = timeline;
+    const canvas = document.getElementById('c');
+    canvas.width = L.W;
+    canvas.height = L.H;
+    ctx = canvas.getContext('2d');
+    envelope = timeline.envelope || null;
+    await document.fonts.load('900 40px Poppins');
+    await document.fonts.load('800 40px Poppins');
+    await document.fonts.load('700 40px Poppins');
+    await document.fonts.load('600 40px Poppins');
+    await CS.loadPieces(timeline.meta.pieceSet, opts.pieceBase || '../assets/pieces', opts.pieceData);
+    buildEvalEvents();
+    return true;
+  };
+
+  function landing(m) { return m.at + MOVE_DUR; }
+
+  // Time at which a step's "result" happens (last move lands, or shortly after start).
+  CS.fxTime = function (step) {
+    if (step.moves.length) return landing(step.moves[step.moves.length - 1]);
+    return step.t0 + (step.transition ? 1.0 : 0.3);
+  };
+
+  function buildEvalEvents() {
+    evalEvents = [{ time: -1, ev: TL.steps[0].evalStart }];
+    TL.steps.forEach((s) => {
+      if (s.transition) evalEvents.push({ time: s.t0 + 0.5, ev: s.evalStart });
+      s.moves.forEach((m) => evalEvents.push({ time: landing(m), ev: m.eval }));
+    });
+  }
+
+  function evalAt(t) {
+    let k = 0;
+    for (let i = 0; i < evalEvents.length; i++) if (evalEvents[i].time <= t) k = i;
+    const cur = evalEvents[k];
+    const prev = evalEvents[Math.max(0, k - 1)];
+    const p = CS.ease.inOutCubic(CS.prog(t, cur.time, 0.8));
+    const share = CS.lerp(CS.whiteShare(prev.ev), CS.whiteShare(cur.ev), p);
+    const jump = Math.abs(CS.whiteShare(prev.ev) - CS.whiteShare(cur.ev));
+    const flash = jump > 0.25 ? 1 - CS.prog(t, cur.time, 0.5) : 0;
+    return { share, label: CS.evalLabel(cur.ev), flash: k > 0 ? flash : 0 };
+  }
+
+  function stepAt(t) {
+    const s = TL.steps;
+    for (let i = s.length - 1; i >= 0; i--) if (t >= s[i].t0) return i;
+    return 0;
+  }
+
+  // The move that defines "last move" highlight & badge at time t.
+  function lastMoveAt(i, t) {
+    for (let k = i; k >= 0; k--) {
+      const s = TL.steps[k];
+      const landed = s.moves.filter((m) => landing(m) <= t);
+      if (landed.length) return landed[landed.length - 1];
+      if (s.transition) return null;
+    }
+    return null;
+  }
+
+  function boardState(step, t) {
+    const active = step.moves.filter((m) => m.at <= t);
+    if (!active.length) return { pieces: CS.parseFen(step.fenStart), anim: null };
+    const m = active[active.length - 1];
+    const p = CS.prog(t, m.at, MOVE_DUR);
+    if (p >= 1) return { pieces: CS.parseFen(m.fen), anim: null };
+    return { pieces: CS.parseFen(m.fenBefore), anim: { m, p } };
+  }
+
+  function drawPieces(pieces, anim, t, orient, alpha = 1) {
+    const hidden = new Set();
+    if (anim) {
+      hidden.add(anim.m.from);
+      if (anim.m.rook) hidden.add(anim.m.rook.from);
+    }
+    // intro: pieces drop in one by one
+    const introEnd = 0.9;
+    Object.entries(pieces).forEach(([sq, code], idx) => {
+      if (hidden.has(sq)) return;
+      const c = CS.squareCenter(sq, orient);
+      let a = alpha;
+      let dy = 0;
+      if (t < introEnd + 0.3) {
+        const d = 0.05 + (idx % 32) * 0.018;
+        const p = CS.ease.outBack(CS.prog(t, d, 0.35), 1.6);
+        a *= CS.clamp(p);
+        dy = (1 - p) * -50;
+      }
+      // captured piece shrinks away as the attacker arrives
+      if (anim && (sq === anim.m.to || sq === anim.m.epSquare) && anim.m.captured) {
+        const k = CS.prog(anim.p, 0.6, 0.4);
+        a *= 1 - k;
+        CS.drawPiece(ctx, code, c.x, c.y, c.s, { alpha: a, scale: 1 - 0.4 * k });
+        return;
+      }
+      const mk = TL._mateKing;
+      const mateKing = mk && mk.sq === sq && t >= mk.t && t < mk.until;
+      const rot = mateKing ? CS.ease.outBack(CS.prog(t, TL._mateKing.t + 0.15, 0.6), 2.2) * 1.25 : 0;
+      CS.drawPiece(ctx, code, c.x, c.y + dy + rot * 8, c.s, { alpha: a, rotate: rot });
+    });
+    if (anim) {
+      const { m, p } = anim;
+      const e = CS.ease.inOutCubic(p);
+      const a = CS.squareCenter(m.from, orient);
+      const b = CS.squareCenter(m.to, orient);
+      const lift = Math.sin(Math.PI * p);
+      const code = m.color + m.piece.toUpperCase();
+      const x = CS.lerp(a.x, b.x, e);
+      const y = CS.lerp(a.y, b.y, e) - lift * 18;
+      ctx.save();
+      ctx.globalAlpha = 0.25 * lift;
+      ctx.fillStyle = '#000';
+      ctx.beginPath();
+      ctx.ellipse(x, CS.lerp(a.y, b.y, e) + a.s * 0.34, a.s * 0.32, a.s * 0.1, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      if (m.rook) {
+        const ra = CS.squareCenter(m.rook.from, orient);
+        const rb = CS.squareCenter(m.rook.to, orient);
+        CS.drawPiece(ctx, m.color + 'R', CS.lerp(ra.x, rb.x, e), CS.lerp(ra.y, rb.y, e), a.s, {});
+      }
+      CS.drawPiece(ctx, code, x, y, a.s, { scale: 1 + 0.12 * lift });
+    }
+  }
+
+  // Promotion sparkle + landing ring on the destination square.
+  function drawLandingFx(step, t, orient) {
+    step.moves.forEach((m) => {
+      const age = t - landing(m);
+      if (age < 0 || age > 0.6) return;
+      const c = CS.squareCenter(m.to, orient);
+      ctx.save();
+      ctx.globalAlpha = 0.55 * (1 - age / 0.6);
+      ctx.strokeStyle = m.promotion ? '#ffc145' : '#ffffff';
+      ctx.lineWidth = m.promotion ? 8 : 5;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.s * (0.3 + age * 0.9), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      if (m.captured) {
+        const r = CS.rng(m.at * 1000);
+        for (let i = 0; i < 16; i++) {
+          const ang = r() * Math.PI * 2;
+          const d = c.s * (0.2 + age * (1.2 + r()));
+          ctx.save();
+          ctx.globalAlpha = 1 - age / 0.6;
+          ctx.fillStyle = m.color === 'w' ? '#1b1b1b' : '#f5f5f5';
+          ctx.fillRect(c.x + Math.cos(ang) * d, c.y + Math.sin(ang) * d + age * age * 120, 7, 7);
+          ctx.restore();
+        }
+      }
+    });
+  }
+
+  function computeMateKing() {
+    TL._mateKing = null;
+    TL.steps.forEach((s) => {
+      s.moves.forEach((m) => {
+        if (!m.mate) return;
+        const pcs = CS.parseFen(m.fen);
+        const loser = m.color === 'w' ? 'bK' : 'wK';
+        const sq = Object.keys(pcs).find((k) => pcs[k] === loser);
+        TL._mateKing = { sq, t: landing(m), until: s.t1 };
+      });
+    });
+  }
+
+  function drawBoardLayer(step, i, t) {
+    const orient = TL.meta.orientation;
+    const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
+    CS.drawBoard(ctx, theme, orient);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(L.board.x, L.board.y, L.board.size, L.board.size);
+    ctx.clip();
+
+    // camera zoom
+    if (step.zoom) {
+      const zin = CS.ease.inOutCubic(CS.prog(t, step.t0, 0.9));
+      const zout = CS.ease.inOutCubic(CS.prog(t, step.t1 - 0.5, 0.5));
+      const z = 1 + (step.zoom.scale - 1) * zin * (1 - zout);
+      const c = CS.squareCenter(step.zoom.square, orient);
+      ctx.translate(c.x, c.y);
+      ctx.scale(z, z);
+      ctx.translate(-c.x, -c.y);
+      if (z > 1.001) CS.drawBoard(ctx, theme, orient);
+    }
+
+    const last = lastMoveAt(i, t);
+    if (last) {
+      const g = last.glyph && CS.GLYPHS[last.glyph];
+      CS.drawSquareFill(ctx, last.from, orient, g ? g.bg : '#ffd84a', 0.42);
+      CS.drawSquareFill(ctx, last.to, orient, g ? g.bg : '#ffd84a', 0.55);
+    }
+
+    const fx = CS.fxTime(step);
+    const hlAge = t - fx;
+    if (hlAge >= 0) {
+      const fade = 1 - CS.prog(t, step.t1 - 0.15, 0.15);
+      step.highlights.forEach(([sq, col]) => {
+        const pulse = 0.5 + 0.5 * Math.sin(t * 6);
+        CS.drawSquareGlow(ctx, sq, orient, CS.COLORS[col] || col, 0.75 * fade * CS.prog(hlAge, 0, 0.25));
+        CS.drawSquareRing(ctx, sq, orient, CS.COLORS[col] || col, fade * CS.prog(hlAge, 0, 0.25), pulse);
+      });
+    }
+
+    // check glow on the king
+    const bs = boardState(step, t);
+    const lm = lastMoveAt(i, t);
+    if (lm && lm.check && !bs.anim) {
+      const pcs = bs.pieces;
+      const king = lm.color === 'w' ? 'bK' : 'wK';
+      const sq = Object.keys(pcs).find((k) => pcs[k] === king);
+      if (sq) CS.drawSquareGlow(ctx, sq, orient, 'rgba(255,40,40,1)', 0.8 + 0.2 * Math.sin(t * 8));
+    }
+
+    // rewind crossfade
+    if (step.transition && t < step.t0 + 0.9) {
+      const prev = TL.steps[i - 1];
+      const p = CS.prog(t, step.t0 + 0.3, 0.5);
+      drawPieces(CS.parseFen(prev.fenEnd), null, t, orient, 1 - p);
+      drawPieces(bs.pieces, bs.anim, t, orient, p);
+    } else {
+      drawPieces(bs.pieces, bs.anim, t, orient);
+    }
+    drawLandingFx(step, t, orient);
+
+    if (hlAge >= 0) {
+      step.arrows.forEach(([from, to, col], k) => {
+        const p = CS.prog(hlAge, 0.05 + k * 0.18, 0.4);
+        const fade = 1 - CS.prog(t, step.t1 - 0.15, 0.15);
+        ctx.save();
+        ctx.globalAlpha = fade;
+        if (p > 0) CS.drawArrow(ctx, from, to, CS.COLORS[col] || col, orient, p);
+        ctx.restore();
+      });
+    }
+
+    if (last && last.glyph) {
+      CS.drawBadge(ctx, last.to, last.glyph, orient, CS.prog(t, landing(last) + 0.05, 0.35));
+    }
+    ctx.restore();
+
+    // label pill drawn outside the zoom so it stays crisp & readable
+    if (last && last.glyph) CS.drawGlyphLabel(ctx, last.to, last.glyph, orient, t - landing(last));
+  }
+
+  function mascotState(i, t) {
+    const step = TL.steps[i];
+    const prevMood = i > 0 ? TL.steps[i - 1].mood : 'neutral';
+    const speaking = t >= step.speechStart && t <= step.speechEnd;
+    let env = null;
+    if (envelope) {
+      const fi = Math.floor(t * envelope.fps);
+      env = CS.clamp((envelope.values[fi] || 0) * 1.6);
+    }
+    const landed = step.moves.filter((m) => landing(m) <= t);
+    let look = null;
+    if (landed.length) {
+      const age = t - landing(landed[landed.length - 1]);
+      if (age < 0.9) look = [4, 6];
+    }
+    const fxAge = t - CS.fxTime(step);
+    const pop = step.fx.length && fxAge >= 0 && fxAge < 0.5 ? Math.sin((fxAge / 0.5) * Math.PI) : 0;
+    return { t, mood: step.mood, prevMood, moodP: CS.prog(t, step.t0, 0.3), speaking, envelope: env, look, pop };
+  }
+
+  CS.renderFrame = function (t) {
+    if (!TL) throw new Error('timeline not initialised');
+    if (TL._mateKing === undefined) computeMateKing();
+    const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
+    const i = stepAt(t);
+    const step = TL.steps[i];
+    const fx = CS.fxTime(step);
+    const fxAge = t - fx;
+
+    ctx.save();
+    ctx.clearRect(0, 0, L.W, L.H);
+    CS.drawBackground(ctx, t, theme);
+    const shake = step.fx.includes('shake') ? CS.shakeOffset(fxAge) : [0, 0];
+    ctx.translate(shake[0], shake[1]);
+
+    CS.drawHeader(ctx, TL.meta, theme, t);
+    const ev = evalAt(t);
+    CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash);
+    drawBoardLayer(step, i, t);
+
+    if (step.timer) CS.drawTimer(ctx, step.timer, t - step.t0);
+    if (step.transition) CS.drawRewind(ctx, t - step.t0);
+    if (step.banner) CS.drawBanner(ctx, step.banner, t - fx - 0.15, step.t1 - fx - 0.15);
+    if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
+
+    const visibleLine = step.line.slice(0, step.line.length - step.moves.filter((m) => landing(m) > t).length);
+    const lastLanded = step.moves.filter((m) => landing(m) <= t).pop();
+    CS.drawRibbon(ctx, visibleLine, lastLanded ? t - landing(lastLanded) : 99);
+
+    const mp = CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
+    ctx.save();
+    ctx.globalAlpha = CS.clamp(mp);
+    CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'SATRANÇ HOCASI', theme.accent);
+    ctx.restore();
+    if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
+    ctx.restore();
+
+    if (step.fx.includes('confetti')) CS.drawConfetti(ctx, i + 1, fxAge);
+    if (step.fx.includes('flash')) CS.drawFlash(ctx, fxAge);
+    // short white fade-in at the very start
+    if (t < 0.25) {
+      ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.25})`;
+      ctx.fillRect(0, 0, L.W, L.H);
+    }
+  };
+
+  CS.MOVE_DUR = MOVE_DUR;
+})();

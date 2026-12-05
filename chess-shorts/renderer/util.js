@@ -1,0 +1,129 @@
+// Shared helpers: easing, deterministic randomness, geometry, layout.
+(function () {
+  const CS = (window.CS = window.CS || {});
+
+  CS.LAYOUT = {
+    W: 1080,
+    H: 1920,
+    header: { y: 132, h: 118 },
+    mascot: { x: 56, y: 292, w: 252, h: 252 },
+    bubble: { x: 336, y: 292, w: 688, h: 252 },
+    bar: { x: 56, y: 590, w: 40 },
+    board: { x: 116, y: 590, size: 908 },
+    ribbon: { y: 1524, h: 64 },
+  };
+
+  CS.THEMES = {
+    walnut: { light: '#efd9b6', dark: '#b07b4f', frame: '#3b2416', frameEdge: '#d9a75f', coordLight: '#b07b4f', coordDark: '#f3e1c4', bgTop: '#0d1328', bgBottom: '#05070f', accent: '#ffc145' },
+    emerald: { light: '#eeeed2', dark: '#6f9a54', frame: '#1f2b1a', frameEdge: '#a8d07b', coordLight: '#6f9a54', coordDark: '#eeeed2', bgTop: '#0b1a1d', bgBottom: '#03080a', accent: '#7cf2c2' },
+    ocean: { light: '#dee6ef', dark: '#5f84ad', frame: '#14233a', frameEdge: '#8fb7e6', coordLight: '#5f84ad', coordDark: '#dee6ef', bgTop: '#0b1430', bgBottom: '#04060f', accent: '#6cc6ff' },
+  };
+
+  CS.COLORS = {
+    green: 'rgba(129, 196, 76, 0.85)',
+    red: 'rgba(250, 70, 60, 0.85)',
+    yellow: 'rgba(255, 190, 40, 0.88)',
+    blue: 'rgba(70, 160, 255, 0.85)',
+    gold: '#ffc145',
+    white: '#ffffff',
+  };
+
+  CS.GLYPHS = {
+    '!!': { bg: '#1baca6', label: 'MUHTEŞEM', sfx: 'brilliant' },
+    '!': { bg: '#5c8bb0', label: 'HARİKA', sfx: 'good' },
+    '★': { bg: '#81b64c', label: 'EN İYİ HAMLE', sfx: 'good' },
+    '!?': { bg: '#7aa6d6', label: 'İLGİNÇ', sfx: 'good' },
+    '?!': { bg: '#f0b630', label: 'ŞÜPHELİ', sfx: 'dubious' },
+    '?': { bg: '#ff9a3c', label: 'HATA', sfx: 'blunder' },
+    '??': { bg: '#fa412d', label: 'BÜYÜK HATA', sfx: 'blunder' },
+  };
+
+  CS.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  CS.lerp = (a, b, p) => a + (b - a) * p;
+  CS.prog = (t, start, dur) => CS.clamp((t - start) / dur);
+
+  CS.ease = {
+    outCubic: (p) => 1 - Math.pow(1 - p, 3),
+    inOutCubic: (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+    outBack: (p, s = 1.7) => 1 + (s + 1) * Math.pow(p - 1, 3) + s * Math.pow(p - 1, 2),
+    outElastic: (p) => (p === 0 || p === 1 ? p : Math.pow(2, -10 * p) * Math.sin((p * 10 - 0.75) * ((2 * Math.PI) / 3)) + 1),
+    outQuint: (p) => 1 - Math.pow(1 - p, 5),
+  };
+
+  // Deterministic PRNG so every frame renders identically on every run.
+  CS.rng = function (seed) {
+    let s = seed >>> 0 || 1;
+    return () => {
+      s = (s + 0x6d2b79f5) >>> 0;
+      let r = Math.imul(s ^ (s >>> 15), 1 | s);
+      r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+      return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+    };
+  };
+
+  CS.roundRect = function (ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  };
+
+  // Square name -> top-left pixel inside the board, honouring orientation.
+  CS.squareXY = function (sq, orientation) {
+    const { x, y, size } = CS.LAYOUT.board;
+    const s = size / 8;
+    const file = sq.charCodeAt(0) - 97;
+    const rank = parseInt(sq[1], 10) - 1;
+    const col = orientation === 'white' ? file : 7 - file;
+    const row = orientation === 'white' ? 7 - rank : rank;
+    return { x: x + col * s, y: y + row * s, s };
+  };
+
+  CS.squareCenter = function (sq, orientation) {
+    const p = CS.squareXY(sq, orientation);
+    return { x: p.x + p.s / 2, y: p.y + p.s / 2, s: p.s };
+  };
+
+  // FEN board -> { e4: 'wP', ... }
+  CS.parseFen = function (fen) {
+    const out = {};
+    const rows = fen.split(' ')[0].split('/');
+    rows.forEach((row, r) => {
+      let f = 0;
+      for (const ch of row) {
+        if (/\d/.test(ch)) { f += parseInt(ch, 10); continue; }
+        const color = ch === ch.toUpperCase() ? 'w' : 'b';
+        out[String.fromCharCode(97 + f) + (8 - r)] = color + ch.toUpperCase();
+        f++;
+      }
+    });
+    return out;
+  };
+
+  // Stockfish score -> share of the bar owned by white (0..1), Lichess curve.
+  CS.whiteShare = function (ev) {
+    if (!ev) return 0.5;
+    if (ev.mate !== null && ev.mate !== undefined) {
+      if (ev.mate === 0) return ev.winner === 'w' ? 1 : 0;
+      return ev.mate > 0 ? 1 : 0;
+    }
+    const w = 2 / (1 + Math.exp(-0.00368208 * ev.cp)) - 1;
+    return CS.clamp(0.5 + 0.5 * w, 0.02, 0.98);
+  };
+
+  CS.evalLabel = function (ev) {
+    if (!ev) return '0.0';
+    if (ev.mate !== null && ev.mate !== undefined) {
+      if (ev.mate === 0) return ev.winner === 'w' ? '1-0' : '0-1';
+      return 'M' + Math.abs(ev.mate);
+    }
+    const v = Math.abs(ev.cp / 100);
+    return v >= 10 ? Math.round(v).toString() : v.toFixed(1);
+  };
+
+  CS.upperTr = (s) => s.toLocaleUpperCase('tr-TR');
+})();
