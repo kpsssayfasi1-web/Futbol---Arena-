@@ -46,9 +46,16 @@
     ctx.textBaseline = 'middle';
     ctx.fillText(meta.title, hd.cx, y + h / 2 + 3);
     if (meta.subtitle) {
-      ctx.font = '600 28px Poppins';
-      ctx.fillStyle = 'rgba(255,255,255,0.78)';
-      ctx.fillText(meta.subtitle, hd.cx, y + h + 28);
+      // the line under the title is always set in capitals ("SATRANÇ DERSİ · ...")
+      const sub = CS.upperTr(meta.subtitle);
+      let subSize = 28;
+      ctx.font = `700 ${subSize}px Poppins`;
+      while (ctx.measureText(sub).width > hd.w && subSize > 20) {
+        subSize -= 1;
+        ctx.font = `700 ${subSize}px Poppins`;
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fillText(sub, hd.cx, y + h + 28);
     }
     ctx.restore();
   };
@@ -347,13 +354,32 @@
   // Channel logo silhouette, semi-transparent, in the top-left corner (clear of the
   // Shorts UI, which uses the top-right and the bottom of the screen).
   // Landscape videos carry it in the top-right corner, beside the title.
+  // The channel name sits under the knight in the same see-through white, so it takes on
+  // the colour of whatever background is behind it.
+  CS.WATERMARK_NAME = 'CHESS LAB';
   CS.drawWatermark = function (ctx, spot = L.watermark) {
     const img = CS.WATERMARK;
     if (!img) return;
-    const w = (img.width / img.height) * spot.h;
+    const name = spot.name === false ? '' : CS.WATERMARK_NAME;
+    const nameSize = Math.round(spot.h * 0.15);
+    const knightH = name ? spot.h - nameSize * 1.25 : spot.h;
+    const w = (img.width / img.height) * knightH;
     ctx.save();
+    ctx.font = `800 ${nameSize}px Poppins`;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(nameSize * 0.12)}px`;
+    const nameW = name ? ctx.measureText(name).width : 0;
+    const blockW = Math.max(w, nameW);
+    // keep the block on screen: shift it left when it would cross the right edge
+    const x = Math.min(spot.x, L.W - 16 - blockW);
+    const cx = x + blockW / 2;
     ctx.globalAlpha = spot.alpha;
-    ctx.drawImage(img, spot.x, spot.y, w, spot.h);
+    ctx.drawImage(img, cx - w / 2, spot.y, w, knightH);
+    if (name) {
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(name, cx, spot.y + knightH + nameSize * 0.2);
+    }
     ctx.restore();
   };
 

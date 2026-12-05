@@ -24,7 +24,7 @@ Toplam süre: ~87 sn. Her satırı ayrı dosya olarak kaydet:
 02  [softly] Siyahın bir tehdidi var. Vezir e bire gelirse bu mat olur, çünkü beyaz şahın önü kendi piyonlarıyla kapalı.
 03  [warmly] Böyle anlarda kuralımız şu: zorlayıcı hamle oyna. Yani şah çek, rakibe nefes aldırma. Beyazın en güçlü zorlayıcı hamlesi: at e yediden şah.
 04  [calmly] At e yediden şah çekiyor. Şimdi kaçış karelerini sayalım. fe sekizde kendi kalesi, önünde kendi piyonları var. Şahın gidebileceği tek kare he sekiz.
-05  [curious] [softly] Şah köşede. ge sekizi at tutuyor. h dosyasında şahı koruyan tek taş, he yedi piyonu. Onu ortadan kaldırırsak, şah açıkta kalır.
+05  [curious] [softly] Şah köşede. ge sekizi at tutuyor. he dosyasında şahı koruyan tek taş, he yedi piyonu. Onu ortadan kaldırırsak, şah açıkta kalır.
 06  [warmly] Kale he yediyi alıyor ve şah çekiyor. Beyaz bir kale daha feda ediyor.
 07  [warmly] Siyahın başka yasal hamlesi yok, şah kaleyi alıyor. Ama dikkat et: kale he üçten ayrılınca vezirin yolu açıldı.
 08  [warmly] Vezir he üçe gelip şah çekiyor. Kaçış karelerine bak: ge sekiz ve ge altıyı at tutuyor, he altı ve he sekiz vezirin dosyasında.

@@ -1,0 +1,113 @@
+{
+  "id": "epolet-mati",
+  "title": "EPOLET MATI",
+  "subtitle": "Mat desenleri · Ders 2",
+  "fen": "1q1r1rk1/pp4pp/3P1p2/7P/8/8/PP3PP1/3Q2K1 b - - 0 1",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Eğitim için kurgulanmış pozisyon (açılış veya bilinen bir oyun değil). Stockfish 16 derinlik 24: başlangıçta siyah +10 önde; 1...Şf7? sonrası 2.Vb3+ Şe8 (tek yasal hamle) 3.Ve6# ile epolet matı. e7'yi d6 piyonu, g6'yı h5 piyonu tutar.",
+  "scenes": [
+    {
+      "say": "Mat desenlerinde ikinci dersimiz: epolet matı. Adını omuzdaki apoletlerden alıyor. Şahın iki yanında, iki omzunda, kendi kaleleri duruyor.",
+      "caption": "EPOLET MATI: *OMUZLARDA İKİ KALE*",
+      "mood": "smile"
+    },
+    {
+      "move": "Kf7",
+      "glyph": "?",
+      "say": "Siyah, d6'daki piyonu almak için şahını merkeze yürütüyor: şah f7. Bu bir hata. Çünkü bu şah, kendi kalelerinin arasına sürülebilir.",
+      "caption": "Şf7? *ŞAH MERKEZE ÇIKTI*",
+      "mood": "worried",
+      "highlights": [["d6", "yellow"]],
+      "arrows": [["f7", "d6", "yellow"]]
+    },
+    {
+      "say": "Epolet matının tarifi şu: şah, iki kalesinin arasında, e8'de durur. Vezir e6'ya gelir. Oradan hem karşıdan şah çeker, hem de çapraz kareleri tutar.",
+      "caption": "TARİF: *ŞAH e8'DE, VEZİR e6'DA*",
+      "mood": "smile",
+      "highlights": [["e8", "yellow"], ["d8", "yellow"], ["f8", "yellow"], ["e6", "green"]]
+    },
+    {
+      "move": "Qb3+",
+      "glyph": "!",
+      "say": "Vezir b3'ten şah çekiyor. Kaçış karelerini sayalım. e7'yi d6 piyonu, g6'yı h5 piyonu tutuyor. f6 ve g7'de kendi piyonları var. g8 ve e6 vezirin çaprazında. Şahın gidebileceği tek kare e8.",
+      "caption": "Vb3+ *TEK KARE: e8*",
+      "mood": "neutral",
+      "highlights": [["e8", "yellow"], ["e7", "red"], ["g6", "red"], ["e6", "red"], ["g8", "red"]]
+    },
+    {
+      "move": "Ke8",
+      "say": "Şah e8'e geçiyor. Şimdi şaha bak: d8'de ve f8'de kendi kaleleri var. İki omzu da kapalı.",
+      "caption": "Şe8: *OMUZLAR KAPALI*",
+      "mood": "think",
+      "highlights": [["d8", "yellow"], ["f8", "yellow"], ["e8", "red"]],
+      "arrows": [["b3", "e6", "green"]]
+    },
+    {
+      "move": "Qe6#",
+      "glyph": "!",
+      "say": "Vezir e6'ya geliyor ve bu mat. Vezir e dosyasından şah çekiyor, d7 ve f7'yi çaprazdan tutuyor. Yandaki kareleri ise şahın kendi kaleleri kapatıyor. İşte epolet matı.",
+      "caption": "Ve6# *EPOLET MATI!*",
+      "mood": "excited",
+      "highlights": [["d7", "red"], ["e7", "red"], ["f7", "red"], ["d8", "yellow"], ["f8", "yellow"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Mat desenleri serisi sürüyor. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 6,
+    "lines": ["ŞAHIN OMUZLARI", "*KAPANDI!*"],
+    "chip": "Mat desenleri · Ders 2",
+    "highlights": [["e8", "red"], ["d8", "yellow"], ["f8", "yellow"]],
+    "arrows": [],
+    "sticker": { "text": "Ve6#", "color": "red" },
+    "mascot": { "mood": "excited", "side": "right" },
+    "badge": false,
+    "lastMove": ["b3", "e6"]
+  },
+  "youtube": {
+    "titles": [
+      "Epolet matı: Şahı kendi kaleleri hapsediyor! ♟️",
+      "Şahın iki omzunda iki kale... ve mat! | Mat desenleri · Ders 2",
+      "Epolet matı nasıl yapılır? 2 hamlede mat | Chess Lab"
+    ],
+    "description": "Epolet matında şahın iki yanında, omuzlarında, kendi kaleleri durur. Vezir karşıdan şah çekince şahın kaçacak yeri kalmaz.\n\nBu derste öğrenecekler:\n• Epolet matının tarifi: şah iki kalesinin arasında, vezir iki kare önünde\n• Şf7? ile şahı merkeze çıkarmanın tehlikesi\n• Kaçış karelerini saymak: Vb3+ sonrası tek kare e8\n• Ve6# ile epolet matı\n\nMat desenleri serisinin ikinci dersi. Birinci ders: boğulmuş mat.\n\n♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#epoletmatı",
+      "#matdesenleri",
+      "#satrançdersi",
+      "#satrançöğren"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "satranç shorts",
+      "epolet matı",
+      "mat desenleri",
+      "satranç dersi",
+      "satranç öğren",
+      "vezir ile mat",
+      "2 hamlede mat",
+      "satranç taktikleri",
+      "yeni başlayanlar için satranç",
+      "chess",
+      "chess shorts",
+      "epaulette mate",
+      "checkmate patterns",
+      "chess tactics"
+    ],
+    "pinnedComment": "Epolet matının anahtarı: şahın iki yanındaki kendi kaleleri. Mat desenleri serisi sürüyor ♟️"
+  }
+}

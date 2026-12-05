@@ -6,9 +6,9 @@ videoyu ve kapağı hazırlar, YouTube bilgilerini çıkarır, sonra commit edip
 
 ## Yeni oturumu başlatma
 
-**Önemli:** `chess-shorts` klasörü `main`'de yok; `claude/youtube-shorts-chess-videos-2fdk9j` ve
-`claude/modest-babbage-8me6ad` dallarında (ikincisi yatay uzun dersi de içerir). Yeni oturumu açarken bu dallardan
-birini seç ya da önce `main`'e birleştir. Aksi hâlde yeni oturum projeyi bulamaz.
+**Önemli:** `chess-shorts` klasörü `main`'de yok. En güncel hâli `claude/wonderful-bohr-yov7l5` dalında
+(eski dallar: `claude/youtube-shorts-chess-videos-2fdk9j`, `claude/modest-babbage-8me6ad`). Yeni oturumu açarken bu dalı
+seç ya da önce `main`'e birleştir. Aksi hâlde yeni oturum projeyi bulamaz.
 
 Başlangıç cümlesi (kalıp):
 
@@ -23,8 +23,8 @@ Her format için hazır cümleler aşağıda, formatın kendi bölümünde.
 
 | # | Format | Ne anlatır | Süre | "Düşün" sayacı | Örnek senaryo |
 |---|--------|-----------|------|----------------|---------------|
-| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 60–90 sn | Yok | `zorlayici-hamle` |
-| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini (boğulmuş mat, koridor matı…) öğretir | 60–90 sn | Yok | `bogulmus-mat` |
+| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 60–90 sn | Yok | `zorlayici-hamle`, `terfi-karesi` |
+| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini (boğulmuş mat, koridor matı…) öğretir | 60–90 sn | Yok | `bogulmus-mat` (Ders 1), `epolet-mati` (Ders 2) |
 | 3 | **Bulmaca: Sen Bul** | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Var | `bulmaca-01`, `bulmaca-02` |
 | 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 60–90 sn | Yok | `englund` |
 | 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 60–110 sn | Var (tek, kritik anda) | `lasker`, `saavedra` |
@@ -142,10 +142,15 @@ Henüz örneği üretilmedi; her biri Shorts ya da yatay uzun ders olarak yapıl
 | **Taşın Gücü** | Bir taşın en iyi işi: açık dosyadaki kale, merkezdeki at, fil çifti | taşın kuralı → özgün pozisyon → kazanç |
 | **Hamle Hamle Bir Oyun** | Stockfish'in kendine karşı oynadığı özgün bir oyun | hızlı ileri sarma (`fast`) → 2–3 kritik an → sonuç |
 | **Plan Dersi** | Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu ilerletmek | durum → plan → uygulama → kazanç |
+| **Savunma Dersi** | Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle | tehdit → yanlış savunma (`goto` ile geri sar) → doğru savunma → sonuç |
+| **Kural ve İstisna** | Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın bozulduğu özgün pozisyon | kural → neden doğru → istisna pozisyonu → kazanç |
+| **Zayıf Kare** | Tek bir karenin hikâyesi: f7, h7, arka yatay | karenin zayıflığı → saldırı → MAT ya da kazanç |
+| **Açılış Fikri (60 sn)** | Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği kareler | ilk hamleler (`fast`) → ana fikir → tipik plan |
+| **Tek Hata** | Doğal görünen tek bir hamlenin neden kaybettiği | pozisyon → hata (`?`/`??`) → ceza → doğru hamle (`goto`) |
 
 ## Ev kuralları (her formatta)
 
-1. **Her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez.
+1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
 2. **Anlatım:** eğitici, adım adım, sakin (`"style": "calm"`). Dolgu cümle yok.
 3. **Seslendirme (ElevenLabs):**
    * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
@@ -154,18 +159,20 @@ Henüz örneği üretilmedi; her biri Shorts ya da yatay uzun ders olarak yapıl
    * kareler yazıyla okunur ("he yedi")
    * Bir cümle çıkarılacaksa önce mevcut ses kelime zamanlarına göre kırpılır; kredi harcanmaz.
 4. **Logo filigranı:** Kanal logosunun atı (`assets/brand/watermark.png`) her videoda otomatik çıkar:
+   * atın altında küçük, aynı saydamlıkta "CHESS LAB" yazısı (beyaz, saydam; arka planın rengini alır)
    * videoda sol üstte, %32 saydamlıkta
    * kapakta sol altta
    * Kapatmak için senaryoya `"watermark": false` yazılır.
-5. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
-6. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
+5. **Başlık altı yazı:** `subtitle` videoda her zaman BÜYÜK HARFLE çıkar ("SATRANÇ DERSİ · ZORLAYICI HAMLELER"); senaryoda normal yazılabilir.
+6. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
+7. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
    * açıklama, sonunda: "♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!"
    * en fazla 15 hashtag; `#chesslab` her zaman olur
    * etiketler, ilk etiket her zaman "chess lab"
    * sabit yorum
    * `node src/publish.js` sınırları kontrol eder.
-7. **Teslim:** üretilenler şunlardır:
+8. **Teslim:** üretilenler şunlardır:
    * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
    * `output/<id>_kapak.jpg`
    * `yayin/<id>.md`

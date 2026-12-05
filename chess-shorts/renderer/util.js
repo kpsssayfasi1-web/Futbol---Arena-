@@ -16,7 +16,7 @@
       bar: { x: 36, y: 590, w: 36 },
       board: { x: 86, y: 590, size: 864 },
       ribbon: { y: 1482, h: 64 },
-      watermark: { x: 34, y: 18, h: 100, alpha: 0.32 },
+      watermark: { x: 30, y: 14, h: 114, alpha: 0.32 },
       chapters: null,
       ctaLabel: ['TAKİP ET', '✓ TAKİPTESİN'],
     },
