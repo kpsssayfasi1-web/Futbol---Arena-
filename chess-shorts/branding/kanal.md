@@ -1,5 +1,20 @@
 # Chess Lab — kanal kimliği
 
+## Kullanılacak dosyalar (son hâli)
+
+Kanal logosu kanal sahibinin kendi tasarımı: `chess-lab-logo-final.png`. Banner'lar bu logodan
+`node branding/render-final.js` ile üretilir (kaynak: `branding/brand-final.html`); at, yazı ve taçlı
+çizgi doğrudan logo dosyasından kesilip kullanılır.
+
+| Dosya | Boyut | Nereye |
+|-------|-------|--------|
+| `chess-lab-logo-final.png` | 1254×1254 | Logo (yazılı tam hâli) |
+| `chess-lab-profil.png` | 800×800 | YouTube profil resmi önerisi: yalnızca at, küçük boyutta net okunur |
+| `chess-lab-banner-siyah.png` | 2560×1440 | Banner (önerilen, koyu) |
+| `chess-lab-banner-beyaz.png` | 2560×1440 | Banner (açık alternatif) |
+
+## Önceki denemeler
+
 Görseller `node branding/render.js` ile yeniden üretilir (kaynak: `branding/brand.html`).
 
 | Dosya (SEÇİLEN, kullanılacak) | Boyut | Nereye |

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chess Lab — final banner</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; src: url(../assets/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(../assets/fonts/Poppins-ExtraBold.ttf); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="dark" width="2560" height="1440"></canvas>
+<canvas id="light" width="2560" height="1440"></canvas>
+<canvas id="profile" width="800" height="800"></canvas>
+<script>
+// Banners built around the channel's own logo (chess-lab-logo-final.png, black on white).
+// The logo's knight, wordmark and crown divider are cut out of that file and recoloured,
+// so the banner uses exactly the logo's lettering. Rendered by branding/render-final.js.
+const PARTS = { knight: [390, 160, 476, 713], word: [171, 918, 913, 103], divider: [251, 1044, 756, 80] };
+const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+// Cut a part of the black-on-white logo into a transparent canvas painted in `color`.
+function part(img, [sx, sy, sw, sh], color) {
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  const x = c.getContext('2d'); x.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const d = x.getImageData(0, 0, sw, sh), p = d.data;
+  const [r, g, b] = color;
+  for (let i = 0; i < p.length; i += 4) {
+    const lum = (p[i] + p[i + 1] + p[i + 2]) / 3;
+    p[i + 3] = Math.max(0, Math.min(255, (235 - lum) * 1.25)); p[i] = r; p[i + 1] = g; p[i + 2] = b;
+  }
+  x.putImageData(d, 0, 0); return c;
+}
+
+function drawBanner(ctx, img, theme) {
+  const W = 2560, H = 1440, ink = theme.ink;
+  const g = ctx.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1500);
+  g.addColorStop(0, theme.bgCenter); g.addColorStop(1, theme.bgEdge);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // large faint chessboard, fading toward the centre so the logo stays clean
+  const sq = 160;
+  for (let r = 0; r * sq < H; r++) for (let c = 0; c * sq < W; c++) if ((r + c) % 2 === 0) {
+    const dx = (c * sq + sq / 2 - W / 2) / (W / 2), dy = (r * sq + sq / 2 - H / 2) / (H / 2);
+    const a = Math.min(1, Math.hypot(dx, dy * 0.9)) * theme.checker;
+    ctx.fillStyle = `rgba(${theme.checkerRGB},${a})`; ctx.fillRect(c * sq, r * sq, sq, sq);
+  }
+  // oversized knight watermark at the right edge
+  const wm = part(img, PARTS.knight, theme.wmRGB);
+  ctx.save(); ctx.globalAlpha = theme.wmAlpha; ctx.drawImage(wm, 2010, 180, 476 * 1.55, 713 * 1.55); ctx.restore();
+
+  // logo lockup in the safe area: knight | wordmark / divider / tagline
+  const kH = 400, kW = 476 * kH / 713, gap = 90, wW = 1040, wH = 103 * wW / 913;
+  const total = kW + gap + wW;
+  let x = SAFE.x + (SAFE.w - total) / 2;
+  const top = SAFE.y + (SAFE.h - kH) / 2;
+  ctx.drawImage(part(img, PARTS.knight, ink), x, top, kW, kH);
+  // thin vertical rule between knight and text
+  ctx.fillStyle = `rgba(${ink.join(',')},0.35)`; ctx.fillRect(x + kW + gap / 2 - 2, top + 40, 4, kH - 80);
+  x += kW + gap;
+  const wy = top + 62;
+  ctx.drawImage(part(img, PARTS.word, ink), x, wy, wW, wH);
+  const dW = wW * 0.82, dH = 80 * dW / 756, dy = wy + wH + 34;
+  ctx.drawImage(part(img, PARTS.divider, ink), x + (wW - dW) / 2, dy, dW, dH);
+  ctx.font = '600 40px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.letterSpacing = '14px'; ctx.fillStyle = `rgba(${ink.join(',')},${theme.tagAlpha})`;
+  ctx.fillText('SATRANCI ADIM ADIM ÖĞREN', x + wW / 2 + 7, dy + dH + 30);
+  ctx.letterSpacing = '0px';
+}
+
+// Profile picture: the knight alone, big and centred (reads at small sizes).
+function drawProfile(ctx, img) {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 800, 800);
+  const h = 560, w = 476 * h / 713;
+  ctx.drawImage(part(img, PARTS.knight, [11, 13, 18]), (800 - w) / 2 + 6, (800 - h) / 2 + 10, w, h);
+}
+
+// logoSrc: the logo as a data URL (a file:// image would taint the canvas for getImageData)
+window.renderFinal = async function (logoSrc) {
+  await document.fonts.load('600 40px Poppins');
+  const img = await loadImg(logoSrc);
+  drawBanner(document.getElementById('dark').getContext('2d'), img, {
+    bgCenter: '#1b1b1d', bgEdge: '#040404', ink: [255, 255, 255], checkerRGB: '255,255,255', checker: 0.05,
+    wmRGB: [255, 255, 255], wmAlpha: 0.05, tagAlpha: 0.7,
+  });
+  drawBanner(document.getElementById('light').getContext('2d'), img, {
+    bgCenter: '#ffffff', bgEdge: '#e6e6e6', ink: [11, 13, 18], checkerRGB: '0,0,0', checker: 0.05,
+    wmRGB: [11, 13, 18], wmAlpha: 0.05, tagAlpha: 0.6,
+  });
+  drawProfile(document.getElementById('profile').getContext('2d'), img);
+  return true;
+};
+</script>
+</body>
+</html>
