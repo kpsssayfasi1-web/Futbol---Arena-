@@ -197,5 +197,6 @@
     v.addColorStop(1, 'rgba(0,0,0,0.5)');
     ctx.fillStyle = v;
     ctx.fillRect(0, L.H - 260, L.W, 260);
+    CS.drawWatermark(ctx, { x: 36, y: L.H - 150, h: 112, alpha: 0.55 });
   };
 })();

@@ -197,6 +197,8 @@ async function build(scriptPath, opts = {}) {
       theme: script.theme || 'walnut',
       pieceSet: script.pieceSet || 'cburnett',
       channel: { ...(script.channel || {}), ...(opts.channel || {}) },
+      // channel logo watermark in a corner of every frame; "watermark": false turns it off
+      watermark: script.watermark !== false,
       fps: opts.fps || 30,
       width: 1080,
       height: 1920,

@@ -48,12 +48,19 @@ function pieceDataUrls(set) {
   return out;
 }
 
+// Channel logo silhouette (white, transparent background), drawn in a corner of each frame.
+function watermarkDataUrl() {
+  const file = path.join(ROOT, 'assets', 'brand', 'watermark.png');
+  return fs.existsSync(file) ? 'data:image/png;base64,' + fs.readFileSync(file).toString('base64') : null;
+}
+
 async function openRenderer(browser, timeline) {
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));
   await page.goto('file://' + path.join(ROOT, 'renderer', 'index.html'));
   const pieceData = pieceDataUrls(timeline.meta.pieceSet);
-  await page.evaluate(([tl, pd]) => window.CS.init(tl, { pieceData: pd }), [timeline, pieceData]);
+  const watermark = timeline.meta.watermark ? watermarkDataUrl() : null;
+  await page.evaluate(([tl, pd, wm]) => window.CS.init(tl, { pieceData: pd, watermark: wm }), [timeline, pieceData, watermark]);
   return page;
 }
 

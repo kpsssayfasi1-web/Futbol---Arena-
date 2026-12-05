@@ -22,6 +22,7 @@
     await document.fonts.load('700 40px Poppins');
     await document.fonts.load('600 40px Poppins');
     await CS.loadPieces(timeline.meta.pieceSet, opts.pieceBase || '../assets/pieces', opts.pieceData);
+    CS.WATERMARK = opts.watermark ? await CS.loadImage(opts.watermark) : null;
     buildEvalEvents();
     return true;
   };
@@ -367,6 +368,7 @@
 
     if (step.fx.includes('confetti')) CS.drawConfetti(ctx, i + 1, fxAge);
     if (step.fx.includes('flash')) CS.drawFlash(ctx, fxAge);
+    CS.drawWatermark(ctx);
     // short white fade-in at the very start
     if (t < 0.25) {
       ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.25})`;

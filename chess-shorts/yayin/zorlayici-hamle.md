@@ -6,7 +6,7 @@ Video: `output/zorlayici-hamle.mp4` (87 sn) · Kapak: `output/zorlayici-hamle_ka
 
 1. Bir kale eksik, yine de 4 hamlede mat! ♟️  _(41 karakter)_
 2. Şah çek, nefes aldırma! | Zorlayıcı hamleler satranç dersi  _(58 karakter)_
-3. Rakip mat tehdit ediyor... ama ilk mat eden sensin! | Satranç dersi  _(67 karakter)_
+3. Rakip mat tehdit ediyor... ama ilk mat eden sensin! | Chess Lab  _(63 karakter)_
 
 ## Açıklama
 
@@ -22,21 +22,23 @@ Bu derste öğrenecekler:
 
 Sen olsan ilk hamlede ne oynardın? Yorumlara yaz!
 
+♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!
+
 Satranç taşları: Colin M.L. Burnett (cburnett), GPLv2+ · Font: Poppins (SIL OFL)
 
-#satranç #shorts #chess #satrançdersi #mat #kalefedası #satrançöğren
+#satranç #shorts #chess #chesslab #satrançdersi #mat #kalefedası #satrançöğren
 ```
 
 ## Hashtag'ler
 
 ```
-#satranç #shorts #chess #satrançdersi #mat #kalefedası #satrançöğren
+#satranç #shorts #chess #chesslab #satrançdersi #mat #kalefedası #satrançöğren
 ```
 
-## Etiketler (273/500 karakter)
+## Etiketler (285/500 karakter)
 
 ```
-satranç, satranç shorts, satranç dersi, satranç öğren, zorlayıcı hamleler, mat kombinasyonu, kale fedası, şah çekme, satranç taktikleri, yeni başlayanlar için satranç, satranç bulmaca, chess, chess shorts, checkmate, rook sacrifice, forcing moves, chess tactics
+chess lab, satranç, satranç shorts, satranç dersi, satranç öğren, zorlayıcı hamleler, mat kombinasyonu, kale fedası, şah çekme, satranç taktikleri, yeni başlayanlar için satranç, satranç bulmaca, chess, chess shorts, checkmate, rook sacrifice, forcing moves, chess tactics
 ```
 
 ## Sabitlenecek yorum

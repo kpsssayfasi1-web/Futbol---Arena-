@@ -15,6 +15,13 @@
     ribbon: { y: 1482, h: 64 },
   };
 
+  CS.loadImage = (src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Görsel yüklenemedi'));
+    img.src = src;
+  });
+
   CS.THEMES = {
     walnut: { light: '#efd9b6', dark: '#b07b4f', frame: '#3b2416', frameEdge: '#d9a75f', coordLight: '#b07b4f', coordDark: '#f3e1c4', bgTop: '#0d1328', bgBottom: '#05070f', accent: '#ffc145' },
     emerald: { light: '#eeeed2', dark: '#6f9a54', frame: '#1f2b1a', frameEdge: '#a8d07b', coordLight: '#6f9a54', coordDark: '#eeeed2', bgTop: '#0b1a1d', bgBottom: '#03080a', accent: '#7cf2c2' },

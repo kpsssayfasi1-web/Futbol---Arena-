@@ -17,6 +17,8 @@ maskotun üstünde duyguya göre küçük ifadeler (?, !, ter damlası, gözyaş
 
 **Shorts güvenli alanı:** tahta sağda x=950'de biter; YouTube'un beğen/yorum/paylaş düğmeleri taşları kapatmaz.
 
+> Kanal formatları, ev kuralları ve yeni oturum başlangıç cümleleri: [FORMATLAR.md](FORMATLAR.md)
+
 ## Kurulum
 
 ```bash

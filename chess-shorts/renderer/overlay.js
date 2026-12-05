@@ -343,6 +343,19 @@
   };
 
   // Little comic emotes next to the mascot: ? ! sweat drop, sparkles, tear.
+  // Channel logo silhouette, semi-transparent, in the top-left corner (clear of the
+  // Shorts UI, which uses the top-right and the bottom of the screen).
+  CS.WATERMARK_SPOT = { x: 34, y: 18, h: 100, alpha: 0.32 };
+  CS.drawWatermark = function (ctx, spot = CS.WATERMARK_SPOT) {
+    const img = CS.WATERMARK;
+    if (!img) return;
+    const w = (img.width / img.height) * spot.h;
+    ctx.save();
+    ctx.globalAlpha = spot.alpha;
+    ctx.drawImage(img, spot.x, spot.y, w, spot.h);
+    ctx.restore();
+  };
+
   CS.drawEmote = function (ctx, mood, age, t) {
     const life = 2.2;
     if (age < 0 || age > life) return;
@@ -434,9 +447,11 @@
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 54px Poppins';
     ctx.fillText(channel.name || 'CHESS LAB', 0, -110);
-    ctx.fillStyle = 'rgba(255,255,255,0.7)';
-    ctx.font = '600 34px Poppins';
-    ctx.fillText(channel.handle || '@kanaladi', 0, -52);
+    if (channel.handle) {
+      ctx.fillStyle = 'rgba(255,255,255,0.7)';
+      ctx.font = '600 34px Poppins';
+      ctx.fillText(channel.handle, 0, -52);
+    }
     // button
     const press = tapped ? 1 - CS.ease.outBack(CS.prog(age, tapAt, 0.35), 3) * 0 : 0;
     const bs = age > tapAt - 0.08 && age < tapAt + 0.12 ? 0.92 : 1 + Math.sin(age * 6) * 0.025 * (tapped ? 0 : 1);
