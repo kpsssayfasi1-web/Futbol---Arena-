@@ -12,7 +12,7 @@ Videolar oturumlarda toplu üretilir; kanal sahibi onları YouTube Studio'da **Z
 | Pazartesi, Salı, Perşembe, Cumartesi | 12:00, 17:00, 21:00 | — |
 | Çarşamba | 12:00, 21:00 | **18:00** |
 | Cuma | 12:00, 21:00 | **18:00** |
-| Pazar | 11:00, 20:00 | **13:00** |
+| Pazar | 11:00, 21:00 | **13:00** |
 
 Haftada **18 Shorts + 3 uzun video**. Uzun video günlerinde 2 Shorts çıkar; o günün ana işi uzun videodur.
 Akşam Shorts'u her gün aynı saatte, 21:00'de çıkar.
