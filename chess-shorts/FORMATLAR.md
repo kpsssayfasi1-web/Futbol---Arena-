@@ -1,6 +1,6 @@
 # Chess Lab: video formatları ve üretim rehberi
 
-Kanalın 6 video formatı var (5 Shorts + 1 yatay uzun ders), ayrıca sırada bekleyen yeni format önerileri var. Yeni bir oturumda Claude'a hangi formatta video istediğini söylemen yeterli;
+Kanalın 16 video formatı var: 15 Shorts formatı ve 1 yatay uzun ders. Yeni bir oturumda Claude'a hangi formatta video istediğini söylemen yeterli;
 Claude bu dosyadaki kurallara göre senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir,
 videoyu ve kapağı hazırlar, YouTube bilgilerini çıkarır, sonra commit edip gönderir.
 
@@ -29,9 +29,18 @@ Her format için hazır cümleler aşağıda, formatın kendi bölümünde.
 | 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 60–90 sn | Yok | `englund` |
 | 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 60–110 sn | Var (tek, kritik anda) | `lasker`, `saavedra` |
 | 6 | **Uzun Ders (yatay)** | Bölümlere ayrılmış uzun ders; her bölüm yeni bir özgün pozisyon | 5–8 dk | Yok | `yedi-mat-deseni` |
+| 7 | **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma… | 60–90 sn | Yok | — |
+| 8 | **Oyunsonu Tekniği** | Vezir ya da kale ile mat, Lucena, opozisyon | 60–90 sn | Yok | — |
+| 9 | **Taşın Gücü** | Bir taşın en iyi işi | 60–90 sn | Yok | — |
+| 10 | **Hamle Hamle Bir Oyun** | Stockfish'in özgün oyunu, 2–3 kritik an | 60–90 sn | Yok | — |
+| 11 | **Plan Dersi** | Orta oyunda tek bir plan | 60–90 sn | Yok | — |
+| 12 | **Savunma Dersi** | Mat tehdidine karşı tek kurtaran hamle | 60–90 sn | Yok | — |
+| 13 | **Kural ve İstisna** | Bilinen bir kural ve bozulduğu pozisyon | 60–90 sn | Yok | — |
+| 14 | **Zayıf Kare** | f7, h7, arka yatay… | 60–90 sn | Yok | — |
+| 15 | **Açılış Fikri** | Bir açılışın ana fikri ve planı | 60–90 sn | Yok | — |
+| 16 | **Tek Hata** | Doğal görünen hamlenin neden kaybettiği | 60–90 sn | Yok | — |
 
-> **Tercih (2026-12-05):** izleyiciye "düşün" sayacı ya da soru yöneltmeyen formatlar öncelikli: 1, 2, 4, 6 ve
-> aşağıdaki öneriler. Kapanış ve sabit yorum da soru değil, düz cümle olur ("Yeni dersler için abone ol.").
+> **Tercih (2026-12-05):** izleyiciye "düşün" sayacı ya da soru yöneltmeyen formatlar öncelikli: 1, 2, 4, 6 ve 7–16. Kapanış ve sabit yorum da soru değil, düz cümle olur ("Yeni dersler için abone ol.").
 
 ### 1. Laboratuvar Dersi
 
@@ -131,22 +140,153 @@ YouTube'un normal (yatay) videoları için 1920x1080, 5 dakikadan uzun ders. Sen
 > Chess Lab için yeni video üret. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
 > "temel oyunsonu matları"). chess-shorts/FORMATLAR.md'deki kurallara uy.
 
-## Yeni format önerileri (soru ve sayaç içermez)
+## Soru ve sayaç içermeyen formatlar (7–16)
 
-Henüz örneği üretilmedi; her biri Shorts ya da yatay uzun ders olarak yapılabilir.
+Bu formatların hepsi 60–90 sn Shorts olarak yapılır; istenirse yatay Uzun Ders'in (6) bir bölümü de olabilir.
+Pozisyonlar özgün kurgulanır (Hamle Hamle Bir Oyun ve Açılış Fikri hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
 
-| Öneri | Ne anlatır | Akış |
-|-------|-----------|------|
-| **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma, aşırı yüklenme | motifi tanıt → özgün pozisyon → kazanç |
-| **Oyunsonu Tekniği** | Vezir + şah ile mat, kale + şah ile mat, Lucena köprüsü | hedef → adım adım teknik → MAT ya da terfi |
-| **Taşın Gücü** | Bir taşın en iyi işi: açık dosyadaki kale, merkezdeki at, fil çifti | taşın kuralı → özgün pozisyon → kazanç |
-| **Hamle Hamle Bir Oyun** | Stockfish'in kendine karşı oynadığı özgün bir oyun | hızlı ileri sarma (`fast`) → 2–3 kritik an → sonuç |
-| **Plan Dersi** | Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu ilerletmek | durum → plan → uygulama → kazanç |
-| **Savunma Dersi** | Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle | tehdit → yanlış savunma (`goto` ile geri sar) → doğru savunma → sonuç |
-| **Kural ve İstisna** | Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın bozulduğu özgün pozisyon | kural → neden doğru → istisna pozisyonu → kazanç |
-| **Zayıf Kare** | Tek bir karenin hikâyesi: f7, h7, arka yatay | karenin zayıflığı → saldırı → MAT ya da kazanç |
-| **Açılış Fikri (60 sn)** | Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği kareler | ilk hamleler (`fast`) → ana fikir → tipik plan |
-| **Tek Hata** | Doğal görünen tek bir hamlenin neden kaybettiği | pozisyon → hata (`?`/`??`) → ceza → doğru hamle (`goto`) |
+### 7. Taktik Motif Dersi
+
+Bir taktik motifini öğretir: çatal, şiş, açarak şah, saptırma, aşırı yüklenme, ara hamle.
+
+* Akış:
+  1. motifi tek cümleyle tanıt
+  2. özgün pozisyon
+  3. motifin hamlesi (`!`/`!!` rozeti)
+  4. kazanç: MAT ya da malzeme
+* Seri adı başlıkta: "Taktik motifleri · Ders N".
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 8. Oyunsonu Tekniği
+
+Bilinmesi gereken bir oyunsonu tekniği: vezir + şah ile mat, kale + şah ile mat, Lucena köprüsü, karşı karşıya gelme (opozisyon).
+
+* Akış:
+  1. hedefi söyle
+  2. adım adım teknik; uzun kısımlar `fast` ile hızlı
+  3. MAT ya da terfi
+* Her adım Stockfish'in en iyi hamlesiyle uyumlu olur; savunan taraf en uzun direnişi seçer (`node src/mateline.js`).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Oyunsonu Tekniği. Konu: sen seç (ya da: "kale ve şahla mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 9. Taşın Gücü
+
+Bir taşın en iyi işini gösterir: açık dosyadaki kale, merkezdeki at, fil çifti, yedinci yataydaki kale.
+
+* Akış:
+  1. taşın kuralı ("kale açık dosyayı sever")
+  2. özgün pozisyon
+  3. taşın etkisiyle kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Taşın Gücü. Konu: sen seç (ya da: "yedinci yataydaki kale").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 10. Hamle Hamle Bir Oyun
+
+Stockfish'in kendine karşı oynadığı özgün bir oyun; ünlü bir oyun değil.
+
+* Akış:
+  1. açılış ve sakin bölüm `fast` ile hızlı
+  2. 2–3 kritik an, her biri ayrı sahnede
+  3. sonuç: MAT ya da kesin kazanç
+* Oyun `src/puzzlegen.js` ya da `src/mateline.js` ile üretilir; açılışın adı söylenebilir, oyuncu adı yoktur.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Hamle Hamle Bir Oyun. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 11. Plan Dersi
+
+Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu ilerletmek, kaleyi açık dosyaya almak.
+
+* Akış:
+  1. durumu anlat
+  2. planı tek cümleyle söyle
+  3. planın uygulanması
+  4. kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Plan Dersi. Konu: sen seç (ya da: "zayıf kareye at").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 12. Savunma Dersi
+
+Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle.
+
+* Akış:
+  1. tehdidi göster
+  2. yanlış savunma ve cezası
+  3. `goto` ile geri sar
+  4. doğru savunma
+  5. sonuç
+* Stockfish'e göre tek kurtaran hamle olur; diğer savunmalar kaybeder.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Savunma Dersi. Konu: sen seç (ya da: "arka yatay matına karşı savunma").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 13. Kural ve İstisna
+
+Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın bozulduğu özgün pozisyon.
+
+* Akış:
+  1. kuralı söyle
+  2. kuralın neden çoğu zaman doğru olduğunu tek cümleyle anlat
+  3. istisna pozisyonu
+  4. kuralı bozan hamleyle kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Kural ve İstisna. Konu: sen seç (ya da: "atı kenara koyma").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 14. Zayıf Kare
+
+Tek bir karenin hikâyesi: f7, h7, arka yatay, zayıf renkli kareler.
+
+* Akış:
+  1. karenin neden zayıf olduğunu göster
+  2. o kareye saldırı
+  3. MAT ya da kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Zayıf Kare. Konu: sen seç (ya da: "f7 karesi").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 15. Açılış Fikri
+
+Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği kareler, tipik plan.
+
+* Akış:
+  1. ilk hamleler `fast` ile
+  2. ana fikir (oklar ve kare vurgularıyla)
+  3. tipik plan
+* Açılış hamleleri kaynağa göre doğrulanır; MAT şart değildir.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Açılış Fikri. Konu: sen seç (ya da: "İtalyan açılışı").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 16. Tek Hata
+
+Doğal görünen tek bir hamlenin neden kaybettiği.
+
+* Akış:
+  1. pozisyon
+  2. hata (`?` ya da `??` rozeti)
+  3. ceza: MAT ya da büyük kayıp
+  4. `goto` ile geri sar
+  5. doğru hamle
+* Hata, Stockfish değerlendirmesinde açık bir düşüş yaratır.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için yeni video üret. Format: Tek Hata. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ## Ev kuralları (her formatta)
 
