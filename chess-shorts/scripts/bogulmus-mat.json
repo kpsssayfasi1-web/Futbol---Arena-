@@ -1,0 +1,146 @@
+{
+  "id": "bogulmus-mat",
+  "title": "BOĞULMUŞ MAT",
+  "subtitle": "Mat desenleri · Ders 1",
+  "fen": "r3r2k/pp4pp/1qb2n2/2p3N1/2Q2B2/2P5/PP3PPP/3R2K1 b - - 0 18",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish ile doğrulandı: 18...Ae4?? sonrası 19.Af7+ ile 4 hamlede zorunlu mat; Ae4 yerine siyah oyunda kalırdı.",
+  "scenes": [
+    {
+      "say": "Bugün satrancın en zarif matlarından birini öğreneceğiz: boğulmuş mat. Şah, kendi taşlarının arasında sıkışıp kalıyor.",
+      "caption": "BOĞULMUŞ MAT: *EN ZARİF MAT*",
+      "mood": "smile"
+    },
+    {
+      "say": "Pozisyona bakalım. Siyah malzemede önde, bir at fazlası var. Ama şahına dikkat et: h8'de, g7 ve h7 piyonlarının arkasında.",
+      "caption": "SİYAH ÖNDE, AMA *ŞAHA BAK*",
+      "mood": "think",
+      "highlights": [["h8", "red"], ["g7", "yellow"], ["h7", "yellow"]]
+    },
+    {
+      "move": "Ne4",
+      "glyph": "??",
+      "say": "Siyah at e4'e sıçrıyor ve f2'ye baskı kuruyor. Ama bu bir hata. Siyah, kendi şahının tehlikesini görmüyor.",
+      "caption": "Ae4?? *ŞAHI UNUTTU*",
+      "mood": "worried",
+      "arrows": [["e4", "f2", "yellow"]]
+    },
+    {
+      "say": "Boğulmuş mat için iki taş yeterli: g8'e bakan bir vezir ve f7'ye gelebilen bir at.",
+      "caption": "TARİF: *VEZİR + AT*",
+      "mood": "smile",
+      "arrows": [["c4", "g8", "blue"], ["g5", "f7", "green"]]
+    },
+    {
+      "moves": ["Nf7+", "Kg8"],
+      "say": "Önce at f7'ye gelip şah çekiyor. Şahın gidebileceği tek kare g8.",
+      "caption": "Af7+ *TEK KARE: g8*",
+      "mood": "neutral",
+      "highlights": [["g8", "yellow"]]
+    },
+    {
+      "move": "Nh6+",
+      "glyph": "!",
+      "mark": "doubleCheck",
+      "say": "At h6'ya geçiyor. Bu bir çifte şah: hem at, hem de c4'teki vezir şah çekiyor. Çifte şahta tek çare şahı kaçırmak.",
+      "caption": "Ah6+ *ÇİFTE ŞAH*",
+      "mood": "smug",
+      "arrows": [["c4", "g8", "red"], ["h6", "g8", "red"]]
+    },
+    {
+      "moves": ["Kh8", "Qg8+"],
+      "glyph": "!!",
+      "say": "Şah köşeye dönüyor. Ve işte fikir: vezir g8'e gelip kendini feda ediyor.",
+      "caption": "Vg8+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": ["flash"]
+    },
+    {
+      "move": "Rxg8",
+      "say": "At g8'i koruduğu için şah veziri alamaz. Kale almak zorunda. Ama böylece şahın son kaçış karesini de kendisi kapatıyor.",
+      "caption": "Kxg8: *SON KARE KAPANDI*",
+      "mood": "think",
+      "highlights": [["g8", "red"]]
+    },
+    {
+      "move": "Nf7#",
+      "glyph": "!",
+      "say": "At f7'ye dönüyor. Şahın etrafı kendi kalesi ve piyonlarıyla dolu, kaçacak hiçbir yeri yok. İşte boğulmuş mat.",
+      "caption": "Af7# *BOĞULMUŞ MAT!*",
+      "mood": "excited",
+      "highlights": [["g8", "yellow"], ["g7", "yellow"], ["h7", "yellow"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "goto": "doubleCheck",
+      "move": "Kf8",
+      "say": "Peki çifte şahtan sonra şah h8 yerine f8'e kaçsaydı ne olurdu? Geri saralım.",
+      "caption": "YA ŞAH *f8'E* KAÇSAYDI?",
+      "mood": "think"
+    },
+    {
+      "move": "Qf7#",
+      "say": "O zaman vezir f7'den mat ederdi. Çünkü at, veziri koruyor. Yani siyahın kurtuluşu yok.",
+      "caption": "Vf7# *YİNE MAT*",
+      "mood": "smile",
+      "arrows": [["h6", "f7", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" }
+    },
+    {
+      "say": "Dersimiz şu: şahın etrafı kendi taşlarıyla doluysa, tek bir at bile onu mat edebilir. Bu yüzden şahına zamanında bir kaçış karesi aç. Mesela h6 piyon hamlesiyle.",
+      "caption": "DERS: *ŞAHINA HAVA AÇ!*",
+      "mood": "smile",
+      "highlights": [["h7", "green"], ["h6", "green"]]
+    },
+    {
+      "say": "Bu deseni öğrendiysen yorumlara boğulmuş mat yaz. Yeni dersler için takipte kal.",
+      "caption": "ÖĞRENDİN Mİ? *YORUMLARA YAZ!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 9,
+    "lines": ["ŞAHI KENDİ TAŞLARI", "*BOĞDU!*"],
+    "chip": "Satranç dersi: Boğulmuş mat",
+    "highlights": [["h8", "red"], ["g8", "yellow"], ["g7", "yellow"], ["h7", "yellow"]],
+    "arrows": [["f7", "h8", "red"]],
+    "sticker": { "text": "Af7#", "color": "red", "side": "left" },
+    "mascot": { "mood": "excited", "side": "right" },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Boğulmuş mat: Satrancın en zarif matı! ♟️",
+      "Vezirini feda et, atınla mat et! | Satranç dersi",
+      "Şahı kendi taşları boğdu! | Boğulmuş mat nasıl yapılır?"
+    ],
+    "description": "Boğulmuş mat (Philidor'un mirası), satrancın en zarif mat desenlerinden biri. Şahın etrafı kendi taşlarıyla dolu olunca tek bir at bile onu mat edebilir!\n\nBu derste öğrenecekler:\n• Boğulmuş matın tarifi: g8'e bakan vezir + f7'ye gelen at\n• Çifte şah ile şahı köşeye geri itmek\n• Vg8+!! vezir fedası ve Af7# mat\n• Şah f8'e kaçarsa: Vf7#\n• Bu mattan korunmak: şahına zamanında kaçış karesi aç (h6)\n\nBu deseni öğrendiysen yorumlara \"boğulmuş mat\" yaz!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#boğulmuşmat", "#matdesenleri", "#satrançdersi", "#satrançöğren"],
+    "tags": [
+      "satranç",
+      "satranç shorts",
+      "boğulmuş mat",
+      "philidor mirası",
+      "mat desenleri",
+      "satranç dersi",
+      "satranç öğren",
+      "vezir fedası",
+      "at ile mat",
+      "çifte şah",
+      "satranç taktikleri",
+      "yeni başlayanlar için satranç",
+      "chess",
+      "chess shorts",
+      "smothered mate",
+      "philidor's legacy",
+      "checkmate patterns"
+    ],
+    "pinnedComment": "Bu deseni daha önce biliyor muydun? Bir sonraki derste hangi mat desenini görmek istersin? 👇"
+  }
+}

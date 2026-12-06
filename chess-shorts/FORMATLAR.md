@@ -1,0 +1,343 @@
+# Chess Lab: format havuzu ve üretim rehberi
+
+Kanalın videoları 16 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
+seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
+YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
+
+## Yeni oturum: "Chess Lab için shorts videosu yapalım."
+
+Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
+
+1. `chess-shorts/GECMIS.md` dosyasını okur.
+2. Aşağıdaki seçim kurallarına göre havuzdan bir format ve bir konu seçer.
+3. Seçtiği formatı ve konuyu tek cümleyle söyler, onay beklemeden üretime başlar.
+4. Video bitince teslim eder (ev kuralı 8), `GECMIS.md`'ye bir satır ekler, commit edip `main`'e gönderir.
+
+Kullanıcı formatı ya da konuyu kendisi söylerse onu kullanır:
+
+```
+Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
+```
+
+### Seçim kuralları
+
+* **Ağırlık içerikte:** izleyiciye soru sormayan, düşünme süresi ("DÜŞÜN" sayacı) vermeyen ders formatları seçilir.
+* Otomatik seçim havuzu: **1, 2, 4, 5, 7–16**. Format 5 sayaçsız yapılır.
+* **3 (Bulmaca)** ve **6 (Uzun Ders, yatay)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
+* Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
+* İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
+* Serilerde ders numarası sırayla artar: "Mat desenleri · Ders 3", "Taktik motifleri · Ders 1"…
+
+## Format havuzu
+
+| # | Format | Ne anlatır | Süre | Otomatik seçim | Örnek senaryo |
+|---|--------|-----------|------|----------------|---------------|
+| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 60–90 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
+| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini öğretir (seri) | 60–90 sn | Evet | `bogulmus-mat`, `epolet-mati` |
+| 3 | **Bulmaca: Sen Bul** | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
+| 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 60–90 sn | Evet | `englund` |
+| 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 60–110 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
+| 6 | **Uzun Ders (yatay)** | Bölümlere ayrılmış 5–8 dk ders | 5–8 dk | Hayır (Shorts değil) | `yedi-mat-deseni` |
+| 7 | **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma… (seri) | 60–90 sn | Evet | — |
+| 8 | **Oyunsonu Tekniği** | Vezir ya da kale ile mat, Lucena, opozisyon | 60–90 sn | Evet | — |
+| 9 | **Taşın Gücü** | Bir taşın en iyi işi | 60–90 sn | Evet | — |
+| 10 | **Hamle Hamle Bir Oyun** | Stockfish'in özgün oyunu, 2–3 kritik an | 60–90 sn | Evet | — |
+| 11 | **Plan Dersi** | Orta oyunda tek bir plan | 60–90 sn | Evet | — |
+| 12 | **Savunma Dersi** | Mat tehdidine karşı tek kurtaran hamle | 60–90 sn | Evet | — |
+| 13 | **Kural ve İstisna** | Bilinen bir kural ve bozulduğu pozisyon | 60–90 sn | Evet | — |
+| 14 | **Zayıf Kare** | f7, h7, arka yatay… | 60–90 sn | Evet | — |
+| 15 | **Açılış Fikri** | Bir açılışın ana fikri ve planı | 60–90 sn | Evet | — |
+| 16 | **Tek Hata** | Doğal görünen hamlenin neden kaybettiği | 60–90 sn | Evet | — |
+
+Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir ("Yeni dersler için abone ol.").
+Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
+Her formatın akışı ve kuralları aşağıda.
+
+### 1. Laboratuvar Dersi
+
+Özgün pozisyon. Açılış yok, bilinen bir oyun yok, ünlü birinin imza hamlesi ya da adı konmuş bir desen yok.
+
+* Pozisyon üretilir ve Stockfish ile (derinlik ≥ 24) doğrulanır: tek çözüm olmalı, siyahın cevapları zorunlu olmalı.
+* Sahne akışı:
+  1. kanca
+  2. tehdit
+  3. kural ("şah çek, nefes aldırma" gibi)
+  4. her hamle ayrı sahnede, gerekirse kaçış karelerini sayarak
+  5. MAT
+  6. kapanış
+* Yasak: malzeme sayımı cümlesi, "bu pozisyonu ben kurdum" cümlesi, mat sonrası özet ya da ders sahnesi.
+
+> Chess Lab için shorts videosu yapalım. Format: Laboratuvar Dersi. Konu: sen seç (ya da: "vezir fedası ile mat",
+> "piyon terfisiyle kazanç"). chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 2. Mat Deseni Dersi
+
+Adı konmuş bir deseni öğretir ("Mat desenleri · Ders N" serisi).
+
+* Akış:
+  1. deseni tanıt
+  2. koşulları göster
+  3. örnek pozisyonda uygula
+  4. gerekirse `goto` ile yan varyant
+* Sayaç yok.
+* Serideki yerini başlıkta ver: "Mat desenleri · Ders 2".
+
+> Chess Lab için shorts videosu yapalım. Format: Mat Deseni Dersi. Konu: koridor matı. chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 3. Bulmaca: Sen Bul
+
+Kısa ve etkileşimli bir format.
+
+* Akış:
+  1. "Beyaz oynar, N hamlede mat"
+  2. DÜŞÜN sayacı
+  3. çözüm hamleleri
+  4. MAT
+  5. "Sen bulabildin mi? Yorumlara yaz"
+* Pozisyon `src/puzzlegen.js` ya da özgün kurguyla üretilir, Stockfish ile doğrulanır.
+* Numara sırayla artar: `bulmaca-03`, `bulmaca-04`…
+* Otomatik seçilmez (izleyiciye soru sorar, sayaç verir); yalnızca kullanıcı isterse yapılır.
+
+> Chess Lab için shorts videosu yapalım. Format: Bulmaca, numara 3, zorluk orta. chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 4. Açılış Tuzağı
+
+Bir açılıştaki yaygın tuzak: rakibin doğal görünen hatası ve cezası.
+
+* Akış:
+  1. açılış hamleleri, hızlı
+  2. tuzak anı (`?` / `??` rozetleri)
+  3. ceza
+  4. MAT
+  5. "bu tuzağa düşmemek için…" tek cümle
+* Sayaç yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Açılış Tuzağı. Konu: sen seç (ya da: Fried Liver, Elephant Gambiti).
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 5. Efsane Oyunlar ve Etütler
+
+Satranç tarihinden bir oyun ya da etüt.
+
+* Akış:
+  1. başlıkta oyuncular / yıl
+  2. hızlı ileri sarma (`fast`)
+  3. kritik an: hamle sayaç olmadan doğrudan gösterilir ve anlatılır
+  4. MAT ya da sonuç
+* Sayaç yok (eski `lasker` ve `saavedra` videolarında tek sayaç vardı).
+* Tarih, isim ve hamleler kaynağa göre doğrulanır.
+
+> Chess Lab için shorts videosu yapalım. Format: Efsane Oyunlar. Konu: Morphy'nin Opera Oyunu.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 6. Uzun Ders (yatay)
+
+YouTube'un normal (yatay) videoları için 1920x1080, 5 dakikadan uzun ders. Senaryoda `"layout": "landscape"`.
+
+* Ekran: tahta ve değerlendirme barı solda; başlık, maskot, konuşma balonu ve **bölüm listesi** sağda.
+  O anki bölüm parlar, bitenler ✓ alır. Hamle şeridi tahtanın altında, logo sağ üst köşede.
+* Bölüm: bir sahneye `"chapter": "<ad>"` ve `"fen": "<pozisyon>"` yazılır. Tahta yeni pozisyona geçer, hamle şeridi
+  sıfırlanır, tahtanın üstünde "BÖLÜM N" kartı çıkar. Kapanış sahnesinde `"chaptersDone": true`.
+* Her bölüm aynı akışı izler:
+  1. fikir
+  2. pozisyon
+  3. hamleler
+  4. MAT
+  Bölüm içinde `mark`/`goto` ile yan varyant gösterilebilir. Mattan sonra özet sahnesi yoktur.
+* `yayin/<id>.md` açıklamasına YouTube bölümleri ("0:00 Giriş", "0:17 1. Merdiven matı"…) kendiliğinden eklenir.
+* Kapak 1280x720 YouTube küçük resmi olarak çıkar.
+* Render: `--fps 30` yeterli; 6 dakikalık video 4 çekirdekte yaklaşık 6 dakika sürer.
+* `#shorts` hashtag'i kullanılmaz.
+* Otomatik seçilmez (Shorts değil); yalnızca kullanıcı isterse yapılır.
+
+> Chess Lab için yeni video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
+> "temel oyunsonu matları"). chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 7. Taktik Motif Dersi
+
+Bir taktik motifini öğretir: çatal, şiş, açarak şah, saptırma, aşırı yüklenme, ara hamle.
+
+* Akış:
+  1. motifi tek cümleyle tanıt
+  2. özgün pozisyon
+  3. motifin hamlesi (`!`/`!!` rozeti)
+  4. kazanç: MAT ya da malzeme
+* Seri adı başlıkta: "Taktik motifleri · Ders N".
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 8. Oyunsonu Tekniği
+
+Bilinmesi gereken bir oyunsonu tekniği: vezir + şah ile mat, kale + şah ile mat, Lucena köprüsü, karşı karşıya gelme (opozisyon).
+
+* Akış:
+  1. hedefi söyle
+  2. adım adım teknik; uzun kısımlar `fast` ile hızlı
+  3. MAT ya da terfi
+* Her adım Stockfish'in en iyi hamlesiyle uyumlu olur; savunan taraf en uzun direnişi seçer (`node src/mateline.js`).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Oyunsonu Tekniği. Konu: sen seç (ya da: "kale ve şahla mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 9. Taşın Gücü
+
+Bir taşın en iyi işini gösterir: açık dosyadaki kale, merkezdeki at, fil çifti, yedinci yataydaki kale.
+
+* Akış:
+  1. taşın kuralı ("kale açık dosyayı sever")
+  2. özgün pozisyon
+  3. taşın etkisiyle kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Taşın Gücü. Konu: sen seç (ya da: "yedinci yataydaki kale").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 10. Hamle Hamle Bir Oyun
+
+Stockfish'in kendine karşı oynadığı özgün bir oyun; ünlü bir oyun değil.
+
+* Akış:
+  1. açılış ve sakin bölüm `fast` ile hızlı
+  2. 2–3 kritik an, her biri ayrı sahnede
+  3. sonuç: MAT ya da kesin kazanç
+* Oyun `src/puzzlegen.js` ya da `src/mateline.js` ile üretilir; açılışın adı söylenebilir, oyuncu adı yoktur.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Hamle Hamle Bir Oyun. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 11. Plan Dersi
+
+Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu ilerletmek, kaleyi açık dosyaya almak.
+
+* Akış:
+  1. durumu anlat
+  2. planı tek cümleyle söyle
+  3. planın uygulanması
+  4. kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Plan Dersi. Konu: sen seç (ya da: "zayıf kareye at").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 12. Savunma Dersi
+
+Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle.
+
+* Akış:
+  1. tehdidi göster
+  2. yanlış savunma ve cezası
+  3. `goto` ile geri sar
+  4. doğru savunma
+  5. sonuç
+* Stockfish'e göre tek kurtaran hamle olur; diğer savunmalar kaybeder.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç (ya da: "arka yatay matına karşı savunma").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 13. Kural ve İstisna
+
+Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın bozulduğu özgün pozisyon.
+
+* Akış:
+  1. kuralı söyle
+  2. kuralın neden çoğu zaman doğru olduğunu tek cümleyle anlat
+  3. istisna pozisyonu
+  4. kuralı bozan hamleyle kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Kural ve İstisna. Konu: sen seç (ya da: "atı kenara koyma").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 14. Zayıf Kare
+
+Tek bir karenin hikâyesi: f7, h7, arka yatay, zayıf renkli kareler.
+
+* Akış:
+  1. karenin neden zayıf olduğunu göster
+  2. o kareye saldırı
+  3. MAT ya da kazanç
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Zayıf Kare. Konu: sen seç (ya da: "f7 karesi").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 15. Açılış Fikri
+
+Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği kareler, tipik plan.
+
+* Akış:
+  1. ilk hamleler `fast` ile
+  2. ana fikir (oklar ve kare vurgularıyla)
+  3. tipik plan
+* Açılış hamleleri kaynağa göre doğrulanır; MAT şart değildir.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Açılış Fikri. Konu: sen seç (ya da: "İtalyan açılışı").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 16. Tek Hata
+
+Doğal görünen tek bir hamlenin neden kaybettiği.
+
+* Akış:
+  1. pozisyon
+  2. hata (`?` ya da `??` rozeti)
+  3. ceza: MAT ya da büyük kayıp
+  4. `goto` ile geri sar
+  5. doğru hamle
+* Hata, Stockfish değerlendirmesinde açık bir düşüş yaratır.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Tek Hata. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+## Ev kuralları (her formatta)
+
+1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
+2. **Anlatım:** eğitici, adım adım, sakin. Dolgu cümle yok.
+3. **Seslendirme (ElevenLabs):**
+   * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
+   * model: `eleven_v4`, her sahne için tek üretim
+   * **duygu yok:** senaryoya `style` yazılmaz (varsayılan `plain`): duygu etiketi, ünlem ve BÜYÜK HARF vurgusu
+     seslendirmeye gitmez; düz, eşit bir anlatım olur. (`calm` ve `energetic` yalnızca eski videolarda.)
+   * üretim: `node src/tts.js scripts/<id>.json --generate` (yalnızca eksik dosyaları üretir)
+   * dosyalar: `vo/<id>/NN.mp3` (sahne N ↔ NN.mp3)
+   * kareler yazıyla okunur ("he yedi")
+   * Bir cümle çıkarılacaksa önce mevcut ses kelime zamanlarına göre kırpılır; kredi harcanmaz.
+4. **Logo filigranı:** Kanal logosunun atı (`assets/brand/watermark.png`) her videoda otomatik çıkar:
+   * atın altında küçük, aynı saydamlıkta "CHESS LAB" yazısı (beyaz, saydam; arka planın rengini alır)
+   * videoda sol üstte, %32 saydamlıkta
+   * kapakta sol altta
+   * Kapatmak için senaryoya `"watermark": false` yazılır.
+5. **Başlık altı yazı:** `subtitle` videoda her zaman BÜYÜK HARFLE çıkar ("SATRANÇ DERSİ · ZORLAYICI HAMLELER"); senaryoda normal yazılabilir.
+6. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
+7. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
+   * 3 başlık
+   * açıklama, sonunda: "♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!"
+   * en fazla 15 hashtag; `#chesslab` her zaman olur
+   * etiketler, ilk etiket her zaman "chess lab"
+   * sabit yorum
+   * `node src/publish.js` sınırları kontrol eder.
+8. **Teslim:** üretilenler şunlardır:
+   * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
+   * `output/<id>_kapak.jpg`
+   * `yayin/<id>.md`
+   * `seslendirme/<id>.md`
+   * `GECMIS.md`'ye yeni satır
+   * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
+
+## Komutlar
+
+```bash
+cd chess-shorts
+node src/tts.js scripts/<id>.json              # seslendirme komutları
+node src/tts.js scripts/<id>.json --generate   # eksik ses dosyalarını ElevenLabs ile üret
+node src/render.js scripts/<id>.json --stills 2,30,60   # kontrol kareleri
+node src/render.js scripts/<id>.json           # video + kapak + yayin/<id>.md
+npm test
+```

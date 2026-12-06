@@ -1,0 +1,128 @@
+{
+  "id": "lasker",
+  "title": "EFSANE ŞAH AVI",
+  "subtitle": "Ed. Lasker - Thomas · Londra 1912",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Edward Lasker - George Alan Thomas, Londra 1912 (gerçek oyun). Kritik pozisyon Stockfish ile doğrulandı: Vxh7+ tek kazandıran hamle, zorunlu mat.",
+  "scenes": [
+    {
+      "say": "Bu oyun çok sakin başlıyor. Ama birazdan bir vezir fedası ve tahtanın bir ucundan öbür ucuna uzanan bir şah avı göreceksin.",
+      "caption": "SAKİN BİR OYUN... *SONRA ŞAH AVI!*",
+      "mood": "smile"
+    },
+    {
+      "moves": ["d4", "e6", "Nf3", "f5", "Nc3", "Nf6", "Bg5", "Be7", "Bxf6", "Bxf6", "e4", "fxe4", "Nxe4", "b6", "Ne5", "O-O", "Bd3", "Bb7", "Qh5", "Qe7"],
+      "fast": true,
+      "say": "Londra, bin dokuz yüz on iki. Edward Lasker ile George Thomas karşı karşıya. Açılış çok normal: taşlar gelişiyor, siyah rok yapıyor, beyaz veziri h5'e çıkarıyor.",
+      "caption": "LONDRA 1912: *LASKER - THOMAS*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Şimdi sıra beyazda. Siyah şah güvende görünüyor. Ama beyazın burada inanılmaz bir hamlesi var. Videoyu durdur ve bir düşün.",
+      "caption": "BEYAZ OYNAR: *NE YAPMALI?*",
+      "mood": "think",
+      "timer": 7,
+      "highlights": [["h7", "yellow"]]
+    },
+    {
+      "move": "Qxh7+",
+      "glyph": "!!",
+      "say": "Vezir h7'yi alıyor ve şah çekiyor. Evet, beyaz en güçlü taşını feda ediyor.",
+      "caption": "Vxh7+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": ["flash"]
+    },
+    {
+      "move": "Kxh7",
+      "say": "Siyahın başka seçeneği yok. Şah veziri alıyor.",
+      "caption": "Şxh7: *ZORUNLU*",
+      "mood": "think"
+    },
+    {
+      "move": "Nxf6+",
+      "glyph": "!",
+      "say": "At f6'daki fili alıyor. Bu bir çifte şah: hem at hem de d3'teki fil şah çekiyor.",
+      "caption": "Axf6+ *ÇİFTE ŞAH*",
+      "mood": "smug",
+      "arrows": [["d3", "h7", "red"], ["f6", "h7", "red"]]
+    },
+    {
+      "moves": ["Kh6", "Neg4+"],
+      "say": "Şah h6'ya kaçıyor. Diğer at g4'e gelip yeniden şah çekiyor.",
+      "caption": "Şh6 Aeg4+ *AV BAŞLADI*",
+      "mood": "smug"
+    },
+    {
+      "moves": ["Kg5", "h4+", "Kf4", "g3+", "Kf3"],
+      "say": "Siyah şah, beyazın kampına doğru sürükleniyor. Piyonlar da şah çekerek ona yol gösteriyor.",
+      "caption": "ŞAH YÜRÜYOR: *g5, f4, f3*",
+      "mood": "smile"
+    },
+    {
+      "moves": ["Be2+", "Kg2", "Rh2+", "Kg1"],
+      "say": "Fil ve kale de saldırıya katılıyor. Siyah şah artık tahtanın öbür ucunda, g1'de.",
+      "caption": "ŞAH g1'DE: *ÖBÜR UÇTA!*",
+      "mood": "shock",
+      "highlights": [["g1", "red"]]
+    },
+    {
+      "move": "Kd2#",
+      "glyph": "!",
+      "say": "Ve final: beyaz şah d2'ye çekiliyor. a1'deki kalenin yolu açılıyor. Bu, açarak mat.",
+      "caption": "Şd2# *AÇARAK MAT!*",
+      "mood": "excited",
+      "arrows": [["a1", "g1", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Siyah şah h8'den g1'e kadar yürüdü ve mat oldu. Böyle kombinasyonlar için takipte kal.",
+      "caption": "h8'DEN g1'E: *TAKİPTE KAL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 3,
+    "lines": ["VEZİRİ FEDA ET", "*ŞAHI AVLA!*"],
+    "chip": "Ed. Lasker - Thomas, 1912",
+    "arrows": [["h5", "h7", "green"]],
+    "highlights": [["h7", "red"]],
+    "sticker": { "text": "!!", "color": "teal", "side": "left" },
+    "mascot": { "mood": "shock", "side": "right" },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Veziri feda etti, şahı tahtanın öbür ucunda mat etti! ♟️",
+      "Satranç tarihinin en ünlü şah avı | Lasker - Thomas 1912",
+      "Normal bir pozisyon... 8 hamle sonra MAT! | Vezir fedası"
+    ],
+    "description": "Londra, 1912. Edward Lasker ile George Thomas arasındaki bu oyun tamamen normal başlıyor. Sonra beyaz veziri h7'de feda ediyor ve siyah şah h8'den g1'e kadar sürüklenerek mat oluyor!\n\nBu videoda öğrenecekler:\n• Vxh7+!! vezir fedası\n• Çifte şah ile saldırıyı sürdürmek\n• Şah avı: piyonlar, fil ve kale birlikte\n• Şd2#: açarak mat\n\nPozisyonu durdurup kendin bulmaya çalış!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#vezirfedası", "#şahavı", "#satrançkombinasyonu", "#satrançdersi"],
+    "tags": [
+      "satranç",
+      "satranç shorts",
+      "vezir fedası",
+      "şah avı",
+      "satranç kombinasyonu",
+      "mat kombinasyonu",
+      "edward lasker",
+      "lasker thomas 1912",
+      "ünlü satranç oyunları",
+      "satranç dersi",
+      "satranç öğren",
+      "chess",
+      "chess shorts",
+      "queen sacrifice",
+      "king hunt",
+      "famous chess games"
+    ],
+    "pinnedComment": "Vxh7+ hamlesini durdurduğunda bulabildin mi? 👇"
+  }
+}

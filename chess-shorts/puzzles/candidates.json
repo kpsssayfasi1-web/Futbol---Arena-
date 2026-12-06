@@ -1,0 +1,1048 @@
+[
+ {
+  "fen": "4r3/P2Rbk2/5pNQ/4p3/7P/4P3/5PK1/8 w - - 0 43",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "a8=Q",
+   "Rxa8",
+   "Rxe7+",
+   "Kg8",
+   "Qh7#"
+  ],
+  "beauty": 12,
+  "tags": [
+   "feda",
+   "sessiz hamle",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 11
+ },
+ {
+  "fen": "5b2/1pk5/2p1p3/p7/3qP3/1P6/K4P2/8 b - - 0 46",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "Ba3",
+   "f3",
+   "Qb2#"
+  ],
+  "beauty": 11,
+  "tags": [
+   "feda",
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "6R1/5kPp/7B/1r6/P5Q1/1P1p2P1/5P1P/7K w - - 1 45",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Re8",
+   "Kxe8",
+   "g8=Q+",
+   "Ke7",
+   "Q4e6#"
+  ],
+  "beauty": 10,
+  "tags": [
+   "feda",
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "8/p7/7P/3p4/K7/2kP4/2n3p1/8 b - - 2 53",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "g1=Q",
+   "d4",
+   "Nxd4",
+   "h7",
+   "Qa1#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 6
+ },
+ {
+  "fen": "8/1P3k2/2R5/7p/8/5p2/8/1K1B4 w - - 0 54",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "b8=Q",
+   "f2",
+   "Qb7+",
+   "Kg8",
+   "Rc8#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 5
+ },
+ {
+  "fen": "4r3/1p1PPp2/2p2R2/p7/3k1Bp1/6P1/PP1K4/2R5 w - - 0 38",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "d8=Q+",
+   "Rxd8",
+   "exd8=Q+",
+   "Ke4",
+   "Qd3#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "feda",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 14
+ },
+ {
+  "fen": "1k6/1pp5/p6p/P5r1/P7/7K/3p4/8 b - - 1 53",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "d1=Q",
+   "Kh4",
+   "Qh5#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "2 hamlede mat"
+  ],
+  "pieces": 8
+ },
+ {
+  "fen": "3R4/6P1/8/8/3p4/1P2pK2/8/5k2 w - - 3 59",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "g8=Q",
+   "d3",
+   "Rxd3",
+   "e2",
+   "Qg2+",
+   "Ke1",
+   "Qxe2#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "4 hamlede mat"
+  ],
+  "pieces": 5
+ },
+ {
+  "fen": "6k1/r4p1p/3P4/4P3/6p1/1p1n3b/p1n4K/8 b - - 1 49",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Siyah oynar, 4 hamlede mat",
+  "solution": [
+   "a1=Q",
+   "Kg3",
+   "Qe1+",
+   "Kh2",
+   "Qxe5+",
+   "Kg1",
+   "Ra1#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "4 hamlede mat"
+  ],
+  "pieces": 11
+ },
+ {
+  "fen": "8/1P4k1/3R4/2P4p/7P/8/8/6K1 w - - 1 51",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "b8=Q",
+   "Kh7",
+   "Qb7+",
+   "Kh8",
+   "Rd8#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 5
+ },
+ {
+  "fen": "8/2P5/p2RrkN1/8/7P/P1PB4/5PP1/6K1 w - - 5 40",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "c8=Q",
+   "Rxd6",
+   "Qf8+",
+   "Ke6",
+   "Qf5#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 11
+ },
+ {
+  "fen": "8/2R2P1P/1R4P1/8/4pN2/4P3/kp3K2/8 w - - 0 66",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "h8=Q",
+   "b1=Q",
+   "Ra7#"
+  ],
+  "beauty": 8,
+  "tags": [
+   "sessiz hamle",
+   "terfi",
+   "2 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "8/5p2/6k1/p1P5/P6P/3r4/5nK1/1q6 b - - 0 50",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Nh3",
+   "h5+",
+   "Kg5",
+   "c6",
+   "Qg1#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 8
+ },
+ {
+  "fen": "8/6R1/2r4k/1p3p1p/3B3P/4PK2/5P2/6R1 w - - 0 44",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Be5",
+   "b4",
+   "Bf4#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 10
+ },
+ {
+  "fen": "7k/5Qp1/1p3p2/1p1p4/1B5P/P3p3/4N1PR/6K1 w - - 3 49",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Bf8",
+   "b4",
+   "Qxg7#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 13
+ },
+ {
+  "fen": "3k4/8/8/p2B2P1/P2p4/3K4/P4P1B/4R3 w - - 1 45",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Bc6",
+   "Kc8",
+   "Re8#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "3k4/8/8/p5P1/P2p4/3K1B2/P4P1B/4R3 w - - 5 47",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Bc6",
+   "Kc8",
+   "Re8#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "6k1/1N3p1p/b1p1n1p1/8/PP6/3r3P/5bP1/7K b - - 2 36",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "Bg3",
+   "h4",
+   "Rd1#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 13
+ },
+ {
+  "fen": "6k1/6bp/6p1/2p2p2/2P4P/8/r2p2P1/4r1BK b - - 0 43",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Be5",
+   "g3",
+   "d1=Q",
+   "g4",
+   "Rxg1#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "8/4k1p1/8/2P1PP2/8/4b3/2b3r1/4K3 b - - 0 55",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Bd3",
+   "f6+",
+   "Ke6",
+   "c6",
+   "Rg1#"
+  ],
+  "beauty": 7,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 7
+ },
+ {
+  "fen": "4N3/1p2Pp2/2p2R1B/p7/4k1p1/6P1/PP1K4/2R5 w - - 1 40",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Rc5",
+   "Kd4",
+   "Be3+",
+   "Ke4",
+   "Rf4#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 13
+ },
+ {
+  "fen": "8/4k1p1/8/1b2P3/5P2/2P1b3/3r4/4K3 b - - 0 52",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Rc2",
+   "c4",
+   "Bxc4",
+   "f5",
+   "Rc1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 7
+ },
+ {
+  "fen": "8/1p3pk1/5rp1/4Q2p/7P/1P6/4BPP1/3R1K2 w - - 3 33",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Rd6",
+   "g5",
+   "Qxf6+",
+   "Kg8",
+   "Rd8+",
+   "Kh7",
+   "Bd3#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "7Q/1p6/4kp2/7P/5K2/2P5/2B5/8 w - - 1 56",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Qd8",
+   "Kf7",
+   "Bb3+",
+   "Kg7",
+   "Qg8+",
+   "Kh6",
+   "Qg6#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 6
+ },
+ {
+  "fen": "5rk1/5p1p/2p1b1p1/p1P1P3/5PP1/2N1q3/PP1r3P/3Q1R1K b - - 2 24",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Siyah oynar, 4 hamlede mat",
+  "solution": [
+   "Qh3",
+   "Qe2",
+   "Rxe2",
+   "Nxe2",
+   "Qxf1+",
+   "Ng1",
+   "Bd5#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 19
+ },
+ {
+  "fen": "8/5p2/1p6/5b2/1k6/3r4/1K6/8 b - - 1 48",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Rd1",
+   "Ka2",
+   "Kc3",
+   "Ka3",
+   "Ra1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 4
+ },
+ {
+  "fen": "8/5p2/1p6/5b2/1k6/8/K7/3r4 b - - 3 49",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "Kc3",
+   "Ka3",
+   "Ra1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 4
+ },
+ {
+  "fen": "5rk1/3R4/4R1N1/6p1/P5p1/6p1/P4P2/6K1 w - - 2 36",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Ree7",
+   "gxf2+",
+   "Kf1",
+   "Rf7",
+   "Rxf7",
+   "g3",
+   "Rg7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 10
+ },
+ {
+  "fen": "5rk1/3RR3/6N1/6p1/P5p1/8/P4p2/6K1 w - - 0 37",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Kf1",
+   "Rf7",
+   "Rxf7",
+   "g3",
+   "Rg7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "6k1/8/3p1Pp1/3P2P1/p3p3/8/1Q6/2B2K2 w - - 0 47",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Qb7",
+   "Kf8",
+   "Qg7+",
+   "Ke8",
+   "Qe7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 9
+ },
+ {
+  "fen": "8/8/3k4/8/2K5/1p6/8/4q3 b - - 1 53",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Siyah oynar, 4 hamlede mat",
+  "solution": [
+   "b2",
+   "Kb5",
+   "b1=Q+",
+   "Ka6",
+   "Qe5",
+   "Ka7",
+   "Qea1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 2
+ },
+ {
+  "fen": "8/8/k7/2K5/8/6R1/8/8 w - - 13 68",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Rg7",
+   "Ka5",
+   "Ra7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 1
+ },
+ {
+  "fen": "4kr2/1p6/3Ppp2/1P1nB1Qp/7P/5P2/6P1/2R3K1 w - - 0 32",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Qg7",
+   "Rf7",
+   "Qg8+",
+   "Rf8",
+   "Qxe6+",
+   "Ne7",
+   "Qxe7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 14
+ },
+ {
+  "fen": "8/7k/5Q2/8/2B5/P5PP/1P3PK1/8 w - - 5 50",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Qg5",
+   "Kh8",
+   "Qh6#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 7
+ },
+ {
+  "fen": "r5k1/5p2/4p3/1b2P2p/6p1/5NP1/5PPK/3q4 b - - 1 43",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Ra1",
+   "Ne1",
+   "Qxe1",
+   "f3",
+   "Qg1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "5k2/8/8/3Qp1RP/4p3/4P3/2b3p1/6K1 w - - 2 56",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Qe6",
+   "Bb1",
+   "Rg8#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 8
+ },
+ {
+  "fen": "7k/8/1P1R4/2P4p/7P/8/8/6K1 w - - 7 50",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Rd7",
+   "Kg8",
+   "b7",
+   "Kh8",
+   "b8=Q#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 5
+ },
+ {
+  "fen": "8/5R2/2r2p1k/1p5p/3B3P/4PK2/5P2/6R1 w - - 1 43",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Rfg7",
+   "f5",
+   "Be5",
+   "b4",
+   "Bf4#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 10
+ },
+ {
+  "fen": "2r2r1k/1p6/4Bp2/p3B3/P5pP/3QP1P1/5P2/3R2K1 w - - 0 30",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Qg6",
+   "Rc7",
+   "Qh6+",
+   "Rh7",
+   "Qxf8#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 15
+ },
+ {
+  "fen": "8/8/8/8/2PQ3P/8/6K1/4k3 w - - 1 64",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Kf3",
+   "Kf1",
+   "Qa1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 3
+ },
+ {
+  "fen": "8/R5P1/4p3/3p2kp/7N/7B/8/6K1 w - - 1 58",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Rf7",
+   "d4",
+   "g8=Q+",
+   "Kxh4",
+   "Bxe6",
+   "d3",
+   "Rf4#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 7
+ },
+ {
+  "fen": "8/p1p2pk1/8/4r1b1/2P4R/3K1b2/1P6/2r5 b - - 2 43",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "c5",
+   "Rh7+",
+   "Kxh7",
+   "b3",
+   "Be2#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 10
+ },
+ {
+  "fen": "4r1k1/6bp/6p1/2p2p2/2P5/8/r2p2PP/6BK b - - 0 42",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Siyah oynar, 4 hamlede mat",
+  "solution": [
+   "Re1",
+   "h4",
+   "Be5",
+   "g3",
+   "d1=Q",
+   "g4",
+   "Rxg1#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "8/1p6/5p2/2p1k3/5r2/8/6p1/2K5 b - - 1 59",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "Rf2",
+   "Kb1",
+   "g1=Q#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 5
+ },
+ {
+  "fen": "r1b5/p4k2/4pPnR/1pp1n1Q1/8/P1P5/1PP1BKP1/3R4 w - - 1 26",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Rd8",
+   "Nd3+",
+   "Bxd3",
+   "e5",
+   "Qxg6+",
+   "Ke6",
+   "Bf5#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 18
+ },
+ {
+  "fen": "6k1/4Q3/p4p1p/P3pN2/4P3/3r2KP/1P6/8 w - - 7 47",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Kh4",
+   "Rd7",
+   "Qxd7",
+   "Kf8",
+   "Qg7+",
+   "Ke8",
+   "Qe7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "4 hamlede mat"
+  ],
+  "pieces": 11
+ },
+ {
+  "fen": "8/8/8/6p1/5k2/3p1p2/r7/5K2 b - - 3 66",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "d2",
+   "Kf2",
+   "d1=Q#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "sessiz hamle",
+   "2 hamlede mat"
+  ],
+  "pieces": 4
+ },
+ {
+  "fen": "6k1/R2P3p/1pn5/p5Pb/P1P5/1P2R3/5P1P/6K1 w - - 3 49",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "Re8+",
+   "Kg7",
+   "d8=Q+",
+   "Ne7",
+   "Qxe7+",
+   "Bf7",
+   "Qxf7#"
+  ],
+  "beauty": 6,
+  "tags": [
+   "feda",
+   "4 hamlede mat"
+  ],
+  "pieces": 14
+ },
+ {
+  "fen": "5rk1/2R4p/3p1p1q/3P2n1/1PP2RQ1/6PB/4r3/7K b - - 6 37",
+  "kind": "win",
+  "mateIn": null,
+  "prompt": "Siyah oynar ve kazanır",
+  "solution": [
+   "Qxh3+",
+   "Qxh3",
+   "Nxh3"
+  ],
+  "beauty": 6,
+  "tags": [
+   "vezir fedası"
+  ],
+  "pieces": 15
+ },
+ {
+  "fen": "6kr/p1p3bp/bpBqNB2/3P1p1Q/4p3/2P5/PP4PP/R3K2R w KQ - 5 20",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "Qg5",
+   "Qg3+",
+   "hxg3",
+   "e3",
+   "Qxg7#"
+  ],
+  "beauty": 5,
+  "tags": [
+   "sessiz hamle",
+   "3 hamlede mat"
+  ],
+  "pieces": 22
+ },
+ {
+  "fen": "6k1/7p/6p1/2p1p1b1/pnP4p/3R4/1P3r2/3K4 b - - 5 46",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Siyah oynar, 2 hamlede mat",
+  "solution": [
+   "Nxd3",
+   "b3",
+   "Rd2#"
+  ],
+  "beauty": 4,
+  "tags": [
+   "2 hamlede mat"
+  ],
+  "pieces": 12
+ },
+ {
+  "fen": "8/P1RP4/4pk2/7p/1r4pP/3K4/8/8 w - - 0 54",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Beyaz oynar, 3 hamlede mat",
+  "solution": [
+   "d8=Q+",
+   "Ke5",
+   "Qg5+",
+   "Kd6",
+   "Qc5#"
+  ],
+  "beauty": 4,
+  "tags": [
+   "terfi",
+   "3 hamlede mat"
+  ],
+  "pieces": 8
+ },
+ {
+  "fen": "2r4k/1p3r2/4BpQ1/p3B3/P5pP/4P1P1/5P2/3R2K1 w - - 2 31",
+  "kind": "mate",
+  "mateIn": 2,
+  "prompt": "Beyaz oynar, 2 hamlede mat",
+  "solution": [
+   "Bxf7",
+   "Rg8",
+   "Qxg8#"
+  ],
+  "beauty": 4,
+  "tags": [
+   "2 hamlede mat"
+  ],
+  "pieces": 15
+ },
+ {
+  "fen": "7k/5pp1/8/3p4/2b2qpP/8/1r3P2/5RK1 b - - 0 47",
+  "kind": "mate",
+  "mateIn": 3,
+  "prompt": "Siyah oynar, 3 hamlede mat",
+  "solution": [
+   "Bxf1",
+   "f3",
+   "Qg3+",
+   "Kxf1",
+   "Qf2#"
+  ],
+  "beauty": 4,
+  "tags": [
+   "3 hamlede mat"
+  ],
+  "pieces": 10
+ },
+ {
+  "fen": "5k2/3P2pp/r7/P4p2/3N4/5BB1/6PP/3nR2K w - - 1 39",
+  "kind": "mate",
+  "mateIn": 4,
+  "prompt": "Beyaz oynar, 4 hamlede mat",
+  "solution": [
+   "d8=Q+",
+   "Kf7",
+   "Qd7+",
+   "Kg6",
+   "Qxf5+",
+   "Kh6",
+   "Qh5#"
+  ],
+  "beauty": 4,
+  "tags": [
+   "terfi",
+   "4 hamlede mat"
+  ],
+  "pieces": 13
+ }
+]

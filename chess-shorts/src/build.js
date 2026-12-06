@@ -1,0 +1,233 @@
+// Compiles a video script (scripts/*.json) into a frame-accurate timeline:
+// validates every move with chess.js, evaluates positions with Stockfish,
+// and derives scene timing from voice-over files (or a reading-speed estimate).
+const fs = require('fs');
+const path = require('path');
+const { execFileSync } = require('child_process');
+const { Chess } = require('chess.js');
+const { Engine } = require('./engine');
+const { toTurkishSan } = require('./notation');
+
+const ROOT = path.join(__dirname, '..');
+const CACHE_FILE = path.join(ROOT, '.cache', 'evals.json');
+
+const TIMING = {
+  charsPerSecond: 15.5, // energetic Turkish narrator pace
+  minScene: 1.8,
+  tailPad: 0.45, // silence after each line
+  firstMoveAt: 0.35,
+  moveGap: 0.62, // spacing of moves in multi-move scenes
+  fastGap: 0.5, // fast-forward scenes ("fast": true) that play a long finish
+  moveDuration: 0.34,
+  ctaMin: 4.2,
+  introPad: 0.6, // board intro animation before the first line
+};
+
+function audioDuration(file) {
+  const out = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]);
+  return parseFloat(out.toString().trim());
+}
+
+function findVoiceFile(voDir, index) {
+  const base = String(index + 1).padStart(2, '0');
+  for (const ext of ['wav', 'mp3', 'm4a', 'ogg']) {
+    const p = path.join(voDir, `${base}.${ext}`);
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function estimateSpeech(text) {
+  const clean = (text || '').replace(/\s+/g, ' ').trim();
+  const pauses = (clean.match(/[.!?…]/g) || []).length * 0.18 + (clean.match(/[,;:]/g) || []).length * 0.08;
+  return clean.length / TIMING.charsPerSecond + pauses;
+}
+
+function loadCache() {
+  try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return {}; }
+}
+
+function saveCache(cache) {
+  fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
+  fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 1));
+}
+
+function moveRecord(chess, san, sceneIndex) {
+  const fenBefore = chess.fen();
+  let mv;
+  try {
+    mv = chess.move(san);
+  } catch (e) {
+    throw new Error(`Sahne ${sceneIndex + 1}: geçersiz hamle "${san}" (pozisyon: ${fenBefore})`);
+  }
+  const rec = {
+    san: mv.san,
+    sanTr: toTurkishSan(mv.san),
+    color: mv.color,
+    piece: mv.piece,
+    from: mv.from,
+    to: mv.to,
+    captured: mv.captured || null,
+    promotion: mv.promotion || null,
+    flags: mv.flags,
+    fenBefore,
+    fen: chess.fen(),
+    check: chess.inCheck(),
+    mate: chess.isCheckmate(),
+    stalemate: chess.isStalemate(),
+    moveNumber: parseInt(fenBefore.split(' ')[5], 10),
+  };
+  if (mv.flags.includes('k') || mv.flags.includes('q')) {
+    const rank = mv.color === 'w' ? '1' : '8';
+    rec.rook = mv.flags.includes('k') ? { from: 'h' + rank, to: 'f' + rank } : { from: 'a' + rank, to: 'd' + rank };
+  }
+  if (mv.flags.includes('e')) rec.epSquare = mv.to[0] + mv.from[1];
+  return rec;
+}
+
+async function evaluateAll(fens, depth) {
+  const cache = loadCache();
+  const missing = [...new Set(fens)].filter((f) => !cache[`${depth}|${f}`]);
+  if (missing.length) {
+    const engine = new Engine();
+    for (const fen of missing) {
+      const c = new Chess(fen);
+      let ev;
+      if (c.isCheckmate()) ev = { cp: null, mate: 0, winner: c.turn() === 'w' ? 'b' : 'w' };
+      else if (c.isDraw() || c.isStalemate()) ev = { cp: 0, mate: null };
+      else ev = await engine.evaluate(fen, depth);
+      cache[`${depth}|${fen}`] = ev;
+      process.stdout.write('.');
+    }
+    engine.quit();
+    process.stdout.write('\n');
+    saveCache(cache);
+  }
+  return (fen) => cache[`${depth}|${fen}`];
+}
+
+function sceneDuration(scene, speech, moveCount) {
+  const moveSpan = moveCount ? TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : TIMING.moveGap) + TIMING.moveDuration + 0.5 : 0;
+  let d = Math.max(TIMING.minScene, speech + TIMING.tailPad, moveSpan);
+  if (scene.timer) d = Math.max(d, scene.timer + 1.2);
+  if (scene.cta) d = Math.max(d, TIMING.ctaMin);
+  if (scene.goto) d = Math.max(d, 2.2);
+  return d + (scene.pause || 0);
+}
+
+async function build(scriptPath, opts = {}) {
+  const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  const id = script.id || path.basename(scriptPath, '.json');
+  const voDir = path.join(ROOT, 'vo', id);
+  const chess = new Chess(script.fen);
+  const marks = {};
+  const steps = [];
+  let t = TIMING.introPad;
+  let line = []; // move list currently on the board
+  const chapters = []; // long videos: a scene with "chapter" + "fen" starts a new position
+  let chapter = null;
+
+  script.scenes.forEach((scene, i) => {
+    let transition = null;
+    if (scene.chapter) {
+      if (!scene.fen) throw new Error(`Sahne ${i + 1}: "chapter" sahnesinin "fen" alanı olmalı`);
+      chapter = { index: chapters.length, name: scene.chapter };
+      chapters.push(scene.chapter);
+    }
+    if (scene.chaptersDone) chapter = { index: chapters.length, name: null, done: true };
+    if (scene.fen) {
+      try {
+        chess.load(scene.fen);
+      } catch (e) {
+        throw new Error(`Sahne ${i + 1}: geçersiz FEN (${e.message})`);
+      }
+      line = [];
+      transition = 'chapter';
+    }
+    if (scene.goto) {
+      const m = marks[scene.goto];
+      if (!m) throw new Error(`Sahne ${i + 1}: "${scene.goto}" işareti bulunamadı`);
+      chess.load(m.fen);
+      line = m.line.slice();
+      transition = 'rewind';
+    }
+    const fenStart = chess.fen();
+    const sans = scene.moves || (scene.move ? [scene.move] : []);
+    const moves = sans.map((s) => moveRecord(chess, s, i));
+
+    const voFile = findVoiceFile(voDir, i);
+    const speech = voFile ? audioDuration(voFile) : estimateSpeech(scene.say);
+    const dur = sceneDuration(scene, speech, moves.length);
+    const gap = moves.length > 1
+      ? scene.fast ? TIMING.fastGap : Math.min(1.1, Math.max(TIMING.moveGap, (speech - 0.4) / moves.length))
+      : 0;
+
+    moves.forEach((m, k) => {
+      m.at = t + (scene.moveAt ?? TIMING.firstMoveAt) + (transition ? 0.9 : 0) + k * gap;
+      m.glyph = k === moves.length - 1 ? scene.glyph || null : null;
+      line = line.concat([{ san: m.sanTr, color: m.color, num: m.moveNumber, glyph: m.glyph }]);
+    });
+
+    const step = {
+      index: i,
+      t0: t,
+      t1: t + dur,
+      speechStart: t + 0.08,
+      speechEnd: t + 0.08 + speech,
+      voFile,
+      say: scene.say || '',
+      caption: scene.caption || (scene.say || '').toLocaleUpperCase('tr-TR'),
+      mood: scene.mood || 'neutral',
+      fenStart,
+      fenEnd: chess.fen(),
+      moves,
+      line,
+      arrows: scene.arrows || [],
+      highlights: scene.highlights || [],
+      banner: scene.banner || null,
+      fx: scene.fx || [],
+      zoom: scene.zoom || null,
+      timer: scene.timer || 0,
+      cta: !!scene.cta,
+      fast: !!scene.fast,
+      transition,
+      chapter: chapter && !chapter.done ? chapter : chapter && { index: chapter.index, name: null },
+    };
+    steps.push(step);
+    if (scene.mark) marks[scene.mark] = { fen: chess.fen(), line: line.slice() };
+    t += dur;
+  });
+
+  const fens = [script.fen, ...steps.flatMap((s) => [s.fenStart, ...s.moves.map((m) => m.fen)])];
+  console.log(`Stockfish ile ${new Set(fens).size} pozisyon değerlendiriliyor`);
+  const evalOf = await evaluateAll(fens, opts.depth || 20);
+  steps.forEach((s) => {
+    s.evalStart = evalOf(s.fenStart);
+    s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
+  });
+
+  const layout = script.layout === 'landscape' ? 'landscape' : 'portrait';
+  return {
+    id,
+    chapters,
+    meta: {
+      title: script.title,
+      subtitle: script.subtitle || '',
+      orientation: script.orientation || 'white',
+      theme: script.theme || 'walnut',
+      pieceSet: script.pieceSet || 'cburnett',
+      channel: { ...(script.channel || {}), ...(opts.channel || {}) },
+      // channel logo watermark in a corner of every frame; "watermark": false turns it off
+      watermark: script.watermark !== false,
+      fps: opts.fps || 30,
+      layout,
+      width: layout === 'landscape' ? 1920 : 1080,
+      height: layout === 'landscape' ? 1080 : 1920,
+      startFen: script.fen,
+    },
+    duration: t + 0.3,
+    steps,
+  };
+}
+
+module.exports = { build, TIMING };

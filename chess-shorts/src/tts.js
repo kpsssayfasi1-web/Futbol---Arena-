@@ -1,0 +1,105 @@
+// Turns narration lines into TTS-ready prompts: mood -> ElevenLabs v4 audio
+// tag, chess squares -> Turkish spoken form ("c8" -> "ce sekiz").
+const LETTERS = { a: 'a', b: 'be', c: 'ce', d: 'de', e: 'e', f: 'fe', g: 'ge', h: 'he' };
+const DIGITS = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz'];
+
+// Calm narrator (default): warm and steady; mood only tints the delivery.
+const CALM_TAG = {
+  neutral: '[calmly]',
+  smile: '[warmly]',
+  excited: '[warmly]',
+  shock: '[curious]',
+  think: '[curious] [softly]',
+  smug: '[warmly]',
+  worried: '[softly]',
+  sad: '[softly]',
+};
+
+// Energetic style (the old one), kept for scripts that ask for it.
+const MOOD_TAG = {
+  neutral: '',
+  smile: '[warmly]',
+  excited: '[excited]',
+  shock: '[surprised] [dramatically]',
+  think: '[curious]',
+  smug: '[mischievously]',
+  worried: '[nervous]',
+  sad: '[disappointed]',
+};
+
+function speakSquares(text) {
+  return text
+    // a lone file letter: "h dosyası" -> "he dosyası", "b piyonuyla" -> "be piyonuyla"
+    .replace(/\b([a-h])(?= (dosya|piyon))/g, (_, f) => LETTERS[f])
+    .replace(/\b([a-h])([1-8])(?=$|[\s,.!?'’…:;])/g, (_, f, r) => `${LETTERS[f]} ${DIGITS[+r]}`)
+    // join suffixes: "dört'e" -> "dörde" (t softens to d before a vowel), "iki'yi" -> "ikiyi"
+    .replace(/dört['’]([aeıioöuü])/g, 'dörd$1')
+    .replace(/(bir|iki|üç|dört|beş|altı|yedi|sekiz)['’]/g, '$1');
+}
+
+// Calm delivery: no shouting (! -> .), no ALL-CAPS emphasis.
+function calmText(text) {
+  return text
+    .replace(/!+/g, '.')
+    .replace(/\b([A-ZÇĞİÖŞÜ]{2,})\b/g, (w) => w[0] + w.slice(1).toLocaleLowerCase('tr-TR'));
+}
+
+// Styles:
+//   plain (default): no emotion tags at all, an even, neutral narrator voice
+//   calm: soft tags ([warmly], [softly], ...) that only tint the delivery
+//   energetic: the old excited style
+const STYLES = ['plain', 'calm', 'energetic'];
+
+function ttsPrompt(scene, style = 'plain') {
+  if (scene.tts) return scene.tts; // hand-written override wins
+  const text = speakSquares(scene.say || '');
+  if (style === 'energetic') {
+    const tag = MOOD_TAG[scene.mood || 'neutral'];
+    return `${tag ? tag + ' ' : ''}${text}`.trim();
+  }
+  if (style === 'calm') {
+    const tag = CALM_TAG[scene.mood || 'neutral'];
+    return `${tag ? tag + ' ' : ''}${calmText(text)}`.trim();
+  }
+  return calmText(text).trim();
+}
+
+// ElevenLabs settings for the channel narrator (see FORMATLAR.md).
+const VOICE_ID = 'vwmWyMlmlJtiiXeCVRKn';
+const MODEL_ID = 'eleven_v4';
+
+// Writes vo/<id>/NN.mp3 for every scene that has no voice file yet: one take per scene.
+// Uses curl so the HTTPS proxy and its injected key are honoured.
+function generate(script, root) {
+  const fs = require('fs');
+  const path = require('path');
+  const { execFileSync } = require('child_process');
+  const id = script.id;
+  const dir = path.join(root, 'vo', id);
+  fs.mkdirSync(dir, { recursive: true });
+  script.scenes.forEach((scene, i) => {
+    const file = path.join(dir, `${String(i + 1).padStart(2, '0')}.mp3`);
+    if (fs.existsSync(file) && fs.statSync(file).size > 0) return;
+    const body = JSON.stringify({ text: ttsPrompt(scene, script.style), model_id: MODEL_ID });
+    const code = execFileSync('curl', ['-s', '-o', file, '-w', '%{http_code}', '-X', 'POST',
+      `https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}?output_format=mp3_44100_128`,
+      '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY || 'proxy'}`, '-H', 'Content-Type: application/json',
+      '--data-binary', '@-'], { input: body }).toString();
+    if (code !== '200') {
+      const msg = fs.readFileSync(file, 'utf8').slice(0, 300);
+      fs.unlinkSync(file);
+      throw new Error(`Sahne ${i + 1}: ElevenLabs ${code} döndü: ${msg}`);
+    }
+    console.log(`${path.relative(root, file)} hazır`);
+  });
+}
+
+module.exports = { ttsPrompt, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, STYLES, VOICE_ID, MODEL_ID };
+
+// Usage: node src/tts.js scripts/<id>.json [--generate]
+if (require.main === module) {
+  const path = require('path');
+  const script = require(path.resolve(process.argv[2]));
+  if (process.argv.includes('--generate')) generate(script, path.join(__dirname, '..'));
+  else script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s, script.style)}`));
+}

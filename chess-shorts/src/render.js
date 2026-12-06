@@ -1,0 +1,214 @@
+#!/usr/bin/env node
+// Usage: node src/render.js scripts/saavedra.json [--stills 2,10,20] [--cover] [--workers 4]
+//        [--music synth|none|path.mp3] [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+const { chromium } = require('playwright');
+const { build } = require('./build');
+const { mix, writeWav, mouthEnvelope } = require('./audio');
+const { writeVoiceoverSheet } = require('./voiceover');
+const { writePublishSheet } = require('./publish');
+
+const ROOT = path.join(__dirname, '..');
+const MOVE_DUR = 0.34;
+const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good', '?!': 'dubious', '?': 'blunder', '??': 'blunder' };
+
+function parseArgs(argv) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a.startsWith('--')) {
+      const key = a.slice(2);
+      const next = argv[i + 1];
+      if (next === undefined || next.startsWith('--')) args[key] = true;
+      else { args[key] = next; i++; }
+    } else args._.push(a);
+  }
+  return args;
+}
+
+function run(cmd, cmdArgs) {
+  return new Promise((resolve, reject) => {
+    const p = spawn(cmd, cmdArgs, { stdio: ['ignore', 'ignore', 'pipe'] });
+    let err = '';
+    p.stderr.on('data', (d) => { err += d; });
+    p.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`${cmd} hata verdi (${code}): ${err.slice(-800)}`))));
+  });
+}
+
+// Pieces are passed as data URLs: file:// images would taint the canvas.
+function pieceDataUrls(set) {
+  const dir = path.join(ROOT, 'assets', 'pieces', set);
+  if (!fs.existsSync(dir)) throw new Error(`Taş seti bulunamadı: ${set}`);
+  const out = {};
+  fs.readdirSync(dir).filter((f) => f.endsWith('.svg')).forEach((f) => {
+    out[path.basename(f, '.svg')] = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(dir, f)).toString('base64');
+  });
+  return out;
+}
+
+// Channel logo silhouette (white, transparent background), drawn in a corner of each frame.
+function watermarkDataUrl() {
+  const file = path.join(ROOT, 'assets', 'brand', 'watermark.png');
+  return fs.existsSync(file) ? 'data:image/png;base64,' + fs.readFileSync(file).toString('base64') : null;
+}
+
+async function openRenderer(browser, timeline) {
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));
+  await page.goto('file://' + path.join(ROOT, 'renderer', 'index.html'));
+  const pieceData = pieceDataUrls(timeline.meta.pieceSet);
+  const watermark = timeline.meta.watermark ? watermarkDataUrl() : null;
+  await page.evaluate(([tl, pd, wm]) => window.CS.init(tl, { pieceData: pd, watermark: wm }), [timeline, pieceData, watermark]);
+  return page;
+}
+
+async function renderSegment(browser, timeline, from, to, fps, outFile, onFrame) {
+  const page = await openRenderer(browser, timeline);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-',
+    '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', String(fps), outFile], { stdio: ['pipe', 'ignore', 'inherit'] });
+  const done = new Promise((resolve, reject) => ff.on('close', (c) => (c === 0 ? resolve() : reject(new Error('ffmpeg segment hatası')))));
+  for (let f = from; f < to; f++) {
+    const data = await page.evaluate((t) => {
+      window.CS.renderFrame(t);
+      return document.getElementById('c').toDataURL('image/jpeg', 0.95).split(',')[1];
+    }, f / fps);
+    if (!ff.stdin.write(Buffer.from(data, 'base64'))) await new Promise((r) => ff.stdin.once('drain', r));
+    onFrame();
+  }
+  ff.stdin.end();
+  await done;
+  await page.close();
+}
+
+async function renderStills(browser, timeline, times, dir) {
+  const page = await openRenderer(browser, timeline);
+  for (const t of times) {
+    const data = await page.evaluate((tt) => {
+      window.CS.renderFrame(tt);
+      return document.getElementById('c').toDataURL('image/png').split(',')[1];
+    }, t);
+    const file = path.join(dir, `still_${t.toFixed(2)}.png`);
+    fs.writeFileSync(file, Buffer.from(data, 'base64'));
+    console.log('  ' + file);
+  }
+}
+
+// Resolves the script's "cover" block against the timeline (position, last move).
+function coverSpec(script, timeline) {
+  const c = script.cover;
+  if (!c) return null;
+  const step = timeline.steps[(c.scene || 1) - 1];
+  if (!step) throw new Error(`Kapak: ${c.scene}. sahne yok`);
+  const last = step.moves[step.moves.length - 1];
+  const glyphBg = { '!!': '#1baca6', '!': '#5c8bb0', '★': '#81b64c', '!?': '#7aa6d6', '?!': '#f0b630', '?': '#ff9a3c', '??': '#fa412d' };
+  return {
+    ...c,
+    fen: c.fen || step.fenEnd,
+    lastMove: c.lastMove ?? (last ? [last.from, last.to] : []),
+    lastColor: last && last.glyph ? glyphBg[last.glyph] : undefined,
+    badge: c.badge ?? (last && last.glyph ? [last.to, last.glyph] : null),
+  };
+}
+
+async function renderCover(browser, timeline, spec) {
+  const page = await openRenderer(browser, timeline);
+  const data = await page.evaluate(([c, meta]) => {
+    window.CS.renderCover(c, meta);
+    return document.getElementById('c').toDataURL('image/jpeg', 0.94).split(',')[1];
+  }, [spec, timeline.meta]);
+  await page.close();
+  fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
+  const file = path.join(ROOT, 'output', `${timeline.id}_kapak.jpg`);
+  if (timeline.meta.layout === 'landscape') {
+    // YouTube thumbnails: 1280x720, under 2 MB.
+    const raw = path.join(ROOT, 'build', timeline.id, 'kapak_full.jpg');
+    fs.writeFileSync(raw, Buffer.from(data, 'base64'));
+    await run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', file]);
+  } else {
+    fs.writeFileSync(file, Buffer.from(data, 'base64'));
+  }
+  console.log('Kapak hazır: ' + file);
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const scriptPath = args._[0];
+  if (!scriptPath) {
+    console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya]');
+    process.exit(1);
+  }
+  const fps = parseInt(args.fps || '60', 10);
+  const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  const channel = {};
+  if (args.name) channel.name = args.name;
+  if (args.handle) channel.handle = args.handle;
+
+  const timeline = await build(path.resolve(scriptPath), { fps, channel, depth: parseInt(args.depth || '20', 10) });
+  const outDir = path.join(ROOT, 'build', timeline.id);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: MOVE_DUR, music: args.music || 'synth' });
+  if (audio.voice) timeline.envelope = mouthEnvelope(audio.voice, fps);
+  const wavFile = path.join(outDir, 'audio.wav');
+  writeWav(wavFile, audio.samples);
+
+  fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify(timeline, null, 1));
+  fs.writeFileSync(path.join(outDir, 'timeline.js'), 'window.TIMELINE = ' + JSON.stringify(timeline) + ';');
+  fs.mkdirSync(path.join(ROOT, 'seslendirme'), { recursive: true });
+  writeVoiceoverSheet(timeline, path.join(ROOT, 'seslendirme', `${timeline.id}.md`), script);
+  if (script.youtube) writePublishSheet(script, timeline, path.join(ROOT, 'yayin', `${timeline.id}.md`));
+  console.log(`Zaman çizelgesi: ${timeline.steps.length} sahne, ${timeline.duration.toFixed(1)} sn${audio.voice ? ' (seslendirme bulundu)' : ' (seslendirme yok, tahmini süreler)'}`);
+
+  const browser = await chromium.launch();
+  try {
+    const cover = coverSpec(script, timeline);
+    if (cover && !args['no-cover']) await renderCover(browser, timeline, cover);
+    if (args.cover) return;
+    if (args.stills) {
+      const times = String(args.stills).split(',').map(Number);
+      await renderStills(browser, timeline, times, outDir);
+      return;
+    }
+    const totalFrames = Math.ceil(timeline.duration * fps);
+    const workers = Math.max(1, parseInt(args.workers || '4', 10));
+    const per = Math.ceil(totalFrames / workers);
+    let doneFrames = 0;
+    const started = Date.now();
+    const tick = () => {
+      doneFrames++;
+      if (doneFrames % 60 === 0 || doneFrames === totalFrames) {
+        const el = (Date.now() - started) / 1000;
+        process.stdout.write(`\r  kare ${doneFrames}/${totalFrames}  (${(doneFrames / el).toFixed(1)} kare/sn)`);
+      }
+    };
+    const segs = [];
+    const jobs = [];
+    for (let w = 0; w < workers; w++) {
+      const from = w * per;
+      const to = Math.min(totalFrames, from + per);
+      if (from >= to) break;
+      const seg = path.join(outDir, `seg${w}.mp4`);
+      segs.push(seg);
+      jobs.push(renderSegment(browser, timeline, from, to, fps, seg, tick));
+    }
+    await Promise.all(jobs);
+    process.stdout.write('\n');
+    const list = path.join(outDir, 'segments.txt');
+    fs.writeFileSync(list, segs.map((s) => `file '${s}'`).join('\n'));
+    fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
+    const outFile = path.join(ROOT, 'output', `${timeline.id}.mp4`);
+    await run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-i', wavFile,
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', timeline.duration.toFixed(3), '-movflags', '+faststart', outFile]);
+    segs.forEach((s) => fs.unlinkSync(s));
+    console.log('Video hazır: ' + outFile);
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((e) => {
+  console.error(e.message || e);
+  process.exit(1);
+});

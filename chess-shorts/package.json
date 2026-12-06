@@ -1,0 +1,15 @@
+{
+  "name": "chess-shorts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YouTube Shorts satranç videosu üretici: senaryo JSON -> 1080x1920 MP4",
+  "scripts": {
+    "render": "node src/render.js",
+    "stills": "node src/render.js --stills",
+    "tts": "node src/tts.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "chess.js": "1.0.0"
+  }
+}
