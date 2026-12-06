@@ -90,6 +90,8 @@ function writePublishSheet(script, timeline, file) {
     '',
   ];
   if (yt.pinnedComment) lines.push('## Sabitlenecek yorum', '', '```', yt.pinnedComment, '```', '');
+  // Shorts only: the week's long video, to add in YouTube's "İlgili video" field (see YAYIN-PLANI.md)
+  if (yt.relatedVideo) lines.push('## İlgili video', '', `Yüklerken **İlgili video** alanına ekle: ${yt.relatedVideo}`, '');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, lines.join('\n'));
 }

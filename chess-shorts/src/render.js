@@ -12,6 +12,7 @@ const { writePublishSheet } = require('./publish');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
+const SHORTS_MAX = 65; // seconds; target 55–60 (YAYIN-PLANI.md)
 const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good', '?!': 'dubious', '?': 'blunder', '??': 'blunder' };
 
 function parseArgs(argv) {
@@ -165,6 +166,9 @@ async function main() {
   writeVoiceoverSheet(timeline, path.join(ROOT, 'seslendirme', `${timeline.id}.md`), script);
   if (script.youtube) writePublishSheet(script, timeline, path.join(ROOT, 'yayin', `${timeline.id}.md`));
   console.log(`Zaman çizelgesi: ${timeline.steps.length} sahne, ${timeline.duration.toFixed(1)} sn${audio.voice ? ' (seslendirme bulundu)' : ' (seslendirme yok, tahmini süreler)'}`);
+  if (timeline.meta.layout !== 'landscape' && timeline.duration > SHORTS_MAX) {
+    console.warn(`UYARI: Shorts ${timeline.duration.toFixed(0)} sn; hedef 55–60 sn, en fazla ${SHORTS_MAX} sn (YAYIN-PLANI.md).`);
+  }
 
   const browser = await chromium.launch();
   try {

@@ -7,9 +7,11 @@ klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı 
 
 Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
 
-1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları) ve `chess-shorts/GECMIS.md` dosyalarını oku.
+1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
+   `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. Ağırlık içerikte: izleyiciye soru sormayan, "DÜŞÜN" sayacı vermeyen
-   ders formatları. Son 3 videonun formatını ve işlenmiş konuları tekrar etme.
+   ders formatları. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
+   haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
    `GECMIS.md`'ye satır ekle, `npm test` çalıştır, commit edip `main`'e gönder.
@@ -19,6 +21,7 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap.
+- Shorts 55–60 sn (en fazla 65); uzun video yatay ders. Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - Anlatım eğitici, adım adım ve sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.

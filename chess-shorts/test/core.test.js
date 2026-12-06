@@ -116,3 +116,17 @@ test('minimal style never whispers, never gets excited, uses at most one tag', (
     assert.ok((tag.match(/\[/g) || []).length <= 1, tag);
   });
 });
+
+test('upload sheet names the related long video for Shorts', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { writePublishSheet } = require('../src/publish');
+  const yt = { titles: ['a', 'b', 'c'], description: 'd', hashtags: ['#chesslab'], tags: ['chess lab'], relatedVideo: '7 temel mat deseni' };
+  const tl = { duration: 58, meta: { channel: {} } };
+  const file = path.join(os.tmpdir(), `chesslab-sheet-${process.pid}.md`);
+  writePublishSheet({ id: 'x', youtube: yt }, tl, file);
+  const out = fs.readFileSync(file, 'utf8');
+  fs.unlinkSync(file);
+  assert.match(out, /## İlgili video[\s\S]*7 temel mat deseni/);
+});

@@ -8,7 +8,7 @@ YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
 Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
 
-1. `chess-shorts/GECMIS.md` dosyasını okur.
+1. `chess-shorts/GECMIS.md` ve `chess-shorts/YAYIN-PLANI.md` dosyalarını okur.
 2. Aşağıdaki seçim kurallarına göre havuzdan bir format ve bir konu seçer.
 3. Seçtiği formatı ve konuyu tek cümleyle söyler, onay beklemeden üretime başlar.
 4. Video bitince teslim eder (ev kuralı 8), `GECMIS.md`'ye bir satır ekler, commit edip `main`'e gönderir.
@@ -26,29 +26,33 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 * **3 (Bulmaca)** ve **6 (Uzun Ders, yatay)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
+* **Hafta konusu** (`YAYIN-PLANI.md`): her toplu Shorts üretiminde en az 2 video o haftanın konusundan seçilir;
+  bu Shorts'ların `youtube.relatedVideo` alanına o haftanın uzun videosu yazılır.
+* Toplu üretimde aynı gün çıkacak Shorts'lar farklı formatlardan olur.
 * Serilerde ders numarası sırayla artar: "Mat desenleri · Ders 3", "Taktik motifleri · Ders 1"…
 
 ## Format havuzu
 
 | # | Format | Ne anlatır | Süre | Otomatik seçim | Örnek senaryo |
 |---|--------|-----------|------|----------------|---------------|
-| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 60–90 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
-| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini öğretir (seri) | 60–90 sn | Evet | `bogulmus-mat`, `epolet-mati` |
+| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 55–60 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
+| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini öğretir (seri) | 55–60 sn | Evet | `bogulmus-mat`, `epolet-mati` |
 | 3 | **Bulmaca: Sen Bul** | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
-| 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 60–90 sn | Evet | `englund` |
-| 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 60–110 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
+| 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 55–60 sn | Evet | `englund` |
+| 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 55–60 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
 | 6 | **Uzun Ders (yatay)** | Bölümlere ayrılmış 5–8 dk ders | 5–8 dk | Hayır (Shorts değil) | `yedi-mat-deseni` |
-| 7 | **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma… (seri) | 60–90 sn | Evet | — |
-| 8 | **Oyunsonu Tekniği** | Vezir ya da kale ile mat, Lucena, opozisyon | 60–90 sn | Evet | — |
-| 9 | **Taşın Gücü** | Bir taşın en iyi işi | 60–90 sn | Evet | — |
-| 10 | **Hamle Hamle Bir Oyun** | Stockfish'in özgün oyunu, 2–3 kritik an | 60–90 sn | Evet | — |
-| 11 | **Plan Dersi** | Orta oyunda tek bir plan | 60–90 sn | Evet | — |
-| 12 | **Savunma Dersi** | Mat tehdidine karşı tek kurtaran hamle | 60–90 sn | Evet | — |
-| 13 | **Kural ve İstisna** | Bilinen bir kural ve bozulduğu pozisyon | 60–90 sn | Evet | — |
-| 14 | **Zayıf Kare** | f7, h7, arka yatay… | 60–90 sn | Evet | — |
-| 15 | **Açılış Fikri** | Bir açılışın ana fikri ve planı | 60–90 sn | Evet | — |
-| 16 | **Tek Hata** | Doğal görünen hamlenin neden kaybettiği | 60–90 sn | Evet | — |
+| 7 | **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma… (seri) | 55–60 sn | Evet | — |
+| 8 | **Oyunsonu Tekniği** | Vezir ya da kale ile mat, Lucena, opozisyon | 55–60 sn | Evet | — |
+| 9 | **Taşın Gücü** | Bir taşın en iyi işi | 55–60 sn | Evet | — |
+| 10 | **Hamle Hamle Bir Oyun** | Stockfish'in özgün oyunu, 2–3 kritik an | 55–60 sn | Evet | — |
+| 11 | **Plan Dersi** | Orta oyunda tek bir plan | 55–60 sn | Evet | — |
+| 12 | **Savunma Dersi** | Mat tehdidine karşı tek kurtaran hamle | 55–60 sn | Evet | — |
+| 13 | **Kural ve İstisna** | Bilinen bir kural ve bozulduğu pozisyon | 55–60 sn | Evet | — |
+| 14 | **Zayıf Kare** | f7, h7, arka yatay… | 55–60 sn | Evet | — |
+| 15 | **Açılış Fikri** | Bir açılışın ana fikri ve planı | 55–60 sn | Evet | — |
+| 16 | **Tek Hata** | Doğal görünen hamlenin neden kaybettiği | 55–60 sn | Evet | — |
 
+Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
 Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir ("Yeni dersler için abone ol.").
 Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
 Her formatın akışı ve kuralları aşağıda.
