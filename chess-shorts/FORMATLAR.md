@@ -29,7 +29,9 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 * **Hafta konusu** (`YAYIN-PLANI.md`): her toplu Shorts üretiminde en az 2 video o haftanın konusundan seçilir;
   bu Shorts'ların `youtube.relatedVideo` alanına o haftanın uzun videosu yazılır.
 * Toplu üretimde aynı gün çıkacak Shorts'lar farklı formatlardan olur.
-* Serilerde ders numarası sırayla artar: "Mat desenleri · Ders 3", "Taktik motifleri · Ders 1"…
+* **Ders numarası yok (2026-12-06'dan beri):** başlıkta, alt başlıkta, kapakta, YouTube başlıklarında ve anlatımda
+  "Ders 1", "Ders 2", "birinci ders" gibi numaralar kullanılmaz. Videonun üstünde yalnızca başlık (`title`), altında
+  formatın havuzdaki adı (`subtitle`, ör. "Taktik Motif Dersi") durur; kapak çipi (`cover.chip`) de format adıdır.
 
 ## Format havuzu
 
@@ -76,7 +78,7 @@ Her formatın akışı ve kuralları aşağıda.
 
 ### 2. Mat Deseni Dersi
 
-Adı konmuş bir deseni öğretir ("Mat desenleri · Ders N" serisi).
+Adı konmuş bir deseni öğretir.
 
 * Akış:
   1. deseni tanıt
@@ -84,7 +86,6 @@ Adı konmuş bir deseni öğretir ("Mat desenleri · Ders N" serisi).
   3. örnek pozisyonda uygula
   4. gerekirse `goto` ile yan varyant
 * Sayaç yok.
-* Serideki yerini başlıkta ver: "Mat desenleri · Ders 2".
 
 > Chess Lab için shorts videosu yapalım. Format: Mat Deseni Dersi. Konu: koridor matı. chess-shorts/FORMATLAR.md'deki kurallara uy.
 
@@ -166,7 +167,6 @@ Bir taktik motifini öğretir: çatal, şiş, açarak şah, saptırma, aşırı 
   2. özgün pozisyon
   3. motifin hamlesi (`!`/`!!` rozeti)
   4. kazanç: MAT ya da malzeme
-* Seri adı başlıkta: "Taktik motifleri · Ders N".
 * Sayaç yok, izleyiciye soru yok.
 
 > Chess Lab için shorts videosu yapalım. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
@@ -329,7 +329,7 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 5. **Marka yazımı (2026-12-06'dan beri):** logoda, banner'da, filigranda ve ekrandaki her marka yazısında
    (maskot etiketi, kapanış sahnesi) kanal adı birleşik yazılır: **CHESSLAB**. "CHESS LAB" (ayrık) artık kullanılmaz.
    Logo: `branding/chess-lab-logo-final.png` (eski ayrık hâli `chess-lab-logo-ayrik.png`, yalnızca arşiv).
-6. **Başlık altı yazı:** `subtitle` videoda her zaman BÜYÜK HARFLE çıkar ("SATRANÇ DERSİ · ZORLAYICI HAMLELER"); senaryoda normal yazılabilir.
+6. **Başlık altı yazı:** `subtitle` formatın havuzdaki adıdır ("Taktik Motif Dersi", "Zayıf Kare"…) ve videoda BÜYÜK HARFLE çıkar ("TAKTİK MOTİF DERSİ"). Ders numarası yazılmaz.
 7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık

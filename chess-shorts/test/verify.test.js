@@ -5,7 +5,7 @@ const { verifyScript } = require('../src/verify');
 
 // Back-rank position: White Rd1, Kg1; Black Kg8 with pawns f7 g7 h7. Rd8 is mate.
 const FEN = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
-const base = (scenes, extra = {}) => ({ id: 't', fen: FEN, scenes, ...extra });
+const base = (scenes, extra = {}) => ({ id: 't', fen: FEN, subtitle: 'Mat Deseni Dersi', scenes, ...extra });
 const check = (script) => verifyScript(script, { engine: false });
 
 test('an illegal move is an error', async () => {
@@ -66,6 +66,22 @@ test('engine: the fastest mate passes', { skip: !hasStockfish }, async () => {
 test('square names in capitalised text (title, subtitle, cover) are errors', async () => {
   const res = await check(base([{ say: 'x' }], { title: 'ZAYIF KARE: g7', cover: { lines: ['h3 DEĞİL,', '*g3!*'] } }));
   assert.strictEqual(res.errors.filter((e) => /kare adı/.test(e)).length, 3);
-  const ok = await check(base([{ say: 'x' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik motifleri · Ders 1' }));
+  const ok = await check(base([{ say: 'x' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik Motif Dersi' }));
+  assert.deepStrictEqual(ok.errors, []);
+});
+
+test('lesson numbers are errors anywhere; the subtitle must be the format name', async () => {
+  const res = await check(base([{ say: 'Taktik motifleri, birinci ders: çatal.' }], {
+    subtitle: 'Taktik motifleri · Ders 1',
+    cover: { chip: 'Taktik motifleri · Ders 1', lines: ['ÇATAL'] },
+    youtube: { titles: ['Atın çatalı | Ders 1'] },
+  }));
+  const msg = res.errors.join('\n');
+  assert.match(msg, /alt başlık ders numarası/);
+  assert.match(msg, /kapak çipi ders numarası/);
+  assert.match(msg, /YouTube başlığı ders numarası/);
+  assert.match(msg, /Sahne 1 anlatımı ders numarası/);
+  assert.match(msg, /alt başlık formatın adı olmalı/);
+  const ok = await check(base([{ say: 'Çatal: bir taş, iki hedef.' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik Motif Dersi', cover: { chip: 'Taktik Motif Dersi', lines: ['ÇATAL'] } }));
   assert.deepStrictEqual(ok.errors, []);
 });

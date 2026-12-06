@@ -31,7 +31,9 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
-- Ekranda başlığın altındaki yazı büyük harfle çıkar; sol üstte logo ve altında küçük, saydam "CHESSLAB" yazısı.
+- Ekranda üstte yalnızca başlık, altında formatın adı (`subtitle`, ör. "Taktik Motif Dersi") büyük harfle çıkar;
+  kapak çipi de format adıdır. "Ders 1", "Ders 2" gibi numaralar hiçbir yerde (başlık, kapak, YouTube başlığı,
+  anlatım) kullanılmaz. Sol üstte logo ve altında küçük, saydam "CHESSLAB" yazısı.
 - Kanal adı ekranda, logoda, banner'da ve filigranda her zaman birleşik yazılır: **CHESSLAB** ("CHESS LAB" değil).
 
 ## Kurulum (her yeni oturumda bir kez)

@@ -32,6 +32,10 @@ const { toTurkishSan } = require('./notation');
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
 const SQ = /^[a-h][1-8]$/;
+// the format pool (FORMATLAR.md); a video's subtitle is one of these names
+const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler',
+  'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
+  'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata'];
 const PIECE_WORDS = [
   ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
 ];
@@ -145,6 +149,19 @@ function staticChecks(script, scenes, out) {
 
     if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions)) warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
   });
+  // since 2026-12-06: no lesson numbers ("Ders 2", "birinci ders") anywhere; the subtitle is the format's name
+  const numbered = /\bders\s*\d+|\b(birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci|sekizinci|dokuzuncu|onuncu)\s+ders\b/i;
+  const yt0 = script.youtube || {};
+  [['başlık', script.title], ['alt başlık', script.subtitle], ['kapak çipi', script.cover && script.cover.chip],
+    ...((script.cover && script.cover.lines) || []).map((l) => ['kapak yazısı', l]),
+    ...(yt0.titles || []).map((t) => ['YouTube başlığı', t]),
+    ...script.scenes.map((s, k) => [`Sahne ${k + 1} anlatımı`, s.say]),
+  ].forEach(([where, text]) => {
+    if (text && numbered.test(text)) out.errors.push(`${where} ders numarası içeriyor: "${text.match(numbered)[0]}" (numara kullanılmaz)`);
+  });
+  if (!FORMAT_NAMES.includes(script.subtitle)) out.errors.push(`alt başlık formatın adı olmalı (${FORMAT_NAMES.join(', ')}); şu an: "${script.subtitle}"`);
+  if (script.cover && script.cover.chip && script.cover.chip !== script.subtitle) out.errors.push(`kapak çipi format adı olmalı ("${script.subtitle}"); şu an: "${script.cover.chip}"`);
+
   // title, subtitle and cover lines are shown in capitals: "g3" would read "G3", wrong notation
   const upper = [['title', script.title], ['subtitle', script.subtitle], ...((script.cover && script.cover.lines) || []).map((l) => ['kapak yazısı', l])];
   upper.forEach(([where, text]) => {
@@ -260,7 +277,7 @@ function writeReport(script, res, depth) {
   fs.writeFileSync(path.join(dir, `${script.id}.md`), lines.join('\n'));
 }
 
-module.exports = { verifyScript, writeReport, replay };
+module.exports = { verifyScript, writeReport, replay, FORMAT_NAMES };
 
 if (require.main === module) {
   (async () => {
