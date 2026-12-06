@@ -179,6 +179,8 @@
   };
   CS.drawBanner = function (ctx, banner, age, dur) {
     if (!banner || age < 0) return;
+    const style = banner.style || 'plate';
+    if (style !== 'plate' && BANNER_STYLES[style]) return BANNER_STYLES[style](ctx, banner, age, dur);
     const inP = CS.ease.outCubic(CS.prog(age, 0, 0.45));
     const out = CS.prog(age, dur - 0.3, 0.3);
     const [light, color, deep] = PLATE_COLORS[banner.color] || PLATE_COLORS.gold;
@@ -274,6 +276,498 @@
       ctx.restore();
     }
     ctx.restore();
+  };
+
+  // ---------- alternative result styles (preview: render.js --banner-style serit|madalyon|parlak) ----------
+  const SILVER = ['#ffffff', '#eef1f8', '#9aa3b8'];
+  function bannerParts(banner) {
+    const text = String(banner.text).replace(/!+$/, '').trim();
+    const label = banner.label ?? (/^MAT$/i.test(text) ? 'ŞAH' : null);
+    const colors = PLATE_COLORS[banner.color] || PLATE_COLORS.gold;
+    return { text, label, colors };
+  }
+  // metallic fill: light top, colour, a thin dark seam just below the middle, colour again
+  function metal(ctx, y0, y1, [light, color, deep]) {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, light);
+    g.addColorStop(0.46, color);
+    g.addColorStop(0.54, deep);
+    g.addColorStop(1, color);
+    return g;
+  }
+  function dimBoard(ctx, a) {
+    const B = L.board;
+    ctx.fillStyle = `rgba(5,7,15,${a})`;
+    ctx.fillRect(B.x, B.y, B.size, B.size);
+  }
+  // a bright band that crosses already-drawn text: draw the same text again with this gradient
+  function shine(ctx, x0, x1, p) {
+    const x = x0 + (x1 - x0) * p;
+    const g = ctx.createLinearGradient(x - 70, 0, x + 70, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.5, 'rgba(255,255,255,0.75)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    return g;
+  }
+  function crown(ctx, cx, cy, w, fill) {
+    const h = w * 0.62;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.beginPath();
+    ctx.moveTo(-w / 2, h / 2);
+    ctx.lineTo(-w / 2, -h * 0.1);
+    ctx.lineTo(-w * 0.25, h * 0.12);
+    ctx.lineTo(0, -h / 2);
+    ctx.lineTo(w * 0.25, h * 0.12);
+    ctx.lineTo(w / 2, -h * 0.1);
+    ctx.lineTo(w / 2, h / 2);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    [[-w / 2, -h * 0.1], [0, -h / 2], [w / 2, -h * 0.1]].forEach(([x, y]) => {
+      ctx.beginPath();
+      ctx.arc(x, y, w * 0.07, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // a dark rounded bar over the move ribbon under the board (the board itself stays clear)
+  function underBar(ctx, w, h, y, colors, p) {
+    const B = L.board;
+    const cx = B.x + B.size / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = 'rgba(10,12,26,0.97)';
+    ctx.beginPath();
+    ctx.roundRect(cx - w / 2, y, w, h, h / 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = metal(ctx, y, y + h, colors);
+    ctx.beginPath();
+    ctx.roundRect(cx - w / 2, y, w, h, h / 2);
+    ctx.stroke();
+    return cx;
+  }
+  function resultScore(banner) {
+    if (banner.score) return banner.score;
+    if (/^PAT$/i.test(String(banner.text).replace(/!+$/, '').trim())) return '½-½';
+    if (!banner.kingSq) return null;
+    return null;
+  }
+
+  const BANNER_STYLES = {
+    // A: cinematic strip across the board, thin gold rules opening from the centre, one line "ŞAH MAT"
+    serit(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const B = L.board;
+      const cx = B.x + B.size / 2;
+      const cy = B.y + B.size / 2;
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const pBand = CS.ease.outCubic(CS.prog(age, 0, 0.4));
+      const pRule = CS.ease.inOutCubic(CS.prog(age, 0.1, 0.55));
+      const pText = CS.ease.outCubic(CS.prog(age, 0.25, 0.5));
+      ctx.save();
+      ctx.globalAlpha = 1 - out;
+      dimBoard(ctx, 0.3 * pBand);
+      const hB = B.size * 0.22 * pBand;
+      const band = ctx.createLinearGradient(B.x, 0, B.x + B.size, 0);
+      band.addColorStop(0, 'rgba(8,10,22,0)');
+      band.addColorStop(0.16, 'rgba(8,10,22,0.93)');
+      band.addColorStop(0.84, 'rgba(8,10,22,0.93)');
+      band.addColorStop(1, 'rgba(8,10,22,0)');
+      ctx.fillStyle = band;
+      ctx.fillRect(B.x, cy - hB / 2, B.size, hB);
+      [-1, 1].forEach((side) => {
+        const half = (B.size / 2) * pRule;
+        const g = ctx.createLinearGradient(cx - half, 0, cx + half, 0);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.5, colors[1]);
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(cx - half, cy + side * hB / 2 - 1.5, half * 2, 3);
+      });
+      // text: "ŞAH " in silver, the result word in metal colour, revealed from the centre outwards
+      ctx.font = '900 118px Poppins';
+      ctx.letterSpacing = '14px';
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      const first = label ? label + ' ' : '';
+      const w1 = ctx.measureText(first).width;
+      const w2 = ctx.measureText(text).width;
+      const x0 = cx - (w1 + w2) / 2 + 7;
+      const ty = cy + 6;
+      ctx.save();
+      const reveal = (w1 + w2) / 2 + 40;
+      ctx.beginPath();
+      ctx.rect(cx - reveal * pText, cy - hB / 2, reveal * 2 * pText, hB);
+      ctx.clip();
+      ctx.globalAlpha *= pText;
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 14;
+      ctx.shadowOffsetY = 5;
+      if (first) {
+        ctx.fillStyle = metal(ctx, ty - 59, ty + 59, SILVER);
+        ctx.fillText(first, x0, ty);
+      }
+      ctx.fillStyle = metal(ctx, ty - 59, ty + 59, colors);
+      ctx.fillText(text, x0 + w1, ty);
+      ctx.shadowColor = 'transparent';
+      const sp = CS.prog(age, 0.85, 0.7);
+      if (sp > 0 && sp < 1) {
+        ctx.fillStyle = shine(ctx, x0 - 80, x0 + w1 + w2 + 80, CS.ease.inOutCubic(sp));
+        if (first) ctx.fillText(first, x0, ty);
+        ctx.fillText(text, x0 + w1, ty);
+      }
+      ctx.restore();
+      ctx.restore();
+    },
+
+    // D: board stays clear; a result bar slides up over the move ribbon under the board
+    alt(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const p = CS.ease.outCubic(CS.prog(age, 0, 0.45));
+      const B = L.board;
+      const y = L.ribbon.y - 18 + (1 - p) * 40;
+      ctx.save();
+      ctx.globalAlpha = (1 - out) * p;
+      const cx = underBar(ctx, B.size, 100, y, colors, p);
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.font = '900 60px Poppins';
+      ctx.letterSpacing = '12px';
+      const whole = (label ? label + ' ' : '') + text;
+      const ty = y + 52;
+      ctx.fillStyle = metal(ctx, ty - 30, ty + 30, colors);
+      ctx.fillText(whole, cx + 6, ty);
+      [-1, 1].forEach((side) => {
+        const tw = ctx.measureText(whole).width / 2 + 40;
+        const g = ctx.createLinearGradient(cx + side * tw, 0, cx + side * (tw + 150), 0);
+        g.addColorStop(0, colors[1]);
+        g.addColorStop(1, colors[1] + '00');
+        ctx.fillStyle = g;
+        ctx.fillRect(side > 0 ? cx + tw : cx - tw - 150, ty - 2, 150, 4);
+      });
+      ctx.restore();
+    },
+
+    // E: no big text. A "#" badge lands on the mated king's square, a ring pulses round it, small tag below
+    rozet(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const B = L.board;
+      ctx.save();
+      ctx.globalAlpha = 1 - out;
+      if (banner.kingSq) {
+        const c = CS.squareCenter(banner.kingSq, banner.orient || 'white');
+        const half = c.s / 2;
+        const pr = CS.ease.outCubic(CS.prog(age, 0, 0.5));
+        // expanding ring from the king
+        const rp = CS.prog(age, 0, 1.1);
+        if (rp > 0 && rp < 1) {
+          ctx.save();
+          ctx.globalAlpha *= 1 - rp;
+          ctx.strokeStyle = colors[1];
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, half * (0.8 + 1.6 * CS.ease.outCubic(rp)), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = colors[1];
+        ctx.globalAlpha *= pr;
+        ctx.strokeRect(c.x - half + 3, c.y - half + 3, c.s - 6, c.s - 6);
+        // badge on the inner corner of the square
+        const bx = Math.min(c.x + half - 6, B.x + B.size - 40);
+        const by = Math.max(c.y - half + 6, B.y + 40);
+        const r = 38 * (0.6 + 0.4 * pr);
+        ctx.save();
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = metal(ctx, by - r, by + r, colors);
+        ctx.beginPath();
+        ctx.arc(bx, by, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.fillStyle = '#1a1206';
+        ctx.font = '900 46px Poppins';
+        ctx.letterSpacing = '0px';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(/^MAT$/i.test(text) ? '#' : '=', bx, by + 3);
+      }
+      // small tag under the board
+      const tp = CS.ease.outCubic(CS.prog(age, 0.3, 0.4));
+      ctx.globalAlpha = (1 - out) * tp;
+      const tag = (label ? label + ' ' : '') + text;
+      ctx.font = '800 40px Poppins';
+      ctx.letterSpacing = '8px';
+      const tw = ctx.measureText(tag).width + 80;
+      const cx = underBar(ctx, tw, 70, L.ribbon.y - 3, colors, tp);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = colors[0];
+      ctx.fillText(tag, cx + 4, L.ribbon.y + 34);
+      ctx.restore();
+    },
+
+    // F: the mated side greys out (main.js), the board frame lights up gold and a name plate sits on its top edge
+    kazanan(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const p = CS.ease.outCubic(CS.prog(age, 0, 0.6));
+      const B = L.board;
+      ctx.save();
+      ctx.globalAlpha = (1 - out) * p;
+      ctx.save();
+      ctx.shadowColor = colors[1];
+      ctx.shadowBlur = 40;
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = metal(ctx, B.y, B.y + B.size, colors);
+      ctx.strokeRect(B.x - 4, B.y - 4, B.size + 8, B.size + 8);
+      ctx.restore();
+      const tag = (label ? label + ' ' : '') + text;
+      ctx.font = '900 50px Poppins';
+      ctx.letterSpacing = '12px';
+      const tw = ctx.measureText(tag).width + 90;
+      const cx = B.x + B.size / 2;
+      const y = B.y - 40;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = 16;
+      ctx.fillStyle = metal(ctx, y, y + 80, colors);
+      ctx.beginPath();
+      ctx.roundRect(cx - tw / 2, y, tw, 80, 16);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#1a1206';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(tag, cx + 6, y + 43);
+      ctx.restore();
+    },
+
+    // G: camera pushes in on the king (main.js), the edges darken, thin spaced letters under the board
+    sinema(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const p = CS.ease.outCubic(CS.prog(age, 0.2, 0.8));
+      const B = L.board;
+      const cx = B.x + B.size / 2;
+      const cy = B.y + B.size / 2;
+      ctx.save();
+      ctx.globalAlpha = 1 - out;
+      const vig = ctx.createRadialGradient(cx, cy, B.size * 0.3, cx, cy, B.size * 0.75);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, `rgba(0,0,0,${0.6 * p})`);
+      ctx.fillStyle = vig;
+      ctx.fillRect(B.x, B.y, B.size, B.size);
+      ctx.globalAlpha *= p;
+      ctx.fillStyle = 'rgba(8,10,20,0.97)';
+      ctx.fillRect(B.x, L.ribbon.y - 20, B.size, 104);
+      const tag = (label ? label + ' ' : '') + text;
+      ctx.font = '700 64px Poppins';
+      ctx.letterSpacing = `${10 + 18 * p}px`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(tag, cx + 14, L.ribbon.y + 34);
+      const lw = B.size * 0.5 * p;
+      ctx.fillStyle = colors[1];
+      ctx.fillRect(cx - lw / 2, L.ribbon.y + 78, lw, 3);
+      ctx.restore();
+    },
+
+    // B: round medallion with a crown, "ŞAH" small and the result word large, soft rays behind
+    madalyon(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const B = L.board;
+      const cx = B.x + B.size / 2;
+      const cy = B.y + B.size / 2;
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const p = CS.ease.outCubic(CS.prog(age, 0, 0.5));
+      const R = B.size * 0.28;
+      ctx.save();
+      ctx.globalAlpha = 1 - out;
+      dimBoard(ctx, 0.42 * p);
+      ctx.translate(cx, cy);
+      // glow and static rays
+      const glow = ctx.createRadialGradient(0, 0, R * 0.6, 0, 0, R * 1.7);
+      glow.addColorStop(0, colors[1] + '66');
+      glow.addColorStop(1, colors[1] + '00');
+      ctx.fillStyle = glow;
+      ctx.globalAlpha *= p;
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 1.7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        const len = R * (1.25 + 0.25 * (i % 2)) * p;
+        const g = ctx.createLinearGradient(0, 0, Math.cos(a) * len, Math.sin(a) * len);
+        g.addColorStop(0.55, colors[0] + '55');
+        g.addColorStop(1, colors[0] + '00');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * R * 0.9, Math.sin(a) * R * 0.9);
+        ctx.lineTo(Math.cos(a) * len, Math.sin(a) * len);
+        ctx.stroke();
+      }
+      ctx.restore();
+      const sc = 0.86 + 0.14 * p;
+      ctx.scale(sc, sc);
+      // disc
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 30;
+      const disc = ctx.createRadialGradient(0, -R * 0.3, R * 0.1, 0, 0, R);
+      disc.addColorStop(0, '#232a4d');
+      disc.addColorStop(1, '#0b0d1a');
+      ctx.fillStyle = disc;
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = metal(ctx, -R, R, colors);
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = colors[0] + '88';
+      ctx.beginPath();
+      ctx.arc(0, 0, R - 20, 0, Math.PI * 2);
+      ctx.stroke();
+      // content
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (label) crown(ctx, 0, -R * 0.56, R * 0.3, metal(ctx, -R * 0.66, -R * 0.46, colors));
+      if (label) {
+        ctx.font = '800 42px Poppins';
+        ctx.letterSpacing = '16px';
+        ctx.fillStyle = metal(ctx, -R * 0.3, -R * 0.12, SILVER);
+        ctx.fillText(label, 8, -R * 0.22);
+      }
+      let size = 150;
+      ctx.letterSpacing = '12px';
+      ctx.font = `900 ${size}px Poppins`;
+      while (ctx.measureText(text).width > R * 1.6 && size > 60) {
+        size -= 4;
+        ctx.font = `900 ${size}px Poppins`;
+      }
+      const ty = label ? R * 0.2 : 0;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 6;
+      ctx.fillStyle = metal(ctx, ty - size / 2, ty + size / 2, colors);
+      ctx.fillText(text, 6, ty);
+      ctx.restore();
+      const sp = CS.prog(age, 0.6, 0.8);
+      if (sp > 0 && sp < 1) {
+        const tw = ctx.measureText(text).width;
+        ctx.fillStyle = shine(ctx, -tw / 2 - 80, tw / 2 + 80, CS.ease.inOutCubic(sp));
+        ctx.fillText(text, 6, ty);
+      }
+      ctx.restore();
+    },
+
+    // C: no box. Large metal letters straight on the darkened board, appearing one by one, a rule underneath
+    parlak(ctx, banner, age, dur) {
+      const { text, label, colors } = bannerParts(banner);
+      const B = L.board;
+      const cx = B.x + B.size / 2;
+      const cy = B.y + B.size / 2;
+      const out = CS.prog(age, dur - 0.3, 0.3);
+      const p = CS.ease.outCubic(CS.prog(age, 0, 0.4));
+      ctx.save();
+      ctx.globalAlpha = 1 - out;
+      const vig = ctx.createRadialGradient(cx, cy, B.size * 0.1, cx, cy, B.size * 0.75);
+      vig.addColorStop(0, `rgba(5,7,15,${0.78 * p})`);
+      vig.addColorStop(1, `rgba(5,7,15,${0.55 * p})`);
+      ctx.fillStyle = vig;
+      ctx.fillRect(B.x, B.y, B.size, B.size);
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.letterSpacing = '0px';
+      const lines = [];
+      let mainSize = 210;
+      ctx.font = `900 ${mainSize}px Poppins`;
+      while (ctx.measureText(text).width + 24 * text.length > B.size * 0.86 && mainSize > 70) {
+        mainSize -= 6;
+        ctx.font = `900 ${mainSize}px Poppins`;
+      }
+      if (label) lines.push({ str: label, size: 84, spacing: 18, pal: SILVER, y: cy - mainSize * 0.62 });
+      lines.push({ str: text, size: mainSize, spacing: 24, pal: colors, y: label ? cy + 60 : cy });
+      let k = 0;
+      lines.forEach((ln) => {
+        ctx.font = `900 ${ln.size}px Poppins`;
+        const chars = [...ln.str];
+        const widths = chars.map((c) => ctx.measureText(c).width);
+        const total = widths.reduce((a, b) => a + b, 0) + ln.spacing * (chars.length - 1);
+        let x = cx - total / 2;
+        const fill = metal(ctx, ln.y - ln.size * 0.42, ln.y + ln.size * 0.42, ln.pal);
+        const sp = CS.prog(age, 0.95, 0.8);
+        const sh = sp > 0 && sp < 1 ? shine(ctx, cx - total / 2 - 80, cx + total / 2 + 80, CS.ease.inOutCubic(sp)) : null;
+        chars.forEach((c, i) => {
+          const q = CS.ease.outCubic(CS.prog(age, 0.12 + k * 0.07, 0.4));
+          k++;
+          if (q > 0) {
+            ctx.save();
+            ctx.globalAlpha *= q;
+            const y = ln.y + (1 - q) * 34;
+            ctx.shadowColor = ln.pal[1] + '99';
+            ctx.shadowBlur = 34;
+            ctx.fillStyle = fill;
+            ctx.fillText(c, x, y);
+            ctx.shadowColor = 'transparent';
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(0,0,0,0.35)';
+            ctx.strokeText(c, x, y);
+            if (sh) {
+              ctx.fillStyle = sh;
+              ctx.fillText(c, x, y);
+            }
+            ctx.restore();
+          }
+          x += widths[i] + ln.spacing;
+        });
+      });
+      // rule under the result word, opening from the centre, with a small diamond
+      const last = lines[lines.length - 1];
+      const ry = last.y + last.size * 0.56;
+      const pr = CS.ease.inOutCubic(CS.prog(age, 0.45, 0.6));
+      const half = B.size * 0.3 * pr;
+      const g = ctx.createLinearGradient(cx - half, 0, cx + half, 0);
+      g.addColorStop(0, colors[1] + '00');
+      g.addColorStop(0.5, colors[1]);
+      g.addColorStop(1, colors[1] + '00');
+      ctx.fillStyle = g;
+      ctx.fillRect(cx - half, ry - 2, half * 2, 4);
+      if (pr > 0) {
+        ctx.save();
+        ctx.translate(cx, ry);
+        ctx.scale(pr, pr);
+        ctx.fillStyle = colors[0];
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(12, 0);
+        ctx.lineTo(0, 12);
+        ctx.lineTo(-12, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    },
   };
 
   // ---------- "pause and think" countdown ----------

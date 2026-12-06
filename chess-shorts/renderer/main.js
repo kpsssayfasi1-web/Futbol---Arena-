@@ -121,6 +121,14 @@
         CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k, filter: code[0] === 'b' ? 'grayscale(1) brightness(2.4) contrast(0.5)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
         return;
       }
+      // "kazanan" style: every piece of the mated side greys out with its king
+      const am = TL.meta.bannerStyle === 'kazanan' && TL._mateKings.find((k) => t >= k.t && t < k.until);
+      if (am && code[0] === am.color) {
+        const k = CS.ease.outCubic(CS.prog(t, am.t + 0.25, 0.6));
+        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * (1 - k) });
+        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k * 0.8, filter: code[0] === 'b' ? 'grayscale(1) brightness(2.4) contrast(0.5)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
+        return;
+      }
       const sq2 = CURRENT_STEP && landingSquash(sq, CURRENT_STEP, t);
       CS.drawPiece(ctx, code, c.x, c.y + dy + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
     });
@@ -218,7 +226,7 @@
         const loser = m.color === 'w' ? 'bK' : 'wK';
         const sq = Object.keys(pcs).find((k) => pcs[k] === loser);
         const next = TL.steps.slice(i + 1).find((n) => n.moves.length || n.transition);
-        TL._mateKings.push({ sq, t: landing(m), until: next ? next.t0 : Infinity });
+        TL._mateKings.push({ sq, color: loser[0], t: landing(m), until: next ? next.t0 : Infinity });
       });
     });
   }
@@ -242,6 +250,21 @@
       ctx.translate(c.x, c.y);
       ctx.scale(z, z);
       ctx.translate(-c.x, -c.y);
+      if (z > 1.001) CS.drawBoard(ctx, theme, orient);
+    }
+
+    // "sinema" style: the camera pushes in on the mated king, staying inside the board
+    const amz = TL.meta.bannerStyle === 'sinema' && TL._mateKings.find((k) => t >= k.t && t < k.until);
+    if (amz) {
+      const B = L.board;
+      const z = 1 + 0.55 * CS.ease.inOutCubic(CS.prog(t, amz.t + 0.35, 1.2));
+      const kc = CS.squareCenter(amz.sq, orient);
+      const half = B.size / (2 * z);
+      const fx0 = Math.min(Math.max(kc.x, B.x + half), B.x + B.size - half);
+      const fy0 = Math.min(Math.max(kc.y, B.y + half), B.y + B.size - half);
+      ctx.translate(B.x + B.size / 2, B.y + B.size / 2);
+      ctx.scale(z, z);
+      ctx.translate(-fx0, -fy0);
       if (z > 1.001) CS.drawBoard(ctx, theme, orient);
     }
 
@@ -354,14 +377,21 @@
     if (step.transition === 'rewind') CS.drawRewind(ctx, t - step.t0);
     if (step.transition === 'chapter') CS.drawChapterCard(ctx, step, t - step.t0, theme);
     if (step.fast) CS.drawFastForward(ctx, step, t, theme);
-    if (step.banner) CS.drawBanner(ctx, step.banner, t - fx - 0.15, step.t1 - fx - 0.15);
+    if (step.banner) {
+      const amb = TL._mateKings.find((k) => t >= k.t && t < k.until);
+      CS.drawBanner(ctx, { style: TL.meta.bannerStyle, kingSq: amb && amb.sq, orient: TL.meta.orientation, ...step.banner }, t - fx - 0.15, step.t1 - fx - 0.15);
+    }
     if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
 
     const visibleLine = step.line.slice(0, step.line.length - step.moves.filter((m) => landing(m) > t).length);
     const lastLanded = step.moves.filter((m) => landing(m) <= t).pop();
     // The think-timer bar sits where the move ribbon is: hide the ribbon meanwhile.
     const timerBar = step.timer && step.timerStyle !== 'overlay';
-    const ribbonAlpha = timerBar ? 1 - CS.prog(t - step.t0, 0, 0.25) + CS.prog(t - step.t0, step.timer + 0.6, 0.35) : 1;
+    let ribbonAlpha = timerBar ? 1 - CS.prog(t - step.t0, 0, 0.25) + CS.prog(t - step.t0, step.timer + 0.6, 0.35) : 1;
+    // result styles that sit under the board take the ribbon's place while they show
+    if (step.banner && ['alt', 'rozet', 'sinema'].includes(TL.meta.bannerStyle)) {
+      ribbonAlpha *= 1 - CS.prog(t - fx - 0.15, 0, 0.25);
+    }
     if (ribbonAlpha > 0) {
       ctx.save();
       ctx.globalAlpha = CS.clamp(ribbonAlpha);
