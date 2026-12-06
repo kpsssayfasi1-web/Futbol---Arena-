@@ -143,7 +143,7 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const scriptPath = args._[0];
   if (!scriptPath) {
-    console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya] [--no-verify]');
+    console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya] [--range 36-41.5] [--no-verify]');
     process.exit(1);
   }
   const fps = parseInt(args.fps || '60', 10);
@@ -188,14 +188,20 @@ async function main() {
   const browser = await chromium.launch();
   try {
     const cover = coverSpec(script, timeline);
-    if (cover && !args['no-cover']) await renderCover(browser, timeline, cover);
+    if (cover && !args['no-cover'] && !args.range) await renderCover(browser, timeline, cover);
     if (args.cover) return;
     if (args.stills) {
       const times = String(args.stills).split(',').map(Number);
       await renderStills(browser, timeline, times, outDir);
       return;
     }
-    const totalFrames = Math.ceil(timeline.duration * fps);
+    // --range 36-41.5 renders only that stretch (a short preview clip), to output/<id>_klip.mp4 or --out
+    const [rangeFrom, rangeTo] = args.range ? String(args.range).split('-').map(Number) : [0, timeline.duration];
+    if (!(rangeFrom >= 0 && rangeTo > rangeFrom && rangeTo <= timeline.duration + 0.001)) {
+      throw new Error(`--range geçersiz: ${args.range} (video ${timeline.duration.toFixed(1)} sn)`);
+    }
+    const firstFrame = Math.floor(rangeFrom * fps);
+    const totalFrames = Math.ceil(rangeTo * fps) - firstFrame;
     const workers = Math.max(1, parseInt(args.workers || '4', 10));
     const per = Math.ceil(totalFrames / workers);
     let doneFrames = 0;
@@ -210,8 +216,8 @@ async function main() {
     const segs = [];
     const jobs = [];
     for (let w = 0; w < workers; w++) {
-      const from = w * per;
-      const to = Math.min(totalFrames, from + per);
+      const from = firstFrame + w * per;
+      const to = Math.min(firstFrame + totalFrames, from + per);
       if (from >= to) break;
       const seg = path.join(outDir, `seg${w}.mp4`);
       segs.push(seg);
@@ -222,9 +228,11 @@ async function main() {
     const list = path.join(outDir, 'segments.txt');
     fs.writeFileSync(list, segs.map((s) => `file '${s}'`).join('\n'));
     fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
-    const outFile = path.join(ROOT, 'output', `${timeline.id}.mp4`);
-    await run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list, '-i', wavFile,
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', timeline.duration.toFixed(3), '-movflags', '+faststart', outFile]);
+    const outFile = args.out ? path.resolve(String(args.out))
+      : path.join(ROOT, 'output', args.range ? `${timeline.id}_klip.mp4` : `${timeline.id}.mp4`);
+    await run('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', list,
+      '-ss', (firstFrame / fps).toFixed(3), '-i', wavFile,
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', (totalFrames / fps).toFixed(3), '-movflags', '+faststart', outFile]);
     segs.forEach((s) => fs.unlinkSync(s));
     console.log('Video hazır: ' + outFile);
   } finally {
