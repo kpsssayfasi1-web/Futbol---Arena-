@@ -18,9 +18,10 @@
 //       a pawn; "!" and "!!" moves must be the best move.
 //   house style (warnings): questions to the viewer, "Chess Lab" written apart.
 //
-// Per-script options: "verify": { "mode": "mate" | "eval", "unique": true, "tolerance": 50,
+// Per-script options: "verify": { "mode": "mate" | "eval" | "result" (endgames: every move keeps win/draw), "unique": true, "tolerance": 50,
 //   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca) }
-// Per-scene: "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
+// Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
+//   "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
 //   scenes with "goto" count as side lines too). A mistake shown on purpose carries "glyph": "?" or "??".
 const fs = require('fs');
 const path = require('path');
@@ -66,7 +67,8 @@ function replay(script) {
         san: mv.san, sanTr: toTurkishSan(mv.san), color: mv.color, uci: mv.from + mv.to + (mv.promotion || ''),
         before, after: chess.fen(), mate: chess.isCheckmate(), check: chess.inCheck(),
         glyph: k === sans.length - 1 ? scene.glyph || null : null, fast: !!scene.fast, scene: i,
-        sideline: !!(scene.goto || scene.alt), // "what if" scenes show a weaker defence on purpose
+        sideline: !!(scene.goto || scene.alt),
+        only: k === sans.length - 1 && !!scene.only, // "the only move": every other move is clearly worse // "what if" scenes show a weaker defence on purpose
       };
     });
     scenes.push({ scene, index: i, start, end: chess.fen(), moves });
@@ -143,6 +145,12 @@ function staticChecks(script, scenes, out) {
 
     if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions)) warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
   });
+  // title, subtitle and cover lines are shown in capitals: "g3" would read "G3", wrong notation
+  const upper = [['title', script.title], ['subtitle', script.subtitle], ...((script.cover && script.cover.lines) || []).map((l) => ['kapak yazısı', l])];
+  upper.forEach(([where, text]) => {
+    const sq = String(text || '').replace(/\*/g, '').match(/(^|[^A-Za-zÇĞİÖŞÜçğıöşü])([a-h][1-8])(?![0-9])/);
+    if (sq) out.errors.push(`${where} "${text}" kare adı içeriyor (${sq[2]}); büyük harfe çevrilince yanlış yazılır`);
+  });
   const yt = JSON.stringify(script.youtube || {});
   if (/Chess Lab/.test(yt)) out.warnings.push('YouTube bilgilerinde "Chess Lab" ayrı yazılmış; kanal adı ChessLab');
   if (/\?/.test((script.youtube && script.youtube.pinnedComment) || '')) out.warnings.push('sabit yorum soru içeriyor');
@@ -164,6 +172,9 @@ async function engineChecks(script, scenes, out, depth) {
   let err = (m, msg) => out.errors.push(`Sahne ${m.scene + 1}, ${m.sanTr}: ${msg}`);
   const warn = (m, msg) => out.warnings.push(`Sahne ${m.scene + 1}, ${m.sanTr}: ${msg}`);
   const score = (l) => (l.mate !== null ? (l.mate > 0 ? 100000 - l.mate : -100000 - l.mate) : l.cp);
+  // outcome class for endgames: win (1), draw (0), loss (-1)
+  const cls = (l) => (l.mate !== null ? Math.sign(l.mate) : l.cp >= 200 ? 1 : l.cp <= -200 ? -1 : 0);
+  const CLS_TR = { 1: 'kazanç', 0: 'beraberlik', '-1': 'kayıp' };
 
   // historical games and studies: the moves are what was played; engine findings become warnings
   if (opts.historical) err = (m, msg) => warn(m, `(tarihi oyun) ${msg}`);
@@ -180,8 +191,21 @@ async function engineChecks(script, scenes, out, depth) {
       const loss = score(best) - score(mine || res);
       out.lines.push(`${m.sanTr}${m.glyph || ''}: en iyi ${best.move} (${best.mate !== null ? 'M' + best.mate : (best.cp / 100).toFixed(2)}), oynanan ${mine ? (mine.mate !== null ? 'M' + mine.mate : (mine.cp / 100).toFixed(2)) : 'ilk 3 dışında'}`);
 
+      const played = mine || res;
       if (mistake) {
-        if (loss < 100) err(m, `"${m.glyph}" ile hata denmiş ama hamle kaybettirmiyor (kayıp ${(loss / 100).toFixed(2)})`);
+        if (mode === 'result' ? cls(played) >= cls(best) : loss < 100) err(m, `"${m.glyph}" ile hata denmiş ama hamle kaybettirmiyor (kayıp ${(loss / 100).toFixed(2)})`);
+        continue;
+      }
+      if (m.only) {
+        const alt = lines.find((l) => l.move !== m.uci);
+        const altMoves = lines.filter((l) => l.move !== m.uci).map((l) => l.move).join(', ');
+        if (alt && mode === 'result' && cls(alt) >= cls(played)) err(m, `"tek hamle" denmiş ama ${alt.move} de ${CLS_TR[cls(alt)]} getiriyor`);
+        else if (alt && mode === 'mate' && best.mate !== null && best.mate > 0) {
+          if (alt.mate !== null && alt.mate > 0) err(m, `"tek hamle" denmiş ama ${altMoves} de mat ediyor`);
+        } else if (alt && mode !== 'result' && score(played) - score(alt) < 150) err(m, `"tek hamle" denmiş ama ${alt.move} neredeyse aynı (fark ${((score(played) - score(alt)) / 100).toFixed(2)})`);
+      }
+      if (mode === 'result') {
+        if (cls(played) < cls(best)) err(m, `sonucu bozuyor: ${CLS_TR[cls(best)]} yerine ${CLS_TR[cls(played)]}; en iyi ${best.move}`);
         continue;
       }
       if (mode === 'mate') {

@@ -62,3 +62,10 @@ test('engine: the fastest mate passes', { skip: !hasStockfish }, async () => {
   const res = await verifyScript(base([{ move: 'Rd8#', say: 'Kale d8, bu mat.' }]), { depth: 12 });
   assert.deepStrictEqual(res.errors, []);
 });
+
+test('square names in capitalised text (title, subtitle, cover) are errors', async () => {
+  const res = await check(base([{ say: 'x' }], { title: 'ZAYIF KARE: g7', cover: { lines: ['h3 DEĞİL,', '*g3!*'] } }));
+  assert.strictEqual(res.errors.filter((e) => /kare adı/.test(e)).length, 3);
+  const ok = await check(base([{ say: 'x' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik motifleri · Ders 1' }));
+  assert.deepStrictEqual(ok.errors, []);
+});

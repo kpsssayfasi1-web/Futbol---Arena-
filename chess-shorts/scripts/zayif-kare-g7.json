@@ -1,0 +1,77 @@
+{
+  "id": "zayif-kare-g7",
+  "title": "ZAYIF KARE",
+  "subtitle": "Satranç dersi · Zayıf kareler",
+  "fen": "1rq2rk1/pb3p1p/5Pp1/8/8/8/PP1Q1PPP/4R1K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Vh6! ile 2 hamlede mat (tek çözüm; ikinci en iyi hamle -6,5). Siyahın g7'yi savunacak taşı ve kontrol edici bir şahı yok.",
+  "verify": { "unique": true },
+  "scenes": [
+    {
+      "say": "Zayıf kare dersi: g7. Siyah, g piyonunu g6'ya sürmüş ve siyah kareli filini kaybetmiş. Şahın önündeki g7 karesini artık yalnızca şah koruyor.",
+      "caption": "ZAYIF KARE: *g7*",
+      "mood": "think",
+      "highlights": [["g7", "red"]]
+    },
+    {
+      "say": "Üstelik beyazın f6'daki piyonu g7 karesine saldırıyor. Beyaz bir taşı g7'ye getirirse, f6 piyonu onu korur ve şah o taşı alamaz.",
+      "caption": "f6 PİYONU: *g7'NİN BEKÇİSİ*",
+      "mood": "neutral",
+      "highlights": [["f6", "green"], ["g7", "red"]],
+      "arrows": [["f6", "g7", "green"]]
+    },
+    {
+      "move": "Qh6",
+      "glyph": "!",
+      "say": "Vezir h6'ya geliyor. Tehdit açık: vezir g7'ye girip mat edecek.",
+      "caption": "Vh6! *HEDEF g7*",
+      "mood": "smile",
+      "arrows": [["h6", "g7", "red"]]
+    },
+    {
+      "move": "Re8",
+      "say": "Siyahın g7'yi koruyacak bir taşı yok. Kalesini e8'e çekip şaha f8 karesini açıyor, ama bu da yetmiyor.",
+      "caption": "Ke8: *KAÇIŞ KARESİ*",
+      "mood": "worried",
+      "highlights": [["f8", "yellow"]]
+    },
+    {
+      "move": "Qg7#",
+      "say": "Ama vezir g7'ye giriyor ve bu mat. f6 piyonu veziri koruyor, vezir de f8 ve h8 karelerini tutuyor.",
+      "caption": "Vg7# *ZAYIF KARE*",
+      "mood": "excited",
+      "highlights": [["f8", "red"], ["h8", "red"], ["f6", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Kural şu: bir rengin filini kaybedersen, şahının yanındaki o renkteki kareler zayıflar. Mat desenlerinin uzun dersi kanalda. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 3,
+    "lines": ["ZAYIF KARE:", "*MAT KAPISI!*"],
+    "chip": "Satranç dersi · Zayıf kareler",
+    "highlights": [["g7", "red"], ["f6", "green"]],
+    "arrows": [["h6", "g7", "red"]],
+    "sticker": { "text": "2 hamlede mat", "color": "red", "side": "left" },
+    "mascot": { "mood": "smile", "side": "left" }
+  },
+  "youtube": {
+    "titles": [
+      "Zayıf kare g7: vezir girer, mat! ♟️",
+      "Siyah kareli fil gidince g7 zayıflar | 2 hamlede mat",
+      "Zayıf kare nedir? g7 dersi | ChessLab"
+    ],
+    "description": "Siyah, g piyonunu g6'ya sürmüş ve siyah kareli filini kaybetmiş. g7 karesini artık yalnızca şah koruyor, beyazın f6 piyonu da o kareye saldırıyor. Vh6! ve Vg7# ile iki hamlede mat.\n\nBu derste öğrenecekler:\n• Zayıf kare nedir\n• Kaybedilen fil ve zayıflayan renkler\n• Kareye bekçi koymak: f6 piyonu\n• Vh6! ile tehdit, Vg7# ile mat\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#zayıfkare", "#matdeseni", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "zayıf kare", "g7 karesi", "mat desenleri", "2 hamlede mat", "yeni başlayanlar için satranç", "chess", "chess shorts", "weak squares", "checkmate pattern"],
+    "pinnedComment": "Bir rengin filini kaybedince şahının yanındaki o renkteki kareler zayıflar ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

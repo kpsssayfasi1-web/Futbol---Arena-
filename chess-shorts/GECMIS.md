@@ -15,3 +15,10 @@ tekrarlanmaz) ve video bitince en alta bir satır ekler.
 | 8 | 2026-12-05 | `yedi-mat-deseni` | 6. Uzun Ders (yatay) | 7 temel mat deseni |
 | 9 | 2026-12-05 | `epolet-mati` | 2. Mat Deseni Dersi | Ders 2: epolet matı |
 | 10 | 2026-12-05 | `terfi-karesi` | 1. Laboratuvar Dersi | Terfi karesinin bekçisini uzaklaştırmak |
+| 11 | 2026-12-06 | `catal-at` | 7. Taktik Motif Dersi | Ders 1: atın çatalı (üçlü çatal, Af6+!) |
+| 12 | 2026-12-06 | `karsi-karsiya` | 8. Oyunsonu Tekniği | Ders 1: karşı karşıya gelme (opozisyon) |
+| 13 | 2026-12-06 | `yedinci-yatay` | 9. Taşın Gücü | Yedinci yataydaki iki kale (domuzlar), 3 hamlede mat · hafta konusu |
+| 14 | 2026-12-06 | `pencere-savunma` | 12. Savunma Dersi | Arka yatay: h3? değil g3! · hafta konusu |
+| 15 | 2026-12-06 | `zayif-kare-g7` | 14. Zayıf Kare | g7 karesi, Vh6! ve Vg7# · hafta konusu |
+| 16 | 2026-12-06 | `italyan-merkez` | 15. Açılış Fikri | İtalyan oyunu: c3 ve d4 ile merkez |
+| 17 | 2026-12-06 | `pat-hatasi` | 16. Tek Hata | Vezirle kazanırken pat (Vc7??) |

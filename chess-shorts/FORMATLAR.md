@@ -348,6 +348,11 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
      diğer videolarda işaretsiz her hamle en iyi hamleden en fazla 0,5 piyon geride olur. `?`/`??` hamleler gerçekten
      en az 1 piyon kaybettirir, `!`/`!!` hamleler en iyi hamledir; `!!` ya da `"verify": {"unique": true}` tek çözüm ister.
    * "Ya şöyle olsaydı" sahneleri `goto` ya da `"alt": true` taşır; tarihi oyun ve etütlerde `"verify": {"historical": true}`.
+   * "Tek hamle", "tek kurtaran hamle" denen sahneye `"only": true` yazılır; Stockfish'in ikinci en iyi hamlesi açıkça
+     kötü olmalıdır (en az 1,5 piyon, ya da sonucu değiştirmeli).
+   * Oyunsonlarında `"verify": {"mode": "result"}`: her hamle kazancı ya da beraberliği korur (mat mesafesi değil sonuç).
+   * Başlık, alt başlık ve kapak yazısı büyük harfle çıktığı için kare adı içeremez ("g3" → "G3" yanlış olur);
+     kare adları balon yazısında (`caption`) ve çıkartmada kullanılır.
    * Uyarılar (soru işareti, ayrık "Chess Lab") rapora yazılır ve üretimden önce giderilir.
    * Ayrıca her videonun kontrol kareleri (`--stills`) açılıp gözle bakılır: taşlar, oklar, yazılar ve CHESSLAB etiketi.
 10. **Teslim:** üretilenler şunlardır:

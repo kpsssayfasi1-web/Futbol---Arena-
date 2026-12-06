@@ -1,0 +1,82 @@
+{
+  "id": "catal-at",
+  "title": "ATIN ÇATALI",
+  "subtitle": "Taktik motifleri · Ders 1",
+  "fen": "r3r1k1/pb1q1p1p/1p4p1/2pN4/8/8/PPPQ1PPP/3RR1K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Af6+! Şg7 2.Axd7 ile beyaz vezir kazanır (+9); ikinci en iyi hamle 1.Kxe8+ (+6,8).",
+  "scenes": [
+    {
+      "say": "Taktik motifleri, birinci ders: çatal. Tek bir taş, aynı anda birden fazla taşa saldırır. Bu işin ustası at.",
+      "caption": "ÇATAL: *BİR TAŞ, İKİ HEDEF*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyahın şahı g8'de, veziri d7'de, kalesi e8'de. Üçünün ortak noktası şu: f6 karesindeki bir at, üçüne birden saldırır.",
+      "caption": "HEDEFLER: *ŞAH, VEZİR, KALE*",
+      "mood": "think",
+      "highlights": [["g8", "red"], ["d7", "red"], ["e8", "red"], ["f6", "green"]]
+    },
+    {
+      "say": "f6 karesi güvenli: g7'de piyon yok ve f6'yı koruyan siyah taş da yok.",
+      "caption": "f6 KARESİ *GÜVENLİ*",
+      "mood": "neutral",
+      "highlights": [["f6", "green"], ["g7", "yellow"]],
+      "arrows": [["d5", "f6", "green"]]
+    },
+    {
+      "move": "Nf6+",
+      "glyph": "!",
+      "say": "At f6'ya sıçrıyor ve şah çekiyor. Aynı anda d7'deki vezire ve e8'deki kaleye de saldırıyor. Bu, üçlü bir çatal.",
+      "caption": "Af6+! *ÜÇLÜ ÇATAL*",
+      "mood": "excited",
+      "arrows": [["f6", "g8", "red"], ["f6", "d7", "red"], ["f6", "e8", "red"]]
+    },
+    {
+      "move": "Kg7",
+      "say": "Şah çekildiği için siyah önce şahını kurtarmak zorunda. Şah g7'ye gidiyor.",
+      "caption": "Şg7: *ÖNCE ŞAH*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Nxd7",
+      "say": "Ve at, d7'deki veziri alıyor. Beyaz, tek bir at hamlesiyle siyahın vezirini kazandı.",
+      "caption": "Axd7 *VEZİR GİTTİ*",
+      "mood": "smile",
+      "highlights": [["d7", "green"]]
+    },
+    {
+      "say": "İpucu: rakibin şahı ve veziri, bir atın aynı anda ulaşabileceği karelerdeyse, o kareyi ara.",
+      "caption": "İPUCU: *ŞAH + VEZİR = ÇATAL KARESİ*",
+      "mood": "smile"
+    },
+    {
+      "say": "Taktik motifleri serisi sürüyor. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": ["TEK HAMLEDE", "*ÜÇ HEDEF!*"],
+    "chip": "Taktik motifleri · Ders 1",
+    "highlights": [["g8", "red"], ["d7", "red"], ["e8", "red"]],
+    "arrows": [["f6", "g8", "red"], ["f6", "d7", "red"], ["f6", "e8", "red"]],
+    "sticker": { "text": "Af6+!", "color": "red", "side": "left" },
+    "mascot": { "mood": "excited", "side": "left" }
+  },
+  "youtube": {
+    "titles": [
+      "Atın çatalı: tek hamlede üç hedef! ♟️",
+      "Şah, vezir ve kale aynı anda! | Taktik motifleri · Ders 1",
+      "Çatal nedir? Atla vezir kazanmak | ChessLab"
+    ],
+    "description": "Taktik motifleri serisinin ilk dersi: çatal. Tek bir taş, aynı anda iki ya da daha fazla taşa saldırır. Bu pozisyonda beyaz at f6'ya sıçrıyor; şaha, d7'deki vezire ve e8'deki kaleye aynı anda saldırıyor.\n\nBu derste öğrenecekler:\n• Çatal nedir\n• Çatal karesini bulmak: şah ve vezir aynı atın erişiminde\n• Kareyi kontrol etmek: f6'yı koruyan taş yok\n• Af6+! ve Axd7 ile vezir kazanmak\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#çatal", "#taktik", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "çatal", "at çatalı", "satranç taktikleri", "taktik motifleri", "yeni başlayanlar için satranç", "chess", "chess shorts", "knight fork", "chess tactics"],
+    "pinnedComment": "Şah ve vezir bir atın aynı anda gidebileceği karelerdeyse, çatal karesi oradadır ♟️"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "italyan-merkez",
+  "title": "İTALYAN OYUNU",
+  "subtitle": "Açılış fikri · İtalyan oyunu",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "source": "İtalyan oyunu ana hattı: 1.e4 e5 2.Af3 Ac6 3.Fc4 Fc5 4.c3 Af6 5.d4 exd4 6.cxd4 Fb4+ 7.Fd2 Fxd2+ 8.Abxd2 d5 9.exd5 Axd5 10.Vb3. Her hamle Stockfish derinlik 24 ile denetlendi.",
+  "scenes": [
+    {
+      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"],
+      "fast": true,
+      "say": "Açılış fikri: İtalyan oyunu. Beyaz filini c4'e, siyah c5'e çıkarıyor.",
+      "caption": "İTALYAN OYUNU: *Fc4 VE Fc5*",
+      "mood": "smile",
+      "arrows": [["c4", "f7", "yellow"], ["c5", "f2", "yellow"]]
+    },
+    {
+      "move": "c3",
+      "say": "Beyazın ana fikri c3. Bu sessiz hamle d4'ü hazırlıyor: merkezi iki piyonla kurmak.",
+      "caption": "c3: *d4 HAZIRLIĞI*",
+      "mood": "neutral",
+      "arrows": [["c3", "d4", "green"]],
+      "highlights": [["d4", "green"]]
+    },
+    {
+      "moves": ["Nf6", "d4"],
+      "say": "Siyah atını çıkarıyor. Beyaz d4 ile merkeze giriyor ve c5'teki file saldırıyor.",
+      "caption": "d4 *MERKEZE GİRİŞ*",
+      "mood": "neutral",
+      "arrows": [["d4", "c5", "red"]]
+    },
+    {
+      "moves": ["exd4", "cxd4"],
+      "pause": 0.8,
+      "say": "Değişimden sonra e4 ve d4 yan yana. Buna ideal piyon merkezi denir.",
+      "caption": "cxd4: *İKİ PİYON MERKEZDE*",
+      "mood": "smile",
+      "highlights": [["e4", "green"], ["d4", "green"]]
+    },
+    {
+      "moves": ["Bb4+", "Bd2", "Bxd2+", "Nbxd2"],
+      "say": "Siyah şah çekiyor, filler değişiyor ve beyaz atıyla geri alıyor.",
+      "caption": "Abxd2: *GELİŞİM SÜRÜYOR*",
+      "mood": "neutral"
+    },
+    {
+      "move": "d5",
+      "say": "Siyahın doğru cevabı d5: merkezi hemen kırmak.",
+      "caption": "d5 *MERKEZİ KIR*",
+      "mood": "think",
+      "arrows": [["d5", "e4", "red"]]
+    },
+    {
+      "moves": ["exd5", "Nxd5"],
+      "say": "Beyaz alıyor, siyahın atı merkeze yerleşiyor.",
+      "caption": "Axd5: *AT MERKEZDE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qb3",
+      "pause": 0.8,
+      "say": "Beyazın tipik planı: vezir b3'e gelip d5'teki ata ve b7 piyonuna baskı yapıyor.",
+      "caption": "Vb3: *TİPİK PLAN*",
+      "mood": "smile",
+      "arrows": [["b3", "d5", "red"], ["b3", "b7", "red"]]
+    },
+    {
+      "say": "İtalyan oyununun fikri şu: önce c3, sonra d4. Yeni dersler için abone ol.",
+      "caption": "FİKİR: *c3 + d4 = MERKEZ*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": ["İTALYAN OYUNU:", "*MERKEZİ KUR!*"],
+    "chip": "Açılış fikri",
+    "highlights": [["e4", "green"], ["d4", "green"]],
+    "arrows": [],
+    "sticker": { "text": "İDEAL MERKEZ", "color": "red" },
+    "mascot": { "mood": "smile", "side": "right" }
+  },
+  "youtube": {
+    "titles": [
+      "İtalyan oyunu: c3 ve d4 ile ideal merkez ♟️",
+      "İtalyan açılışının ana fikri 60 saniyede | Açılış fikri",
+      "İtalyan oyunu nasıl oynanır? c3 planı | ChessLab"
+    ],
+    "description": "İtalyan oyununda beyazın ana fikri: önce c3, sonra d4 ile merkezi iki piyonla kurmak. Siyahın doğru cevabı d5 ile merkezi kırmak; beyazın tipik planı ise Vb3 ile d5 ve b7'ye baskı.\n\nBu derste öğrenecekler:\n• İtalyan oyununun ilk hamleleri\n• c3 neden oynanır\n• İdeal piyon merkezi: e4 ve d4\n• Siyahın merkezi kırması: d5\n• Beyazın tipik planı: Vb3\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#italyanoyunu", "#açılış", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "italyan oyunu", "italyan açılışı", "satranç açılışları", "piyon merkezi", "yeni başlayanlar için satranç", "chess", "chess shorts", "italian game", "giuoco piano"],
+    "pinnedComment": "İtalyan oyununda önce c3, sonra d4: merkezi iki piyonla kur ♟️"
+  }
+}
