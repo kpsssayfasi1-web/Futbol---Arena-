@@ -44,17 +44,62 @@ function calmText(text) {
     .replace(/\b([A-ZÇĞİÖŞÜ]{2,})\b/g, (w) => w[0] + w.slice(1).toLocaleLowerCase('tr-TR'));
 }
 
-function ttsPrompt(scene, style = 'calm') {
+// Styles:
+//   plain (default): no emotion tags at all, an even, neutral narrator voice
+//   calm: soft tags ([warmly], [softly], ...) that only tint the delivery
+//   energetic: the old excited style
+const STYLES = ['plain', 'calm', 'energetic'];
+
+function ttsPrompt(scene, style = 'plain') {
   if (scene.tts) return scene.tts; // hand-written override wins
-  const calm = style !== 'energetic';
-  const tag = (calm ? CALM_TAG : MOOD_TAG)[scene.mood || 'neutral'];
   const text = speakSquares(scene.say || '');
-  return `${tag ? tag + ' ' : ''}${calm ? calmText(text) : text}`.trim();
+  if (style === 'energetic') {
+    const tag = MOOD_TAG[scene.mood || 'neutral'];
+    return `${tag ? tag + ' ' : ''}${text}`.trim();
+  }
+  if (style === 'calm') {
+    const tag = CALM_TAG[scene.mood || 'neutral'];
+    return `${tag ? tag + ' ' : ''}${calmText(text)}`.trim();
+  }
+  return calmText(text).trim();
 }
 
-module.exports = { ttsPrompt, speakSquares, calmText, MOOD_TAG, CALM_TAG };
+// ElevenLabs settings for the channel narrator (see FORMATLAR.md).
+const VOICE_ID = 'vwmWyMlmlJtiiXeCVRKn';
+const MODEL_ID = 'eleven_v4';
 
+// Writes vo/<id>/NN.mp3 for every scene that has no voice file yet: one take per scene.
+// Uses curl so the HTTPS proxy and its injected key are honoured.
+function generate(script, root) {
+  const fs = require('fs');
+  const path = require('path');
+  const { execFileSync } = require('child_process');
+  const id = script.id;
+  const dir = path.join(root, 'vo', id);
+  fs.mkdirSync(dir, { recursive: true });
+  script.scenes.forEach((scene, i) => {
+    const file = path.join(dir, `${String(i + 1).padStart(2, '0')}.mp3`);
+    if (fs.existsSync(file) && fs.statSync(file).size > 0) return;
+    const body = JSON.stringify({ text: ttsPrompt(scene, script.style), model_id: MODEL_ID });
+    const code = execFileSync('curl', ['-s', '-o', file, '-w', '%{http_code}', '-X', 'POST',
+      `https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID}?output_format=mp3_44100_128`,
+      '-H', `xi-api-key: ${process.env.ELEVENLABS_API_KEY || 'proxy'}`, '-H', 'Content-Type: application/json',
+      '--data-binary', '@-'], { input: body }).toString();
+    if (code !== '200') {
+      const msg = fs.readFileSync(file, 'utf8').slice(0, 300);
+      fs.unlinkSync(file);
+      throw new Error(`Sahne ${i + 1}: ElevenLabs ${code} döndü: ${msg}`);
+    }
+    console.log(`${path.relative(root, file)} hazır`);
+  });
+}
+
+module.exports = { ttsPrompt, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, STYLES, VOICE_ID, MODEL_ID };
+
+// Usage: node src/tts.js scripts/<id>.json [--generate]
 if (require.main === module) {
-  const script = require(require('path').resolve(process.argv[2]));
-  script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s, script.style)}`));
+  const path = require('path');
+  const script = require(path.resolve(process.argv[2]));
+  if (process.argv.includes('--generate')) generate(script, path.join(__dirname, '..'));
+  else script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s, script.style)}`));
 }

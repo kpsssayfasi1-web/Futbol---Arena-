@@ -20,8 +20,11 @@ test('spells squares for TTS and joins Turkish suffixes', () => {
 
 test('prefixes the mood tag and honours a manual tts override', () => {
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'Piyon c7!' }, 'energetic'), '[excited] Piyon ce yedi!');
-  // calm (default): soft tag, no shouting, no ALL-CAPS emphasis
-  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }), '[warmly] ce sekiz, Kale.');
+  // calm: soft tag, no shouting, no ALL-CAPS emphasis
+  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }, 'calm'), '[warmly] ce sekiz, Kale.');
+  // plain (default): no emotion tag at all
+  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }), 'ce sekiz, Kale.');
+  assert.strictEqual(ttsPrompt({ mood: 'worried', say: 'Bu bir hata!' }, 'plain'), 'Bu bir hata.');
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'x', tts: 'özel' }), 'özel');
 });
 
