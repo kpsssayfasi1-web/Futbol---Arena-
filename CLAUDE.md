@@ -1,0 +1,35 @@
+# Chess Lab: YouTube satranç kanalı
+
+Bu depo "Chess Lab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
+klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
+
+## Oturum başlangıcı
+
+Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
+
+1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları) ve `chess-shorts/GECMIS.md` dosyalarını oku.
+2. Havuzdan bir format ve konu seç. Ağırlık içerikte: izleyiciye soru sormayan, "DÜŞÜN" sayacı vermeyen
+   ders formatları. Son 3 videonun formatını ve işlenmiş konuları tekrar etme.
+3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
+4. Teslim: video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
+   `GECMIS.md`'ye satır ekle, `npm test` çalıştır, commit edip `main`'e gönder.
+
+Kullanıcı formatı ya da konuyu söylerse onu kullan.
+
+## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
+
+- Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap.
+- Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
+- Anlatım eğitici, adım adım ve sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
+- İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.
+- Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
+  **duygu etiketi yok** (senaryoya `style` yazma). `node src/tts.js scripts/<id>.json --generate`.
+- Ekranda başlığın altındaki yazı büyük harfle çıkar; sol üstte logo ve altında küçük, saydam "CHESS LAB" yazısı.
+
+## Kurulum (her yeni oturumda bir kez)
+
+```bash
+cd chess-shorts
+npm install
+sudo apt-get install -y stockfish   # ffmpeg ve Chromium ortamda hazır
+```
