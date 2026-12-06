@@ -118,15 +118,7 @@
         const k = CS.ease.outCubic(CS.prog(t, mk.t + 0.1, 0.5));
         CS.drawSquareFill(ctx, sq, orient, '#e0393e', 0.62 * k);
         CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * (1 - k) });
-        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k, filter: code[0] === 'b' ? 'grayscale(1) brightness(2.4) contrast(0.5)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
-        return;
-      }
-      // "kazanan" style: every piece of the mated side greys out with its king
-      const am = TL.meta.bannerStyle === 'kazanan' && TL._mateKings.find((k) => t >= k.t && t < k.until);
-      if (am && code[0] === am.color) {
-        const k = CS.ease.outCubic(CS.prog(t, am.t + 0.25, 0.6));
-        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * (1 - k) });
-        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k * 0.8, filter: code[0] === 'b' ? 'grayscale(1) brightness(2.4) contrast(0.5)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
+        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k, filter: code[0] === 'b' ? 'grayscale(1) brightness(3.2) contrast(0.42)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
         return;
       }
       const sq2 = CURRENT_STEP && landingSquash(sq, CURRENT_STEP, t);
@@ -217,6 +209,50 @@
 
   // Every checkmate in the video: the mated king stays marked until the board changes again
   // (the next scene with moves, a rewind or a new position), or to the end of the video.
+  // Mate camera: if the mating piece is far from the king (4+ files or ranks apart) the camera first pushes in
+  // on that piece, then glides over to the king; otherwise it pushes straight in on the king. It stays inside
+  // the board and eases back out at the end of the mate scene. Returns null when no mate camera is running.
+  const CAM = { piece: 1.5, king: 1.7, far: 4 };
+  function mateCamera(t) {
+    const am = TL._mateKings.find((k) => t >= k.t && t < k.stepEnd);
+    if (!am) return null;
+    const orient = TL.meta.orientation;
+    const B = L.board;
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const io = CS.ease.inOutCubic;
+    const bc = { x: B.x + B.size / 2, y: B.y + B.size / 2 };
+    const K = CS.squareCenter(am.sq, orient);
+    const P = CS.squareCenter(am.piece, orient);
+    const far = Math.max(Math.abs(am.sq.charCodeAt(0) - am.piece.charCodeAt(0)), Math.abs(am.sq[1] - am.piece[1])) >= CAM.far;
+    const rel = t - am.t;
+    let x;
+    let y;
+    let z;
+    let arrive;
+    if (far) {
+      const a = io(CS.prog(rel, 0.3, 0.8));
+      const b = io(CS.prog(rel, 1.5, 1.2));
+      x = lerp(lerp(bc.x, P.x, a), K.x, b);
+      y = lerp(lerp(bc.y, P.y, a), K.y, b);
+      z = lerp(lerp(1, CAM.piece, a), CAM.king, b);
+      arrive = 2.7;
+    } else {
+      const a = io(CS.prog(rel, 0.3, 1.1));
+      x = lerp(bc.x, K.x, a);
+      y = lerp(bc.y, K.y, a);
+      z = lerp(1, CAM.king, a);
+      arrive = 1.4;
+    }
+    const o = io(CS.prog(t, am.stepEnd - 0.6, 0.6));
+    x = lerp(x, bc.x, o);
+    y = lerp(y, bc.y, o);
+    z = lerp(z, 1, o);
+    const half = B.size / (2 * z);
+    x = Math.min(Math.max(x, B.x + half), B.x + B.size - half);
+    y = Math.min(Math.max(y, B.y + half), B.y + B.size - half);
+    return { x, y, z, out: o, barAt: am.t + arrive - 0.2 };
+  }
+
   function computeMateKings() {
     TL._mateKings = [];
     TL.steps.forEach((s, i) => {
@@ -226,7 +262,7 @@
         const loser = m.color === 'w' ? 'bK' : 'wK';
         const sq = Object.keys(pcs).find((k) => pcs[k] === loser);
         const next = TL.steps.slice(i + 1).find((n) => n.moves.length || n.transition);
-        TL._mateKings.push({ sq, color: loser[0], t: landing(m), until: next ? next.t0 : Infinity });
+        TL._mateKings.push({ sq, piece: m.to, t: landing(m), stepEnd: s.t1, until: next ? next.t0 : Infinity });
       });
     });
   }
@@ -253,19 +289,12 @@
       if (z > 1.001) CS.drawBoard(ctx, theme, orient);
     }
 
-    // "sinema" style: the camera pushes in on the mated king, staying inside the board
-    const amz = TL.meta.bannerStyle === 'sinema' && TL._mateKings.find((k) => t >= k.t && t < k.until);
-    if (amz) {
-      const B = L.board;
-      const z = 1 + 0.55 * CS.ease.inOutCubic(CS.prog(t, amz.t + 0.35, 1.2));
-      const kc = CS.squareCenter(amz.sq, orient);
-      const half = B.size / (2 * z);
-      const fx0 = Math.min(Math.max(kc.x, B.x + half), B.x + B.size - half);
-      const fy0 = Math.min(Math.max(kc.y, B.y + half), B.y + B.size - half);
-      ctx.translate(B.x + B.size / 2, B.y + B.size / 2);
-      ctx.scale(z, z);
-      ctx.translate(-fx0, -fy0);
-      if (z > 1.001) CS.drawBoard(ctx, theme, orient);
+    const cam = mateCamera(t);
+    if (cam && cam.z > 1.001) {
+      ctx.translate(L.board.x + L.board.size / 2, L.board.y + L.board.size / 2);
+      ctx.scale(cam.z, cam.z);
+      ctx.translate(-cam.x, -cam.y);
+      CS.drawBoard(ctx, theme, orient);
     }
 
     CS.drawBoardSheen(ctx, t);
@@ -324,8 +353,24 @@
     }
     ctx.restore();
 
-    // label pill drawn outside the zoom so it stays crisp & readable
-    if (last && last.glyph) CS.drawGlyphLabel(ctx, last.to, last.glyph, orient, t - landing(last));
+    // while the mate camera is in, the board's edges darken a little
+    if (cam && cam.z > 1.001) {
+      const B = L.board;
+      const k = (cam.z - 1) / (CAM.king - 1);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(B.x, B.y, B.size, B.size);
+      ctx.clip();
+      const vig = ctx.createRadialGradient(B.x + B.size / 2, B.y + B.size / 2, B.size * 0.3, B.x + B.size / 2, B.y + B.size / 2, B.size * 0.75);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, `rgba(0,0,0,${0.55 * k})`);
+      ctx.fillStyle = vig;
+      ctx.fillRect(B.x, B.y, B.size, B.size);
+      ctx.restore();
+    }
+
+    // label pill drawn outside the zoom so it stays crisp & readable (not while the mate camera is in)
+    if (last && last.glyph && !(cam && cam.z > 1.001)) CS.drawGlyphLabel(ctx, last.to, last.glyph, orient, t - landing(last));
   }
 
   function mascotState(i, t) {
@@ -377,10 +422,10 @@
     if (step.transition === 'rewind') CS.drawRewind(ctx, t - step.t0);
     if (step.transition === 'chapter') CS.drawChapterCard(ctx, step, t - step.t0, theme);
     if (step.fast) CS.drawFastForward(ctx, step, t, theme);
-    if (step.banner) {
-      const amb = TL._mateKings.find((k) => t >= k.t && t < k.until);
-      CS.drawBanner(ctx, { style: TL.meta.bannerStyle, kingSq: amb && amb.sq, orient: TL.meta.orientation, ...step.banner }, t - fx - 0.15, step.t1 - fx - 0.15);
-    }
+    // the result bar waits for the mate camera to reach the king
+    const barCam = step.banner && mateCamera(t);
+    const barDelay = barCam ? Math.max(0, barCam.barAt - (fx + 0.15)) : 0;
+    if (step.banner) CS.drawBanner(ctx, { ...step.banner, delay: barDelay }, t - fx - 0.15, step.t1 - fx - 0.15);
     if (step.cta) CS.drawCta(ctx, TL.meta.channel || {}, t - step.t0);
 
     const visibleLine = step.line.slice(0, step.line.length - step.moves.filter((m) => landing(m) > t).length);
@@ -388,10 +433,8 @@
     // The think-timer bar sits where the move ribbon is: hide the ribbon meanwhile.
     const timerBar = step.timer && step.timerStyle !== 'overlay';
     let ribbonAlpha = timerBar ? 1 - CS.prog(t - step.t0, 0, 0.25) + CS.prog(t - step.t0, step.timer + 0.6, 0.35) : 1;
-    // result styles that sit under the board take the ribbon's place while they show
-    if (step.banner && ['alt', 'rozet', 'sinema'].includes(TL.meta.bannerStyle)) {
-      ribbonAlpha *= 1 - CS.prog(t - fx - 0.15, 0, 0.25);
-    }
+    // the result bar takes the ribbon's place under the board while it shows
+    if (step.banner) ribbonAlpha *= 1 - CS.prog(t - fx - 0.15 - barDelay, 0, 0.25);
     if (ribbonAlpha > 0) {
       ctx.save();
       ctx.globalAlpha = CS.clamp(ribbonAlpha);

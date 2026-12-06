@@ -175,7 +175,6 @@ async function main() {
   const wavFile = path.join(outDir, 'audio.wav');
   writeWav(wavFile, audio.samples);
 
-  if (args['banner-style']) timeline.meta.bannerStyle = String(args['banner-style']);
   fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify(timeline, null, 1));
   fs.writeFileSync(path.join(outDir, 'timeline.js'), 'window.TIMELINE = ' + JSON.stringify(timeline) + ';');
   fs.mkdirSync(path.join(ROOT, 'seslendirme'), { recursive: true });
