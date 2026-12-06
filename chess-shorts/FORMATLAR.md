@@ -317,20 +317,24 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
    * kareler yazıyla okunur ("he yedi")
    * Bir cümle çıkarılacaksa önce mevcut ses kelime zamanlarına göre kırpılır; kredi harcanmaz.
 4. **Logo filigranı:** Kanal logosunun atı (`assets/brand/watermark.png`) her videoda otomatik çıkar:
-   * atın altında küçük, aynı saydamlıkta "CHESS LAB" yazısı (beyaz, saydam; arka planın rengini alır)
+   * atın altında küçük, aynı saydamlıkta **"CHESSLAB"** yazısı: tek kelime, boşluksuz, logodaki harflerle
+     (`assets/brand/watermark-name.png`; beyaz, saydam, arka planın rengini alır)
    * videoda sol üstte, %32 saydamlıkta
    * kapakta sol altta
    * Kapatmak için senaryoya `"watermark": false` yazılır.
-5. **Başlık altı yazı:** `subtitle` videoda her zaman BÜYÜK HARFLE çıkar ("SATRANÇ DERSİ · ZORLAYICI HAMLELER"); senaryoda normal yazılabilir.
-6. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
-7. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
+5. **Marka yazımı (2026-12-06'dan beri):** logoda, banner'da, filigranda ve ekrandaki her marka yazısında
+   (maskot etiketi, kapanış sahnesi) kanal adı birleşik yazılır: **CHESSLAB**. "CHESS LAB" (ayrık) artık kullanılmaz.
+   Logo: `branding/chess-lab-logo-final.png` (eski ayrık hâli `chess-lab-logo-ayrik.png`, yalnızca arşiv).
+6. **Başlık altı yazı:** `subtitle` videoda her zaman BÜYÜK HARFLE çıkar ("SATRANÇ DERSİ · ZORLAYICI HAMLELER"); senaryoda normal yazılabilir.
+7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
+8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
    * açıklama, sonunda: "♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!"
    * en fazla 15 hashtag; `#chesslab` her zaman olur
    * etiketler, ilk etiket her zaman "chess lab"
    * sabit yorum
    * `node src/publish.js` sınırları kontrol eder.
-8. **Teslim:** üretilenler şunlardır:
+9. **Teslim:** üretilenler şunlardır:
    * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
    * `output/<id>_kapak.jpg`
    * `yayin/<id>.md`

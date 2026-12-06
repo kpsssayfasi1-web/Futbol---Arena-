@@ -355,30 +355,37 @@
   // Shorts UI, which uses the top-right and the bottom of the screen).
   // Landscape videos carry it in the top-right corner, beside the title.
   // The channel name sits under the knight in the same see-through white, so it takes on
-  // the colour of whatever background is behind it.
-  CS.WATERMARK_NAME = 'CHESS LAB';
+  // the colour of whatever background is behind it. It is written as one word, CHESSLAB,
+  // with the logo's own lettering (assets/brand/watermark-name.png); Poppins is the fallback.
+  CS.WATERMARK_NAME = 'CHESSLAB';
   CS.drawWatermark = function (ctx, spot = L.watermark) {
     const img = CS.WATERMARK;
     if (!img) return;
-    const name = spot.name === false ? '' : CS.WATERMARK_NAME;
+    const showName = spot.name !== false;
+    const nameImg = showName ? CS.WATERMARK_NAME_IMG : null;
     const nameSize = Math.round(spot.h * 0.15);
-    const knightH = name ? spot.h - nameSize * 1.25 : spot.h;
+    const knightH = showName ? spot.h - nameSize * 1.25 : spot.h;
     const w = (img.width / img.height) * knightH;
     ctx.save();
     ctx.font = `800 ${nameSize}px Poppins`;
     if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(nameSize * 0.12)}px`;
-    const nameW = name ? ctx.measureText(name).width : 0;
+    let nameW = 0;
+    if (nameImg) nameW = (nameImg.width / nameImg.height) * nameSize;
+    else if (showName) nameW = ctx.measureText(CS.WATERMARK_NAME).width;
     const blockW = Math.max(w, nameW);
     // keep the block on screen: shift it left when it would cross the right edge
     const x = Math.min(spot.x, L.W - 16 - blockW);
     const cx = x + blockW / 2;
+    const nameY = spot.y + knightH + nameSize * 0.2;
     ctx.globalAlpha = spot.alpha;
     ctx.drawImage(img, cx - w / 2, spot.y, w, knightH);
-    if (name) {
+    if (nameImg) {
+      ctx.drawImage(nameImg, cx - nameW / 2, nameY, nameW, nameSize);
+    } else if (showName) {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillText(name, cx, spot.y + knightH + nameSize * 0.2);
+      ctx.fillText(CS.WATERMARK_NAME, cx, nameY);
     }
     ctx.restore();
   };
@@ -473,7 +480,7 @@
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
     ctx.font = '900 54px Poppins';
-    ctx.fillText(channel.name || 'CHESS LAB', 0, -110);
+    ctx.fillText(channel.name || 'CHESSLAB', 0, -110);
     if (channel.handle) {
       ctx.fillStyle = 'rgba(255,255,255,0.7)';
       ctx.font = '600 34px Poppins';

@@ -18,7 +18,7 @@
 // Banners built around the channel's own logo (chess-lab-logo-final.png, black on white).
 // The logo's knight, wordmark and crown divider are cut out of that file and recoloured,
 // so the banner uses exactly the logo's lettering. Rendered by branding/render-final.js.
-const PARTS = { knight: [390, 160, 476, 713], word: [171, 918, 913, 103], divider: [251, 1044, 756, 80] };
+const PARTS = { knight: [390, 160, 476, 713], word: [186, 918, 882, 103], divider: [251, 1044, 756, 80] };
 const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
 const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 

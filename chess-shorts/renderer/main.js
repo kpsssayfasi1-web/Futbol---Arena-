@@ -24,6 +24,7 @@
     await document.fonts.load('600 40px Poppins');
     await CS.loadPieces(timeline.meta.pieceSet, opts.pieceBase || '../assets/pieces', opts.pieceData);
     CS.WATERMARK = opts.watermark ? await CS.loadImage(opts.watermark) : null;
+    CS.WATERMARK_NAME_IMG = opts.watermarkName ? await CS.loadImage(opts.watermarkName) : null;
     buildEvalEvents();
     return true;
   };
@@ -362,7 +363,7 @@
     const mp = CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
     ctx.save();
     ctx.globalAlpha = CS.clamp(mp);
-    CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'CHESS LAB', theme.accent);
+    CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'CHESSLAB', theme.accent);
     ctx.restore();
     if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
     CS.drawEmote(ctx, step.mood, t - step.t0, t);

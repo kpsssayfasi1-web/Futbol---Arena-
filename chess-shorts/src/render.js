@@ -49,8 +49,8 @@ function pieceDataUrls(set) {
 }
 
 // Channel logo silhouette (white, transparent background), drawn in a corner of each frame.
-function watermarkDataUrl() {
-  const file = path.join(ROOT, 'assets', 'brand', 'watermark.png');
+function watermarkDataUrl(name = 'watermark.png') {
+  const file = path.join(ROOT, 'assets', 'brand', name);
   return fs.existsSync(file) ? 'data:image/png;base64,' + fs.readFileSync(file).toString('base64') : null;
 }
 
@@ -60,7 +60,12 @@ async function openRenderer(browser, timeline) {
   await page.goto('file://' + path.join(ROOT, 'renderer', 'index.html'));
   const pieceData = pieceDataUrls(timeline.meta.pieceSet);
   const watermark = timeline.meta.watermark ? watermarkDataUrl() : null;
-  await page.evaluate(([tl, pd, wm]) => window.CS.init(tl, { pieceData: pd, watermark: wm }), [timeline, pieceData, watermark]);
+  // the channel name as lettered in the logo ("CHESSLAB", one word)
+  const watermarkName = timeline.meta.watermark ? watermarkDataUrl('watermark-name.png') : null;
+  await page.evaluate(
+    ([tl, pd, wm, wn]) => window.CS.init(tl, { pieceData: pd, watermark: wm, watermarkName: wn }),
+    [timeline, pieceData, watermark, watermarkName],
+  );
   return page;
 }
 

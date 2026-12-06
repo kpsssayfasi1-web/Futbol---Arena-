@@ -6,9 +6,14 @@ Kanal logosu kanal sahibinin kendi tasarımı: `chess-lab-logo-final.png`. Banne
 `node branding/render-final.js` ile üretilir (kaynak: `branding/brand-final.html`); at, yazı ve taçlı
 çizgi doğrudan logo dosyasından kesilip kullanılır.
 
+2026-12-06: kanal adı her yerde birleşik yazılır, **CHESSLAB**. Logodaki "CHESS" ile "LAB" arasındaki boşluk,
+harflerin kendisine dokunmadan, harf aralığı kadar kapatıldı; banner'lar ve video filigranındaki yazı
+(`assets/brand/watermark-name.png`) bu logodan üretildi.
+
 | Dosya | Boyut | Nereye |
 |-------|-------|--------|
-| `chess-lab-logo-final.png` | 1254×1254 | Logo (yazılı tam hâli) |
+| `chess-lab-logo-final.png` | 1254×1254 | Logo (yazılı tam hâli, "CHESSLAB" birleşik) |
+| `chess-lab-logo-ayrik.png` | 1254×1254 | Arşiv: logonun ilk, "CHESS LAB" ayrık hâli (kullanılmıyor) |
 | `chess-lab-profil.png` | 800×800 | YouTube profil resmi önerisi: yalnızca at, küçük boyutta net okunur |
 | `chess-lab-banner-siyah.png` | 2560×1440 | Banner (önerilen, koyu) |
 | `chess-lab-banner-beyaz.png` | 2560×1440 | Banner (açık alternatif) |
