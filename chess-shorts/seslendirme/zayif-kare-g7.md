@@ -1,4 +1,4 @@
-# Seslendirme metni — ZAYIF KARE: g7
+# Seslendirme metni — ZAYIF KARE
 
 Toplam süre: ~57 sn. Her satırı ayrı dosya olarak kaydet:
 `vo/zayif-kare-g7/01.mp3`, `02.mp3` ... Dosyalar varsa video süreleri sese göre otomatik ayarlanır.
