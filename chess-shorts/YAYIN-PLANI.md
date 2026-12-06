@@ -9,12 +9,18 @@ Videolar oturumlarda toplu üretilir; kanal sahibi onları YouTube Studio'da **Z
 
 | Gün | Shorts | Uzun video |
 |---|---|---|
-| Pazartesi, Salı, Perşembe, Cumartesi | 12:00, 17:00, 20:30 | — |
+| Pazartesi, Salı, Perşembe, Cumartesi | 12:00, 17:00, 21:00 | — |
 | Çarşamba | 12:00, 21:00 | **18:00** |
 | Cuma | 12:00, 21:00 | **18:00** |
 | Pazar | 11:00, 20:00 | **13:00** |
 
 Haftada **18 Shorts + 3 uzun video**. Uzun video günlerinde 2 Shorts çıkar; o günün ana işi uzun videodur.
+Akşam Shorts'u her gün aynı saatte, 21:00'de çıkar.
+
+Saatlerin dayanağı (6 Aralık araştırması): YouTube'a göre yükleme saati uzun vadede belirleyici değil; farklar
+küçük (en iyi ve en kötü gün arası ~%8), düzenli paylaşım daha önemli. Genel verilerde en güçlü yükleme aralığı
+21:00–00:00; Shorts için Cuma 16:00–19:00, uzun video için hafta sonu (özellikle Pazar) öne çıkıyor. 12:00 öğle
+arasına, 17:00 okul ve iş çıkışına denk gelir; Pazar 13:00 akşam maçlarıyla çakışmaz.
 
 **4. Shorts** henüz yok; "Ölçüm ve karar kuralları"ndaki koşul sağlanınca Pazartesi, Salı, Perşembe ve Cumartesi
 günlerine 14:30'da bir Shorts eklenir (haftada 22 Shorts).
@@ -37,6 +43,11 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 * Haftada yaklaşık 5–6 oturum:
   * 3 oturumda birer uzun video ("Chess Lab için yeni video yapalım. Format: Uzun Ders (yatay).")
   * 2–3 oturumda toplu Shorts ("Chess Lab için 6 shorts videosu yapalım."), haftada toplam 18.
+* Her toplu Shorts teslimi bir **yayın sırası tablosu** içerir: hangi Shorts hangi gün, saat kaçta çıkacak ve
+  İlgili video alanına ne yazılacak. Kanal sahibi Studio'da bu tabloya göre zamanlar.
+* **Saatlere format dağıtımı:** bir format hep aynı saate düşmez; aynı format sırayla 12:00, 17:00 ve 21:00'e
+  verilir. Örnek: Mat Deseni Dersi bu hafta 12:00'de çıktıysa bir sonrakinde 17:00'de, sonra 21:00'de çıkar.
+  Böylece bir saatin iyi görünmesi, o saate hep güçlü bir format düştüğü için olmaz; saatler adil karşılaştırılır.
 * **Shorts süresi: 55–60 sn** (en fazla 65 sn). Giriş ve kapanış cümleleri kısa tutulur, içerikten kesilmez.
   `render.js` 65 sn'yi aşan Shorts için uyarı verir.
 * Aynı gün çıkacak Shorts'lar farklı formatlardan olur.
@@ -45,16 +56,21 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 ## Hafta konusu
 
 Her haftanın bir konusu vardır. O haftanın uzun videolarının en az biri bu konudandır ve her toplu Shorts
-üretiminde en az 2 Shorts bu konudan seçilir. Her Shorts'un YouTube bilgilerinde (`youtube.relatedVideo`) o
-haftanın konuya en yakın uzun videosu yazılır (emin olunamazsa haftanın konu videosu); kanal sahibi yüklerken
-bunu **İlgili video** alanına ekler. Böylece Shorts izleyicisi uzun videoya taşınır.
+üretiminde en az 2 Shorts bu konudan seçilir.
+
+**İlgili video kuralı:** Her Shorts'un YouTube bilgilerine (`youtube.relatedVideo`) yalnızca o Shorts'un yayın
+anında **zaten yayında olan** ve konusuna en yakın uzun video yazılır; kanal sahibi yüklerken bunu **İlgili video**
+alanına ekler. Henüz yayınlanmamış uzun videoya bağlantı kurulmaz (bağlantı çalışmaz ve Shorts izleyiciyi hiçbir
+yere taşımaz). Bu yüzden haftanın ana bağlantısı genellikle bir önceki haftanın uzun videolarıdır. Yayında uygun
+uzun video yoksa alan boş bırakılır ve yayın sırası tablosuna "uzun video çıkınca ekle: <video>" diye not düşülür;
+kanal sahibi o uzun video yayına girince bağlantıyı Studio'dan sonradan ekler.
 
 En çok izlenen Shorts konuları sonraki haftaların uzun dersleri olur. Yeni haftanın konusunu Claude önerir ve bu
 tabloya yazar.
 
 | Hafta | Tarih | Uzun videolar (Çarşamba, Cuma, Pazar) | Hafta konusu |
 |---|---|---|---|
-| 1 | 7–13 Aralık | Çarşamba: `yedi-mat-deseni`, hazır (konu videosu) · Cuma: belirlenecek · Pazar: belirlenecek | Mat desenleri |
+| 1 | 7–13 Aralık | Çarşamba: `yedi-mat-deseni`, hazır (konu videosu) · Cuma: belirlenecek · Pazar: belirlenecek | Mat desenleri (Çarşamba 18:00'den önceki Shorts'lara bağlantı, video yayına girince eklenir) |
 | 2 | 14–20 Aralık | Belirlenecek | Belirlenecek |
 | 3 | 21–27 Aralık | Belirlenecek | Belirlenecek |
 
@@ -77,7 +93,11 @@ yetmiyorsa kanal sahibine söylenir.
 
 * **Shorts:** ilk 48 saatteki izlenme ve "İzlemeyi seçti" oranı
 * **Uzun video:** kapak tıklanma oranı, ortalama izleme süresi ve toplam izlenme saati
-* **Saatler:** Analiz → Kitle → "İzleyicilerinizin YouTube'da olduğu zamanlar"; saatler buna göre kaydırılır.
+* **Saatler:** her paylaşım saatinin (12:00, 17:00, 21:00) Shorts'larının ilk 48 saatlik ortalama izlenmesi
+  karşılaştırılır. Bir saat diğerlerinden ~%20'den fazla geride kalırsa o saat kaydırılır; küçük farklara göre
+  değişiklik yapılmaz.
+* **Kitle saatleri:** Analiz → Kitle → "İzleyicilerinizin YouTube'da olduğu zamanlar" raporu yeterli izleyici
+  birikince görünür (beklenen: Ocak ortası). Saatlerle ilgili asıl karar bu rapora göre verilir.
 
 İleri adım kuralı:
 

@@ -27,7 +27,10 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
 * **Hafta konusu** (`YAYIN-PLANI.md`): her toplu Shorts üretiminde en az 2 video o haftanın konusundan seçilir;
-  bu Shorts'ların `youtube.relatedVideo` alanına o haftanın uzun videosu yazılır.
+  `youtube.relatedVideo` alanına yalnızca Shorts'un yayın anında zaten yayında olan, konuya en yakın uzun video
+  yazılır (yayınlanmamış videoya bağlantı kurulmaz; ayrıntı `YAYIN-PLANI.md`).
+* Toplu üretim teslimi bir yayın sırası tablosu (gün, saat, İlgili video) içerir; aynı format sırayla 12:00, 17:00
+  ve 21:00'e dağıtılır.
 * Toplu üretimde aynı gün çıkacak Shorts'lar farklı formatlardan olur.
 * **Ders numarası yok (2026-12-06'dan beri):** başlıkta, alt başlıkta, kapakta, YouTube başlıklarında ve anlatımda
   "Ders 1", "Ders 2", "birinci ders" gibi numaralar kullanılmaz. Videonun üstünde yalnızca başlık (`title`), altında
