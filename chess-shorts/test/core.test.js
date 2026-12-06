@@ -22,9 +22,12 @@ test('prefixes the mood tag and honours a manual tts override', () => {
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'Piyon c7!' }, 'energetic'), '[excited] Piyon ce yedi!');
   // calm: soft tag, no shouting, no ALL-CAPS emphasis
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }, 'calm'), '[warmly] ce sekiz, Kale.');
-  // plain (default): no emotion tag at all
-  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }), 'ce sekiz, Kale.');
+  // plain: no emotion tag at all
   assert.strictEqual(ttsPrompt({ mood: 'worried', say: 'Bu bir hata!' }, 'plain'), 'Bu bir hata.');
+  // minimal (default): one light tag, never whispering or excitement
+  assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'c8, KALE!' }), '[warmly] ce sekiz, Kale.');
+  assert.strictEqual(ttsPrompt({ mood: 'worried', say: 'Bu bir hata!' }), '[serious] Bu bir hata.');
+  assert.strictEqual(ttsPrompt({ mood: 'neutral', say: 'Şah e8.' }), 'Şah e sekiz.');
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'x', tts: 'özel' }), 'özel');
 });
 
@@ -104,4 +107,12 @@ test('the long lesson has valid YouTube data without #shorts and with chess lab 
   assert.ok(!s.youtube.hashtags.includes('#shorts'));
   assert.ok(s.youtube.hashtags.includes('#chesslab'));
   assert.strictEqual(s.youtube.tags[0], 'chess lab');
+});
+
+test('minimal style never whispers, never gets excited, uses at most one tag', () => {
+  const { MINIMAL_TAG } = require('../src/tts');
+  Object.values(MINIMAL_TAG).forEach((tag) => {
+    assert.ok(!/softly|whisper|excited|dramatic|surprised|nervous/.test(tag), tag);
+    assert.ok((tag.match(/\[/g) || []).length <= 1, tag);
+  });
 });

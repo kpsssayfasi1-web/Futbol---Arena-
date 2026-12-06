@@ -3,7 +3,7 @@
 const LETTERS = { a: 'a', b: 'be', c: 'ce', d: 'de', e: 'e', f: 'fe', g: 'ge', h: 'he' };
 const DIGITS = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz'];
 
-// Calm narrator (default): warm and steady; mood only tints the delivery.
+// Calm narrator (older scripts): warm and steady; mood only tints the delivery.
 const CALM_TAG = {
   neutral: '[calmly]',
   smile: '[warmly]',
@@ -13,6 +13,20 @@ const CALM_TAG = {
   smug: '[warmly]',
   worried: '[softly]',
   sad: '[softly]',
+};
+
+// Minimal narrator (default since 2026-12-06): a little feeling, never much.
+// At most one light tag per line; no whispering ([softly]) and no excitement
+// ([excited], [dramatically]). Neutral lines get no tag at all.
+const MINIMAL_TAG = {
+  neutral: '',
+  smile: '[warmly]',
+  excited: '[warmly]',
+  shock: '[curious]',
+  think: '[curious]',
+  smug: '[warmly]',
+  worried: '[serious]',
+  sad: '[serious]',
 };
 
 // Energetic style (the old one), kept for scripts that ask for it.
@@ -45,23 +59,22 @@ function calmText(text) {
 }
 
 // Styles:
-//   plain (default): no emotion tags at all, an even, neutral narrator voice
-//   calm: soft tags ([warmly], [softly], ...) that only tint the delivery
+//   minimal (default): one light tag per line (MINIMAL_TAG), calm text
+//   plain: no tags at all
+//   calm: older soft tags, includes [softly]; kept for older scripts
 //   energetic: the old excited style
-const STYLES = ['plain', 'calm', 'energetic'];
+const STYLES = ['minimal', 'plain', 'calm', 'energetic'];
 
-function ttsPrompt(scene, style = 'plain') {
+function ttsPrompt(scene, style = 'minimal') {
   if (scene.tts) return scene.tts; // hand-written override wins
   const text = speakSquares(scene.say || '');
   if (style === 'energetic') {
     const tag = MOOD_TAG[scene.mood || 'neutral'];
     return `${tag ? tag + ' ' : ''}${text}`.trim();
   }
-  if (style === 'calm') {
-    const tag = CALM_TAG[scene.mood || 'neutral'];
-    return `${tag ? tag + ' ' : ''}${calmText(text)}`.trim();
-  }
-  return calmText(text).trim();
+  if (style === 'plain') return calmText(text).trim();
+  const tag = (style === 'calm' ? CALM_TAG : MINIMAL_TAG)[scene.mood || 'neutral'];
+  return `${tag ? tag + ' ' : ''}${calmText(text)}`.trim();
 }
 
 // ElevenLabs settings for the channel narrator (see FORMATLAR.md).
@@ -94,7 +107,7 @@ function generate(script, root) {
   });
 }
 
-module.exports = { ttsPrompt, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, STYLES, VOICE_ID, MODEL_ID };
+module.exports = { ttsPrompt, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, MINIMAL_TAG, STYLES, VOICE_ID, MODEL_ID };
 
 // Usage: node src/tts.js scripts/<id>.json [--generate]
 if (require.main === module) {

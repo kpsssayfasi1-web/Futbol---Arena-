@@ -56,9 +56,10 @@ Her render şunları da yazar:
 * Ses dosyalarını `vo/<video>/01.mp3, 02.mp3 ...` olarak koy. Varsa sahne süreleri sese göre ayarlanır,
   maskotun ağzı sesin şiddetine göre hareket eder. Yoksa okuma hızına göre tahmini süre kullanılır.
 * `node src/tts.js scripts/<video>.json` — TTS komutlarını listeler (kare adları "ce sekiz" diye okunur).
-* Ton: senaryoda `"style": "calm"` (varsayılan önerilen) sakin, sıcak bir anlatım verir: duygu etiketleri
-  yumuşatılır (`[warmly]`, `[softly]`, `[curious]`), ünlemler noktaya, BÜYÜK HARF kelimeler normale çevrilir.
-  Daha coşkulu anlatım için `"style": "energetic"`.
+* Ton: varsayılan `minimal`: satır başına en fazla bir hafif etiket (`[warmly]`, `[curious]`, `[serious]`),
+  fısıltı ve heyecan yok; ünlemler noktaya, BÜYÜK HARF kelimeler normale çevrilir. Diğer stiller: `plain`
+  (etiketsiz), `calm` (eski videolar, `[softly]` içerir), `energetic` (coşkulu).
+* `node src/tts.js scripts/<video>.json --generate` — eksik ses dosyalarını ElevenLabs ile üretir.
 
 ## Pozisyondan mata: devamını kurgulamak
 

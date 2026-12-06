@@ -303,8 +303,15 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 3. **Seslendirme (ElevenLabs):**
    * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
    * model: `eleven_v4`, her sahne için tek üretim
-   * **duygu yok:** senaryoya `style` yazılmaz (varsayılan `plain`): duygu etiketi, ünlem ve BÜYÜK HARF vurgusu
-     seslendirmeye gitmez; düz, eşit bir anlatım olur. (`calm` ve `energetic` yalnızca eski videolarda.)
+   * **minimal duygu:** senaryoya `style` yazılmaz (varsayılan `minimal`). Sahnenin `mood`'una göre satıra en fazla
+     bir hafif etiket eklenir; nötr satır etiketsizdir:
+     * `smile`, `excited`, `smug` → `[warmly]`
+     * `think`, `shock` → `[curious]`
+     * `worried`, `sad` → `[serious]`
+     * `neutral` → etiket yok
+   * **yasak:** fısıltı (`[softly]`, `[whispers]`) ve aşırı heyecan (`[excited]`, `[dramatically]`, `[surprised]`).
+     Ünlemler noktaya, BÜYÜK HARF vurgular normale çevrilir.
+   * Sıfır duygu da istenmiyor; `plain` (etiketsiz) yalnızca kullanıcı isterse. `calm` ve `energetic` eski videolarda kaldı.
    * üretim: `node src/tts.js scripts/<id>.json --generate` (yalnızca eksik dosyaları üretir)
    * dosyalar: `vo/<id>/NN.mp3` (sahne N ↔ NN.mp3)
    * kareler yazıyla okunur ("he yedi")

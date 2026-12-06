@@ -23,7 +23,8 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 - Anlatım eğitici, adım adım ve sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
-  **duygu etiketi yok** (senaryoya `style` yazma). `node src/tts.js scripts/<id>.json --generate`.
+  **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
+  fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
 - Ekranda başlığın altındaki yazı büyük harfle çıkar; sol üstte logo ve altında küçük, saydam "CHESS LAB" yazısı.
 
 ## Kurulum (her yeni oturumda bir kez)

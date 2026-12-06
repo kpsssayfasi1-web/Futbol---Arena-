@@ -4,6 +4,7 @@ const { ttsPrompt } = require('./tts');
 
 const CALM = 'Sakin anlatıcı; sıcak, acele etmeden.';
 const PLAIN = 'Düz anlatım; duygu etiketi yok, sakin ve eşit tempo.';
+const MINIMAL = 'Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok.';
 const DELIVERY = {
   neutral: 'Sakin, anlatıcı tonu.',
   smile: 'Gülümseyerek, sıcak.',
@@ -33,9 +34,9 @@ function writeVoiceoverSheet(timeline, file, script) {
   ];
   timeline.steps.forEach((s, i) => {
     const n = String(i + 1).padStart(2, '0');
-    lines.push(`| ${n} | ${fmt(s.t0)} | ${{ energetic: DELIVERY[s.mood] || '', calm: CALM }[script.style] ?? PLAIN} | ${s.say.replace(/\|/g, '/')} |`);
+    lines.push(`| ${n} | ${fmt(s.t0)} | ${{ energetic: DELIVERY[s.mood] || '', calm: CALM, plain: PLAIN }[script.style] ?? MINIMAL} | ${s.say.replace(/\|/g, '/')} |`);
   });
-  lines.push('', `## ElevenLabs komutları (eleven_v4${script.style === 'calm' || script.style === 'energetic' ? ', duygu etiketli' : ', duygu etiketi yok'})`, '', '```');
+  lines.push('', `## ElevenLabs komutları (eleven_v4${{ calm: ', duygu etiketli', energetic: ', duygu etiketli', plain: ', duygu etiketi yok' }[script.style] ?? ', minimal duygu'})`, '', '```');
   script.scenes.forEach((s, i) => lines.push(`${String(i + 1).padStart(2, '0')}  ${ttsPrompt(s, script.style)}`));
   lines.push('```');
   fs.writeFileSync(file, lines.join('\n') + '\n');
