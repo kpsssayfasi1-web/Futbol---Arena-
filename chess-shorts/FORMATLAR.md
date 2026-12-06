@@ -333,16 +333,29 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
-   * açıklama, sonunda: "♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!"
+   * açıklama, sonunda: "♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!"
    * en fazla 15 hashtag; `#chesslab` her zaman olur
    * etiketler, ilk etiket her zaman "chess lab"
    * sabit yorum
    * `node src/publish.js` sınırları kontrol eder.
-9. **Teslim:** üretilenler şunlardır:
+9. **Doğrulama (2026-12-06'dan beri, her videoda zorunlu; hata payı yok):** `node src/verify.js scripts/<id>.json`
+   senaryoyu hamle hamle denetler ve `dogrulama/<id>.md` raporunu yazar. `render.js` önce bunu çalıştırır;
+   tek hata bile varsa video üretilmez. Denetlenenler:
+   * her hamle `chess.js`'e göre geçerli; `#` ve MAT afişi gerçekten mat; yazıdaki hamle sahnede oynanan hamle
+   * anlatımdaki iddialar: "tek kare: g8", "tek yasal hamle", "çifte şah", "şah çekiyor", "bu mat",
+     "d6'daki piyon" / "f8'de kale duruyor" gibi taş-kare cümleleri pozisyonla karşılaştırılır
+   * Stockfish (derinlik ≥ 24): mat videolarında saldıran en hızlı matı, savunan en uzun direnişi oynar;
+     diğer videolarda işaretsiz her hamle en iyi hamleden en fazla 0,5 piyon geride olur. `?`/`??` hamleler gerçekten
+     en az 1 piyon kaybettirir, `!`/`!!` hamleler en iyi hamledir; `!!` ya da `"verify": {"unique": true}` tek çözüm ister.
+   * "Ya şöyle olsaydı" sahneleri `goto` ya da `"alt": true` taşır; tarihi oyun ve etütlerde `"verify": {"historical": true}`.
+   * Uyarılar (soru işareti, ayrık "Chess Lab") rapora yazılır ve üretimden önce giderilir.
+   * Ayrıca her videonun kontrol kareleri (`--stills`) açılıp gözle bakılır: taşlar, oklar, yazılar ve CHESSLAB etiketi.
+10. **Teslim:** üretilenler şunlardır:
    * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
    * `output/<id>_kapak.jpg`
    * `yayin/<id>.md`
    * `seslendirme/<id>.md`
+   * `dogrulama/<id>.md` (hatasız doğrulama raporu)
    * `GECMIS.md`'ye yeni satır
    * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
 
@@ -350,6 +363,7 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 
 ```bash
 cd chess-shorts
+node src/verify.js scripts/<id>.json           # hamle ve iddia doğrulaması (render bunu kendisi de yapar)
 node src/tts.js scripts/<id>.json              # seslendirme komutları
 node src/tts.js scripts/<id>.json --generate   # eksik ses dosyalarını ElevenLabs ile üret
 node src/render.js scripts/<id>.json --stills 2,30,60   # kontrol kareleri

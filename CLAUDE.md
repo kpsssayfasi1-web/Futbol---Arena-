@@ -13,7 +13,7 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
    ders formatları. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
-4. Teslim: video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
+4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
    `GECMIS.md`'ye satır ekle, `npm test` çalıştır, commit edip `main`'e gönder.
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
@@ -23,6 +23,9 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap.
 - Shorts 55–60 sn (en fazla 65); uzun video yatay ders. Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
+- **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
+  anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
+  kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
 - Anlatım eğitici, adım adım ve sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,

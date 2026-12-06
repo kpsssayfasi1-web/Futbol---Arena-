@@ -9,6 +9,7 @@ const { build } = require('./build');
 const { mix, writeWav, mouthEnvelope } = require('./audio');
 const { writeVoiceoverSheet } = require('./voiceover');
 const { writePublishSheet } = require('./publish');
+const { verifyScript, writeReport } = require('./verify');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
@@ -142,11 +143,25 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const scriptPath = args._[0];
   if (!scriptPath) {
-    console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya]');
+    console.error('Kullanım: node src/render.js scripts/<video>.json [--stills 1,5] [--workers 4] [--music synth|none|dosya] [--no-verify]');
     process.exit(1);
   }
   const fps = parseInt(args.fps || '60', 10);
   const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  script.id = script.id || path.basename(scriptPath, '.json');
+  // No video is rendered until every move and claim checks out (src/verify.js). Skip: --no-verify
+  if (!args['no-verify']) {
+    const depth = Math.max(24, parseInt(args['verify-depth'] || '24', 10));
+    const res = await verifyScript(script, { depth });
+    writeReport(script, res, depth);
+    res.warnings.forEach((w) => console.warn(`UYARI: ${w}`));
+    if (res.errors.length) {
+      res.errors.forEach((e) => console.error(`HATA: ${e}`));
+      console.error(`Doğrulama başarısız (${res.errors.length} hata), video üretilmedi. Rapor: dogrulama/${script.id}.md`);
+      process.exit(2);
+    }
+    console.log(`Doğrulama: hata yok (Stockfish derinlik ${depth}, ${res.mode}).`);
+  }
   const channel = {};
   if (args.name) channel.name = args.name;
   if (args.handle) channel.handle = args.handle;

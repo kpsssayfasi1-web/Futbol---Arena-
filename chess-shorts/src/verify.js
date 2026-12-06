@@ -1,0 +1,257 @@
+#!/usr/bin/env node
+// Checks a video script before it is rendered, so no video goes out with a wrong move or
+// a wrong claim. render.js runs this first and stops on any error (skip: --no-verify).
+//
+// Usage: node src/verify.js scripts/<id>.json [--depth 24] [--no-engine]
+//
+// Checks:
+//   chess: every move is legal; "#" moves and MAT banners really are checkmate; the
+//     caption's move matches the move played; squares in highlights and arrows exist.
+//   claims in the narration: "tek kare: e8" (the king's only square), "tek yasal hamle",
+//     "çifte şah", "şah çekiyor", "bu mat", and "d6'daki piyon" style piece-on-square claims.
+//   engine (Stockfish, depth >= 24):
+//     mate videos: every unmarked move keeps the forced mate; the mating side plays the
+//       fastest mate, the defender the longest resistance. A "!!" move or
+//       "verify": { "unique": true } must be the only fastest mate.
+//     other videos: every unmarked move is within the tolerance of the engine's best move
+//       (default 50 centipawns, 90 in "fast" scenes); "?" and "??" moves must lose at least
+//       a pawn; "!" and "!!" moves must be the best move.
+//   house style (warnings): questions to the viewer, "Chess Lab" written apart.
+//
+// Per-script options: "verify": { "mode": "mate" | "eval", "unique": true, "tolerance": 50,
+//   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca) }
+// Per-scene: "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
+//   scenes with "goto" count as side lines too). A mistake shown on purpose carries "glyph": "?" or "??".
+const fs = require('fs');
+const path = require('path');
+const { Chess } = require('chess.js');
+const { Engine } = require('./engine');
+const { toTurkishSan } = require('./notation');
+
+const ROOT = path.join(__dirname, '..');
+const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
+const SQ = /^[a-h][1-8]$/;
+const PIECE_WORDS = [
+  ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
+];
+
+function pieceOfWord(word) {
+  const w = word.toLocaleLowerCase('tr-TR');
+  const hit = PIECE_WORDS.find(([, re]) => re.test(w));
+  return hit ? hit[0] : null;
+}
+
+function loadCache() {
+  try { return JSON.parse(fs.readFileSync(CACHE_FILE, 'utf8')); } catch { return {}; }
+}
+
+// Replays the script scene by scene: positions before/after each scene and every move.
+function replay(script) {
+  const chess = new Chess(script.fen);
+  const marks = {};
+  const scenes = [];
+  script.scenes.forEach((scene, i) => {
+    if (scene.fen) chess.load(scene.fen);
+    if (scene.goto) {
+      if (!marks[scene.goto]) throw new Error(`Sahne ${i + 1}: "${scene.goto}" işareti yok`);
+      chess.load(marks[scene.goto]);
+    }
+    const start = chess.fen();
+    const sans = scene.moves || (scene.move ? [scene.move] : []);
+    const moves = sans.map((san, k) => {
+      const before = chess.fen();
+      let mv;
+      try { mv = chess.move(san); } catch (e) { throw new Error(`Sahne ${i + 1}: geçersiz hamle "${san}" (${before})`); }
+      return {
+        san: mv.san, sanTr: toTurkishSan(mv.san), color: mv.color, uci: mv.from + mv.to + (mv.promotion || ''),
+        before, after: chess.fen(), mate: chess.isCheckmate(), check: chess.inCheck(),
+        glyph: k === sans.length - 1 ? scene.glyph || null : null, fast: !!scene.fast, scene: i,
+        sideline: !!(scene.goto || scene.alt), // "what if" scenes show a weaker defence on purpose
+      };
+    });
+    scenes.push({ scene, index: i, start, end: chess.fen(), moves });
+    if (scene.mark) marks[scene.mark] = chess.fen();
+  });
+  return scenes;
+}
+
+function kingSquare(chess, color) {
+  for (const row of chess.board()) for (const p of row) if (p && p.type === 'k' && p.color === color) return p.square;
+  return null;
+}
+
+function checkers(fen) {
+  const c = new Chess(fen);
+  const side = c.turn();
+  const ks = kingSquare(c, side);
+  return c.attackers(ks, side === 'w' ? 'b' : 'w');
+}
+
+// Static checks: no engine needed.
+function staticChecks(script, scenes, out) {
+  const err = (i, msg) => out.errors.push(`Sahne ${i + 1}: ${msg}`);
+  const warn = (i, msg) => out.warnings.push(`Sahne ${i + 1}: ${msg}`);
+  scenes.forEach(({ scene, index: i, start, end, moves }) => {
+    const text = `${scene.say || ''} ${(scene.caption || '').replace(/\*/g, '')}`;
+    const last = moves[moves.length - 1];
+    const endPos = new Chess(end);
+    const positions = [start, ...moves.map((mv) => mv.after)]; // every position shown in the scene
+
+    (scene.highlights || []).forEach(([sq]) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (highlights)`); });
+    (scene.arrows || []).forEach(([a, b]) => {
+      if (!SQ.test(a) || !SQ.test(b)) return err(i, `geçersiz ok ${a}-${b}`);
+      if (!new Chess(start).get(a) && !endPos.get(a)) warn(i, `ok ${a}'den başlıyor ama ${a} boş`);
+    });
+
+    // the caption's move must be the move played
+    const token = (scene.caption || '').replace(/\*/g, '').trim().split(/[\s:]+/)[0];
+    if (last && /^(O-O(-O)?|[ŞVKFA]?[a-h]?[1-8]?x?[a-h][1-8](=[VKFA])?)[+#]?[!?]*$/.test(token)) {
+      const shown = moves.find((mv) => mv.sanTr === token.replace(/[!?]+$/, ''));
+      if (!shown) err(i, `yazıdaki hamle "${token}" bu sahnede oynanmıyor (${moves.map((mv) => mv.sanTr).join(' ')})`);
+    }
+    if (scene.banner && /MAT/i.test(scene.banner.text) && !/PAT/i.test(scene.banner.text) && !endPos.isCheckmate()) err(i, 'MAT afişi var ama pozisyon mat değil');
+    if (/\b(bu|ve) mat(\.|,|!|$)/i.test(scene.say || '') && !endPos.isCheckmate()) err(i, 'anlatım "mat" diyor ama pozisyon mat değil');
+    moves.forEach((m) => { if (/#$/.test(m.san) !== m.mate) err(i, `${m.sanTr}: mat işareti tutarsız`); });
+
+    // "tek kare: e8" -> the king of the side to move has exactly that square
+    const only = text.match(/tek kare\s*:?\s*([a-h][1-8])/i);
+    if (only) {
+      const ok = positions.some((fen) => {
+        const c = new Chess(fen);
+        const dest = [...new Set(c.moves({ verbose: true }).filter((m) => m.piece === 'k').map((m) => m.to))];
+        return dest.length === 1 && dest[0] === only[1];
+      });
+      if (!ok) err(i, `"tek kare ${only[1]}" iddiası doğru değil`);
+    }
+    // "tek yasal hamle" / "başka yasal hamlesi yok"
+    if (/tek yasal hamle|başka yasal hamlesi yok|başka yasal hamle yok/i.test(text)) {
+      const ok = positions.some((fen) => new Chess(fen).moves().length === 1);
+      if (!ok) err(i, '"tek yasal hamle" iddiası doğru değil');
+    }
+    if (/çifte şah/i.test(text) && moves.length && !positions.some((fen) => checkers(fen).length === 2)) err(i, '"çifte şah" denmiş ama çifte şah yok');
+    if (/şah çekiyor/i.test(scene.say || '') && moves.length && !moves.some((m) => m.check)) err(i, '"şah çekiyor" denmiş ama hamle şah çekmiyor');
+
+    // "d6'daki piyon", "f8'de kendi kalesi": a piece of that kind stands on that square
+    const re = /([a-h][1-8])['’]?(?:(?:de|da|te|ta)ki\s+(?:beyaz\s+|siyah\s+)?([a-zçğıöşü]+)|(?:de|da|te|ta)\s+(?:kendi\s+|beyaz\s+|siyah\s+)?([a-zçğıöşü]+)\s+(?:duruyor|var|bekliyor))/gi;
+    let m;
+    while ((m = re.exec(scene.say || ''))) {
+      const type = pieceOfWord(m[2] || m[3]);
+      if (!type) continue;
+      const ok = positions.some((fen) => { const p = new Chess(fen).get(m[1]); return p && p.type === type; });
+      if (!ok) err(i, `"${m[0]}" denmiş ama ${m[1]} karesinde o taş yok`);
+    }
+
+    if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions)) warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
+  });
+  const yt = JSON.stringify(script.youtube || {});
+  if (/Chess Lab/.test(yt)) out.warnings.push('YouTube bilgilerinde "Chess Lab" ayrı yazılmış; kanal adı ChessLab');
+  if (/\?/.test((script.youtube && script.youtube.pinnedComment) || '')) out.warnings.push('sabit yorum soru içeriyor');
+}
+
+// Engine checks: every move judged against Stockfish.
+async function engineChecks(script, scenes, out, depth) {
+  const cache = loadCache();
+  const engine = new Engine();
+  const analyse = async (fen, multipv = 2) => {
+    const key = `${depth}|${multipv}|${fen}`;
+    if (!cache[key]) cache[key] = await engine.analyse(fen, { depth, multipv });
+    return cache[key];
+  };
+  const opts = script.verify || {};
+  const allMoves = scenes.flatMap((s) => s.moves);
+  const mode = opts.mode || (allMoves.some((m) => m.mate) ? 'mate' : 'eval');
+  const tol = opts.tolerance || 50;
+  let err = (m, msg) => out.errors.push(`Sahne ${m.scene + 1}, ${m.sanTr}: ${msg}`);
+  const warn = (m, msg) => out.warnings.push(`Sahne ${m.scene + 1}, ${m.sanTr}: ${msg}`);
+  const score = (l) => (l.mate !== null ? (l.mate > 0 ? 100000 - l.mate : -100000 - l.mate) : l.cp);
+
+  // historical games and studies: the moves are what was played; engine findings become warnings
+  if (opts.historical) err = (m, msg) => warn(m, `(tarihi oyun) ${msg}`);
+  try {
+    for (const m of allMoves) {
+      const lines = await analyse(m.before, 3);
+      const best = lines[0];
+      const mine = lines.find((l) => l.move === m.uci);
+      let after = null;
+      if (!m.mate && !new Chess(m.after).isGameOver()) after = (await analyse(m.after, 1))[0];
+      // the mover's result after the move (sign flipped back to the mover)
+      const res = m.mate ? { mate: 1, cp: null } : after ? { mate: after.mate === null ? null : -after.mate + (after.mate > 0 ? 0 : 1), cp: after.cp === null ? null : -after.cp } : { mate: null, cp: 0 };
+      const mistake = m.glyph === '?' || m.glyph === '??' || m.glyph === '?!';
+      const loss = score(best) - score(mine || res);
+      out.lines.push(`${m.sanTr}${m.glyph || ''}: en iyi ${best.move} (${best.mate !== null ? 'M' + best.mate : (best.cp / 100).toFixed(2)}), oynanan ${mine ? (mine.mate !== null ? 'M' + mine.mate : (mine.cp / 100).toFixed(2)) : 'ilk 3 dışında'}`);
+
+      if (mistake) {
+        if (loss < 100) err(m, `"${m.glyph}" ile hata denmiş ama hamle kaybettirmiyor (kayıp ${(loss / 100).toFixed(2)})`);
+        continue;
+      }
+      if (mode === 'mate') {
+        if (best.mate !== null && best.mate > 0) {
+          // the attacker: must keep the mate, and take the fastest one
+          const got = m.mate ? 1 : (mine || res).mate;
+          if (!(got > 0)) err(m, `zorunlu matı kaçırıyor; en iyi hamle ${best.move} (M${best.mate})`);
+          else if (got > best.mate) err(m, `mat ${got} hamlede; daha hızlısı var: ${best.move} (M${best.mate})`);
+          const rivals = lines.filter((l) => l.move !== m.uci && l.mate === best.mate);
+          if (rivals.length && (m.glyph === '!!' || opts.unique)) err(m, `tek çözüm değil; ${rivals.map((l) => l.move).join(', ')} de M${best.mate}`);
+          else if (rivals.length) warn(m, `alternatif çözüm var: ${rivals.map((l) => l.move).join(', ')} (M${best.mate})`);
+        } else if (best.mate !== null && best.mate < 0 && !m.sideline) {
+          // the defender: the longest resistance
+          const mm = (mine || res).mate;
+          if (mm !== null && mm > best.mate) err(m, `savunma en iyisi değil: mat ${mm === null ? '-' : -mm} hamlede, ${best.move} ile ${-best.mate}`);
+        } else if (loss > tol) {
+          err(m, `en iyi hamle değil (kayıp ${(loss / 100).toFixed(2)}); en iyi ${best.move}`);
+        }
+      } else {
+        const limit = m.fast ? Math.max(tol, 90) : tol;
+        if (loss > limit) err(m, `en iyi hamleye göre ${(loss / 100).toFixed(2)} piyon kötü; en iyi ${best.move}`);
+        if ((m.glyph === '!' || m.glyph === '!!') && loss > 20) err(m, `"${m.glyph}" verilmiş ama en iyi hamle ${best.move}`);
+      }
+    }
+  } finally {
+    engine.quit();
+    fs.mkdirSync(path.dirname(CACHE_FILE), { recursive: true });
+    fs.writeFileSync(CACHE_FILE, JSON.stringify(cache));
+  }
+  out.mode = mode;
+}
+
+async function verifyScript(script, { depth = 24, engine = true } = {}) {
+  const out = { errors: [], warnings: [], lines: [], mode: null };
+  let scenes;
+  try { scenes = replay(script); } catch (e) { out.errors.push(e.message); return out; }
+  staticChecks(script, scenes, out);
+  if (engine && !out.errors.length) await engineChecks(script, scenes, out, depth);
+  return out;
+}
+
+function writeReport(script, res, depth) {
+  const dir = path.join(ROOT, 'dogrulama');
+  fs.mkdirSync(dir, { recursive: true });
+  const lines = [
+    `# Doğrulama — ${script.id}`, '',
+    `Stockfish derinlik ${depth} · mod: ${res.mode || '-'} · ${res.errors.length ? `**${res.errors.length} HATA**` : 'hata yok'} · ${res.warnings.length} uyarı`, '',
+    '## Hamleler', '', ...res.lines.map((l) => `- ${l}`), '',
+  ];
+  if (res.errors.length) lines.push('## Hatalar', '', ...res.errors.map((e) => `- ${e}`), '');
+  if (res.warnings.length) lines.push('## Uyarılar', '', ...res.warnings.map((e) => `- ${e}`), '');
+  fs.writeFileSync(path.join(dir, `${script.id}.md`), lines.join('\n'));
+}
+
+module.exports = { verifyScript, writeReport, replay };
+
+if (require.main === module) {
+  (async () => {
+    const args = process.argv.slice(2);
+    const file = args.find((a) => a.endsWith('.json'));
+    const di = args.indexOf('--depth');
+    const depth = di >= 0 ? +args[di + 1] : 24;
+    const script = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+    script.id = script.id || path.basename(file, '.json');
+    const res = await verifyScript(script, { depth, engine: !args.includes('--no-engine') });
+    writeReport(script, res, depth);
+    res.lines.forEach((l) => console.log('  ' + l));
+    res.warnings.forEach((w) => console.log('UYARI: ' + w));
+    res.errors.forEach((e) => console.log('HATA: ' + e));
+    console.log(res.errors.length ? `${script.id}: ${res.errors.length} hata` : `${script.id}: doğrulandı (${res.mode})`);
+    process.exit(res.errors.length ? 1 : 0);
+  })().catch((e) => { console.error(e); process.exit(1); });
+}
