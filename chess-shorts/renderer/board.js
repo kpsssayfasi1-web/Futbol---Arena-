@@ -197,6 +197,7 @@
     const size = s * scale;
     ctx.save();
     if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
+    if (opts.filter) ctx.filter = opts.filter;
     ctx.translate(cx, cy);
     if (opts.rotate) ctx.rotate(opts.rotate);
     if (opts.sx || opts.sy) ctx.scale(opts.sx || 1, opts.sy || 1);

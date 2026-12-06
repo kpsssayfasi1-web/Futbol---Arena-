@@ -112,11 +112,17 @@
         CS.drawPiece(ctx, code, c.x, c.y, c.s, { alpha: a, scale: 1 - 0.4 * k });
         return;
       }
-      const mk = TL._mateKing;
-      const mateKing = mk && mk.sq === sq && t >= mk.t && t < mk.until;
-      const rot = mateKing ? CS.ease.outBack(CS.prog(t, TL._mateKing.t + 0.15, 0.6), 2.2) * 1.25 : 0;
+      // checkmated king: stays upright and in place; its square turns red and the king fades to grey
+      const mk = TL._mateKings.find((k) => k.sq === sq && t >= k.t && t < k.until);
+      if (mk) {
+        const k = CS.ease.outCubic(CS.prog(t, mk.t + 0.1, 0.5));
+        CS.drawSquareFill(ctx, sq, orient, '#e0393e', 0.62 * k);
+        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * (1 - k) });
+        CS.drawPiece(ctx, code, c.x, c.y + dy, c.s, { alpha: a * k, filter: code[0] === 'b' ? 'grayscale(1) brightness(2.4) contrast(0.5)' : 'grayscale(1) brightness(0.72) contrast(0.85)' });
+        return;
+      }
       const sq2 = CURRENT_STEP && landingSquash(sq, CURRENT_STEP, t);
-      CS.drawPiece(ctx, code, c.x, c.y + dy + rot * 8 + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, rotate: rot, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
+      CS.drawPiece(ctx, code, c.x, c.y + dy + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
     });
     if (anim) {
       const { m, p } = anim;
@@ -201,15 +207,18 @@
     });
   }
 
-  function computeMateKing() {
-    TL._mateKing = null;
-    TL.steps.forEach((s) => {
+  // Every checkmate in the video: the mated king stays marked until the board changes again
+  // (the next scene with moves, a rewind or a new position), or to the end of the video.
+  function computeMateKings() {
+    TL._mateKings = [];
+    TL.steps.forEach((s, i) => {
       s.moves.forEach((m) => {
         if (!m.mate) return;
         const pcs = CS.parseFen(m.fen);
         const loser = m.color === 'w' ? 'bK' : 'wK';
         const sq = Object.keys(pcs).find((k) => pcs[k] === loser);
-        TL._mateKing = { sq, t: landing(m), until: s.t1 };
+        const next = TL.steps.slice(i + 1).find((n) => n.moves.length || n.transition);
+        TL._mateKings.push({ sq, t: landing(m), until: next ? next.t0 : Infinity });
       });
     });
   }
@@ -318,7 +327,7 @@
 
   CS.renderFrame = function (t) {
     if (!TL) throw new Error('timeline not initialised');
-    if (TL._mateKing === undefined) computeMateKing();
+    if (TL._mateKings === undefined) computeMateKings();
     const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
     const i = stepAt(t);
     const step = TL.steps[i];

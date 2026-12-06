@@ -168,44 +168,111 @@
     ctx.restore();
   };
 
-  // ---------- banner stamp (PAT!, MAT!, ...) ----------
+  // ---------- result plate (MAT, PAT, TERFİ ...) ----------
+  // A level plate in the middle of the board: no tilt, no bounce. "MAT" gets a small "ŞAH" label above it,
+  // so it reads "ŞAH MAT". The plate fades and settles in, then a single light sweep crosses it.
+  const PLATE_COLORS = {
+    gold: ['#fff1c2', '#ffc145', '#d48a14'],
+    red: ['#ffd0d3', '#ff4b5c', '#c01f31'],
+    green: ['#d6ffe4', '#5be08a', '#23a457'],
+    blue: ['#d5ebff', '#4aa8ff', '#1f6fc4'],
+  };
   CS.drawBanner = function (ctx, banner, age, dur) {
     if (!banner || age < 0) return;
-    const p = CS.ease.outBack(CS.prog(age, 0, 0.38), 1.9);
-    const out = CS.prog(age, dur - 0.25, 0.25);
-    const colors = { red: '#ff3b4e', gold: '#ffc145', green: '#5be08a', blue: '#4aa8ff' };
-    const color = colors[banner.color] || banner.color || colors.gold;
-    const bx = L.board.x + L.board.size / 2;
-    const by = L.board.y + L.board.size / 2;
+    const inP = CS.ease.outCubic(CS.prog(age, 0, 0.45));
+    const out = CS.prog(age, dur - 0.3, 0.3);
+    const [light, color, deep] = PLATE_COLORS[banner.color] || PLATE_COLORS.gold;
+    const B = L.board;
+    const text = String(banner.text).replace(/!+$/, '').trim();
+    const label = banner.label ?? (/^MAT$/i.test(text) ? 'ŞAH' : null);
     ctx.save();
     ctx.globalAlpha = 1 - out;
-    ctx.fillStyle = `rgba(5,7,15,${0.42 * CS.clamp(p)})`;
-    ctx.fillRect(L.board.x, L.board.y, L.board.size, L.board.size);
-    ctx.translate(bx, by);
-    ctx.rotate(-0.12 + Math.sin(age * 3) * 0.01);
-    const sc = 2.4 - 1.4 * p;
+    ctx.fillStyle = `rgba(5,7,15,${0.36 * inP})`;
+    ctx.fillRect(B.x, B.y, B.size, B.size);
+
+    const w = B.size * 0.72;
+    const h = B.size * (label ? 0.33 : 0.25);
+    ctx.translate(B.x + B.size / 2, B.y + B.size / 2);
+    ctx.globalAlpha *= inP;
+    const sc = 0.92 + 0.08 * inP;
     ctx.scale(sc, sc);
-    let size = 170;
+
+    // plate with a soft coloured glow and a two-tone frame
+    ctx.save();
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 46;
+    ctx.fillStyle = 'rgba(11,13,26,0.94)';
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, -h / 2, w, h, 30);
+    ctx.fill();
+    ctx.restore();
+    const frame = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    frame.addColorStop(0, light);
+    frame.addColorStop(0.5, color);
+    frame.addColorStop(1, deep);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = frame;
+    ctx.beginPath();
+    ctx.roundRect(-w / 2, -h / 2, w, h, 30);
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+    ctx.beginPath();
+    ctx.roundRect(-w / 2 + 14, -h / 2 + 14, w - 28, h - 28, 20);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // small label with a rule on each side: ── ŞAH ──
+    let ty = 0;
+    if (label) {
+      const ly = -h * 0.27;
+      ctx.font = '800 40px Poppins';
+      ctx.letterSpacing = '14px';
+      const lw = ctx.measureText(label).width;
+      ctx.fillStyle = light;
+      ctx.fillText(label, 7, ly);
+      ctx.fillStyle = color;
+      [-1, 1].forEach((side) => ctx.fillRect(side > 0 ? lw / 2 + 22 : -lw / 2 - 22 - 70, ly - 2, 70, 4));
+      ty = h * 0.1;
+    }
+    // main word: wide spacing, light-to-deep gradient, soft drop shadow
+    let size = 150;
+    ctx.letterSpacing = '18px';
     ctx.font = `900 ${size}px Poppins`;
-    while (ctx.measureText(banner.text).width > L.board.size - 90 && size > 60) {
+    while (ctx.measureText(text).width > w - 80 && size > 56) {
       size -= 4;
       ctx.font = `900 ${size}px Poppins`;
     }
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round';
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 50;
-    ctx.lineWidth = size * 0.14;
-    ctx.strokeStyle = '#0b0d18';
-    ctx.strokeText(banner.text, 0, 0);
-    ctx.shadowBlur = 0;
-    const g = ctx.createLinearGradient(0, -size / 2, 0, size / 2);
-    g.addColorStop(0, '#ffffff');
-    g.addColorStop(0.45, color);
-    g.addColorStop(1, color);
-    ctx.fillStyle = g;
-    ctx.fillText(banner.text, 0, 0);
+    const fill = ctx.createLinearGradient(0, ty - size / 2, 0, ty + size / 2);
+    fill.addColorStop(0, light);
+    fill.addColorStop(0.5, color);
+    fill.addColorStop(1, deep);
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowOffsetY = 6;
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = fill;
+    ctx.fillText(text, 9, ty);
+    ctx.restore();
+
+    // one light sweep across the plate
+    const sw = CS.prog(age, 0.35, 0.8);
+    if (sw > 0 && sw < 1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, 30);
+      ctx.clip();
+      const x = -w / 2 - 120 + (w + 240) * CS.ease.inOutCubic(sw);
+      const g = ctx.createLinearGradient(x - 90, 0, x + 90, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g;
+      ctx.transform(1, 0, -0.35, 1, 0, 0);
+      ctx.fillRect(x - 90, -h, 180, h * 2);
+      ctx.restore();
+    }
     ctx.restore();
   };
 

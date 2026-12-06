@@ -329,7 +329,12 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 5. **Marka yazımı (2026-12-06'dan beri):** logoda, banner'da, filigranda ve ekrandaki her marka yazısında
    (maskot etiketi, kapanış sahnesi) kanal adı birleşik yazılır: **CHESSLAB**. "CHESS LAB" (ayrık) artık kullanılmaz.
    Logo: `branding/chess-lab-logo-final.png` (eski ayrık hâli `chess-lab-logo-ayrik.png`, yalnızca arşiv).
-6. **Başlık altı yazı:** `subtitle` formatın havuzdaki adıdır ("Taktik Motif Dersi", "Zayıf Kare"…) ve videoda BÜYÜK HARFLE çıkar ("TAKTİK MOTİF DERSİ"). Ders numarası yazılmaz.
+6. **Ekrandaki yazılar ve mat görünümü:**
+   * **Başlık altı yazı:** `subtitle` formatın havuzdaki adıdır ("Taktik Motif Dersi", "Zayıf Kare"…) ve videoda BÜYÜK HARFLE çıkar ("TAKTİK MOTİF DERSİ"). Ders numarası yazılmaz.
+   * **Mat görünümü (2026-12-06'dan beri, otomatik):** mat olan şah devrilmez, dönmez, şekil değiştirmez; yerinde
+     durur, yavaşça griye döner ve karesi kırmızılaşır (tahta değişene kadar böyle kalır). MAT yazısı düz bir sonuç
+     plakasıdır: eğik değil, zıplamaz; koyu cam zemin, renkli çerçeve, üstte küçük "ŞAH", altta büyük "MAT" ve
+     tek bir ışık geçişi. PAT/TERFİ gibi diğer afişler aynı plakayı kendi rengiyle kullanır (`banner.label` üst yazıyı değiştirir).
 7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
