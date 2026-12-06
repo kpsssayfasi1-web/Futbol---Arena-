@@ -1,8 +1,0 @@
-skia-python>=144
-pyproj
-shapely
-mido
-numpy
-pillow
-fonttools
-faster-whisper
