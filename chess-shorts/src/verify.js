@@ -36,10 +36,12 @@ const SQ = /^[a-h][1-8]$/;
 const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler',
   'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
   'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata',
-  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler'];
+  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
+  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar', 'Yanlış Bilinenler'];
 // since 2026-12-07 most videos are "normal" (not lessons): these formats tell a story and never speak of a lesson
 const NORMAL_FORMATS = ['Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler', 'Hamle Hamle Bir Oyun', 'Tek Hata',
-  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler'];
+  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
+  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar'];
 const PIECE_WORDS = [
   ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
 ];

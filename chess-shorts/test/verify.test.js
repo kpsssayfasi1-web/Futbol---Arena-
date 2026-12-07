@@ -97,3 +97,14 @@ test('normal (non-lesson) formats are valid subtitles and warn when they speak o
   }));
   assert.deepStrictEqual(ok.warnings.filter((w) => /normal video formatı/.test(w)), []);
 });
+
+test('every format in the FORMATLAR.md table is a valid subtitle', () => {
+  const { FORMAT_NAMES, NORMAL_FORMATS } = require('../src/verify');
+  const table = fs.readFileSync(require('path').join(__dirname, '..', 'FORMATLAR.md'), 'utf8')
+    .split('\n').map((l) => l.match(/^\| \d+ \| \*\*(.+?)\*\* \| (Ders|Normal) \|/)).filter(Boolean);
+  assert.strictEqual(table.length, FORMAT_NAMES.length);
+  table.forEach(([, name, type]) => {
+    assert.ok(FORMAT_NAMES.includes(name), name);
+    assert.strictEqual(NORMAL_FORMATS.includes(name), type === 'Normal', name);
+  });
+});

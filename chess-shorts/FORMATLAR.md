@@ -1,6 +1,6 @@
 # Chess Lab: format havuzu ve üretim rehberi
 
-Kanalın videoları 21 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
+Kanalın videoları 28 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
@@ -28,7 +28,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
   * Tek video istenince: son 4 Shorts'ta ders varsa normal format seçilir.
   * Toplu üretimde: 5 videoda 1 ders + 4 normal; 10 videoda 2 ders + 8 normal.
 * İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
-* Otomatik seçim havuzu: **1, 2, 4, 5, 7–21**. Format 5 sayaçsız yapılır.
+* Otomatik seçim havuzu: **1, 2, 4, 5, 7–28**. Format 5 sayaçsız yapılır.
 * **3 (Bulmaca)** ve **6 (Uzun Ders, yatay)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
@@ -67,6 +67,13 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 19 | **Motorun Hamlesi** | Normal | İnsana çılgın görünen ama kazanan motor hamlesi | 55–60 sn | Evet | — |
 | 20 | **Kıl Payı** | Normal | İki tarafın da mat tehdidi var; bir tempo kazanır | 55–60 sn | Evet | — |
 | 21 | **İlginç Bilgiler** | Normal | Satrancın rekorları ve şaşırtıcı gerçekleri | 55–60 sn | Evet | — |
+| 22 | **Ya Zafer Ya Felaket** | Normal | Çılgın görünen bir feda; sonu ya mat ya felaket | 55–60 sn | Evet | — |
+| 23 | **Acemi, Orta, Usta** | Normal | Aynı pozisyonda üç seviyenin hamlesi | 55–60 sn | Evet | — |
+| 24 | **Şampiyonların Gafları** | Normal | Dünya şampiyonlarının gerçek hataları | 55–60 sn | Evet | — |
+| 25 | **Nadir Matlar** | Normal | Rokla, geçerken almayla, at terfisiyle mat | 55–60 sn | Evet | — |
+| 26 | **İlk 5** | Normal | Geri sayımlı sıralama: 5'ten 1'e | 55–60 sn | Evet | — |
+| 27 | **Seri Matlar** | Normal | Aynı fikirle art arda 5 mat | 55–60 sn | Evet | — |
+| 28 | **Yanlış Bilinenler** | Ders | Bilinen bir sözün tutmadığı pozisyon | 55–60 sn | Evet | — |
 
 Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
 Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
@@ -400,6 +407,112 @@ terfiyle kazanılan oyunlar), tahtada gösterilerek.
 * Sayaç yok, izleyiciye soru yok.
 
 > Chess Lab için shorts videosu yapalım. Format: İlginç Bilgiler. Konu: sen seç (ya da: "en kısa mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 22. Ya Zafer Ya Felaket
+
+Normal video. Bir taraf çılgın görünen bir feda oynar; video, fedanın sonunu açıklayana kadar gerilimi korur.
+
+* Akış:
+  1. kanca: "Bu feda ya zaferle ya felaketle biter."
+  2. feda (`!!` ya da `??` rozeti sonuç sahnesinde değil, fedanın oynandığı sahnede)
+  3. rakibin en iyi cevabı ve gerilim
+  4. sonuç: MAT (zafer) ya da çöküş (felaket); felakette `goto` ile doğru hamle tek sahnede
+* Pozisyon özgündür; fedanın sonucu Stockfish ile doğrulanır. Kanca soru değil, düz cümledir.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Ya Zafer Ya Felaket. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 23. Acemi, Orta, Usta
+
+Normal video. Aynı pozisyonda üç seviyenin hamlesi art arda gösterilir.
+
+* Akış:
+  1. pozisyon
+  2. acemi: doğal ama zayıf hamle ve sonucu (`goto` ile geri)
+  3. orta seviye: iyi hamle (`goto` ile geri)
+  4. usta: gizli kombinasyon, MAT ya da kesin kazanç
+* Seviyeler gerçek oyunculara ya da Elo puanlarına mal edilmez ("800 Elo oyuncu bunu oynar" denmez); hamlelerin
+  farkı Stockfish değerlendirmesiyle gösterilir. Usta hamlesi Stockfish'in en iyi hamlesidir.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Acemi, Orta, Usta. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 24. Şampiyonların Gafları
+
+Normal video. Bir dünya şampiyonunun ya da büyükustanın gerçek bir oyundaki hatası (ör. Kramnik'in 2006'da
+Deep Fritz karşısında 1 hamlelik matı görmemesi).
+
+* Akış:
+  1. kanca: kim, nerede, ne zaman
+  2. pozisyon (`fast` ile varılır)
+  3. hata (`??` rozeti) ve sonucu
+  4. `goto` ile doğru hamle
+* Oyun, tarih, isimler ve hamleler kaynağa göre doğrulanır; `"verify": {"historical": true}`. Kişiyle alay
+  edilmez, anlatım saygılıdır.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Şampiyonların Gafları. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 25. Nadir Matlar
+
+Normal video. Oyunlarda çok az görülen bir hamleyle gelen mat: rokla mat, geçerken almayla mat, at ya da kale
+terfisiyle mat, piyonla mat.
+
+* Akış:
+  1. kanca: hamlenin ne kadar nadir olduğu (rakam varsa kaynaklı)
+  2. özgün pozisyon
+  3. nadir hamle ve MAT
+* Pozisyon özgündür, Stockfish ile doğrulanır; nadir hamle tek mat yolu olur (`"verify": {"unique": true}`).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Nadir Matlar. Konu: sen seç (ya da: "rokla mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 26. İlk 5
+
+Normal video. Bir konuda geri sayımlı sıralama: "en güzel 5 feda", "en hızlı 5 mat", "en şaşırtıcı 5 terfi".
+
+* Akış:
+  1. kanca: sıralamanın konusu
+  2. 5'ten 2'ye: her biri kısa, her biri ayrı pozisyon (`fen` ile yeni sahne)
+  3. 1 numara: en uzun ve en etkileyici sahne
+* Her pozisyon ayrı ayrı doğrulanır; tarihî oyunlarda kaynak, özgün pozisyonlarda Stockfish.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: İlk 5. Konu: sen seç (ya da: "en hızlı 5 mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 27. Seri Matlar
+
+Normal video. Aynı fikirle (ör. arka yatay, vezir fedası, boğulmuş mat) art arda 5 mat; her biri yaklaşık 10 saniye.
+
+* Akış:
+  1. kanca: fikir tek cümleyle
+  2. beş pozisyon, her biri `fen` ile yeni sahne, her biri MAT
+  3. kapanış
+* Her pozisyon özgündür ve ayrı ayrı Stockfish ile doğrulanır; tempo hızlıdır, açıklama kısadır.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Seri Matlar. Konu: sen seç (ya da: "arka yatay").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 28. Yanlış Bilinenler
+
+Hafif ders. Herkesin bildiği bir söz ("vezir erken çıkmaz", "at kenarda kötüdür", "iki fil her zaman iyidir")
+ve onun tutmadığı tek bir pozisyon.
+
+* Akış:
+  1. söz
+  2. sözün tutmadığı özgün pozisyon
+  3. sözü bozan hamle ve kazanç
+* Format 13 (Kural ve İstisna) ile aynı konu seçilmez. Ders formatı sayılır (%20 kuralına girer).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ## Ev kuralları (her formatta)
