@@ -1,0 +1,92 @@
+{
+  "id": "merkezi-ac",
+  "title": "MERKEZİ AÇ",
+  "subtitle": "Plan Dersi",
+  "fen": "4k2r/3b1p1p/3p4/bP2P2q/8/B1Q5/PP3PPP/4R1K1 w k - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.exd6+! Ve5 2.Kxe5+ Fe6 3.Vc8+ Fd8 4.d7# ile 4 hamlede mat; her beyaz hamle tek çözüm (ikinci en iyi ilk hamle +6,1, mat yok), siyahın hamleleri en uzun direniş. Beyaz oynamazsa siyah ...Fxc3 ile veziri alır ya da rok yapar.",
+  "verify": { "unique": true },
+  "scenes": [
+    {
+      "say": "Siyah şah hâlâ e8'de ve rok yapmak üzere. Üstelik a5'teki fil, c3'teki vezire saldırıyor.",
+      "caption": "ŞAH *MERKEZDE*",
+      "mood": "think",
+      "highlights": [["e8", "red"], ["c3", "yellow"]],
+      "arrows": [["a5", "c3", "red"]]
+    },
+    {
+      "say": "Plan tek cümle: şah kaçmadan e dosyasını aç. e1'deki kale ile şah arasında yalnızca bir piyon var.",
+      "caption": "PLAN: *e DOSYASINI AÇ*",
+      "mood": "neutral",
+      "highlights": [["e5", "yellow"]],
+      "arrows": [["e1", "e8", "green"]]
+    },
+    {
+      "move": "exd6+",
+      "glyph": "!",
+      "only": true,
+      "say": "e5'teki piyon d6'yı alıyor. Dosya açıldı, kale şah çekiyor.",
+      "caption": "exd6+! *DOSYA AÇILDI*",
+      "mood": "smile",
+      "arrows": [["e1", "e8", "red"]]
+    },
+    {
+      "move": "Qe5",
+      "say": "Siyah vezirini araya koyuyor; en uzun direniş bu.",
+      "caption": "Ve5: *ARAYA VEZİR*",
+      "mood": "worried"
+    },
+    {
+      "moves": ["Rxe5+", "Be6"],
+      "say": "Kale veziri alıp yine şah çekiyor. Siyah, d7'deki filini e6'ya getiriyor.",
+      "caption": "Kxe5+ *VEZİR GİTTİ*",
+      "mood": "smile"
+    },
+    {
+      "moves": ["Qc8+", "Bd8"],
+      "say": "Fil gidince c8 açıldı. Vezir oraya girip şah çekiyor. Siyahın tek yasal hamlesi, a5'teki fili d8'e getirmek.",
+      "caption": "Vc8+ *TEK HAMLE*",
+      "mood": "think",
+      "arrows": [["c3", "c8", "green"]]
+    },
+    {
+      "move": "d7#",
+      "say": "Piyon d7'ye ilerleyip şah çekiyor ve bu mat. e6'daki fil piyonu alamaz, e5'teki kale onu şaha bağlamış. f8'i de a3'teki fil tutuyor.",
+      "caption": "d7# *MAT*",
+      "mood": "excited",
+      "highlights": [["e6", "red"], ["f8", "red"]],
+      "arrows": [["e5", "e8", "red"], ["a3", "f8", "red"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 2,
+    "lines": ["ŞAH MERKEZDE:", "*DOSYAYI AÇ!*"],
+    "chip": "Plan Dersi",
+    "highlights": [["e8", "red"], ["e5", "yellow"]],
+    "arrows": [["e1", "e8", "green"]],
+    "sticker": { "text": "4 HAMLEDE MAT", "color": "red", "side": "left" },
+    "mascot": { "mood": "think", "side": "right", "dy": 235 }
+  },
+  "youtube": {
+    "titles": [
+      "Şah merkezde kaldıysa dosyayı aç! ♟️",
+      "exd6+! ile e dosyasını aç, 4 hamlede mat | Plan Dersi",
+      "Rok yapmayan şaha karşı plan | ChessLab"
+    ],
+    "description": "Siyah şah hâlâ e8'de ve rok yapmak üzere; a5'teki fil de c3'teki vezire saldırıyor. Plan tek cümle: şah kaçmadan e dosyasını aç. exd6+! dosyayı açıp şah çekiyor, Ve5 Kxe5+ Fe6 Vc8+ Fd8 ve d7# ile mat: e6'daki fil e dosyasında bağlı olduğu için piyonu alamıyor.\n\nBu derste öğrenecekler:\n• Merkezde kalan şaha karşı plan\n• Açarak şahla dosya açmak\n• Bağlı taş: e6'daki fil\n• Piyonla mat: d7#\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#plan", "#şahmat", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "satranç planı", "merkezde kalan şah", "dosya açmak", "4 hamlede mat", "satranç taktikleri", "chess", "chess shorts", "king in the center", "open the file"],
+    "pinnedComment": "Rakibin şahı merkezde kaldıysa, rok yapmasına fırsat vermeden dosyaları aç ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

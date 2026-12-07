@@ -1,0 +1,82 @@
+{
+  "id": "at-terfisi",
+  "title": "VEZİR DEĞİL, AT",
+  "subtitle": "Kural ve İstisna",
+  "fen": "8/p2q1Ppk/1p5p/8/8/8/PPP3PP/7K w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.f8=A+! Şg8 2.Axd7 ile beyaz kazanır (+5,5); başka her hamle kaybeder (ikinci en iyi -37). Kurala uyan 1.f8=V?? Vd1+ 2.Vf1 Vxf1# ile mat olur.",
+  "scenes": [
+    {
+      "say": "Kural: piyon son yataya ulaşınca çoğu zaman vezir seçilir. Çünkü vezir, tahtadaki en güçlü taştır.",
+      "caption": "KURAL: *VEZİR SEÇ*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Bu pozisyonda f7'deki piyon terfi etmek üzere. Ama siyahın da bir tehdidi var: vezir d1'e gelirse arka yatayda mat eder.",
+      "caption": "TEHDİT: *Vd1 MATI*",
+      "mood": "worried",
+      "mark": "start",
+      "highlights": [["f8", "green"], ["d1", "red"]],
+      "arrows": [["d7", "d1", "red"]]
+    },
+    {
+      "move": "f8=Q",
+      "glyph": "??",
+      "say": "Kurala uyup vezir çıkaralım.",
+      "caption": "f8=V?? *KURALA UYDU*",
+      "mood": "think"
+    },
+    {
+      "moves": ["Qd1+", "Qf1", "Qxf1#"],
+      "say": "Siyah vezir d1'de şah çekiyor. Beyazın tek yasal hamlesi, yeni veziri f1'e getirmek. Siyah onu alıyor ve bu mat.",
+      "caption": "Vxf1# *MAT*",
+      "mood": "sad",
+      "banner": { "text": "MAT!", "color": "red" }
+    },
+    {
+      "goto": "start",
+      "move": "f8=N+",
+      "glyph": "!",
+      "only": true,
+      "say": "Geri saralım. Doğrusu kuralı bozmak: piyon at olarak terfi ediyor ve şah çekiyor. At, d7'deki veziri de tehdit ediyor.",
+      "caption": "f8=A+! *ÇATAL*",
+      "mood": "excited",
+      "arrows": [["f8", "h7", "red"], ["f8", "d7", "red"]]
+    },
+    {
+      "moves": ["Kg8", "Nxd7"],
+      "say": "Siyah önce şahını kurtarmak zorunda. Şah g8'e gidiyor, at da veziri alıyor. Arka yataydaki mat tehdidi de ortadan kalktı.",
+      "caption": "Axd7: *VEZİR GİTTİ*",
+      "mood": "smile",
+      "highlights": [["d7", "green"]]
+    },
+    {
+      "say": "İstisna şu: terfide şah çekmek, vezirden daha değerli olabilir. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 5,
+    "lines": ["KURAL: VEZİR SEÇ", "*İSTİSNA: AT!*"],
+    "chip": "Kural ve İstisna",
+    "highlights": [["h7", "red"], ["d7", "red"]],
+    "arrows": [["f8", "h7", "red"], ["f8", "d7", "red"]],
+    "sticker": { "text": "AT TERFİSİ", "color": "gold", "side": "left" },
+    "mascot": { "mood": "smile", "side": "right", "dy": 235 }
+  },
+  "youtube": {
+    "titles": [
+      "Terfide vezir değil, at: kuralın istisnası ♟️",
+      "f8=V?? mat olur, f8=A+! kazanır | Kural ve İstisna",
+      "Ne zaman at terfisi yapılır? | ChessLab"
+    ],
+    "description": "Kural: piyon son yataya ulaşınca çoğu zaman vezir seçilir. Bu pozisyonda kurala uymak kaybettirir: f8=V?? sonrası Vd1+ ve Vxf1# ile mat. Doğrusu kuralı bozmak: f8=A+! şah çeker, d7'deki veziri de tehdit eder; Şg8 Axd7 ile beyaz kazanır.\n\nBu derste öğrenecekler:\n• Terfide neden çoğu zaman vezir seçilir\n• Rakibin arka yatay tehdidini görmek\n• Eksik terfi: at terfisiyle çatal\n• Kuralın istisnası: tempo kazandıran şah\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#terfi", "#çatal", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "terfi", "at terfisi", "eksik terfi", "çatal", "satranç kuralları", "chess", "chess shorts", "underpromotion", "knight promotion"],
+    "pinnedComment": "Terfide önce vezir düşünülür; ama şah çeken bir at, vezirden daha değerli olabilir ♟️"
+  }
+}

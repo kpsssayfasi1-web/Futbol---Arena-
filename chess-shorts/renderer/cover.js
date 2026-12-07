@@ -240,7 +240,8 @@
     Object.assign(L.mascot, { x: 0, y: 0, w: 252, h: 252 });
     ctx.save();
     const right = m.side === 'right';
-    ctx.translate(m.x ?? (right ? L.W - 30 - 252 * scale : 30), m.y ?? L.board.y + L.board.size - 252 * scale + 150);
+    // m.dy moves the mascot down from its default spot, e.g. below the board when the corner holds pieces
+    ctx.translate(m.x ?? (right ? L.W - 30 - 252 * scale : 30), m.y ?? L.board.y + L.board.size - 252 * scale + 150 + (m.dy || 0));
     ctx.scale(scale, scale);
     CS.drawMascot(ctx, { t: 0.4, mood: m.mood || 'shock', prevMood: m.mood || 'shock', moodP: 1, speaking: false, look: null, pop: 0 }, meta.channel && meta.channel.name || 'CHESSLAB', theme.accent);
     if (m.emote !== false) CS.drawEmote(ctx, m.mood || 'shock', 0.9, 0.4);

@@ -1,0 +1,86 @@
+{
+  "id": "tehdide-tehdit",
+  "title": "TEHDİDE TEHDİTLE",
+  "subtitle": "Savunma Dersi",
+  "fen": "2B3k1/p4p1p/6pp/3pp1r1/Bb1RPQ2/2P2P2/Pq4PP/6K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: siyahın üç tehdidi var (...Vxg2#, ...exf4, ...exd4). 1.Vd2! tek kurtaran hamle (+3,4); ikinci en iyi 1.Vxg5 -5,0. Doğal görünen 1.Vg3? Kxg3 2.hxg3 ile beyaz vezirini kaybeder. 1.Vd2 exd4? 2.Vxb2 ile siyah vezirini kaybeder.",
+  "scenes": [
+    {
+      "say": "Savunma dersi. Siyahın üç tehdidi var. e5'teki piyon hem vezire hem kaleye saldırıyor. b2'deki vezir de g5'teki kalenin desteğiyle g2'de mat tehdit ediyor.",
+      "caption": "SAVUNMA: *ÜÇ TEHDİT*",
+      "mood": "worried",
+      "mark": "start",
+      "highlights": [["g2", "red"], ["f4", "yellow"], ["d4", "yellow"]],
+      "arrows": [["e5", "f4", "red"], ["e5", "d4", "red"], ["b2", "g2", "red"]]
+    },
+    {
+      "say": "Vezir kaçarsa kale gider, kale kaçarsa vezir gider. g2'deki mat tehdidi de duruyor. Bu yüzden tek bir hamle, üç işi birden görmeli.",
+      "caption": "TEK HAMLE: *ÜÇ İŞ*",
+      "mood": "think",
+      "highlights": [["g2", "red"], ["f4", "yellow"], ["d4", "yellow"]]
+    },
+    {
+      "move": "Qg3",
+      "glyph": "?",
+      "say": "İlk akla gelen, veziri g3'e çekip g2'yi korumak.",
+      "caption": "Vg3? *g DOSYASINDA*",
+      "mood": "think"
+    },
+    {
+      "moves": ["Rxg3", "hxg3"],
+      "say": "Ama vezir, kalenin önünde kaldı. Kale veziri alıyor ve beyaz vezirini kaybediyor.",
+      "caption": "Kxg3 *VEZİR GİTTİ*",
+      "mood": "sad"
+    },
+    {
+      "goto": "start",
+      "move": "Qd2",
+      "glyph": "!",
+      "only": true,
+      "say": "Geri saralım. Doğru savunma vezirle d2. Vezir yatay boyunca g2'yi koruyor ve b2'deki siyah veziri tehdit ediyor.",
+      "caption": "Vd2! *TEK KURTARIŞ*",
+      "mood": "smile",
+      "arrows": [["d2", "g2", "green"], ["d2", "b2", "red"]]
+    },
+    {
+      "move": "exd4",
+      "glyph": "?",
+      "alt": true,
+      "say": "Siyah piyonla kaleyi alırsa,",
+      "caption": "exd4? *AÇGÖZLÜ*",
+      "mood": "think"
+    },
+    {
+      "move": "Qxb2",
+      "say": "beyaz b2'deki veziri alır. Mat tehdidi de kalmadı.",
+      "caption": "Vxb2 *VEZİR KAZANILDI*",
+      "mood": "excited",
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Kural şu: savunurken rakibin taşlarına da saldır. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 5,
+    "lines": ["ÜÇ TEHDİT,", "*TEK KURTARIŞ!*"],
+    "chip": "Savunma Dersi",
+    "highlights": [["g2", "green"], ["b2", "red"]],
+    "arrows": [["d2", "g2", "green"], ["d2", "b2", "red"]],
+    "sticker": { "text": "TEK HAMLE", "color": "red", "side": "left", "x": 422, "y": 640 },
+    "mascot": { "mood": "smile", "side": "right", "dy": 235 }
+  },
+  "youtube": {
+    "titles": ["Üç tehdide karşı tek kurtarış: Vd2! ♟️", "Tehdide tehditle cevap ver | Savunma Dersi", "Mat tehdidi, çatal ve tek savunma | ChessLab"],
+    "description": "Siyahın üç tehdidi var: e5 piyonu vezire ve kaleye saldırıyor, b2'deki vezir de g2'de mat tehdit ediyor. Doğal görünen Vg3? kalenin önüne düşer ve vezir gider. Tek kurtaran hamle Vd2!: g2'yi korur, veziri kurtarır ve b2'deki siyah veziri tehdit eder; siyah kaleyi alırsa vezirini kaybeder.\n\nBu derste öğrenecekler:\n• Rakibin bütün tehditlerini görmek\n• Yanlış savunma: Vg3? neden olmaz\n• Tehdide tehditle cevap: Vd2!\n• Savunurken karşı saldırı\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#savunma", "#taktik", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "savunma", "tek kurtaran hamle", "karşı saldırı", "mat tehdidi", "satranç taktikleri", "chess", "chess shorts", "chess defense", "only move"],
+    "pinnedComment": "Savunurken yalnızca korumak yetmez; rakibin taşlarına da saldır ♟️"
+  }
+}

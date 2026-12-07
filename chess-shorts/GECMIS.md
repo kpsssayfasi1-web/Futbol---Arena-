@@ -22,3 +22,9 @@ tekrarlanmaz) ve video bitince en alta bir satır ekler.
 | 15 | 2026-12-06 | `zayif-kare-g7` | 14. Zayıf Kare | g7 karesi, Vh6! ve Vg7# · hafta konusu |
 | 16 | 2026-12-06 | `italyan-merkez` | 15. Açılış Fikri | İtalyan oyunu: c3 ve d4 ile merkez |
 | 17 | 2026-12-06 | `pat-hatasi` | 16. Tek Hata | Vezirle kazanırken pat (Vc7??) |
+| 18 | 2026-12-07 | `sah-avi` | 1. Laboratuvar Dersi | Vezir fedasıyla şah avı: Vxg7+!!, iki kale yedinci yatayda, 5 hamlede mat · hafta konusu |
+| 19 | 2026-12-07 | `anastasya-mati` | 2. Mat Deseni Dersi | Anastasya matı, sıra önemli: Ae7+! Vxh7+!! Kh3# · hafta konusu |
+| 20 | 2026-12-07 | `cifte-sah` | 7. Taktik Motif Dersi | Açarak şah ve çifte şah: Ae6+! ile 3 hamlede mat · hafta konusu |
+| 21 | 2026-12-07 | `at-terfisi` | 13. Kural ve İstisna | Terfide vezir değil at: f8=V?? mat olur, f8=A+! çatal |
+| 22 | 2026-12-07 | `merkezi-ac` | 11. Plan Dersi | Merkezde kalan şah: exd6+! ile dosyayı aç, d7# · hafta konusu |
+| 23 | 2026-12-07 | `tehdide-tehdit` | 12. Savunma Dersi | Üç tehdide tek kurtarış: Vg3? değil Vd2! |
