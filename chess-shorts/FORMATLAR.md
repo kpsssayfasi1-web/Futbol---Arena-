@@ -539,7 +539,8 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
 
 ### YouTube kuralları (her uzun videoda)
 
-1. **Süre:** hedef **8–12 dakika**, en az 6 dakika. 8 dakika ve üstünde ara reklam (mid-roll) açılabilir.
+1. **Süre: en az 8 dakika** (2026-12-07'den beri kural), hedef 8–12 dakika. 8 dakika ve üstündeki videolara
+   YouTube ara reklam (mid-roll) koyabilir. `render.js` seslendirilmiş uzun videoyu 8 dakikanın altındaysa üretmez.
    Süre dolgu ile uzatılmaz; içerik yetmiyorsa bölüm eklenir.
 2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir.
    * **0–5 sn, açılış sahnesi:** videonun en çarpıcı pozisyonu (en güzel feda, en büyük gaf) tahtada gösterilir,
@@ -712,6 +713,8 @@ Ders. Bir açılışın fikri, tipik planları ve tuzakları; aramalarda sık ar
    * `dogrulama/<id>.md` (hatasız doğrulama raporu)
    * `GECMIS.md`'ye yeni satır
    * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
+11. **Süre:** Shorts 55–60 sn (en fazla 65). **Uzun video en az 8 dakika** (ara reklam açılsın diye), hedef 8–12 dakika;
+    8 dakikanın altındaki uzun video üretilmez. Süre dolgu cümleyle değil, yeni bölümle uzatılır.
 
 ## Komutlar
 
