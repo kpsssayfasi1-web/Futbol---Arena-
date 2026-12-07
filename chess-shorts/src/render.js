@@ -14,7 +14,8 @@ const { verifyScript, writeReport } = require('./verify');
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
 const SHORTS_MAX = 65; // seconds; target 55–60 (YAYIN-PLANI.md)
-const LONG_MIN = 8 * 60; // seconds; long videos run 8–12 min, 8 min opens mid-roll ads (FORMATLAR.md, "Uzun videolar")
+const LONG_TARGET = 8 * 60; // seconds; long videos aim for 8+ min (mid-roll ads), never padded (FORMATLAR.md, "Uzun videolar")
+const LONG_MIN = 5 * 60; // seconds; below this a long video is too short
 const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good', '?!': 'dubious', '?': 'blunder', '??': 'blunder' };
 
 function parseArgs(argv) {
@@ -185,14 +186,12 @@ async function main() {
   if (timeline.meta.layout !== 'landscape' && timeline.duration > SHORTS_MAX) {
     console.warn(`UYARI: Shorts ${timeline.duration.toFixed(0)} sn; hedef 55–60 sn, en fazla ${SHORTS_MAX} sn (YAYIN-PLANI.md).`);
   }
-  if (timeline.meta.layout === 'landscape' && audio.voice && timeline.duration < LONG_MIN) {
-    const msg = `uzun video ${(timeline.duration / 60).toFixed(1)} dk; en az ${LONG_MIN / 60} dk olmalı (ara reklam için), hedef 8–12 dk (FORMATLAR.md)`;
-    if (!args.stills && !args.range) {
-      console.error(`HATA: ${msg}. Video üretilmedi; bölüm ekleyin.`);
-      process.exit(3);
-    }
-    console.warn(`UYARI: ${msg}.`);
+  if (timeline.meta.layout === 'landscape' && audio.voice) {
+    const min = (timeline.duration / 60).toFixed(1);
+    if (timeline.duration < LONG_MIN) console.warn(`UYARI: uzun video ${min} dk; alt sınır yaklaşık ${LONG_MIN / 60} dk (FORMATLAR.md).`);
+    else if (timeline.duration < LONG_TARGET) console.log(`Bilgi: uzun video ${min} dk; 8 dk altında ara reklam açılmaz. İçerik bu kadarsa dolgu ile uzatılmaz.`);
   }
+
 
   const browser = await chromium.launch();
   try {

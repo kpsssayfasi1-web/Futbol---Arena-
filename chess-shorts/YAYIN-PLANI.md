@@ -34,7 +34,7 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 
 * Asıl yol uzun videolardaki izlenme saati; Shorts abone kazandırır ve izleyiciyi uzun videoya taşır.
 * Örnek hesap: 10 dakikalık video ortalama 4 dakika izlenirse 8.000 saat ≈ 120.000 izlenme (6 dakikalık ders
-  ortalama 3 dakika izlenirse ≈ 160.000). Uzun videolar 2026-12-07'den beri 8–12 dakika; 8 dakikadan sonra ara reklam açılır. Bunu tek tek videolar
+  ortalama 3 dakika izlenirse ≈ 160.000). Uzun videolar 2026-12-07'den beri olabildiğince 8 dakika ve üstü (8 dakikadan sonra ara reklam açılır), ama dolgusuz. Bunu tek tek videolar
   değil, birikmiş ders arşivi taşır.
 * İlk gelir büyük olasılıkla alt seviyeden (kanal üyeliği, Super Thanks) gelir; Türkiye'de reklam geliri düşük
   olduğundan ileride sponsorluk, özel ders ve kurs da düşünülür.
@@ -43,7 +43,7 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 
 * Haftada yaklaşık 5–6 oturum:
   * 3 oturumda birer uzun video ("Chess Lab için uzun video yapalım."); format havuzu ve YouTube kuralları
-    `FORMATLAR.md`, "Uzun videolar" (8–12 dk, ilk 30 sn kuralı, bölümler).
+    `FORMATLAR.md`, "Uzun videolar" (olabildiğince 8+ dk ama dolgusuz, ilk 30 sn kuralı, bölümler).
   * 2–3 oturumda toplu Shorts ("Chess Lab için 6 shorts videosu yapalım."), haftada toplam 18.
 * Her toplu Shorts teslimi bir **yayın sırası tablosu** içerir: hangi Shorts hangi gün, saat kaçta çıkacak ve
   İlgili video alanına ne yazılacak. Kanal sahibi Studio'da bu tabloya göre zamanlar.

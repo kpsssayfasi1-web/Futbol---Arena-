@@ -38,12 +38,14 @@ const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul
   'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata',
   'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
   'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar', 'Yanlış Bilinenler',
-  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi', 'Açılış Rehberi'];
+  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi', 'Açılış Rehberi',
+  'Satranç Gizemleri', 'Unutulan Dâhiler', 'Handikap Maçları', 'Açılış Turnuvası', 'Ekrandaki Satranç', 'Satranç Rekorları'];
 // since 2026-12-07 most videos are "normal" (not lessons): these formats tell a story and never speak of a lesson
 const NORMAL_FORMATS = ['Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler', 'Hamle Hamle Bir Oyun', 'Tek Hata',
   'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
   'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar',
-  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi'];
+  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi',
+  'Satranç Gizemleri', 'Unutulan Dâhiler', 'Handikap Maçları', 'Açılış Turnuvası', 'Ekrandaki Satranç', 'Satranç Rekorları'];
 const PIECE_WORDS = [
   ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
 ];

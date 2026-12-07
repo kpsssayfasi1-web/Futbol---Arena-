@@ -20,13 +20,17 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
 
 Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca aynı şekilde başla, ama uzun video formatlarından
-(6, 29–36) seç ve FORMATLAR.md'deki "Uzun videolar" kurallarına uy: en az 8 dakika (ara reklam için; hedef 8–12), ilk 30 saniyede en
-çarpıcı an ve vaat, selamlama yok, 4–8 bölüm, her bölüm sonunda köprü cümlesi.
+(6, 29–42) seç ve FORMATLAR.md'deki "Uzun videolar" kurallarına uy: ilk 30 saniyede en çarpıcı an ve vaat,
+selamlama yok, 4–8 bölüm, her bölüm sonunda köprü cümlesi.
+
+**Uzun video süresi:** video en etkili hâli kadar sürer. Ara reklam 8 dakikada açıldığı için olabildiğince 8 dakika
+ve üstü hedeflenir: konu ve bölümler 8+ dakikayı dolduracak zenginlikte seçilir. Ama 8 dakika kesin şart değildir;
+anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz (alt sınır yaklaşık 5 dakika).
 
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap.
-- Shorts 55–60 sn (en fazla 65); uzun video yatay, **en az 8 dk** (ara reklam için; hedef 8–12). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
+- Shorts 55–60 sn (en fazla 65); uzun video yatay, olabildiğince 8 dk ve üstü ama dolgusuz (en az ~5 dk). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu

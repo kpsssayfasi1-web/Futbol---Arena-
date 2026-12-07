@@ -1,6 +1,6 @@
 # Chess Lab: format havuzu ve üretim rehberi
 
-Kanalın videoları 36 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
+Kanalın videoları 42 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
@@ -30,7 +30,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 * İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
 * Otomatik seçim havuzu: **1, 2, 4, 5, 7–28**. Format 5 sayaçsız yapılır.
 * **3 (Bulmaca)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
-* **Uzun video formatları (6, 29–36)** Shorts oturumunda seçilmez; "Chess Lab için uzun video yapalım." denince
+* **Uzun video formatları (6, 29–42)** Shorts oturumunda seçilmez; "Chess Lab için uzun video yapalım." denince
   bunlardan seçilir (aşağıda "Uzun videolar").
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
@@ -84,6 +84,12 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 34 | **Maç Anlatımı** | Normal | Stockfish'in özgün oyunu, spiker anlatımıyla | 8–12 dk | Uzun video | — |
 | 35 | **Tuzak Derlemesi** | Normal | Bir açılışın ya da seviyenin en tehlikeli tuzakları | 8–12 dk | Uzun video | — |
 | 36 | **Açılış Rehberi** | Ders | Bir açılışın fikri, planları ve tuzakları | 8–12 dk | Uzun video | — |
+| 37 | **Satranç Gizemleri** | Normal | Sırlarla ve tartışmalarla dolu gerçek olaylar | 8–12 dk | Uzun video | — |
+| 38 | **Unutulan Dâhiler** | Normal | Şampiyon olmamış ama iz bırakmış oyuncular | 8–12 dk | Uzun video | — |
+| 39 | **Handikap Maçları** | Normal | Stockfish eksik taşla Stockfish'e karşı | 8–12 dk | Uzun video | — |
+| 40 | **Açılış Turnuvası** | Normal | Açılışlar eleme usulü karşılaşır, maçları Stockfish oynar | 8–12 dk | Uzun video | — |
+| 41 | **Ekrandaki Satranç** | Normal | Film ve dizilerdeki satranç sahnelerinin gerçeği | 8–12 dk | Uzun video | — |
+| 42 | **Satranç Rekorları** | Normal | En uzun oyun, en kısa mat ve diğer rekorlar | 8–12 dk | Uzun video | — |
 
 Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
 Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
@@ -525,9 +531,9 @@ ve onun tutmadığı tek bir pozisyon.
 > Chess Lab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
-## Uzun videolar (yatay, 8–12 dk)
+## Uzun videolar (yatay, olabildiğince 8 dk ve üstü)
 
-Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–36)
+Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–42)
 birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düzen format 6'daki gibidir
 (`"layout": "landscape"`, `chapter` + `fen` ile bölümler, 1280x720 kapak).
 
@@ -539,8 +545,11 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
 
 ### YouTube kuralları (her uzun videoda)
 
-1. **Süre: en az 8 dakika** (2026-12-07'den beri kural), hedef 8–12 dakika. 8 dakika ve üstündeki videolara
-   YouTube ara reklam (mid-roll) koyabilir. `render.js` seslendirilmiş uzun videoyu 8 dakikanın altındaysa üretmez.
+1. **Süre: video en etkili hâli kadar sürer; olabildiğince 8 dakika ve üstü.** 8 dakika ve üstündeki videolara
+   YouTube ara reklam (mid-roll) koyabilir, bu yüzden konu seçilirken ve bölümler planlanırken 8+ dakikayı
+   dolduracak içerik hedeflenir (yeterli bölüm, yeterli pozisyon). Ama 8 dakika kesin şart değildir: anlatım
+   5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz; dolgu izleyiciyi kaçırır. Alt sınır yaklaşık
+   5 dakikadır. `render.js` 8 dakikanın altındaki uzun video için bilgi, 5 dakikanın altındaki için uyarı verir.
    Süre dolgu ile uzatılmaz; içerik yetmiyorsa bölüm eklenir.
 2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir.
    * **0–5 sn, açılış sahnesi:** videonun en çarpıcı pozisyonu (en güzel feda, en büyük gaf) tahtada gösterilir,
@@ -641,6 +650,68 @@ Ders. Bir açılışın fikri, tipik planları ve tuzakları; aramalarda sık ar
 
 > Chess Lab için uzun video yapalım. Format: Açılış Rehberi. Konu: sen seç (ya da: "Londra sistemi").
 
+### 37. Satranç Gizemleri
+
+Normal. Sırlarla ya da tartışmalarla dolu gerçek olaylar: 1770'te ortaya çıkan ve içinde insan saklanan
+"Mekanik Türk", Kasparov'un 1997'de Deep Blue'ya kaybettikten sonra IBM'i suçlaması.
+
+* Bölümler: olay → iddialar → tahtadaki kilit an(lar) → ortaya çıkan gerçek ya da hâlâ açık kalan soru (anlatımda düz cümle).
+* Olaylar kaynağa göre doğrulanır; kanıtlanmamış iddia "iddia" diye söylenir, kesin bilgi gibi sunulmaz.
+
+> Chess Lab için uzun video yapalım. Format: Satranç Gizemleri. Konu: sen seç (ya da: "Mekanik Türk").
+
+### 38. Unutulan Dâhiler
+
+Normal. Dünya şampiyonu olmamış ama satranç tarihinde iz bırakmış oyuncular: zirvedeyken satrancı bırakan Paul Morphy,
+dünya şampiyonlarını yenen Vera Menchik.
+
+* Bölümler: kim olduğu → yükselişi → tahtadaki 2–3 imza anı → neden unutulduğu, mirası.
+* Hayat bilgileri ve oyunlar kaynağa göre doğrulanır (`"verify": {"historical": true}`).
+
+> Chess Lab için uzun video yapalım. Format: Unutulan Dâhiler. Konu: sen seç (ya da: "Paul Morphy").
+
+### 39. Handikap Maçları
+
+Normal. Meydan okuma: Stockfish, eksik taşla tam kadro Stockfish'e karşı ("Vezirsiz Stockfish, tam kadro Stockfish'e
+karşı"). Başlık soru değil, düz cümledir.
+
+* Bölümler: meydan okuma → 2–4 maç (ya da tek maçın evreleri) → sonuç.
+* Maçlar `src/mateline.js` ya da Stockfish ile gerçekten oynatılır; ayarlar (derinlik, süre) açıklamada yazılır.
+  Sonuç ne çıkarsa o anlatılır, sonuç seçilmez.
+
+> Chess Lab için uzun video yapalım. Format: Handikap Maçları. Konu: sen seç (ya da: "vezirsiz Stockfish").
+
+### 40. Açılış Turnuvası
+
+Normal. 8 açılış eleme usulü karşılaşır (çeyrek final, yarı final, final); her maçı Stockfish o açılıştan oynar ve
+sonunda bir şampiyon açılış çıkar.
+
+* Bölümler: kura → çeyrek final → yarı final → final. Girişte final pozisyonu sonucu söylenmeden gösterilir.
+* Maçlar gerçekten oynatılır, ayarlar her maçta aynıdır ve açıklamada yazılır; beraberlikte kural girişte söylenir.
+
+> Chess Lab için uzun video yapalım. Format: Açılış Turnuvası. Konu: sen seç (ya da: "8 popüler açılış").
+
+### 41. Ekrandaki Satranç
+
+Normal. Film ve dizilerdeki satranç sahnelerinin gerçeği: bir James Bond filminin açılışındaki oyunun 1960'taki
+gerçek bir Spassky–Bronstein oyunu olması gibi.
+
+* Bölümler: her sahne bir bölüm: sahne (yalnızca anlatımla) → tahtadaki pozisyon → gerçekte ne olduğu.
+* Videoda filmden görüntü, ses ya da afiş kullanılmaz; yalnızca tahta ve anlatım. Film adları ve pozisyonlar
+  kaynağa göre doğrulanır.
+
+> Chess Lab için uzun video yapalım. Format: Ekrandaki Satranç. Konu: sen seç.
+
+### 42. Satranç Rekorları
+
+Normal. Satrancın rekorları: en uzun turnuva oyunu (1989, Belgrad, 269 hamle), en kısa matlar, en çok vezirli
+oyunlar.
+
+* Her rekor bir bölümdür; en şaşırtıcısı sona saklanır ve girişte anılır.
+* Her sayı ve tarih kaynağa göre doğrulanır ve `source` alanına yazılır.
+
+> Chess Lab için uzun video yapalım. Format: Satranç Rekorları. Konu: sen seç.
+
 ## Ev kuralları (her formatta)
 
 1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
@@ -713,8 +784,9 @@ Ders. Bir açılışın fikri, tipik planları ve tuzakları; aramalarda sık ar
    * `dogrulama/<id>.md` (hatasız doğrulama raporu)
    * `GECMIS.md`'ye yeni satır
    * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
-11. **Süre:** Shorts 55–60 sn (en fazla 65). **Uzun video en az 8 dakika** (ara reklam açılsın diye), hedef 8–12 dakika;
-    8 dakikanın altındaki uzun video üretilmez. Süre dolgu cümleyle değil, yeni bölümle uzatılır.
+11. **Süre:** Shorts 55–60 sn (en fazla 65). **Uzun video olabildiğince 8 dakika ve üstü** (ara reklam açılsın diye);
+    bunun için konu ve bölümler 8+ dakikayı dolduracak zenginlikte seçilir. Ama video en etkili hâli kadar sürer:
+    anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz. Alt sınır yaklaşık 5 dakika.
 
 ## Komutlar
 
