@@ -1,6 +1,6 @@
 # Chess Lab: format havuzu ve üretim rehberi
 
-Kanalın videoları 16 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
+Kanalın videoları 21 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
@@ -21,8 +21,14 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 
 ### Seçim kuralları
 
-* **Ağırlık içerikte:** izleyiciye soru sormayan, düşünme süresi ("DÜŞÜN" sayacı) vermeyen ders formatları seçilir.
-* Otomatik seçim havuzu: **1, 2, 4, 5, 7–16**. Format 5 sayaçsız yapılır.
+* **%20 ders, %80 normal video (2026-12-07'den beri):** videoların çoğu ders değil, normal videodur: hikâye,
+  sürpriz, gerilim, ilginç an. Havuzdaki her formatın türü tabloda yazar (**Ders** ya da **Normal**).
+  * Kural: ardışık her 5 Shorts'tan **en fazla 1'i** ders formatıdır. Sayım `GECMIS.md`'deki 24. satırdan
+    (2026-12-07'den sonraki ilk video) başlar; yeni videolar son 4 Shorts'la birlikte sayılır.
+  * Tek video istenince: son 4 Shorts'ta ders varsa normal format seçilir.
+  * Toplu üretimde: 5 videoda 1 ders + 4 normal; 10 videoda 2 ders + 8 normal.
+* İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
+* Otomatik seçim havuzu: **1, 2, 4, 5, 7–21**. Format 5 sayaçsız yapılır.
 * **3 (Bulmaca)** ve **6 (Uzun Ders, yatay)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
@@ -38,27 +44,41 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 
 ## Format havuzu
 
-| # | Format | Ne anlatır | Süre | Otomatik seçim | Örnek senaryo |
-|---|--------|-----------|------|----------------|---------------|
-| 1 | **Laboratuvar Dersi** | Özgün, kurgulanmış bir pozisyon; adım adım mata | 55–60 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
-| 2 | **Mat Deseni Dersi** | Bilinen bir mat desenini öğretir (seri) | 55–60 sn | Evet | `bogulmus-mat`, `epolet-mati` |
-| 3 | **Bulmaca: Sen Bul** | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
-| 4 | **Açılış Tuzağı** | Bir açılıştaki tuzak ve hızlı mat | 55–60 sn | Evet | `englund` |
-| 5 | **Efsane Oyunlar ve Etütler** | Tarihî bir oyunun ya da etüdün kritik anı | 55–60 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
-| 6 | **Uzun Ders (yatay)** | Bölümlere ayrılmış 5–8 dk ders | 5–8 dk | Hayır (Shorts değil) | `yedi-mat-deseni` |
-| 7 | **Taktik Motif Dersi** | Çatal, şiş, açarak şah, saptırma… (seri) | 55–60 sn | Evet | — |
-| 8 | **Oyunsonu Tekniği** | Vezir ya da kale ile mat, Lucena, opozisyon | 55–60 sn | Evet | — |
-| 9 | **Taşın Gücü** | Bir taşın en iyi işi | 55–60 sn | Evet | — |
-| 10 | **Hamle Hamle Bir Oyun** | Stockfish'in özgün oyunu, 2–3 kritik an | 55–60 sn | Evet | — |
-| 11 | **Plan Dersi** | Orta oyunda tek bir plan | 55–60 sn | Evet | — |
-| 12 | **Savunma Dersi** | Mat tehdidine karşı tek kurtaran hamle | 55–60 sn | Evet | — |
-| 13 | **Kural ve İstisna** | Bilinen bir kural ve bozulduğu pozisyon | 55–60 sn | Evet | — |
-| 14 | **Zayıf Kare** | f7, h7, arka yatay… | 55–60 sn | Evet | — |
-| 15 | **Açılış Fikri** | Bir açılışın ana fikri ve planı | 55–60 sn | Evet | — |
-| 16 | **Tek Hata** | Doğal görünen hamlenin neden kaybettiği | 55–60 sn | Evet | — |
+| # | Format | Tür | Ne anlatır | Süre | Otomatik seçim | Örnek senaryo |
+|---|--------|-----|-----------|------|----------------|---------------|
+| 1 | **Laboratuvar Dersi** | Ders | Özgün, kurgulanmış bir pozisyon; adım adım mata | 55–60 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
+| 2 | **Mat Deseni Dersi** | Ders | Bilinen bir mat desenini öğretir (seri) | 55–60 sn | Evet | `bogulmus-mat`, `epolet-mati` |
+| 3 | **Bulmaca: Sen Bul** | Normal | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
+| 4 | **Açılış Tuzağı** | Normal | Bir açılıştaki tuzak ve hızlı mat | 55–60 sn | Evet | `englund` |
+| 5 | **Efsane Oyunlar ve Etütler** | Normal | Tarihî bir oyunun ya da etüdün kritik anı | 55–60 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
+| 6 | **Uzun Ders (yatay)** | Ders | Bölümlere ayrılmış 5–8 dk ders | 5–8 dk | Hayır (Shorts değil) | `yedi-mat-deseni` |
+| 7 | **Taktik Motif Dersi** | Ders | Çatal, şiş, açarak şah, saptırma… (seri) | 55–60 sn | Evet | — |
+| 8 | **Oyunsonu Tekniği** | Ders | Vezir ya da kale ile mat, Lucena, opozisyon | 55–60 sn | Evet | — |
+| 9 | **Taşın Gücü** | Ders | Bir taşın en iyi işi | 55–60 sn | Evet | — |
+| 10 | **Hamle Hamle Bir Oyun** | Normal | Stockfish'in özgün oyunu, 2–3 kritik an | 55–60 sn | Evet | — |
+| 11 | **Plan Dersi** | Ders | Orta oyunda tek bir plan | 55–60 sn | Evet | — |
+| 12 | **Savunma Dersi** | Ders | Mat tehdidine karşı tek kurtaran hamle | 55–60 sn | Evet | — |
+| 13 | **Kural ve İstisna** | Ders | Bilinen bir kural ve bozulduğu pozisyon | 55–60 sn | Evet | — |
+| 14 | **Zayıf Kare** | Ders | f7, h7, arka yatay… | 55–60 sn | Evet | — |
+| 15 | **Açılış Fikri** | Ders | Bir açılışın ana fikri ve planı | 55–60 sn | Evet | — |
+| 16 | **Tek Hata** | Normal | Doğal görünen hamlenin neden kaybettiği | 55–60 sn | Evet | `pat-hatasi` |
+| 17 | **Ters Köşe** | Normal | Kazanıyor görünen tarafı bekleyen sürpriz son | 55–60 sn | Evet | — |
+| 18 | **Satranç Hikâyesi** | Normal | Tarihten gerçek bir olay ve tahtadaki kilit anı | 55–60 sn | Evet | — |
+| 19 | **Motorun Hamlesi** | Normal | İnsana çılgın görünen ama kazanan motor hamlesi | 55–60 sn | Evet | — |
+| 20 | **Kıl Payı** | Normal | İki tarafın da mat tehdidi var; bir tempo kazanır | 55–60 sn | Evet | — |
+| 21 | **İlginç Bilgiler** | Normal | Satrancın rekorları ve şaşırtıcı gerçekleri | 55–60 sn | Evet | — |
 
 Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
-Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir ("Yeni dersler için abone ol.").
+Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
+
+**Ders ve normal video farkı:**
+
+* **Ders** formatlarında anlatım eğitici ve adım adım; kapanış "Yeni dersler için abone ol."
+* **Normal** formatlarda anlatım bir hikâye gibi akar: merak uyandıran kanca, gerilim, sonuç. Kural öğretme,
+  "bu derste" ya da "ders" sözü yoktur. Cümleler yine kısa ve nettir, dolgu yoktur, duygu minimaldir.
+  Kapanış "Daha fazlası için abone ol." Açıklamanın son satırı: "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
+  Açıklamada "Bu derste öğrenecekler" listesi yerine kısa bir "Videoda" listesi olur.
+* Doğrulama, mat görünümü, marka ve kapak kuralları iki türde de aynıdır.
 Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
 Her formatın akışı ve kuralları aşağıda.
 
@@ -303,10 +323,89 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 > Chess Lab için shorts videosu yapalım. Format: Tek Hata. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
+### 17. Ters Köşe
+
+Normal video. Bir taraf açıkça kazanıyor görünür; son anda beklenmedik bir son gelir: pat, sürekli şah, ters mat
+ya da kaybeden tarafın kurtuluşu.
+
+* Akış:
+  1. kanca: "Beyaz kazanmak üzere…"
+  2. kazanıyor görünen tarafın doğal hamlesi
+  3. ters köşe: sürpriz hamle ve sonuç (MAT, PAT ya da beraberlik)
+  4. gerekirse `goto` ile doğru yol, tek sahnede
+* Pozisyon özgündür; sürpriz Stockfish ile doğrulanır.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Ters Köşe. Konu: sen seç (ya da: "pat kurtarışı").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 18. Satranç Hikâyesi
+
+Normal video. Satranç tarihinden gerçek bir olay (bir maç, bir rekabet, bir makine–insan karşılaşması) ve o olayın
+tahtadaki kilit anı.
+
+* Akış:
+  1. kanca: yer, yıl, kişiler
+  2. olayın kısa hikâyesi
+  3. tahtadaki kilit an (`fast` ile oraya varılır)
+  4. sonuç ve olayın ardından olan tek cümle
+* Tarih, isim, hamle ve olaylar kaynağa göre doğrulanır; `"verify": {"historical": true}`.
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Satranç Hikâyesi. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 19. Motorun Hamlesi
+
+Normal video. Bir insanın aklına gelmeyecek, ilk bakışta saçma görünen ama Stockfish'e göre tek kazanan hamle:
+geri çekilme, sessiz hamle, taş verme.
+
+* Akış:
+  1. pozisyon ve insanın oynayacağı doğal hamle
+  2. motorun hamlesi (`!!` rozeti) ve "neden saçma görünüyor"
+  3. hamlenin işe yaradığı devam
+  4. sonuç: MAT ya da kesin kazanç
+* Pozisyon özgündür; hamle Stockfish'e göre tek çözümdür (`"verify": {"unique": true}` ya da `"only": true`).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Motorun Hamlesi. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 20. Kıl Payı
+
+Normal video. İki tarafın da mat tehdidi vardır; bir tempo kimin kazanacağını belirler.
+
+* Akış:
+  1. iki tehdidi göster: "ikisi de mata bir hamle uzakta"
+  2. sıranın kimde olduğunu söyle
+  3. yarış: zorlayıcı hamlelerle (şah, alma, tehdit) tempo kazanılır
+  4. MAT
+* Pozisyon özgündür; Stockfish ile doğrulanır (`node src/mateline.js`).
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: Kıl Payı. Konu: sen seç.
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+### 21. İlginç Bilgiler
+
+Normal video. Satrancın rekorları ve şaşırtıcı gerçekleri (en kısa mat, en uzun oyun, olası oyun sayısı, eksik
+terfiyle kazanılan oyunlar), tahtada gösterilerek.
+
+* Akış:
+  1. kanca: şaşırtıcı bilgi tek cümleyle
+  2. tahtada gösterim
+  3. bilginin arkasındaki kısa açıklama
+* Her bilgi kaynağa göre doğrulanır; sayılar ve tarihler `source` alanına kaynağıyla yazılır.
+  Başlık soru olmaz ("Biliyor muydun?" yerine "Satrançtaki en kısa mat").
+* Sayaç yok, izleyiciye soru yok.
+
+> Chess Lab için shorts videosu yapalım. Format: İlginç Bilgiler. Konu: sen seç (ya da: "en kısa mat").
+> chess-shorts/FORMATLAR.md'deki kurallara uy.
+
 ## Ev kuralları (her formatta)
 
 1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
-2. **Anlatım:** eğitici, adım adım, sakin. Dolgu cümle yok.
+2. **Anlatım:** ders formatlarında eğitici ve adım adım; normal formatlarda hikâye gibi (yukarıdaki fark). İkisinde de sakin, dolgu cümle yok.
 3. **Seslendirme (ElevenLabs):**
    * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
    * model: `eleven_v4`, her sahne için tek üretim
@@ -344,7 +443,8 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
-   * açıklama, sonunda: "♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!"
+   * açıklama, sonunda: ders formatlarında "♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+     normal formatlarda "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
    * en fazla 15 hashtag; `#chesslab` her zaman olur
    * etiketler, ilk etiket her zaman "chess lab"
    * sabit yorum

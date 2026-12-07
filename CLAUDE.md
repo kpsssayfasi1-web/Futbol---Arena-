@@ -9,8 +9,9 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
 
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
-2. Havuzdan bir format ve konu seç. Ağırlık içerikte: izleyiciye soru sormayan, "DÜŞÜN" sayacı vermeyen
-   ders formatları. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
+2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
+   formatı, gerisi normal formatlar (hikâye, sürpriz, gerilim; tür FORMATLAR.md tablosunda). İzleyiciye soru ve
+   "DÜŞÜN" sayacı yok. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
@@ -26,7 +27,7 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
-- Anlatım eğitici, adım adım ve sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
+- Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok, kapanış "Daha fazlası için abone ol."); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,

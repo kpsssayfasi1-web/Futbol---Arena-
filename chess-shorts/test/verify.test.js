@@ -85,3 +85,15 @@ test('lesson numbers are errors anywhere; the subtitle must be the format name',
   const ok = await check(base([{ say: 'Çatal: bir taş, iki hedef.' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik Motif Dersi', cover: { chip: 'Taktik Motif Dersi', lines: ['ÇATAL'] } }));
   assert.deepStrictEqual(ok.errors, []);
 });
+
+test('normal (non-lesson) formats are valid subtitles and warn when they speak of a lesson', async () => {
+  const res = await check(base([{ say: 'Bu derste ters köşeyi göreceğiz.' }, { say: 'Yeni dersler için abone ol.' }], {
+    title: 'SON ANDA PAT', subtitle: 'Ters Köşe', cover: { chip: 'Ters Köşe', lines: ['SON ANDA PAT'] },
+  }));
+  assert.deepStrictEqual(res.errors, []);
+  assert.strictEqual(res.warnings.filter((w) => /normal video formatı/.test(w)).length, 2);
+  const ok = await check(base([{ say: 'Beyaz kazanmak üzere. Ama bir hamle her şeyi değiştiriyor.' }, { say: 'Daha fazlası için abone ol.' }], {
+    title: 'SON ANDA PAT', subtitle: 'Ters Köşe', cover: { chip: 'Ters Köşe', lines: ['SON ANDA PAT'] },
+  }));
+  assert.deepStrictEqual(ok.warnings.filter((w) => /normal video formatı/.test(w)), []);
+});

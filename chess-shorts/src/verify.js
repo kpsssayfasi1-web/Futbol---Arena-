@@ -35,7 +35,11 @@ const SQ = /^[a-h][1-8]$/;
 // the format pool (FORMATLAR.md); a video's subtitle is one of these names
 const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler',
   'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
-  'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata'];
+  'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata',
+  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler'];
+// since 2026-12-07 most videos are "normal" (not lessons): these formats tell a story and never speak of a lesson
+const NORMAL_FORMATS = ['Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler', 'Hamle Hamle Bir Oyun', 'Tek Hata',
+  'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler'];
 const PIECE_WORDS = [
   ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
 ];
@@ -159,6 +163,14 @@ function staticChecks(script, scenes, out) {
   ].forEach(([where, text]) => {
     if (text && numbered.test(text)) out.errors.push(`${where} ders numarası içeriyor: "${text.match(numbered)[0]}" (numara kullanılmaz)`);
   });
+  if (NORMAL_FORMATS.includes(script.subtitle)) {
+    const lesson = /\bders(ler|leri|lerde|te|i|in)?\b|\bderste\b/i;
+    [...script.scenes.map((s, k) => [`Sahne ${k + 1} anlatımı`, s.say]), ...script.scenes.map((s, k) => [`Sahne ${k + 1} balonu`, s.caption]),
+      ...(yt0.titles || []).map((t) => ['YouTube başlığı', t]), ['YouTube açıklaması', yt0.description], ['sabit yorum', yt0.pinnedComment]]
+      .forEach(([where, text]) => {
+        if (text && lesson.test(text)) out.warnings.push(`${where} "ders" diyor; "${script.subtitle}" normal video formatı, ders sözü kullanılmaz`);
+      });
+  }
   if (!FORMAT_NAMES.includes(script.subtitle)) out.errors.push(`alt başlık formatın adı olmalı (${FORMAT_NAMES.join(', ')}); şu an: "${script.subtitle}"`);
   if (script.cover && script.cover.chip && script.cover.chip !== script.subtitle) out.errors.push(`kapak çipi format adı olmalı ("${script.subtitle}"); şu an: "${script.cover.chip}"`);
 
@@ -277,7 +289,7 @@ function writeReport(script, res, depth) {
   fs.writeFileSync(path.join(dir, `${script.id}.md`), lines.join('\n'));
 }
 
-module.exports = { verifyScript, writeReport, replay, FORMAT_NAMES };
+module.exports = { verifyScript, writeReport, replay, FORMAT_NAMES, NORMAL_FORMATS };
 
 if (require.main === module) {
   (async () => {
