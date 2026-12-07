@@ -33,7 +33,8 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 **20 milyon** Shorts izlenmesi olacak (YouTube'un resmi duyurusundan teyit edilmeli).
 
 * Asıl yol uzun videolardaki izlenme saati; Shorts abone kazandırır ve izleyiciyi uzun videoya taşır.
-* Örnek hesap: 6 dakikalık ders ortalama 3 dakika izlenirse 8.000 saat ≈ 160.000 izlenme. Bunu tek tek videolar
+* Örnek hesap: 10 dakikalık video ortalama 4 dakika izlenirse 8.000 saat ≈ 120.000 izlenme (6 dakikalık ders
+  ortalama 3 dakika izlenirse ≈ 160.000). Uzun videolar 2026-12-07'den beri 8–12 dakika; 8 dakikadan sonra ara reklam açılır. Bunu tek tek videolar
   değil, birikmiş ders arşivi taşır.
 * İlk gelir büyük olasılıkla alt seviyeden (kanal üyeliği, Super Thanks) gelir; Türkiye'de reklam geliri düşük
   olduğundan ileride sponsorluk, özel ders ve kurs da düşünülür.
@@ -41,7 +42,8 @@ Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşi
 ## Üretim düzeni
 
 * Haftada yaklaşık 5–6 oturum:
-  * 3 oturumda birer uzun video ("Chess Lab için yeni video yapalım. Format: Uzun Ders (yatay).")
+  * 3 oturumda birer uzun video ("Chess Lab için uzun video yapalım."); format havuzu ve YouTube kuralları
+    `FORMATLAR.md`, "Uzun videolar" (8–12 dk, ilk 30 sn kuralı, bölümler).
   * 2–3 oturumda toplu Shorts ("Chess Lab için 6 shorts videosu yapalım."), haftada toplam 18.
 * Her toplu Shorts teslimi bir **yayın sırası tablosu** içerir: hangi Shorts hangi gün, saat kaçta çıkacak ve
   İlgili video alanına ne yazılacak. Kanal sahibi Studio'da bu tabloya göre zamanlar.
@@ -79,12 +81,15 @@ tabloya yazar.
 | Kalem | Video başına | Ayda | Kredi |
 |---|---|---|---|
 | Shorts (55–60 sn) | ~900 | ~78 | ~70.000 |
-| Uzun ders | ~5.300 | ~13 | ~69.000 |
-| **Toplam** | | | **~139.000** |
-| 4. Shorts eklenirse | ~900 | +~17 | **~155.000** |
+| Uzun video (8–12 dk) | ~8.000 | ~13 | ~104.000 |
+| **Toplam** | | | **~174.000** |
+| 4. Shorts eklenirse | ~900 | +~17 | **~190.000** |
+
+Uzun video başına kredi, dakikada ~880 kredi üzerinden hesaplanır (6 dakikalık ders ~5.300 kredi tuttu); 10 dakikalık
+video ~8.800 kredi.
 
 **Bu plan Creator paketine sığmaz.** Paket 10 Aralık yenilenmesinden önce bir üst pakete yükseltilmelidir;
-yükseltilmezse ayın kredisi yaklaşık 26 güne yeter. Toplu üretimden önce kalan kredi kontrol edilir;
+yükseltilmezse ayın kredisi yaklaşık 21 güne yeter. Toplu üretimden önce kalan kredi kontrol edilir;
 yetmiyorsa kanal sahibine söylenir.
 
 ## Ölçüm ve karar kuralları

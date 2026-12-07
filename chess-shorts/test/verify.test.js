@@ -108,3 +108,11 @@ test('every format in the FORMATLAR.md table is a valid subtitle', () => {
     assert.strictEqual(NORMAL_FORMATS.includes(name), type === 'Normal', name);
   });
 });
+
+test('a long video that opens with a greeting or a subscribe call gets warnings', async () => {
+  const opts = { title: 'ÖLÜMSÜZ OYUN', subtitle: 'Ölümsüz Oyun', layout: 'landscape' };
+  const res = await check(base([{ say: 'Merhaba arkadaşlar, kanalıma hoş geldiniz. Abone olmayı unutmayın.' }, { say: 'x' }], opts));
+  assert.strictEqual(res.warnings.filter((w) => /girişinde/.test(w)).length, 2);
+  const ok = await check(base([{ say: 'Bu hamleyle bir oyun ölümsüzleşti.' }, { say: 'x' }], opts));
+  assert.deepStrictEqual(ok.warnings.filter((w) => /girişinde/.test(w)), []);
+});

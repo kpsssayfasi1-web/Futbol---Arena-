@@ -14,6 +14,7 @@ const { verifyScript, writeReport } = require('./verify');
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
 const SHORTS_MAX = 65; // seconds; target 55–60 (YAYIN-PLANI.md)
+const LONG_MIN = 6 * 60; // seconds; long videos aim for 8–12 min (FORMATLAR.md, "Uzun videolar")
 const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good', '?!': 'dubious', '?': 'blunder', '??': 'blunder' };
 
 function parseArgs(argv) {
@@ -183,6 +184,9 @@ async function main() {
   console.log(`Zaman çizelgesi: ${timeline.steps.length} sahne, ${timeline.duration.toFixed(1)} sn${audio.voice ? ' (seslendirme bulundu)' : ' (seslendirme yok, tahmini süreler)'}`);
   if (timeline.meta.layout !== 'landscape' && timeline.duration > SHORTS_MAX) {
     console.warn(`UYARI: Shorts ${timeline.duration.toFixed(0)} sn; hedef 55–60 sn, en fazla ${SHORTS_MAX} sn (YAYIN-PLANI.md).`);
+  }
+  if (timeline.meta.layout === 'landscape' && audio.voice && timeline.duration < LONG_MIN) {
+    console.warn(`UYARI: uzun video ${(timeline.duration / 60).toFixed(1)} dk; hedef 8–12 dk, en az ${LONG_MIN / 60} dk (FORMATLAR.md).`);
   }
 
   const browser = await chromium.launch();

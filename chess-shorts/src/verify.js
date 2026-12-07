@@ -37,11 +37,13 @@ const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul
   'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
   'Savunma Dersi', 'Kural ve İstisna', 'Zayıf Kare', 'Açılış Fikri', 'Tek Hata',
   'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
-  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar', 'Yanlış Bilinenler'];
+  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar', 'Yanlış Bilinenler',
+  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi', 'Açılış Rehberi'];
 // since 2026-12-07 most videos are "normal" (not lessons): these formats tell a story and never speak of a lesson
 const NORMAL_FORMATS = ['Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler', 'Hamle Hamle Bir Oyun', 'Tek Hata',
   'Ters Köşe', 'Satranç Hikâyesi', 'Motorun Hamlesi', 'Kıl Payı', 'İlginç Bilgiler',
-  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar'];
+  'Ya Zafer Ya Felaket', 'Acemi, Orta, Usta', 'Şampiyonların Gafları', 'Nadir Matlar', 'İlk 5', 'Seri Matlar',
+  'Satranç Belgeseli', 'Ölümsüz Oyun', 'Dünya Şampiyonları', 'En İyi 10', 'Kolaydan İmkânsıza', 'Maç Anlatımı', 'Tuzak Derlemesi'];
 const PIECE_WORDS = [
   ['p', /^piyon/], ['n', /^at(ı|a|ın|la|ı|tan)?$/], ['b', /^fil/], ['r', /^kale/], ['q', /^vezir/], ['k', /^şah(ı|a|ın|tan)?$/],
 ];
@@ -172,6 +174,13 @@ function staticChecks(script, scenes, out) {
       .forEach(([where, text]) => {
         if (text && lesson.test(text)) out.warnings.push(`${where} "ders" diyor; "${script.subtitle}" normal video formatı, ders sözü kullanılmaz`);
       });
+  }
+  // long videos: the first 30 seconds carry the hook; no greeting, no subscribe call, no question (FORMATLAR.md)
+  if (script.layout === 'landscape') {
+    script.scenes.slice(0, 2).forEach((s, k) => {
+      if (/merhaba|hoş ?geldin|kanalıma/i.test(s.say || '')) out.warnings.push(`Sahne ${k + 1}: uzun videonun girişinde selamlama var; ilk cümle videonun en çarpıcı anıyla başlar`);
+      if (/abone/i.test(s.say || '')) out.warnings.push(`Sahne ${k + 1}: uzun videonun girişinde abone çağrısı var; çağrı ortada ve kapanışta yapılır`);
+    });
   }
   if (!FORMAT_NAMES.includes(script.subtitle)) out.errors.push(`alt başlık formatın adı olmalı (${FORMAT_NAMES.join(', ')}); şu an: "${script.subtitle}"`);
   if (script.cover && script.cover.chip && script.cover.chip !== script.subtitle) out.errors.push(`kapak çipi format adı olmalı ("${script.subtitle}"); şu an: "${script.cover.chip}"`);

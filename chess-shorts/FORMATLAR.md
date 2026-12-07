@@ -1,6 +1,6 @@
 # Chess Lab: format havuzu ve üretim rehberi
 
-Kanalın videoları 28 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
+Kanalın videoları 36 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
@@ -29,7 +29,9 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
   * Toplu üretimde: 5 videoda 1 ders + 4 normal; 10 videoda 2 ders + 8 normal.
 * İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
 * Otomatik seçim havuzu: **1, 2, 4, 5, 7–28**. Format 5 sayaçsız yapılır.
-* **3 (Bulmaca)** ve **6 (Uzun Ders, yatay)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
+* **3 (Bulmaca)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
+* **Uzun video formatları (6, 29–36)** Shorts oturumunda seçilmez; "Chess Lab için uzun video yapalım." denince
+  bunlardan seçilir (aşağıda "Uzun videolar").
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
 * **Hafta konusu** (`YAYIN-PLANI.md`): her toplu Shorts üretiminde en az 2 video o haftanın konusundan seçilir;
@@ -51,7 +53,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 3 | **Bulmaca: Sen Bul** | Normal | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
 | 4 | **Açılış Tuzağı** | Normal | Bir açılıştaki tuzak ve hızlı mat | 55–60 sn | Evet | `englund` |
 | 5 | **Efsane Oyunlar ve Etütler** | Normal | Tarihî bir oyunun ya da etüdün kritik anı | 55–60 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
-| 6 | **Uzun Ders (yatay)** | Ders | Bölümlere ayrılmış 5–8 dk ders | 5–8 dk | Hayır (Shorts değil) | `yedi-mat-deseni` |
+| 6 | **Uzun Ders (yatay)** | Ders | Bölümlere ayrılmış ders | 8–12 dk | Uzun video | `yedi-mat-deseni` |
 | 7 | **Taktik Motif Dersi** | Ders | Çatal, şiş, açarak şah, saptırma… (seri) | 55–60 sn | Evet | — |
 | 8 | **Oyunsonu Tekniği** | Ders | Vezir ya da kale ile mat, Lucena, opozisyon | 55–60 sn | Evet | — |
 | 9 | **Taşın Gücü** | Ders | Bir taşın en iyi işi | 55–60 sn | Evet | — |
@@ -74,6 +76,14 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 26 | **İlk 5** | Normal | Geri sayımlı sıralama: 5'ten 1'e | 55–60 sn | Evet | — |
 | 27 | **Seri Matlar** | Normal | Aynı fikirle art arda 5 mat | 55–60 sn | Evet | — |
 | 28 | **Yanlış Bilinenler** | Ders | Bilinen bir sözün tutmadığı pozisyon | 55–60 sn | Evet | — |
+| 29 | **Satranç Belgeseli** | Normal | Tarihî bir maçın ya da rekabetin hikâyesi | 8–12 dk | Uzun video | — |
+| 30 | **Ölümsüz Oyun** | Normal | Efsane tek bir oyun, hamle hamle hikâye gibi | 8–12 dk | Uzun video | — |
+| 31 | **Dünya Şampiyonları** | Normal | Bir şampiyonun hayatı ve imza anları | 8–12 dk | Uzun video | — |
+| 32 | **En İyi 10** | Normal | Geri sayımlı büyük sıralama: 10'dan 1'e | 8–12 dk | Uzun video | — |
+| 33 | **Kolaydan İmkânsıza** | Normal | Giderek zorlaşan 8–10 pozisyon ve çözümleri | 8–12 dk | Uzun video | — |
+| 34 | **Maç Anlatımı** | Normal | Stockfish'in özgün oyunu, spiker anlatımıyla | 8–12 dk | Uzun video | — |
+| 35 | **Tuzak Derlemesi** | Normal | Bir açılışın ya da seviyenin en tehlikeli tuzakları | 8–12 dk | Uzun video | — |
+| 36 | **Açılış Rehberi** | Ders | Bir açılışın fikri, planları ve tuzakları | 8–12 dk | Uzun video | — |
 
 Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
 Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
@@ -167,7 +177,7 @@ Satranç tarihinden bir oyun ya da etüt.
 
 ### 6. Uzun Ders (yatay)
 
-YouTube'un normal (yatay) videoları için 1920x1080, 5 dakikadan uzun ders. Senaryoda `"layout": "landscape"`.
+YouTube'un normal (yatay) videoları için 1920x1080 ders; süre ve giriş kuralları aşağıdaki "Uzun videolar" bölümünde. Senaryoda `"layout": "landscape"`.
 
 * Ekran: tahta ve değerlendirme barı solda; başlık, maskot, konuşma balonu ve **bölüm listesi** sağda.
   O anki bölüm parlar, bitenler ✓ alır. Hamle şeridi tahtanın altında, logo sağ üst köşede.
@@ -183,9 +193,9 @@ YouTube'un normal (yatay) videoları için 1920x1080, 5 dakikadan uzun ders. Sen
 * Kapak 1280x720 YouTube küçük resmi olarak çıkar.
 * Render: `--fps 30` yeterli; 6 dakikalık video 4 çekirdekte yaklaşık 6 dakika sürer.
 * `#shorts` hashtag'i kullanılmaz.
-* Otomatik seçilmez (Shorts değil); yalnızca kullanıcı isterse yapılır.
+* Uzun video oturumunda seçilir; ders formatıdır (%20 kuralına girer).
 
-> Chess Lab için yeni video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
+> Chess Lab için uzun video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
 > "temel oyunsonu matları"). chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 7. Taktik Motif Dersi
@@ -514,6 +524,121 @@ ve onun tutmadığı tek bir pozisyon.
 
 > Chess Lab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
+
+## Uzun videolar (yatay, 8–12 dk)
+
+Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–36)
+birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düzen format 6'daki gibidir
+(`"layout": "landscape"`, `chapter` + `fen` ile bölümler, 1280x720 kapak).
+
+### Seçim
+
+* **%20 ders, %80 normal:** ardışık her 5 uzun videodan en fazla 1'i ders formatıdır (6, 36).
+* Son 2 uzun videonun formatı seçilmez; hafta konusu kuralı (`YAYIN-PLANI.md`) geçerlidir.
+* Haftanın Shorts'larında en çok izlenen konu, sonraki uzun videoların öncelikli konusudur.
+
+### YouTube kuralları (her uzun videoda)
+
+1. **Süre:** hedef **8–12 dakika**, en az 6 dakika. 8 dakika ve üstünde ara reklam (mid-roll) açılabilir.
+   Süre dolgu ile uzatılmaz; içerik yetmiyorsa bölüm eklenir.
+2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir.
+   * **0–5 sn, açılış sahnesi:** videonun en çarpıcı pozisyonu (en güzel feda, en büyük gaf) tahtada gösterilir,
+     sonucu söylenmez. İlk cümle merak uyandıran düz bir cümledir: "Bu hamleyle dünya şampiyonu her şeyi kaybetti."
+   * **5–30 sn, vaat:** videoda ne görüleceği, neden önemli olduğu ve kaç bölüm olduğu. Başlıkta ve kapakta verilen
+     söz burada karşılanır.
+   * **Yasak:** "Merhaba arkadaşlar", "kanalıma hoş geldiniz", girişte abone çağrısı, uzun kendini tanıtma, logo
+     animasyonu, izleyiciye soru.
+3. **Açık döngü:** girişte en büyük anın sonda geleceği söylenir (gerçekten sonda olmalıdır). Her bölüm, bir sonraki
+   bölüme merak bırakan tek bir köprü cümlesiyle biter ("Ama asıl sürpriz bir sonraki oyunda.").
+4. **Tempo:** her 60–90 saniyede yeni bir olay olur: yeni pozisyon, feda, kamera yakınlaşması, bölüm kartı. Uzun
+   sessizlik, aynı pozisyonda bir dakikadan uzun bekleme yoktur.
+5. **Bölümler:** 4–8 bölüm. Açıklamaya kendiliğinden eklenir (YouTube kuralı: ilki 0:00, en az 3 bölüm, her biri en
+   az 10 sn). Bölüm adları merak uyandırır ama yanıltmaz.
+6. **Abone çağrısı:** iki kez ve tek cümle: videonun en güçlü anından hemen sonra (yaklaşık %40'ta) ve kapanışta.
+7. **Kapanış:** kısa; son 20 saniye bitiş ekranı içindir. Son cümle izleyiciyi kanaldaki ilgili videoya yönlendirir
+   ("Bir sonraki videoda …"), soru değildir. Mat sonrası özet yoktur.
+8. **Başlık:** en fazla 60 karakter, merak + aranan kelime ("satranç", oyuncu ya da açılış adı). 3 başlık önerilir.
+   Başlık ve kapak yazısı aynı şeyi tekrar etmez, birbirini tamamlar.
+9. **Kapak (1280x720):** en fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
+   "Test ve karşılaştır" ile kapak denemesi yapılabilir; teslimde gerekirse 2 kapak seçeneği verilir.
+10. **Açıklama:** ilk iki satır videonun vaadini ve aranan kelimeyi içerir; sonra bölümler ve kanaldaki ilgili videolar.
+11. **Anlatım:** normal formatlarda hikâye ya da spiker gibi; ders formatlarında adım adım. Ses ve duygu kuralları Shorts'la aynı.
+12. **Doğrulama:** her bölüm `verify.js` ile hatasız; gerçek oyunlarda tarih, isim ve hamleler kaynağa göre
+    (`"verify": {"historical": true}`), özgün pozisyonlarda Stockfish.
+
+### 29. Satranç Belgeseli
+
+Normal. Tarihî bir maçın ya da rekabetin hikâyesi: Fischer–Spassky 1972, Kasparov–Deep Blue 1997, Karpov–Kasparov.
+
+* Bölümler: arka plan → gerilim → 2–4 kilit oyun (her biri ayrı bölüm) → sonuç ve olayın satrança etkisi.
+* Kişiler ve olaylar kaynağa göre doğrulanır; söylenmemiş söz ya da uydurma ayrıntı yoktur.
+
+> Chess Lab için uzun video yapalım. Format: Satranç Belgeseli. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
+
+### 30. Ölümsüz Oyun
+
+Normal. Efsane tek bir oyun baştan sona, hikâye gibi: Ölümsüz Oyun (1851), Opera Oyunu (1858), Kasparov–Topalov (1999).
+
+* Bölümler: oyunun öncesi → açılış (`fast`) → kırılma anları → final kombinasyonu.
+* Açılış sahnesinde final pozisyonu gösterilir, sonucu söylenmez.
+
+> Chess Lab için uzun video yapalım. Format: Ölümsüz Oyun. Konu: sen seç.
+
+### 31. Dünya Şampiyonları
+
+Normal. Bir dünya şampiyonunun hikâyesi ve tahtadaki 3–4 imza anı.
+
+* Bölümler: kim olduğu → yükselişi → imza anları (her biri bir bölüm) → mirası.
+* Hayat bilgileri kaynağa göre doğrulanır; kişi hakkında yorum değil, bilinen olgular anlatılır.
+
+> Chess Lab için uzun video yapalım. Format: Dünya Şampiyonları. Konu: sen seç (ya da: "Capablanca").
+
+### 32. En İyi 10
+
+Normal. Geri sayımlı büyük sıralama: "en güzel 10 vezir fedası", "en büyük 10 gaf", "en kısa 10 mat".
+
+* Her sıra bir bölümdür; 10'dan 1'e iner, 1 numara en uzun bölümdür. Girişte 1 numaranın pozisyonu sonucu
+  söylenmeden gösterilir.
+* Her madde ayrı doğrulanır; sıralama ölçütü girişte tek cümleyle söylenir.
+
+> Chess Lab için uzun video yapalım. Format: En İyi 10. Konu: sen seç (ya da: "en güzel 10 vezir fedası").
+
+### 33. Kolaydan İmkânsıza
+
+Normal. Giderek zorlaşan 8–10 pozisyon; her biri gösterilir ve çözülür. İzleyiciye soru sorulmaz, sayaç verilmez.
+
+* Her pozisyon bir bölümdür ("Seviye 1" … "Seviye 10"); zorluk Stockfish'in çözüm derinliğiyle sıralanır.
+* Son pozisyon girişte gösterilir: "Sonuncusunu çok az oyuncu bulur."
+* Pozisyonlar özgündür ve tek çözümlüdür (`"verify": {"unique": true}`).
+
+> Chess Lab için uzun video yapalım. Format: Kolaydan İmkânsıza. Konu: sen seç (ya da: "vezir fedaları").
+
+### 34. Maç Anlatımı
+
+Normal. Stockfish'in kendine karşı oynadığı özgün bir oyun, futbol spikeri gibi canlı ama sakin anlatımla.
+
+* Bölümler: açılış → orta oyun → kriz → final. Sakin bölümler `fast`, kritik anlar ayrı sahnede.
+* Oyuncu adı yoktur ("Beyaz", "Siyah"); oyun `src/mateline.js` ile üretilir ve doğrulanır.
+
+> Chess Lab için uzun video yapalım. Format: Maç Anlatımı. Konu: sen seç (ya da: "Sicilya'da çılgın bir oyun").
+
+### 35. Tuzak Derlemesi
+
+Normal. Bir açılışın ya da bir seviyenin en tehlikeli 5–8 tuzağı, her biri bir bölüm.
+
+* Her bölüm: tuzağa giden hamleler (`fast`) → tuzak (`??`) → ceza (MAT ya da büyük kazanç) → tuzaktan kaçış tek cümle.
+* Hamleler kaynağa ya da Stockfish'e göre doğrulanır.
+
+> Chess Lab için uzun video yapalım. Format: Tuzak Derlemesi. Konu: sen seç (ya da: "İtalyan oyununun tuzakları").
+
+### 36. Açılış Rehberi
+
+Ders. Bir açılışın fikri, tipik planları ve tuzakları; aramalarda sık aranan, kalıcı içerik.
+
+* Bölümler: ilk hamleler ve fikir → beyazın planı → siyahın planı → en yaygın tuzak → tipik orta oyun.
+* Açılış hamleleri kaynağa göre doğrulanır; %20 ders kuralına girer.
+
+> Chess Lab için uzun video yapalım. Format: Açılış Rehberi. Konu: sen seç (ya da: "Londra sistemi").
 
 ## Ev kuralları (her formatta)
 
