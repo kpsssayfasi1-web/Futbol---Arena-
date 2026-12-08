@@ -1,0 +1,759 @@
+{
+  "id": "handikap-maclari",
+  "layout": "landscape",
+  "title": "EKSİK TAŞLA",
+  "subtitle": "Handikap Maçları",
+  "fen": "5Qbk/pp1P3p/6p1/4N3/6n1/7P/PP3P2/6K1 w - - 3 32",
+  "orientation": "white",
+  "theme": "neon",
+  "pieceSet": "cburnett",
+  "verify": {
+    "historical": true
+  },
+  "source": "Maçlar 8 Aralık 2026'da src/handicap.js ile birer kez oynatıldı, tekrar edilmedi; kayıtlar maclar/atsiz.json, maclar/kalesiz.json, maclar/vezirsiz.json. Beyaz (taş eksik): Stockfish, derinlik 18, tam güç. Siyah: Stockfish, beceri seviyesi 5 (0–20), derinlik 10. Atsız: b1 atı yok, 1-0 (46. Vh8#). Kalesiz: a1 kalesi yok, 1-0 (32. Af7#). Vezirsiz: d1 veziri yok, 1-0 (62. Vd7#). Oynanan hamleler gerçek maç kaydı olduğundan doğrulamada motor bulguları uyarı olarak geçer; 41. f8=F+ yerine vezir ya da kale terfisi de aynı sürede mat eder (Stockfish derinlik 20).",
+  "scenes": [
+    {
+      "say": "Bu pozisyonda sıra beyazda. Bu beyaz, oyuna bir kalesi eksik başladı. Karşısındaki rakip de bir insan değil.",
+      "caption": "BİR KALESİ *EKSİK BAŞLADI*",
+      "mood": "think"
+    },
+    {
+      "say": "Bu videoda Stockfish'i taş eksik başlattık ve üç maç oynattık: atsız, kalesiz ve vezirsiz. Maçları gerçekten oynattık; hiçbirini tekrar etmedik. Sonuç nasıl çıktıysa öyle göstereceğiz.",
+      "caption": "3 MAÇ, *TEKRAR YOK*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Kurallar",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "say": "İki tarafta da Stockfish var. Taş eksik olan taraf her maçta beyaz ve tam güçte oynuyor; her hamlede on sekiz derinliğe kadar hesaplıyor.",
+      "caption": "BEYAZ: *TAM GÜÇ*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Siyahta da Stockfish var, ama beceri ayarı yirmi üzerinden beşte ve on derinliğe kadar bakıyor. Bu ayarda çoğu zaman makul hamleler yapıyor, arada da hata yapıyor.",
+      "caption": "SİYAH: *BECERİ 5*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Soldaki çubuk, her hamleden sonra Stockfish'in değerlendirmesini gösteriyor. İlk maçta beyaz, b1 karesindeki atı olmadan başlıyor.",
+      "caption": "İLK MAÇ: *ATSIZ*",
+      "mood": "think"
+    },
+    {
+      "chapter": "Maç 1: Atsız",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1",
+      "fast": true,
+      "moves": [
+        "e4",
+        "d5",
+        "e5",
+        "d4",
+        "Nf3",
+        "a6",
+        "c3",
+        "Nc6",
+        "Bc4",
+        "e6",
+        "Qe2",
+        "Nh6",
+        "b4",
+        "Nf5",
+        "a4",
+        "Bd7"
+      ],
+      "say": "Beyaz e4 ile başlıyor ve piyonunu e5'e kadar sürüyor. Siyah da d4 ile merkezde yer tutuyor. İlk hamlelerde çubuk siyahtan yana; beyaz bir at eksik.",
+      "caption": "ÇUBUK *SİYAHTAN YANA*",
+      "mood": "neutral"
+    },
+    {
+      "fast": true,
+      "moves": [
+        "O-O",
+        "h5",
+        "Bb2",
+        "Nce7",
+        "b5",
+        "Rb8",
+        "Bd3",
+        "g6",
+        "Be4",
+        "Bg7",
+        "Ba3",
+        "axb5",
+        "axb5",
+        "Nd5",
+        "Qc4",
+        "Nde7",
+        "h3",
+        "dxc3",
+        "Bxf5",
+        "exf5"
+      ],
+      "say": "Beyaz kısa rok yapıyor ve vezir kanadında piyonlarını sürüyor. Taşlar değişiyor; değerlendirme yavaş yavaş dengeye yaklaşıyor.",
+      "caption": "YAVAŞ YAVAŞ *DENGE*",
+      "mood": "think"
+    },
+    {
+      "fast": true,
+      "moves": [
+        "dxc3",
+        "Be6",
+        "Qc5",
+        "b6",
+        "Qb4",
+        "Bf8",
+        "Rfd1",
+        "Nd5",
+        "Qb3",
+        "Bxa3",
+        "c4",
+        "Bc5",
+        "cxd5",
+        "Bc8",
+        "Ra7",
+        "O-O",
+        "e6",
+        "Qe7",
+        "Ne5",
+        "Qf6",
+        "Re1",
+        "Rb7",
+        "exf7+",
+        "Kh7",
+        "Ra8",
+        "Kg7",
+        "Nf3",
+        "Bd7",
+        "Rxf8",
+        "Bxf8",
+        "Ne5",
+        "Qd6",
+        "Qb2",
+        "Qf6",
+        "Qa2",
+        "Qd8",
+        "Qa1"
+      ],
+      "say": "Beyazın e piyonu ilerliyor ve f7'ye kadar geliyor. Kaleler de değişiyor. f7'deki piyon, siyah şahın hemen yanında duruyor.",
+      "caption": "f7'DE *BEYAZ PİYON*",
+      "mood": "smile"
+    },
+    {
+      "move": "Qf6",
+      "glyph": "?",
+      "say": "Siyah vezirini f6'ya getiriyor. Bu bir hata: vezir sekizinci yatayı bırakıyor ve beyaz vezir a8'e girebiliyor.",
+      "caption": "Vf6? *SEKİZİNCİ YATAY*",
+      "mood": "worried"
+    },
+    {
+      "moves": [
+        "Qa8",
+        "Bc8",
+        "Qxc8"
+      ],
+      "say": "Vezir a8'e giriyor. Siyah filini c8'e getiriyor, ama vezir onu alıyor.",
+      "caption": "Va8: *İÇERİDE*",
+      "mood": "smile",
+      "movesAt": [
+        0.3,
+        1.9,
+        3.3
+      ]
+    },
+    {
+      "moves": [
+        "Bb4",
+        "Qg8+",
+        "Kh6"
+      ],
+      "say": "Siyah diğer filini b4'e çıkarıyor. Beyaz vezir g8'den şah çekiyor, siyah şah h6'ya kaçıyor.",
+      "caption": "Vg8+ *ŞAH!*",
+      "mood": "excited",
+      "movesAt": [
+        0.3,
+        2.7,
+        4.6
+      ]
+    },
+    {
+      "move": "f8=B+",
+      "say": "Piyon f8'de terfi ediyor ve şah çekiyor. Stockfish burada vezir değil fil seçti; yeni taş hemen alınacağı için hangi taş seçilse de sonuç değişmiyor.",
+      "caption": "f8=F+ *FİL TERFİSİ*",
+      "mood": "excited"
+    },
+    {
+      "moves": [
+        "Bxf8",
+        "Nf7+",
+        "Qxf7",
+        "Qxf7"
+      ],
+      "say": "Siyah yeni fili alıyor. At f7'den şah çekiyor; siyah veziriyle atı alıyor, beyaz vezir de siyah veziri alıyor.",
+      "caption": "Vxf7: *VEZİR GİTTİ*",
+      "mood": "shock",
+      "movesAt": [
+        0.3,
+        2.0,
+        3.0,
+        4.4
+      ]
+    },
+    {
+      "moves": [
+        "c5",
+        "Qxf8+",
+        "Kh7",
+        "Re8",
+        "h4",
+        "Qh8#"
+      ],
+      "say": "Beyaz vezir f8'deki fili alıp şah çekiyor. Kale e8'e gelip vezire destek veriyor. Vezir h8'e geçiyor. Bu mat.",
+      "caption": "Vh8# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "movesAt": [
+        0.2,
+        0.8,
+        2.0,
+        3.4,
+        4.8,
+        6.2
+      ]
+    },
+    {
+      "say": "Bir at eksik başlayan Stockfish, kırk altı hamlede mat etti. İkinci maçta eksik taş daha büyük: beyaz, a1 köşesindeki kalesi olmadan başlıyor.",
+      "caption": "SIRADAKİ: *KALESİZ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Maç 2: Kalesiz",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBNR w Kkq - 0 1",
+      "fast": true,
+      "moves": [
+        "e4",
+        "d5",
+        "exd5",
+        "g6",
+        "Nf3",
+        "c6",
+        "dxc6",
+        "Nxc6",
+        "d4",
+        "Be6",
+        "c4",
+        "Bf5",
+        "Nc3",
+        "Bh6",
+        "Bxh6",
+        "Nxh6"
+      ],
+      "say": "Beyaz yine e4 ile başlıyor. Siyah d5 oynuyor ve beyaz bu piyonu alıyor. Siyah piyonu geri almak yerine taşlarını geliştiriyor; filler de değişiyor.",
+      "caption": "SİYAH *GELİŞİYOR*",
+      "mood": "neutral"
+    },
+    {
+      "fast": true,
+      "moves": [
+        "d5",
+        "Nb8",
+        "Qd2",
+        "Ng8",
+        "h3",
+        "Nf6",
+        "g4",
+        "Bd7",
+        "Bg2",
+        "Qb6",
+        "O-O",
+        "O-O",
+        "Re1",
+        "Rc8"
+      ],
+      "say": "İki taraf da rok yapıyor. Beyazın tek kalesi e dosyasına geliyor.",
+      "caption": "TEK KALE: *e DOSYASI*",
+      "mood": "think"
+    },
+    {
+      "move": "Rxe7",
+      "say": "Kale e7'deki piyonu alıyor ve yedinci yataya giriyor.",
+      "caption": "Kxe7: *YEDİNCİ YATAY*",
+      "mood": "smile"
+    },
+    {
+      "moves": [
+        "Qc5",
+        "d6"
+      ],
+      "say": "Siyah vezirini c5'e getiriyor. Beyaz d6 ile piyonunu ilerletiyor; artık e7'deki kaleyi bu piyon koruyor.",
+      "caption": "d6: *KALEYE DESTEK*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "d6",
+          "e7",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        5.2
+      ],
+      "movesAt": [
+        0.3,
+        2.7
+      ]
+    },
+    {
+      "moves": [
+        "Rc6",
+        "Nb5",
+        "Be6"
+      ],
+      "say": "Siyah kalesini c6'ya getirip d6'daki piyona saldırıyor. Beyaz at b5'e çıkıp piyonu koruyor. Siyah filini e6'ya getiriyor ve çubuk ilk kez beyaza dönüyor.",
+      "caption": "Fe6: *ÇUBUK DÖNDÜ*",
+      "mood": "think",
+      "movesAt": [
+        0.3,
+        4.3,
+        6.7
+      ]
+    },
+    {
+      "fast": true,
+      "moves": [
+        "g5",
+        "Nbd7",
+        "gxf6",
+        "Bxc4",
+        "Ne5",
+        "Bxb5",
+        "Bxc6",
+        "Bxc6"
+      ],
+      "say": "Beyaz g5 ile f6'daki ata saldırıyor ve atı alıyor. Ardından c6'daki kaleyi de alıyor.",
+      "caption": "TAŞLAR *DEĞİŞİYOR*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh6",
+      "glyph": "!",
+      "say": "Vezir h6'ya geliyor. Tehdit, g7'de mat. g7'yi f6'daki piyon da tutuyor.",
+      "caption": "Vh6! *MAT TEHDİDİ*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "h6",
+          "g7",
+          "red"
+        ],
+        [
+          "f6",
+          "g7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.0,
+        4.3
+      ]
+    },
+    {
+      "moves": [
+        "Nxf6",
+        "Rxf7",
+        "Qc1+",
+        "Qxc1"
+      ],
+      "say": "Siyah atıyla f6'daki piyonu alıyor. Kale f7'deki piyonu alıyor. Siyah vezirini c1'den şah çekerek değiştiriyor.",
+      "caption": "Vxc1: *VEZİRLER GİTTİ*",
+      "mood": "neutral",
+      "movesAt": [
+        0.3,
+        2.8,
+        5.2,
+        6.6
+      ]
+    },
+    {
+      "fast": true,
+      "moves": [
+        "Rf8",
+        "Qc4",
+        "Bd5",
+        "Rxf8+",
+        "Kxf8",
+        "Qc7",
+        "Kg8",
+        "Qe7",
+        "Ng4",
+        "d7"
+      ],
+      "say": "Kaleler de değişiyor. Beyaz vezir yedinci yataya giriyor, d piyonu d7'ye kadar ilerliyor.",
+      "caption": "d7: *TERFİYE BİR ADIM*",
+      "mood": "smile"
+    },
+    {
+      "moves": [
+        "Kh8",
+        "Qf8+",
+        "Bg8",
+        "Nf7#"
+      ],
+      "say": "Siyah şah köşeye çekiliyor. Vezir f8'den şah çekiyor, siyah fil araya giriyor. At f7'ye sıçrıyor. Bu mat; şahın yanındaki kareleri kendi taşları kapatıyor.",
+      "caption": "Af7# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "movesAt": [
+        0.3,
+        2.3,
+        3.6,
+        6.3
+      ]
+    },
+    {
+      "say": "Bir kale eksik başlayan Stockfish, otuz iki hamlede mat etti. Böyle deneyleri görmek için ChessLab'e abone ol. Son maçta eksik taş en güçlüsü: vezir.",
+      "caption": "SIRADAKİ: *VEZİRSİZ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Maç 3: Vezirsiz",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1",
+      "fast": true,
+      "moves": [
+        "d4",
+        "e6",
+        "e4",
+        "c5",
+        "d5",
+        "Qa5+",
+        "Nc3",
+        "exd5",
+        "exd5",
+        "Be7",
+        "Bd3",
+        "Nf6",
+        "Bd2",
+        "d6",
+        "Nf3",
+        "Nbd7",
+        "O-O",
+        "h6",
+        "Rfe1",
+        "Qd8",
+        "Nh4",
+        "O-O",
+        "Nf5",
+        "Re8",
+        "Nxe7+",
+        "Rxe7",
+        "Rxe7",
+        "Qxe7",
+        "Re1",
+        "Qd8"
+      ],
+      "say": "Bu kez beyaz d4 ile başlıyor. Siyah vezirini a5'ten şah çekerek oyuna sokuyor. Merkezde piyonlar değişiyor, at e7'deki fili alıyor ve kaleler değişiyor.",
+      "caption": "ÇUBUK *SİYAHTA*",
+      "mood": "neutral"
+    },
+    {
+      "fast": true,
+      "moves": [
+        "Ne4",
+        "Ne8",
+        "Bf1",
+        "a6",
+        "c4",
+        "a5",
+        "Bc3",
+        "Nf8",
+        "g3",
+        "Bf5",
+        "Bd3",
+        "Bd7",
+        "Bf1",
+        "Bg4",
+        "b3",
+        "Ng6",
+        "a4",
+        "Qb6",
+        "Nd2",
+        "Bf5",
+        "Re3",
+        "Qd8",
+        "Bg2",
+        "b6",
+        "h4",
+        "Nf6",
+        "Rf3",
+        "Ne4",
+        "Nxe4",
+        "Ne7"
+      ],
+      "say": "Sonraki on beş hamlede tahtada pek bir şey olmuyor. Beyaz taşlarını yerleştiriyor ve bekliyor; siyah da bir planla ilerleyemiyor.",
+      "caption": "BEKLEME *OYUNU*",
+      "mood": "think"
+    },
+    {
+      "fast": true,
+      "moves": [
+        "Rf4",
+        "Bxe4",
+        "Bxe4",
+        "h5",
+        "Bb1",
+        "f6",
+        "Re4",
+        "Kf8",
+        "Bc2",
+        "Qb8",
+        "Re6",
+        "b5",
+        "axb5",
+        "Ng8",
+        "Bd2",
+        "Qc7",
+        "Bg6",
+        "Rb8",
+        "Bxh5",
+        "Nh6",
+        "Bf4"
+      ],
+      "say": "Atlar ve birer fil değişiyor. Beyazın kalan iki fili siyah şaha doğru yöneliyor; kırkıncı hamlede fil h5'teki piyonu alıyor. Değerlendirme yavaş yavaş beyaza yaklaşıyor.",
+      "caption": "FİLLER *İŞ BAŞINDA*",
+      "mood": "smile"
+    },
+    {
+      "move": "Nf5",
+      "glyph": "??",
+      "say": "Siyah atını f5'e getiriyor. Bu, maçın en büyük hatası.",
+      "caption": "Af5?? *BÜYÜK HATA*",
+      "mood": "shock"
+    },
+    {
+      "moves": [
+        "Bg6",
+        "Ne7",
+        "Bxd6"
+      ],
+      "say": "Fil g6'ya gelip ata saldırıyor ve at e7'ye geri dönüyor. Sonra diğer fil d6'daki piyonu alıyor; hem c7'deki vezire hem de e7'deki ata saldırıyor. At, şahın önünde açmazda.",
+      "caption": "Fxd6: *ÇİFTE SALDIRI*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "d6",
+          "c7",
+          "red"
+        ],
+        [
+          "d6",
+          "f8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        7.2,
+        11.1
+      ],
+      "movesAt": [
+        0.3,
+        1.6,
+        4.6
+      ]
+    },
+    {
+      "moves": [
+        "Qd8",
+        "Bxe7+",
+        "Qxe7",
+        "Rxe7",
+        "Kxe7"
+      ],
+      "say": "Siyah vezirini d8'e çekiyor. Fil e7'deki atı alıp şah çekiyor. Siyah vezir fili alıyor, beyaz kale de veziri alıyor. Siyah şah kaleyi alıyor ve artık iki tarafın da veziri yok.",
+      "caption": "Şxe7: *VEZİRSİZ OYUN*",
+      "mood": "neutral",
+      "movesAt": [
+        0.3,
+        2.4,
+        5.3,
+        7.1,
+        9.0
+      ]
+    },
+    {
+      "fast": true,
+      "moves": [
+        "g4",
+        "Kd6",
+        "f4",
+        "Ra8",
+        "Bc2",
+        "Rb8",
+        "Kf2",
+        "Rb7",
+        "h5",
+        "Rb8",
+        "Kf3",
+        "Rf8",
+        "Bg6",
+        "Ra8",
+        "g5",
+        "Ke7",
+        "h6",
+        "gxh6",
+        "gxh6",
+        "Rh8",
+        "h7",
+        "f5",
+        "Bxf5",
+        "Re8",
+        "Kg4",
+        "Rb8"
+      ],
+      "say": "Beyaz şah kanadındaki piyonlarını sürüyor. Piyonlar değişiyor ve h piyonu h7'ye kadar geliyor.",
+      "caption": "h7: *TERFİYE BİR ADIM*",
+      "mood": "smile"
+    },
+    {
+      "move": "b6",
+      "glyph": "!",
+      "say": "Siyah kale b8'den h8'i tutuyor. Beyaz b6 oynuyor; kale bu piyonu alırsa sekizinci yatayı bırakır.",
+      "caption": "b6! *KALEYİ ÇEK*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "b8",
+          "h8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.4
+      ],
+      "moveAt": 3.0
+    },
+    {
+      "moves": [
+        "Rxb6",
+        "h8=Q"
+      ],
+      "say": "Kale piyonu alıyor ve h piyonu vezire çıkıyor.",
+      "caption": "h8=V: *YENİ VEZİR*",
+      "mood": "excited",
+      "movesAt": [
+        0.3,
+        2.2
+      ]
+    },
+    {
+      "moves": [
+        "Ra6",
+        "Qg7+",
+        "Kd8",
+        "Qd7#"
+      ],
+      "say": "Siyah kalesini a6'ya getiriyor. Yeni vezir g7'den şah çekiyor, siyah şah d8'e kaçıyor. Vezir d7'ye geçiyor ve şah çekiyor. Veziri f5'teki fil koruyor. Bu mat.",
+      "caption": "Vd7# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ],
+      "arrows": [
+        [
+          "f5",
+          "d7",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        7.2
+      ],
+      "movesAt": [
+        0.3,
+        2.7,
+        4.2,
+        5.2
+      ]
+    },
+    {
+      "chapter": "Sonuç",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "say": "Üç maç da beyazla bitti. Atsız Stockfish kırk altı hamlede, kalesiz Stockfish otuz iki hamlede, vezirsiz Stockfish altmış iki hamlede kazandı.",
+      "caption": "3 MAÇ, *3 GALİBİYET*",
+      "mood": "smile"
+    },
+    {
+      "say": "Üç maçta da siyah iyi başladı. Ama her maçta bir noktada hata yaptı ve tam güçteki taraf bu hataları kaçırmadı.",
+      "caption": "HATA *AFFETMEDİ*",
+      "mood": "think"
+    },
+    {
+      "chaptersDone": true,
+      "cta": true,
+      "say": "Daha fazlası için ChessLab'e abone ol. Bir insanın vezirini vererek kazandığı en ünlü oyunu, kanaldaki Opera Oyunu videosunda izleyebilirsin.",
+      "caption": "DAHA FAZLASI: *ABONE OL*",
+      "mood": "smile"
+    }
+  ],
+  "cover": {
+    "scene": 0,
+    "lines": [
+      "TAŞ EKSİK",
+      "*STOCKFISH*"
+    ],
+    "chip": "Handikap Maçları",
+    "sticker": {
+      "text": "3 MAÇ",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "shock"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Atsız, kalesiz, vezirsiz Stockfish: 3 handikap maçı",
+      "Stockfish'i taş eksik başlattık: 3 maç, tekrar yok",
+      "Vezirsiz Stockfish zayıf Stockfish'e karşı | ChessLab"
+    ],
+    "description": "Stockfish'i taş eksik başlattık ve üç maç oynattık: önce atsız, sonra kalesiz, en son vezirsiz. Karşısında yine Stockfish vardı, ama düşük beceri seviyesinde. Maçları birer kez oynattık; hiçbirini tekrar etmedik, sonuç nasıl çıktıysa öyle gösterdik.\n\nAyarlar:\n• Beyaz (taş eksik): Stockfish, her hamlede derinlik 18, tam güç\n• Siyah: Stockfish, beceri seviyesi 5 (0–20 arası), derinlik 10\n• Maç 1: b1'deki at yok · Maç 2: a1'deki kale yok · Maç 3: d1'deki vezir yok\n\nEkrandaki değerlendirme çubuğu her hamleden sonra Stockfish'in hesabını gösterir.",
+    "chapterIntro": "Giriş",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#stockfish",
+      "#handikap",
+      "#satrançmotoru",
+      "#checkmate"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "stockfish",
+      "satranç motoru",
+      "handikap maçı",
+      "vezirsiz satranç",
+      "taş eksik",
+      "stockfish handikap",
+      "satranç deneyi",
+      "bilgisayar satranç",
+      "chess",
+      "stockfish odds",
+      "queen odds",
+      "rook odds",
+      "knight odds"
+    ],
+    "pinnedComment": "Üç maçın kaydı ve ayarları açıklamada. Siyah her maçta iyi başladı; kırılma anları: atsızda 37...Vf6 hatası, kalesizde 23.Vh6 hamlesi, vezirsizde 41...Af5 hatası. ♟️"
+  }
+}

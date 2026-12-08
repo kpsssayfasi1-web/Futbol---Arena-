@@ -28,3 +28,6 @@ tekrarlanmaz) ve video bitince en alta bir satır ekler.
 | 21 | 2026-12-07 | `at-terfisi` | 13. Kural ve İstisna | Terfide vezir değil at: f8=V?? mat olur, f8=A+! çatal |
 | 22 | 2026-12-07 | `merkezi-ac` | 11. Plan Dersi | Merkezde kalan şah: exd6+! ile dosyayı aç, d7# · hafta konusu |
 | 23 | 2026-12-07 | `tehdide-tehdit` | 12. Savunma Dersi | Üç tehdide tek kurtarış: Vg3? değil Vd2! |
+| 24 | 2026-12-08 | `opera-oyunu` | 30. Ölümsüz Oyun (uzun) | Opera Oyunu, Morphy 1858: Vb3!, Axb5!, Kxd7!, Vb8+!! ve opera matı · hafta konusu |
+| 25 | 2026-12-08 | `kolaydan-imkansiza` | 33. Kolaydan İmkânsıza (uzun) | 10 seviye mat: 1 hamleden 4 hamleye, tek çözümlü (son: Vh3!!) · hafta konusu |
+| 26 | 2026-12-08 | `handikap-maclari` | 39. Handikap Maçları (uzun) | Atsız, kalesiz, vezirsiz Stockfish (derinlik 18) beceri 5'e karşı: 3 maç, 3 galibiyet |

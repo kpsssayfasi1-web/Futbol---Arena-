@@ -72,8 +72,8 @@ tabloya yazar.
 
 | Hafta | Tarih | Uzun videolar (Çarşamba, Cuma, Pazar) | Hafta konusu |
 |---|---|---|---|
-| 1 | 7–13 Aralık | Çarşamba: `yedi-mat-deseni`, hazır (konu videosu) · Cuma: belirlenecek · Pazar: belirlenecek | Mat desenleri (Çarşamba 18:00'den önceki Shorts'lara bağlantı, video yayına girince eklenir) |
-| 2 | 14–20 Aralık | Belirlenecek | Belirlenecek |
+| 1 | 7–13 Aralık | Çarşamba: `yedi-mat-deseni`, hazır (konu videosu) · Cuma 11 Aralık: `opera-oyunu`, hazır (opera matı) · Pazar 13 Aralık: `kolaydan-imkansiza`, hazır (konu videosu) | Mat desenleri (Çarşamba 18:00'den önceki Shorts'lara bağlantı, video yayına girince eklenir) |
+| 2 | 14–20 Aralık | Çarşamba 16 Aralık: `handikap-maclari`, hazır (maçlar terfi ve oyun sonuyla bitiyor) · Cuma: belirlenecek · Pazar: belirlenecek | Terfi ve oyun sonu (öneri; ilgili video: `handikap-maclari` yayına girince, önceki Shorts'lara `kolaydan-imkansiza`) |
 | 3 | 21–27 Aralık | Belirlenecek | Belirlenecek |
 
 ## Kredi bütçesi (ElevenLabs Creator: ayda 121.214 kredi; yenilenme her ayın 10'u, 13:10)

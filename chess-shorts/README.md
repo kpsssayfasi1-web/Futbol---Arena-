@@ -71,6 +71,15 @@ Stockfish her iki tarafı da oynar: saldıran en hızlı matı, savunan en uzun 
 sahnelere (`moves`, hızlı bitiş için `"fast": true`) koyarak "normal bir pozisyon... birkaç hamle sonra mat"
 videosu kurgulanır. Örnek: `scripts/lasker.json` (Ed. Lasker - Thomas 1912, vezir fedası ve şah avı).
 
+## Handikap maçları
+
+```bash
+node src/handicap.js --name vezirsiz --remove d1 [--strong-depth 18] [--weak-skill 5] [--weak-depth 10]
+```
+
+Taş eksik taraf tam güçte Stockfish, karşısı düşük beceri seviyesinde Stockfish'tir. Maç bir kez oynanır ve
+`maclar/<ad>.json`'a ayarlarla birlikte yazılır; aynı adla yeniden oynatılamaz (sonuç seçilmez).
+
 ## Kendi bulmacalarımız
 
 ```bash
@@ -110,6 +119,7 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `chaptersDone` | `true`: bölümler bitti, liste hepsini ✓ gösterir (kapanış sahnesi) |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 | `threat` | Saldırı altındaki taşların kareleri: taş iki kez kısa titrer, karesi kırmızı parlar (`threatAt`: sahne başından saniye) |
+| `movesAt` | Çok hamleli sahnede her hamlenin başlama anı (sahne başından saniye), anlatımla eşlemek için |
 | `arrowsAt` | Okların sırayla çizileceği anlar (sahne başından saniye), anlatımla eşlemek için. Ok renkleri: kırmızı saldırı, yeşil iyi hamle/koruma, mavi plan, sarı dikkat |
 | `theme` | Bu sahnede başka bir tahta teması (nadiren) |
 

@@ -676,8 +676,9 @@ Normal. Meydan okuma: Stockfish, eksik taşla tam kadro Stockfish'e karşı ("Ve
 karşı"). Başlık soru değil, düz cümledir.
 
 * Bölümler: meydan okuma → 2–4 maç (ya da tek maçın evreleri) → sonuç.
-* Maçlar `src/mateline.js` ya da Stockfish ile gerçekten oynatılır; ayarlar (derinlik, süre) açıklamada yazılır.
-  Sonuç ne çıkarsa o anlatılır, sonuç seçilmez.
+* Maçlar `src/handicap.js` ile gerçekten oynatılır (`node src/handicap.js --name vezirsiz --remove d1`); kayıt
+  `maclar/<ad>.json`'a yazılır, aynı adla ikinci kez oynatılamaz. Ayarlar (derinlik, beceri seviyesi) açıklamada yazılır.
+  Sonuç ne çıkarsa o anlatılır, sonuç seçilmez. Senaryoda `"verify": {"historical": true}`: hamleler gerçek kayıttır.
 
 > Chess Lab için uzun video yapalım. Format: Handikap Maçları. Konu: sen seç (ya da: "vezirsiz Stockfish").
 

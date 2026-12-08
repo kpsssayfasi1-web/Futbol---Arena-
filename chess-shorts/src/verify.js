@@ -197,6 +197,11 @@ function staticChecks(script, scenes, out) {
       const bad = arrowMeaningError(a, b, col, positions, moves);
       if (bad) err(i, bad);
     });
+    if (scene.movesAt) {
+      const n = (scene.moves || (scene.move ? [scene.move] : [])).length;
+      const ok = Array.isArray(scene.movesAt) && scene.movesAt.length === n && scene.movesAt.every((v, k) => typeof v === 'number' && v >= 0 && (k === 0 || v > scene.movesAt[k - 1]));
+      if (!ok) err(i, '"movesAt" her hamle için artan bir zaman içermeli');
+    }
     if (scene.arrowsAt && (!Array.isArray(scene.arrowsAt) || scene.arrowsAt.length !== (scene.arrows || []).length)) {
       err(i, '"arrowsAt" her ok için bir zaman içermeli');
     }

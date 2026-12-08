@@ -145,4 +145,6 @@ test('arrow colours keep their meaning: red attacks, green is a real move or gua
   assert.match(colour.errors.join('\n'), /renk "pink"/);
   const timing = await check(base([{ say: 'x', arrows: [['d1', 'd8', 'red']], arrowsAt: [1, 2] }]));
   assert.match(timing.errors.join('\n'), /arrowsAt/);
+  const movesTiming = await check(base([{ say: 'x', moves: ['Rd7', 'g6'], movesAt: [2, 1] }]));
+  assert.match(movesTiming.errors.join('\n'), /movesAt/);
 });

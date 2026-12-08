@@ -107,7 +107,10 @@ async function evaluateAll(fens, depth) {
 }
 
 function sceneDuration(scene, speech, moveCount) {
-  const moveSpan = moveCount ? TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : TIMING.moveGap) + TIMING.moveDuration + 0.5 : 0;
+  const timed = Array.isArray(scene.movesAt) && scene.movesAt.length === moveCount && moveCount > 0;
+  const moveSpan = !moveCount ? 0
+    : timed ? scene.movesAt[moveCount - 1] + TIMING.moveDuration + 0.5
+      : TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : TIMING.moveGap) + TIMING.moveDuration + 0.5;
   let d = Math.max(TIMING.minScene, speech + TIMING.tailPad, moveSpan);
   if (scene.timer) d = Math.max(d, scene.timer + 1.2);
   if (scene.cta) d = Math.max(d, TIMING.ctaMin);
@@ -162,8 +165,10 @@ async function build(scriptPath, opts = {}) {
       ? scene.fast ? TIMING.fastGap : Math.min(1.1, Math.max(TIMING.moveGap, (speech - 0.4) / moves.length))
       : 0;
 
+    // "movesAt": one start time per move (seconds from the scene start), to follow the narration
+    const timed = Array.isArray(scene.movesAt) && scene.movesAt.length === moves.length;
     moves.forEach((m, k) => {
-      m.at = t + (scene.moveAt ?? TIMING.firstMoveAt) + (transition ? 0.9 : 0) + k * gap;
+      m.at = t + (transition ? 0.9 : 0) + (timed ? scene.movesAt[k] : (scene.moveAt ?? TIMING.firstMoveAt) + k * gap);
       m.glyph = k === moves.length - 1 ? scene.glyph || null : null;
       line = line.concat([{ san: m.sanTr, color: m.color, num: m.moveNumber, glyph: m.glyph }]);
     });
