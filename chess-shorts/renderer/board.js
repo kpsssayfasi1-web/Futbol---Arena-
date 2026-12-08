@@ -85,35 +85,19 @@
         }
       });
     },
-    // Polished stone with thin veins.
+    // Polished stone: soft clouding, no veins.
     marble(g, x, y, s, light, theme, r) {
       g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 5, -6);
       g.fillRect(x, y, s + 0.5, s + 0.5);
       clipSquare(g, x, y, s, () => {
-        for (let k = 0; k < 3; k++) {
+        for (let k = 0; k < 4; k++) {
           const cx = x + r() * s;
           const cy = y + r() * s;
           const blot = g.createRadialGradient(cx, cy, 0, cx, cy, s * (0.3 + r() * 0.4));
-          blot.addColorStop(0, light ? 'rgba(150,145,140,0.10)' : 'rgba(255,255,255,0.08)');
+          blot.addColorStop(0, light ? 'rgba(150,145,140,0.06)' : 'rgba(255,255,255,0.05)');
           blot.addColorStop(1, 'rgba(0,0,0,0)');
           g.fillStyle = blot;
           g.fillRect(x, y, s, s);
-        }
-        for (let k = 0; k < 3; k++) {
-          g.strokeStyle = light ? `rgba(110,105,100,${0.18 + r() * 0.2})` : `rgba(235,232,228,${0.16 + r() * 0.2})`;
-          g.lineWidth = 0.8 + r() * 1.6;
-          let px = x - 4;
-          let py = y + r() * s;
-          g.beginPath();
-          g.moveTo(px, py);
-          for (let q = 0; q < 5; q++) {
-            const nx = px + s / 4.5;
-            const ny = py + (r() - 0.45) * s * 0.35;
-            g.quadraticCurveTo(px + (nx - px) / 2 + (r() - 0.5) * 12, py + (r() - 0.5) * 16, nx, ny);
-            px = nx;
-            py = ny;
-          }
-          g.stroke();
         }
       });
     },
@@ -149,7 +133,7 @@
       g.fillRect(x, y, s + 0.5, s + 0.5);
       if (light) return;
       clipSquare(g, x, y, s, () => {
-        g.strokeStyle = CS.hexA(theme.dark, 0.55);
+        g.strokeStyle = CS.hexA(theme.dark, 0.38);
         g.lineWidth = 2.2;
         for (let d = -s; d < s * 2; d += 11) {
           g.beginPath();
