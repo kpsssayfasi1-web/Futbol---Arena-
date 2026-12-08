@@ -788,6 +788,25 @@ oyunlar.
     bunun için konu ve bölümler 8+ dakikayı dolduracak zenginlikte seçilir. Ama video en etkili hâli kadar sürer:
     anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz. Alt sınır yaklaşık 5 dakika.
 
+12. **Tahta teması, taş seti ve animasyonlar (2026-12-08'den beri):**
+   * **Tema ve taş seti her videoda Claude seçer** (kanal sahibi bu seçimi Claude'a bıraktı). Format türüne ve videonun
+     havasına uygun bir kombinasyon seçilir; tek bir tahta sürekli tekrar edilmez, aynı formatın videoları birbirine
+     benzer kombinasyonlarla tanınabilir kalır. Seçim senaryonun `theme` ve `pieceSet` alanlarında durur; yeni
+     seçimden önce son videoların senaryolarına bakılır.
+   * Tahta temaları (`theme`): `walnut` (Ceviz), `marble` (Mermer), `burgundy` (Bordo), `lavender` (Lavanta),
+     `neon` (Neon), `paper` (Kitap Diyagramı), `coral` (Mercan Karo), `slate` (Arduvaz), `royal` (Lacivert-Altın),
+     `emerald` (Zümrüt), `ocean` (Okyanus). Koyu kareler siyah taşlar net görünsün diye açık tonda; mermerde damar yok.
+   * Taş setleri (`pieceSet`): `cburnett` (şu anki), `merida`, `mpchess`, `celtic`. Piyon ile fil, şah ile vezir
+     açıkça ayrılmalı: Celtic'in piyonu küçük, siyah taşları koyu çizilir (`renderer/board.js`, PIECE_TUNING).
+     `chessnut` yalnızca eski videolarda. Kaynak ve lisanslar: `assets/pieces/KAYNAK.md`.
+   * **Son hamle rengi tahtaya uyar (otomatik):** her tema kendi rengini kullanır (ceviz sarı, mercan turkuaz,
+     neon camgöbeği…). Senaryoya bir şey yazılmaz.
+   * **Tehdit sarsıntısı:** bir taş saldırı altına girdiği an önemliyse sahneye `"threat": ["c7"]` yazılır; taş iki
+     kez kısa titrer ve karesi kırmızı parlar. Anlatım "tehdit" dediği ana `"threatAt": <sahne başından saniye>` ile
+     denk getirilir. Her sahnede değil, yalnızca hikâyedeki önemli tehditlerde kullanılır. `verify.js` taşın orada
+     durduğunu ve gerçekten saldırı altında olduğunu denetler.
+   * Kullanılmayanlar: ok renklerine sabit anlam ve "gidebileceği kareler" noktaları kanal sahibi tarafından seçilmedi.
+
 ## Komutlar
 
 ```bash

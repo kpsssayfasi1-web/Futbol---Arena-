@@ -32,6 +32,16 @@ const { toTurkishSan } = require('./notation');
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
 const SQ = /^[a-h][1-8]$/;
+
+// Board themes as defined in the renderer, and the piece sets on disk.
+function themeNames() {
+  const src = fs.readFileSync(path.join(ROOT, 'renderer', 'util.js'), 'utf8');
+  const block = src.slice(src.indexOf('CS.THEMES = {'), src.indexOf('CS.COLORS'));
+  return [...block.matchAll(/^\s{4}(\w+): \{/gm)].map((m) => m[1]);
+}
+function pieceSets() {
+  return fs.readdirSync(path.join(ROOT, 'assets', 'pieces')).filter((d) => fs.statSync(path.join(ROOT, 'assets', 'pieces', d)).isDirectory());
+}
 // the format pool (FORMATLAR.md); a video's subtitle is one of these names
 const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler',
   'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
@@ -107,8 +117,21 @@ function checkers(fen) {
 function staticChecks(script, scenes, out) {
   const err = (i, msg) => out.errors.push(`Sahne ${i + 1}: ${msg}`);
   const warn = (i, msg) => out.warnings.push(`Sahne ${i + 1}: ${msg}`);
+  const themes = themeNames();
+  const sets = pieceSets();
+  if (script.theme && !themes.includes(script.theme)) out.errors.push(`Bilinmeyen tahta teması "${script.theme}" (${themes.join(', ')})`);
+  if (script.pieceSet && !sets.includes(script.pieceSet)) out.errors.push(`Bilinmeyen taş seti "${script.pieceSet}" (${sets.join(', ')})`);
   scenes.forEach(({ scene, index: i, start, end, moves }) => {
     const text = `${scene.say || ''} ${(scene.caption || '').replace(/\*/g, '')}`;
+    if (scene.theme && !themes.includes(scene.theme)) err(i, `bilinmeyen tahta teması "${scene.theme}"`);
+    // "threat": the shaking piece must stand there and really be attacked at the end of the scene
+    (scene.threat || []).forEach((sq) => {
+      if (!SQ.test(sq)) return err(i, `geçersiz kare "${sq}" (threat)`);
+      const c = new Chess(end);
+      const piece = c.get(sq);
+      if (!piece) return err(i, `threat: ${sq} boş, titreyecek taş yok`);
+      if (!c.attackers(sq, piece.color === 'w' ? 'b' : 'w').length) err(i, `threat: ${sq}'deki taş saldırı altında değil`);
+    });
     const last = moves[moves.length - 1];
     const endPos = new Chess(end);
     const positions = [start, ...moves.map((mv) => mv.after)]; // every position shown in the scene

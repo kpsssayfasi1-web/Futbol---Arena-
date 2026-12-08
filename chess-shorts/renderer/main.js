@@ -66,36 +66,7 @@
     step.threat.forEach((sq) => CS.drawSquareGlow(ctx, sq, orient, 'rgba(250,60,50,1)', 0.7 * pulse * fade * CS.prog(age, 0, 0.2)));
   }
 
-  // "dots": where the piece can go, popping in one by one before it moves (captures get a ring).
-  function drawMoveDots(step, t, orient, theme) {
-    const d = step.dots;
-    if (!d) return;
-    const first = step.moves[0];
-    const start = step.t0 + (step.dotsAt ?? (step.transition ? 1.0 : 0.3));
-    const end = first ? first.at + 0.05 : step.t1 - 0.15;
-    if (t < start || t > end + 0.25) return;
-    const out = 1 - CS.prog(t, end, 0.25);
-    CS.drawSquareFill(ctx, d.from, orient, lastMoveColor(step, theme), 0.5 * out * CS.prog(t, start, 0.2));
-    d.squares.forEach(({ sq, capture }, k) => {
-      const p = CS.ease.outBack(CS.prog(t, start + 0.25 + k * 0.08, 0.3), 2);
-      if (p <= 0) return;
-      const c = CS.squareCenter(sq, orient);
-      ctx.save();
-      ctx.globalAlpha = out * CS.clamp(p);
-      ctx.fillStyle = 'rgba(20,30,20,0.32)';
-      ctx.strokeStyle = 'rgba(20,30,20,0.32)';
-      ctx.beginPath();
-      if (capture) {
-        ctx.lineWidth = c.s * 0.09;
-        ctx.arc(c.x, c.y, c.s * 0.44 * p, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        ctx.arc(c.x, c.y, c.s * 0.16 * p, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    });
-  }
+
 
   // Time at which a step's "result" happens (last move lands, or shortly after start).
   CS.fxTime = function (step) {
@@ -384,7 +355,6 @@
       });
     }
 
-    drawMoveDots(step, t, orient, theme);
     threatGlow(step, t, orient);
 
     // check glow on the king

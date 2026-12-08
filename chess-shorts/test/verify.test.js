@@ -116,3 +116,20 @@ test('a long video that opens with a greeting or a subscribe call gets warnings'
   const ok = await check(base([{ say: 'Bu hamleyle bir oyun ölümsüzleşti.' }, { say: 'x' }], opts));
   assert.deepStrictEqual(ok.warnings.filter((w) => /girişinde/.test(w)), []);
 });
+
+test('"threat": the shaking piece must stand there and be attacked', async () => {
+  const good = await check(base([{ move: 'Rd7', say: 'Kale d7.', threat: ['f7'] }]));
+  assert.deepStrictEqual(good.errors, []);
+  const notAttacked = await check(base([{ move: 'Rd7', say: 'Kale d7.', threat: ['h7'] }]));
+  assert.match(notAttacked.errors.join('\n'), /h7'deki taş saldırı altında değil/);
+  const empty = await check(base([{ move: 'Rd7', say: 'Kale d7.', threat: ['e5'] }]));
+  assert.match(empty.errors.join('\n'), /e5 boş/);
+});
+
+test('unknown board themes and piece sets are errors; the new ones pass', async () => {
+  const bad = await check(base([{ say: 'x' }], { theme: 'pembe', pieceSet: 'yok' }));
+  assert.match(bad.errors.join('\n'), /Bilinmeyen tahta teması "pembe"/);
+  assert.match(bad.errors.join('\n'), /Bilinmeyen taş seti "yok"/);
+  const good = await check(base([{ say: 'x', theme: 'coral' }], { theme: 'marble', pieceSet: 'celtic' }));
+  assert.deepStrictEqual(good.errors, []);
+});

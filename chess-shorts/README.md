@@ -109,10 +109,13 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `chapter` + `fen` | Yeni bölüm: tahta bu pozisyona geçer, "BÖLÜM N" kartı çıkar (uzun dersler) |
 | `chaptersDone` | `true`: bölümler bitti, liste hepsini ✓ gösterir (kapanış sahnesi) |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
+| `threat` | Saldırı altındaki taşların kareleri: taş iki kez kısa titrer, karesi kırmızı parlar (`threatAt`: sahne başından saniye) |
+| `arrowsAt` | Okların sırayla çizileceği anlar (sahne başından saniye), anlatımla eşlemek için |
+| `theme` | Bu sahnede başka bir tahta teması (nadiren) |
 
 Başlık seviyesinde: `layout` (`portrait` = 1080x1920 Shorts, varsayılan; `landscape` = 1920x1080 uzun video,
-bölüm listesi ve 1280x720 kapakla), `title`, `subtitle`, `fen`, `orientation` (white/black), `theme` (walnut/emerald/ocean),
-`pieceSet` (cburnett/merida/chessnut), `channel: {name, handle}`, `style` (calm/energetic) ve:
+bölüm listesi ve 1280x720 kapakla), `title`, `subtitle`, `fen`, `orientation` (white/black), `theme` (walnut/marble/burgundy/lavender/neon/paper/coral/slate/royal/emerald/ocean),
+`pieceSet` (cburnett/merida/mpchess/celtic; chessnut eski videolarda), `channel: {name, handle}`, `style` (calm/energetic) ve:
 
 **`cover`** — Shorts kapağı:
 
