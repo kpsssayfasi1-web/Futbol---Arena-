@@ -60,6 +60,15 @@
     walnut: { light: '#efd9b6', dark: '#b07b4f', frame: '#3b2416', frameEdge: '#d9a75f', coordLight: '#b07b4f', coordDark: '#f3e1c4', bgTop: '#0d1328', bgBottom: '#05070f', accent: '#ffc145' },
     emerald: { light: '#eeeed2', dark: '#6f9a54', frame: '#1f2b1a', frameEdge: '#a8d07b', coordLight: '#6f9a54', coordDark: '#eeeed2', bgTop: '#0b1a1d', bgBottom: '#03080a', accent: '#7cf2c2' },
     ocean: { light: '#dee6ef', dark: '#5f84ad', frame: '#14233a', frameEdge: '#8fb7e6', coordLight: '#5f84ad', coordDark: '#dee6ef', bgTop: '#0b1430', bgBottom: '#04060f', accent: '#6cc6ff' },
+    // Square styles (board.js): wood (default grain), marble, flat, glass, neon, paper, tile, stone.
+    marble: { style: 'marble', light: '#eeebe6', dark: '#8d8a87', frame: '#1d1d21', frameEdge: '#d4d7de', coordLight: '#7d7a77', coordDark: '#f1eee9', bgTop: '#15161b', bgBottom: '#060608', accent: '#f0d58c' },
+    burgundy: { style: 'flat', light: '#f3e4d0', dark: '#8f3440', frame: '#2a0f14', frameEdge: '#e0a96d', coordLight: '#8f3440', coordDark: '#f3e4d0', bgTop: '#220b12', bgBottom: '#080305', accent: '#f2b880' },
+    lavender: { style: 'glass', light: '#ece5f8', dark: '#8c72c4', frame: '#1e1433', frameEdge: '#c9b2ff', coordLight: '#8c72c4', coordDark: '#ece5f8', bgTop: '#1a1035', bgBottom: '#07040f', accent: '#c59bff' },
+    neon: { style: 'neon', light: '#c3cbf5', dark: '#5359a8', line: '#3ff0ff', frame: '#0a0b1e', frameEdge: '#ff4fd8', coordLight: '#5359a8', coordDark: '#dfe4ff', bgTop: '#0c0820', bgBottom: '#020107', accent: '#ff4fd8' },
+    paper: { style: 'paper', light: '#f6f1e4', dark: '#2a2723', frame: '#e9e1cc', frameEdge: '#2a2723', coordLight: '#6d665b', coordDark: '#6d665b', bgTop: '#1b1a17', bgBottom: '#080807', accent: '#e8c46a' },
+    coral: { style: 'tile', light: '#fdf0e8', dark: '#e3806c', frame: '#0f2b2f', frameEdge: '#7fd6c8', coordLight: '#c4624f', coordDark: '#fdf0e8', bgTop: '#0b2a2e', bgBottom: '#030b0c', accent: '#ffb38a' },
+    slate: { style: 'stone', light: '#d9d6cf', dark: '#6f7581', frame: '#24262b', frameEdge: '#ff9a4a', coordLight: '#6f7581', coordDark: '#e4e1da', bgTop: '#14161b', bgBottom: '#050607', accent: '#ff9a4a' },
+    royal: { style: 'glass', light: '#efdfae', dark: '#4f6c99', frame: '#121a2e', frameEdge: '#ffd36b', coordLight: '#4f6c99', coordDark: '#efdfae', bgTop: '#0c1328', bgBottom: '#03050c', accent: '#ffd36b' },
   };
 
   CS.COLORS = {

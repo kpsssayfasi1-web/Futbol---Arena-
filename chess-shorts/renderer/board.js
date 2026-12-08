@@ -51,6 +51,165 @@
   }
   CS.hexA = hexA;
 
+  // ---------- square styles (theme.style) ----------
+  function squareGradient(g, x, y, s, base, hi, lo) {
+    const sg = g.createLinearGradient(x, y, x + s, y + s);
+    sg.addColorStop(0, shade(base, hi));
+    sg.addColorStop(1, shade(base, lo));
+    return sg;
+  }
+
+  function clipSquare(g, x, y, s, fn) {
+    g.save();
+    g.beginPath();
+    g.rect(x, y, s, s);
+    g.clip();
+    fn();
+    g.restore();
+  }
+
+  const SQUARE_STYLES = {
+    // Original look: soft gradient and wood grain.
+    wood(g, x, y, s, light, theme, r) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 7, -5);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+      clipSquare(g, x, y, s, () => {
+        for (let k = 0; k < 9; k++) {
+          g.strokeStyle = light ? 'rgba(120,80,40,0.05)' : 'rgba(40,20,5,0.07)';
+          g.lineWidth = 1 + r() * 2;
+          const yy = y + r() * s;
+          g.beginPath();
+          g.moveTo(x, yy);
+          g.bezierCurveTo(x + s * 0.3, yy + (r() - 0.5) * 14, x + s * 0.7, yy + (r() - 0.5) * 14, x + s, yy + (r() - 0.5) * 8);
+          g.stroke();
+        }
+      });
+    },
+    // Polished stone with thin veins.
+    marble(g, x, y, s, light, theme, r) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 5, -6);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+      clipSquare(g, x, y, s, () => {
+        for (let k = 0; k < 3; k++) {
+          const cx = x + r() * s;
+          const cy = y + r() * s;
+          const blot = g.createRadialGradient(cx, cy, 0, cx, cy, s * (0.3 + r() * 0.4));
+          blot.addColorStop(0, light ? 'rgba(150,145,140,0.10)' : 'rgba(255,255,255,0.08)');
+          blot.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = blot;
+          g.fillRect(x, y, s, s);
+        }
+        for (let k = 0; k < 3; k++) {
+          g.strokeStyle = light ? `rgba(110,105,100,${0.18 + r() * 0.2})` : `rgba(235,232,228,${0.16 + r() * 0.2})`;
+          g.lineWidth = 0.8 + r() * 1.6;
+          let px = x - 4;
+          let py = y + r() * s;
+          g.beginPath();
+          g.moveTo(px, py);
+          for (let q = 0; q < 5; q++) {
+            const nx = px + s / 4.5;
+            const ny = py + (r() - 0.45) * s * 0.35;
+            g.quadraticCurveTo(px + (nx - px) / 2 + (r() - 0.5) * 12, py + (r() - 0.5) * 16, nx, ny);
+            px = nx;
+            py = ny;
+          }
+          g.stroke();
+        }
+      });
+    },
+    // Clean tournament print: one colour, barely any gradient.
+    flat(g, x, y, s, light, theme) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 2, -2);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+    },
+    // Glossy squares: a light top edge and a soft diagonal shine.
+    glass(g, x, y, s, light, theme) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 9, -7);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+      clipSquare(g, x, y, s, () => {
+        const sh = g.createLinearGradient(x, y, x + s * 0.7, y + s * 0.7);
+        sh.addColorStop(0, 'rgba(255,255,255,0.28)');
+        sh.addColorStop(0.45, 'rgba(255,255,255,0.06)');
+        sh.addColorStop(0.46, 'rgba(255,255,255,0)');
+        g.fillStyle = sh;
+        g.fillRect(x, y, s, s);
+        g.strokeStyle = 'rgba(255,255,255,0.22)';
+        g.lineWidth = 2;
+        g.strokeRect(x + 1.5, y + 1.5, s - 3, s - 3);
+      });
+    },
+    // Flat squares; glowing grid lines are added over the whole board.
+    neon(g, x, y, s, light, theme) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 4, -6);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+    },
+    // Chess-book diagram: paper squares, dark squares hatched with ink.
+    paper(g, x, y, s, light, theme) {
+      g.fillStyle = theme.light;
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+      if (light) return;
+      clipSquare(g, x, y, s, () => {
+        g.strokeStyle = CS.hexA(theme.dark, 0.55);
+        g.lineWidth = 2.2;
+        for (let d = -s; d < s * 2; d += 11) {
+          g.beginPath();
+          g.moveTo(x + d, y + s);
+          g.lineTo(x + d + s, y);
+          g.stroke();
+        }
+      });
+    },
+    // Rounded tiles with small gaps between them.
+    tile(g, x, y, s, light, theme) {
+      const gap = 4;
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 6, -6);
+      CS.roundRect(g, x + gap / 2, y + gap / 2, s - gap, s - gap, 12);
+      g.fill();
+      g.save();
+      CS.roundRect(g, x + gap / 2, y + gap / 2, s - gap, s - gap, 12);
+      g.clip();
+      const top = g.createLinearGradient(x, y, x, y + s * 0.5);
+      top.addColorStop(0, 'rgba(255,255,255,0.22)');
+      top.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = top;
+      g.fillRect(x, y, s, s * 0.5);
+      g.restore();
+    },
+    // Matte stone with fine speckles.
+    stone(g, x, y, s, light, theme, r) {
+      g.fillStyle = squareGradient(g, x, y, s, light ? theme.light : theme.dark, 4, -5);
+      g.fillRect(x, y, s + 0.5, s + 0.5);
+      for (let k = 0; k < 70; k++) {
+        const dark = r() < 0.6;
+        g.fillStyle = dark ? `rgba(0,0,0,${0.05 + r() * 0.09})` : `rgba(255,255,255,${0.06 + r() * 0.1})`;
+        g.beginPath();
+        g.arc(x + r() * s, y + r() * s, 0.6 + r() * 1.8, 0, Math.PI * 2);
+        g.fill();
+      }
+    },
+  };
+
+  function drawNeonGrid(g, pad, size, theme) {
+    const s = size / 8;
+    g.save();
+    g.strokeStyle = theme.line;
+    g.shadowColor = theme.line;
+    g.lineWidth = 1.6;
+    g.globalAlpha = 0.75;
+    for (const blur of [14, 4]) {
+      g.shadowBlur = blur;
+      g.beginPath();
+      for (let i = 0; i <= 8; i++) {
+        g.moveTo(pad + i * s, pad);
+        g.lineTo(pad + i * s, pad + size);
+        g.moveTo(pad, pad + i * s);
+        g.lineTo(pad + size, pad + i * s);
+      }
+      g.stroke();
+    }
+    g.restore();
+  }
+
   // ---------- board (pre-rendered once per theme) ----------
   function renderBoardCanvas(theme, orientation) {
     const { size } = L.board;
@@ -74,33 +233,23 @@
     g.stroke();
 
     const r = CS.rng(42);
+    const style = theme.style || 'wood';
+    const drawSquare = SQUARE_STYLES[style] || SQUARE_STYLES.wood;
+    if (style === 'tile') {
+      g.fillStyle = shade(theme.frame, -6);
+      g.fillRect(pad, pad, size, size);
+    }
     for (let row = 0; row < 8; row++) {
       for (let col = 0; col < 8; col++) {
         const light = (row + col) % 2 === 0;
-        const x = pad + col * s;
-        const y = pad + row * s;
-        const base = light ? theme.light : theme.dark;
-        const sg = g.createLinearGradient(x, y, x + s, y + s);
-        sg.addColorStop(0, shade(base, 7));
-        sg.addColorStop(1, shade(base, -5));
-        g.fillStyle = sg;
-        g.fillRect(x, y, s + 0.5, s + 0.5);
-        // subtle grain
-        g.save();
-        g.beginPath();
-        g.rect(x, y, s, s);
-        g.clip();
-        for (let k = 0; k < 9; k++) {
-          g.strokeStyle = light ? 'rgba(120,80,40,0.05)' : 'rgba(40,20,5,0.07)';
-          g.lineWidth = 1 + r() * 2;
-          const yy = y + r() * s;
-          g.beginPath();
-          g.moveTo(x, yy);
-          g.bezierCurveTo(x + s * 0.3, yy + (r() - 0.5) * 14, x + s * 0.7, yy + (r() - 0.5) * 14, x + s, yy + (r() - 0.5) * 8);
-          g.stroke();
-        }
-        g.restore();
+        drawSquare(g, pad + col * s, pad + row * s, s, light, theme, r);
       }
+    }
+    if (style === 'neon') drawNeonGrid(g, pad, size, theme);
+    if (style === 'paper') {
+      g.strokeStyle = theme.dark;
+      g.lineWidth = 3;
+      g.strokeRect(pad, pad, size, size);
     }
 
     // coordinates
