@@ -805,7 +805,16 @@ oyunlar.
      kez kısa titrer ve karesi kırmızı parlar. Anlatım "tehdit" dediği ana `"threatAt": <sahne başından saniye>` ile
      denk getirilir. Her sahnede değil, yalnızca hikâyedeki önemli tehditlerde kullanılır. `verify.js` taşın orada
      durduğunu ve gerçekten saldırı altında olduğunu denetler.
-   * Kullanılmayanlar: ok renklerine sabit anlam ve "gidebileceği kareler" noktaları kanal sahibi tarafından seçilmedi.
+   * Kullanılmayan: "gidebileceği kareler" noktaları kanal sahibi tarafından seçilmedi.
+13. **Ok renkleri (2026-12-08'den beri, sabit anlam):** izleyici rengi görünce okun ne anlattığını hemen anlar.
+   * **Kırmızı:** saldırı ya da tehdit. Oktaki taş o kareye saldırır (açmaz ve batarya dahil, araya tek taş girebilir)
+     ya da sırası gelince oraya gidebilir.
+   * **Yeşil:** iyi hamle ya da koruma. Hamle sahnede oynanır, yasaldır ya da taş o kareyi korur.
+   * **Mavi:** plan. Sonraki hamlelerde gelecek fikir (henüz oynanamayan yol, ileride açılacak dosya).
+   * **Sarı:** dikkat. Şüpheli hamle ya da gözden kaçan bir şey.
+   * Başka renk kullanılmaz. Oklar anlatıcı onlardan söz ettiği anda çizilir: `"arrowsAt": [2.2, 4.0]` (sahne başından
+     saniye, her ok için bir değer; seslendirmedeki cümle başları `ffmpeg silencedetect` ile bulunur).
+   * `verify.js` kırmızı ve yeşil okların gerçekten saldırı / hamle / koruma olduğunu denetler; tutmazsa hata verir.
 
 ## Komutlar
 

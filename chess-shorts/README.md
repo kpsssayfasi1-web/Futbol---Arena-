@@ -110,7 +110,7 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `chaptersDone` | `true`: bölümler bitti, liste hepsini ✓ gösterir (kapanış sahnesi) |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 | `threat` | Saldırı altındaki taşların kareleri: taş iki kez kısa titrer, karesi kırmızı parlar (`threatAt`: sahne başından saniye) |
-| `arrowsAt` | Okların sırayla çizileceği anlar (sahne başından saniye), anlatımla eşlemek için |
+| `arrowsAt` | Okların sırayla çizileceği anlar (sahne başından saniye), anlatımla eşlemek için. Ok renkleri: kırmızı saldırı, yeşil iyi hamle/koruma, mavi plan, sarı dikkat |
 | `theme` | Bu sahnede başka bir tahta teması (nadiren) |
 
 Başlık seviyesinde: `layout` (`portrait` = 1080x1920 Shorts, varsayılan; `landscape` = 1920x1080 uzun video,

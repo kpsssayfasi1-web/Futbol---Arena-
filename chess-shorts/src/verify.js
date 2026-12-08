@@ -113,6 +113,60 @@ function checkers(fen) {
   return c.attackers(ks, side === 'w' ? 'b' : 'w');
 }
 
+// Arrow colours have fixed meanings (FORMATLAR.md, ev kuralı 13):
+//   red    = attack / threat: the piece hits that square (or could move there on its turn)
+//   green  = good move or protection: the move is played, is legal, or the piece guards that square
+//   blue   = plan: a later idea, no condition
+//   yellow = caution: a doubtful move or something easy to miss, no condition
+const ARROW_COLORS = ['red', 'green', 'blue', 'yellow'];
+
+function withTurn(fen, color) {
+  const f = fen.split(' ');
+  f[1] = color;
+  f[3] = '-';
+  try { return new Chess(f.join(' ')); } catch { return null; }
+}
+
+// Does the piece on `a` attack, guard or (on its turn) move to `b` in this position?
+function reaches(fen, a, b) {
+  const piece = new Chess(fen).get(a);
+  if (!piece) return false;
+  const c = withTurn(fen, piece.color);
+  if (!c) return false;
+  if (c.attackers(b, piece.color).includes(a)) return true;
+  if (c.moves({ square: a, verbose: true }).some((m) => m.to === b)) return true;
+  return xray(c, a, b, piece.type);
+}
+
+// A pin or a battery: a bishop, rook or queen on `a` aims at `b` through exactly one piece.
+function xray(c, a, b, type) {
+  const df = b.charCodeAt(0) - a.charCodeAt(0);
+  const dr = b.charCodeAt(1) - a.charCodeAt(1);
+  const straight = df === 0 || dr === 0;
+  const diagonal = Math.abs(df) === Math.abs(dr);
+  if (!(straight || diagonal) || (df === 0 && dr === 0)) return false;
+  if (type === 'b' && !diagonal) return false;
+  if (type === 'r' && !straight) return false;
+  if (!['b', 'r', 'q'].includes(type)) return false;
+  const n = Math.max(Math.abs(df), Math.abs(dr));
+  let between = 0;
+  for (let k = 1; k < n; k++) {
+    const sq = String.fromCharCode(a.charCodeAt(0) + Math.sign(df) * k) + String.fromCharCode(a.charCodeAt(1) + Math.sign(dr) * k);
+    if (c.get(sq)) between++;
+  }
+  return between <= 1;
+}
+
+function arrowMeaningError(a, b, col, positions, moves) {
+  if (!ARROW_COLORS.includes(col)) return `ok ${a}-${b}: renk "${col}" değil, ${ARROW_COLORS.join('/')} olmalı`;
+  if (col === 'blue' || col === 'yellow') return null;
+  const played = moves.some((m) => m.from === a && m.to === b);
+  if (played || positions.some((fen) => reaches(fen, a, b))) return null;
+  return col === 'red'
+    ? `kırmızı ok ${a}-${b}: ${a} karesindeki taş ${b} karesine saldırmıyor (plan ise mavi ok)`
+    : `yeşil ok ${a}-${b}: hamle oynanmıyor; ${a} karesindeki taş ${b} karesine gidemiyor, onu korumuyor (plan ise mavi ok)`;
+}
+
 // Static checks: no engine needed.
 function staticChecks(script, scenes, out) {
   const err = (i, msg) => out.errors.push(`Sahne ${i + 1}: ${msg}`);
@@ -137,10 +191,15 @@ function staticChecks(script, scenes, out) {
     const positions = [start, ...moves.map((mv) => mv.after)]; // every position shown in the scene
 
     (scene.highlights || []).forEach(([sq]) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (highlights)`); });
-    (scene.arrows || []).forEach(([a, b]) => {
+    (scene.arrows || []).forEach(([a, b, col]) => {
       if (!SQ.test(a) || !SQ.test(b)) return err(i, `geçersiz ok ${a}-${b}`);
       if (!new Chess(start).get(a) && !endPos.get(a)) warn(i, `ok ${a}'den başlıyor ama ${a} boş`);
+      const bad = arrowMeaningError(a, b, col, positions, moves);
+      if (bad) err(i, bad);
     });
+    if (scene.arrowsAt && (!Array.isArray(scene.arrowsAt) || scene.arrowsAt.length !== (scene.arrows || []).length)) {
+      err(i, '"arrowsAt" her ok için bir zaman içermeli');
+    }
 
     // the caption's move must be the move played
     const token = (scene.caption || '').replace(/\*/g, '').trim().split(/[\s:]+/)[0];

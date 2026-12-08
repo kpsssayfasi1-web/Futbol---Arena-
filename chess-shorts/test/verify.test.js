@@ -133,3 +133,16 @@ test('unknown board themes and piece sets are errors; the new ones pass', async 
   const good = await check(base([{ say: 'x', theme: 'coral' }], { theme: 'marble', pieceSet: 'celtic' }));
   assert.deepStrictEqual(good.errors, []);
 });
+
+test('arrow colours keep their meaning: red attacks, green is a real move or guard, blue is a plan', async () => {
+  const ok = await check(base([{ say: 'x', arrows: [['d1', 'd8', 'red'], ['g1', 'f1', 'green'], ['d1', 'a4', 'blue'], ['g8', 'h8', 'yellow']] }]));
+  assert.deepStrictEqual(ok.errors, []);
+  const red = await check(base([{ say: 'x', arrows: [['d1', 'a4', 'red']] }]));
+  assert.match(red.errors.join('\n'), /kırmızı ok d1-a4/);
+  const green = await check(base([{ say: 'x', arrows: [['g1', 'g3', 'green']] }]));
+  assert.match(green.errors.join('\n'), /yeşil ok g1-g3/);
+  const colour = await check(base([{ say: 'x', arrows: [['d1', 'd8', 'pink']] }]));
+  assert.match(colour.errors.join('\n'), /renk "pink"/);
+  const timing = await check(base([{ say: 'x', arrows: [['d1', 'd8', 'red']], arrowsAt: [1, 2] }]));
+  assert.match(timing.errors.join('\n'), /arrowsAt/);
+});
