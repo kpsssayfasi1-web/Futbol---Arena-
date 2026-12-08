@@ -31,6 +31,72 @@
 
   function landing(m) { return m.at + MOVE_DUR; }
 
+  // A scene may use another board theme ("theme" in the scene); otherwise the video's theme.
+  function themeOf(step) {
+    return CS.THEMES[(step && step.theme) || TL.meta.theme] || CS.THEMES.walnut;
+  }
+
+  // Last-move squares: the scene's colour, else the theme's, else the classic yellow.
+  function lastMoveColor(step, theme) {
+    return step.lastMoveColor || theme.lastMove || '#ffd84a';
+  }
+
+  // Threatened pieces ("threat") shake twice, shortly after the scene's result.
+  const THREAT_BURSTS = [0, 1.4];
+  const THREAT_LEN = 0.55;
+  function threatOffset(step, sq, t) {
+    if (!step || !step.threat.includes(sq)) return 0;
+    const age = t - threatStart(step);
+    for (const b of THREAT_BURSTS) {
+      const a = age - b;
+      if (a >= 0 && a < THREAT_LEN) return Math.sin(a * Math.PI * 2 * 9) * 8 * (1 - a / THREAT_LEN);
+    }
+    return 0;
+  }
+
+  function threatStart(step) {
+    return step.threatAt !== null && step.threatAt !== undefined ? step.t0 + step.threatAt : CS.fxTime(step);
+  }
+
+  function threatGlow(step, t, orient) {
+    const age = t - threatStart(step);
+    if (!step.threat.length || age < 0) return;
+    const fade = 1 - CS.prog(t, step.t1 - 0.15, 0.15);
+    const pulse = 0.55 + 0.45 * Math.sin(age * 7);
+    step.threat.forEach((sq) => CS.drawSquareGlow(ctx, sq, orient, 'rgba(250,60,50,1)', 0.7 * pulse * fade * CS.prog(age, 0, 0.2)));
+  }
+
+  // "dots": where the piece can go, popping in one by one before it moves (captures get a ring).
+  function drawMoveDots(step, t, orient, theme) {
+    const d = step.dots;
+    if (!d) return;
+    const first = step.moves[0];
+    const start = step.t0 + (step.dotsAt ?? (step.transition ? 1.0 : 0.3));
+    const end = first ? first.at + 0.05 : step.t1 - 0.15;
+    if (t < start || t > end + 0.25) return;
+    const out = 1 - CS.prog(t, end, 0.25);
+    CS.drawSquareFill(ctx, d.from, orient, lastMoveColor(step, theme), 0.5 * out * CS.prog(t, start, 0.2));
+    d.squares.forEach(({ sq, capture }, k) => {
+      const p = CS.ease.outBack(CS.prog(t, start + 0.25 + k * 0.08, 0.3), 2);
+      if (p <= 0) return;
+      const c = CS.squareCenter(sq, orient);
+      ctx.save();
+      ctx.globalAlpha = out * CS.clamp(p);
+      ctx.fillStyle = 'rgba(20,30,20,0.32)';
+      ctx.strokeStyle = 'rgba(20,30,20,0.32)';
+      ctx.beginPath();
+      if (capture) {
+        ctx.lineWidth = c.s * 0.09;
+        ctx.arc(c.x, c.y, c.s * 0.44 * p, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        ctx.arc(c.x, c.y, c.s * 0.16 * p, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+  }
+
   // Time at which a step's "result" happens (last move lands, or shortly after start).
   CS.fxTime = function (step) {
     if (step.moves.length) return landing(step.moves[step.moves.length - 1]);
@@ -122,7 +188,8 @@
         return;
       }
       const sq2 = CURRENT_STEP && landingSquash(sq, CURRENT_STEP, t);
-      CS.drawPiece(ctx, code, c.x, c.y + dy + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
+      const dx = threatOffset(CURRENT_STEP, sq, t);
+      CS.drawPiece(ctx, code, c.x + dx, c.y + dy + (sq2 ? (1 - sq2.sy) * c.s * 0.4 : 0), c.s, { alpha: a, sx: sq2 && sq2.sx, sy: sq2 && sq2.sy });
     });
     if (anim) {
       const { m, p } = anim;
@@ -269,7 +336,7 @@
 
   function drawBoardLayer(step, i, t) {
     const orient = TL.meta.orientation;
-    const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
+    const theme = themeOf(step);
     CS.drawBoard(ctx, theme, orient);
 
     ctx.save();
@@ -301,8 +368,9 @@
     const last = lastMoveAt(i, t);
     if (last) {
       const g = last.glyph && CS.GLYPHS[last.glyph];
-      CS.drawSquareFill(ctx, last.from, orient, g ? g.bg : '#ffd84a', 0.42);
-      CS.drawSquareFill(ctx, last.to, orient, g ? g.bg : '#ffd84a', 0.55);
+      const lc = lastMoveColor(step, theme);
+      CS.drawSquareFill(ctx, last.from, orient, g ? g.bg : lc, 0.42);
+      CS.drawSquareFill(ctx, last.to, orient, g ? g.bg : lc, 0.55);
     }
 
     const fx = CS.fxTime(step);
@@ -315,6 +383,9 @@
         CS.drawSquareRing(ctx, sq, orient, CS.COLORS[col] || col, fade * CS.prog(hlAge, 0, 0.25), pulse);
       });
     }
+
+    drawMoveDots(step, t, orient, theme);
+    threatGlow(step, t, orient);
 
     // check glow on the king
     const bs = boardState(step, t);
@@ -339,7 +410,8 @@
 
     if (hlAge >= 0) {
       step.arrows.forEach(([from, to, col], k) => {
-        const p = CS.prog(hlAge, 0.05 + k * 0.18, 0.4);
+        const delay = step.arrowsAt && step.arrowsAt[k] !== undefined ? step.t0 + step.arrowsAt[k] - fx : 0.05 + k * 0.18;
+        const p = CS.prog(hlAge, delay, 0.4);
         const fade = 1 - CS.prog(t, step.t1 - 0.15, 0.15);
         ctx.save();
         ctx.globalAlpha = fade;
@@ -396,9 +468,9 @@
   CS.renderFrame = function (t) {
     if (!TL) throw new Error('timeline not initialised');
     if (TL._mateKings === undefined) computeMateKings();
-    const theme = CS.THEMES[TL.meta.theme] || CS.THEMES.walnut;
     const i = stepAt(t);
     const step = TL.steps[i];
+    const theme = themeOf(step);
     CURRENT_STEP = step;
     const fx = CS.fxTime(step);
     const fxAge = t - fx;

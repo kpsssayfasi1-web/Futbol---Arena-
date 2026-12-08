@@ -1,0 +1,67 @@
+{
+  "id": "demo-animasyon",
+  "title": "YENİ ANİMASYONLAR",
+  "subtitle": "Demo",
+  "fen": "r1b2rk1/ppq2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 8",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Kanal sahibine gösterilecek demo, yayın için değil. Stockfish derinlik 20: beyazın en iyi hamlesi Fg5 (+2,4); h3 ve Ad5 de iyi hamleler arasında. f6'daki at e4 piyonuna saldırıyor. Ad5'ten önce c3'teki atın 5 yasal karesi var: a4, b5, d5, e2, b1.",
+  "scenes": [
+    {
+      "say": "Dört yeni animasyonu aynı pozisyonda tek tek gösteriyorum.",
+      "caption": "DÖRT *YENİ ANİMASYON*",
+      "mood": "smile"
+    },
+    {
+      "say": "Birincisi ok renkleri. Yeşil ok en iyi hamleyi, kırmızı ok saldırıyı, mavi ok planı gösterir. Renkler hep aynı kalınca izleyici okun ne anlattığını hemen anlar.",
+      "caption": "1. *OK RENKLERİ*",
+      "mood": "neutral",
+      "arrows": [
+        ["c1", "g5", "green"],
+        ["f6", "e4", "red"],
+        ["f3", "h4", "blue"]
+      ],
+      "arrowsAt": [2.2, 4.0, 5.7]
+    },
+    {
+      "theme": "coral",
+      "lastMoveColor": "#ffd84a",
+      "move": "h3",
+      "say": "İkincisi son hamle rengi. Şu an her tahtada sarı kullanıyoruz. Mercan tahtada sarı göze batıyor.",
+      "caption": "2. SON HAMLE: *ŞU ANKİ SARI*",
+      "mood": "think"
+    },
+    {
+      "theme": "coral",
+      "move": "a6",
+      "say": "Yeni hâlinde her tahta kendi rengini kullanır. Mercan tahtada turkuaz, hamleyi sakin ama net gösterir.",
+      "caption": "2. SON HAMLE: *TAHTAYA UYGUN RENK*",
+      "mood": "smile"
+    },
+    {
+      "move": "Nd5",
+      "dots": true,
+      "moveAt": 7.6,
+      "say": "Üçüncüsü gidebileceği kareler. Önemli bir hamleden önce atın gidebileceği beş kare noktayla belirir. Sonra at d5'e gider.",
+      "caption": "3. *GİDEBİLECEĞİ KARELER*",
+      "mood": "neutral",
+      "dotsAt": 2.8
+    },
+    {
+      "say": "Dördüncüsü tehdit sarsıntısı. d5'teki at c7'deki veziri tehdit ediyor. Vezir kısa bir titremeyle dikkati üstüne çekiyor.",
+      "caption": "4. *TEHDİT SARSINTISI*",
+      "mood": "worried",
+      "arrows": [
+        ["d5", "c7", "red"]
+      ],
+      "threat": ["c7"],
+      "threatAt": 6.95
+    },
+    {
+      "say": "Bu dört öneriden beğendiklerini videolara ekleyebiliriz.",
+      "caption": "BEĞENDİKLERİNİ *SEÇ*",
+      "mood": "smile"
+    }
+  ]
+}

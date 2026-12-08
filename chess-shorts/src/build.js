@@ -115,6 +115,18 @@ function sceneDuration(scene, speech, moveCount) {
   return d + (scene.pause || 0);
 }
 
+// "dots": true shows where the scene's first moving piece can go, just before it moves.
+// "dots": "c3" shows the moves of the piece on c3 (with no move in the scene).
+function moveDots(scene, fenStart, moves, sceneIndex) {
+  if (!scene.dots) return null;
+  const from = scene.dots === true ? moves[0] && moves[0].from : scene.dots;
+  if (!from) throw new Error(`Sahne ${sceneIndex + 1}: "dots" için oynanan bir hamle ya da kare gerekli`);
+  const legal = new Chess(fenStart).moves({ square: from, verbose: true });
+  if (!legal.length) throw new Error(`Sahne ${sceneIndex + 1}: ${from} karesindeki taşın yasal hamlesi yok`);
+  const squares = [...new Map(legal.map((m) => [m.to, { sq: m.to, capture: !!m.captured }])).values()];
+  return { from, squares };
+}
+
 async function build(scriptPath, opts = {}) {
   const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
   const id = script.id || path.basename(scriptPath, '.json');
@@ -192,6 +204,15 @@ async function build(scriptPath, opts = {}) {
       fast: !!scene.fast,
       transition,
       chapter: chapter && !chapter.done ? chapter : chapter && { index: chapter.index, name: null },
+      theme: scene.theme || null, // a scene may show another board theme
+      lastMoveColor: scene.lastMoveColor || null, // overrides the theme's last-move colour
+      dots: moveDots(scene, fenStart, moves, i),
+      threat: scene.threat || [], // squares whose pieces shake briefly: they are under attack
+      // timing to match the narration, in seconds from the scene start: when each arrow is drawn,
+      // when the move dots appear and when the threatened pieces shake
+      arrowsAt: scene.arrowsAt || null,
+      dotsAt: scene.dotsAt ?? null,
+      threatAt: scene.threatAt ?? null,
     };
     steps.push(step);
     if (scene.mark) marks[scene.mark] = { fen: chess.fen(), line: line.slice() };

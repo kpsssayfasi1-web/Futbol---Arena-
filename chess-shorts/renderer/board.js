@@ -294,6 +294,12 @@
   };
 
   // ---------- pieces ----------
+  // Per-set fixes so pieces never get confused: Celtic's pawn and bishop share a round head,
+  // so its pawn is drawn smaller, and its grey-blue black pieces are darkened for contrast.
+  const PIECE_TUNING = {
+    celtic: { scale: { P: 0.84 }, blackFilter: 'brightness(0.62) contrast(1.15)' },
+  };
+
   CS.loadPieces = async function (set, base, data) {
     const names = ['K', 'Q', 'R', 'B', 'N', 'P'].flatMap((p) => ['w' + p, 'b' + p]);
     const px = 240;
@@ -311,7 +317,11 @@
               g.shadowColor = 'rgba(0,0,0,0.38)';
               g.shadowBlur = 10;
               g.shadowOffsetY = 7;
-              g.drawImage(img, px * 0.04, px * 0.03, px * 0.92, px * 0.92);
+              const tune = PIECE_TUNING[set] || {};
+              const k = (tune.scale && tune.scale[n[1]]) || 1;
+              if (n[0] === 'b' && tune.blackFilter) g.filter = tune.blackFilter;
+              // a smaller piece keeps its base on the same line
+              g.drawImage(img, px * (0.04 + 0.46 * (1 - k)), px * (0.03 + 0.92 * (1 - k)), px * 0.92 * k, px * 0.92 * k);
               out[n] = c;
               resolve();
             };
