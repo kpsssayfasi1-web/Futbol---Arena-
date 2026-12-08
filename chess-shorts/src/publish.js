@@ -4,7 +4,15 @@ const fs = require('fs');
 const path = require('path');
 
 const LIMITS = { title: 100, description: 5000, tags: 500 };
-const CREDITS = 'Satranç taşları: Colin M.L. Burnett (cburnett), GPLv2+ · Font: Poppins (SIL OFL)';
+// Credit line for the piece set used (assets/pieces/KAYNAK.md).
+const PIECE_CREDITS = {
+  cburnett: 'Colin M.L. Burnett (cburnett), GPLv2+',
+  merida: 'Armando Hernandez Marroquin (merida), GPLv2+',
+  chessnut: 'Alexis Luengas (chessnut), Apache 2.0',
+  mpchess: 'Maxime Chupin (mpchess), GPLv3+',
+  celtic: 'Maurizio Monge (celtic), MIT',
+};
+const credits = (set) => `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett} · Font: Poppins (SIL OFL)`;
 
 function tagsLength(tags) {
   // YouTube counts the commas, and tags containing spaces are wrapped in quotes.
@@ -37,7 +45,7 @@ function buildDescription(yt, channel, timeline) {
   const chapters = chapterLines(timeline, yt.chapterIntro);
   if (chapters.length) parts.push(['Bölümler:', ...chapters].join('\n'));
   if (channel && channel.handle) parts.push(`Yeni satranç dersleri için abone ol: ${channel.handle}`);
-  parts.push(CREDITS);
+  parts.push(credits(timeline && timeline.meta && timeline.meta.pieceSet));
   parts.push(yt.hashtags.join(' '));
   return parts.join('\n\n');
 }
