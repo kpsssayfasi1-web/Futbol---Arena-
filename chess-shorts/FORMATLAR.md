@@ -571,6 +571,13 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    Başlık ve kapak yazısı aynı şeyi tekrar etmez, birbirini tamamlar.
 9. **Kapak (1280x720):** en fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
    "Test ve karşılaştır" ile kapak denemesi yapılabilir; teslimde gerekirse 2 kapak seçeneği verilir.
+   * `"style": "spotlight"`: tahtanın bir köşesi dev boyutta (`"crop": ["f6", "h8"]`, 3x3 ya da 4x4), mat olan
+     şah devrik ve kırmızı (`"mated": "h8"`). Sağda dev bir sayı (`"big": "7"`) ve iki kelime (`lines`), solda
+     şaşkın maskot. Küçük boyutta en iyi okunan düzen budur; varsayılan olarak bu seçilir.
+   * `"style": "grid"`: derlemelerde her bölümün anı numaralı bir karo (`tiles`: `scene`, `crop`, `mated`),
+     üstte tek satır başlık. Küçük boyutta karolar seçilmez; bu yüzden genelde ikinci kapak olur.
+   * İkinci kapak `coverB` alanına yazılır ve `output/<id>_kapak_b.jpg` olarak çıkar.
+   * Sağ alt köşe boş bırakılır, çünkü YouTube süre etiketini oraya koyar.
 10. **Açıklama:** ilk iki satır videonun vaadini ve aranan kelimeyi içerir; sonra bölümler ve kanaldaki ilgili videolar.
 11. **Anlatım:** normal formatlarda hikâye ya da spiker gibi; ders formatlarında adım adım. Ses ve duygu kuralları Shorts'la aynı.
 12. **Doğrulama:** her bölüm `verify.js` ile hatasız; gerçek oyunlarda tarih, isim ve hamleler kaynağa göre

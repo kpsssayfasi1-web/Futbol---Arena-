@@ -692,29 +692,17 @@
     }
   ],
   "cover": {
+    "style": "spotlight",
     "scene": 26,
-    "lines": [
-      "7 TEMEL",
-      "*MAT DESENİ*"
+    "crop": [
+      "f6",
+      "h8"
     ],
-    "chip": "Satranç dersi · Adım adım",
-    "highlights": [
-      [
-        "h8",
-        "red"
-      ],
-      [
-        "g8",
-        "yellow"
-      ],
-      [
-        "g7",
-        "yellow"
-      ],
-      [
-        "h7",
-        "yellow"
-      ]
+    "mated": "h8",
+    "big": "7",
+    "lines": [
+      "MAT",
+      "*DESENİ*"
     ],
     "arrows": [
       [
@@ -723,15 +711,17 @@
         "red"
       ]
     ],
-    "sticker": {
-      "text": "MAT!",
-      "color": "red"
-    },
     "mascot": {
-      "mood": "excited"
+      "mood": "shock"
     },
     "badge": false,
-    "lastMove": []
+    "lastMove": [],
+    "highlights": [
+      [
+        "f7",
+        "green"
+      ]
+    ]
   },
   "youtube": {
     "titles": [
@@ -774,5 +764,77 @@
       "boden's mate"
     ],
     "pinnedComment": "Yedi desenin özeti: merdiven, koridor, öpücük, boğulmuş, Arap, Anastasya ve Boden matı. Bölümler açıklamada; istediğin desene doğrudan atlayabilirsin. ♟️"
+  },
+  "coverB": {
+    "style": "grid",
+    "scene": 26,
+    "lines": [
+      "7 MAT DESENİ"
+    ],
+    "tiles": [
+      {
+        "scene": 10,
+        "crop": [
+          "e4",
+          "h7"
+        ],
+        "mated": "h5"
+      },
+      {
+        "scene": 16,
+        "crop": [
+          "e5",
+          "h8"
+        ],
+        "mated": "g8"
+      },
+      {
+        "scene": 21,
+        "crop": [
+          "e5",
+          "h8"
+        ],
+        "mated": "g8"
+      },
+      {
+        "scene": 26,
+        "crop": [
+          "e5",
+          "h8"
+        ],
+        "mated": "h8"
+      },
+      {
+        "scene": 34,
+        "crop": [
+          "e5",
+          "h8"
+        ],
+        "mated": "h8"
+      },
+      {
+        "scene": 40,
+        "crop": [
+          "d3",
+          "h7"
+        ],
+        "mated": "h7"
+      },
+      {
+        "scene": 45,
+        "crop": [
+          "a5",
+          "d8"
+        ],
+        "mated": "c8"
+      }
+    ],
+    "mascot": {
+      "mood": "excited",
+      "scale": 1.3
+    },
+    "badge": false,
+    "lastMove": [],
+    "tileSize": 330
   }
 }

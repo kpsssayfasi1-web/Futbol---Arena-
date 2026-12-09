@@ -112,8 +112,15 @@ function coverSpec(script, timeline) {
   if (!step) throw new Error(`Kapak: ${c.scene}. sahne yok`);
   const last = step.moves[step.moves.length - 1];
   const glyphBg = { '!!': '#1baca6', '!': '#5c8bb0', '★': '#81b64c', '!?': '#7aa6d6', '?!': '#f0b630', '?': '#ff9a3c', '??': '#fa412d' };
+  // tiles of a "grid" cover: each tile shows the position at the end of its scene
+  const tiles = (c.tiles || []).map((tile) => {
+    const st = timeline.steps[(tile.scene || 1) - 1];
+    if (!st) throw new Error(`Kapak karosu: ${tile.scene}. sahne yok`);
+    return { ...tile, fen: tile.fen || st.fenEnd };
+  });
   return {
     ...c,
+    tiles,
     fen: c.fen || step.fenEnd,
     lastMove: c.lastMove ?? (last ? [last.from, last.to] : []),
     lastColor: last && last.glyph ? glyphBg[last.glyph] : undefined,
@@ -121,7 +128,7 @@ function coverSpec(script, timeline) {
   };
 }
 
-async function renderCover(browser, timeline, spec) {
+async function renderCover(browser, timeline, spec, suffix = '') {
   const page = await openRenderer(browser, timeline);
   const data = await page.evaluate(([c, meta]) => {
     window.CS.renderCover(c, meta);
@@ -129,10 +136,10 @@ async function renderCover(browser, timeline, spec) {
   }, [spec, timeline.meta]);
   await page.close();
   fs.mkdirSync(path.join(ROOT, 'output'), { recursive: true });
-  const file = path.join(ROOT, 'output', `${timeline.id}_kapak.jpg`);
+  const file = path.join(ROOT, 'output', `${timeline.id}_kapak${suffix}.jpg`);
   if (timeline.meta.layout === 'landscape') {
     // YouTube thumbnails: 1280x720, under 2 MB.
-    const raw = path.join(ROOT, 'build', timeline.id, 'kapak_full.jpg');
+    const raw = path.join(ROOT, 'build', timeline.id, `kapak${suffix}_full.jpg`);
     fs.writeFileSync(raw, Buffer.from(data, 'base64'));
     await run('ffmpeg', ['-v', 'error', '-y', '-i', raw, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', file]);
   } else {
@@ -197,6 +204,9 @@ async function main() {
   try {
     const cover = coverSpec(script, timeline);
     if (cover && !args['no-cover'] && !args.range) await renderCover(browser, timeline, cover);
+    // second thumbnail for YouTube's "Test & compare": output/<id>_kapak_b.jpg
+    const coverB = script.coverB && coverSpec({ ...script, cover: script.coverB }, timeline);
+    if (coverB && !args['no-cover'] && !args.range) await renderCover(browser, timeline, coverB, '_b');
     if (args.cover) return;
     if (args.stills) {
       const times = String(args.stills).split(',').map(Number);
