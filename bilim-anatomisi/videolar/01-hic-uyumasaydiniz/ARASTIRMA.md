@@ -31,7 +31,7 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 
 | # | Bilgi | Sev. | Kaynak |
 |---|---|---|---|
-| 5 | **17–19 saat** uyanık kalmak, testlerin çoğunda **binde 0,5 promil** alkolün yarattığı performans düşüşüne denk geliyor; daha uzun uyanıklıkta **binde 1 promil** seviyesine ulaşıyor. | A | Williamson & Feyer (2000), *Occup Environ Med* · Dawson & Reid (1997), *Nature* |
+| 5 | **17–19 saat** uyanık kalmak, testlerin çoğunda **0,5 promil** alkolün yarattığı performans düşüşüne denk geliyor; daha uzun uyanıklıkta **1 promil** seviyesine ulaşıyor. | A | Williamson & Feyer (2000), *Occup Environ Med* · Dawson & Reid (1997), *Nature* |
 | 6 | 21 çalışmayı (760 katılımcı) inceleyen sistematik derlemeye göre: **24–48 saatte** algı bozulmaları, kaygı, sinirlilik, zaman algısında karışıklık; **48–90 saatte** karmaşık halüsinasyonlar ve düzensiz düşünce; **72 saatten sonra** sanrılar başlıyor. Tablo giderek akut psikoza benziyor. | A | Waters ve ark. (2018), *Frontiers in Psychiatry* 9:303 |
 | 7 | En sık etkilenen duyu **görme** (çalışmaların %90'ı), sonra dokunma (%52) ve işitme (%33). | A | Waters ve ark. (2018) |
 | 8 | Normal uyku belirtilerin çoğunu düzeltti, ama **her vakada değil**. | A | Waters ve ark. (2018) |
@@ -82,6 +82,12 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 |---|---|---|---|
 | 25 | **Beyni olmayan** *Cassiopea* denizanası geceleri uykuya benzer bir duruma geçiyor; gece uykusu engellendiğinde ertesi gün daha az aktif ve tepkisiz oluyor. | B (tek çalışma, güçlü) | Nath ve ark. (2017), *Current Biology* |
 | 26 | **Firkateyn kuşları** okyanus üzerinde haftalarca uçarken, bazen beynin tek yarısıyla, saniyelerce süren kısa uykular uyuyor; uçuşta günde ortalama **42 dakika**, karada ise **12 saatten fazla** uyuyorlar. | B (tek çalışma, beyin kaydıyla) | Rattenborg ve ark. (2016), *Nature Communications* · Max Planck basın bülteni |
+
+### 1.8 Bağlam bilgisi
+
+| # | Bilgi | Sev. | Kaynak |
+|---|---|---|---|
+| 27 | Türkiye'de **hususi (özel) araç sürücüleri** için yasal alkol sınırı **0,50 promil**. (Ticari araç sürücüleri için kurallar farklı; videoda yalnızca özel araç sınırı anılıyor.) | A (mevzuat) | 2918 sayılı Karayolları Trafik Kanunu md. 48 · Karayolları Trafik Yönetmeliği md. 97 |
 
 ---
 
@@ -141,5 +147,6 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 15. Miao A, et al. Brain clearance is reduced during sleep and anesthesia. *Nat Neurosci*. 2024.
 16. Nath RD, et al. The jellyfish Cassiopea exhibits a sleep-like state. *Curr Biol*. 2017;27:2984–2990.
 17. Rattenborg NC, et al. Evidence that birds sleep in mid-flight. *Nat Commun*. 2016;7:12468.
+18. 2918 sayılı Karayolları Trafik Kanunu, md. 48; Karayolları Trafik Yönetmeliği, md. 97 (alkol sınırları).
 
 > Not: Künyelerdeki sayfa numaraları senaryo aşamasında tek tek yeniden kontrol edilecek.
