@@ -1,221 +1,229 @@
 # Video 01 – Hiç Uyumasaydınız Ne Olurdu? · SENARYO
 
-> Adım 3 · Sürüm 1 · Köşeli parantezdeki sayılar `ARASTIRMA.md`'deki bilgi numaralarıdır. **B** ve **C** seviyeli bilgiler rehberdeki dille yazıldı.
+> Adım 3 · **Sürüm 2** · Köşeli parantezdeki sayılar `ARASTIRMA.md`'deki bilgi numaralarıdır. **B** seviyeli bilgiler "kendi anlatımına göre / bir çalışmada" diliyle yazıldı.
 > Ekran öğeleri: **[SAYAÇ]** sol üstte uyanık kalınan saat · **[BÖLÜM KARTI]** bölüm adı · filigran sağ üstte.
-> **Süre:** 1.093 kelime · 7.935 karakter → seslendirme ~8–8,5 dk; bölüm kartları, duraklar ve 20 sn bitiş ekranıyla video **~9 dk**. Başlıklardaki zamanlar tahminidir, ses gelince montajda gerçek sürelere göre güncellenecek.
-> Seslendirmede kullanılacak metin ayrı dosyada: `seslendirme_metni.txt` (rakamlar yazıyla, yabancı isimler okunuşuyla).
+> Seslendirmede kullanılacak metin ayrı dosyada: `seslendirme_metni.txt`.
+
+## Sürüm 1'den farkı (neden yeniden yazıldı)
+
+| Sorun (Sürüm 1) | Çözüm (Sürüm 2) |
+|---|---|
+| Omurgadan kopan bölümler: Ailesel Uykusuzluk hastalığı, beyin temizliği tartışması, denizanası, firkateyn kuşu, soğuk algınlığı | Hepsi çıkarıldı. **Kural:** Randy'nin hikâyesini ya da "hiç uyumasaydınız" sorusunu ilerletmeyen bilgi girmez. (Çıkanlar ileride ayrı video konusu olabilir.) |
+| Randy 4. bölümde kayboluyor, video bir bilgi listesine dönüşüyor | Randy son ana kadar ana karakter. Sayaç onunla birlikte ilerliyor; her bilimsel bilgi onun yaşadığı ânı açıklıyor. |
+| Sıçan deneyi araya giren bir ek bilgi gibiydi | Artık videonun **zirvesi**: "Randy 11. günde durdu. Peki hiç durmasaydı?" Bu tam olarak başlığın sorusu. |
+| Bölüm sonları düz bitiyordu | Her bölüm, izleyiciyi bir sonrakine taşıyan bir soru ya da çelişkiyle bitiyor. |
+| Akademik dil ("araştırmalar gösteriyor…") | Sahneyle anlatım: önce an, sonra bilim. Kısa cümleler, "siz" diye seslenme, tek bir benzetme (çevirmen) ve finalde ona geri dönüş. |
+| Yeni, güçlü gerçek ayrıntılar yoktu | Doğrulandı ve eklendi: yazı tura [28], 10. günde pinball'da araştırmacıyı yenmesi [29], 11. günde yüzden geri saymayı unutması [30], bilim fuarı birinciliği [31], Guinness'in bu rekorları kaydetmeyi bırakması [32]. |
+
+**Açık döngüler** (kancada söz verilip sonra kapanıyor):
+1. "Deney bittiğinde Randy'ye ne oldu?" → Bölüm 4'te kapanır.
+2. "Hiç durmasaydı ne olurdu?" → Bölüm 5'te kapanır.
+3. "Siz de farkında olmadan uykusuz olabilirsiniz." → Bölüm 6'da kapanır.
 
 ---
 
-## KANCA – Saat sıfır  ·  0:00–0:40  ·  [SAYAÇ: 0 saat]
+## KANCA – Yazı tura  ·  0:00–0:45  ·  [SAYAÇ: 0 saat]
 
 1963 yılının son günleri. Kaliforniya, San Diego. [1]
 
-On yedi yaşında bir lise öğrencisi, okulundaki bilim fuarı için tuhaf bir karar veriyor. [1]
+Üç lise öğrencisi, okullarındaki bilim fuarı için bir deney planlıyor. İçlerinden biri, insan uykusuz kalınca neler olduğunu kendi üzerinde görecek. [1][28]
 
-Uyumayacak. Bir gece değil. İki gece değil. Rekoru kırana kadar.
+Kimin olacağına yazı tura atarak karar veriyorlar. [28]
 
-Adı Randy Gardner. [1]
+Kaybeden: Randy Gardner. [28]
 
-Kısa süre sonra, Stanford Üniversitesi'nden bir uyku araştırmacısı da onu izlemeye başlıyor. [2]
+Kural basit. Uyumak yok. Bir gece değil. İki gece değil. Dünya rekoru kırılana kadar. [1]
 
-Peki siz hiç uyumasaydınız… bedeninizde ve zihninizde neler olurdu?
+Deneyin haberi kısa sürede yayılıyor ve Stanford Üniversitesi'nden genç bir uyku araştırmacısı, olanları yakından izlemek için San Diego'ya geliyor. [2]
 
-Bu videoda saati Randy'yle birlikte işleteceğiz. Ve sonunda ona ne olduğunu göreceğiz.
+Bu videoda saati Randy'yle birlikte işleteceğiz. Saat saat, gün gün.
 
-Ama önce şunu bilin: Belki şu anda siz de, farkında olmadan, çok daha sinsi bir uykusuzluk yaşıyorsunuz.
+Aklının gerçeklikten nasıl koptuğunu göreceğiz. Deney bittiğinde ona ne olduğunu göreceğiz.
+
+Sonra çok daha karanlık bir soruya geçeceğiz: Hiç durmasaydı ne olurdu?
+
+Ve en sonunda, belki de sizi doğrudan ilgilendiren bir gerçeğe: Şu anda, farkında olmadan, siz de uykusuz olabilirsiniz.
 
 Saat sıfır. Başlıyoruz.
 
 ---
 
-## BÖLÜM 1 – Sarhoş bir beyin  ·  0:40–1:55  ·  [SAYAÇ: 19 saat]
+## BÖLÜM 1 – Sarhoş bir beyin  ·  0:45–1:45  ·  [SAYAÇ: 19 saat]
 
-Sabah yedide uyandığınızı düşünün. Gece ikiye geldiğinde, tam on dokuz saattir uyanıksınız.
+Randy'nin ilk gecesi, herkesin bildiği türden bir gece. Biraz esneme, biraz sıkıntı. Hepsi bu.
 
-Kendinizi sadece biraz yorgun hissedersiniz. Ama beyniniz başka bir hikâye anlatıyor.
+Şimdi kendinizi onun yerine koyun. Sabah yedide uyandınız. Gece ikiye geldiğinde, tam on dokuz saattir uyanıksınız.
 
-Avustralya'da yapılan bir araştırmada gönüllüler önce uykusuz bırakıldı, sonra başka bir gün ölçülü miktarda alkol aldı. Her iki durumda da aynı testleri çözdüler. [5]
+Sadece yorgun hissedersiniz. Ama beyniniz, siz fark etmeden, bambaşka bir şeye dönüşmüştür.
 
-Sonuç şaşırtıcıydı. On yedi ile on dokuz saat uyanık kalanların performansı, testlerin çoğunda kanında 0,5 promil alkol bulunan birinin seviyesine düştü. [5]
+Avustralya'da bilim insanları bunu ölçtü. Gönüllüleri bir kez uykusuz bıraktılar. Başka bir gün ise onlara ölçülü miktarda alkol verdiler. İki durumda da aynı testleri yaptılar. [5]
 
-Bu oran, Türkiye'de özel araç sürücüleri için yasal sınır. [27]
+Sonuç: On yedi ile on dokuz saatlik uykusuzluk, testlerin çoğunda 0,5 promil alkolle aynı etkiyi yaptı. [5]
 
-Uyanıklık uzadıkça performans, 1 promil alkolün etkisine kadar geriledi. [5]
+Türkiye'de özel araç sürücüleri için yasal alkol sınırı, tam olarak bu. [27]
 
-Yani henüz bir gece bile geçmeden, beyniniz alkollü biri gibi çalışmaya başlıyor.
+Yani henüz tek bir gece bile geçmeden, beyniniz kanında alkol olan birinin beyni gibi çalışıyor. Üstelik bunu size gösterecek bir alkolmetre de yok.
 
-Bu sırada başka şeyler de değişiyor. Araştırmalar, uykusuz kalanlarda ilk bir iki gün içinde sinirliliğin ve kaygının arttığını gösteriyor. [6]
+Uyanıklık uzadıkça tablo daha da kötüleşti: Performans, 1 promil alkolün etkisine kadar düştü. [5]
 
-Randy için bu daha sadece başlangıçtı.
+Ve Randy için bu, daha ilk geceydi.
 
 ---
 
-## BÖLÜM 2 – Gerçeklik kaymaya başlıyor  ·  1:55–3:05  ·  [SAYAÇ: 48 saat]
+## BÖLÜM 2 – Gerçeklik kaymaya başlıyor  ·  1:45–2:55  ·  [SAYAÇ: 48 saat]
 
-Kırk sekizinci saat. İki gün, iki gecedir uyanıksınız.
+Kırk sekizinci saat. İki gün, iki gece.
 
-2018'de bilim insanları, onlarca yıl boyunca yapılmış uykusuzluk deneylerini bir araya getirdi. Yirmi bir çalışma. Yedi yüz altmış gönüllü. [6]
+Bu noktadan sonra yaşananları anlamak için, bilim insanlarının yıllar içinde biriktirdiği kayıtlara bakmamız gerekiyor. 2018'de yayımlanan bir derleme, yirmi bir uykusuzluk çalışmasını ve yedi yüz altmış gönüllüyü bir araya getirdi. [6]
 
-Ortaya çıkan tablo, adım adım ilerleyen bir çözülmeydi.
+Ortaya çıkan tablo çok net: Uykusuzluk uzadıkça zihin, adım adım çözülüyor. [6]
 
-İlk yirmi dört ile kırk sekiz saat içinde algı kaymaya başlıyor. Nesnelerin şekli bozuk görünüyor. Olmayan dokunuşlar hissediliyor. Zaman duygusu bulanıklaşıyor. [6]
+İlk durak, algı. Nesnelerin şekli bozuluyor. Olmayan dokunuşlar hissediliyor. Zaman duygusu bulanıklaşıyor. Sinirlilik ve kaygı artıyor. [6]
 
 En çok etkilenen duyu ise görme. İncelenen çalışmaların yüzde doksanında görsel bozulmalar kaydedilmiş. [7]
 
-Beyninizi, gözünüzden gelen bilgiyi çeviren bir tercüman gibi düşünün. Uykusuz kaldıkça bu tercüman yoruluyor ve eksik cümleleri kendi kafasına göre tamamlamaya başlıyor.
+Randy de değişiyor. Kendi anlatımına göre, üçüncü güne geldiğinde midesi bulanıyor ve bir şeyleri hatırlamakta zorlanmaya başlıyor. [33]
 
-Peki bu tercüman tamamen kontrolü kaybederse ne olur?
+Bunu şöyle düşünün: Beyniniz, gözünüzden gelen bilgiyi sürekli tercüme eden bir çevirmen. Uykusuz kaldıkça bu çevirmen yoruluyor. Ve eksik kalan cümleleri, kendi kafasına göre tamamlamaya başlıyor.
 
----
-
-## BÖLÜM 3 – "Ben Paul Lowe'um"  ·  3:05–4:10  ·  [SAYAÇ: 96 saat]
-
-Dördüncü gün. Randy yaklaşık doksan altı saattir uyanık.
-
-Kendi anlatımına göre bu günlerde hafızasında boşluklar oluşmaya başlıyor. [3]
-
-Yine kendi anlatımına göre, bir noktada kendisinin San Diego Chargers takımının ünlü futbolcusu Paul Lowe olduğuna inanıyor. [3]
-
-Oysa Randy bir futbolcu değil. Bir lise öğrencisi.
-
-Bilim insanları buna sanrı diyor: Gerçek olmadığı hâlde kesin olarak inanılan bir düşünce.
-
-Derlemedeki çalışmalar da aynı yolu gösteriyor. Kırk sekiz ile doksan saat arasında karmaşık halüsinasyonlar ve dağınık düşünce. Yetmiş iki saati geçince de sanrılar. [6]
-
-Uykusuzluk uzadıkça tablo, ani başlayan bir ruhsal krize, yani akut psikoza benzemeye başlıyor. [6]
-
-Ve Randy'nin önünde hâlâ yedi gün var.
+Peki bu çevirmen, kontrolü tamamen kaybederse ne olur?
 
 ---
 
-## BÖLÜM 4 – Final… ve laboratuvardaki sır  ·  4:10–5:30  ·  [SAYAÇ: 264 saat]
+## BÖLÜM 3 – "Ben Paul Lowe'um"  ·  2:55–3:50  ·  [SAYAÇ: 96 saat]
 
-İki yüz altmış dördüncü saat. On bir gün.
+Dördüncü gün. Doksan altı saat.
 
-Randy, kendisinden önceki iki yüz altmış saatlik rekoru geride bırakıyor. [1]
+Randy'nin hafızasında artık boşluklar var. Ve kendi anlatımına göre, bir noktada aklına tuhaf bir düşünce yerleşiyor: O aslında bir lise öğrencisi değil. San Diego Chargers takımının ünlü futbolcusu Paul Lowe. [3]
 
-Son günlerde yüzü neredeyse ifadesiz. O günleri anlatanlara göre, sorulara yavaş ve tekdüze bir sesle cevap veriyor. [3]
+Bu bir şaka değil. Bir süre buna gerçekten inanıyor. [3]
 
-Sonra nihayet uyuyor. Yaklaşık on dört saat. [4]
+Bilim insanları buna sanrı diyor: Gerçek olmadığı hâlde, kesin olarak inanılan bir düşünce.
 
-Ve uyandığında, kendi deyişiyle, normal bir insandan daha sersem değil. [4]
+Çevirmen artık sadece eksik cümleleri tamamlamıyor. Kendi hikâyesini yazıyor.
 
-Rekor kırılmış, Randy toparlanmış. Hikâye mutlu sonla bitiyor gibi.
+Derleme de aynı yolu gösteriyor. Kırk sekiz ile doksan saat arasında karmaşık halüsinasyonlar ve dağınık düşünce. Yetmiş iki saati geçtikten sonra, sanrılar. Uykusuzluk uzadıkça bu tablo, ani başlayan bir ruhsal krize, yani akut psikoza benzemeye başlıyor. [6]
 
-Ama bilim insanlarının aklında hâlâ bir soru vardı: Hiç uyumamak, sonunda öldürür mü?
-
-1980'lerde Chicago Üniversitesi'nde bir araştırma ekibi bu soruyu sıçanlarla test etti. Hayvanlar, uykuya daldıkları anda onları uyandıran özel bir düzenekte tutuldu. [10]
-
-Sonuç ürkütücüydü. Tamamen uykusuz bırakılan sıçanların hepsi, on bir ile otuz iki gün arasında öldü ya da ölüm yaklaştığında deney sonlandırıldı. [10]
-
-Daha da tuhafı, yapılan incelemelerde belirgin bir ölüm nedeni bulunamadı. [11]
-
-Sıçanlar her zamankinden fazla yiyordu ama kilo kaybediyordu. Bedenleri olağanüstü enerji yakıyordu. Son evrelerde vücut ısıları düşüyordu. [12]
-
-Araştırmacılar bir ipucu yakaladı: Uyku, bedenin ısı ve enerji dengesini korumak için gerekli olabilir. [12]
+Ve Randy'nin önünde, hâlâ yedi gün var.
 
 ---
 
-## BÖLÜM 5 – İnsan uykusuzluktan ölür mü?  ·  5:30–6:30
+## BÖLÜM 4 – Bilim insanını yenen genç  ·  3:50–5:15  ·  [SAYAÇ: 240 → 264 saat]
 
-Peki insanlar?
+Onuncu gün. İki yüz kırk saat.
 
-İnternette sık sık "uykusuzluktan ölen insanlar" hikâyeleri dolaşır. Bunların arkasında genellikle çok nadir bir hastalık vardır: Ölümcül Ailesel Uykusuzluk. [13]
+Bu noktada Randy'nin tamamen çökmüş olmasını beklersiniz. Ama işler tuhaflaşıyor.
 
-Bu, kalıtsal bir hastalık. Tek bir gendeki değişiklik, prion denen hatalı katlanmış proteinlerin beyinde birikmesine yol açıyor. İlk hasar gören bölge, beynin derinlerindeki talamus. [13]
+Stanford'lu araştırmacı, Randy'yi uyanık tutmak için onunla basketbol ve pinball oynuyor. Ve araştırmacının kendi anlatımına göre, onuncu gün pinball'da kazanan Randy oluyor. [29]
 
-Hastalar giderek uyuyamaz hâle geliyor. Hastalık bugün tedavi edilemiyor ve ortalama süresi yaklaşık on sekiz ay. [14]
+Ertesi gün ise başka bir şey oluyor. O günlerin kayıtlarına göre, Randy'den yüzden başlayarak geriye doğru yedişer yedişer saymasını istiyorlar. Doksan üç. Seksen altı. Yetmiş dokuz… [30]
 
-Ama burada çok önemli bir ayrım var. Bu hastalar yalnızca uykusuzluktan değil, beyni tahrip eden prion hastalığından hayatını kaybediyor. Yani bu hastalık, "insan uyumazsa ölür" sorusunun kesin cevabı değil. [15]
+Altmış beşte duruyor. Neden durduğunu sorduklarında cevabı şu: Ne yaptığını unutmuş. [30]
 
-Sağlıklı insanları uzun süre uykusuz bırakan deneyler ise artık etik bulunmadığı için yapılmıyor. [9]
+Aynı beyin bir gün bir oyunu kazanıyor, ertesi gün basit bir saymanın ortasında kayboluyor. Nasıl?
 
-Ama asıl ilginç olan şu: Sizin için en büyük tehlike, zaten hiç uyumamak değil.
+Uykusuzluğun en tutarlı şekilde vurduğu yetilerden biri, uzun süre tetikte kalabilmek. Yani sürekli dikkat. [34]
+
+Muhtemelen bu yüzden, hızlı ve heyecanlı bir oyun beyni kısa süreliğine toparlayabiliyor. Ama sessiz ve tekdüze bir görevde, beyin tutunacak bir şey bulamıyor.
+
+Son günlerde Randy'nin yüzü neredeyse ifadesiz. Sorulara yavaş ve tekdüze bir sesle cevap veriyor. [3]
+
+Ve sonra… iki yüz altmış dördüncü saat. On bir gün. Rekor kırılıyor. [1]
+
+Randy nihayet uyuyor. Yaklaşık on dört saat. [4]
+
+Uyandığında, kendi deyişiyle, normal bir insandan daha sersem değil. [4] Üç arkadaş, o yıl bilim fuarında birinci oluyor. [31]
+
+Hikâye mutlu sonla bitiyor gibi.
+
+Ama bu hikâyenin asıl karanlık sorusu burada başlıyor: Randy on birinci günde durdu. Peki hiç durmasaydı?
 
 ---
 
-## BÖLÜM 6 – Asıl tehlike: Saat hiç durmuyor  ·  6:30–7:55  ·  [SAYAÇ sıfırlanır → "Gecede 6 saat · Gün 1 … Gün 14"]
+## BÖLÜM 5 – Hiç durmasaydı?  ·  5:15–6:35
 
-Sayacı sıfırlayalım. Bu kez kimse rekor kırmaya çalışmıyor.
+Bu soruyu bir insan üzerinde test etmek mümkün değil. Sağlıklı insanları günlerce uykusuz bırakan deneyler bugün etik bulunmuyor. [9]
 
-Sadece her gece altı saat uyuyorsunuz. Birçoğumuz için sıradan bir gece.
+Guinness Rekorlar Kitabı bile, sağlığa zararlı olduğu gerekçesiyle uykusuzluk rekorlarını kaydetmeyi bıraktı. [32]
 
-2003'te Pennsylvania Üniversitesi'nde yapılan bir deneyde gönüllüler, iki hafta boyunca gecede altı saat uyudu. [16]
+Ama 1980'lerde Chicago Üniversitesi'nde bir araştırma ekibi, bu soruyu sıçanlar üzerinde sordu. [10]
 
-İki haftanın sonunda dikkat testlerindeki performansları, iki gece hiç uyumamış birininkine kadar düştü. [16]
+Sıçanlar, uykuya daldıkları anda onları uyandıran özel bir düzenekte tutuldu. Uyku yok. Hiç. [10]
+
+Önce tuhaf şeyler olmaya başladı. Sıçanlar her zamankinden çok daha fazla yiyordu, ama kilo kaybediyordu. Bedenleri olağanüstü bir hızla enerji yakıyordu. Son evrelerde vücut ısıları düşmeye başladı. [12]
+
+Ve sonunda, tamamen uykusuz bırakılan sıçanların hepsi on bir ile otuz iki gün arasında öldü ya da ölüm yaklaşınca deney durduruldu. [10]
+
+Daha da ürkütücüsü: Yapılan incelemelerde, ölümü açıklayan belirgin bir neden bulunamadı. [11]
+
+Araştırmacıların elindeki en güçlü ipucu şuydu: Uyku, bedenin ısısını ve enerjisini dengede tutmak için hayati olabilir. [12]
+
+Elbette sıçanlar insan değil. Bu deney bize, bir insanın kaç günde öleceğini söylemiyor. Ama şunu açıkça gösteriyor: Uyku, vazgeçilebilecek bir alışkanlık değil.
+
+Yine de size bir şey söyleyeyim: Sizin için asıl tehlike, hiç uyumamak değil.
+
+---
+
+## BÖLÜM 6 – Saat hiç durmuyor  ·  6:35–7:55  ·  [SAYAÇ sıfırlanır → "Gecede 6 saat · Gün 1 → Gün 14"]
+
+Sayacı sıfırlayalım. Bu kez rekor yok, deney yok, laboratuvar yok.
+
+Sadece siz varsınız. Ve her gece altı saat uyuyorsunuz. Çoğumuz için gayet sıradan bir gece.
+
+2003'te Pennsylvania Üniversitesi'nde gönüllüler tam olarak bunu yaptı: İki hafta boyunca, her gece altı saat uyudular. [16]
+
+Gün geçtikçe dikkat testlerindeki performansları adım adım düştü. On dördüncü günün sonunda, iki gece hiç uyumamış birinin seviyesine inmişti. [16]
 
 Ama asıl çarpıcı olan bu değildi.
 
-Gönüllüler kendilerini sadece biraz daha uykulu hissettiklerini söylüyordu. Performansları çökerken, bunun farkında bile değillerdi. [17]
+Nasıl hissettikleri sorulduğunda, gönüllüler sadece biraz uykulu olduklarını söyledi. Performansları çökerken, bunun farkında bile değillerdi. [17]
 
-İşte kronik uykusuzluğu sinsi yapan bu. Borç büyüdükçe, onu hissetme yeteneğiniz de azalıyor.
+Randy'nin uykusuzluğunu herkes görebiliyordu. Sizinkini ise siz bile görmeyebilirsiniz.
 
-Ve eksik uyku sadece beyni etkilemiyor.
+İşte kronik uykusuzluğu sinsi yapan şey bu: Borç büyüdükçe, onu hissetme yeteneğiniz de azalıyor.
 
-Bir çalışmada yalnızca iki gece dört saat uyuyan genç erkeklerde, tokluk hissi veren leptin hormonu yüzde on sekiz azaldı. Açlık hormonu ghrelin ise yüzde yirmi sekiz arttı. En çok da şekerli ve nişastalı yiyecek istediler. [18]
+Belki şunu da fark etmişsinizdir: Kötü geçen bir gecenin ertesi günü, insanın canı daha çok tatlı çeker. Bu tesadüf olmayabilir.
 
-Başka bir araştırmada gönüllüler soğuk algınlığı virüsüne maruz bırakıldı. Gecede beş saatten az uyuyanların hastalanma ihtimali, daha uzun uyuyanlara göre yaklaşık dört buçuk kat yüksekti. [19]
+Bir çalışmada, yalnızca iki gece dört saat uyuyan genç erkeklerde tokluk hormonu leptin yüzde on sekiz düştü. Açlık hormonu ghrelin ise yüzde yirmi sekiz arttı. En çok da şekerli ve nişastalı yiyecekler istediler. [18]
 
-Peki uyku bu kadar önemliyse… tam olarak ne işe yarıyor?
-
----
-
-## BÖLÜM 7 – Peki uyku neden var?  ·  7:55–9:10
-
-Uyuduğunuzda beyniniz kapanmıyor. Aksine, çok önemli bir işe girişiyor.
-
-Gün içinde öğrendikleriniz, uyku sırasında yeniden işleniyor ve hafızaya yerleşiyor. Derin uyku ve REM uykusu bu süreçte birbirini tamamlıyor. [21]
-
-Uykuyu, günün kayıtlarını kalıcı arşive taşıyan bir gece vardiyası gibi düşünebilirsiniz.
-
-Peki uyku, beyni temizliyor mu?
-
-2013'te farelerde yapılan bir çalışma, uykuda beyin hücreleri arasındaki boşluğun yüzde altmış genişlediğini ve atıkların daha hızlı temizlendiğini bildirdi. [22]
-
-Ama 2024'te, yine farelerde yapılan başka bir çalışma tam tersini buldu: Uykuda temizlik yavaşlıyordu. [23]
-
-Bilim insanları bu konuda hâlâ tartışıyor. Biz de kesin olmayan bir bilgiyi size kesinmiş gibi anlatmayacağız. [22–23]
-
-Ama kesin olan bir şey var: Doğa, uykudan hiç vazgeçmedi.
-
-Beyni bile olmayan Cassiopea denizanası, geceleri uykuya benzer bir duruma geçiyor. Bir çalışmada gece dinlenmesi engellendiğinde, ertesi gün daha az hareket etti. [25]
-
-Okyanus üzerinde günlerce uçan firkateyn kuşları ise havada, bazen beynin yalnızca bir yarısıyla, birkaç saniyelik uykular uyuyor. Uçuşta günde ortalama kırk iki dakika. Karada ise on iki saatten fazla. [26]
-
-Beyni olmayan bir canlıdan, günlerce uçan bir kuşa kadar… yaşam, uykudan vazgeçmenin bir yolunu bulamamış görünüyor.
+Peki uyku bu kadar önemliyse, uyurken beynimizde tam olarak ne oluyor?
 
 ---
 
-## FİNAL  ·  9:10–10:00
+## FİNAL – Gece vardiyası  ·  7:55–9:00
 
-Randy Gardner on bir gün dayanabildi.
+Cevabın bir parçası, Randy'nin ilk kaybettiği şeyde saklı: hafıza.
 
-Ama belki de asıl soru, kaç gün dayanabileceğimiz değil.
+Uyuduğunuzda beyniniz kapanmıyor. Gün içinde öğrendiklerinizi yeniden işliyor ve kalıcı hafızaya yerleştiriyor. Derin uyku ve REM uykusu bu işte birbirini tamamlıyor. [21]
+
+Uykuyu, günün kayıtlarını arşive taşıyan bir gece vardiyası gibi düşünebilirsiniz. O vardiya gelmezse, kayıtlar masada birikir.
+
+Hatırlayın, beyni yorulan bir çevirmene benzetmiştik. Uyku, o çevirmenin kendini toparladığı zaman.
+
+Randy Gardner on bir gün dayanabildi. Ama belki de asıl soru, kaç gün dayanabileceğimiz değil.
 
 Asıl soru şu: Kaç gecedir, fark etmeden, eksik uyuyorsunuz?
 
-Uyku uzmanlarının ortak görüşü net: Yetişkinler düzenli olarak gecede en az yedi saat uyumalı. [20]
+Uyku uzmanlarının ortak görüşü net: Yetişkinler düzenli olarak, gecede en az yedi saat uyumalı. [20]
 
-Bu gece yatağa girdiğinizde şunu hatırlayın: Uyku bir lüks değil. Bedeninizin ve zihninizin vazgeçilmez ihtiyacı.
+Randy'nin sayacı iki yüz altmış dördüncü saatte durdu. Sizinki ise her eksik gecede, sessizce ilerliyor olabilir.
 
-Bilim Anatomisi'nde insanı, doğayı ve evreni kanıtlarıyla anlatmaya devam edeceğiz.
+Bu gece ışığı kapattığınızda şunu hatırlayın: Uyku, günden çalınan bir zaman değil. Beyninizin yarına hazırlandığı zaman.
 
-Bir sonraki videoda görüşmek üzere.
+Bilim Anatomisi'nde insanı, doğayı ve evreni kanıtlarıyla anlatmaya devam edeceğiz. Bir sonraki videoda görüşmek üzere.
 
 ---
 
 ## Ekran üstü yazılar (montajda eklenecek)
 
-| Zaman | Yazı |
+| Bölüm | Yazı |
 |---|---|
-| 0:00 | SAYAÇ: 0 saat |
-| 0:40 | Bölüm kartı: **1 · Sarhoş bir beyin** · SAYAÇ: 19 saat |
-| 1:55 | Bölüm kartı: **2 · Gerçeklik kaymaya başlıyor** · SAYAÇ: 48 saat |
-| 3:05 | Bölüm kartı: **3 · "Ben Paul Lowe'um"** · SAYAÇ: 96 saat |
-| 4:10 | Bölüm kartı: **4 · Final… ve laboratuvardaki sır** · SAYAÇ: 264 saat |
-| 5:30 | Bölüm kartı: **5 · İnsan uykusuzluktan ölür mü?** |
-| 6:30 | Bölüm kartı: **6 · Saat hiç durmuyor** · SAYAÇ: "Gecede 6 saat · Gün 1 → Gün 14" |
-| 7:55 | Bölüm kartı: **7 · Peki uyku neden var?** |
-| 9:10 | Bölüm kartı: **Final** |
+| Kanca | SAYAÇ: 0 saat |
+| 1 | Bölüm kartı: **Sarhoş bir beyin** · SAYAÇ: 19 saat |
+| 2 | Bölüm kartı: **Gerçeklik kaymaya başlıyor** · SAYAÇ: 48 saat |
+| 3 | Bölüm kartı: **"Ben Paul Lowe'um"** · SAYAÇ: 96 saat |
+| 4 | Bölüm kartı: **Bilim insanını yenen genç** · SAYAÇ: 240 saat → rekor anında 264 saat |
+| 5 | Bölüm kartı: **Hiç durmasaydı?** · SAYAÇ kaybolur |
+| 6 | Bölüm kartı: **Saat hiç durmuyor** · SAYAÇ: "Gecede 6 saat · Gün 1 → Gün 14" |
+| Final | Bölüm kartı: **Gece vardiyası** · son cümlede SAYAÇ "264" → izleyicinin sayacı "?" |
 | Kaynak anılan cümlelerde | Küçük künye etiketi, ör. *Waters ve ark., 2018 · Frontiers in Psychiatry* |

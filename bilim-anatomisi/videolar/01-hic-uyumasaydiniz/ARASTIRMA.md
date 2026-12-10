@@ -89,6 +89,22 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 |---|---|---|---|
 | 27 | Türkiye'de **hususi (özel) araç sürücüleri** için yasal alkol sınırı **0,50 promil**. (Ticari araç sürücüleri için kurallar farklı; videoda yalnızca özel araç sınırı anılıyor.) | A (mevzuat) | 2918 sayılı Karayolları Trafik Kanunu md. 48 · Karayolları Trafik Yönetmeliği md. 97 |
 
+### 1.9 Senaryo Sürüm 2 için eklenen bilgiler (Randy'nin hikâyesi ve dikkat)
+
+| # | Bilgi | Sev. | Kaynak |
+|---|---|---|---|
+| 28 | Deney üç lise arkadaşının bilim fuarı projesiydi; kimin uykusuz kalacağına **yazı tura** ile karar verdiler ve kaybeden Randy denek oldu, diğer ikisi onu izleyip uyanık tuttu. | B (kendi anlatımları) | NPR (2024), "Lessons from sleeplessness: The 60th anniversary of Randy Gardner's world record" |
+| 29 | Stanford'lu araştırmacı (Dement) haberi duyup San Diego'ya geldi; Randy'yi uyanık tutmak için onunla basketbol ve pinball oynadı. Dement'in anlatımına göre **10. gün pinball'da Randy kazandı**. | B (Dement'in anlatımı) | NPR (2024) · GPB (2024) · Wikipedia "Randy Gardner sleep deprivation experiment" |
+| 30 | 11. gün kendisinden **100'den geriye 7'şer saymasını** istediler; **65'te durdu**, nedenini sorduklarında ne yaptığını unuttuğunu söyledi. | B (dönemin kayıtları; birincil metin görülmedi) | Wikipedia "Randy Gardner sleep deprivation experiment" (dönemin raporlarına atıfla) — ⚠️ birincil kaynak (Ross 1965 / Gulevich 1966) ayrıca kontrol edilecek |
+| 31 | Proje o yıl **San Diego bilim fuarında birinci** oldu. | A | NPR (2024) |
+| 32 | **Guinness Rekorlar Kitabı**, sağlığa zararlı olduğu gerekçesiyle uykusuzluk rekorlarını kaydetmeyi bıraktı (kaynaklara göre 1990'ların ortası; yıl videoda söylenmiyor). | A | NPR (2024) · Guinness World Records (2023), "What's the limit to how long a human can stay awake?" |
+| 33 | Gardner'ın kendi anlatımına göre **3. günde mide bulantısı** ve hatırlamada güçlük başladı. | B (kendi anlatımı) | NPR (2024) |
+| 34 | Uykusuzluğun en tutarlı ve güçlü etkilediği bilişsel süreçlerden biri **sürekli (tetikte) dikkat**; dikkatte kısa kopmalar (yanıt verememe) artıyor. | A (derlemeler) | Lim & Dinges (2008), *Ann N Y Acad Sci* 1129:305–322 · Lim & Dinges (2010), *Psychol Bull* 136(3):375–389 |
+
+> Pinball/sayma çelişkisinin açıklaması ("heyecanlı oyun beyni kısa süre toparlayabilir") senaryoda **"muhtemelen"** diye, anlatıcının yorumu olarak veriliyor.
+>
+> **Sürüm 2'de kullanılmayan bilgiler:** 8, 13–15 (Ailesel Uykusuzluk), 19 (soğuk algınlığı), 22–24 (beyin temizliği), 25–26 (denizanası, firkateyn kuşu). Omurgadan saptıkları için çıkarıldılar; ileride ayrı video konusu olabilirler.
+
 ---
 
 ## 2. Kullanılmayacak / dikkat edilecek bilgiler
@@ -148,5 +164,9 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 16. Nath RD, et al. The jellyfish Cassiopea exhibits a sleep-like state. *Curr Biol*. 2017;27:2984–2990.
 17. Rattenborg NC, et al. Evidence that birds sleep in mid-flight. *Nat Commun*. 2016;7:12468.
 18. 2918 sayılı Karayolları Trafik Kanunu, md. 48; Karayolları Trafik Yönetmeliği, md. 97 (alkol sınırları).
+19. Lim J, Dinges DF. Sleep deprivation and vigilant attention. *Ann N Y Acad Sci*. 2008;1129:305–322.
+20. Lim J, Dinges DF. A meta-analysis of the impact of short-term sleep deprivation on cognitive variables. *Psychol Bull*. 2010;136(3):375–389.
+21. NPR. Lessons from sleeplessness: The 60th anniversary of Randy Gardner's world record. 28 Ocak 2024.
+22. Guinness World Records. What's the limit to how long a human can stay awake? And why we don't monitor the record. 2023.
 
 > Not: Künyelerdeki sayfa numaraları senaryo aşamasında tek tek yeniden kontrol edilecek.

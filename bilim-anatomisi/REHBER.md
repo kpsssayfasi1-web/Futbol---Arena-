@@ -108,6 +108,15 @@ Yasak alanlar: referans kanalın konusu (insan türlerinin evrimi) ve tarzı; ko
 - Başlığın vaadi videoda mutlaka karşılanır; boş vaat (clickbait) yok.
 - Uzunluk: dakikada ~130–140 kelime → 10 dakika ≈ 1.300–1.400 kelime. (İlk videodan sonra Han'ın gerçek hızıyla güncellenecek.)
 
+**Omurga ve izlenme (Video 01'den çıkan ders):**
+- **Tek omurga:** Video bir ana karakter/olay ve başlıktaki tek soru üzerine kurulur. Her bilgi ya o hikâyeyi ilerletir ya da o soruyu cevaplar. İlerletmeyen bilgi, ne kadar ilginç olursa olsun **çıkarılır** ve "ileride video konusu" listesine yazılır.
+- **Karakter sonuna kadar kalır:** Ana karakter ortada kaybolmaz; bilimsel bilgi onun yaşadığı ânı açıklamak için gelir ("önce an, sonra bilim").
+- **Açık döngüler:** Kancada 2–3 soru açılır, her biri videonun farklı bir noktasında kapanır. Hepsi senaryonun başında tabloyla yazılır.
+- **Bölüm sonu = köprü:** Her bölüm bir soru, çelişki ya da "ama…" ile biter; düz bir bilgiyle bitmez.
+- **Gerçek ayrıntı kurgudan güçlüdür:** Sahne kurmak için kaynakta geçen somut anlar aranır (Video 01'de yazı tura, pinball, geri sayma). Kaynakta olmayan duygu ya da ayrıntı uydurulmaz.
+- **Tek benzetme, geri dönüş:** Videoya bir ana benzetme seçilir ve finalde ona geri dönülür; her paragrafa yeni benzetme eklenmez.
+- **Senaryo kontrol sorusu:** "Bu paragrafı çıkarsam izleyici bir şey kaybeder mi, yoksa sadece video kısalır mı?" Sadece kısalıyorsa paragraf çıkar.
+
 ---
 
 ## 5. Görsel kuralları

@@ -1,190 +1,186 @@
 BİLİM ANATOMİSİ · VİDEO 01 · HİÇ UYUMASAYDINIZ NE OLURDU?
-SESLENDİRME METNİ (ElevenLabs · Han)
+SESLENDİRME METNİ · Sürüm 2 (ElevenLabs · Han)
 
 NASIL KULLANILIR
 - Her "=== ... ===" bloğunu ayrı ayrı üretin, dosyayı başlıktaki adla kaydedin (ör. 00_kanca.mp3).
 - Bu satırlar ve "===" başlıkları OKUNMAYACAK; yalnızca aradaki metni yapıştırın.
-- Rakamlar yazıyla, yabancı isimler okunuşuyla yazıldı (Rendi Gardnır, Pol Lou, Şikago...). Ekrandaki altyazıda doğru yazımları kullanacağım.
+- Rakamlar yazıyla, yabancı isimler okunuşuyla yazıldı (Rendi Gardnır, Pol Lou, Şikago, pinbol, Ginis...). Altyazıda doğru yazımları kullanacağım.
+- "Doksan üç. Seksen altı. Yetmiş dokuz..." kısmı yavaş, aralıklı okunmalı; gerekirse yalnızca 04 bloğunu yeniden üretin.
 - Ayar önerisi: Stability ~%45-50 · Similarity ~%75 · Style %0-10 · Speed 0.95-1.0.
-- Bir cümle yanlış vurgulanırsa sadece o bloğu yeniden üretmeniz yeterli.
-- Bitince ses/ klasörüne koyup bana gönderin: 00_kanca.mp3 ... 08_final.mp3
+- Bitince hepsini bana gönderin: 00_kanca.mp3 ... 07_final_gece_vardiyasi.mp3
 
 === 00_kanca ===
 
 Bin dokuz yüz altmış üç yılının son günleri. Kaliforniya, San Diyego.
 
-On yedi yaşında bir lise öğrencisi, okulundaki bilim fuarı için tuhaf bir karar veriyor.
+Üç lise öğrencisi, okullarındaki bilim fuarı için bir deney planlıyor. İçlerinden biri, insan uykusuz kalınca neler olduğunu kendi üzerinde görecek.
 
-Uyumayacak. Bir gece değil. İki gece değil. Rekoru kırana kadar.
+Kimin olacağına yazı tura atarak karar veriyorlar.
 
-Adı Rendi Gardnır.
+Kaybeden: Rendi Gardnır.
 
-Kısa süre sonra, Stenford Üniversitesi'nden bir uyku araştırmacısı da onu izlemeye başlıyor.
+Kural basit. Uyumak yok. Bir gece değil. İki gece değil. Dünya rekoru kırılana kadar.
 
-Peki siz hiç uyumasaydınız... bedeninizde ve zihninizde neler olurdu?
+Deneyin haberi kısa sürede yayılıyor ve Stenford Üniversitesi'nden genç bir uyku araştırmacısı, olanları yakından izlemek için San Diyego'ya geliyor.
 
-Bu videoda saati Rendi'yle birlikte işleteceğiz. Ve sonunda ona ne olduğunu göreceğiz.
+Bu videoda saati Rendi'yle birlikte işleteceğiz. Saat saat, gün gün.
 
-Ama önce şunu bilin: Belki şu anda siz de, farkında olmadan, çok daha sinsi bir uykusuzluk yaşıyorsunuz.
+Aklının gerçeklikten nasıl koptuğunu göreceğiz. Deney bittiğinde ona ne olduğunu göreceğiz.
+
+Sonra çok daha karanlık bir soruya geçeceğiz: Hiç durmasaydı ne olurdu?
+
+Ve en sonunda, belki de sizi doğrudan ilgilendiren bir gerçeğe: Şu anda, farkında olmadan, siz de uykusuz olabilirsiniz.
 
 Saat sıfır. Başlıyoruz.
 
 === 01_sarhos_bir_beyin ===
 
-Sabah yedide uyandığınızı düşünün. Gece ikiye geldiğinde, tam on dokuz saattir uyanıksınız.
+Rendi'nin ilk gecesi, herkesin bildiği türden bir gece. Biraz esneme, biraz sıkıntı. Hepsi bu.
 
-Kendinizi sadece biraz yorgun hissedersiniz. Ama beyniniz başka bir hikâye anlatıyor.
+Şimdi kendinizi onun yerine koyun. Sabah yedide uyandınız. Gece ikiye geldiğinde, tam on dokuz saattir uyanıksınız.
 
-Avustralya'da yapılan bir araştırmada gönüllüler önce uykusuz bırakıldı, sonra başka bir gün ölçülü miktarda alkol aldı. Her iki durumda da aynı testleri çözdüler.
+Sadece yorgun hissedersiniz. Ama beyniniz, siz fark etmeden, bambaşka bir şeye dönüşmüştür.
 
-Sonuç şaşırtıcıydı. On yedi ile on dokuz saat uyanık kalanların performansı, testlerin çoğunda kanında sıfır virgül beş promil alkol bulunan birinin seviyesine düştü.
+Avustralya'da bilim insanları bunu ölçtü. Gönüllüleri bir kez uykusuz bıraktılar. Başka bir gün ise onlara ölçülü miktarda alkol verdiler. İki durumda da aynı testleri yaptılar.
 
-Bu oran, Türkiye'de özel araç sürücüleri için yasal sınır.
+Sonuç: On yedi ile on dokuz saatlik uykusuzluk, testlerin çoğunda sıfır virgül beş promil alkolle aynı etkiyi yaptı.
 
-Uyanıklık uzadıkça performans, bir promil alkolün etkisine kadar geriledi.
+Türkiye'de özel araç sürücüleri için yasal alkol sınırı, tam olarak bu.
 
-Yani henüz bir gece bile geçmeden, beyniniz alkollü biri gibi çalışmaya başlıyor.
+Yani henüz tek bir gece bile geçmeden, beyniniz kanında alkol olan birinin beyni gibi çalışıyor. Üstelik bunu size gösterecek bir alkolmetre de yok.
 
-Bu sırada başka şeyler de değişiyor. Araştırmalar, uykusuz kalanlarda ilk bir iki gün içinde sinirliliğin ve kaygının arttığını gösteriyor.
+Uyanıklık uzadıkça tablo daha da kötüleşti: Performans, bir promil alkolün etkisine kadar düştü.
 
-Rendi için bu daha sadece başlangıçtı.
+Ve Rendi için bu, daha ilk geceydi.
 
 === 02_gerceklik_kayiyor ===
 
-Kırk sekizinci saat. İki gün, iki gecedir uyanıksınız.
+Kırk sekizinci saat. İki gün, iki gece.
 
-İki bin on sekizde bilim insanları, onlarca yıl boyunca yapılmış uykusuzluk deneylerini bir araya getirdi. Yirmi bir çalışma. Yedi yüz altmış gönüllü.
+Bu noktadan sonra yaşananları anlamak için, bilim insanlarının yıllar içinde biriktirdiği kayıtlara bakmamız gerekiyor. İki bin on sekizde yayımlanan bir derleme, yirmi bir uykusuzluk çalışmasını ve yedi yüz altmış gönüllüyü bir araya getirdi.
 
-Ortaya çıkan tablo, adım adım ilerleyen bir çözülmeydi.
+Ortaya çıkan tablo çok net: Uykusuzluk uzadıkça zihin, adım adım çözülüyor.
 
-İlk yirmi dört ile kırk sekiz saat içinde algı kaymaya başlıyor. Nesnelerin şekli bozuk görünüyor. Olmayan dokunuşlar hissediliyor. Zaman duygusu bulanıklaşıyor.
+İlk durak, algı. Nesnelerin şekli bozuluyor. Olmayan dokunuşlar hissediliyor. Zaman duygusu bulanıklaşıyor. Sinirlilik ve kaygı artıyor.
 
 En çok etkilenen duyu ise görme. İncelenen çalışmaların yüzde doksanında görsel bozulmalar kaydedilmiş.
 
-Beyninizi, gözünüzden gelen bilgiyi çeviren bir tercüman gibi düşünün. Uykusuz kaldıkça bu tercüman yoruluyor ve eksik cümleleri kendi kafasına göre tamamlamaya başlıyor.
+Rendi de değişiyor. Kendi anlatımına göre, üçüncü güne geldiğinde midesi bulanıyor ve bir şeyleri hatırlamakta zorlanmaya başlıyor.
 
-Peki bu tercüman tamamen kontrolü kaybederse ne olur?
+Bunu şöyle düşünün: Beyniniz, gözünüzden gelen bilgiyi sürekli tercüme eden bir çevirmen. Uykusuz kaldıkça bu çevirmen yoruluyor. Ve eksik kalan cümleleri, kendi kafasına göre tamamlamaya başlıyor.
+
+Peki bu çevirmen, kontrolü tamamen kaybederse ne olur?
 
 === 03_ben_paul_lowe ===
 
-Dördüncü gün. Rendi yaklaşık doksan altı saattir uyanık.
+Dördüncü gün. Doksan altı saat.
 
-Kendi anlatımına göre bu günlerde hafızasında boşluklar oluşmaya başlıyor.
+Rendi'nin hafızasında artık boşluklar var. Ve kendi anlatımına göre, bir noktada aklına tuhaf bir düşünce yerleşiyor: O aslında bir lise öğrencisi değil. San Diyego Çarcırs takımının ünlü futbolcusu Pol Lou.
 
-Yine kendi anlatımına göre, bir noktada kendisinin San Diyego Çarcırs takımının ünlü futbolcusu Pol Lou olduğuna inanıyor.
+Bu bir şaka değil. Bir süre buna gerçekten inanıyor.
 
-Oysa Rendi bir futbolcu değil. Bir lise öğrencisi.
+Bilim insanları buna sanrı diyor: Gerçek olmadığı hâlde, kesin olarak inanılan bir düşünce.
 
-Bilim insanları buna sanrı diyor: Gerçek olmadığı hâlde kesin olarak inanılan bir düşünce.
+Çevirmen artık sadece eksik cümleleri tamamlamıyor. Kendi hikâyesini yazıyor.
 
-Derlemedeki çalışmalar da aynı yolu gösteriyor. Kırk sekiz ile doksan saat arasında karmaşık halüsinasyonlar ve dağınık düşünce. Yetmiş iki saati geçince de sanrılar.
+Derleme de aynı yolu gösteriyor. Kırk sekiz ile doksan saat arasında karmaşık halüsinasyonlar ve dağınık düşünce. Yetmiş iki saati geçtikten sonra, sanrılar. Uykusuzluk uzadıkça bu tablo, ani başlayan bir ruhsal krize, yani akut psikoza benzemeye başlıyor.
 
-Uykusuzluk uzadıkça tablo, ani başlayan bir ruhsal krize, yani akut psikoza benzemeye başlıyor.
+Ve Rendi'nin önünde, hâlâ yedi gün var.
 
-Ve Rendi'nin önünde hâlâ yedi gün var.
+=== 04_bilim_insanini_yenen_genc ===
 
-=== 04_final_ve_laboratuvar ===
+Onuncu gün. İki yüz kırk saat.
 
-İki yüz altmış dördüncü saat. On bir gün.
+Bu noktada Rendi'nin tamamen çökmüş olmasını beklersiniz. Ama işler tuhaflaşıyor.
 
-Rendi, kendisinden önceki iki yüz altmış saatlik rekoru geride bırakıyor.
+Stenford'lu araştırmacı, Rendi'yi uyanık tutmak için onunla basketbol ve pinbol oynuyor. Ve araştırmacının kendi anlatımına göre, onuncu gün pinbolda kazanan Rendi oluyor.
 
-Son günlerde yüzü neredeyse ifadesiz. O günleri anlatanlara göre, sorulara yavaş ve tekdüze bir sesle cevap veriyor.
+Ertesi gün ise başka bir şey oluyor. O günlerin kayıtlarına göre, Rendi'den yüzden başlayarak geriye doğru yedişer yedişer saymasını istiyorlar. Doksan üç. Seksen altı. Yetmiş dokuz...
 
-Sonra nihayet uyuyor. Yaklaşık on dört saat.
+Altmış beşte duruyor. Neden durduğunu sorduklarında cevabı şu: Ne yaptığını unutmuş.
 
-Ve uyandığında, kendi deyişiyle, normal bir insandan daha sersem değil.
+Aynı beyin bir gün bir oyunu kazanıyor, ertesi gün basit bir saymanın ortasında kayboluyor. Nasıl?
 
-Rekor kırılmış, Rendi toparlanmış. Hikâye mutlu sonla bitiyor gibi.
+Uykusuzluğun en tutarlı şekilde vurduğu yetilerden biri, uzun süre tetikte kalabilmek. Yani sürekli dikkat.
 
-Ama bilim insanlarının aklında hâlâ bir soru vardı: Hiç uyumamak, sonunda öldürür mü?
+Muhtemelen bu yüzden, hızlı ve heyecanlı bir oyun beyni kısa süreliğine toparlayabiliyor. Ama sessiz ve tekdüze bir görevde, beyin tutunacak bir şey bulamıyor.
 
-Bin dokuz yüz seksenlerde Şikago Üniversitesi'nde bir araştırma ekibi bu soruyu sıçanlarla test etti. Hayvanlar, uykuya daldıkları anda onları uyandıran özel bir düzenekte tutuldu.
+Son günlerde Rendi'nin yüzü neredeyse ifadesiz. Sorulara yavaş ve tekdüze bir sesle cevap veriyor.
 
-Sonuç ürkütücüydü. Tamamen uykusuz bırakılan sıçanların hepsi, on bir ile otuz iki gün arasında öldü ya da ölüm yaklaştığında deney sonlandırıldı.
+Ve sonra... iki yüz altmış dördüncü saat. On bir gün. Rekor kırılıyor.
 
-Daha da tuhafı, yapılan incelemelerde belirgin bir ölüm nedeni bulunamadı.
+Rendi nihayet uyuyor. Yaklaşık on dört saat.
 
-Sıçanlar her zamankinden fazla yiyordu ama kilo kaybediyordu. Bedenleri olağanüstü enerji yakıyordu. Son evrelerde vücut ısıları düşüyordu.
+Uyandığında, kendi deyişiyle, normal bir insandan daha sersem değil. Üç arkadaş, o yıl bilim fuarında birinci oluyor.
 
-Araştırmacılar bir ipucu yakaladı: Uyku, bedenin ısı ve enerji dengesini korumak için gerekli olabilir.
+Hikâye mutlu sonla bitiyor gibi.
 
-=== 05_insan_olur_mu ===
+Ama bu hikâyenin asıl karanlık sorusu burada başlıyor: Rendi on birinci günde durdu. Peki hiç durmasaydı?
 
-Peki insanlar?
+=== 05_hic_durmasaydi ===
 
-İnternette sık sık "uykusuzluktan ölen insanlar" hikâyeleri dolaşır. Bunların arkasında genellikle çok nadir bir hastalık vardır: Ölümcül Ailesel Uykusuzluk.
+Bu soruyu bir insan üzerinde test etmek mümkün değil. Sağlıklı insanları günlerce uykusuz bırakan deneyler bugün etik bulunmuyor.
 
-Bu, kalıtsal bir hastalık. Tek bir gendeki değişiklik, priyon denen hatalı katlanmış proteinlerin beyinde birikmesine yol açıyor. İlk hasar gören bölge, beynin derinlerindeki talamus.
+Ginis Rekorlar Kitabı bile, sağlığa zararlı olduğu gerekçesiyle uykusuzluk rekorlarını kaydetmeyi bıraktı.
 
-Hastalar giderek uyuyamaz hâle geliyor. Hastalık bugün tedavi edilemiyor ve ortalama süresi yaklaşık on sekiz ay.
+Ama bin dokuz yüz seksenlerde Şikago Üniversitesi'nde bir araştırma ekibi, bu soruyu sıçanlar üzerinde sordu.
 
-Ama burada çok önemli bir ayrım var. Bu hastalar yalnızca uykusuzluktan değil, beyni tahrip eden priyon hastalığından hayatını kaybediyor. Yani bu hastalık, "insan uyumazsa ölür" sorusunun kesin cevabı değil.
+Sıçanlar, uykuya daldıkları anda onları uyandıran özel bir düzenekte tutuldu. Uyku yok. Hiç.
 
-Sağlıklı insanları uzun süre uykusuz bırakan deneyler ise artık etik bulunmadığı için yapılmıyor.
+Önce tuhaf şeyler olmaya başladı. Sıçanlar her zamankinden çok daha fazla yiyordu, ama kilo kaybediyordu. Bedenleri olağanüstü bir hızla enerji yakıyordu. Son evrelerde vücut ısıları düşmeye başladı.
 
-Ama asıl ilginç olan şu: Sizin için en büyük tehlike, zaten hiç uyumamak değil.
+Ve sonunda, tamamen uykusuz bırakılan sıçanların hepsi on bir ile otuz iki gün arasında öldü ya da ölüm yaklaşınca deney durduruldu.
+
+Daha da ürkütücüsü: Yapılan incelemelerde, ölümü açıklayan belirgin bir neden bulunamadı.
+
+Araştırmacıların elindeki en güçlü ipucu şuydu: Uyku, bedenin ısısını ve enerjisini dengede tutmak için hayati olabilir.
+
+Elbette sıçanlar insan değil. Bu deney bize, bir insanın kaç günde öleceğini söylemiyor. Ama şunu açıkça gösteriyor: Uyku, vazgeçilebilecek bir alışkanlık değil.
+
+Yine de size bir şey söyleyeyim: Sizin için asıl tehlike, hiç uyumamak değil.
 
 === 06_saat_hic_durmuyor ===
 
-Sayacı sıfırlayalım. Bu kez kimse rekor kırmaya çalışmıyor.
+Sayacı sıfırlayalım. Bu kez rekor yok, deney yok, laboratuvar yok.
 
-Sadece her gece altı saat uyuyorsunuz. Birçoğumuz için sıradan bir gece.
+Sadece siz varsınız. Ve her gece altı saat uyuyorsunuz. Çoğumuz için gayet sıradan bir gece.
 
-İki bin üçte Pensilvanya Üniversitesi'nde yapılan bir deneyde gönüllüler, iki hafta boyunca gecede altı saat uyudu.
+İki bin üçte Pensilvanya Üniversitesi'nde gönüllüler tam olarak bunu yaptı: İki hafta boyunca, her gece altı saat uyudular.
 
-İki haftanın sonunda dikkat testlerindeki performansları, iki gece hiç uyumamış birininkine kadar düştü.
+Gün geçtikçe dikkat testlerindeki performansları adım adım düştü. On dördüncü günün sonunda, iki gece hiç uyumamış birinin seviyesine inmişti.
 
 Ama asıl çarpıcı olan bu değildi.
 
-Gönüllüler kendilerini sadece biraz daha uykulu hissettiklerini söylüyordu. Performansları çökerken, bunun farkında bile değillerdi.
+Nasıl hissettikleri sorulduğunda, gönüllüler sadece biraz uykulu olduklarını söyledi. Performansları çökerken, bunun farkında bile değillerdi.
 
-İşte kronik uykusuzluğu sinsi yapan bu. Borç büyüdükçe, onu hissetme yeteneğiniz de azalıyor.
+Rendi'nin uykusuzluğunu herkes görebiliyordu. Sizinkini ise siz bile görmeyebilirsiniz.
 
-Ve eksik uyku sadece beyni etkilemiyor.
+İşte kronik uykusuzluğu sinsi yapan şey bu: Borç büyüdükçe, onu hissetme yeteneğiniz de azalıyor.
 
-Bir çalışmada yalnızca iki gece dört saat uyuyan genç erkeklerde, tokluk hissi veren leptin hormonu yüzde on sekiz azaldı. Açlık hormonu grelin ise yüzde yirmi sekiz arttı. En çok da şekerli ve nişastalı yiyecek istediler.
+Belki şunu da fark etmişsinizdir: Kötü geçen bir gecenin ertesi günü, insanın canı daha çok tatlı çeker. Bu tesadüf olmayabilir.
 
-Başka bir araştırmada gönüllüler soğuk algınlığı virüsüne maruz bırakıldı. Gecede beş saatten az uyuyanların hastalanma ihtimali, daha uzun uyuyanlara göre yaklaşık dört buçuk kat yüksekti.
+Bir çalışmada, yalnızca iki gece dört saat uyuyan genç erkeklerde tokluk hormonu leptin yüzde on sekiz düştü. Açlık hormonu grelin ise yüzde yirmi sekiz arttı. En çok da şekerli ve nişastalı yiyecekler istediler.
 
-Peki uyku bu kadar önemliyse... tam olarak ne işe yarıyor?
+Peki uyku bu kadar önemliyse, uyurken beynimizde tam olarak ne oluyor?
 
-=== 07_uyku_neden_var ===
+=== 07_final_gece_vardiyasi ===
 
-Uyuduğunuzda beyniniz kapanmıyor. Aksine, çok önemli bir işe girişiyor.
+Cevabın bir parçası, Rendi'nin ilk kaybettiği şeyde saklı: hafıza.
 
-Gün içinde öğrendikleriniz, uyku sırasında yeniden işleniyor ve hafızaya yerleşiyor. Derin uyku ve rem uykusu bu süreçte birbirini tamamlıyor.
+Uyuduğunuzda beyniniz kapanmıyor. Gün içinde öğrendiklerinizi yeniden işliyor ve kalıcı hafızaya yerleştiriyor. Derin uyku ve rem uykusu bu işte birbirini tamamlıyor.
 
-Uykuyu, günün kayıtlarını kalıcı arşive taşıyan bir gece vardiyası gibi düşünebilirsiniz.
+Uykuyu, günün kayıtlarını arşive taşıyan bir gece vardiyası gibi düşünebilirsiniz. O vardiya gelmezse, kayıtlar masada birikir.
 
-Peki uyku, beyni temizliyor mu?
+Hatırlayın, beyni yorulan bir çevirmene benzetmiştik. Uyku, o çevirmenin kendini toparladığı zaman.
 
-İki bin on üçte farelerde yapılan bir çalışma, uykuda beyin hücreleri arasındaki boşluğun yüzde altmış genişlediğini ve atıkların daha hızlı temizlendiğini bildirdi.
-
-Ama iki bin yirmi dörtte, yine farelerde yapılan başka bir çalışma tam tersini buldu: Uykuda temizlik yavaşlıyordu.
-
-Bilim insanları bu konuda hâlâ tartışıyor. Biz de kesin olmayan bir bilgiyi size kesinmiş gibi anlatmayacağız.
-
-Ama kesin olan bir şey var: Doğa, uykudan hiç vazgeçmedi.
-
-Beyni bile olmayan Kasiyopea denizanası, geceleri uykuya benzer bir duruma geçiyor. Bir çalışmada gece dinlenmesi engellendiğinde, ertesi gün daha az hareket etti.
-
-Okyanus üzerinde günlerce uçan firkateyn kuşları ise havada, bazen beynin yalnızca bir yarısıyla, birkaç saniyelik uykular uyuyor. Uçuşta günde ortalama kırk iki dakika. Karada ise on iki saatten fazla.
-
-Beyni olmayan bir canlıdan, günlerce uçan bir kuşa kadar... yaşam, uykudan vazgeçmenin bir yolunu bulamamış görünüyor.
-
-=== 08_final ===
-
-Rendi Gardnır on bir gün dayanabildi.
-
-Ama belki de asıl soru, kaç gün dayanabileceğimiz değil.
+Rendi Gardnır on bir gün dayanabildi. Ama belki de asıl soru, kaç gün dayanabileceğimiz değil.
 
 Asıl soru şu: Kaç gecedir, fark etmeden, eksik uyuyorsunuz?
 
-Uyku uzmanlarının ortak görüşü net: Yetişkinler düzenli olarak gecede en az yedi saat uyumalı.
+Uyku uzmanlarının ortak görüşü net: Yetişkinler düzenli olarak, gecede en az yedi saat uyumalı.
 
-Bu gece yatağa girdiğinizde şunu hatırlayın: Uyku bir lüks değil. Bedeninizin ve zihninizin vazgeçilmez ihtiyacı.
+Rendi'nin sayacı iki yüz altmış dördüncü saatte durdu. Sizinki ise her eksik gecede, sessizce ilerliyor olabilir.
 
-Bilim Anatomisi'nde insanı, doğayı ve evreni kanıtlarıyla anlatmaya devam edeceğiz.
+Bu gece ışığı kapattığınızda şunu hatırlayın: Uyku, günden çalınan bir zaman değil. Beyninizin yarına hazırlandığı zaman.
 
-Bir sonraki videoda görüşmek üzere.
+Bilim Anatomisi'nde insanı, doğayı ve evreni kanıtlarıyla anlatmaya devam edeceğiz. Bir sonraki videoda görüşmek üzere.
