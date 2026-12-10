@@ -6,8 +6,8 @@
 ## Nasıl kullanılır
 
 1. ChatGPT'de **bu video için yeni bir sohbet** açın.
-2. **İlk mesaj:** aşağıdaki "İLK MESAJ" bloğunun tamamını yapıştırın (stil + karakterler + S001).
-3. Sonraki her sahnede yalnızca o sahnenin kod bloğunu yapıştırın (hepsi "Next image…" satırıyla başlıyor).
+2. **S001** bloğu ilk mesajdır: stil + karakterler + ilk sahne bir arada, tamamını yapıştırın.
+3. S002'den itibaren her sahnede yalnızca o sahnenin kod bloğunu kopyalayıp yapıştırın.
 4. Görseli **sahne numarasıyla** kaydedin: `S001.png`, `S002.png`… → `gorseller/` klasörü.
 5. İlk iyi Randy ve ilk iyi Çevirmen görselini ayrıca saklayın. Stil ya da karakter kayarsa yeni sohbet açın, stil bloğunu yapıştırın, bu iki görseli yükleyin ve `Match the style and characters of these images exactly.` yazın.
 6. Görselde yazı, rakam veya logo çıkarsa: `Remove all text, letters and numbers from the image.` Diğer düzeltme satırları `STIL_KARTI.md` 4. bölümde.
@@ -15,7 +15,10 @@
 
 **Karakterler hakkında:** Randy Gardner ve araştırmacı gerçek kişiler. Rehber kuralı gereği birebir portre değil, dönemine uygun **temsili** karakterler çiziliyor. Paul Lowe sahnesinde de logo, numara ya da gerçek kişiye benzerlik olmayacak.
 
-## İLK MESAJ (S001 ile birlikte)
+## Kanca
+
+### S001
+🎙️ *1963 yılının son günleri. Kaliforniya, San Diego.*
 
 ```
 STYLE: Hand-drawn editorial ink illustration with bold, clean line art. Every shape is outlined with a thick, smooth, confident dark navy ink contour (#0B1726) of consistent weight: crisp and clean, never sketchy, wobbly or scratchy, with slightly tapered line ends like a quality brush pen. Inner details use thinner but equally clean ink lines. Color: flat fills enriched with soft hand-painted shadows, gentle highlights and a subtle watercolor-like texture inside the shapes, fine paper grain overall. Limited palette: deep navy (#0E2236), cream (#F2E8D5), cerulean blue (#19A3E8) and one warm amber accent (#E0913A). Highly readable shapes, mature and intelligent documentary mood, not cartoonish, not childish. Scientifically and anatomically accurate. DETAIL LEVEL: Medium detail. The main subject is fully detailed and sharp; the background is simplified into fewer, larger shapes with lighter, thinner linework, softer colors and less texture. No small clutter objects. One clear focal point, readable at a glance. Wide landscape 16:9 composition, main subject centered with generous margin on all sides, the bottom fifth kept simple and empty. No text, no labels, no letters, no numbers, no borders, no watermark.
@@ -29,16 +32,9 @@ CHARACTERS (keep identical in every image where they appear; these are represent
 
 SCENE: Wide establishing view of a quiet early-1960s San Diego suburban street at dusk: low ranch-style houses, a few palm trees, two rounded early-1960s American cars parked at the curb, warm amber light in the windows, calm deep-navy evening sky.
 ```
-
-## Kanca
-
-### S001 · ✅ üretildi
-🎙️ *1963 yılının son günleri. Kaliforniya, San Diego.*
-
-→ İlk mesajda gönderildi.
 🔍 **Kontrol:** Arabalar ve evler 1960'ların başına uygun mu?
 
-### S002 · ✅ üretildi
+### S002
 🎙️ *Üç lise öğrencisi, bilim fuarı için bir deney planlıyor.*
 
 ```
@@ -46,7 +42,7 @@ Next image. Keep exactly the same style, line weight, palette, shading and mediu
 SCENE: RANDY and the two FRIENDS sit around a 1960s kitchen table at night under a hanging lamp, leaning in over notebooks and a simple stopwatch, planning a school science project; an empty science-fair poster board leans against the wall. RANDY = same character as defined (1963 teen, striped cream shirt, navy trousers). FRIENDS = same two boys as defined.
 ```
 
-### S003 · ★ opsiyonel · ✅ üretildi
+### S003 · ★ opsiyonel
 🎙️ *İçlerinden biri… kendi üzerinde görecek.*
 
 ```
@@ -54,7 +50,7 @@ Next image. Keep exactly the same style, line weight, palette, shading and mediu
 SCENE: Close-up of three teenage hands over an open notebook filled with abstract hand-drawn doodles and line sketches (no writing), a pencil and a stopwatch beside it, warm lamp light.
 ```
 
-### S004 · ✅ üretildi
+### S004
 🎙️ *Yazı tura atarak karar veriyorlar.*
 
 ```
