@@ -98,19 +98,27 @@ Kanıt seviyeleri: **A** = kesin/çok kaynaklı · **B** = tek çalışma veya a
 
 ---
 
-## 3. Önerilen akış (senaryodan önce onay için)
+## 3. Önerilen akış – Sürüm 2 (senaryodan önce onay için)
 
-| Zaman | Bölüm | İçerik | Bilgiler |
-|---|---|---|---|
-| 0:00–0:35 | **Kanca** | 1964, San Diego: 17 yaşında bir genç uyumamaya karar veriyor… → "Peki siz hiç uyumasaydınız, bedeninizde ve zihninizde neler olurdu?" | 1–2 |
-| 0:35–2:00 | **İlk 24 saat** | Sarhoş gibi bir beyin: 17–19 saatte alkol etkisi; sinirlilik, algı kaymaları | 5–6 |
-| 2:00–3:40 | **48–72 saat: gerçeklik çözülüyor** | Halüsinasyonlar, sanrılar; Gardner'ın "Paul Lowe" anı; 11. gün; sonrası | 3–4, 6–9 |
-| 3:40–5:00 | **Laboratuvardaki sır** | Sıçan deneyleri: 11–32 gün, ölüm nedeni bulunamadı, ısı dengesi | 10–12 |
-| 5:00–6:10 | **Peki insanlar?** | Ölümcül Ailesel Uykusuzluk ve doğru yorumu | 13–15 |
-| 6:10–7:40 | **Asıl tehlike: fark etmeden uykusuz kalmak** | Gecede 6 saat = 2 gece uykusuzluk; açlık hormonları; bağışıklık | 16–19 |
-| 7:40–8:50 | **Uyurken beyniniz ne yapıyor?** | Hafıza pekiştirme; beyin temizliği tartışması (dürüstçe) | 21–23 |
-| 8:50–9:30 | **Doğada uykusuzluk yok** | Beyinsiz denizanası bile uyuyor; firkateyn kuşları uçarken uyuyor | 25–26 |
-| 9:30–10:00 | **Final** | "Uyku bir lüks değil…" + en az 7 saat önerisi + kapanış | 20 |
+**Hikâye omurgası:** Video, Randy Gardner'ın uykusuz geçen saatleri boyunca ilerleyen bir **geri sayım** gibi kurulur. Ekranın sol üstünde montajda eklenecek bir **"uyanık kalınan süre" sayacı** döner (0 → 19 → 48 → 96 → 264 saat). Her durakta, o saatte bedende ve zihinde ne olduğunu bilim anlatır. Sayaç 264'e ulaştıktan sonra hikâye ters köşe yapar: asıl tehlike 11 gün değil, **fark etmeden biriken uykusuzluk**.
+
+**İki açık döngü (izleyiciyi sona kadar tutar):**
+1. "Peki 11 günün sonunda Randy'ye ne oldu?" → Bölüm 4'te cevaplanır.
+2. "Ve belki şu anda sizin de yaşadığınız, çok daha sinsi bir uykusuzluk türü var." → Bölüm 6'da cevaplanır.
+
+| Zaman | Sayaç | Bölüm | İçerik | Bilgiler |
+|---|---|---|---|---|
+| 0:00–0:40 | 0 sa | **Kanca – "Saat sıfır"** | 1963'ün son günleri, San Diego. 17 yaşında bir lise öğrencisi, bir bilim fuarı için uyumamaya karar veriyor. Yanında Stanford'dan bir uyku bilimci… Soru: "Hiç uyumasaydınız ne olurdu?" + iki açık döngü. | 1–2 |
+| 0:40–1:55 | 19 sa | **1. Sarhoş bir beyin** | Henüz bir gece bile geçmeden beyin, alkollü birinin performansına iniyor. Dikkat, tepki süresi, sinirlilik. | 5–6 |
+| 1:55–3:05 | 48 sa | **2. Gerçeklik kaymaya başlıyor** | İkinci gün: algı bozulmaları, gerçek olmayan şekiller, zaman duygusunun kayması. En çok etkilenen duyu görme. | 6–7 |
+| 3:05–4:10 | 96 sa | **3. "Ben Paul Lowe'um"** | Dördüncü gün: Randy kendini ünlü bir futbolcu sanıyor. Bilimin "sanrı" dediği eşik, 72. saatten sonra. | 3, 6 |
+| 4:10–5:30 | 264 sa | **4. Final… ve laboratuvardaki sır** | 11. gün rekor; 14 saatlik uyku ve şaşırtıcı toparlanma (**1. döngü kapanır**). "Ama sıçanlar bu kadar şanslı değildi": 11–32 gün, ölüm nedeni bulunamadı. | 4, 8, 10–12 |
+| 5:30–6:30 | – | **5. İnsan uykusuzluktan ölür mü?** | Ölümcül Ailesel Uykusuzluk: gerçek, korkutucu ama yanlış anlaşılan hastalık. Efsaneyi doğru bilgiyle çözme anı. | 13–15 |
+| 6:30–7:55 | sayaç sıfırlanır, "gecede 6 saat" | **6. Asıl tehlike: saat hiç durmuyor** | **2. döngü kapanır:** 14 gün gecede 6 saat = 2 gece hiç uyumamak; üstelik fark etmiyorsunuz. Açlık hormonları ve bağışıklık. | 16–19 |
+| 7:55–9:10 | – | **7. Peki uyku neden var?** | Hafızayı yerleştiren beyin; "beyin uykuda temizleniyor mu?" sorusunda bilim insanları neden ikiye ayrıldı (dürüstçe). Beyni bile olmayan denizanası uyuyor, firkateyn kuşu uçarken uyuyor: evrim uykudan hiç vazgeçmedi. | 21–23, 25–26 |
+| 9:10–10:00 | – | **Final** | "Randy 11 gün dayanabildi. Ama asıl soru kaç gün dayanabileceğiniz değil; kaç gecedir eksik uyuduğunuz." + yetişkinler için en az 7 saat + kapanış. | 20 |
+
+**Montaj notları:** Sayaç sol üstte (filigran sağ üstte). Her bölüm başında bölüm adı kısa bir başlık kartı olarak görünür ve YouTube bölümleriyle aynı adı taşır.
 
 ---
 
