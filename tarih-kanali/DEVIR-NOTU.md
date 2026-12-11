@@ -44,7 +44,7 @@ Ayrıntılı şema: `uretim-hatti.html`. Özet:
 
 ## Durum (2026-12-11)
 - Üretim hattı şeması çizildi (140 sahne planı kullanıcı tarafından onaylandı).
-- Derinkuyu metni yazıldı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). ~1.020 kelime, ~7.350 karakter, tahmini 7,9-9,6 dk anlatım. Kullanıcı onayı bekleniyor.
+- Derinkuyu metni yazıldı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800. Kullanıcı onayı bekleniyor.
 - Renk paleti ve stil cümlesi önerildi: `ortak/stil.md`. Kullanıcı onayı bekleniyor.
 - Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
 - Açık işler: metin ve stil onayı, sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.

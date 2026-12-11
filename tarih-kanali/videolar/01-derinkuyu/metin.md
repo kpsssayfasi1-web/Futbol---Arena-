@@ -1,120 +1,142 @@
 # Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?
 
-Açılış: yıl sayacı 2026 → 1963, imza sesiyle.
+Açılış: yıl sayacı 2026 → 800, imza sesiyle.
 
 Seslendirmeye sadece düz metin girer. `Etiketler` satırları ekrana yazılır, okunmaz.
 
-## Kanca: Duvarın arkasındaki oda
+## Kanca: Seksen beş metre aşağıda
 
-Bin dokuz yüz altmış üç yılı. Nevşehir'in Derinkuyu ilçesinde bir adam evini onarıyor. Bodrum katındaki bir duvarı yıkıyor. Ve duvarın arkasında, orada olmaması gereken bir oda buluyor.
+Seksen beş metre aşağıdasın.
 
-Odanın içinden bir tünel açılıyor. Tünel aşağı iniyor. Aşağıda başka bir oda, başka tüneller, daha da derine inen basamaklar.
+Başının üstünde, yirmi katlı bir apartmandan daha yüksek bir kaya kütlesi var. Güneş yok. Sadece titreyen bir kandilin ışığı.
 
-Adamın bulduğu şey bir mahzen değildi. Yerin altına kat kat inen, yaklaşık seksen beş metre derinliğe ulaşan koca bir şehirdi. Hayvanları ve erzakıyla birlikte yirmi bin kişiyi saklayabildiği tahmin edilen bir şehir.
+Ve etrafında, karanlıkta nefesini tutan yüzlerce, belki binlerce insan.
 
-Şimdi bir düşün. Senin evinin altından böyle bir şehir çıksa, aklına gelen ilk soru ne olurdu?
+Yukarıda, köyünün sokaklarında yabancı askerler dolaşıyor. Evlere giriyorlar. Ama kimseyi bulamıyorlar.
 
-Bunu kim kazdı?
+Çünkü bütün köy, onların ayaklarının altında kayboldu.
 
-Ve daha ürkütücü olanı: İnsanlar güneşi, tarlalarını, gökyüzünü bırakıp neden kendilerini taşın içine gömdü?
+Bu bir efsane değil. Bu yer gerçekten var.
 
-Etiketler: 1963 · DERİNKUYU, NEVŞEHİR | 85 METRE | ~20.000 KİŞİ | KİM? | NEDEN?
+Bin dokuz yüz altmış üç. Nevşehir'in Derinkuyu ilçesi. Bir adam evini onarırken bodrumdaki bir duvarı yıkıyor. Duvarın arkasında, orada olmaması gereken bir oda. Ve odanın dibinde, karanlığa inen basamaklar.
 
-## Bölüm 1: Yumuşak taş
+Adamın bulduğu şey, yirmi bin kişiyi saklayabildiği tahmin edilen dev bir yeraltı şehriydi.
 
-Cevabın ilk parçası taşın kendisinde.
+Peki bunu kim kazdı? İnsanlar neden güneşi bırakıp kendilerini taşın içine gömdü?
 
-Milyonlarca yıl önce Kapadokya'nın çevresindeki yanardağlar, en başta Erciyes ve Hasandağı, bölgenin üzerine defalarca kül yağdırdı. Bu kül katman katman birikti, sıkıştı ve tüf denen bir kayaya dönüştü.
+Cevaplar şaşırtıcı. Bu şehrin asıl sırrı derinliği değil, kapıları. Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.
 
-Tüfün bir özelliği var: Yumuşaktır. Demir bir kazmayla kolayca oyulabilir. Granitte bir oda açmak yıllar sürebilir; tüfte çok daha kısa sürede açılır.
+Etiketler: −85 METRE | ~800 · KAPADOKYA | 1963 · DERİNKUYU, NEVŞEHİR | ~20.000 KİŞİ | KİM? · NEDEN?
 
-Kapadokya'nın peribacalarını, kayaya oyulmuş kiliselerini, güvercinliklerini mümkün kılan da bu taş. Bölgede yaşayan Rumların Derinkuyu'ya verdiği eski ad bile bu taştan geliyor olabilir: Malakopia. Muhtemelen "yumuşak" anlamına gelen bir Yunanca kelimeden.
+## Bölüm 1: Gökten yağan taş
 
-Derinkuyu bu bölgede tek de değil. Kayseri ile Nevşehir arasında, en az iki katlı iki yüzü aşkın yeraltı yerleşimi olduğu söylenir. Derinkuyu, bugüne kadar kazılmış olanların en büyüğü.
+Her şey milyonlarca yıl önce, gökten yağan külle başladı.
 
-Ama burada bir sorun var. Yumuşak taş, bir şehrin nasıl kazılabildiğini açıklıyor. Neden kazıldığını açıklamıyor.
+Kapadokya'nın ufkunda iki dev yükselir: Erciyes ve Hasandağı. Bugün sessiz duran bu yanardağlar, bölgenin üzerine defalarca kül yağdırdı. Kül katman katman birikti, sıkıştı ve taşa dönüştü. Bu taşın adı tüf.
 
-Bir ev için kayaya birkaç metre girmek yeter. Seksen beş metre aşağı inmek için çok daha güçlü bir sebep gerekir.
+Ve tüfün, bu hikâyeyi mümkün kılan bir özelliği var: Yumuşaktır. Granitte bir oda oymak yıllar sürebilir. Tüfü ise demir bir kazmayla, adım adım oyabilirsin.
+
+Kapadokya'nın peribacaları, kayaya oyulmuş kiliseleri, güvercinlikleri hep bu taşın eseri. Bölgede yaşayan Rumlar Derinkuyu'ya Malakopia diyordu. Adın, "yumuşak" anlamına gelen bir Yunanca kelimeden geldiği düşünülüyor.
+
+Derinkuyu yalnız da değil. Kayseri ile Nevşehir arasında, en az iki katlı iki yüzü aşkın yeraltı yerleşimi olduğu söylenir. Yani bu topraklar, yüzeyin hemen altında koca bir labirent saklıyor.
+
+Ama dur. Burada bir sorun var.
+
+Yumuşak taş, bir şehrin nasıl kazılabildiğini açıklıyor. Neden kazıldığını değil. Seksen beş metre aşağı inmek için insanın çok güçlü bir sebebi olmalı.
+
+Ya bir şeyden kaçıyordu. Ya da bir şey, ona doğru geliyordu.
 
 Etiketler: ERCİYES | HASANDAĞI | TÜF = SIKIŞMIŞ VOLKAN KÜLÜ | MALAKOPİA · "YUMUŞAK" | 200+ YERALTI YERLEŞİMİ | NASIL? ✓ · NEDEN? ?
 
 ## Bölüm 2: İlk kazma darbesi
 
-Derinkuyu'yu kimin başlattığı sorusunun kesin bir cevabı yok. Bunun da ilginç bir nedeni var.
+Peki ilk kazmayı kim vurdu?
 
-Bir binanın yaşını tuğlasından, harcından, temelinden anlarsın. Ama Derinkuyu inşa edilmedi. Oyuldu. Burada eklenmiş hiçbir şey yok, sadece eksiltilmiş taş var. Ve her yeni nesil odaları genişlettikçe, kendinden öncekilerin izlerini de kazıyıp attı.
+İşte bu, Derinkuyu'nun en inatçı sırrı. Ve sebebi çok basit: Bu şehir inşa edilmedi. Oyuldu.
 
-Yine de en çok kabul gören bir aday var: Frigler. Yaklaşık iki bin yedi yüz yıl önce, milattan önce sekizinci ve yedinci yüzyıllarda, Orta Anadolu'da yaşayan bu halkın ilk tünelleri açmış olabileceği düşünülüyor. Bazı araştırmacılar başlangıcı daha da geriye, Hititlere kadar götürüyor.
+Bir binanın yaşını tuğlasından, harcından anlarsın. Ama burada eklenmiş tek bir tuğla bile yok. Ve her yeni nesil odaları genişlettikçe, kendinden öncekilerin izlerini de kazıyıp attı. Yani bu şehir, kendi geçmişini silerek büyüdü.
 
-İlk odalar büyük ihtimalle bir şehir değildi. Yiyeceğin serin kaldığı depolar, kışın soğuğundan korunulan sığınaklardı.
+Yine de bir şüpheli var: Frigler. Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan, Kral Midas efsanesiyle bilinen bu halkın ilk tünelleri açmış olabileceği düşünülüyor. Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.
 
-Bir düşün: Elinde bir kazma ve titreyen bir kandil var. Her gün birkaç sepet taş çıkarıyorsun. Senin ömrün belki bir odaya yetiyor; torunların bir kat daha aşağı iniyor. Derinkuyu da büyük ihtimalle böyle büyüdü: yavaş yavaş, nesilden nesile.
+İlk odalar büyük ihtimalle sadece serin depolar ve kış sığınaklarıydı.
 
-Yeraltında yaşamak, eski Anadolu'da tuhaf bir fikir de değildi. Yaklaşık iki bin dört yüz yıl önce Yunanlı komutan Ksenofon, Anadolu'nun doğusundaki dağlarda gördüğü köyleri anlatır: Evler toprağın altına kazılmış, girişleri bir kuyu ağzı kadar dar. İnsanlar merdivenle iniyor; keçiler, koyunlar, inekler, tavuklar da onlarla birlikte aşağıda yaşıyor.
+Şimdi kendini onların yerine koy. Elinde bir kazma ve titreyen bir kandil var. Her gün birkaç sepet taş çıkarıyorsun. Senin ömrün belki tek bir odaya yetiyor. Torunların bir kat daha aşağı iniyor. Onların torunları, bir kat daha. Derinkuyu büyük ihtimalle böyle büyüdü: yavaş yavaş, nesilden nesile.
 
-Ama bir depo ile seksen beş metrelik bir şehir arasında dağlar kadar fark var. Bu küçük mahzenleri yeraltı şehrine kim çevirdi?
+Üstelik yeraltında yaşamak eski Anadolu'da tuhaf bir fikir değildi. Yaklaşık iki bin dört yüz yıl önce Yunanlı komutan Ksenofon, Anadolu'nun doğusunda toprağın altına kazılmış köyler anlatır: Girişleri bir kuyu ağzı kadar dar, insanlar merdivenle iniyor, hayvanlar da onlarla birlikte aşağıda yaşıyor.
 
-Etiketler: İNŞA DEĞİL, OYMA | NESİLDEN NESİLE | FRİGLER · MÖ 8.–7. YÜZYIL | HİTİTLER? | KSENOFON · ~MÖ 400 | DEPO → ŞEHİR?
+Ama bir mahzen ile seksen beş metrelik bir şehir arasında dağlar kadar fark var. Birileri bu küçük odaları bir yeraltı kalesine çevirdi. Ve bunun için çok iyi bir nedenleri vardı.
+
+Etiketler: İNŞA DEĞİL, OYMA | FRİGLER · MÖ 8.–7. YÜZYIL | KRAL MİDAS | HİTİTLER? | NESİLDEN NESİLE | KSENOFON · ~MÖ 400
 
 ## Bölüm 3: Kaybolmanın sanatı
 
-Cevap, Kapadokya'nın haritadaki yerinde saklı.
+Haritaya bak.
 
-Bu bölge yüzyıllar boyunca büyük imparatorlukların arasında bir geçit oldu. Doğudan batıya, batıdan doğuya giden ordular buradan geçti.
+Kapadokya, Anadolu'nun tam ortasında, doğu ile batı arasındaki yolların kesiştiği yerde. Bu, barış zamanında bir nimet. Savaş zamanında ise bir lanet. Çünkü doğudan batıya, batıdan doğuya giden ordular hep buradan geçti.
 
-Roma döneminde bölgedeki ilk Hristiyan toplulukların, zulümden korunmak için tünelleri genişlettiği düşünülüyor. Ama Derinkuyu asıl son halini Bizans döneminde aldı.
+Roma döneminde ilk Hristiyanların tünelleri genişlettiği düşünülüyor. Ama şehir asıl son halini Bizans döneminde aldı.
 
-Yaklaşık yedi yüz seksen ile bin yüz seksen yılları arasında Bizans ile Arap devletleri arasında savaşlar sürdü. Kapadokya bu savaşların tam sınırındaydı. Akıncılar köyleri basıyor, hasadı ve hayvanları alıp gidiyordu.
+Yaklaşık yedi yüz seksen ile bin yüz seksen yılları arasında Bizans ile Arap devletleri arasında savaşlar sürdü. Tam dört yüz yıl. Ve Kapadokya, bu savaşların tam sınırındaydı.
 
-Köylünün önünde iki yol vardı: Kaçmak ya da savaşmak. Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
+Bir köy düşün. Hasat yeni toplanmış. Ufukta bir toz bulutu beliriyor. Akıncılar geliyor.
 
-Tehlike haberi gelince bütün köy, hayvanlarıyla ve erzakıyla yerin altına iniyordu. Akıncılar geldiğinde boş evler, boş ahırlar, sessiz bir köy buluyordu. İnsanlar ise onların ayaklarının altında, kayanın içinde bekliyordu.
+Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak. Kaçarsan her şeyini kaybedersin. Savaşırsan, muhtemelen canını.
 
-Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca kullanılmaya devam etti. On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de bölge halkının yeraltına sığındığı anlatılır.
+Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
 
-Peki birkaç gün, belki haftalarca yerin altında kalan binlerce insan nasıl nefes aldı, ne içti, ne yedi?
+Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor. Akıncılar geldiğinde boş evler, sessiz bir köy buluyor. İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor.
 
-Etiketler: KAPADOKYA: ORDULARIN YOLU | ARAP–BİZANS SAVAŞLARI · ~780–1180 | KAÇ · SAVAŞ · KAYBOL | TİMUR · 14. YÜZYIL
+Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı. On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de bölge halkının yeraltına sığındığı anlatılır.
+
+Ama bu, akla zor sorular getiriyor. Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı? Ne içti? Ne yedi? Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?
+
+Etiketler: KAPADOKYA: ORDULARIN YOLU | ARAP–BİZANS SAVAŞLARI · ~780–1180 | 400 YIL | KAÇ · SAVAŞ · KAYBOL | TİMUR · 14. YÜZYIL
 
 ## Bölüm 4: Taşın içindeki şehir
 
-Şimdi şehre girelim ve kat kat aşağı inelim.
+Şimdi o basamaklardan inelim. Kat kat, aşağıya.
 
-Üst katlarda ahırlar var. Hayvanların yukarıda tutulduğu düşünülüyor; dar ve dik tünellerden onları aşağı indirmek zordu.
+İlk durak: ahırlar. Hayvanlar muhtemelen üst katlarda kalıyordu; onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.
 
-Hemen yakınında şarap ve yağ işlikleri, erzak depoları, yemekhaneler. Mutfaklarda tandır ocakları var; bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri.
+Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler. Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var. Yani burası sadece bir saklanma yeri değil. Burası, yaşamak için tasarlanmış.
 
-Daha aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor. En alt katlarda ise kayaya oyulmuş bir kilise.
+Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor. Ve en alt katlarda, kayaya oyulmuş bir kilise.
 
-Bütün bu katları birbirine bağlayan şey dikey bacalar. Yüzeyden derinlere inen bu bacalar şehre temiz hava taşıyordu. Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış. İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.
+Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar. Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi. Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış. İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.
 
-Ve şehrin en akıllıca buluşu: sürgü taşları. Bir metreyi aşan çapta, yüzlerce kilo ağırlığında, değirmen taşına benzeyen yuvarlak kapılar. Bu taşlar içeriden yuvarlanıp kapatılıyordu. Tehlike anında her kat ayrı ayrı mühürlenebiliyordu.
+Ve şimdi, başta sana söz verdiğim sır. Şehrin kapıları.
 
-Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu. Bir kısmı, tıpkı o adamın evinde olduğu gibi, evlerin bodrumlarında.
+Değirmen taşına benzeyen, bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar. Bunlara sürgü taşı deniyor. Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu. Ve her kat ayrı ayrı mühürlenebiliyordu. Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.
 
-Koridorların dar ve alçak olmasının da bir sebebi olduğu düşünülüyor. Bir insan ancak eğilerek, tek sıra halinde ilerleyebiliyor. İçeri girmeyi başaran bir düşman, karanlıkta, eğilmiş halde, tek tek ilerlemek zorundaydı.
+Koridorlar da tesadüfen dar ve alçak olmayabilir. İçeri girmeyi başaran bir düşman, karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı. Ve bir sonraki köşede onu kimin beklediğini bilemezdi.
 
-Derinkuyu'nun, sekiz dokuz kilometrelik tünellerle Kaymaklı yeraltı şehrine bağlandığı da anlatılır. Ama bu yol bugün ziyarete açık değil.
+Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu. Bir kısmı, tıpkı bin dokuz yüz altmış üçteki o ev gibi, sıradan evlerin bodrumlarında.
 
 Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?
 
-Etiketler: AHIR | ŞARAP İŞLİĞİ | TANDIR | OKUL? | KİLİSE | HAVALANDIRMA BACASI | ~55 M KUYU | SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO | 600+ GİRİŞ | KAYMAKLI · ~8–9 KM?
+Etiketler: AHIR | ŞARAP İŞLİĞİ | TANDIR | OKUL? | KİLİSE | HAVALANDIRMA BACASI | ~55 M KUYU | SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO | 600+ GİRİŞ
 
 ## Kapanış: Neden unutuldu?
 
-Derinkuyu, yirminci yüzyıla kadar kullanıldı. Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler tehlike anlarında hâlâ bu yeraltı şehirlerine iniyordu. Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca, bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
+İşte en şaşırtıcı kısım.
 
-Sonra bin dokuz yüz yirmi üçte, Türkiye ile Yunanistan arasındaki nüfus mübadelesi geldi. Bölgenin Rum Ortodoks halkı Yunanistan'a gitti. Şehir terk edildi, girişleri evlerin bodrumlarında kaldı ve yaklaşık kırk yıl boyunca unutuldu. Ta ki o duvar yıkılana kadar.
+Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil. Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler, yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu. Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca, bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
 
-Şimdi baştaki sorulara dönelim. Derinkuyu'yu kim kazdı? Tek bir halk değil. Belki Frigler başladı; Romalılar, Bizanslılar, Kapadokya köylüleri nesiller boyunca derinleştirdi. Bu şehir, yüzlerce yıl süren bir ortak eser.
+Sonra bin dokuz yüz yirmi üç geldi. Türkiye ile Yunanistan arasındaki nüfus mübadelesiyle, bölgenin Rum Ortodoks halkı Yunanistan'a gitti. Şehir terk edildi, girişleri evlerin bodrumlarında kaldı ve zamanla unutuldu. Yaklaşık kırk yıl boyunca. Ta ki o duvar yıkılana kadar.
 
-Neden kazdılar? Çünkü bir sığınak sadece kaçmak demek değildir. Tehlike geçene kadar beklemek, sonra yukarı çıkıp hayata kaldığın yerden devam etmek demektir.
+Şimdi en baştaki sorulara dönelim.
 
-Ama bazı sorular hâlâ cevapsız. İlk odayı kim, ne zaman oydu? Şehrin bugün sadece sekiz katı gezilebiliyor; geri kalanında ne var?
+Derinkuyu'yu kim kazdı? Tek bir halk değil. Belki Frigler başladı. Romalılar, Bizanslılar ve Kapadokya köylüleri nesiller boyunca derinleştirdi. Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.
 
-Ve belki en ilginci: İki bin on dört yılında Nevşehir'de, bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu. İlk taramalara göre Derinkuyu'dan bile büyük olabilir.
+Neden kazdılar? Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi. Tehlike geçene kadar beklemek. Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.
 
-Yani Kapadokya'nın altında, hâlâ kimsenin görmediği şehirler olabilir.
+Ama bazı sorular hâlâ cevapsız. İlk odayı kim, ne zaman oydu? Şehrin bugün sadece sekiz katı gezilebiliyor. Peki geri kalan katlarda ne var?
+
+Ve belki en ilginci: İki bin on dört yılında Nevşehir'de, bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu. İlk taramalara göre, Derinkuyu'dan bile büyük olabilir.
+
+Yani belki şu anda, Kapadokya'da birinin evinin altında, hâlâ kimsenin görmediği bir şehir bekliyor.
+
+Sence Kapadokya'nın altında daha neler var? Yorumlarda buluşalım. Bir sonraki videoda, Anadolu'nun çok daha eski bir sırrına ineceğiz.
 
 Etiketler: 1909 | 1923 · NÜFUS MÜBADELESİ | ~40 YIL UNUTULDU | KİM? → NESİLLER BOYU | 8 KAT GEZİLEBİLİR · GERİSİ? | 2014 · NEVŞEHİR
 
