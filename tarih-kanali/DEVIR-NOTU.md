@@ -20,6 +20,8 @@ Yeni bir oturumda önce bu dosyayı oku. Kullanıcıyla Türkçe konuş.
 6. **İmza efekti:** Her video, yılların geriye doğru hızla aktığı bir geçişle açılır (ör. "2026 → MÖ 9600"), her seferinde aynı ses efektiyle.
 7. **Küçük resim:** Dramatik tek sahne, büyük soru yazısı, dikkat çeken ok ya da çember.
 8. **Kanal adı:** Sonraya bırakıldı. Adaylar: Kayıp Sayfa (Claude'un tercihi), Toprak Altı, Bin Yıl, Kadim.
+9. **Sahne temposu (2026-12-11):** Referans video 8:20'de 136 sahne, ortalama 3,7 sn, en uzunu 6 sn. Bizde 9 dakikaya ~140 sahne: ~130 ayrı görsel + ~10 sahne büyük tek bir çizim üzerinde kamera hareketi (ör. Derinkuyu kesiti). Kancada 2-3 sn, önemli cevaplarda 5-6 sn. Kullanıcının sözü: "Kaç görsel gerekiyorsa o kadar üretelim, video kusursuz olsun." Görsel sayısını kullanıcının zamanına göre kısma.
+10. **Görsellerde yazı yok:** Uygulamalar Türkçe harfleri bozar; etiket, çember ve okları Claude montajda ekler.
 
 ## Rakip ve referans
 - Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (~780 bin izlenme). Başarı nedenleri: sır vaat eden başlık, konuyu izleyiciye bağlama, her bölümün kendi küçük gizemi, ekranda yazılı etiketler, eskimeyen konu.
@@ -35,8 +37,8 @@ Göbeklitepe, Hititlerin çöküşü, Derinkuyu, Truva, Çatalhöyük, Lidyalıl
 Ayrıntılı şema: `uretim-hatti.html`. Özet:
 1. Konu ve başlık (Claude önerir, kullanıcı seçer)
 2. Araştırma ve metin (Claude) → `metin.md`, ~1.200 kelime
-3. Aynı anda: seslendirme (kullanıcı, ElevenLabs) → `ses-N.mp3` ve sahne yazıları (Claude) → `sahneler.md`, ~50 sahne
-4. Görseller (kullanıcı) → `s01.png` …, 16:9, en az 1920×1080
+3. Aynı anda: seslendirme (kullanıcı, ElevenLabs) → `ses-N.mp3` ve sahne yazıları (Claude) → `sahneler.md`, ~140 sahne
+4. Görseller (kullanıcı) → `s001.png` …, ~130 adet, 16:9, en az 1920×1080, yazısız
 5. Montaj (Claude Code, ffmpeg) → `video.mp4`, `kapak.png`, 3 dikey Shorts
 6. Yayın (kullanıcı, YouTube Studio); başlık, açıklama, bölümler Claude'dan
 

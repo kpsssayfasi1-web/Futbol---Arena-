@@ -106,8 +106,8 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
  <div class="facts">
   <div><b>8,5–9,5 dk</b><span>video süresi (8 dk üstü = ortaya reklam)</span></div>
   <div><b>~1.200</b><span>kelimelik metin</span></div>
-  <div><b>~50</b><span>sahne, 8–12 saniyede bir yeni görsel</span></div>
-  <div><b>≈ 3 saat</b><span>senin payın, video başına (tahmin)</span></div>
+  <div><b>~140</b><span>sahne, 3–4 saniyede bir yeni görsel</span></div>
+  <div><b>≈ 4,5 saat</b><span>senin payın, video başına (tahmin)</span></div>
  </div>
 </div></section>
 
@@ -143,7 +143,7 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
     <rect class="shaft" x="50" y="505" width="28" height="125"/>
     <text class="lt" x="90" y="562">ses.mp3 bacadan</text><text class="lt" x="90" y="578">montaja iner</text>
     <text class="ttl" x="266" y="546">Görseller</text><text class="sub" x="266" y="567">Sen · kendi uygulaman</text>
-    <rect class="tag" x="266" y="581" width="128" height="28" rx="6"/><text class="tg" x="276" y="600">s01 … s50.png</text></g>
+    <rect class="tag" x="266" y="581" width="128" height="28" rx="6"/><text class="tg" x="276" y="600">s001 … s130.png</text></g>
    <g class="lay L5"><rect class="bg" x="0" y="630" width="440" height="160"/>
     <text class="ttl" x="90" y="671">Montaj</text><text class="sub" x="90" y="692">Claude Code · ffmpeg</text>
     <rect class="tag" x="90" y="706" width="124" height="26" rx="13"/><text class="tg" x="101" y="724">yıl sayacı açılışı</text>
@@ -179,7 +179,7 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
    <circle class="dc" cx="64" cy="666" r="15"/><text class="dn" x="64" y="671" text-anchor="middle">5</text>
    <circle class="ds" cx="64" cy="826" r="15"/><text class="dn" x="64" y="831" text-anchor="middle">6</text>
   </svg>
-  <figcaption>Montaj iki şeyi bekler: senin ses dosyan ve görsellerin. Ses, görseller hazırlanırken beklemez, doğrudan montaja iner.</figcaption>
+  <figcaption>Montaj iki şeyi bekler: senin ses dosyan ve görsellerin. Ses, görseller hazırlanırken beklemez, doğrudan montaja iner. Bir video ≈ 140 sahne, ≈ 130 görsel.</figcaption>
  </figure>
 
  <div class="steps">
@@ -200,17 +200,18 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
    <dt>Senin süren</dt><dd>30–45 dk, yaklaşık 8.500 kredi</dd></dl></article>
 
   <article class="step"><header><span class="num c">3</span><h3>Sahne yazıları</h3><span class="who c">Claude</span><span class="par">Seslendirmeyle aynı anda</span></header>
-   <dl><dt>Ne olur</dt><dd>Metni yaklaşık 50 sahneye bölerim. Her sahne için: görsel yazısı (hep aynı stil cümlesi ve renk paletiyle başlar), kamera hareketi (yaklaş, kaydır, aşağı in) ve ekrandaki etiket.</dd>
-   <dt>Parallax</dt><dd>Çoğu sahne tek görselle hareket eder. 5–6 önemli sahnede ön plan ayrı bir görsel olur, ör. Derinkuyu kesitinde aşağı kayan kamera.</dd>
+   <dl><dt>Ne olur</dt><dd>Metni yaklaşık 140 sahneye bölerim; bir sahne ortalama 3,7 saniye, referans videoyla aynı tempo. Kancada 2–3 saniye, önemli cevaplarda 5–6 saniye. Her sahne için: görsel yazısı (hep aynı stil cümlesi ve renk paletiyle başlar), kamera hareketi ve ekrandaki etiket.</dd>
+   <dt>Hareket</dt><dd>Her sahnede yavaş, hafif bir yaklaşma ya da kayma. Yaklaşık 10 sahne büyük tek bir çizimin üzerinde gezen kameradan çıkar, ör. Derinkuyu kesitinde kat kat aşağı inen kamera.</dd>
    <dt>Çıktı</dt><dd><code>sahneler.md</code>: sırayla kopyalayıp yapıştıracağın hazır liste.</dd></dl></article>
 
   <article class="step"><header><span class="num s">4</span><h3>Görseller</h3><span class="who s">Sen · kendi uygulaman</span></header>
    <dl><dt>Ne olur</dt><dd><code>sahneler.md</code>'deki yazıları sırayla uygulamana yapıştırırsın.</dd>
-   <dt>Kural</dt><dd>Yatay 16:9, en az 1920×1080. Dosya adı sahne numarası olur: <code>s01.png</code>, <code>s02.png</code>…</dd>
-   <dt>Senin süren</dt><dd>60–90 dk</dd></dl></article>
+   <dt>Kaç tane</dt><dd>Yaklaşık 130 ayrı görsel. Her sahne kendi çizimini alır; sadece kamera hareketli sahneler büyük bir çizimi paylaşır.</dd>
+   <dt>Kural</dt><dd>Yatay 16:9, en az 1920×1080. Görselin içinde yazı olmasın: uygulamalar ş, ğ, ı harflerini bozar, etiketleri ben eklerim. Dosya adı sahne numarası olur: <code>s001.png</code>, <code>s002.png</code>…</dd>
+   <dt>Senin süren</dt><dd>Yaklaşık 3 saat; istersen bölüm bölüm, birkaç güne yayarak.</dd></dl></article>
 
   <article class="step"><header><span class="num c">5</span><h3>Montaj</h3><span class="who c">Claude Code · ffmpeg</span></header>
-   <dl><dt>Ne olur</dt><dd>Ses ve görselleri birleştiririm: yıl sayacı açılışı ve imza sesi, her sahneye hareket, geçişler, altyazı, ekran etiketleri, müzik (anlatım varken kısılır) ve son ekran.</dd>
+   <dl><dt>Ne olur</dt><dd>Ses ve görselleri birleştiririm: yıl sayacı açılışı ve imza sesi, her sahneye hareket, kesmeler, altyazı, ekran etiketleri, çember ve oklar (hep aynı yazı tipiyle), müzik (anlatım varken kısılır) ve son ekran.</dd>
    <dt>Çıktı</dt><dd><code>video.mp4</code> (1920×1080), <code>kapak.png</code> (senin görseline büyük soru yazısı + ok ya da çember), 3 dikey Shorts (1080×1920, 45–58 sn).</dd>
    <dt>Senin süren</dt><dd>Videoyu izleyip düzeltme listesi vermek, 20 dk</dd></dl></article>
 
@@ -250,12 +251,12 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
       metin.md
       sahneler.md
       ses/        ses-1.mp3 …
-      gorseller/  s01.png …
+      gorseller/  s001.png …
       cikti/      video.mp4, kapak.png, shorts-1.mp4 …</pre>
  </div>
  <div>
   <h2>Senin zamanın, video başına</h2>
-  <p>Toplam yaklaşık 3 saat. Haftada 2 video 6 saat, 3 video 9 saat eder.</p>
+  <p>Toplam yaklaşık 4,5 saat. Haftada 2 video 9 saat, 3 video 13,5 saat eder. En büyük pay görsellerin: video kusursuz olsun diye her sahneye ayrı çizim.</p>
   <div class="box" id="bars"></div>
   <h2 style="margin-top:28px">Ses kredisi</h2>
   <p>9 dakikalık metin yaklaşık 8.500 karakter. ElevenLabs çok dilli modellerde karakter başına bir kredi harcar; tekrar alımlarla video başına 9–10 bin kredi düşün. Ayda 10 video, yaklaşık 100 bin kredi demek.</p>
@@ -279,7 +280,7 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
 {
  const T=540, pc=s=>(s/T*100).toFixed(2)+'%';
  const seg=(a,b,k,t='')=>`<i class="${k}" style="left:${pc(a)};width:${pc(b-a)}">${t}</i>`;
- const pics=[];for(let s=6,n=0;s<525;s+=10,n++)pics.push(seg(s+.4,Math.min(s+10,525)-.4,n%2?'k3':'k4'));
+ const pics=[];for(let s=6,n=0;s<525;s+=3.7,n++)pics.push(seg(s+.15,Math.min(s+3.7,525)-.15,n%2?'k3':'k4'));
  const tags=[20,75,140,200,262,330,392,450,500].map(s=>seg(s,s+5,'k2')).join('');
  const rows=[
   ['Yıl sayacı',seg(0,6,'k2')],
@@ -298,8 +299,8 @@ pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-r
  const place=()=>{const t=tl.querySelector('.trk');if(!t)return;const x=t.offsetLeft+t.offsetWidth*480/T;m.style.left=x+'px'};
  const ro=new ResizeObserver(place);ro.observe(tl);place();
  document.getElementById('ax').innerHTML=[0,120,240,360,540].map(s=>`<b style="left:${pc(s)}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b>`).join('');
- const bars=[['Konu seçimi',5],['Metni okuma',15],['Seslendirme',40],['Görseller',90],['Montaj kontrolü',20],['Yükleme',15]];
- document.getElementById('bars').innerHTML=bars.map(([n,d])=>`<div class="bar"><span>${n}</span><div><i style="width:${d/90*100}%"></i></div><b>${d} dk</b></div>`).join('');
+ const bars=[['Konu seçimi',5],['Metni okuma',15],['Seslendirme',40],['Görseller',180],['Montaj kontrolü',20],['Yükleme',15]];
+ document.getElementById('bars').innerHTML=bars.map(([n,d])=>`<div class="bar"><span>${n}</span><div><i style="width:${d/180*100}%"></i></div><b>${d} dk</b></div>`).join('');
 }
 </script>
 </body>
