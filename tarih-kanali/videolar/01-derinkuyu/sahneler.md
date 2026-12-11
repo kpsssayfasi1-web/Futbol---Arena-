@@ -11,7 +11,7 @@ Açılış: yıl sayacı 2026 → 800, imza sesiyle (görsel gerekmez, montajda 
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures.
+Hand-drawn cartoon illustration in a simple editorial comic style: bold clean black ink outlines, flat muted colors with light hatching for shading, warm off-white paper tone, clear readable composition with simple but detailed backgrounds. No main character; any people are simple cartoon figures with natural skin-tone faces and minimal features, in period clothing.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
@@ -47,7 +47,7 @@ A large dim underground hall carved in rock, many small villager figures in Byza
 
 > Yukarıda, köyünün sokaklarında yabancı askerler dolaşıyor.
 
-A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, vibrant gradient sky.
+A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, soft sky.
 
 **006 · s006.png** · ~0:20 · Kamera: yavaş yaklaş
 
@@ -59,7 +59,7 @@ A small soldier silhouette stepping through the doorway of an empty stone house,
 
 > Ama kimseyi bulamıyorlar.
 
-An empty village square seen from above, abandoned baskets and a lone chicken, no people, long evening shadows of fairy chimneys, vibrant gradient sky.
+An empty village square seen from above, abandoned baskets and a lone chicken, no people, long evening shadows of fairy chimneys, soft sky.
 
 **008 · s008.png** · ~0:23 · Kamera: aşağı in
 
@@ -77,13 +77,13 @@ An old open book of legends on a wooden table, a softly glowing illustration of 
 
 > Bu yer gerçekten var.
 
-The town of Derinkuyu in Cappadocia today: simple stone houses, a mosque with a minaret, a wide plain and a volcano on the horizon, vibrant gradient sky in the morning.
+The town of Derinkuyu in Cappadocia today: simple stone houses, a mosque with a minaret, a wide plain and a volcano on the horizon, soft sky in the morning.
 
 **011 · s011.png** · ~0:30 · Kamera: sola kay · Etiket: **1963 · DERİNKUYU, NEVŞEHİR**
 
 > Bin dokuz yüz altmış üç. Nevşehir'in Derinkuyu ilçesi.
 
-A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, vibrant gradient sky.
+A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, soft sky.
 
 **012 · s012.png** · ~0:33 · Kamera: yavaş yaklaş
 
@@ -141,7 +141,7 @@ A huge round stone door half-rolled across a tunnel entrance, seen as a dark sil
 
 > Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.
 
-Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, vibrant gradient sky.
+Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, soft sky.
 
 ## Bölüm 1: Gökten yağan taş
 
@@ -155,7 +155,7 @@ A prehistoric empty plain with volcanic ash falling like grey snow from a dark s
 
 > Kapadokya'nın ufkunda iki dev yükselir: Erciyes ve Hasandağı.
 
-Wide panoramic layered landscape of central Anatolia: a twin-peaked volcano on the far left and a huge snow-capped cone volcano on the far right, rolling plains and fairy chimneys in the foreground, vibrant gradient sky.
+Wide panoramic layered landscape of central Anatolia: a twin-peaked volcano on the far left and a huge snow-capped cone volcano on the far right, rolling plains and fairy chimneys in the foreground, soft sky.
 
 **024 · s023.png** · ~1:14 · Kamera: yavaş uzaklaş
 
@@ -197,7 +197,7 @@ A small worker easily carving a neat arched doorway into a soft cream tuff cliff
 
 > Kapadokya'nın peribacaları,
 
-Cappadocian fairy chimneys with mushroom-shaped caps, vibrant gradient sky at sunrise.
+Cappadocian fairy chimneys with mushroom-shaped caps, soft sky at sunrise.
 
 **031 · s030.png** · ~1:37 · Kamera: yavaş yaklaş
 
@@ -209,7 +209,7 @@ A Byzantine church carved into a cliff face, arched doorways and small windows c
 
 > güvercinlikleri hep bu taşın eseri.
 
-A tuff cliff dotted with many small carved pigeon-house holes, flocks of pigeons flying, vibrant gradient sky.
+A tuff cliff dotted with many small carved pigeon-house holes, flocks of pigeons flying, soft sky.
 
 **033 · s032.png** · ~1:42 · Kamera: sola kay · Etiket: **MALAKOPİA**
 
@@ -227,7 +227,7 @@ A piece of soft tuff crumbling into sand in an open palm, gentle warm light.
 
 > Derinkuyu yalnız da değil.
 
-Stylized flat map of the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.
+Simple hand-drawn map of the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.
 
 **036 · aynı görsel: s034.png** · ~1:54 · Kamera: iki şehir arası işaretlenir
 
@@ -269,13 +269,13 @@ View straight down a very deep carved shaft with tiny steps spiraling down into 
 
 > Ya bir şeyden kaçıyordu.
 
-Small villagers running toward a rock entrance carrying bundles, looking back over their shoulders, dust behind them, vibrant gradient sky.
+Small villagers running toward a rock entrance carrying bundles, looking back over their shoulders, dust behind them, soft sky.
 
 **044 · s040.png** · ~2:20 · Kamera: yavaş yaklaş
 
 > Ya da bir şey, ona doğru geliyordu.
 
-A dark line of distant riders on the horizon under a stormy red-orange gradient sky, dust clouds rising over empty fields.
+A dark line of distant riders on the horizon under a stormy red-orange sky, dust clouds rising over empty fields.
 
 ## Bölüm 2: İlk kazma darbesi
 
@@ -335,13 +335,13 @@ Cutaway of a large carved chamber with faint ghostly outlines of older, smaller 
 
 > Yine de bir şüpheli var: Frigler.
 
-An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, vibrant gradient sky.
+An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, soft sky.
 
 **055 · s050.png** · **BÜYÜK BOY** · ~2:49 · Kamera: yavaş yaklaş
 
 > Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan,
 
-Stylized flat map of Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, deep blue sea, warm land, no labels, no borders.
+Simple hand-drawn map of Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, deep blue sea, warm land, no labels, no borders.
 
 **056 · s051.png** · ~2:54 · Kamera: yavaş yaklaş · Etiket: **KRAL MİDAS**
 
@@ -359,7 +359,7 @@ Ancient workers in simple tunics digging a small first tunnel into a tuff hillsi
 
 > Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.
 
-A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, vibrant gradient sky.
+A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, soft sky.
 
 **059 · s054.png** · ~3:05 · Kamera: sağa kay
 
@@ -417,7 +417,7 @@ An ancient Greek commander in a crested helmet and red cloak leading a column of
 
 > Anadolu'nun doğusunda toprağın altına kazılmış köyler anlatır:
 
-Snowy eastern Anatolian mountain landscape with low earth mounds and thin smoke rising from holes in the ground, villages hidden underground, vibrant gradient sky.
+Snowy eastern Anatolian mountain landscape with low earth mounds and thin smoke rising from holes in the ground, villages hidden underground, soft sky.
 
 **069 · s063.png** · ~3:44 · Kamera: yavaş yaklaş
 
@@ -461,13 +461,13 @@ An underground fortress-like hall with heavy round stone doors, guard niches and
 
 > Bu, barış zamanında bir nimet.
 
-A peaceful caravan of merchants with camels and donkeys passing between fairy chimneys, vibrant gradient sky at golden hour.
+A peaceful caravan of merchants with camels and donkeys passing between fairy chimneys, soft sky at golden hour.
 
 **077 · s068.png** · ~4:14 · Kamera: sola kay
 
 > Savaş zamanında ise bir lanet.
 
-The same road with a long column of marching soldiers with spears and plain banners under a dark stormy gradient sky, dust rising.
+The same road with a long column of marching soldiers with spears and plain banners under a dark stormy sky, dust rising.
 
 **078 · aynı görsel: s050.png** · ~4:17 · Kamera: oklar doğudan batıya, batıdan doğuya akar
 
@@ -483,7 +483,7 @@ Early Christians in simple robes widening a tunnel by lamp light, a small cross 
 
 > Ama şehir asıl son halini Bizans döneminde aldı.
 
-A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, vibrant gradient sky.
+A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, soft sky.
 
 **081 · aynı görsel: s050.png** · ~4:30 · Kamera: güneydoğuda sınır şeridi belirir · Etiket: **ARAP–BİZANS SAVAŞLARI · ~780–1180**
 
@@ -493,7 +493,7 @@ A Byzantine-era Cappadocian village with a small domed stone church, villagers i
 
 > Bizans ile Arap devletleri arasında savaşlar sürdü.
 
-Two medieval cavalry armies facing each other across a mountain pass, plain banners, dramatic gradient sky, tense standoff without fighting.
+Two medieval cavalry armies facing each other across a mountain pass, plain banners, dramatic sky, tense standoff without fighting.
 
 **083 · s072.png** · ~4:38 · Kamera: yavaş yaklaş · Etiket: **400 YIL**
 
@@ -509,7 +509,7 @@ An hourglass with sand running, standing on a rock ledge in warm light.
 
 > Bir köy düşün.
 
-A peaceful Byzantine-era Cappadocian village among fairy chimneys, smoke from chimneys, fields around it, vibrant gradient sky.
+A peaceful Byzantine-era Cappadocian village among fairy chimneys, smoke from chimneys, fields around it, soft sky.
 
 **086 · s074.png** · ~4:43 · Kamera: sağa kay
 
@@ -527,7 +527,7 @@ A small figure on a flat rooftop shading their eyes, looking at a dust cloud ris
 
 > Akıncılar geliyor.
 
-Galloping riders emerging from a dust cloud, seen from a distance, dramatic gradient sky.
+Galloping riders emerging from a dust cloud, seen from a distance, dramatic sky.
 
 **089 · s077.png** · ~4:48 · Kamera: sabit · Etiket: **KAÇ · SAVAŞ**
 
@@ -587,7 +587,7 @@ A line of villagers leading goats and sheep and carrying sacks down into a rock-
 
 > On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de
 
-A vast medieval army camp with tents and horsemen spreading across an Anatolian plain under a dark gradient sky, seen from a hill.
+A vast medieval army camp with tents and horsemen spreading across an Anatolian plain under a dark sky, seen from a hill.
 
 **100 · s085.png** · ~5:23 · Kamera: aşağı in
 
@@ -919,7 +919,7 @@ An oil lamp burning low through a long night in an underground room, people asle
 
 > Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.
 
-Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, vibrant gradient sky.
+Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, soft sky.
 
 **162 · s125.png** · ~8:43 · Kamera: yavaş yaklaş
 
@@ -945,7 +945,7 @@ The bottom of an underground city: unexplored dark levels with collapsed rubble 
 
 > Ve belki en ilginci: İki bin on dört yılında Nevşehir'de,
 
-A modern construction site with excavators and new apartment blocks below a hilltop castle, vibrant gradient sky.
+A modern construction site with excavators and new apartment blocks below a hilltop castle, soft sky.
 
 **167 · s128.png** · ~8:57 · Kamera: yavaş yaklaş
 
@@ -963,7 +963,7 @@ Researchers with ground-scanning equipment on a hillside, a glowing scan of a hu
 
 > Yani belki şu anda, Kapadokya'da birinin evinin altında,
 
-A quiet modern Cappadocian house at night with warm lit windows, fairy chimneys and a starry deep-blue gradient sky behind.
+A quiet modern Cappadocian house at night with warm lit windows, fairy chimneys and a starry deep-blue sky behind.
 
 **170 · s131.png** · ~9:10 · Kamera: aşağı in
 
@@ -979,4 +979,4 @@ A peaceful modern Cappadocian village at night with lit windows, and in a cutawa
 
 > Bir sonraki videoda, Anadolu'nun çok daha eski bir sırrına ineceğiz.
 
-Mysterious ancient carved stone pillars half-buried on a hilltop at dawn, seen as silhouettes, vibrant gradient sky.
+Mysterious ancient carved stone pillars half-buried on a hilltop at dawn, seen as silhouettes, soft sky.

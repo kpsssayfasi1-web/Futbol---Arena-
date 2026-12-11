@@ -6,9 +6,9 @@ Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son gün
 
 Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı gerekir ve kararı bu kitabın sonundaki değişiklik kaydına yazarız.
 
-- Görsel stil kilitli: modern düz vektör, aşağıdaki sabit stil cümlesiyle. Her videoda aynı.
+- Görsel stil kilitli: referans videoya çok yakın, basit ve sade el çizimi çizgi film (kalın siyah mürekkep çizgi, soluk düz renkler). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
 - Renk paleti videoya göre değişir; stil değişmez.
-- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sadece küçük, sade figürler olarak görünür.
+- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok.
 - Görsellerin içinde yazı, harf, rakam yok. Bütün yazıları montajda Claude ekler.
 - Her video aynı imzayla açılır: geriye akan yıl sayacı ve hep aynı ses efekti.
 - Video 8–10 dakika; 9 dakikada yaklaşık 140 sahne, ortalama 3,7 saniye.
@@ -16,12 +16,12 @@ Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı
 
 ## 2. Görsel stil
 
-Kaynak: kullanıcının ilk sohbette onayladığı düz vektör prompt; içindeki kaşif karakter çıkarıldı. 11 Aralık 2026'da kilitlendi.
+Kaynak: kullanıcının referans videosu (Meraklı Çubuk, «Diğer İnsan Türlerine Ne Oldu?»). Çizim tarzı ona çok yakın tutulur; o kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. 11 Aralık 2026'da kilitlendi.
 
 **Stil cümlesi (sabit, her sahnenin başına)**
 
 ```
-Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures.
+Hand-drawn cartoon illustration in a simple editorial comic style: bold clean black ink outlines, flat muted colors with light hatching for shading, warm off-white paper tone, clear readable composition with simple but detailed backgrounds. No main character; any people are simple cartoon figures with natural skin-tone faces and minimal features, in period clothing.
 ```
 
 **Son ek (sabit, her sahnenin sonuna)**
@@ -34,17 +34,17 @@ Bir sahne yazısı dört parçadır: **stil** + **sahne** + **videonun paleti** 
 
 - Sahne kısmı İngilizce yazılır; görsel uygulamaları İngilizceyi daha iyi anlar.
 - Her sahnede tek bir ana konu. Ön, orta ve arka plan katmanları belirgin.
-- Açık hava sahnelerine "vibrant gradient sky" eklenir. Yeraltı ve iç mekân sahnelerinde gökyüzü yok; ışık kandil, meşale ya da açıklıktan gelir.
+- Gökyüzü sade ve soluk ("soft sky"); parlak renk geçişi yok. Yeraltı ve iç mekân sahnelerinde gökyüzü yok; ışık kandil, meşale ya da açıklıktan gelir.
 - Yatay 16:9, en az 1920×1080. Kamera gezintisi yapılacak büyük çizimler daha büyük istenir (sahne listesinde yazar).
-- İnsanlar küçük, sade, yüz ayrıntısı olmayan figürler; dönemine uygun giysiler.
-- Haritalar sade ve stilize çizilir. Şehir noktaları, sınırlar, oklar ve adlar montajda Claude tarafından eklenir; böylece konumlar doğru olur.
+- İnsanlar sade çizgi film figürleri: ten rengi yüz, nokta göz, az ayrıntı; dönemine uygun giysiler. Beyaz yuvarlak kafa kullanılmaz.
+- Haritalar elle çizilmiş eski harita gibi sade çizilir. Şehir noktaları, sınırlar, oklar ve adlar montajda Claude tarafından eklenir; böylece konumlar doğru olur.
 
 **Kullanılmaz:**
 
-- Gerçekçi, fotoğraf gibi ya da 3D görünüm; el çizimi, eskiz, kâğıt dokusu.
+- Gerçekçi, fotoğraf gibi ya da 3D görünüm; düz vektör, parlak renk geçişleri, parlak neon renkler.
 - Kan, yara, ceset ya da açık şiddet. Savaş ve baskın gerilimi ima edilir: toz bulutu, gölgeler, boş köy, kapanan kapı. Reklam geliri için şart.
 - Gerçek marka, logo, bayrak ya da bugünkü kişilerin yüzleri.
-- Başka kanalların karakterleri ya da birebir görünümü.
+- Başka kanalların karakterleri: referans kanalın çöp adamları ve kaşif kızı dahil. Tarz yakın, karakterler bizim değilse kullanılmaz.
 
 ## 3. Renk paleti
 
@@ -122,7 +122,7 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 ## 9. Başlık ve küçük resim
 
 - Başlık: bir sır + Ne Oldu? / Neden? / Kim? Ör. "Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?"
-- Küçük resim: aynı düz vektör stilde dramatik tek sahne, büyük soru yazısı (2–4 kelime), dikkat çeken bir ok ya da daire.
+- Küçük resim: aynı el çizimi stilde dramatik tek sahne, büyük soru yazısı (2–4 kelime), dikkat çeken bir ok ya da daire.
 - Küçük resmin yazısını ve okunu Claude ekler (Montserrat ExtraBold).
 
 ## 10. Dosyalar
@@ -142,3 +142,4 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 
 - 11 Aralık 2026: Stil kilitlendi (kullanıcının ilk düz vektör promptu, karaktersiz). Palet videoya göre değişir. El çizimi tarzı düşünüldü, düz vektörde kalındı.
 - 11 Aralık 2026: Sahne temposu referans videoya göre 140 sahne / 9 dk olarak belirlendi.
+- 11 Aralık 2026 (akşam): Kullanıcı düz vektörü beğenmedi. Stil, referans videoya çok yakın basit, sade el çizimi çizgi film tarzına çevrildi. Referans kanalın karakterleri kullanılmaz; palet videoya göre değişir.
