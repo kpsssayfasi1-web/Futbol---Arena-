@@ -4,17 +4,41 @@ Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son gün
 
 ## 1. Değişmez kurallar
 
-Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı gerekir ve kararı bu kitabın sonundaki değişiklik kaydına yazarız.
+Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı gerekir ve kararı bu kitabın sonundaki değişiklik kaydına yazarız. Çoğu, referans videonun 11 Aralık 2026'daki ayrıntılı incelemesinden çıktı (bkz. Referans analizi).
 
 - Görsel stil kilitli: referans videoya çok yakın el çizimi çizgi film (kalın siyah mürekkep çizgi, soluk toprak tonları, çok az yumuşak gölge, hafif kâğıt dokusu; mekânlar ve açık hava sahneleri çok sade, insan figürleri bu tarzda). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
 - Renk paleti videoya göre değişir; stil değişmez.
-- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok.
-- Görsellerin içinde yazı, harf, rakam yok. Bütün yazıları montajda Claude ekler.
-- Her video aynı imzayla açılır: geriye akan yıl sayacı ve hep aynı ses efekti.
-- Video 8–10 dakika; 9 dakikada yaklaşık 140 sahne, ortalama 3,7 saniye.
+- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok. İzleyiciyi hikâyeye anlatıcının "sen" diye hitabı bağlar.
+- Görsellerin içinde yazı yok. Etiketleri Claude montajda el yazısı görünümüyle ekler.
+- Anlatım videonun ilk saniyesinde başlar. Jenerik, logo, sayaç, müzik yok; ilk karede yıl el yazısıyla görünür.
+- Video en az 8:00 (reklam arası için), hedef 8:15–8:45. Neredeyse her cümleye bir görsel; sahne başına ortalama 3,7 saniye.
+- Sadece anlatım sesi: müzik ve ses efekti yok.
+- Sözlü "abone ol / beğen / yorum yaz" çağrısı yok. Video güçlü bir son cümleyle biter; ardından 12 saniyelik bitiş ekranı.
 - Niş: İnsanlığın ve Anadolu'nun cevapsız soruları. Başlık formülü: bir sır + Ne Oldu? / Neden? / Kim?
 
-## 2. Görsel stil
+## 2. Referans analizi
+
+Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (yaklaşık 780 bin izlenme) baştan sona incelendi: 136 sahnenin her biri, anlatımın tamamı (yazıya döküldü) ve ses. Konusu ve karakterleri kopyalanmaz; yapısı ve tekniği örnek alınır.
+
+| Ölçülen | Referans | Bizim kural |
+|---|---|---|
+| Süre | 8:20 | 8:15–8:45, en az 8:00 |
+| Anlatım | `1.108 kelime, 132 cümle, cümle başına 8,4 kelime` | `1.150–1.250 kelime, kısa cümleler` |
+| Konuşma hızı | Dakikada 134 kelime, saniyede 5,8 hece | Aynı; süre hesabı bu hızla yapılır |
+| Sahne | 136 sahne; neredeyse her cümle bir sahne | Aynı ölçü: Derinkuyu 137 sahne |
+| Sahne süresi | Ortalama 3,7 sn; en kısa 1,6, en uzun 6,1 | Ortalama 3,5–4 sn, en fazla 6 sn |
+| Kesme | Hepsi düz kesme; kesme yeni cümlenin başında | Aynı |
+| Kamera | Görseller durağan; yakınlaşma ya da kayma yok | Durağan; en fazla %2–3 çok yavaş yaklaşma |
+| Görsel tekrarı | Her sahne yeni görsel; birkaç bilinçli geri dönüş | Aynı |
+| Görseldeki yazı | Sahnelerin yaklaşık yarısında el yazısı etiket | Etiketleri Claude el yazısı görünümüyle ekler |
+| Ses | Sadece anlatım; müzik ve efekt yok; ses seviyesi düşük (−23,7 LUFS) | Sadece anlatım; YouTube seviyesi −14 LUFS |
+| Açılış | İlk saniyede anlatım; ilk karede yıl yazılı taş | İlk saniyede anlatım; ilk karede yıl |
+| Kapanış | `Özet + son cümle ("O dal da biziz."); abone ol/beğen çağrısı yok` | Aynı yapı |
+| Altyazı | Gömülü, alt ortada, tek satır, kısa parçalar | Aynı |
+
+**Sahne türleri (referans dağılımı):** ortamında insanlar %60, müze/arşiv/laboratuvar %15, kâğıt üstünde şema ve karşılaştırma %14, eski harita %8, mecaz görsel (saat, koşu pisti, soy ağacı) birkaç tane. Her videoda bu karışım hedeflenir; özellikle her bölümde en az bir harita ya da şema.
+
+## 3. Görsel stil
 
 Kaynak: kullanıcının referans videosu (Meraklı Çubuk, «Diğer İnsan Türlerine Ne Oldu?»). Çizim dili ona çok yakın tutulur; o kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. 11 Aralık 2026'da kilitlendi.
 
@@ -46,7 +70,7 @@ Bir sahne yazısı dört parçadır: **stil** + **sahne** + **videonun paleti** 
 - Gerçek marka, logo, bayrak ya da bugünkü kişilerin yüzleri.
 - Başka kanalların karakterleri: referans kanalın çöp adamları ve kaşif kızı dahil. Tarz yakın, karakterler bizim değilse kullanılmaz.
 
-## 3. Renk paleti
+## 4. Renk paleti
 
 Her video kendi paletini alır; stil cümlesi aynı kalır.
 
@@ -69,63 +93,86 @@ Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep
 - Turkuaz `#2A9D8F`: vurgu: önemli nesne, su, tek nokta
 - Kandil sarısı `#F4C95D`: kandil ve meşale ışığı, parıltı
 
-## 4. Ekrandaki yazılar
+## 5. Ekrandaki yazılar
 
-Görsellerde yazı olmadığı için bütün yazılar montajda eklenir; Türkçe harfler (ş, ğ, ı, İ) hep doğru çıkar.
+Görsellerde yazı olmadığı için bütün yazılar montajda eklenir; Türkçe harfler (ş, ğ, ı, İ) hep doğru çıkar. Görünüm referanstaki gibi elle yazılmış.
 
-- Etiketler: Montserrat ExtraBold, büyük harf, kısa (en fazla 5 kelime). Videonun paletinden koyu renk plaka üstünde açık yazı, köşeler yuvarlak.
-- Daire ve oklar: düz, kalın, videonun vurgu renginde; çizilerek belirir.
-- Altyazı: videoya gömülü, alt ortada, en fazla 2 satır, beyaz yazı ince koyu kenarlı, Montserrat SemiBold.
-- Aynı anda ekranda en fazla bir etiket ve altyazı. Etiket konuşulan şeyle aynı anda çıkar.
+- Etiketler: siyah mürekkep görünümlü el yazısı, büyük harf, en fazla 5 kelime. Türkçe harfleri tam destekleyen el yazısı yazı tipi montajdan önce seçilir ve buraya yazılır. Plaka ya da kutu yok; görselin boş kısmına yazılır.
+- Etiketli sahnelerin görsel yazısı, görselin üst kısmını boş bırakır ("Keep the upper part of the image calm and empty.").
+- Daire ve oklar: elle çizilmiş gibi siyah ya da videonun vurgu renginde; çizilerek belirir.
+- Altyazı: videoya gömülü, alt ortada, tek satır, 3–7 kelimelik parçalar; beyaz kalın yazı, ince gölge, küçük boy.
+- Etiket konuşulan şeyle aynı anda çıkar; ekranda aynı anda tek etiket.
 - Metinde etiketler lacivert kutularda yazar; seslendirmede okunmaz.
 
-## 5. Hareket ve tempo
+## 6. Sahne, geçiş ve tempo
 
-Referans: 8:20'lik referans videoda 136 sahne, ortalama 3,7 saniye, en uzunu 6 saniye.
+Referansın ritmi: neredeyse her cümle yeni bir görsel, durağan görüntü, düz kesme.
 
-- 9 dakikada yaklaşık 140 sahne: yaklaşık 130 ayrı görsel ve yaklaşık 10 sahne büyük tek bir çizimin üzerinde gezen kamerayla.
-- Kancada (ilk 60 saniye) 2–3 saniyede bir yeni sahne; anlatımda yaklaşık 4 saniye; önemli cevaplarda 5–6 saniye. 6 saniyeyi geçen sahne yok.
-- Her sahnede yavaş, hafif bir hareket: yaklaşma ya da kayma (görüntünün yüzde 3–6'sı kadar).
-- Sahne geçişleri düz kesme. Zaman atlamalarında küçük bir yıl sayacı kullanılabilir.
+- Her cümle bir sahne. Kısa cümleler aynı görselde birleşir (2 saniyenin altı), uzun cümle ikiye bölünür (6 saniyenin üstü).
+- Sahne başına ortalama 3,5–4 saniye; çok kısa vurucu cümleler ("Oyuldu.") 1,5 saniyeye kadar inebilir.
+- Kesme, yeni cümlenin başladığı anda yapılır (cümle arasındaki kısa sessizliğin sonunda).
+- Görüntü durağandır; en fazla %2–3 çok yavaş yaklaşma. Kayma, döndürme, geçiş efekti yok.
+- Her sahne yeni görsel. İstisna: geri dönüşler. Önemli imgeler (ör. kazma, kesit, duvar) sonda bilinçli olarak yeniden gösterilir; haritalar ve büyük kesitler üzerine çizilerek beliren yol, ok, nokta animasyonlarıyla birkaç kez kullanılır.
 - Görsel sayısı kullanıcının zamanına göre kısılmaz: "Kaç görsel gerekiyorsa o kadar üretelim, video kusursuz olsun."
 
-## 6. İmza açılış
+## 7. Açılış ve kanca
 
-Kanalın tanınma anı. Her videoda aynı kurgu, aynı ses.
+İlk 40–60 saniye videonun kaderini belirler. Kalıp referanstan çıkarıldı.
 
-- 2026'dan videonun ilk sahnesinin yılına hızla geriye akan rakamlar (ör. Derinkuyu: 2026 → 800).
-- Süre 4–6 saniye; büyük Montserrat ExtraBold rakamlar; arka planda videonun paletinden bir geçiş rengi.
-- Her videoda aynı imza ses efekti (`ortak/imza-sesi.mp3`, henüz seçilmedi).
-- Video bir canlandırmayla (cold open) başlıyorsa sayaç o sahnenin yılında durur.
+- Anlatım 0. saniyede başlar. İlk karede olayın yılı el yazısıyla (Derinkuyu: MS ~800). Jenerik, logo, sayaç, müzik yok.
+- 1. Sen'li bir canlandırma: izleyiciyi olayın içine koyar ("Seksen beş metre aşağıdasın.").
+- 2. İki üç hızlı, çarpıcı görüntü: kısa cümleler, hızlı kesmeler.
+- 3. Şaşırtan gerçek: "Bu bir efsane değil. Bu yer gerçekten var."
+- 4. Ana soru, başlıktaki soruyla aynı: "Peki bunu kim kazdı?"
+- 5. Kolay cevabı eleyen ve merakı büyüten cümle: "Cevap, sandığından çok daha şaşırtıcı."
+- 6. Yol haritası cümlesi: "Ama bu sırrı çözmek için önce ... anlamamız gerekiyor."
 
-## 7. Ses
+## 8. Ses
 
-- Anlatım her videoda aynı ElevenLabs sesi ve aynı ayarlarla. Bölüm bölüm ayrı dosya: ses-1.mp3 … ses-6.mp3.
-- Sakin, biraz yavaş belgesel anlatımı; kısa cümleler arasındaki duraklar korunur.
-- Müzik telifsiz; anlatım sırasında kısılır, cümle aralarında hafifçe yükselir.
-- Ses efektleri seyrek: kapanan taş kapı, rüzgâr, kalabalık uğultusu gibi anlamlı anlarda.
+Referansta yalnızca anlatım var; görsel ve anlatım tek başına taşıyor.
 
-## 8. Anlatım kuralları
+- Sadece anlatım. Müzik yok, ses efekti yok.
+- Her videoda aynı ElevenLabs sesi ve aynı ayarlar. Bölüm bölüm ayrı dosya: ses-1.mp3 … ses-6.mp3.
+- Tempo saniyede yaklaşık 5,8 hece (dakikada ~134 kelime); cümle aralarında kısa doğal duraklar.
+- Son ses seviyesi −14 LUFS (YouTube standardı); referans daha kısıktı, biz net ve dolgun tutarız.
 
-Derinkuyu metninde onaylanan YouTube belgesel tarzı.
+## 9. Anlatım kuralları
 
-- Kanca en fazla 60 saniye: bir canlandırmayla açılır ("Seksen beş metre aşağıdasın."), ardından gerçek olay ve ana soru gelir.
-- Kancada iki merak ipi açılır; cevapları videonun ortasında ve sonunda verilir.
-- Kanca + 4 bölüm + kapanış. Her bölüm bir soruyla biter, sonraki bölüm o soruyla açılır.
-- Kısa, vurucu cümleler; arada tempoyu kıran cümleler ("Ama dur. Burada bir sorun var.").
-- İzleyiciye "sen" diye hitap edilir; en az iki yerde onu hikâyeye katan bir an ("Kendini onların yerine koy...").
+Referansın anlatım tekniği; Derinkuyu metni bu kurallara göre düzenlendi.
+
+- Kısa cümleler: ortalama 8 kelime. Arada tek kelimelik vurgu cümleleri ("Oyuldu.", "Kaybolmak.").
+- Kanca + 4 bölüm + kapanış. Bölüm geçişleri merak cümlesiyle: "Şimdi en tuhaf kısma geldik.", "Sırada en inatçı sır var."
+- Her bölüm kısa ve vurucu bir cümleyle biter (referans: "Sonrası sessizlik.").
+- Her videoda en az iki günlük hayattan benzetme: "yirmi katlı bir apartman", "tek bir güne sığdırsak".
+- İzleyiciye "sen" diye hitap; en az iki yerde onu hikâyeye katan an ("Kendini onların yerine koy...").
+- Yanlış bilinen bir şey düzeltilir (referans: "Bu resim baştan beri yanlıştı.").
 - Kesin olmayan bilgi temkinli yazılır: "düşünülüyor", "tahmin ediliyor", "anlatılır". Uydurma ayrıntı yok; canlandırmalar canlandırma olarak sunulur.
 - Rakamlar ve yıllar yazıyla yazılır (seslendirme doğru okusun).
-- Kapanış: baştaki sorulara cevap, hâlâ cevapsız kalanlar, yorum sorusu ve sonraki videoya kısa bir işaret.
-- Uzunluk: 1.100–1.200 kelime, yaklaşık 8.000 karakter (= ElevenLabs kredisi). Kaynaklar metnin sonunda.
+- Uzunluk: 1.150–1.250 kelime, yaklaşık 8.000–8.500 karakter (= ElevenLabs kredisi). Kaynaklar metnin sonunda.
 
-## 9. Başlık ve küçük resim
+## 10. Kapanış, abone ve beğeni
+
+Referansta sözlü çağrı yok; video güçlü bir son cümleyle biter. İzleyici videoyu bitirdiği hissiyle kalır, bu da izlenme süresini ve abone olmayı artırır.
+
+- Büyük soru yeniden sorulur, ilk akla gelen cevap çürütülür, gerçek cevap verilir.
+- Hikâyenin iplikleri tek tek, paralel kısa cümlelerle toparlanır.
+- Hâlâ cevapsız kalanlar söylenir; kanalın nişi bu: cevapsız sorular.
+- Son cümle 3–6 kelime ve videonun başındaki bir görüntüye döner (referans: soy ağacı → "O dal da biziz."; Derinkuyu: 1963'teki duvar → "Tek bir duvarın arkasında.").
+- Sözlü "abone ol, beğen, yorum yaz" yok; sonraki video anlatımda tanıtılmaz.
+- Son cümleden sonra son görsel 12 saniye ekranda kalır ve hafifçe kararır: YouTube bitiş ekranı (abone ol düğmesi + bir sonraki video).
+- Yorum sorusu açıklamaya ve sabitlenmiş yoruma yazılır (ör. "Sence Kapadokya'nın altında daha neler var?").
+
+## 11. Başlık ve küçük resim
+
+Referansın küçük resmi bu oturumda indirilemedi (erişim kapalı); kullanıcı ekran görüntüsünü gönderirse bu bölüm ona göre inceltilir.
 
 - Başlık: bir sır + Ne Oldu? / Neden? / Kim? Ör. "Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?"
-- Küçük resim: aynı el çizimi stilde dramatik tek sahne, büyük soru yazısı (2–4 kelime), dikkat çeken bir ok ya da daire.
-- Küçük resmin yazısını ve okunu Claude ekler (Montserrat ExtraBold).
+- Küçük resim videoyla aynı el çizimi stilde, ayrıca üretilir: tek büyük konu, sade zemin, telefonda küçükken bile okunur.
+- Üstünde 2–4 kelimelik büyük el yazısı soru ya da rakam (ör. "−85 METRE", "KİM KAZDI?") ve tek bir vurgu: daire ya da ok (vurgu renginde).
+- Başlık ile küçük resim aynı cümleyi tekrarlamaz; birbirini tamamlar.
+- Küçük resmin yazısını ve okunu Claude ekler. Her videoya iki küçük resim hazırlanır; YouTube'un karşılaştırma özelliğiyle denenir.
 
-## 10. Dosyalar
+## 12. Dosyalar
 
 | Ne | Nerede |
 |---|---|
@@ -138,7 +185,7 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 | Görseller | `gorseller/s001.png, s002.png …` |
 | Çıktılar | `cikti/video.mp4, kapak.png, shorts-1.mp4 …` |
 
-## 11. Değişiklik kaydı
+## 13. Değişiklik kaydı
 
 - 11 Aralık 2026: Stil kilitlendi (kullanıcının ilk düz vektör promptu, karaktersiz). Palet videoya göre değişir. El çizimi tarzı düşünüldü, düz vektörde kalındı.
 - 11 Aralık 2026: Sahne temposu referans videoya göre 140 sahne / 9 dk olarak belirlendi.
@@ -148,3 +195,4 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 - 11 Aralık 2026 (akşam, 4): Kullanıcı: "Olmuş ama biraz daha sade olması gerekiyor." Tarama çıkarıldı, gölge azaltıldı, arka planlar sadeleştirildi (birkaç çizgi, sakin boşluk).
 - 11 Aralık 2026 (akşam, 5): Kullanıcı: "İnsan silüetleri bu son verdiğin görsel stil tarzında olsun, ancak dış mekan ortamlar ve sahneler biraz daha sadeleşsin." İnsan figürleri aynen kaldı; mekânlar, özellikle açık hava, birkaç düz şekle ve birkaç çizgiye indirildi.
 - 11 Aralık 2026 (gece): Kullanıcı: "Tamam bu, bu stil tarzını kilitle." Stil kilitlendi; bundan sonraki bütün videolarda bu stil cümlesi aynen kullanılır, sadece palet değişir.
+- 11 Aralık 2026 (gece): Kullanıcı kararları Claude'a bıraktı: "Referans videosunu baştan sona tekrar incele ... tüm durumları en güzel şekilde belirle." Referans incelendi (136 sahne, tam anlatım dökümü, ses ölçümü). Değişenler: yıl sayacı + imza sesi kaldırıldı (anlatım ilk saniyede başlar); müzik ve efekt yok; her cümleye bir durağan görsel; kamera hareketi yok denecek kadar az; etiketler el yazısı görünümlü; sözlü abone/beğen çağrısı yok, bitiş ekranı var; kapanış son cümlesi başa döner; konuşma hızı 5,8 hece/sn. Stil cümlesi değişmedi.

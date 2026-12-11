@@ -1,6 +1,6 @@
 # Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?
 
-Açılış: yıl sayacı 2026 → 800, imza sesiyle.
+Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla görünür (MS ~800). Müzik ve ses efekti yok.
 
 Seslendirmeye sadece düz metin girer. `Etiketler` satırları ekrana yazılır, okunmaz.
 
@@ -24,7 +24,9 @@ Adamın bulduğu şey, yirmi bin kişiyi saklayabildiği tahmin edilen dev bir y
 
 Peki bunu kim kazdı? İnsanlar neden güneşi bırakıp kendilerini taşın içine gömdü?
 
-Cevaplar şaşırtıcı. Bu şehrin asıl sırrı derinliği değil, kapıları. Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.
+Cevap, sandığından çok daha şaşırtıcı. Bu şehrin asıl sırrı derinliği değil, kapıları. Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.
+
+Ama bu sırrı çözmek için önce, bu şehrin neden tam burada kazılabildiğini anlamamız gerekiyor.
 
 Etiketler: −85 METRE | ~800 · KAPADOKYA | 1963 · DERİNKUYU, NEVŞEHİR | ~20.000 KİŞİ | KİM? · NEDEN?
 
@@ -84,7 +86,7 @@ Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak. Kaçarsan her ş
 
 Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
 
-Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor. Akıncılar geldiğinde boş evler, sessiz bir köy buluyor. İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor.
+Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor. Akıncılar geldiğinde boş evler, sessiz bir köy buluyor. İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor. Bir çocuğun ağlaması, bir keçinin melemesi bile her şeyi bitirebilirdi.
 
 Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı. On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de bölge halkının yeraltına sığındığı anlatılır.
 
@@ -101,6 +103,8 @@ Etiketler: KAPADOKYA: ORDULARIN YOLU | ARAP–BİZANS SAVAŞLARI · ~780–1180 
 Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler. Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var. Yani burası sadece bir saklanma yeri değil. Burası, yaşamak için tasarlanmış.
 
 Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor. Ve en alt katlarda, kayaya oyulmuş bir kilise.
+
+Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu.
 
 Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar. Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi. Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış. İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.
 
@@ -120,7 +124,7 @@ Etiketler: AHIR | ŞARAP İŞLİĞİ | TANDIR | OKUL? | KİLİSE | HAVALANDIRMA 
 
 İşte en şaşırtıcı kısım.
 
-Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil. Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler, yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu. Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca, bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
+Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil. Şöyle düşün: Bu şehrin belki iki bin yedi yüz yıllık hikâyesini tek bir güne sığdırsak, insanların onu son kez kullandığı an, gece yarısına bir saat kala gelir. Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler, yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu. Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca, bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
 
 Sonra bin dokuz yüz yirmi üç geldi. Türkiye ile Yunanistan arasındaki nüfus mübadelesiyle, bölgenin Rum Ortodoks halkı Yunanistan'a gitti. Şehir terk edildi, girişleri evlerin bodrumlarında kaldı ve zamanla unutuldu. Yaklaşık kırk yıl boyunca. Ta ki o duvar yıkılana kadar.
 
@@ -136,7 +140,7 @@ Ve belki en ilginci: İki bin on dört yılında Nevşehir'de, bir kentsel dön�
 
 Yani belki şu anda, Kapadokya'da birinin evinin altında, hâlâ kimsenin görmediği bir şehir bekliyor.
 
-Sence Kapadokya'nın altında daha neler var? Yorumlarda buluşalım. Bir sonraki videoda, Anadolu'nun çok daha eski bir sırrına ineceğiz.
+Tek bir duvarın arkasında.
 
 Etiketler: 1909 | 1923 · NÜFUS MÜBADELESİ | ~40 YIL UNUTULDU | KİM? → NESİLLER BOYU | 8 KAT GEZİLEBİLİR · GERİSİ? | 2014 · NEVŞEHİR
 
