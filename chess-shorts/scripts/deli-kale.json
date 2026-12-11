@@ -1,0 +1,190 @@
+{
+  "id": "deli-kale",
+  "title": "DELİ KALE",
+  "subtitle": "Ters Köşe",
+  "fen": "7k/7p/7P/p2p4/P7/3Q4/1r4PK/8 w - - 0 1",
+  "orientation": "white",
+  "theme": "lavender",
+  "pieceSet": "celtic",
+  "source": "Özgün, kurgulanmış oyunsonu. Stockfish derinlik 24: 1.Vd4+! Şg8 2.Vg7# (ya da 1.Vc3+) ile 2 hamlede mat. Doğal görünen 1.Vxd5? siyah şahın bütün hamlelerini alır; 1...Kxg2+!! ile kale her hamlede şah çeker, alınırsa pat: değerlendirme 0,00.",
+  "scenes": [
+    {
+      "say": "Beyaz kazanmak üzere. Vezire karşı siyahın sadece bir kalesi var.",
+      "caption": "VEZİR VAR: *KAZANÇ YAKIN*",
+      "mood": "smile",
+      "mark": "start"
+    },
+    {
+      "move": "Qxd5",
+      "glyph": "?",
+      "say": "Beyaz d5'teki son piyonu da alıyor. Çok doğal bir hamle.",
+      "caption": "Vxd5? *DOĞAL HAMLE*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Ama artık siyah şahın hiç hamlesi yok. g8'i vezir, g7'yi h6'daki piyon tutuyor. Siyahın oynayabileceği tek taş kalesi.",
+      "caption": "ŞAHIN *HAMLESİ YOK*",
+      "mood": "think",
+      "arrows": [
+        [
+          "d5",
+          "g8",
+          "red"
+        ],
+        [
+          "h6",
+          "g7",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "g7",
+          "red"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Rxg2+",
+      "glyph": "!!",
+      "say": "Kale g2'deki piyonu alıp şah çekiyor.",
+      "caption": "Kxg2+!! *DELİ KALE*",
+      "mood": "shock"
+    },
+    {
+      "moves": [
+        "Kh3",
+        "Rg3+"
+      ],
+      "say": "Şah kaçarsa kale peşini bırakmıyor. Her hamlede yanına gelip yeniden şah çekiyor.",
+      "caption": "Kg3+ *YİNE ŞAH*",
+      "mood": "think"
+    },
+    {
+      "move": "Kxg3",
+      "say": "Kaleyi alırsa siyahın hiç yasal hamlesi kalmıyor ve şahı tehdit altında değil. Oyun pat, yani berabere.",
+      "caption": "Şxg3 *PAT*",
+      "mood": "sad",
+      "highlights": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "PAT!",
+        "color": "red"
+      }
+    },
+    {
+      "goto": "start",
+      "move": "Qd4+",
+      "glyph": "!",
+      "say": "Geri saralım. Doğrusu önce şah çekmek. Vezir d4'ten şah çekiyor.",
+      "caption": "Vd4+! *ÖNCE ŞAH*",
+      "mood": "smile"
+    },
+    {
+      "moves": [
+        "Kg8",
+        "Qg7#"
+      ],
+      "say": "Şah g8'e gidiyor ve vezir g7'de mat ediyor. h6'daki piyon veziri koruyor.",
+      "caption": "Vg7# *MAT*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "h6",
+          "green"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Rakibin hiç hamlesi kalmayınca, son taşı kendini feda edebilir. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": [
+      "KAZANIRKEN",
+      "*BERABERE!*"
+    ],
+    "chip": "Ters Köşe",
+    "highlights": [
+      [
+        "g2",
+        "red"
+      ],
+      [
+        "h8",
+        "yellow"
+      ]
+    ],
+    "sticker": {
+      "text": "PAT TUZAĞI",
+      "color": "red",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Vezir varken berabere: deli kale ♟️",
+      "Son piyonu aldı, oyun pat oldu | ChessLab",
+      "Kazanan taraf tek hamlede beraberliğe düştü | Satranç"
+    ],
+    "description": "Beyazın veziri var, siyahın sadece kalesi. Beyaz son piyonu da alıyor: Vxd5? Ama artık siyah şahın hiç hamlesi yok. Siyah kalesini feda ediyor: Kxg2+!! Kale her hamlede şah çekiyor; alınırsa pat, kaçılırsa yine şah. Doğrusu önce şah çekmekti: Vd4+! Şg8 Vg7# ile mat.\n\nVideoda:\n• Doğal görünen Vxd5? neden berabere\n• Deli kale: kendini feda eden kale\n• Doğru yol: Vd4+! ve Vg7#\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#pat",
+      "#oyunsonu",
+      "#satranctaktik",
+      "#delikale"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "pat",
+      "deli kale",
+      "pat tuzağı",
+      "vezir kale oyunsonu",
+      "oyun sonu",
+      "beraberlik",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "stalemate",
+      "desperado rook"
+    ],
+    "pinnedComment": "Rakibin şahı hiç oynayamıyorsa önce şah çek: yoksa son taşı kendini feda edip pat yapar ♟️"
+  }
+}

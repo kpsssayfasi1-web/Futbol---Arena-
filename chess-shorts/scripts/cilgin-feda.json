@@ -1,0 +1,172 @@
+{
+  "id": "cilgin-feda",
+  "title": "İKİ FİL FEDASI",
+  "subtitle": "Ya Zafer Ya Felaket",
+  "fen": "r2q1rk1/pp2bppp/2n1pn2/3N4/3P4/2PB3R/PPQ2PPP/5RK1 w - - 0 1",
+  "orientation": "white",
+  "theme": "burgundy",
+  "pieceSet": "merida",
+  "source": "Özgün, kurgulanmış pozisyon. Stockfish derinlik 24: 1.Fxh7+!! Şh8 2.Fg8+!! Şxg8 3.Axf6+ gxf6 4.Vh7# ile 4 hamlede mat. İlk iki hamle tek çözüm (ikinci en iyi ilk hamle 1.Axf6+ 6 hamlede mat, ikinci hamlede 2.Axf6 8 hamlede mat); siyah her hamlede en uzun direnişi oynuyor.",
+  "scenes": [
+    {
+      "say": "Bu feda ya zaferle ya felaketle biter. d5'teki at tehdit altında; e6'daki piyon onu almak üzere. Beyazın fili ve h3'teki kalesi şaha bakıyor.",
+      "caption": "AT TEHDİTTE: *FEDA ZAMANI*",
+      "mood": "worried",
+      "threat": [
+        "d5"
+      ],
+      "threatAt": 3.0,
+      "arrows": [
+        [
+          "e6",
+          "d5",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Bxh7+",
+      "glyph": "!!",
+      "say": "Beyaz atı kurtarmıyor. Fil h7'deki piyonu alıp şah çekiyor.",
+      "caption": "Fxh7+!! *FİL FEDASI*",
+      "mood": "shock"
+    },
+    {
+      "move": "Kh8",
+      "say": "Şah h8'e kaçıyor. En uzun direniş bu.",
+      "caption": "Şh8 *SAKLANIYOR*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Bg8+",
+      "glyph": "!!",
+      "say": "Fil durmuyor. g8'e gidip yine şah çekiyor. Bu ikinci feda.",
+      "caption": "Fg8+!! *İKİNCİ FEDA*",
+      "mood": "shock"
+    },
+    {
+      "move": "Kxg8",
+      "say": "Şah fili almak zorunda kalıyor. h7'ye dönemez; h dosyasında artık beyaz kale bekliyor.",
+      "caption": "Şxg8 *ZORUNLU*",
+      "mood": "think",
+      "arrows": [
+        [
+          "h3",
+          "h8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Nxf6+",
+        "gxf6"
+      ],
+      "say": "At f6'daki atı alıp şah çekiyor. g7'deki piyon atı alıyor ve h7'yi koruyan kimse kalmıyor.",
+      "caption": "Axf6+ *SON SAVUNUCU*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "h7",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Qh7#",
+      "say": "Vezir h7'ye geliyor. h3'teki kale veziri koruyor. Bu mat.",
+      "caption": "Vh7# *ZAFER*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "h3",
+          "h7",
+          "green"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "İki fil fedası, bir at, sonra mat. Bu kez feda zaferle bitti. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "YA ZAFER,",
+      "*YA FELAKET*"
+    ],
+    "chip": "Ya Zafer Ya Felaket",
+    "highlights": [
+      [
+        "h7",
+        "red"
+      ]
+    ],
+    "arrows": [
+      [
+        "d3",
+        "h7",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "ÇILGIN FEDA",
+      "color": "red",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Bu feda ya zaferle ya felaketle biter ♟️",
+      "İki fil fedası ve 4 hamlede mat: Fxh7+!! Fg8+!! | ChessLab",
+      "Atı kurtarmadı, iki fil verdi, mat etti | Satranç"
+    ],
+    "description": "Beyazın d5'teki atı tehdit altında. Beyaz atı kurtarmıyor; fil h7'de kendini feda ediyor, sonra g8'de bir kez daha. Şah fili almak zorunda kalınca at f6'daki savunucuyu alıyor ve vezir h7'de mat ediyor. Stockfish'e göre iki fil fedası da tek çözüm.\n\nVideoda:\n• Fxh7+!! ile ilk feda\n• Fg8+!!: şahı h dosyasından uzaklaştıran ikinci feda\n• Axf6+ ve Vh7# ile mat\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#filfedası",
+      "#şahmat",
+      "#satranctaktik",
+      "#feda"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "fil fedası",
+      "çifte feda",
+      "şah saldırısı",
+      "4 hamlede mat",
+      "mat kombinasyonu",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "bishop sacrifice",
+      "double sacrifice",
+      "checkmate"
+    ],
+    "pinnedComment": "İkinci fedanın amacı şahı g8'e çekmek; h dosyası kaleyle kapalı kalıyor ♟️",
+    "relatedVideo": "Opera Oyunu: Morphy'nin 17 hamlelik efsane satranç oyunu"
+  }
+}

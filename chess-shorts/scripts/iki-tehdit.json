@@ -1,0 +1,203 @@
+{
+  "id": "iki-tehdit",
+  "title": "BİR HAMLE FARK",
+  "subtitle": "Kıl Payı",
+  "fen": "4r1k1/ppQ2ppp/2p5/3B3R/8/1P6/P3rPPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "neon",
+  "pieceSet": "cburnett",
+  "source": "Özgün, kurgulanmış pozisyon. Siyahın tehdidi 1...Ke1#. Stockfish derinlik 24: 1.Vxf7+! Şh8 2.Kxh7+!! Şxh7 3.Vh5# ile 3 hamlede mat; her beyaz hamlesi tek çözüm (ikinci en iyi ilk hamle 1.Fxf7+ +6,4).",
+  "scenes": [
+    {
+      "say": "İki taraf da mata bir hamle uzakta. Sıra siyahta olsa, kale e1'e iner ve bu mat olurdu.",
+      "caption": "SİYAHIN TEHDİDİ: *Ke1#*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "e2",
+          "e1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "e1",
+          "red"
+        ],
+        [
+          "g1",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Ama sıra beyazda. Yavaş bir hamleye zaman yok. Beyaz her hamlede şah çekmeli ki sıra siyaha hiç geçmesin.",
+      "caption": "SIRA BEYAZDA: *HEP ŞAH*",
+      "mood": "think",
+      "highlights": [
+        [
+          "g8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Qxf7+",
+      "glyph": "!",
+      "say": "Vezir f7'deki piyonu alıp şah çekiyor. d5'teki fil veziri koruyor.",
+      "caption": "Vxf7+! *FİL KORUYOR*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "d5",
+          "f7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Kh8",
+      "say": "Şahın gidebileceği tek kare h8.",
+      "caption": "Şh8: *TEK KARE: h8*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Rxh7+",
+      "glyph": "!!",
+      "say": "Şimdi kale h7'deki piyonu alıp şah çekiyor. Bu bir feda.",
+      "caption": "Kxh7+!! *KALE FEDASI*",
+      "mood": "shock"
+    },
+    {
+      "move": "Kxh7",
+      "say": "Şah kaleyi almak zorunda. g8'i hem vezir hem fil tutuyor, g7'de de kendi piyonu var.",
+      "caption": "Şxh7 *ZORUNLU*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh5#",
+      "say": "Vezir h5'e gelip şah çekiyor. g8'i fil, g6 ve h6'yı vezir tutuyor. Bu mat.",
+      "caption": "Vh5# *MAT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "d5",
+          "g8",
+          "green"
+        ]
+      ],
+      "highlights": [
+        [
+          "g6",
+          "red"
+        ],
+        [
+          "h6",
+          "red"
+        ],
+        [
+          "g8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Siyahın matı bir hamle uzaktaydı. Beyaz her hamlede şah çekerek o hamleyi hiç vermedi. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "İKİSİ DE MATA",
+      "*BİR HAMLE UZAK*"
+    ],
+    "chip": "Kıl Payı",
+    "highlights": [
+      [
+        "e1",
+        "red"
+      ],
+      [
+        "h7",
+        "red"
+      ]
+    ],
+    "arrows": [
+      [
+        "e2",
+        "e1",
+        "red"
+      ],
+      [
+        "h5",
+        "h7",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "SIRA BEYAZDA",
+      "color": "gold",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "worried",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "İki taraf da mata bir hamle uzakta ♟️",
+      "Kıl payı mat: Vxf7+! Kxh7+!! Vh5# | ChessLab",
+      "Sıra beyazda: her hamlede şah, sonra mat | Satranç"
+    ],
+    "description": "Siyah tek hamlede mat ediyor: kale e1'e inerse oyun biter. Ama sıra beyazda ve yavaş bir hamleye zaman yok. Beyaz her hamlede şah çekiyor: Vxf7+!, kale fedası Kxh7+!! ve Vh5# ile üç hamlede mat. Siyahın matı bir hamle uzakta kalıyor.\n\nVideoda:\n• İki tarafın mat tehdidi\n• Neden her hamle şah olmalı\n• Kale fedası ve Vh5# ile mat\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#şahmat",
+      "#kalefedası",
+      "#satranctaktik",
+      "#matyarışı"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "kıl payı",
+      "mat yarışı",
+      "kale fedası",
+      "arka yatay",
+      "3 hamlede mat",
+      "mat kombinasyonu",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "rook sacrifice",
+      "mating race"
+    ],
+    "pinnedComment": "Rakibin matı bir hamle uzaktayken tek yol hiç durmadan şah çekmek ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "id": "kenardaki-at",
+  "title": "KENARDAKİ AT",
+  "subtitle": "Yanlış Bilinenler",
+  "fen": "r2q1rk1/pp1b1p1p/2p1p1pQ/8/3P1N2/2P5/PPB2PPP/R4RK1 w - - 0 1",
+  "orientation": "white",
+  "theme": "marble",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Ah5!! tek çözüm, 3 hamlede mat (ikinci en iyi 1.Kfe1 +6,4). 1...Vf6 (en uzun direniş) 2.Axf6+ Şh8 3.Vxh7#. Diğer savunmalarda 2.Vg7# ya da 2.Vxh7#.",
+  "scenes": [
+    {
+      "say": "Herkesin bildiği bir söz var: at kenarda kötüdür. Kenarda gidebileceği kare azalır.",
+      "caption": "SÖZ: *AT KENARDA KÖTÜDÜR*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Çoğu zaman doğru. Ama bu pozisyonda h6'daki vezir g7'ye bakıyor ve ona yardım edecek ikinci bir taş arıyor.",
+      "caption": "VEZİR *YALNIZ*",
+      "mood": "think",
+      "arrows": [
+        [
+          "h6",
+          "g7",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "g7",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Nh5",
+      "glyph": "!!",
+      "say": "At h5'e, tahtanın kenarına gidiyor. Tehdit: vezir g7'de mat.",
+      "caption": "Ah5!! *KENARA*",
+      "mood": "shock",
+      "arrows": [
+        [
+          "h5",
+          "g7",
+          "red"
+        ],
+        [
+          "h6",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Piyon atı alırsa g6 boşalır. c2'deki fil h7'yi korur ve vezir h7'de hemen mat eder.",
+      "caption": "gxh5 OLMAZ: *Vxh7#*",
+      "mood": "think",
+      "arrows": [
+        [
+          "c2",
+          "h7",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "move": "Qf6",
+      "say": "Siyah en uzun savunmayı seçiyor: vezir f6'ya gelip g7'yi koruyor.",
+      "caption": "Vf6 *g7 KORUNDU*",
+      "mood": "neutral"
+    },
+    {
+      "moves": [
+        "Nxf6+",
+        "Kh8"
+      ],
+      "say": "Kenardaki at f6'daki veziri alıp şah çekiyor. Şah h8'e kaçıyor.",
+      "caption": "Axf6+ *VEZİR GİTTİ*",
+      "mood": "smile"
+    },
+    {
+      "move": "Qxh7#",
+      "say": "Vezir h7'deki piyonu alıyor. f6'daki at veziri koruyor. Bu mat.",
+      "caption": "Vxh7# *MAT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "f6",
+          "h7",
+          "green"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Kural şu: kenardaki at, rakip şaha yakınsa tahtanın en tehlikeli taşı olabilir. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 3,
+    "lines": [
+      "AT KENARDA",
+      "*KÖTÜ DEĞİL!*"
+    ],
+    "chip": "Yanlış Bilinenler",
+    "highlights": [
+      [
+        "g7",
+        "red"
+      ]
+    ],
+    "arrows": [
+      [
+        "h5",
+        "g7",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "3 HAMLEDE MAT",
+      "color": "red",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "At kenarda kötüdür sözü her zaman doğru değil ♟️",
+      "Kenardaki at mat etti: Ah5!! | Yanlış Bilinenler",
+      "Atı kenara koy, 3 hamlede mat et | ChessLab"
+    ],
+    "description": "Satrançta herkesin bildiği söz: at kenarda kötüdür. Çoğu zaman doğru, ama bu pozisyonda beyazı kazandıran tek hamle atı kenara götürmek: Ah5!! At g7'ye saldırıyor ve vezirle birlikte mat tehdit ediyor. Siyah Vf6 ile savunsa da at veziri alıp şah çekiyor ve Vxh7# geliyor.\n\nBu derste öğrenecekler:\n• \"At kenarda kötüdür\" sözü neden çoğu zaman doğru\n• Ah5!!: şaha yakın kenar karesi\n• Vezir ve atla mat\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#satrançdersi",
+      "#şahmat",
+      "#atkenarda",
+      "#satrançöğren"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "satranç dersi",
+      "satranç öğren",
+      "at kenarda kötüdür",
+      "yanlış bilinenler",
+      "at hamlesi",
+      "3 hamlede mat",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "knight on the rim",
+      "chess myths"
+    ],
+    "pinnedComment": "Kenardaki at, şaha yakınsa tahtanın en tehlikeli taşı olabilir ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

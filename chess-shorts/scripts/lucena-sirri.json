@@ -1,0 +1,177 @@
+{
+  "id": "lucena-sirri",
+  "title": "KİTAPTA OLMAYAN POZİSYON",
+  "subtitle": "İlginç Bilgiler",
+  "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+  "orientation": "white",
+  "theme": "paper",
+  "pieceSet": "merida",
+  "verify": {
+    "mode": "result"
+  },
+  "source": "Bilgi: Lucena pozisyonu adını Luis Ramírez de Lucena'dan alır ama onun 1497 tarihli Repetición de Amores e Arte de Axedrez kitabında yer almaz; bilinen ilk anlatımı Alessandro Salvio'nun Il Puttino kitabındadır (1634; ilk baskısı 1604 olabilir). Kaynak: en.wikipedia.org/wiki/Lucena_position, en.wikipedia.org/wiki/Il_Puttino. Hamleler: Stockfish derinlik 24, sonuç modu; her beyaz hamlesi kazancı korur: 1.Kd1+ Şe7 2.Kd4 Ka1 3.Şc7 Kc1+ 4.Şb6 Kb1+ 5.Şc6 Kc1+ 6.Şb5 Kb1+ 7.Kb4 Kc1 8.b8=V.",
+  "scenes": [
+    {
+      "say": "Satrançtaki en ünlü oyunsonu, adını Lucena'dan alıyor. Ama bu pozisyon Lucena'nın kitabında yok.",
+      "caption": "ÜNLÜ AMA *KİTAPTA YOK*",
+      "mood": "think"
+    },
+    {
+      "say": "Lucena'nın kitabı 1497'de basıldı. Pozisyonun bilinen ilk anlatımı ise yüz yılı aşkın süre sonra, İtalyan Alessandro Salvio'nun kitabında.",
+      "caption": "1497: *LUCENA* · İLK ANLATIM: *SALVIO*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Beyazın piyonu terfiye bir kare uzakta, ama kendi şahı önünü kapatıyor. Şah çıkarsa siyah kale arkadan şah çekmeye başlar.",
+      "caption": "TERFİYE *BİR KARE*",
+      "mood": "worried",
+      "highlights": [
+        [
+          "b8",
+          "yellow"
+        ]
+      ],
+      "arrows": [
+        [
+          "a2",
+          "a8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Rd1+",
+        "Ke7"
+      ],
+      "say": "Önce kale d1'den şah çekip siyah şahı uzaklaştırıyor.",
+      "caption": "Kd1+ *ŞAHI KES*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rd4",
+      "say": "Sonra kale d4'e, dördüncü yataya geçiyor. Bu kare birazdan bir köprü olacak.",
+      "caption": "Kd4 *KÖPRÜ HAZIRLIĞI*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "d4",
+          "green"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Ra1",
+        "Kc7",
+        "Rc1+",
+        "Kb6",
+        "Rb1+",
+        "Kc6",
+        "Rc1+",
+        "Kb5",
+        "Rb1+"
+      ],
+      "fast": true,
+      "say": "Şah dışarı çıkıyor. Kale arkadan şah çekiyor, şah da her şahta kaleye doğru bir adım yaklaşıyor.",
+      "caption": "ŞAH *YAĞMURU*",
+      "mood": "think"
+    },
+    {
+      "move": "Rb4",
+      "say": "Ve köprü kuruldu. Kale b4'e girip şahları kesiyor.",
+      "caption": "Kb4 *KÖPRÜ*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "b4",
+          "green"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Rc1",
+        "b8=Q"
+      ],
+      "say": "Siyahın şah çekecek yeri kalmadı. Piyon vezir oluyor.",
+      "caption": "b8=V *TERFİ*",
+      "mood": "excited",
+      "banner": {
+        "text": "TERFİ!",
+        "color": "green"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Kale oyunsonlarının en önemli tekniği, adını yanlış kişiden alıyor. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 7,
+    "lines": [
+      "KİTAPTA",
+      "*OLMAYAN POZİSYON*"
+    ],
+    "chip": "İlginç Bilgiler",
+    "highlights": [
+      [
+        "b4",
+        "green"
+      ]
+    ],
+    "sticker": {
+      "text": "1497",
+      "color": "gold",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "think",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Lucena pozisyonu Lucena'nın kitabında yok ♟️",
+      "Satrancın en ünlü oyunsonunun yanlış adı | ChessLab",
+      "Köprü kurmak: kale oyunsonunda terfi | Satranç"
+    ],
+    "description": "Kale oyunsonlarının en ünlü pozisyonu adını Luis Ramírez de Lucena'dan alıyor, ama pozisyon onun 1497'de basılan kitabında yer almıyor. Bilinen ilk anlatımı İtalyan Alessandro Salvio'nun kitabında. Videoda pozisyonun kazanma yolu var: kale önce şahı keser, sonra dördüncü yataydan köprü kurar ve piyon vezir olur.\n\nVideoda:\n• Lucena pozisyonunun adının hikâyesi\n• Kd1+ ile siyah şahı kesmek\n• Köprü: Kd4 ve Kb4\n• Terfi\n\nKaynak: Wikipedia, \"Lucena position\" ve \"Il Puttino\".\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#lucena",
+      "#oyunsonu",
+      "#kaleoyunsonu",
+      "#satrançtarihi"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "lucena pozisyonu",
+      "köprü kurmak",
+      "kale oyunsonu",
+      "oyun sonu",
+      "terfi",
+      "satranç tarihi",
+      "ilginç bilgiler",
+      "chess",
+      "chess shorts",
+      "lucena position",
+      "building a bridge"
+    ],
+    "pinnedComment": "Lucena pozisyonu Lucena'nın kitabında yok; bilinen ilk anlatımı Salvio'nun kitabında ♟️"
+  }
+}

@@ -63,6 +63,14 @@ test('engine: the fastest mate passes', { skip: !hasStockfish }, async () => {
   assert.deepStrictEqual(res.errors, []);
 });
 
+test('engine: a "good" move may be slower than the best but must keep the win', { skip: !hasStockfish }, async () => {
+  // Rd8# mates at once; Rd7 is slower but keeps a clear win, h3 too (the extra rook); a "good" blunder is an error
+  const ok = await verifyScript(base([{ move: 'Rd7', say: 'Kale d7.', good: true }]), { depth: 12 });
+  assert.deepStrictEqual(ok.errors, []);
+  const bad = await verifyScript({ id: 't', fen: '6k1/5ppp/8/8/8/8/1q3PPP/3R2K1 w - - 0 1', subtitle: 'Mat Deseni Dersi', scenes: [{ move: 'Rd2', say: 'Kale d2.', good: true }] }, { depth: 12 });
+  assert.match(bad.errors.join('\n'), /iyi hamle/);
+});
+
 test('square names in capitalised text (title, subtitle, cover) are errors', async () => {
   const res = await check(base([{ say: 'x' }], { title: 'ZAYIF KARE: g7', cover: { lines: ['h3 DEĞİL,', '*g3!*'] } }));
   assert.strictEqual(res.errors.filter((e) => /kare adı/.test(e)).length, 3);

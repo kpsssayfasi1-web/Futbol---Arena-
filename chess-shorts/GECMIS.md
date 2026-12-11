@@ -31,3 +31,11 @@ tekrarlanmaz) ve video bitince en alta bir satır ekler.
 | 24 | 2026-12-08 | `opera-oyunu` | 30. Ölümsüz Oyun (uzun) | Opera Oyunu, Morphy 1858: Vb3!, Axb5!, Kxd7!, Vb8+!! ve opera matı · hafta konusu |
 | 25 | 2026-12-08 | `kolaydan-imkansiza` | 33. Kolaydan İmkânsıza (uzun) | 10 seviye mat: 1 hamleden 4 hamleye, tek çözümlü (son: Vh3!!) · hafta konusu |
 | 26 | 2026-12-08 | `handikap-maclari` | 39. Handikap Maçları (uzun) | Atsız, kalesiz, vezirsiz Stockfish (derinlik 18) beceri 5'e karşı: 3 maç, 3 galibiyet |
+| 27 | 2026-12-11 | `iki-tehdit` | 20. Kıl Payı | İkisi de mata bir hamle uzak: Vxf7+!, Kxh7+!! ve Vh5# · hafta konusu |
+| 28 | 2026-12-11 | `sessiz-piyon` | 19. Motorun Hamlesi | Sessiz c3!!: b1–h7 köşegenini açar, a5–e1'i kapatır; Vxg7# |
+| 29 | 2026-12-11 | `cilgin-feda` | 22. Ya Zafer Ya Felaket | İki fil fedası Fxh7+!!, Fg8+!!; Axf6+ ve Vh7# · hafta konusu |
+| 30 | 2026-12-11 | `kenardaki-at` | 28. Yanlış Bilinenler (ders) | "At kenarda kötüdür" tutmuyor: Ah5!! ve Vxh7# |
+| 31 | 2026-12-11 | `rokla-mat` | 25. Nadir Matlar | Ae5+!! ile c6'daki atı sapt, O-O-O# |
+| 32 | 2026-12-11 | `uc-seviye` | 23. Acemi, Orta, Usta | Vxh2+?? / Fxa4 (iyi) / Kh6!! ve Af2# |
+| 33 | 2026-12-11 | `deli-kale` | 17. Ters Köşe | Vxd5? sonrası deli kale Kxg2+!! ile pat; doğrusu Vd4+! ve Vg7# |
+| 34 | 2026-12-11 | `lucena-sirri` | 21. İlginç Bilgiler | Lucena pozisyonu Lucena'nın 1497 kitabında yok; ilk anlatım Salvio (1634). Köprü kurma |

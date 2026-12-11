@@ -1,0 +1,174 @@
+{
+  "id": "rokla-mat",
+  "title": "ROKLA GELEN MAT",
+  "subtitle": "Nadir Matlar",
+  "fen": "r1bq3r/pp3ppp/2n5/7B/1QN5/3k4/PP3PPP/R3K3 w Q - 0 1",
+  "orientation": "white",
+  "theme": "royal",
+  "pieceSet": "mpchess",
+  "source": "Özgün, kurgulanmış pozisyon. Stockfish derinlik 24: 1.Ae5+!! Axe5 2.O-O-O# ile 2 hamlede mat; iki beyaz hamlesi de tek çözüm (ikinci en iyi ilk hamle 1.Fg6+ 4 hamlede mat; ikinci hamlede Kd1+ şahı c2'ye kaçırır, mat değil). 1...Şc2 da 2.Vb3# ile mat.",
+  "scenes": [
+    {
+      "say": "Satrancın en nadir matlarından biri: rokla mat. Siyah bir kale fazla, ama şahı d3'e kadar sürüklenmiş, beyaz taşların ortasında kalmış.",
+      "caption": "NADİR MAT: *ROKLA*",
+      "mood": "think",
+      "highlights": [
+        [
+          "d3",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Beyazın şahı ve kalesi hiç oynamadı; b1, c1 ve d1 boş, rok hakkı duruyor. Ama hemen rok yaparsa, c6'daki at d4'e girip şahın önünü kapatır.",
+      "caption": "ENGEL: *c6'DAKİ AT*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "a1",
+          "d1",
+          "blue"
+        ],
+        [
+          "c6",
+          "d4",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "d4",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Ne5+",
+      "glyph": "!!",
+      "say": "Bu yüzden önce at e5'ten şah çekiyor. Bu bir feda; amacı c6'daki atı yerinden çekmek.",
+      "caption": "Ae5+!! *AT FEDASI*",
+      "mood": "shock"
+    },
+    {
+      "move": "Nxe5",
+      "say": "c6'daki at, beyaz atı alıyor. Artık d4'e gidemez. Şah c2'ye kaçsaydı, vezir b3'te mat ederdi.",
+      "caption": "Axe5 *AT SAPTI*",
+      "mood": "neutral"
+    },
+    {
+      "move": "O-O-O#",
+      "say": "Şimdi rok. Şah c1'e, kale d1'e geçiyor ve şah çekiyor. c2'yi şah, e2'yi fil, c3'ü vezir tutuyor. Bu mat.",
+      "caption": "O-O-O# *ROKLA MAT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "h5",
+          "e2",
+          "green"
+        ],
+        [
+          "b4",
+          "c3",
+          "green"
+        ]
+      ],
+      "highlights": [
+        [
+          "c2",
+          "red"
+        ],
+        [
+          "e2",
+          "red"
+        ],
+        [
+          "c3",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Rok çoğu zaman savunma hamlesidir. Bu kez son vuruş oldu. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 2,
+    "lines": [
+      "ROK YAP,",
+      "*MAT ET!*"
+    ],
+    "chip": "Nadir Matlar",
+    "highlights": [
+      [
+        "d3",
+        "red"
+      ]
+    ],
+    "arrows": [
+      [
+        "a1",
+        "d1",
+        "blue"
+      ]
+    ],
+    "sticker": {
+      "text": "2 HAMLEDE MAT",
+      "color": "gold",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "smile",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Satrancın en nadir matı: rokla mat ♟️",
+      "At fedası, sonra O-O-O# | ChessLab",
+      "Rok yaparak mat etmek: Ae5+!! ve O-O-O# | Satranç"
+    ],
+    "description": "Siyah bir kale fazla, ama şahı d3'e kadar sürüklenmiş. Beyazın rok hakkı duruyor; tek engel c6'daki at, rok yapılırsa d4'e girip araya girer. Beyaz önce Ae5+!! ile atı feda edip bu atı saptırıyor, sonra uzun rok: O-O-O#. Kale d1'den şah çekiyor ve şahın kaçacak karesi kalmıyor.\n\nVideoda:\n• Neden hemen rok olmuyor\n• Ae5+!!: savunucuyu saptıran feda\n• O-O-O# ile rokla mat\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#roklamat",
+      "#nadirmat",
+      "#şahmat",
+      "#rok"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "rokla mat",
+      "uzun rok",
+      "nadir mat",
+      "at fedası",
+      "2 hamlede mat",
+      "şah avı",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "castling checkmate",
+      "rare checkmate"
+    ],
+    "pinnedComment": "Rok bazen savunma değil son vuruştur: O-O-O# ♟️",
+    "relatedVideo": "Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor"
+  }
+}

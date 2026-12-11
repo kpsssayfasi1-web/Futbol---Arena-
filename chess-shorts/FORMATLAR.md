@@ -451,6 +451,8 @@ Normal video. Aynı pozisyonda üç seviyenin hamlesi art arda gösterilir.
   4. usta: gizli kombinasyon, MAT ya da kesin kazanç
 * Seviyeler gerçek oyunculara ya da Elo puanlarına mal edilmez ("800 Elo oyuncu bunu oynar" denmez); hamlelerin
   farkı Stockfish değerlendirmesiyle gösterilir. Usta hamlesi Stockfish'in en iyi hamlesidir.
+* Orta seviye hamlesinin sahnesine `"good": true` yazılır: `verify.js` bu hamlenin en iyi hamle olmasını
+  beklemez ama kazancı (mat ya da +2) koruduğunu denetler.
 * Sayaç yok, izleyiciye soru yok.
 
 > Chess Lab için shorts videosu yapalım. Format: Acemi, Orta, Usta. Konu: sen seç.

@@ -21,7 +21,8 @@
 // Per-script options: "verify": { "mode": "mate" | "eval" | "result" (endgames: every move keeps win/draw), "unique": true, "tolerance": 50,
 //   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca) }
 // Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
-//   "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
+//   "good": true (a good but not the best move, shown on purpose, e.g. the middle level in "Acemi, Orta, Usta":
+//   it must keep a clear win, mate or at least +2), "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
 //   scenes with "goto" count as side lines too). A mistake shown on purpose carries "glyph": "?" or "??".
 const fs = require('fs');
 const path = require('path');
@@ -93,6 +94,7 @@ function replay(script) {
         glyph: k === sans.length - 1 ? scene.glyph || null : null, fast: !!scene.fast, scene: i,
         sideline: !!(scene.goto || scene.alt),
         only: k === sans.length - 1 && !!scene.only, // "the only move": every other move is clearly worse // "what if" scenes show a weaker defence on purpose
+        good: k === sans.length - 1 && !!scene.good, // a good but not the best move (format 23 "orta" level): must keep a clear win
       };
     });
     scenes.push({ scene, index: i, start, end: chess.fen(), moves });
@@ -321,6 +323,11 @@ async function engineChecks(script, scenes, out, depth) {
       out.lines.push(`${m.sanTr}${m.glyph || ''}: en iyi ${best.move} (${best.mate !== null ? 'M' + best.mate : (best.cp / 100).toFixed(2)}), oynanan ${mine ? (mine.mate !== null ? 'M' + mine.mate : (mine.cp / 100).toFixed(2)) : 'ilk 3 dışında'}`);
 
       const played = mine || res;
+      if (m.good) {
+        // "good": true shows a good but not the best move on purpose; it must still keep a clear win (mate or +2)
+        if (cls(played) < 1) err(m, `"iyi hamle" (good) denmiş ama kazancı korumuyor (${played.mate !== null ? 'M' + played.mate : (played.cp / 100).toFixed(2)})`);
+        continue;
+      }
       if (mistake) {
         if (mode === 'result' ? cls(played) >= cls(best) : loss < 100) err(m, `"${m.glyph}" ile hata denmiş ama hamle kaybettirmiyor (kayıp ${(loss / 100).toFixed(2)})`);
         continue;
