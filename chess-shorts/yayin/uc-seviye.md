@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — uc-seviye
 
-Video: `output/uc-seviye.mp4` (56 sn) · Kapak: `output/uc-seviye_kapak.jpg`
+Video: `output/uc-seviye.mp4` (61 sn) · Kapak: `output/uc-seviye_kapak.jpg`
 
 ## Başlık önerileri
 
