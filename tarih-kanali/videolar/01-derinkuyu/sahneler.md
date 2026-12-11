@@ -11,7 +11,7 @@ Açılış: yıl sayacı 2026 → 800, imza sesiyle (görsel gerekmez, montajda 
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Extremely simplified minimalist doodle illustration: thick uniform black outlines, very few lines, flat muted color fills with no shading, no texture and no gradients, plain off-white background, only the few essential objects of the scene drawn as simple shapes, lots of empty space. No main character; any people are tiny, extremely simple figures with small plain skin-tone round heads and no facial features.
+Hand-drawn digital cartoon illustration in an editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, soft subtle shading with light ink hatching, faint paper grain and a soft vignette, moderately detailed backgrounds drawn with simple ink strokes, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
@@ -227,7 +227,7 @@ A piece of soft tuff crumbling into sand in an open palm, gentle warm light.
 
 > Derinkuyu yalnız da değil.
 
-Simple hand-drawn map of the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.
+Aged parchment map drawn in ink, showing the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.
 
 **036 · aynı görsel: s034.png** · ~1:54 · Kamera: iki şehir arası işaretlenir
 
@@ -341,7 +341,7 @@ An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timb
 
 > Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan,
 
-Simple hand-drawn map of Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, deep blue sea, warm land, no labels, no borders.
+Aged parchment map drawn in ink, showing Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, faded blue-grey sea, warm land, no labels, no borders.
 
 **056 · s051.png** · ~2:54 · Kamera: yavaş yaklaş · Etiket: **KRAL MİDAS**
 

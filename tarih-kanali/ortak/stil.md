@@ -2,7 +2,7 @@
 
 Stil her videoda aynı kalır. Renk paleti videoya göre değişir. Kanalın kendi karakteri yok.
 
-Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?") yakın ama ondan da sade, aşırı basitleştirilmiş çizim (kullanıcı kararları, 11 Aralık 2026: önce "referans gibi", sonra "aşırı basitleştirilmiş olsun"). O kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. Önceki düz vektör stil bırakıldı.
+Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?") çok yakın el çizimi çizgi film tarzı (kullanıcı kararları, 11 Aralık 2026: önce "referans gibi", sonra "aşırı basitleştirilmiş", sonra "aşırı sadeleşti, referans videodaki gibi olsun"). O kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. Önceki düz vektör stil bırakıldı.
 
 ## Bir sahne yazısının yapısı
 
@@ -11,7 +11,7 @@ Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Tür
 ### Stil (sabit)
 
 ```
-Extremely simplified minimalist doodle illustration: thick uniform black outlines, very few lines, flat muted color fills with no shading, no texture and no gradients, plain off-white background, only the few essential objects of the scene drawn as simple shapes, lots of empty space. No main character; any people are tiny, extremely simple figures with small plain skin-tone round heads and no facial features.
+Hand-drawn digital cartoon illustration in an editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, soft subtle shading with light ink hatching, faint paper grain and a soft vignette, moderately detailed backgrounds drawn with simple ink strokes, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
 ```
 
 ### Son ek (sabit)
@@ -41,6 +41,6 @@ Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep
 - Görsellerde yazı, harf, rakam yok. Etiketleri Claude montajda ekler.
 - Kanal karakteri yok; insanlar sadece küçük, sade figürler.
 - Gökyüzü sade ve soluk; yeraltı sahnelerinde gökyüzü yok, ışık kandilden gelir.
-- İnsanlar minik, çok basit figürler: ten rengi küçük yuvarlak kafa, yüz çizgisi yok. Beyaz yuvarlak kafa yok.
-- Sahnede sadece birkaç temel nesne; boş alan bol. Ayrıntı, doku, gölge yok.
+- İnsanlar sade çizgi film figürleri: ten rengi yuvarlak kafa, nokta göz, basit saç. Beyaz yuvarlak kafa yok.
+- Haritalar eski parşömen harita gibi, mürekkeple çizilmiş.
 - Derinlik için katmanlı kompozisyon: ön plan, orta plan, arka plan.
