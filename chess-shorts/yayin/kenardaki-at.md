@@ -5,7 +5,7 @@ Video: `output/kenardaki-at.mp4` (56 sn) · Kapak: `output/kenardaki-at_kapak.jp
 ## Başlık önerileri
 
 1. At kenarda kötüdür sözü her zaman doğru değil ♟️  _(48 karakter)_
-2. Kenardaki at mat etti: Ah5!! | Yanlış Bilinenler  _(48 karakter)_
+2. Kenardaki at mat getirdi: Ah5!! | Yanlış Bilinenler  _(48 karakter)_
 3. Atı kenara koy, 3 hamlede mat et | ChessLab  _(43 karakter)_
 
 ## Açıklama
