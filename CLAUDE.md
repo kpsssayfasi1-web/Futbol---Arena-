@@ -66,6 +66,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   Son hamle rengi tahtaya göre otomatik değişir; önemli tehditlerde `"threat"` ile taş kısa titrer (FORMATLAR.md, ev kuralı 12).
 - Ok renklerinin sabit anlamı var: kırmızı saldırı/tehdit, yeşil iyi hamle/koruma, mavi plan, sarı dikkat; oklar anlatımla
   aynı anda çizilir (`arrowsAt`). `verify.js` denetler (FORMATLAR.md, ev kuralı 13).
+- Hamle animasyonları: asıl anlarda ışık hüzmesi (`beams`), parlayan hat (`lanes`) ve spot ışığı (`spotlight`), okların
+  renk anlamıyla; bir videoda 3–5 an. Kamera eğilmez, tahta hep tepeden görünür (FORMATLAR.md, ev kuralı 14).
 
 ## Kurulum (her yeni oturumda bir kez)
 

@@ -7,6 +7,8 @@
 // Checks:
 //   chess: every move is legal; "#" moves and MAT banners really are checkmate; the
 //     caption's move matches the move played; squares in highlights and arrows exist.
+//   arrows, light beams and lanes: the colour keeps its meaning (red: the piece attacks the square,
+//     green: it moves there or guards it, blue: plan, yellow: attention); a lane is a straight line.
 //   claims in the narration: "tek kare: e8" (the king's only square), "tek yasal hamle",
 //     "çifte şah", "şah çekiyor", "bu mat", and "d6'daki piyon" style piece-on-square claims.
 //   engine (Stockfish, depth >= 24):
@@ -163,6 +165,12 @@ function xray(c, a, b, type) {
   return between <= 1;
 }
 
+function straightLine(a, b) {
+  const df = Math.abs(b.charCodeAt(0) - a.charCodeAt(0));
+  const dr = Math.abs(b.charCodeAt(1) - a.charCodeAt(1));
+  return (df || dr) && (df === 0 || dr === 0 || df === dr);
+}
+
 function arrowMeaningError(a, b, col, positions, moves) {
   if (!ARROW_COLORS.includes(col)) return `ok ${a}-${b}: renk "${col}" değil, ${ARROW_COLORS.join('/')} olmalı`;
   if (col === 'blue' || col === 'yellow') return null;
@@ -197,19 +205,23 @@ function staticChecks(script, scenes, out) {
     const positions = [start, ...moves.map((mv) => mv.after)]; // every position shown in the scene
 
     (scene.highlights || []).forEach(([sq]) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (highlights)`); });
-    (scene.arrows || []).forEach(([a, b, col]) => {
-      if (!SQ.test(a) || !SQ.test(b)) return err(i, `geçersiz ok ${a}-${b}`);
-      if (!new Chess(start).get(a) && !endPos.get(a)) warn(i, `ok ${a}'den başlıyor ama ${a} boş`);
-      const bad = arrowMeaningError(a, b, col, positions, moves);
-      if (bad) err(i, bad);
+    // arrows, light beams and lit lanes carry the same colour meanings
+    [['arrows', 'ok'], ['beams', 'hüzme'], ['lanes', 'hat']].forEach(([key, name]) => {
+      (scene[key] || []).forEach(([a, b, col]) => {
+        if (!SQ.test(a) || !SQ.test(b)) return err(i, `geçersiz ${name} ${a}-${b}`);
+        if (!new Chess(start).get(a) && !endPos.get(a)) warn(i, `${name} ${a}'den başlıyor ama ${a} boş`);
+        if (key === 'lanes' && !straightLine(a, b)) return err(i, `hat ${a}-${b}: düz bir çizgi değil (dikey, yatay ya da çapraz olmalı)`);
+        const bad = arrowMeaningError(a, b, col, positions, moves);
+        if (bad) err(i, key === 'arrows' ? bad : bad.replace(/^(kırmızı |yeşil )?ok /, `$1${name} `));
+      });
+      const at = scene[`${key}At`];
+      if (at && (!Array.isArray(at) || at.length !== (scene[key] || []).length)) err(i, `"${key}At" her ${name} için bir zaman içermeli`);
     });
+    (scene.spotlight || []).forEach((sq) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (spotlight)`); });
     if (scene.movesAt) {
       const n = (scene.moves || (scene.move ? [scene.move] : [])).length;
       const ok = Array.isArray(scene.movesAt) && scene.movesAt.length === n && scene.movesAt.every((v, k) => typeof v === 'number' && v >= 0 && (k === 0 || v > scene.movesAt[k - 1]));
       if (!ok) err(i, '"movesAt" her hamle için artan bir zaman içermeli');
-    }
-    if (scene.arrowsAt && (!Array.isArray(scene.arrowsAt) || scene.arrowsAt.length !== (scene.arrows || []).length)) {
-      err(i, '"arrowsAt" her ok için bir zaman içermeli');
     }
 
     // the caption's move must be the move played

@@ -457,20 +457,8 @@
 
     CS.drawHeader(ctx, TL.meta, theme, t);
     const ev = evalAt(t);
-    const pose = CS.cameraPose(step, t);
-    ctx.save();
-    if (pose) ctx.globalAlpha = 1 - pose.k; // the flat eval bar steps aside while the camera is tilted
     CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash, t);
-    ctx.restore();
-    if (pose) {
-      const main = ctx;
-      CS.drawThroughCamera(main, pose, TL.meta.orientation, theme, (layer) => {
-        ctx = layer;
-        try { drawBoardLayer(step, i, t); } finally { ctx = main; }
-      });
-    } else {
-      drawBoardLayer(step, i, t);
-    }
+    drawBoardLayer(step, i, t);
     if (ev.delta) CS.drawEvalDelta(ctx, ev.share, ev.delta, TL.meta.orientation);
 
     if (step.timer) {

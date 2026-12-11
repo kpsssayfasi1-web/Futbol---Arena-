@@ -818,6 +818,17 @@ oyunlar.
    * Başka renk kullanılmaz. Oklar anlatıcı onlardan söz ettiği anda çizilir: `"arrowsAt": [2.2, 4.0]` (sahne başından
      saniye, her ok için bir değer; seslendirmedeki cümle başları `ffmpeg silencedetect` ile bulunur).
    * `verify.js` kırmızı ve yeşil okların gerçekten saldırı / hamle / koruma olduğunu denetler; tutmazsa hata verir.
+14. **Hamle animasyonları: ışık hüzmesi, parlayan hat, spot ışığı (2026-12-11'den beri):** videonun asıl anlarında
+   (feda, çatal, açmaz, çifte şah, mat ağı) bir hamlenin neden güçlü olduğunu ışıkla gösterir. Renkler okların anlamıyla
+   aynıdır (kural 13) ve `verify.js` aynı şekilde denetler.
+   * `"beams": [["e6", "d5", "red"]]`: taştan hedefe ince, parlayan bir ışık uzanır, hedefte kısa bir parlama olur.
+     Tehdit, şah, saldırı için.
+   * `"lanes": [["h3", "h8", "red"]]`: iki kare arasındaki düz hattın (dikey, yatay ya da çapraz) her karesi sırayla
+     yanar. Açık hat, köşegen, kalenin ya da filin baktığı yol için.
+   * `"spotlight": ["h7", "g8"]`: tahtanın geri kalanı hafifçe kararır, bu kareler aydınlık kalır. En büyük an için.
+   * Zamanlama oklar gibi: `"beamsAt"`, `"lanesAt"` (sahne başından saniye, her öğe için bir değer).
+   * Ölçülü kullanılır: bir videoda 3–5 an; her hamlede ışık olmaz. Kamera eğilmez, tahta hep tepeden görünür
+     (kanal sahibi eğik 3B kamerayı denedi ve istemedi).
 
 ## Komutlar
 

@@ -156,3 +156,18 @@ test('arrow colours keep their meaning: red attacks, green is a real move or gua
   const movesTiming = await check(base([{ say: 'x', moves: ['Rd7', 'g6'], movesAt: [2, 1] }]));
   assert.match(movesTiming.errors.join('\n'), /movesAt/);
 });
+
+test('light beams and lanes keep the arrow colours; a lane is a straight line', async () => {
+  const ok = await check(base([{ say: 'x', beams: [['d1', 'd8', 'red']], beamsAt: [1], lanes: [['d1', 'd8', 'red'], ['d1', 'a4', 'blue']], spotlight: ['d8'] }]));
+  assert.deepStrictEqual(ok.errors, []);
+  const red = await check(base([{ say: 'x', beams: [['d1', 'a4', 'red']] }]));
+  assert.match(red.errors.join('\n'), /kırmızı hüzme d1-a4/);
+  const green = await check(base([{ say: 'x', lanes: [['g1', 'g3', 'green']] }]));
+  assert.match(green.errors.join('\n'), /yeşil hat g1-g3/);
+  const crooked = await check(base([{ say: 'x', lanes: [['d1', 'e3', 'blue']] }]));
+  assert.match(crooked.errors.join('\n'), /hat d1-e3: düz bir çizgi değil/);
+  const timing = await check(base([{ say: 'x', lanes: [['d1', 'd8', 'red']], lanesAt: [1, 2] }]));
+  assert.match(timing.errors.join('\n'), /lanesAt/);
+  const spot = await check(base([{ say: 'x', spotlight: ['z9'] }]));
+  assert.match(spot.errors.join('\n'), /spotlight/);
+});
