@@ -1,0 +1,46 @@
+# Animasyon Tarih Kanalı – Devir Notu
+
+Yeni bir oturumda önce bu dosyayı oku. Kullanıcıyla Türkçe konuş.
+
+## Rol paylaşımı
+- Claude kanalı bir YouTuber gibi kurar: fikirleri bulur, ana kararları verir, gerekçesini açıklar ve kullanıcıya danışır.
+- Kullanıcı fikrini söyler, görselleri kendi uygulamasında üretir, seslendirmeyi ElevenLabs'te yapar.
+- Kullanıcı telefondan çalışıyor ve Python bilmiyor. Her adım basit ve adım adım anlatılmalı.
+
+## Hedef
+- YouTube'dan yan gelir (YPP reklam geliri), mümkün olduğunca kısa sürede.
+- 3-4 ay boyunca haftada 2-3 uzun video, toplamda en az 30 video.
+
+## Kilitlenen kararlar
+1. **Format:** Uzun video, 8-10 dakika (8 dakika üstü = video ortasına reklam). Shorts sadece uzun videolardan kesilmiş fragmanlar.
+2. **Niş:** "İnsanlığın ve Anadolu'nun cevapsız soruları." Konuların ~%60'ı Anadolu, ~%40'ı dünya. İlk 10-15 video bu nişte kalır, sonra izlenme verisine göre genişler.
+3. **Başlık formülü:** Bir sır + "Ne Oldu? / Neden? / Kim?"
+4. **Çizim stili:** Modern düz vektör (flat vector), her videoda aynı sabit renk paleti.
+5. **Karakter:** Yok.
+6. **İmza efekti:** Her video, yılların geriye doğru hızla aktığı bir geçişle açılır (ör. "2026 → MÖ 9600"), her seferinde aynı ses efektiyle.
+7. **Küçük resim:** Dramatik tek sahne, büyük soru yazısı, dikkat çeken ok ya da çember.
+8. **Kanal adı:** Sonraya bırakıldı. Adaylar: Kayıp Sayfa (Claude'un tercihi), Toprak Altı, Bin Yıl, Kadim.
+
+## Rakip ve referans
+- Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (~780 bin izlenme). Başarı nedenleri: sır vaat eden başlık, konuyu izleyiciye bağlama, her bölümün kendi küçük gizemi, ekranda yazılı etiketler, eskimeyen konu.
+- İnsan türleri konusu bilerek kopyalanmayacak.
+
+## İlk video
+"Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?" (Derinkuyu). Katman katman inen kesit çizimi, aşağı kayan kamera.
+
+## Konu havuzu
+Göbeklitepe, Hititlerin çöküşü, Derinkuyu, Truva, Çatalhöyük, Lidyalılar ve para, Tunç Çağı çöküşü, Ani, mamutlar, Paskalya Adası.
+
+## Üretim hattı
+Ayrıntılı şema: `uretim-hatti.html`. Özet:
+1. Konu ve başlık (Claude önerir, kullanıcı seçer)
+2. Araştırma ve metin (Claude) → `metin.md`, ~1.200 kelime
+3. Aynı anda: seslendirme (kullanıcı, ElevenLabs) → `ses-N.mp3` ve sahne yazıları (Claude) → `sahneler.md`, ~50 sahne
+4. Görseller (kullanıcı) → `s01.png` …, 16:9, en az 1920×1080
+5. Montaj (Claude Code, ffmpeg) → `video.mp4`, `kapak.png`, 3 dikey Shorts
+6. Yayın (kullanıcı, YouTube Studio); başlık, açıklama, bölümler Claude'dan
+
+## Durum (2026-12-11)
+- Üretim hattı şeması çizildi, kullanıcı onayı bekleniyor.
+- Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
+- Açık işler: Derinkuyu metni, sabit palet + stil cümlesi, imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.

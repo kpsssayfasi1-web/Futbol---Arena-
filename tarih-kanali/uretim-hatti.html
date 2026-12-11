@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üretim hattı</title>
+<meta name="claude:search" content="Bir animasyonlu tarih YouTube kanalı için video üretim hattı şeması. Fikirden yayına altı aşama, toprak katmanları gibi aşağı inen bir kesit çiziminde gösteriliyor; her katmanda işi kimin yaptığı ve hangi dosyanın çıktığı yazıyor. Altında montajın zaman çizelgesi, dosya akışı, zaman ve kredi hesabı var. İş akışı diyagramı, pipeline, yapım süreci.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sakin, net bir yapım planı; telefondan okuyan, Python bilmeyen biri için.
+   IDEA: kazı kesiti. Video üretimi Derinkuyu gibi katman katman aşağı iner.
+   PICTURE: yüzeyde peribacaları, altında altı toprak katmanı = altı aşama; sesin indiği hava bacası.
+   COLOUR and TYPE: tüf ve toprak tonları, Claude için turkuaz, senin işin için safran. Archivo.
+   LAYOUT: başlık, büyük kesit + aşama kartları yan yana (telefonda alt alta), sonra montaj çizelgesi, dosya yolu, zaman, kredi. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf8f3,#14100c);--ink:light-dark(#22170e,#f3e6d2);--mute:light-dark(#6b5848,#b9a58e);
+ --line:light-dark(#e6dccd,#33281e);--card:light-dark(#ffffff,#1c1611);
+ --tq:light-dark(#0b7c80,#43cfcc);--tqbg:light-dark(#dff1f0,#123332);
+ --sf:light-dark(#c98a00,#f2bd3b);--sfbg:light-dark(#fdf0cf,#3a2c0c);
+ --sky:light-dark(#cfe7e8,#0f1a24);--sun:light-dark(#f2bd3b,#e9dcc0);--chim:light-dark(#efdcbd,#4a3a2a);--cap:light-dark(#b98559,#2e2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.1;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.who{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.who::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.c{background:var(--tqbg);color:var(--tq)}.s{background:var(--sfbg);color:var(--sf)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:22px 0 4px}
+.facts div{background:var(--card);padding:12px 14px}.facts b{display:block;font-size:24px;font-weight:800;white-space:nowrap}.facts span{font-size:13px;color:var(--mute)}
+.main{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+figure{margin:0}figure svg{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(min-width:901px){.main figure{position:sticky;top:16px}}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}figure{max-width:520px}}
+/* kesit */
+.lay rect.bg{fill:var(--f)}.lay text{fill:var(--t)}.lay .tag{fill:var(--g)}
+.lay .ttl{font-size:17px;font-weight:800}.lay .sub{font-size:12.5px;font-weight:600}.lay .tg{font-size:12.5px;font-weight:600}
+.L1{--f:light-dark(#ecdcbf,#3f3122);--t:light-dark(#2a1a0e,#f3e4cf);--g:light-dark(#fff8ec,#2a2016)}
+.L2{--f:light-dark(#e2c79d,#392b1e);--t:light-dark(#2a1a0e,#f3e4cf);--g:light-dark(#fbf0dc,#251c13)}
+.L3{--f:light-dark(#d4ac7a,#33261a);--t:light-dark(#2a1a0e,#f3e4cf);--g:light-dark(#f4e3c8,#201810)}
+.L4{--f:light-dark(#bb8857,#2c2117);--t:light-dark(#fff3e3,#f3e4cf);--g:light-dark(#8e5f37,#1b140d)}
+.L5{--f:light-dark(#9c673c,#261c13);--t:light-dark(#fff3e3,#f3e4cf);--g:light-dark(#7a4d29,#17110b)}
+.L6{--f:light-dark(#7a4a28,#20170f);--t:light-dark(#fff3e3,#f3e4cf);--g:light-dark(#5e3719,#140e09)}
+.bed{fill:light-dark(#5a3520,#1a120c)}.shaft{fill:light-dark(#7c5130,#120c07)}
+.sky{fill:var(--sky)}.sun{fill:var(--sun)}.chim{fill:var(--chim)}.cap{fill:var(--cap)}
+.rul{stroke:light-dark(#2a1a0e,#f3e4cf);opacity:.45}.rt{font-size:11px;font-weight:600;fill:light-dark(#2a1a0e,#f3e4cf)}.rt2{font-size:11px;font-weight:600;fill:light-dark(#fff3e3,#f3e4cf)}
+.halo{fill:none;stroke:light-dark(#fffaf2,#0d0906);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--tq);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.loop{fill:none;stroke:light-dark(#fff3e3,#f3e4cf);stroke-width:2;stroke-dasharray:5 5;opacity:.9}
+.ah{fill:var(--tq)}.ahl{fill:light-dark(#fff3e3,#f3e4cf)}
+.dc{fill:var(--tq)}.ds{fill:var(--sf)}.dn{font-size:14px;font-weight:800}.dc+text{fill:#fff}.ds+text{fill:#2a1a0e}
+.lt{font-size:11px;font-weight:600;fill:light-dark(#fff3e3,#f3e4cf)}
+/* kartlar */
+.steps{display:grid;gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.step header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.num.c{background:var(--tq);color:var(--bg)}.num.s{background:var(--sf);color:#2a1a0e}
+.step dl{margin:0;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;font-size:15px}
+.step dt{color:var(--mute);font-size:13px;padding-top:2px}.step dd{margin:0}
+.par{font-size:13px;color:var(--mute);font-weight:600;margin-left:auto}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--line);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+/* zaman çizelgesi */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px clamp(12px,2vw,20px) 12px;margin-top:16px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:7px}
+.row>span{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk{position:relative;height:24px;background:var(--line);border-radius:5px;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;border-radius:3px;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;color:#fff;overflow:hidden}
+.k1{background:var(--tq)}.k2{background:var(--sf);color:#2a1a0e!important}.k3{background:light-dark(#9c673c,#7a5434)}.k4{background:light-dark(#c9a073,#5a4330)}
+.k5{background:light-dark(#9c673c,#7a5434);opacity:.45}
+.axis{position:relative;height:20px;margin-left:122px;font-size:12px;color:var(--mute)}
+.axis b{position:absolute;transform:translateX(-50%);font-weight:600;white-space:nowrap}
+.axis b:first-child{transform:none}.axis b:last-child{transform:translateX(-100%)}
+.mark{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--sf);pointer-events:none}
+.tlbody{position:relative}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+/* alt bölümler */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box ol,.box ul{margin:0;padding-left:20px}.box li{margin-bottom:8px}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;margin:12px 0 0}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
+.bar div{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.bar div i{display:block;height:100%;background:var(--sf);border-radius:7px}
+.bar b{text-align:right;white-space:nowrap}
+.alert{border-left:4px solid var(--sf);background:var(--sfbg);border-radius:8px;padding:12px 14px;margin-top:12px;font-size:15px}
+.alert p:last-child{margin:0}
+.alt{background:light-dark(#f3ece1,#1a1410)}
+@media(max-width:600px){.row{grid-template-columns:78px minmax(0,1fr)}.axis{margin-left:88px}.bar{grid-template-columns:110px minmax(0,1fr) 50px;font-size:13px}.step dl{grid-template-columns:minmax(0,1fr)}.step dt{padding:0}.par{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+ <h1>Üretim hattı: fikirden yayına</h1>
+ <p class="lead">Bir video yukarıdan aşağı altı katmandan geçer. Turkuaz katmanlar benim işim, safran katmanlar senin. Ses ve sahne yazıları aynı anda hazırlanır, bu yüzden bekleme olmaz.</p>
+ <div class="legend"><span class="who c">Claude (araştırma, yazı, montaj)</span><span class="who s">Sen (ses, görseller, yükleme)</span></div>
+ <div class="facts">
+  <div><b>8,5–9,5 dk</b><span>video süresi (8 dk üstü = ortaya reklam)</span></div>
+  <div><b>~1.200</b><span>kelimelik metin</span></div>
+  <div><b>~50</b><span>sahne, 8–12 saniyede bir yeni görsel</span></div>
+  <div><b>≈ 3 saat</b><span>senin payın, video başına (tahmin)</span></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+ <figure>
+  <svg viewBox="0 0 440 960" role="img" aria-label="Kesit şeması: konu, metin, aynı anda ses ve sahne yazıları, görseller, montaj ve yayın katmanları yukarıdan aşağı sıralanıyor; ses dosyası bir bacadan doğrudan montaja iniyor; yayından konu seçimine kesik çizgili bir geri dönüş oku var.">
+   <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ahl" d="M0 0L10 5L0 10z"/></marker>
+    <g id="ch"><path d="M-16 0L-6-52H6L16 0Z"/></g>
+   </defs>
+   <!-- gökyüzü ve peribacaları -->
+   <rect class="sky" x="0" y="0" width="440" height="112"/>
+   <circle class="sun" cx="78" cy="44" r="17"/>
+   <g class="chim"><use href="#ch" x="236" y="112" transform="translate(0 0)"/><use href="#ch" x="282" y="112"/><use href="#ch" x="330" y="112"/><use href="#ch" x="378" y="112"/><use href="#ch" x="414" y="112"/></g>
+   <g class="cap"><ellipse cx="236" cy="58" rx="11" ry="6"/><ellipse cx="282" cy="58" rx="11" ry="6"/><ellipse cx="330" cy="58" rx="11" ry="6"/><ellipse cx="378" cy="58" rx="11" ry="6"/><ellipse cx="414" cy="58" rx="11" ry="6"/></g>
+   <text class="rt" x="8" y="104">2026</text>
+
+   <!-- katmanlar -->
+   <g class="lay L1"><rect class="bg" x="0" y="110" width="440" height="125"/>
+    <text class="ttl" x="90" y="151">Konu ve başlık</text><text class="sub" x="90" y="172">Claude önerir · sen seçersin</text>
+    <rect class="tag" x="90" y="186" width="96" height="28" rx="6"/><text class="tg" x="100" y="205">konu kartı</text></g>
+   <g class="lay L2"><rect class="bg" x="0" y="235" width="440" height="125"/>
+    <text class="ttl" x="90" y="276">Araştırma ve metin</text><text class="sub" x="90" y="297">Claude</text>
+    <rect class="tag" x="90" y="311" width="188" height="28" rx="6"/><text class="tg" x="100" y="330">metin.md · ~1.200 kelime</text></g>
+   <g class="lay L3"><rect class="bg" x="0" y="360" width="440" height="145"/>
+    <line x1="214" y1="368" x2="214" y2="497" stroke="currentColor" style="stroke:var(--t)" stroke-opacity=".3" stroke-dasharray="3 4"/>
+    <text class="ttl" x="90" y="401">Seslendirme</text><text class="sub" x="90" y="422">Sen · ElevenLabs</text>
+    <rect class="tag" x="90" y="436" width="78" height="28" rx="6"/><text class="tg" x="100" y="455">ses.mp3</text>
+    <text class="ttl" x="266" y="401">Sahne yazıları</text><text class="sub" x="266" y="422">Claude · aynı anda</text>
+    <rect class="tag" x="266" y="436" width="102" height="28" rx="6"/><text class="tg" x="276" y="455">sahneler.md</text></g>
+   <g class="lay L4"><rect class="bg" x="0" y="505" width="440" height="125"/>
+    <rect class="shaft" x="50" y="505" width="28" height="125"/>
+    <text class="lt" x="90" y="562">ses.mp3 bacadan</text><text class="lt" x="90" y="578">montaja iner</text>
+    <text class="ttl" x="266" y="546">Görseller</text><text class="sub" x="266" y="567">Sen · kendi uygulaman</text>
+    <rect class="tag" x="266" y="581" width="128" height="28" rx="6"/><text class="tg" x="276" y="600">s01 … s50.png</text></g>
+   <g class="lay L5"><rect class="bg" x="0" y="630" width="440" height="160"/>
+    <text class="ttl" x="90" y="671">Montaj</text><text class="sub" x="90" y="692">Claude Code · ffmpeg</text>
+    <rect class="tag" x="90" y="706" width="124" height="26" rx="13"/><text class="tg" x="101" y="724">yıl sayacı açılışı</text>
+    <rect class="tag" x="222" y="706" width="118" height="26" rx="13"/><text class="tg" x="233" y="724">parallax hareket</text>
+    <rect class="tag" x="90" y="740" width="66" height="26" rx="13"/><text class="tg" x="101" y="758">altyazı</text>
+    <rect class="tag" x="164" y="740" width="60" height="26" rx="13"/><text class="tg" x="175" y="758">müzik</text>
+    <rect class="tag" x="232" y="740" width="116" height="26" rx="13"/><text class="tg" x="243" y="758">ekran etiketleri</text></g>
+   <g class="lay L6"><rect class="bg" x="0" y="790" width="440" height="115"/>
+    <text class="ttl" x="90" y="831">Yayın</text><text class="sub" x="90" y="852">Sen · YouTube Studio</text>
+    <rect class="tag" x="90" y="866" width="204" height="28" rx="6"/><text class="tg" x="100" y="885">video.mp4 + kapak + 3 Shorts</text></g>
+   <rect class="bed" x="0" y="905" width="440" height="55"/>
+   <text class="rt2" x="8" y="944">MÖ 9600</text>
+   <line class="rul" x1="22" y1="114" x2="22" y2="926" stroke-width="1.5"/>
+   <g class="rul" stroke-width="1.5"><path d="M17 140H27M17 200H27M17 260H27M17 320H27M17 380H27M17 440H27M17 500H27M17 560H27M17 620H27M17 680H27M17 740H27M17 800H27M17 860H27"/></g>
+
+   <!-- akış okları -->
+   <path class="halo" d="M64 161V256M64 286V381M64 350H240V381M64 411V651M240 464V526M240 609V644M64 681V811"/>
+   <path class="flow" d="M64 161V254" marker-end="url(#a)"/><path class="flow" d="M64 286V379" marker-end="url(#a)"/>
+   <path class="flow" d="M64 350H240V379" marker-end="url(#a)"/>
+   <path class="flow" d="M64 411V649" marker-end="url(#a)"/>
+   <path class="flow" d="M240 464V524" marker-end="url(#a)"/>
+   <path class="flow" d="M240 609V642" marker-end="url(#a)"/>
+   <path class="flow" d="M64 681V809" marker-end="url(#a)"/>
+   <path class="loop" d="M296 880H418V146H396" marker-end="url(#b)"/>
+   <text class="lt" transform="translate(432 520) rotate(-90)" text-anchor="middle">izlenme verisi → sonraki konular</text>
+
+   <!-- aşama numaraları -->
+   <circle class="dc" cx="64" cy="146" r="15"/><text class="dn" x="64" y="151" text-anchor="middle">1</text>
+   <circle class="dc" cx="64" cy="271" r="15"/><text class="dn" x="64" y="276" text-anchor="middle">2</text>
+   <circle class="ds" cx="64" cy="396" r="15"/><text class="dn" x="64" y="401" text-anchor="middle">3</text>
+   <circle class="dc" cx="240" cy="396" r="15"/><text class="dn" x="240" y="401" text-anchor="middle">3</text>
+   <circle class="ds" cx="240" cy="541" r="15"/><text class="dn" x="240" y="546" text-anchor="middle">4</text>
+   <circle class="dc" cx="64" cy="666" r="15"/><text class="dn" x="64" y="671" text-anchor="middle">5</text>
+   <circle class="ds" cx="64" cy="826" r="15"/><text class="dn" x="64" y="831" text-anchor="middle">6</text>
+  </svg>
+  <figcaption>Montaj iki şeyi bekler: senin ses dosyan ve görsellerin. Ses, görseller hazırlanırken beklemez, doğrudan montaja iner.</figcaption>
+ </figure>
+
+ <div class="steps">
+  <article class="step"><header><span class="num c">1</span><h3>Konu ve başlık</h3><span class="who c">Claude</span><span class="who s">Sen</span></header>
+   <dl><dt>Ne olur</dt><dd>Havuzdan bir konu seçip 2–3 başlık önerisi yazarım. Formül: bir sır + "Ne Oldu? / Neden? / Kim?". Sen birini seçersin.</dd>
+   <dt>Çıktı</dt><dd>Konu kartı: başlık, ilk cümle (kanca), küçük resim fikri.</dd>
+   <dt>Senin süren</dt><dd>5 dk</dd></dl></article>
+
+  <article class="step"><header><span class="num c">2</span><h3>Araştırma ve metin</h3><span class="who c">Claude</span></header>
+   <dl><dt>Ne olur</dt><dd>Konuyu araştırıp metni yazarım. <b>Kanca:</b> ilk 30 saniyede sır ve vaat, konuyu izleyiciye bağlayan bir cümle. <b>Dört bölüm:</b> her biri küçük bir gizemle açılır, bir ipucuyla kapanır. <b>Kapanış:</b> bilinenler, hâlâ cevapsız olan, sonraki videoya köprü.</dd>
+   <dt>Çıktı</dt><dd><code>metin.md</code>: 1.150–1.300 kelime. Türkçe anlatım dakikada yaklaşık 135 kelime, bu da 8,5–9,5 dakika eder. Ekrana yazılacak etiketler <code>[ETİKET: …]</code> ile işaretli, kaynaklar en sonda.</dd>
+   <dt>Senin süren</dt><dd>Okuyup onaylamak, 15 dk</dd></dl></article>
+
+  <article class="step"><header><span class="num s">3</span><h3>Seslendirme</h3><span class="who s">Sen · ElevenLabs</span><span class="par">Sahne yazılarıyla aynı anda</span></header>
+   <dl><dt>Ne olur</dt><dd>Metni bölüm bölüm ElevenLabs'e yapıştırırsın. Her bölüm ayrı dosya olur: bir yer kötü çıkarsa sadece o bölümü yeniden alırsın.</dd>
+   <dt>Kural</dt><dd>Her videoda aynı ses, aynı ayarlar.</dd>
+   <dt>Çıktı</dt><dd><code>ses-1.mp3</code> … <code>ses-6.mp3</code> (kanca, 4 bölüm, kapanış)</dd>
+   <dt>Senin süren</dt><dd>30–45 dk, yaklaşık 8.500 kredi</dd></dl></article>
+
+  <article class="step"><header><span class="num c">3</span><h3>Sahne yazıları</h3><span class="who c">Claude</span><span class="par">Seslendirmeyle aynı anda</span></header>
+   <dl><dt>Ne olur</dt><dd>Metni yaklaşık 50 sahneye bölerim. Her sahne için: görsel yazısı (hep aynı stil cümlesi ve renk paletiyle başlar), kamera hareketi (yaklaş, kaydır, aşağı in) ve ekrandaki etiket.</dd>
+   <dt>Parallax</dt><dd>Çoğu sahne tek görselle hareket eder. 5–6 önemli sahnede ön plan ayrı bir görsel olur, ör. Derinkuyu kesitinde aşağı kayan kamera.</dd>
+   <dt>Çıktı</dt><dd><code>sahneler.md</code>: sırayla kopyalayıp yapıştıracağın hazır liste.</dd></dl></article>
+
+  <article class="step"><header><span class="num s">4</span><h3>Görseller</h3><span class="who s">Sen · kendi uygulaman</span></header>
+   <dl><dt>Ne olur</dt><dd><code>sahneler.md</code>'deki yazıları sırayla uygulamana yapıştırırsın.</dd>
+   <dt>Kural</dt><dd>Yatay 16:9, en az 1920×1080. Dosya adı sahne numarası olur: <code>s01.png</code>, <code>s02.png</code>…</dd>
+   <dt>Senin süren</dt><dd>60–90 dk</dd></dl></article>
+
+  <article class="step"><header><span class="num c">5</span><h3>Montaj</h3><span class="who c">Claude Code · ffmpeg</span></header>
+   <dl><dt>Ne olur</dt><dd>Ses ve görselleri birleştiririm: yıl sayacı açılışı ve imza sesi, her sahneye hareket, geçişler, altyazı, ekran etiketleri, müzik (anlatım varken kısılır) ve son ekran.</dd>
+   <dt>Çıktı</dt><dd><code>video.mp4</code> (1920×1080), <code>kapak.png</code> (senin görseline büyük soru yazısı + ok ya da çember), 3 dikey Shorts (1080×1920, 45–58 sn).</dd>
+   <dt>Senin süren</dt><dd>Videoyu izleyip düzeltme listesi vermek, 20 dk</dd></dl></article>
+
+  <article class="step"><header><span class="num s">6</span><h3>Yayın</h3><span class="who s">Sen · YouTube Studio</span></header>
+   <dl><dt>Ne olur</dt><dd>Başlık, açıklama (kaynaklarla), bölüm zaman damgaları, etiketler ve sabit yorum benden hazır gelir; sen yüklersin.</dd>
+   <dt>Shorts</dt><dd>Uzun videodan sonraki günlerde, birer gün arayla. Her biri uzun videoya bağlanır ("İlgili video").</dd>
+   <dt>Geri dönüş</dt><dd>10–15 videodan sonra izlenme verisine bakıp konu havuzunu genişletiriz.</dd>
+   <dt>Senin süren</dt><dd>15 dk</dd></dl></article>
+ </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <h2>Montajın içi: 9 dakikalık bir videonun katmanları</h2>
+ <p>Video düzenleme programlarındaki zaman çizelgesi gibi okunur: her satır üst üste binen bir katman. Hepsini ffmpeg tek komut dizisiyle birleştirir.</p>
+ <div class="tl"><div class="tlbody" id="tl"></div><div class="axis" id="ax"></div>
+  <p class="note">Kesik safran çizgi 8:00. Video bunu geçtiği için ortasına reklam konabilir.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+ <div>
+  <h2>Dosyalar nasıl gidip gelir</h2>
+  <p>Sen telefondasın, montaj buradaki bilgisayarda. Arada bir köprü lazım:</p>
+  <div class="box"><ul>
+   <li><b>Senden bana (ses ve görseller):</b> Telefonun tarayıcısında GitHub'daki depoyu aç, videonun klasörüne gir, <i>Add file → Upload files</i> ile dosyaları seç, <i>Commit changes</i>'e bas. Ben buradan çekerim.</li>
+   <li><b>Benden sana (video):</b> Bitmiş videoyu buradan dosya olarak gönderirim. Fazla büyük gelirse GitHub'da bir indirme sayfasına koyarım.</li>
+   <li><b>Kısa yol (isteğe bağlı):</b> Bu oturuma ElevenLabs bağlı. İstersen sesi ben üretirim: dosya taşımazsın, altyazı zamanlaması da kendiliğinden çıkar. Şimdilik karar senin seslendirmen.</li>
+  </ul></div>
+  <p class="note">İlk videoda bu köprüyü deneyip en kolay yolu sabitleyeceğiz.</p>
+<pre>tarih-kanali/
+  ortak/
+    imza-sesi.mp3      yıl sayacının sesi
+    muzik/
+    palet.md           sabit renkler
+    stil-cumlesi.md    her görsel yazısının başı
+  videolar/
+    01-derinkuyu/
+      metin.md
+      sahneler.md
+      ses/        ses-1.mp3 …
+      gorseller/  s01.png …
+      cikti/      video.mp4, kapak.png, shorts-1.mp4 …</pre>
+ </div>
+ <div>
+  <h2>Senin zamanın, video başına</h2>
+  <p>Toplam yaklaşık 3 saat. Haftada 2 video 6 saat, 3 video 9 saat eder.</p>
+  <div class="box" id="bars"></div>
+  <h2 style="margin-top:28px">Ses kredisi</h2>
+  <p>9 dakikalık metin yaklaşık 8.500 karakter. ElevenLabs çok dilli modellerde karakter başına bir kredi harcar; tekrar alımlarla video başına 9–10 bin kredi düşün. Ayda 10 video, yaklaşık 100 bin kredi demek.</p>
+  <div class="alert"><p><b>Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda:</b> ayda 10.000 kredi, bugün 3.159 kalmış, 10 Ocak'ta yenileniyor. Bu hesapla tek video bile çıkmaz. Kendi uygulamanda kullandığın hesap başka bir plandaysa sorun yok; değilse ilk videodan önce planı yükseltmek gerekir.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <h2>Sıradaki adımlar</h2>
+ <div class="box"><ol>
+  <li>Bu şemayı onayla ya da değiştirmek istediğin yeri söyle.</li>
+  <li>Derinkuyu metni: "Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?"</li>
+  <li>Sabit renk paleti ve stil cümlesi: tüm görsellerin ortak dili.</li>
+  <li>İmza sesi ve müzik: telifsiz kaynaktan seçim.</li>
+  <li>Dosya köprüsünü küçük bir denemeyle sınamak.</li>
+ </ol></div>
+ <p class="note" style="margin-top:12px">Süreler ve kredi rakamları tahmindir, ilk iki videodan sonra gerçek sayılarla güncellenir.</p>
+</div></section>
+
+<script>
+{
+ const T=540, pc=s=>(s/T*100).toFixed(2)+'%';
+ const seg=(a,b,k,t='')=>`<i class="${k}" style="left:${pc(a)};width:${pc(b-a)}">${t}</i>`;
+ const pics=[];for(let s=6,n=0;s<525;s+=10,n++)pics.push(seg(s+.4,Math.min(s+10,525)-.4,n%2?'k3':'k4'));
+ const tags=[20,75,140,200,262,330,392,450,500].map(s=>seg(s,s+5,'k2')).join('');
+ const rows=[
+  ['Yıl sayacı',seg(0,6,'k2')],
+  ['İmza sesi',seg(0,6,'k2')],
+  ['Bölümler',seg(6,40,'k1','K')+seg(41,150,'k1','1')+seg(151,260,'k1','2')+seg(261,370,'k1','3')+seg(371,470,'k1','4')+seg(471,525,'k1','Son')],
+  ['Görseller',pics.join('')],
+  ['Etiketler',tags],
+  ['Anlatım',seg(6,525,'k3','anlatım')],
+  ['Altyazı',seg(6,525,'k4','altyazı')],
+  ['Müzik',seg(0,6,'k3')+seg(6,525,'k5','kısık')+seg(525,540,'k3')],
+  ['Son ekran',seg(520,540,'k1')]
+ ];
+ const tl=document.getElementById('tl');
+ tl.innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="trk">${r[1]}</div></div>`).join('');
+ const m=document.createElement('div');m.className='mark';tl.appendChild(m);
+ const place=()=>{const t=tl.querySelector('.trk');if(!t)return;const x=t.offsetLeft+t.offsetWidth*480/T;m.style.left=x+'px'};
+ const ro=new ResizeObserver(place);ro.observe(tl);place();
+ document.getElementById('ax').innerHTML=[0,120,240,360,540].map(s=>`<b style="left:${pc(s)}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b>`).join('');
+ const bars=[['Konu seçimi',5],['Metni okuma',15],['Seslendirme',40],['Görseller',90],['Montaj kontrolü',20],['Yükleme',15]];
+ document.getElementById('bars').innerHTML=bars.map(([n,d])=>`<div class="bar"><span>${n}</span><div><i style="width:${d/90*100}%"></i></div><b>${d} dk</b></div>`).join('');
+}
+</script>
+</body>
+</html>
