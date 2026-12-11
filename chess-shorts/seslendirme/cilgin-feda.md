@@ -1,18 +1,18 @@
 # Seslendirme metni — İKİ FİL FEDASI
 
-Toplam süre: ~48 sn. Her satırı ayrı dosya olarak kaydet:
+Toplam süre: ~54 sn. Her satırı ayrı dosya olarak kaydet:
 `vo/cilgin-feda/01.mp3`, `02.mp3` ... Dosyalar varsa video süreleri sese göre otomatik ayarlanır.
 
 | # | Zaman | Ton | Metin |
 |---|-------|-----|-------|
 | 01 | 0:00.6 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Bu feda ya zaferle ya felaketle biter. d5'teki at tehdit altında; e6'daki piyon onu almak üzere. Beyazın fili ve h3'teki kalesi şaha bakıyor. |
-| 02 | 0:10.8 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Beyaz atı kurtarmıyor. Fil h7'deki piyonu alıp şah çekiyor. |
-| 03 | 0:15.4 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Şah h8'e kaçıyor. En uzun direniş bu. |
-| 04 | 0:18.6 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Fil durmuyor. g8'e gidip yine şah çekiyor. Bu ikinci feda. |
-| 05 | 0:23.3 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Şah fili almak zorunda kalıyor. h7'ye dönemez; h dosyasında artık beyaz kale bekliyor. |
-| 06 | 0:29.8 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | At f6'daki atı alıp şah çekiyor. g7'deki piyon atı alıyor ve h7'yi koruyan kimse kalmıyor. |
-| 07 | 0:36.4 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Vezir h7'ye geliyor. h3'teki kale veziri koruyor. Bu mat. |
-| 08 | 0:41.0 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | İki fil fedası, bir at, sonra mat. Bu kez feda zaferle bitti. Daha fazlası için abone ol. |
+| 02 | 0:12.7 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Beyaz atı kurtarmıyor. Fil h7'deki piyonu alıp şah çekiyor. |
+| 03 | 0:17.8 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Şah h8'e kaçıyor. En uzun direniş bu. |
+| 04 | 0:21.5 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Fil durmuyor. g8'e gidip yine şah çekiyor. Bu ikinci feda. |
+| 05 | 0:26.6 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Şah fili almak zorunda kalıyor. h7'ye dönemez; h dosyasında artık beyaz kale bekliyor. |
+| 06 | 0:33.7 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | At f6'daki atı alıp şah çekiyor. g7'deki piyon atı alıyor ve h7'yi koruyan kimse kalmıyor. |
+| 07 | 0:40.8 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | Vezir h7'ye geliyor. h3'teki kale veziri koruyor. Bu mat. |
+| 08 | 0:46.0 | Sakin anlatıcı; çok hafif duygu (sıcak, meraklı ya da ciddi), fısıltı ve heyecan yok. | İki fil fedası, bir at, sonra mat. Bu kez feda zaferle bitti. Daha fazlası için abone ol. |
 
 ## ElevenLabs komutları (eleven_v4, minimal duygu)
 

@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — rokla-mat
 
-Video: `output/rokla-mat.mp4` (49 sn) · Kapak: `output/rokla-mat_kapak.jpg`
+Video: `output/rokla-mat.mp4` (56 sn) · Kapak: `output/rokla-mat_kapak.jpg`
 
 ## Başlık önerileri
 
