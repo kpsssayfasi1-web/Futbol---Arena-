@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — sessiz-piyon
 
-Video: `output/sessiz-piyon.mp4` (52 sn) · Kapak: `output/sessiz-piyon_kapak.jpg`
+Video: `output/sessiz-piyon.mp4` (57 sn) · Kapak: `output/sessiz-piyon_kapak.jpg`
 
 ## Başlık önerileri
 
