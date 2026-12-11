@@ -1,0 +1,1722 @@
+[
+ {
+  "no": 1,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s001",
+  "frag": "Seksen beş metre aşağıdasın.",
+  "move": "aşağı in",
+  "label": "−85 METRE",
+  "big": false
+ },
+ {
+  "no": 2,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s002",
+  "frag": "Başının üstünde, yirmi katlı bir apartmandan daha yüksek bir kaya kütlesi var.",
+  "move": "yukarı çık",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 3,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s003",
+  "frag": "Güneş yok. Sadece titreyen bir kandilin ışığı.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 4,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s004",
+  "frag": "Ve etrafında, karanlıkta nefesini tutan yüzlerce, belki binlerce insan.",
+  "move": "sola kay",
+  "label": "~800 · KAPADOKYA",
+  "big": false
+ },
+ {
+  "no": 5,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s005",
+  "frag": "Yukarıda, köyünün sokaklarında yabancı askerler dolaşıyor.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 6,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s006",
+  "frag": "Evlere giriyorlar.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 7,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s007",
+  "frag": "Ama kimseyi bulamıyorlar.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 8,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s008",
+  "frag": "Çünkü bütün köy, onların ayaklarının altında kayboldu.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 9,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s009",
+  "frag": "Bu bir efsane değil.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 10,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s010",
+  "frag": "Bu yer gerçekten var.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 11,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s011",
+  "frag": "Bin dokuz yüz altmış üç. Nevşehir'in Derinkuyu ilçesi.",
+  "move": "sola kay",
+  "label": "1963 · DERİNKUYU, NEVŞEHİR",
+  "big": false
+ },
+ {
+  "no": 12,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s012",
+  "frag": "Bir adam evini onarırken bodrumdaki bir duvarı yıkıyor.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 13,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s013",
+  "frag": "Duvarın arkasında, orada olmaması gereken bir oda.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 14,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s014",
+  "frag": "Ve odanın dibinde, karanlığa inen basamaklar.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 15,
+  "sec": "kanca",
+  "kind": "K",
+  "img": "s013",
+  "frag": "Adamın bulduğu şey,",
+  "move": "deliğin içine dal",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 16,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s015",
+  "frag": "yirmi bin kişiyi saklayabildiği tahmin edilen dev bir yeraltı şehriydi.",
+  "move": "yavaş uzaklaş",
+  "label": "~20.000 KİŞİ",
+  "big": true
+ },
+ {
+  "no": 17,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s016",
+  "frag": "Peki bunu kim kazdı?",
+  "move": "yavaş yaklaş",
+  "label": "KİM?",
+  "big": false
+ },
+ {
+  "no": 18,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s017",
+  "frag": "İnsanlar neden güneşi bırakıp kendilerini taşın içine gömdü?",
+  "move": "sağa kay",
+  "label": "NEDEN?",
+  "big": false
+ },
+ {
+  "no": 19,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s018",
+  "frag": "Cevaplar şaşırtıcı.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 20,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s019",
+  "frag": "Bu şehrin asıl sırrı derinliği değil, kapıları.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 21,
+  "sec": "kanca",
+  "kind": "G",
+  "img": "s020",
+  "frag": "Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 22,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s021",
+  "frag": "Her şey milyonlarca yıl önce, gökten yağan külle başladı.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 23,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s022",
+  "frag": "Kapadokya'nın ufkunda iki dev yükselir: Erciyes ve Hasandağı.",
+  "move": "soldan sağa kay",
+  "label": "HASANDAĞI · ERCİYES",
+  "big": true
+ },
+ {
+  "no": 24,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s023",
+  "frag": "Bugün sessiz duran bu yanardağlar, bölgenin üzerine defalarca kül yağdırdı.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 25,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s024",
+  "frag": "Kül katman katman birikti, sıkıştı ve taşa dönüştü.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 26,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s025",
+  "frag": "Bu taşın adı tüf.",
+  "move": "yavaş yaklaş",
+  "label": "TÜF = SIKIŞMIŞ VOLKAN KÜLÜ",
+  "big": false
+ },
+ {
+  "no": 27,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s026",
+  "frag": "Ve tüfün, bu hikâyeyi mümkün kılan bir özelliği var: Yumuşaktır.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 28,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s027",
+  "frag": "Granitte bir oda oymak yıllar sürebilir.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 29,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s028",
+  "frag": "Tüfü ise demir bir kazmayla, adım adım oyabilirsin.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 30,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s029",
+  "frag": "Kapadokya'nın peribacaları,",
+  "move": "yukarı çık",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 31,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s030",
+  "frag": "kayaya oyulmuş kiliseleri,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 32,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s031",
+  "frag": "güvercinlikleri hep bu taşın eseri.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 33,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s032",
+  "frag": "Bölgede yaşayan Rumlar Derinkuyu'ya Malakopia diyordu.",
+  "move": "sola kay",
+  "label": "MALAKOPİA",
+  "big": false
+ },
+ {
+  "no": 34,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s033",
+  "frag": "Adın, \"yumuşak\" anlamına gelen bir Yunanca kelimeden geldiği düşünülüyor.",
+  "move": "yavaş yaklaş",
+  "label": "\"YUMUŞAK\"",
+  "big": false
+ },
+ {
+  "no": 35,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s034",
+  "frag": "Derinkuyu yalnız da değil.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": true
+ },
+ {
+  "no": 36,
+  "sec": "b1",
+  "kind": "K",
+  "img": "s034",
+  "frag": "Kayseri ile Nevşehir arasında,",
+  "move": "iki şehir arası işaretlenir",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 37,
+  "sec": "b1",
+  "kind": "K",
+  "img": "s034",
+  "frag": "en az iki katlı iki yüzü aşkın yeraltı yerleşimi olduğu söylenir.",
+  "move": "yavaş uzaklaş; noktalar tek tek yanar",
+  "label": "200+ YERALTI YERLEŞİMİ",
+  "big": null
+ },
+ {
+  "no": 38,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s035",
+  "frag": "Yani bu topraklar, yüzeyin hemen altında koca bir labirent saklıyor.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 39,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s036",
+  "frag": "Ama dur. Burada bir sorun var.",
+  "move": "sabit",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 40,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s037",
+  "frag": "Yumuşak taş, bir şehrin nasıl kazılabildiğini açıklıyor.",
+  "move": "yavaş yaklaş",
+  "label": "NASIL? ✓",
+  "big": false
+ },
+ {
+  "no": 41,
+  "sec": "b1",
+  "kind": "K",
+  "img": "s037",
+  "frag": "Neden kazıldığını değil.",
+  "move": "kararır, yavaş uzaklaş",
+  "label": "NEDEN? ?",
+  "big": null
+ },
+ {
+  "no": 42,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s038",
+  "frag": "Seksen beş metre aşağı inmek için insanın çok güçlü bir sebebi olmalı.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 43,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s039",
+  "frag": "Ya bir şeyden kaçıyordu.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 44,
+  "sec": "b1",
+  "kind": "G",
+  "img": "s040",
+  "frag": "Ya da bir şey, ona doğru geliyordu.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 45,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s041",
+  "frag": "Peki ilk kazmayı kim vurdu?",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 46,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s042",
+  "frag": "İşte bu, Derinkuyu'nun en inatçı sırrı. Ve sebebi çok basit:",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 47,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s043",
+  "frag": "Bu şehir inşa edilmedi.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 48,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s044",
+  "frag": "Oyuldu.",
+  "move": "yavaş yaklaş",
+  "label": "İNŞA DEĞİL, OYMA",
+  "big": false
+ },
+ {
+  "no": 49,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s045",
+  "frag": "Bir binanın yaşını tuğlasından, harcından anlarsın.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 50,
+  "sec": "b2",
+  "kind": "K",
+  "img": "s044",
+  "frag": "Ama burada eklenmiş tek bir tuğla bile yok.",
+  "move": "sağa kay",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 51,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s046",
+  "frag": "Ve her yeni nesil odaları genişlettikçe,",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 52,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s047",
+  "frag": "kendinden öncekilerin izlerini de kazıyıp attı.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 53,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s048",
+  "frag": "Yani bu şehir, kendi geçmişini silerek büyüdü.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 54,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s049",
+  "frag": "Yine de bir şüpheli var: Frigler.",
+  "move": "sağa kay",
+  "label": "FRİGLER · MÖ 8.–7. YÜZYIL",
+  "big": false
+ },
+ {
+  "no": 55,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s050",
+  "frag": "Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": true
+ },
+ {
+  "no": 56,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s051",
+  "frag": "Kral Midas efsanesiyle bilinen bu halkın",
+  "move": "yavaş yaklaş",
+  "label": "KRAL MİDAS",
+  "big": false
+ },
+ {
+  "no": 57,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s052",
+  "frag": "ilk tünelleri açmış olabileceği düşünülüyor.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 58,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s053",
+  "frag": "Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.",
+  "move": "yavaş yaklaş",
+  "label": "HİTİTLER?",
+  "big": false
+ },
+ {
+  "no": 59,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s054",
+  "frag": "İlk odalar büyük ihtimalle sadece serin depolar ve kış sığınaklarıydı.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 60,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s055",
+  "frag": "Şimdi kendini onların yerine koy. Elinde bir kazma ve titreyen bir kandil var.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 61,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s056",
+  "frag": "Her gün birkaç sepet taş çıkarıyorsun.",
+  "move": "yukarı çık",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 62,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s057",
+  "frag": "Senin ömrün belki tek bir odaya yetiyor.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 63,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s058",
+  "frag": "Torunların bir kat daha aşağı iniyor.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 64,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s059",
+  "frag": "Onların torunları, bir kat daha.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 65,
+  "sec": "b2",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Derinkuyu büyük ihtimalle böyle büyüdü: yavaş yavaş, nesilden nesile.",
+  "move": "derinden yavaşça uzaklaş",
+  "label": "NESİLDEN NESİLE",
+  "big": null
+ },
+ {
+  "no": 66,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s060",
+  "frag": "Üstelik yeraltında yaşamak eski Anadolu'da tuhaf bir fikir değildi.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 67,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s061",
+  "frag": "Yaklaşık iki bin dört yüz yıl önce Yunanlı komutan Ksenofon,",
+  "move": "sola kay",
+  "label": "KSENOFON · ~MÖ 400",
+  "big": false
+ },
+ {
+  "no": 68,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s062",
+  "frag": "Anadolu'nun doğusunda toprağın altına kazılmış köyler anlatır:",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 69,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s063",
+  "frag": "Girişleri bir kuyu ağzı kadar dar,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 70,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s064",
+  "frag": "insanlar merdivenle iniyor, hayvanlar da onlarla birlikte aşağıda yaşıyor.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 71,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s065",
+  "frag": "Ama bir mahzen ile seksen beş metrelik bir şehir arasında dağlar kadar fark var.",
+  "move": "soldan sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 72,
+  "sec": "b2",
+  "kind": "G",
+  "img": "s066",
+  "frag": "Birileri bu küçük odaları bir yeraltı kalesine çevirdi.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 73,
+  "sec": "b2",
+  "kind": "K",
+  "img": "s066",
+  "frag": "Ve bunun için çok iyi bir nedenleri vardı.",
+  "move": "kapıya yaklaş, kararır",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 74,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s050",
+  "frag": "Haritaya bak. Kapadokya, Anadolu'nun tam ortasında,",
+  "move": "ortaya yaklaş; Kapadokya işaretlenir",
+  "label": "KAPADOKYA",
+  "big": null
+ },
+ {
+  "no": 75,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s050",
+  "frag": "doğu ile batı arasındaki yolların kesiştiği yerde.",
+  "move": "yollar çizilerek belirir",
+  "label": "KAPADOKYA: ORDULARIN YOLU",
+  "big": null
+ },
+ {
+  "no": 76,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s067",
+  "frag": "Bu, barış zamanında bir nimet.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 77,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s068",
+  "frag": "Savaş zamanında ise bir lanet.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 78,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s050",
+  "frag": "Çünkü doğudan batıya, batıdan doğuya giden ordular hep buradan geçti.",
+  "move": "oklar doğudan batıya, batıdan doğuya akar",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 79,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s069",
+  "frag": "Roma döneminde ilk Hristiyanların tünelleri genişlettiği düşünülüyor.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 80,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s070",
+  "frag": "Ama şehir asıl son halini Bizans döneminde aldı.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 81,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s050",
+  "frag": "Yaklaşık yedi yüz seksen ile bin yüz seksen yılları arasında",
+  "move": "güneydoğuda sınır şeridi belirir",
+  "label": "ARAP–BİZANS SAVAŞLARI · ~780–1180",
+  "big": null
+ },
+ {
+  "no": 82,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s071",
+  "frag": "Bizans ile Arap devletleri arasında savaşlar sürdü.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 83,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s072",
+  "frag": "Tam dört yüz yıl.",
+  "move": "yavaş yaklaş",
+  "label": "400 YIL",
+  "big": false
+ },
+ {
+  "no": 84,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s050",
+  "frag": "Ve Kapadokya, bu savaşların tam sınırındaydı.",
+  "move": "Kapadokya'ya yaklaş, sınır şeridi yanıp söner",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 85,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s073",
+  "frag": "Bir köy düşün.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 86,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s074",
+  "frag": "Hasat yeni toplanmış.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 87,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s075",
+  "frag": "Ufukta bir toz bulutu beliriyor.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 88,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s076",
+  "frag": "Akıncılar geliyor.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 89,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s077",
+  "frag": "Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak.",
+  "move": "sabit",
+  "label": "KAÇ · SAVAŞ",
+  "big": false
+ },
+ {
+  "no": 90,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s078",
+  "frag": "Kaçarsan her şeyini kaybedersin.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 91,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s079",
+  "frag": "Savaşırsan, muhtemelen canını.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 92,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s080",
+  "frag": "Kapadokyalılar üçüncü bir yol buldu:",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 93,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s081",
+  "frag": "Kaybolmak.",
+  "move": "sabit",
+  "label": "KAÇ · SAVAŞ · KAYBOL",
+  "big": false
+ },
+ {
+  "no": 94,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s082",
+  "frag": "Tehlike haberi gelince",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 95,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s083",
+  "frag": "bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 96,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s007",
+  "frag": "Akıncılar geldiğinde boş evler, sessiz bir köy buluyor.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 97,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s008",
+  "frag": "İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor.",
+  "move": "aşağı in",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 98,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s073",
+  "frag": "Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı.",
+  "move": "yavaş uzaklaş, renkler zamanla değişir",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 99,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s084",
+  "frag": "On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de",
+  "move": "sağa kay",
+  "label": "TİMUR · 14. YÜZYIL",
+  "big": false
+ },
+ {
+  "no": 100,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s085",
+  "frag": "bölge halkının yeraltına sığındığı anlatılır.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 101,
+  "sec": "b3",
+  "kind": "K",
+  "img": "s004",
+  "frag": "Ama bu, akla zor sorular getiriyor.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 102,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s086",
+  "frag": "Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı?",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 103,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s087",
+  "frag": "Ne içti? Ne yedi?",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 104,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s088",
+  "frag": "Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 105,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Şimdi o basamaklardan inelim.",
+  "move": "en üst kata yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 106,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Kat kat, aşağıya.",
+  "move": "kat kat aşağı in",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 107,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s089",
+  "frag": "İlk durak: ahırlar.",
+  "move": "yavaş yaklaş",
+  "label": "AHIR",
+  "big": false
+ },
+ {
+  "no": 108,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s089",
+  "frag": "Hayvanlar muhtemelen üst katlarda kalıyordu;",
+  "move": "sağa kay",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 109,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s090",
+  "frag": "onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 110,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s091",
+  "frag": "Biraz daha aşağıda şarap ve yağ işlikleri,",
+  "move": "sağa kay",
+  "label": "ŞARAP İŞLİĞİ",
+  "big": false
+ },
+ {
+  "no": 111,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s092",
+  "frag": "erzak depoları, yemekhaneler.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 112,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s093",
+  "frag": "Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var.",
+  "move": "yavaş yaklaş",
+  "label": "TANDIR",
+  "big": false
+ },
+ {
+  "no": 113,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Yani burası sadece bir saklanma yeri değil.",
+  "move": "orta katlarda yavaş uzaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 114,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s094",
+  "frag": "Burası, yaşamak için tasarlanmış.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 115,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s095",
+  "frag": "Daha da aşağıda, tonozlu tavanı olan geniş bir oda.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 116,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s096",
+  "frag": "Bunun bir okul olduğu düşünülüyor.",
+  "move": "yavaş yaklaş",
+  "label": "OKUL?",
+  "big": false
+ },
+ {
+  "no": 117,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s097",
+  "frag": "Ve en alt katlarda, kayaya oyulmuş bir kilise.",
+  "move": "yukarı çık",
+  "label": "KİLİSE",
+  "big": false
+ },
+ {
+  "no": 118,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s004",
+  "frag": "Peki bu derinlikte binlerce insan nasıl nefes aldı?",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 119,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s098",
+  "frag": "Cevap: dikey bacalar.",
+  "move": "aşağıdan yukarı çık",
+  "label": "HAVALANDIRMA BACASI",
+  "big": false
+ },
+ {
+  "no": 120,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s099",
+  "frag": "Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 121,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s100",
+  "frag": "Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış.",
+  "move": "aşağı in",
+  "label": "~55 M KUYU",
+  "big": false
+ },
+ {
+  "no": 122,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s010",
+  "frag": "İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.",
+  "move": "yavaş yaklaş",
+  "label": "DERİN + KUYU",
+  "big": null
+ },
+ {
+  "no": 123,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s019",
+  "frag": "Ve şimdi, başta sana söz verdiğim sır.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 124,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s101",
+  "frag": "Şehrin kapıları.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 125,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s102",
+  "frag": "Değirmen taşına benzeyen,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 126,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s101",
+  "frag": "bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar.",
+  "move": "sabit; yanında boy ölçeği çizilir",
+  "label": "SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO",
+  "big": null
+ },
+ {
+  "no": 127,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s101",
+  "frag": "Bunlara sürgü taşı deniyor.",
+  "move": "taşa yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 128,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s103",
+  "frag": "Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 129,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Ve her kat ayrı ayrı mühürlenebiliyordu.",
+  "move": "aşağı in; her katta kapı işareti yanar",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 130,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s104",
+  "frag": "Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 131,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s105",
+  "frag": "Koridorlar da tesadüfen dar ve alçak olmayabilir.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 132,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s106",
+  "frag": "İçeri girmeyi başaran bir düşman,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 133,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s107",
+  "frag": "karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 134,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s108",
+  "frag": "Ve bir sonraki köşede onu kimin beklediğini bilemezdi.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 135,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s109",
+  "frag": "Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu.",
+  "move": "yavaş uzaklaş",
+  "label": "600+ GİRİŞ",
+  "big": false
+ },
+ {
+  "no": 136,
+  "sec": "b4",
+  "kind": "K",
+  "img": "s013",
+  "frag": "Bir kısmı, tıpkı bin dokuz yüz altmış üçteki o ev gibi, sıradan evlerin bodrumlarında.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 137,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s110",
+  "frag": "Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 138,
+  "sec": "son",
+  "kind": "G",
+  "img": "s111",
+  "frag": "İşte en şaşırtıcı kısım.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 139,
+  "sec": "son",
+  "kind": "G",
+  "img": "s112",
+  "frag": "Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil.",
+  "move": "soldan sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 140,
+  "sec": "son",
+  "kind": "K",
+  "img": "s032",
+  "frag": "Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler,",
+  "move": "sağa kay",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 141,
+  "sec": "son",
+  "kind": "K",
+  "img": "s020",
+  "frag": "yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu.",
+  "move": "aşağı in",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 142,
+  "sec": "son",
+  "kind": "G",
+  "img": "s113",
+  "frag": "Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca,",
+  "move": "yavaş yaklaş",
+  "label": "1909",
+  "big": false
+ },
+ {
+  "no": 143,
+  "sec": "son",
+  "kind": "G",
+  "img": "s114",
+  "frag": "bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 144,
+  "sec": "son",
+  "kind": "G",
+  "img": "s115",
+  "frag": "Sonra bin dokuz yüz yirmi üç geldi.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 145,
+  "sec": "son",
+  "kind": "K",
+  "img": "s050",
+  "frag": "Türkiye ile Yunanistan arasındaki nüfus mübadelesiyle,",
+  "move": "Kapadokya'dan Yunanistan'a ok çizilir",
+  "label": "1923 · NÜFUS MÜBADELESİ",
+  "big": null
+ },
+ {
+  "no": 146,
+  "sec": "son",
+  "kind": "G",
+  "img": "s116",
+  "frag": "bölgenin Rum Ortodoks halkı Yunanistan'a gitti.",
+  "move": "sola kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 147,
+  "sec": "son",
+  "kind": "G",
+  "img": "s117",
+  "frag": "Şehir terk edildi,",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 148,
+  "sec": "son",
+  "kind": "G",
+  "img": "s118",
+  "frag": "girişleri evlerin bodrumlarında kaldı",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 149,
+  "sec": "son",
+  "kind": "K",
+  "img": "s118",
+  "frag": "ve zamanla unutuldu.",
+  "move": "kararır, toz çöker",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 150,
+  "sec": "son",
+  "kind": "G",
+  "img": "s119",
+  "frag": "Yaklaşık kırk yıl boyunca.",
+  "move": "sağa kay",
+  "label": "~40 YIL UNUTULDU",
+  "big": false
+ },
+ {
+  "no": 151,
+  "sec": "son",
+  "kind": "K",
+  "img": "s012",
+  "frag": "Ta ki o duvar yıkılana kadar.",
+  "move": "hızlı yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 152,
+  "sec": "son",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Şimdi en baştaki sorulara dönelim.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 153,
+  "sec": "son",
+  "kind": "K",
+  "img": "s016",
+  "frag": "Derinkuyu'yu kim kazdı?",
+  "move": "yavaş yaklaş",
+  "label": "KİM?",
+  "big": null
+ },
+ {
+  "no": 154,
+  "sec": "son",
+  "kind": "G",
+  "img": "s120",
+  "frag": "Tek bir halk değil.",
+  "move": "soldan sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 155,
+  "sec": "son",
+  "kind": "K",
+  "img": "s049",
+  "frag": "Belki Frigler başladı.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 156,
+  "sec": "son",
+  "kind": "K",
+  "img": "s059",
+  "frag": "Romalılar, Bizanslılar ve Kapadokya köylüleri nesiller boyunca derinleştirdi.",
+  "move": "aşağı in",
+  "label": "KİM? → NESİLLER BOYU",
+  "big": null
+ },
+ {
+  "no": 157,
+  "sec": "son",
+  "kind": "G",
+  "img": "s121",
+  "frag": "Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.",
+  "move": "sağa kay",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 158,
+  "sec": "son",
+  "kind": "K",
+  "img": "s017",
+  "frag": "Neden kazdılar?",
+  "move": "yavaş yaklaş",
+  "label": "NEDEN?",
+  "big": null
+ },
+ {
+  "no": 159,
+  "sec": "son",
+  "kind": "G",
+  "img": "s122",
+  "frag": "Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 160,
+  "sec": "son",
+  "kind": "G",
+  "img": "s123",
+  "frag": "Tehlike geçene kadar beklemek.",
+  "move": "sabit",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 161,
+  "sec": "son",
+  "kind": "G",
+  "img": "s124",
+  "frag": "Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.",
+  "move": "yukarı çık",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 162,
+  "sec": "son",
+  "kind": "G",
+  "img": "s125",
+  "frag": "Ama bazı sorular hâlâ cevapsız.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 163,
+  "sec": "son",
+  "kind": "K",
+  "img": "s041",
+  "frag": "İlk odayı kim, ne zaman oydu?",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 164,
+  "sec": "son",
+  "kind": "K",
+  "img": "s015",
+  "frag": "Şehrin bugün sadece sekiz katı gezilebiliyor.",
+  "move": "üst katlar aydınlık, alt katlar karanlık",
+  "label": "8 KAT GEZİLEBİLİR · GERİSİ?",
+  "big": null
+ },
+ {
+  "no": 165,
+  "sec": "son",
+  "kind": "G",
+  "img": "s126",
+  "frag": "Peki geri kalan katlarda ne var?",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 166,
+  "sec": "son",
+  "kind": "G",
+  "img": "s127",
+  "frag": "Ve belki en ilginci: İki bin on dört yılında Nevşehir'de,",
+  "move": "sağa kay",
+  "label": "2014 · NEVŞEHİR",
+  "big": false
+ },
+ {
+  "no": 167,
+  "sec": "son",
+  "kind": "G",
+  "img": "s128",
+  "frag": "bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 168,
+  "sec": "son",
+  "kind": "G",
+  "img": "s129",
+  "frag": "İlk taramalara göre, Derinkuyu'dan bile büyük olabilir.",
+  "move": "yavaş uzaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 169,
+  "sec": "son",
+  "kind": "G",
+  "img": "s130",
+  "frag": "Yani belki şu anda, Kapadokya'da birinin evinin altında,",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 170,
+  "sec": "son",
+  "kind": "G",
+  "img": "s131",
+  "frag": "hâlâ kimsenin görmediği bir şehir bekliyor.",
+  "move": "aşağı in",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 171,
+  "sec": "son",
+  "kind": "K",
+  "img": "s131",
+  "frag": "Sence Kapadokya'nın altında daha neler var? Yorumlarda buluşalım.",
+  "move": "derine yavaşça in",
+  "label": "",
+  "big": null
+ },
+ {
+  "no": 172,
+  "sec": "son",
+  "kind": "G",
+  "img": "s132",
+  "frag": "Bir sonraki videoda, Anadolu'nun çok daha eski bir sırrına ineceğiz.",
+  "move": "yavaş yaklaş",
+  "label": "",
+  "big": false
+ }
+]

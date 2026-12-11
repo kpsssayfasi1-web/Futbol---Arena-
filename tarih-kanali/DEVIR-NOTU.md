@@ -44,7 +44,8 @@ Ayrıntılı şema: `uretim-hatti.html`. Özet:
 
 ## Durum (2026-12-11)
 - Üretim hattı şeması çizildi (140 sahne planı kullanıcı tarafından onaylandı).
-- Derinkuyu metni yazıldı ve kullanıcı 2. taslağı onayladı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800. Kullanıcı onayı bekleniyor.
+- Derinkuyu metni yazıldı ve kullanıcı 2. taslağı onayladı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800.
 - Stil kullanıcı tarafından kilitlendi (2026-12-11): kanalın bütün videolarında aynı. Kurallar kitabı yazıldı: `KURALLAR.md` (+ sayfa `kurallar.html`).
 - Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
-- Açık işler: sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
+- Derinkuyu sahne listesi yazıldı: `videolar/01-derinkuyu/sahneler.md` (+ kopyala/işaretle sayfası `sahneler.html`, montaj verisi `sahneler.json`). 172 sahne, 132 yeni görsel (s001…s132, 4'ü büyük boy: kesit, volkanlar, Kapadokya haritası, Anadolu haritası), 40 sahne önceki görsele kamera hareketiyle döner. Her sahne metindeki bir cümle parçasına bağlı; parçalar art arda metnin tamamını verir. Tahmini anlatım 9:23 (saniyede 5 hece), sahne başına ortalama ~3,3 sn.
+- Sıradaki: kullanıcı seslendirir (ses-1 … ses-6) ve görselleri üretir; dosyalar Claude Code'a gelince montaj. Açık işler: imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.

@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derinkuyu sahne listesi</title>
+<meta name="claude:search" content="Bir tarih belgeseli videosunun sahne listesi. Her sahnede anlatımın o anki cümlesi, görsel üretim uygulamasına yapıştırılacak İngilizce sahne yazısı, kopyala düğmesi, dosya adı, kamera hareketi ve ekran etiketi var. Üretilen görseller işaretlenip ilerleme takip ediliyor. Storyboard, görsel listesi, montaj planı.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atölye listesi; kısa, iş gören.
+   IDEA: çekim defteri. Her kart bir an: cümle, görsel, kamera. Yeni görsel kartları dolu, tekrar kartları ince.
+   PICTURE: üstte ilerleme şeridi (kesit katmanları gibi dolar); asıl iş kartlar.
+   COLOUR and TYPE: Derinkuyu paleti; anlatım cümlesi serif, gerisi Archivo.
+   LAYOUT: tek sütun, telefona göre; sticky ilerleme + bölüm şeridi. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#121826);--ink:light-dark(#22170e,#efe6d6);--mute:light-dark(#6b5848,#a9a291);
+ --line:light-dark(#e8dcc6,#273150);--card:light-dark(#fffdf8,#18203a);--tq:light-dark(#1f7f74,#4fc2b3);--sf:light-dark(#9a6a12,#f4c95d);--kz:light-dark(#a24e2c,#e08a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,14px)}
+.col{max-width:760px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:800;margin:6px 0 12px;text-wrap:balance}
+.kick{font-size:13px;font-weight:600;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute)}.meta b{color:var(--ink);white-space:nowrap}
+.note{font-size:15px;color:var(--mute);margin:12px 0 0;max-width:66ch}
+ol.how{margin:14px 0 0;padding-left:22px;font-size:15px}ol.how li{margin-bottom:6px}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:12px;padding:10px max(5vw,14px) 6px;max-width:calc(760px + 10vw);margin:0 auto}
+.track{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#E0A458,#C0603A,#1F2A44);transition:width .3s}
+.pn{font-size:14px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:4px max(5vw,14px) 10px;max-width:calc(760px + 10vw);margin:0 auto;align-items:center}
+.nav a,.nav button{flex:none;font:600 14px Archivo,sans-serif;color:var(--ink);text-decoration:none;padding:0 12px;border-radius:99px;border:1px solid var(--line);min-height:40px;display:flex;align-items:center;background:none;cursor:pointer}
+.nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html{scroll-padding-top:112px}
+.part h2{font-size:22px;line-height:1.2;margin:28px 0 2px;text-wrap:balance}
+.part h2 span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.pc{font-size:14px;color:var(--mute);margin:0 0 12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+article header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mute)}
+.no{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.file{font-weight:800;color:var(--tq);font-size:15px}
+.big{font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--kz);color:#fff}
+blockquote{margin:8px 0;font:17px/1.55 "Source Serif 4",Georgia,serif;color:var(--ink)}
+.pr{font:13px/1.55 ui-monospace,Menlo,monospace;color:var(--mute);margin:0 0 8px;overflow-wrap:anywhere}
+.mv{font-size:14px;margin:0;color:var(--mute)}
+.lb{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:light-dark(#1F2A44,#EFE3CC);color:light-dark(#EFE3CC,#1F2A44);margin-left:4px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.cp{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--tq);color:light-dark(#fff,#0f1a2e);cursor:pointer}
+.cp.ok{background:var(--sf);color:#22170e}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:#2A9D8F}
+article.done{opacity:.6}article.done .pr{display:none}
+article.k{background:none;border-style:dashed;padding:10px 16px}
+article.k blockquote{font-size:16px;margin:6px 0}
+.k .file{font-size:14px;color:var(--mute)}
+.hide-done article.done,.hide-done article.k{display:none}
+.cp:focus-visible,.nav a:focus-visible,.nav button:focus-visible,.ck:focus-within{outline:3px solid var(--tq);outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:4}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast,.fill{transition:none}}
+@media(max-width:600px){.cp,.ck{flex:1 1 100%;justify-content:center}}
+</style></head><body>
+<section class="band" style="padding-bottom:12px"><div class="col">
+ <span class="kick">01 · Derinkuyu · sahne listesi</span>
+ <h1>Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?</h1>
+ <div class="meta"><span><b>172</b> sahne</span><span><b>132</b> yeni görsel</span><span><b>40</b> tekrar (kamera ile)</span><span><b>4</b> büyük boy</span><span>≈ <b>9:23</b> anlatım</span></div>
+ <ol class="how">
+  <li><b>Kopyala</b>'ya bas, görsel uygulamana yapıştır. Kopyalanan yazı stili, paleti ve "yazı yok" ekini zaten içeriyor.</li>
+  <li>Görseli kartta yazan adla kaydet: <b>s001.png</b>, <b>s002.png</b> … Ad önemli; montaj bu adlarla eşleşiyor.</li>
+  <li><b>Üretildi</b>'yi işaretle. İşaretler bu telefonda saklanır; sonra kaldığın yerden devam edersin.</li>
+  <li><b>Büyük boy</b> kartları uygulamanın en yüksek çözünürlüğünde üret: montajda bunların içinde gezinip yaklaşacağım.</li>
+ </ol>
+ <p class="note">Kesik çizgili kartlar yeni görsel istemez; montajda önceki bir görsele kamera hareketiyle dönüyorum. Etiketleri ve açılıştaki yıl sayacını (2026 → 800) ben ekliyorum. Saatler (~0:12 gibi) tahmini; ses kaydından sonra gerçek süreye oturur.</p>
+</div></section>
+<div class="bar">
+ <div class="prog"><div class="track" role="progressbar" aria-label="Üretilen görseller" aria-valuemin="0" aria-valuemax="132" aria-valuenow="0"><div class="fill"></div></div><span class="pn" aria-hidden="true">0 / 132</span></div>
+ <nav class="nav" aria-label="Bölümler"><a href="#b-kanca">Kanca</a><a href="#b-b1">Bölüm 1</a><a href="#b-b2">Bölüm 2</a><a href="#b-b3">Bölüm 3</a><a href="#b-b4">Bölüm 4</a><a href="#b-son">Kapanış</a><button type="button" id="hd" aria-pressed="false">Sadece kalanlar</button></nav>
+</div>
+<main class="band" style="padding-top:4px"><div class="col"><section class="part" id="b-kanca"><h2><span>Kanca</span>Seksen beş metre aşağıda</h2>
+<p class="pc" data-sec="kanca"></p><article class="g" id="s001" data-img="s001">
+ <header><span class="no">001</span><span class="tm">~0:00</span><b class="file">s001.png</b></header>
+ <blockquote>Seksen beş metre aşağıdasın.</blockquote>
+ <p class="pr">View looking straight down a narrow rock-carved shaft into deep darkness, a tiny warm glow far at the bottom, extreme sense of depth.</p>
+ <p class="mv">Kamera: aşağı in <span class="lb">−85 METRE</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s001">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s001"> Üretildi</label></div>
+</article><article class="g" id="s002" data-img="s002">
+ <header><span class="no">002</span><span class="tm">~0:02</span><b class="file">s002.png</b></header>
+ <blockquote>Başının üstünde, yirmi katlı bir apartmandan daha yüksek bir kaya kütlesi var.</blockquote>
+ <p class="pr">Cutaway view of the ground: a tiny lamp-lit chamber at the very bottom and an enormous mass of layered tuff rock above it, rising to the surface where small houses stand under the sky.</p>
+ <p class="mv">Kamera: yukarı çık </p>
+ <div class="act"><button class="cp" type="button" data-img="s002">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s002"> Üretildi</label></div>
+</article><article class="g" id="s003" data-img="s003">
+ <header><span class="no">003</span><span class="tm">~0:07</span><b class="file">s003.png</b></header>
+ <blockquote>Güneş yok. Sadece titreyen bir kandilin ışığı.</blockquote>
+ <p class="pr">Close-up of a small clay oil lamp with a single flickering flame in a carved rock niche, warm glow on rough tuff walls, darkness all around.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s003">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s003"> Üretildi</label></div>
+</article><article class="g" id="s004" data-img="s004">
+ <header><span class="no">004</span><span class="tm">~0:10</span><b class="file">s004.png</b></header>
+ <blockquote>Ve etrafında, karanlıkta nefesini tutan yüzlerce, belki binlerce insan.</blockquote>
+ <p class="pr">A large dim underground hall carved in rock, many small villager figures in Byzantine-era clothing sitting close together in silence, a few oil lamps.</p>
+ <p class="mv">Kamera: sola kay <span class="lb">~800 · KAPADOKYA</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s004">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s004"> Üretildi</label></div>
+</article><article class="g" id="s005" data-img="s005">
+ <header><span class="no">005</span><span class="tm">~0:15</span><b class="file">s005.png</b></header>
+ <blockquote>Yukarıda, köyünün sokaklarında yabancı askerler dolaşıyor.</blockquote>
+ <p class="pr">A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s005">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s005"> Üretildi</label></div>
+</article><article class="g" id="s006" data-img="s006">
+ <header><span class="no">006</span><span class="tm">~0:20</span><b class="file">s006.png</b></header>
+ <blockquote>Evlere giriyorlar.</blockquote>
+ <p class="pr">A small soldier silhouette stepping through the doorway of an empty stone house, an overturned stool and an open door, long shadows.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s006">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s006"> Üretildi</label></div>
+</article><article class="g" id="s007" data-img="s007">
+ <header><span class="no">007</span><span class="tm">~0:21</span><b class="file">s007.png</b></header>
+ <blockquote>Ama kimseyi bulamıyorlar.</blockquote>
+ <p class="pr">An empty village square seen from above, abandoned baskets and a lone chicken, no people, long evening shadows of fairy chimneys, vibrant gradient sky.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s007">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s007"> Üretildi</label></div>
+</article><article class="g" id="s008" data-img="s008">
+ <header><span class="no">008</span><span class="tm">~0:23</span><b class="file">s008.png</b></header>
+ <blockquote>Çünkü bütün köy, onların ayaklarının altında kayboldu.</blockquote>
+ <p class="pr">Cutaway split view: above ground, small riders searching a quiet village; directly beneath the surface, hidden carved chambers full of small villager figures and animals lit by oil lamps.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s008">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s008"> Üretildi</label></div>
+</article><article class="g" id="s009" data-img="s009">
+ <header><span class="no">009</span><span class="tm">~0:27</span><b class="file">s009.png</b></header>
+ <blockquote>Bu bir efsane değil.</blockquote>
+ <p class="pr">An old open book of legends on a wooden table, a softly glowing illustration of a hidden underground city rising from its pages like smoke.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s009">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s009"> Üretildi</label></div>
+</article><article class="g" id="s010" data-img="s010">
+ <header><span class="no">010</span><span class="tm">~0:28</span><b class="file">s010.png</b></header>
+ <blockquote>Bu yer gerçekten var.</blockquote>
+ <p class="pr">The town of Derinkuyu in Cappadocia today: simple stone houses, a mosque with a minaret, a wide plain and a volcano on the horizon, vibrant gradient sky in the morning.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s010">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s010"> Üretildi</label></div>
+</article><article class="g" id="s011" data-img="s011">
+ <header><span class="no">011</span><span class="tm">~0:30</span><b class="file">s011.png</b></header>
+ <blockquote>Bin dokuz yüz altmış üç. Nevşehir&#x27;in Derinkuyu ilçesi.</blockquote>
+ <p class="pr">A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sola kay <span class="lb">1963 · DERİNKUYU, NEVŞEHİR</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s011">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s011"> Üretildi</label></div>
+</article><article class="g" id="s012" data-img="s012">
+ <header><span class="no">012</span><span class="tm">~0:33</span><b class="file">s012.png</b></header>
+ <blockquote>Bir adam evini onarırken bodrumdaki bir duvarı yıkıyor.</blockquote>
+ <p class="pr">Inside a dim stone basement, a man in 1960s village clothes and a flat cap swinging a sledgehammer at a rough wall, dust flying, a bare light bulb hanging.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s012">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s012"> Üretildi</label></div>
+</article><article class="g" id="s013" data-img="s013">
+ <header><span class="no">013</span><span class="tm">~0:37</span><b class="file">s013.png</b></header>
+ <blockquote>Duvarın arkasında, orada olmaması gereken bir oda.</blockquote>
+ <p class="pr">A freshly broken hole in a basement wall revealing a dark carved chamber behind it, dust floating in a beam of light, a small silhouette peering in.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s013">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s013"> Üretildi</label></div>
+</article><article class="g" id="s014" data-img="s014">
+ <header><span class="no">014</span><span class="tm">~0:41</span><b class="file">s014.png</b></header>
+ <blockquote>Ve odanın dibinde, karanlığa inen basamaklar.</blockquote>
+ <p class="pr">Rock-carved stairs descending steeply into darkness, lit only by a handheld lamp at the top, mysterious depth.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s014">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s014"> Üretildi</label></div>
+</article><article class="k" data-ref="s013">
+ <header><span class="no">015</span><span class="tm">~0:45</span><a class="file" href="#s013">aynı görsel: s013</a></header>
+ <blockquote>Adamın bulduğu şey,</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: deliğin içine dal </p>
+</article><article class="g" id="s015" data-img="s015">
+ <header><span class="no">016</span><span class="tm">~0:46</span><b class="file">s015.png</b><span class="big">Büyük boy</span></header>
+ <blockquote>yirmi bin kişiyi saklayabildiği tahmin edilen dev bir yeraltı şehriydi.</blockquote>
+ <p class="pr">Grand cutaway cross-section of a vast underground city carved into tuff beneath a small Anatolian town: many floors connected by stairs and tunnels, rooms, stables, wells and tall ventilation shafts, tiny figures inside, warm lamp light, the town and sky above.</p>
+ <p class="mv">Kamera: yavaş uzaklaş <span class="lb">~20.000 KİŞİ</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s015">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s015"> Üretildi</label></div>
+</article><article class="g" id="s016" data-img="s016">
+ <header><span class="no">017</span><span class="tm">~0:51</span><b class="file">s016.png</b></header>
+ <blockquote>Peki bunu kim kazdı?</blockquote>
+ <p class="pr">A worn iron pickaxe leaning against a rough tuff wall covered with countless chisel marks, single lamp light, mysterious mood.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">KİM?</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s016">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s016"> Üretildi</label></div>
+</article><article class="g" id="s017" data-img="s017">
+ <header><span class="no">018</span><span class="tm">~0:53</span><b class="file">s017.png</b></header>
+ <blockquote>İnsanlar neden güneşi bırakıp kendilerini taşın içine gömdü?</blockquote>
+ <p class="pr">Split composition: on the left bright sunny fields under the sky, on the right a dark rock doorway leading underground, a small figure standing at the threshold between light and dark.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">NEDEN?</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s017">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s017"> Üretildi</label></div>
+</article><article class="g" id="s018" data-img="s018">
+ <header><span class="no">019</span><span class="tm">~0:57</span><b class="file">s018.png</b></header>
+ <blockquote>Cevaplar şaşırtıcı.</blockquote>
+ <p class="pr">A dark tunnel opening in a rock face with rays of warm light spilling out from deep inside.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s018">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s018"> Üretildi</label></div>
+</article><article class="g" id="s019" data-img="s019">
+ <header><span class="no">020</span><span class="tm">~0:59</span><b class="file">s019.png</b></header>
+ <blockquote>Bu şehrin asıl sırrı derinliği değil, kapıları.</blockquote>
+ <p class="pr">A huge round stone door half-rolled across a tunnel entrance, seen as a dark silhouette against a mysterious backlight.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s019">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s019"> Üretildi</label></div>
+</article><article class="g" id="s020" data-img="s020">
+ <header><span class="no">021</span><span class="tm">~1:02</span><b class="file">s020.png</b></header>
+ <blockquote>Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.</blockquote>
+ <p class="pr">Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, vibrant gradient sky.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s020">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s020"> Üretildi</label></div>
+</article></section><section class="part" id="b-b1"><h2><span>Bölüm 1</span>Gökten yağan taş</h2>
+<p class="pc" data-sec="b1"></p><article class="g" id="s021" data-img="s021">
+ <header><span class="no">022</span><span class="tm">~1:06</span><b class="file">s021.png</b></header>
+ <blockquote>Her şey milyonlarca yıl önce, gökten yağan külle başladı.</blockquote>
+ <p class="pr">A prehistoric empty plain with volcanic ash falling like grey snow from a dark sky, no people.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s021">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s021"> Üretildi</label></div>
+</article><article class="g" id="s022" data-img="s022">
+ <header><span class="no">023</span><span class="tm">~1:10</span><b class="file">s022.png</b><span class="big">Büyük boy</span></header>
+ <blockquote>Kapadokya&#x27;nın ufkunda iki dev yükselir: Erciyes ve Hasandağı.</blockquote>
+ <p class="pr">Wide panoramic layered landscape of central Anatolia: a twin-peaked volcano on the far left and a huge snow-capped cone volcano on the far right, rolling plains and fairy chimneys in the foreground, vibrant gradient sky.</p>
+ <p class="mv">Kamera: soldan sağa kay <span class="lb">HASANDAĞI · ERCİYES</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s022">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s022"> Üretildi</label></div>
+</article><article class="g" id="s023" data-img="s023">
+ <header><span class="no">024</span><span class="tm">~1:14</span><b class="file">s023.png</b></header>
+ <blockquote>Bugün sessiz duran bu yanardağlar, bölgenin üzerine defalarca kül yağdırdı.</blockquote>
+ <p class="pr">The same two volcanoes erupting in the distant past, huge ash clouds spreading over the land, dramatic orange glow, layered plains.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s023">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s023"> Üretildi</label></div>
+</article><article class="g" id="s024" data-img="s024">
+ <header><span class="no">025</span><span class="tm">~1:20</span><b class="file">s024.png</b></header>
+ <blockquote>Kül katman katman birikti, sıkıştı ve taşa dönüştü.</blockquote>
+ <p class="pr">Cutaway of the ground showing many horizontal layers of pale volcanic ash pressed into soft rock, cream and ochre bands.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s024">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s024"> Üretildi</label></div>
+</article><article class="g" id="s025" data-img="s025">
+ <header><span class="no">026</span><span class="tm">~1:23</span><b class="file">s025.png</b></header>
+ <blockquote>Bu taşın adı tüf.</blockquote>
+ <p class="pr">Close-up of a block of soft, porous, cream-colored tuff stone with a fine pitted texture on a plain background.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">TÜF = SIKIŞMIŞ VOLKAN KÜLÜ</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s025">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s025"> Üretildi</label></div>
+</article><article class="g" id="s026" data-img="s026">
+ <header><span class="no">027</span><span class="tm">~1:24</span><b class="file">s026.png</b></header>
+ <blockquote>Ve tüfün, bu hikâyeyi mümkün kılan bir özelliği var: Yumuşaktır.</blockquote>
+ <p class="pr">An iron pick cutting easily into a pale tuff rock face, chunks crumbling away, a small cloud of dust.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s026">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s026"> Üretildi</label></div>
+</article><article class="g" id="s027" data-img="s027">
+ <header><span class="no">028</span><span class="tm">~1:29</span><b class="file">s027.png</b></header>
+ <blockquote>Granitte bir oda oymak yıllar sürebilir.</blockquote>
+ <p class="pr">A small tired worker chipping at a hard dark grey granite cliff, leaving only a tiny dent, sparks flying.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s027">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s027"> Üretildi</label></div>
+</article><article class="g" id="s028" data-img="s028">
+ <header><span class="no">029</span><span class="tm">~1:31</span><b class="file">s028.png</b></header>
+ <blockquote>Tüfü ise demir bir kazmayla, adım adım oyabilirsin.</blockquote>
+ <p class="pr">A small worker easily carving a neat arched doorway into a soft cream tuff cliff, piles of loose stone, an oil lamp nearby.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s028">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s028"> Üretildi</label></div>
+</article><article class="g" id="s029" data-img="s029">
+ <header><span class="no">030</span><span class="tm">~1:35</span><b class="file">s029.png</b></header>
+ <blockquote>Kapadokya&#x27;nın peribacaları,</blockquote>
+ <p class="pr">Cappadocian fairy chimneys with mushroom-shaped caps, vibrant gradient sky at sunrise.</p>
+ <p class="mv">Kamera: yukarı çık </p>
+ <div class="act"><button class="cp" type="button" data-img="s029">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s029"> Üretildi</label></div>
+</article><article class="g" id="s030" data-img="s030">
+ <header><span class="no">031</span><span class="tm">~1:37</span><b class="file">s030.png</b></header>
+ <blockquote>kayaya oyulmuş kiliseleri,</blockquote>
+ <p class="pr">A Byzantine church carved into a cliff face, arched doorways and small windows cut into tuff.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s030">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s030"> Üretildi</label></div>
+</article><article class="g" id="s031" data-img="s031">
+ <header><span class="no">032</span><span class="tm">~1:40</span><b class="file">s031.png</b></header>
+ <blockquote>güvercinlikleri hep bu taşın eseri.</blockquote>
+ <p class="pr">A tuff cliff dotted with many small carved pigeon-house holes, flocks of pigeons flying, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s031">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s031"> Üretildi</label></div>
+</article><article class="g" id="s032" data-img="s032">
+ <header><span class="no">033</span><span class="tm">~1:42</span><b class="file">s032.png</b></header>
+ <blockquote>Bölgede yaşayan Rumlar Derinkuyu&#x27;ya Malakopia diyordu.</blockquote>
+ <p class="pr">An old Cappadocian village scene, people in early 1900s clothing walking near a stone church and houses, warm afternoon light.</p>
+ <p class="mv">Kamera: sola kay <span class="lb">MALAKOPİA</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s032">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s032"> Üretildi</label></div>
+</article><article class="g" id="s033" data-img="s033">
+ <header><span class="no">034</span><span class="tm">~1:46</span><b class="file">s033.png</b></header>
+ <blockquote>Adın, &quot;yumuşak&quot; anlamına gelen bir Yunanca kelimeden geldiği düşünülüyor.</blockquote>
+ <p class="pr">A piece of soft tuff crumbling into sand in an open palm, gentle warm light.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">&quot;YUMUŞAK&quot;</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s033">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s033"> Üretildi</label></div>
+</article><article class="g" id="s034" data-img="s034">
+ <header><span class="no">035</span><span class="tm">~1:52</span><b class="file">s034.png</b><span class="big">Büyük boy</span></header>
+ <blockquote>Derinkuyu yalnız da değil.</blockquote>
+ <p class="pr">Stylized flat map of the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s034">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s034"> Üretildi</label></div>
+</article><article class="k" data-ref="s034">
+ <header><span class="no">036</span><span class="tm">~1:54</span><a class="file" href="#s034">aynı görsel: s034</a></header>
+ <blockquote>Kayseri ile Nevşehir arasında,</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: iki şehir arası işaretlenir </p>
+</article><article class="k" data-ref="s034">
+ <header><span class="no">037</span><span class="tm">~1:56</span><a class="file" href="#s034">aynı görsel: s034</a></header>
+ <blockquote>en az iki katlı iki yüzü aşkın yeraltı yerleşimi olduğu söylenir.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş uzaklaş; noktalar tek tek yanar <span class="lb">200+ YERALTI YERLEŞİMİ</span></p>
+</article><article class="g" id="s035" data-img="s035">
+ <header><span class="no">038</span><span class="tm">~2:01</span><b class="file">s035.png</b></header>
+ <blockquote>Yani bu topraklar, yüzeyin hemen altında koca bir labirent saklıyor.</blockquote>
+ <p class="pr">Cutaway of a wide landscape with fairy chimneys on the surface and a vast maze of tunnels and chambers spreading beneath the ground.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s035">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s035"> Üretildi</label></div>
+</article><article class="g" id="s036" data-img="s036">
+ <header><span class="no">039</span><span class="tm">~2:06</span><b class="file">s036.png</b></header>
+ <blockquote>Ama dur. Burada bir sorun var.</blockquote>
+ <p class="pr">A narrow tunnel ending abruptly at a blank rock wall, a lone oil lamp on the floor, tense mood.</p>
+ <p class="mv">Kamera: sabit </p>
+ <div class="act"><button class="cp" type="button" data-img="s036">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s036"> Üretildi</label></div>
+</article><article class="g" id="s037" data-img="s037">
+ <header><span class="no">040</span><span class="tm">~2:08</span><b class="file">s037.png</b></header>
+ <blockquote>Yumuşak taş, bir şehrin nasıl kazılabildiğini açıklıyor.</blockquote>
+ <p class="pr">Tools neatly arranged on a rock ledge: an iron pick, a chisel, a woven basket of stones and an oil lamp.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">NASIL? ✓</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s037">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s037"> Üretildi</label></div>
+</article><article class="k" data-ref="s037">
+ <header><span class="no">041</span><span class="tm">~2:12</span><a class="file" href="#s037">aynı görsel: s037</a></header>
+ <blockquote>Neden kazıldığını değil.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: kararır, yavaş uzaklaş <span class="lb">NEDEN? ?</span></p>
+</article><article class="g" id="s038" data-img="s038">
+ <header><span class="no">042</span><span class="tm">~2:13</span><b class="file">s038.png</b></header>
+ <blockquote>Seksen beş metre aşağı inmek için insanın çok güçlü bir sebebi olmalı.</blockquote>
+ <p class="pr">View straight down a very deep carved shaft with tiny steps spiraling down into darkness.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s038">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s038"> Üretildi</label></div>
+</article><article class="g" id="s039" data-img="s039">
+ <header><span class="no">043</span><span class="tm">~2:18</span><b class="file">s039.png</b></header>
+ <blockquote>Ya bir şeyden kaçıyordu.</blockquote>
+ <p class="pr">Small villagers running toward a rock entrance carrying bundles, looking back over their shoulders, dust behind them, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s039">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s039"> Üretildi</label></div>
+</article><article class="g" id="s040" data-img="s040">
+ <header><span class="no">044</span><span class="tm">~2:20</span><b class="file">s040.png</b></header>
+ <blockquote>Ya da bir şey, ona doğru geliyordu.</blockquote>
+ <p class="pr">A dark line of distant riders on the horizon under a stormy red-orange gradient sky, dust clouds rising over empty fields.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s040">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s040"> Üretildi</label></div>
+</article></section><section class="part" id="b-b2"><h2><span>Bölüm 2</span>İlk kazma darbesi</h2>
+<p class="pc" data-sec="b2"></p><article class="g" id="s041" data-img="s041">
+ <header><span class="no">045</span><span class="tm">~2:22</span><b class="file">s041.png</b></header>
+ <blockquote>Peki ilk kazmayı kim vurdu?</blockquote>
+ <p class="pr">An iron pickaxe striking a tuff wall for the very first time, a burst of dust, dramatic lamp light.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s041">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s041"> Üretildi</label></div>
+</article><article class="g" id="s042" data-img="s042">
+ <header><span class="no">046</span><span class="tm">~2:24</span><b class="file">s042.png</b></header>
+ <blockquote>İşte bu, Derinkuyu&#x27;nun en inatçı sırrı. Ve sebebi çok basit:</blockquote>
+ <p class="pr">Close-up of a rough carved wall with layers of old chisel marks crossing each other, lamp glow.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s042">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s042"> Üretildi</label></div>
+</article><article class="g" id="s043" data-img="s043">
+ <header><span class="no">047</span><span class="tm">~2:28</span><b class="file">s043.png</b></header>
+ <blockquote>Bu şehir inşa edilmedi.</blockquote>
+ <p class="pr">An ancient building under construction with stacked bricks, wooden scaffolding and mortar buckets, small builders at work.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s043">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s043"> Üretildi</label></div>
+</article><article class="g" id="s044" data-img="s044">
+ <header><span class="no">048</span><span class="tm">~2:30</span><b class="file">s044.png</b></header>
+ <blockquote>Oyuldu.</blockquote>
+ <p class="pr">A chamber hollowed out of solid rock, a carved arch with no bricks or joints, smooth curved walls.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">İNŞA DEĞİL, OYMA</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s044">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s044"> Üretildi</label></div>
+</article><article class="g" id="s045" data-img="s045">
+ <header><span class="no">049</span><span class="tm">~2:31</span><b class="file">s045.png</b></header>
+ <blockquote>Bir binanın yaşını tuğlasından, harcından anlarsın.</blockquote>
+ <p class="pr">Close-up of an old brick wall with mortar lines and a small trowel resting on it.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s045">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s045"> Üretildi</label></div>
+</article><article class="k" data-ref="s044">
+ <header><span class="no">050</span><span class="tm">~2:34</span><a class="file" href="#s044">aynı görsel: s044</a></header>
+ <blockquote>Ama burada eklenmiş tek bir tuğla bile yok.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: sağa kay </p>
+</article><article class="g" id="s046" data-img="s046">
+ <header><span class="no">051</span><span class="tm">~2:37</span><b class="file">s046.png</b></header>
+ <blockquote>Ve her yeni nesil odaları genişlettikçe,</blockquote>
+ <p class="pr">Small workers widening a carved rock room with picks, the walls pushed further out, stone dust in lamp light.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s046">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s046"> Üretildi</label></div>
+</article><article class="g" id="s047" data-img="s047">
+ <header><span class="no">052</span><span class="tm">~2:40</span><b class="file">s047.png</b></header>
+ <blockquote>kendinden öncekilerin izlerini de kazıyıp attı.</blockquote>
+ <p class="pr">Close-up of a chisel scraping away old carved marks and a small older niche from a tuff wall, fresh smooth stone left behind.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s047">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s047"> Üretildi</label></div>
+</article><article class="g" id="s048" data-img="s048">
+ <header><span class="no">053</span><span class="tm">~2:44</span><b class="file">s048.png</b></header>
+ <blockquote>Yani bu şehir, kendi geçmişini silerek büyüdü.</blockquote>
+ <p class="pr">Cutaway of a large carved chamber with faint ghostly outlines of older, smaller rooms inside it.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s048">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s048"> Üretildi</label></div>
+</article><article class="g" id="s049" data-img="s049">
+ <header><span class="no">054</span><span class="tm">~2:47</span><b class="file">s049.png</b></header>
+ <blockquote>Yine de bir şüpheli var: Frigler.</blockquote>
+ <p class="pr">An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">FRİGLER · MÖ 8.–7. YÜZYIL</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s049">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s049"> Üretildi</label></div>
+</article><article class="g" id="s050" data-img="s050">
+ <header><span class="no">055</span><span class="tm">~2:49</span><b class="file">s050.png</b><span class="big">Büyük boy</span></header>
+ <blockquote>Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu&#x27;da yaşayan,</blockquote>
+ <p class="pr">Stylized flat map of Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, deep blue sea, warm land, no labels, no borders.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s050">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s050"> Üretildi</label></div>
+</article><article class="g" id="s051" data-img="s051">
+ <header><span class="no">056</span><span class="tm">~2:54</span><b class="file">s051.png</b></header>
+ <blockquote>Kral Midas efsanesiyle bilinen bu halkın</blockquote>
+ <p class="pr">A legendary ancient king with a crown touching a cup that turns into shining gold, golden glow.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">KRAL MİDAS</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s051">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s051"> Üretildi</label></div>
+</article><article class="g" id="s052" data-img="s052">
+ <header><span class="no">057</span><span class="tm">~2:56</span><b class="file">s052.png</b></header>
+ <blockquote>ilk tünelleri açmış olabileceği düşünülüyor.</blockquote>
+ <p class="pr">Ancient workers in simple tunics digging a small first tunnel into a tuff hillside, baskets of stones, oil lamps.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s052">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s052"> Üretildi</label></div>
+</article><article class="g" id="s053" data-img="s053">
+ <header><span class="no">058</span><span class="tm">~3:00</span><b class="file">s053.png</b></header>
+ <blockquote>Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.</blockquote>
+ <p class="pr">A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, vibrant gradient sky.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">HİTİTLER?</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s053">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s053"> Üretildi</label></div>
+</article><article class="g" id="s054" data-img="s054">
+ <header><span class="no">059</span><span class="tm">~3:05</span><b class="file">s054.png</b></header>
+ <blockquote>İlk odalar büyük ihtimalle sadece serin depolar ve kış sığınaklarıydı.</blockquote>
+ <p class="pr">A small simple carved cellar with clay jars of grain and hanging dried food, cool shadows, a doorway showing snow outside.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s054">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s054"> Üretildi</label></div>
+</article><article class="g" id="s055" data-img="s055">
+ <header><span class="no">060</span><span class="tm">~3:10</span><b class="file">s055.png</b></header>
+ <blockquote>Şimdi kendini onların yerine koy. Elinde bir kazma ve titreyen bir kandil var.</blockquote>
+ <p class="pr">First-person view: one hand holding a pickaxe, the other a small flickering oil lamp, facing a rough rock wall.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s055">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s055"> Üretildi</label></div>
+</article><article class="g" id="s056" data-img="s056">
+ <header><span class="no">061</span><span class="tm">~3:15</span><b class="file">s056.png</b></header>
+ <blockquote>Her gün birkaç sepet taş çıkarıyorsun.</blockquote>
+ <p class="pr">A small worker carrying a woven basket full of rock rubble up carved steps toward daylight.</p>
+ <p class="mv">Kamera: yukarı çık </p>
+ <div class="act"><button class="cp" type="button" data-img="s056">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s056"> Üretildi</label></div>
+</article><article class="g" id="s057" data-img="s057">
+ <header><span class="no">062</span><span class="tm">~3:18</span><b class="file">s057.png</b></header>
+ <blockquote>Senin ömrün belki tek bir odaya yetiyor.</blockquote>
+ <p class="pr">An old man figure resting inside a single small finished carved room, an oil lamp beside him.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s057">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s057"> Üretildi</label></div>
+</article><article class="g" id="s058" data-img="s058">
+ <header><span class="no">063</span><span class="tm">~3:21</span><b class="file">s058.png</b></header>
+ <blockquote>Torunların bir kat daha aşağı iniyor.</blockquote>
+ <p class="pr">Cutaway: below the first small room, a younger generation of figures carving a second level, stairs connecting the two.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s058">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s058"> Üretildi</label></div>
+</article><article class="g" id="s059" data-img="s059">
+ <header><span class="no">064</span><span class="tm">~3:23</span><b class="file">s059.png</b></header>
+ <blockquote>Onların torunları, bir kat daha.</blockquote>
+ <p class="pr">Cutaway: a third level being carved beneath the other two, even smaller figures, deeper and darker rock.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s059">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s059"> Üretildi</label></div>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">065</span><span class="tm">~3:26</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Derinkuyu büyük ihtimalle böyle büyüdü: yavaş yavaş, nesilden nesile.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: derinden yavaşça uzaklaş <span class="lb">NESİLDEN NESİLE</span></p>
+</article><article class="g" id="s060" data-img="s060">
+ <header><span class="no">066</span><span class="tm">~3:31</span><b class="file">s060.png</b></header>
+ <blockquote>Üstelik yeraltında yaşamak eski Anadolu&#x27;da tuhaf bir fikir değildi.</blockquote>
+ <p class="pr">Cutaway of an ancient Anatolian hillside village: simple houses on the surface and dug-out cellars and rooms beneath them, small figures storing grain.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s060">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s060"> Üretildi</label></div>
+</article><article class="g" id="s061" data-img="s061">
+ <header><span class="no">067</span><span class="tm">~3:36</span><b class="file">s061.png</b></header>
+ <blockquote>Yaklaşık iki bin dört yüz yıl önce Yunanlı komutan Ksenofon,</blockquote>
+ <p class="pr">An ancient Greek commander in a crested helmet and red cloak leading a column of soldiers through snowy mountains.</p>
+ <p class="mv">Kamera: sola kay <span class="lb">KSENOFON · ~MÖ 400</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s061">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s061"> Üretildi</label></div>
+</article><article class="g" id="s062" data-img="s062">
+ <header><span class="no">068</span><span class="tm">~3:40</span><b class="file">s062.png</b></header>
+ <blockquote>Anadolu&#x27;nun doğusunda toprağın altına kazılmış köyler anlatır:</blockquote>
+ <p class="pr">Snowy eastern Anatolian mountain landscape with low earth mounds and thin smoke rising from holes in the ground, villages hidden underground, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s062">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s062"> Üretildi</label></div>
+</article><article class="g" id="s063" data-img="s063">
+ <header><span class="no">069</span><span class="tm">~3:44</span><b class="file">s063.png</b></header>
+ <blockquote>Girişleri bir kuyu ağzı kadar dar,</blockquote>
+ <p class="pr">A narrow round well-like opening in snowy ground with a wooden ladder going down and warm light glowing from below.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s063">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s063"> Üretildi</label></div>
+</article><article class="g" id="s064" data-img="s064">
+ <header><span class="no">070</span><span class="tm">~3:47</span><b class="file">s064.png</b></header>
+ <blockquote>insanlar merdivenle iniyor, hayvanlar da onlarla birlikte aşağıda yaşıyor.</blockquote>
+ <p class="pr">Cozy underground earth house interior: goats, sheep, a cow and chickens sharing the space with a small family by a fire, a ladder coming down from a hole in the roof.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s064">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s064"> Üretildi</label></div>
+</article><article class="g" id="s065" data-img="s065">
+ <header><span class="no">071</span><span class="tm">~3:52</span><b class="file">s065.png</b></header>
+ <blockquote>Ama bir mahzen ile seksen beş metrelik bir şehir arasında dağlar kadar fark var.</blockquote>
+ <p class="pr">Side-by-side cutaway comparison: a tiny shallow cellar on the left and an enormous deep multi-level underground city on the right.</p>
+ <p class="mv">Kamera: soldan sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s065">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s065"> Üretildi</label></div>
+</article><article class="g" id="s066" data-img="s066">
+ <header><span class="no">072</span><span class="tm">~3:57</span><b class="file">s066.png</b></header>
+ <blockquote>Birileri bu küçük odaları bir yeraltı kalesine çevirdi.</blockquote>
+ <p class="pr">An underground fortress-like hall with heavy round stone doors, guard niches and narrow passages, lamp light.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s066">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s066"> Üretildi</label></div>
+</article><article class="k" data-ref="s066">
+ <header><span class="no">073</span><span class="tm">~4:02</span><a class="file" href="#s066">aynı görsel: s066</a></header>
+ <blockquote>Ve bunun için çok iyi bir nedenleri vardı.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: kapıya yaklaş, kararır </p>
+</article></section><section class="part" id="b-b3"><h2><span>Bölüm 3</span>Kaybolmanın sanatı</h2>
+<p class="pc" data-sec="b3"></p><article class="k" data-ref="s050">
+ <header><span class="no">074</span><span class="tm">~4:05</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>Haritaya bak. Kapadokya, Anadolu&#x27;nun tam ortasında,</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: ortaya yaklaş; Kapadokya işaretlenir <span class="lb">KAPADOKYA</span></p>
+</article><article class="k" data-ref="s050">
+ <header><span class="no">075</span><span class="tm">~4:08</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>doğu ile batı arasındaki yolların kesiştiği yerde.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yollar çizilerek belirir <span class="lb">KAPADOKYA: ORDULARIN YOLU</span></p>
+</article><article class="g" id="s067" data-img="s067">
+ <header><span class="no">076</span><span class="tm">~4:12</span><b class="file">s067.png</b></header>
+ <blockquote>Bu, barış zamanında bir nimet.</blockquote>
+ <p class="pr">A peaceful caravan of merchants with camels and donkeys passing between fairy chimneys, vibrant gradient sky at golden hour.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s067">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s067"> Üretildi</label></div>
+</article><article class="g" id="s068" data-img="s068">
+ <header><span class="no">077</span><span class="tm">~4:14</span><b class="file">s068.png</b></header>
+ <blockquote>Savaş zamanında ise bir lanet.</blockquote>
+ <p class="pr">The same road with a long column of marching soldiers with spears and plain banners under a dark stormy gradient sky, dust rising.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s068">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s068"> Üretildi</label></div>
+</article><article class="k" data-ref="s050">
+ <header><span class="no">078</span><span class="tm">~4:17</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>Çünkü doğudan batıya, batıdan doğuya giden ordular hep buradan geçti.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: oklar doğudan batıya, batıdan doğuya akar </p>
+</article><article class="g" id="s069" data-img="s069">
+ <header><span class="no">079</span><span class="tm">~4:22</span><b class="file">s069.png</b></header>
+ <blockquote>Roma döneminde ilk Hristiyanların tünelleri genişlettiği düşünülüyor.</blockquote>
+ <p class="pr">Early Christians in simple robes widening a tunnel by lamp light, a small cross carved into the wall.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s069">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s069"> Üretildi</label></div>
+</article><article class="g" id="s070" data-img="s070">
+ <header><span class="no">080</span><span class="tm">~4:27</span><b class="file">s070.png</b></header>
+ <blockquote>Ama şehir asıl son halini Bizans döneminde aldı.</blockquote>
+ <p class="pr">A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s070">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s070"> Üretildi</label></div>
+</article><article class="k" data-ref="s050">
+ <header><span class="no">081</span><span class="tm">~4:30</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>Yaklaşık yedi yüz seksen ile bin yüz seksen yılları arasında</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: güneydoğuda sınır şeridi belirir <span class="lb">ARAP–BİZANS SAVAŞLARI · ~780–1180</span></p>
+</article><article class="g" id="s071" data-img="s071">
+ <header><span class="no">082</span><span class="tm">~4:35</span><b class="file">s071.png</b></header>
+ <blockquote>Bizans ile Arap devletleri arasında savaşlar sürdü.</blockquote>
+ <p class="pr">Two medieval cavalry armies facing each other across a mountain pass, plain banners, dramatic gradient sky, tense standoff without fighting.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s071">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s071"> Üretildi</label></div>
+</article><article class="g" id="s072" data-img="s072">
+ <header><span class="no">083</span><span class="tm">~4:38</span><b class="file">s072.png</b></header>
+ <blockquote>Tam dört yüz yıl.</blockquote>
+ <p class="pr">An hourglass with sand running, standing on a rock ledge in warm light.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">400 YIL</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s072">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s072"> Üretildi</label></div>
+</article><article class="k" data-ref="s050">
+ <header><span class="no">084</span><span class="tm">~4:39</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>Ve Kapadokya, bu savaşların tam sınırındaydı.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: Kapadokya&#x27;ya yaklaş, sınır şeridi yanıp söner </p>
+</article><article class="g" id="s073" data-img="s073">
+ <header><span class="no">085</span><span class="tm">~4:42</span><b class="file">s073.png</b></header>
+ <blockquote>Bir köy düşün.</blockquote>
+ <p class="pr">A peaceful Byzantine-era Cappadocian village among fairy chimneys, smoke from chimneys, fields around it, vibrant gradient sky.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s073">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s073"> Üretildi</label></div>
+</article><article class="g" id="s074" data-img="s074">
+ <header><span class="no">086</span><span class="tm">~4:43</span><b class="file">s074.png</b></header>
+ <blockquote>Hasat yeni toplanmış.</blockquote>
+ <p class="pr">Villagers stacking freshly harvested wheat sheaves and baskets of grapes near stone houses, golden light.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s074">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s074"> Üretildi</label></div>
+</article><article class="g" id="s075" data-img="s075">
+ <header><span class="no">087</span><span class="tm">~4:45</span><b class="file">s075.png</b></header>
+ <blockquote>Ufukta bir toz bulutu beliriyor.</blockquote>
+ <p class="pr">A small figure on a flat rooftop shading their eyes, looking at a dust cloud rising on the distant horizon, tense orange sky.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s075">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s075"> Üretildi</label></div>
+</article><article class="g" id="s076" data-img="s076">
+ <header><span class="no">088</span><span class="tm">~4:47</span><b class="file">s076.png</b></header>
+ <blockquote>Akıncılar geliyor.</blockquote>
+ <p class="pr">Galloping riders emerging from a dust cloud, seen from a distance, dramatic gradient sky.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s076">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s076"> Üretildi</label></div>
+</article><article class="g" id="s077" data-img="s077">
+ <header><span class="no">089</span><span class="tm">~4:48</span><b class="file">s077.png</b></header>
+ <blockquote>Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak.</blockquote>
+ <p class="pr">Split composition: on the left villagers fleeing toward distant mountains, on the right villagers holding pitchforks and sticks at the edge of the village.</p>
+ <p class="mv">Kamera: sabit <span class="lb">KAÇ · SAVAŞ</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s077">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s077"> Üretildi</label></div>
+</article><article class="g" id="s078" data-img="s078">
+ <header><span class="no">090</span><span class="tm">~4:52</span><b class="file">s078.png</b></header>
+ <blockquote>Kaçarsan her şeyini kaybedersin.</blockquote>
+ <p class="pr">An abandoned house with its door open, an empty animal pen and scattered harvest, wind blowing dust.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s078">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s078"> Üretildi</label></div>
+</article><article class="g" id="s079" data-img="s079">
+ <header><span class="no">091</span><span class="tm">~4:54</span><b class="file">s079.png</b></header>
+ <blockquote>Savaşırsan, muhtemelen canını.</blockquote>
+ <p class="pr">A lone villager with a wooden pitchfork standing in the long shadow cast by many unseen riders, tense.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s079">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s079"> Üretildi</label></div>
+</article><article class="g" id="s080" data-img="s080">
+ <header><span class="no">092</span><span class="tm">~4:57</span><b class="file">s080.png</b></header>
+ <blockquote>Kapadokyalılar üçüncü bir yol buldu:</blockquote>
+ <p class="pr">A carved rock doorway in the ground behind a house, partly hidden under hay, warm glow inside.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s080">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s080"> Üretildi</label></div>
+</article><article class="g" id="s081" data-img="s081">
+ <header><span class="no">093</span><span class="tm">~4:59</span><b class="file">s081.png</b></header>
+ <blockquote>Kaybolmak.</blockquote>
+ <p class="pr">The same hidden doorway now closed and covered with hay, the village looking empty, a single leaf blowing.</p>
+ <p class="mv">Kamera: sabit <span class="lb">KAÇ · SAVAŞ · KAYBOL</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s081">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s081"> Üretildi</label></div>
+</article><article class="g" id="s082" data-img="s082">
+ <header><span class="no">094</span><span class="tm">~5:00</span><b class="file">s082.png</b></header>
+ <blockquote>Tehlike haberi gelince</blockquote>
+ <p class="pr">A villager running through the village street ringing a hand bell, people looking up alarmed.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s082">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s082"> Üretildi</label></div>
+</article><article class="g" id="s083" data-img="s083">
+ <header><span class="no">095</span><span class="tm">~5:02</span><b class="file">s083.png</b></header>
+ <blockquote>bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor.</blockquote>
+ <p class="pr">A line of villagers leading goats and sheep and carrying sacks down into a rock-carved entrance, lamps in hand.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s083">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s083"> Üretildi</label></div>
+</article><article class="k" data-ref="s007">
+ <header><span class="no">096</span><span class="tm">~5:06</span><a class="file" href="#s007">aynı görsel: s007</a></header>
+ <blockquote>Akıncılar geldiğinde boş evler, sessiz bir köy buluyor.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş uzaklaş </p>
+</article><article class="k" data-ref="s008">
+ <header><span class="no">097</span><span class="tm">~5:09</span><a class="file" href="#s008">aynı görsel: s008</a></header>
+ <blockquote>İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: aşağı in </p>
+</article><article class="k" data-ref="s073">
+ <header><span class="no">098</span><span class="tm">~5:14</span><a class="file" href="#s073">aynı görsel: s073</a></header>
+ <blockquote>Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş uzaklaş, renkler zamanla değişir </p>
+</article><article class="g" id="s084" data-img="s084">
+ <header><span class="no">099</span><span class="tm">~5:18</span><b class="file">s084.png</b></header>
+ <blockquote>On dördüncü yüzyılda Timur&#x27;un ordusu Anadolu&#x27;ya girdiğinde de</blockquote>
+ <p class="pr">A vast medieval army camp with tents and horsemen spreading across an Anatolian plain under a dark gradient sky, seen from a hill.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">TİMUR · 14. YÜZYIL</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s084">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s084"> Üretildi</label></div>
+</article><article class="g" id="s085" data-img="s085">
+ <header><span class="no">100</span><span class="tm">~5:23</span><b class="file">s085.png</b></header>
+ <blockquote>bölge halkının yeraltına sığındığı anlatılır.</blockquote>
+ <p class="pr">Late medieval villagers hurrying into a hidden underground passage at night, lamps glowing.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s085">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s085"> Üretildi</label></div>
+</article><article class="k" data-ref="s004">
+ <header><span class="no">101</span><span class="tm">~5:26</span><a class="file" href="#s004">aynı görsel: s004</a></header>
+ <blockquote>Ama bu, akla zor sorular getiriyor.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş </p>
+</article><article class="g" id="s086" data-img="s086">
+ <header><span class="no">102</span><span class="tm">~5:29</span><b class="file">s086.png</b></header>
+ <blockquote>Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı?</blockquote>
+ <p class="pr">A small figure in a dim underground room, the flame of an oil lamp bending in a faint draft.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s086">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s086"> Üretildi</label></div>
+</article><article class="g" id="s087" data-img="s087">
+ <header><span class="no">103</span><span class="tm">~5:33</span><b class="file">s087.png</b></header>
+ <blockquote>Ne içti? Ne yedi?</blockquote>
+ <p class="pr">An empty clay water jug tipped on its side beside clay storage jars and a nearly empty grain sack in a dark cellar.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s087">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s087"> Üretildi</label></div>
+</article><article class="g" id="s088" data-img="s088">
+ <header><span class="no">104</span><span class="tm">~5:35</span><b class="file">s088.png</b></header>
+ <blockquote>Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?</blockquote>
+ <p class="pr">A soldier&#x27;s silhouette with a torch at the top of carved stairs, peering down into darkness.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s088">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s088"> Üretildi</label></div>
+</article></section><section class="part" id="b-b4"><h2><span>Bölüm 4</span>Taşın içindeki şehir</h2>
+<p class="pc" data-sec="b4"></p><article class="k" data-ref="s015">
+ <header><span class="no">105</span><span class="tm">~5:38</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Şimdi o basamaklardan inelim.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: en üst kata yaklaş </p>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">106</span><span class="tm">~5:41</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Kat kat, aşağıya.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: kat kat aşağı in </p>
+</article><article class="g" id="s089" data-img="s089">
+ <header><span class="no">107</span><span class="tm">~5:42</span><b class="file">s089.png</b></header>
+ <blockquote>İlk durak: ahırlar.</blockquote>
+ <p class="pr">An underground stable carved in tuff with stone feeding troughs and tethering holes, a few goats and a donkey, lamp light.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">AHIR</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s089">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s089"> Üretildi</label></div>
+</article><article class="k" data-ref="s089">
+ <header><span class="no">108</span><span class="tm">~5:43</span><a class="file" href="#s089">aynı görsel: s089</a></header>
+ <blockquote>Hayvanlar muhtemelen üst katlarda kalıyordu;</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: sağa kay </p>
+</article><article class="g" id="s090" data-img="s090">
+ <header><span class="no">109</span><span class="tm">~5:46</span><b class="file">s090.png</b></header>
+ <blockquote>onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.</blockquote>
+ <p class="pr">A donkey refusing to enter a very narrow, low tunnel while a small figure pulls its rope.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s090">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s090"> Üretildi</label></div>
+</article><article class="g" id="s091" data-img="s091">
+ <header><span class="no">110</span><span class="tm">~5:50</span><b class="file">s091.png</b></header>
+ <blockquote>Biraz daha aşağıda şarap ve yağ işlikleri,</blockquote>
+ <p class="pr">Underground wine press carved into rock: a stone basin where small figures tread grapes, juice flowing into a carved channel, lamp light.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">ŞARAP İŞLİĞİ</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s091">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s091"> Üretildi</label></div>
+</article><article class="g" id="s092" data-img="s092">
+ <header><span class="no">111</span><span class="tm">~5:54</span><b class="file">s092.png</b></header>
+ <blockquote>erzak depoları, yemekhaneler.</blockquote>
+ <p class="pr">Underground storage room with rows of clay jars, next to a long carved dining table with benches where small figures eat.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s092">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s092"> Üretildi</label></div>
+</article><article class="g" id="s093" data-img="s093">
+ <header><span class="no">112</span><span class="tm">~5:56</span><b class="file">s093.png</b></header>
+ <blockquote>Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var.</blockquote>
+ <p class="pr">An underground kitchen with a round clay tandoor oven set into the floor, flatbread baking, smoke rising into a shaft.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">TANDIR</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s093">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s093"> Üretildi</label></div>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">113</span><span class="tm">~6:02</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Yani burası sadece bir saklanma yeri değil.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: orta katlarda yavaş uzaklaş </p>
+</article><article class="g" id="s094" data-img="s094">
+ <header><span class="no">114</span><span class="tm">~6:05</span><b class="file">s094.png</b></header>
+ <blockquote>Burası, yaşamak için tasarlanmış.</blockquote>
+ <p class="pr">Busy underground daily life: small figures weaving, children playing, a woman carrying water, lamps in wall niches, warm atmosphere.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s094">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s094"> Üretildi</label></div>
+</article><article class="g" id="s095" data-img="s095">
+ <header><span class="no">115</span><span class="tm">~6:08</span><b class="file">s095.png</b></header>
+ <blockquote>Daha da aşağıda, tonozlu tavanı olan geniş bir oda.</blockquote>
+ <p class="pr">A spacious underground hall with a barrel-vaulted ceiling carved in rock and long carved side benches, lamp light.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s095">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s095"> Üretildi</label></div>
+</article><article class="g" id="s096" data-img="s096">
+ <header><span class="no">116</span><span class="tm">~6:12</span><b class="file">s096.png</b></header>
+ <blockquote>Bunun bir okul olduğu düşünülüyor.</blockquote>
+ <p class="pr">The same vaulted hall with small children sitting on carved benches listening to a teacher.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">OKUL?</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s096">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s096"> Üretildi</label></div>
+</article><article class="g" id="s097" data-img="s097">
+ <header><span class="no">117</span><span class="tm">~6:14</span><b class="file">s097.png</b></header>
+ <blockquote>Ve en alt katlarda, kayaya oyulmuş bir kilise.</blockquote>
+ <p class="pr">A small cross-shaped church carved deep in rock, a simple carved altar, a few lamps, quiet sacred atmosphere.</p>
+ <p class="mv">Kamera: yukarı çık <span class="lb">KİLİSE</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s097">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s097"> Üretildi</label></div>
+</article><article class="k" data-ref="s004">
+ <header><span class="no">118</span><span class="tm">~6:17</span><a class="file" href="#s004">aynı görsel: s004</a></header>
+ <blockquote>Peki bu derinlikte binlerce insan nasıl nefes aldı?</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş uzaklaş </p>
+</article><article class="g" id="s098" data-img="s098">
+ <header><span class="no">119</span><span class="tm">~6:21</span><b class="file">s098.png</b></header>
+ <blockquote>Cevap: dikey bacalar.</blockquote>
+ <p class="pr">Cutaway of a tall vertical ventilation shaft cutting through every level of an underground city from the surface to the bottom, air flow shown as soft light streaks.</p>
+ <p class="mv">Kamera: aşağıdan yukarı çık <span class="lb">HAVALANDIRMA BACASI</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s098">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s098"> Üretildi</label></div>
+</article><article class="g" id="s099" data-img="s099">
+ <header><span class="no">120</span><span class="tm">~6:22</span><b class="file">s099.png</b></header>
+ <blockquote>Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi.</blockquote>
+ <p class="pr">Looking up from the bottom of a deep narrow shaft to a small square of blue sky far above.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s099">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s099"> Üretildi</label></div>
+</article><article class="g" id="s100" data-img="s100">
+ <header><span class="no">121</span><span class="tm">~6:26</span><b class="file">s100.png</b></header>
+ <blockquote>Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış.</blockquote>
+ <p class="pr">Cutaway of a deep stone well shaft with a rope and wooden bucket descending to dark water far below.</p>
+ <p class="mv">Kamera: aşağı in <span class="lb">~55 M KUYU</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s100">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s100"> Üretildi</label></div>
+</article><article class="k" data-ref="s010">
+ <header><span class="no">122</span><span class="tm">~6:32</span><a class="file" href="#s010">aynı görsel: s010</a></header>
+ <blockquote>İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş <span class="lb">DERİN + KUYU</span></p>
+</article><article class="k" data-ref="s019">
+ <header><span class="no">123</span><span class="tm">~6:36</span><a class="file" href="#s019">aynı görsel: s019</a></header>
+ <blockquote>Ve şimdi, başta sana söz verdiğim sır.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş </p>
+</article><article class="g" id="s101" data-img="s101">
+ <header><span class="no">124</span><span class="tm">~6:38</span><b class="file">s101.png</b></header>
+ <blockquote>Şehrin kapıları.</blockquote>
+ <p class="pr">A giant round millstone-like stone door standing upright in a narrow rock-carved passage, fully visible in warm lamp light.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s101">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s101"> Üretildi</label></div>
+</article><article class="g" id="s102" data-img="s102">
+ <header><span class="no">125</span><span class="tm">~6:40</span><b class="file">s102.png</b></header>
+ <blockquote>Değirmen taşına benzeyen,</blockquote>
+ <p class="pr">A traditional round millstone at an old watermill, close view.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s102">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s102"> Üretildi</label></div>
+</article><article class="k" data-ref="s101">
+ <header><span class="no">126</span><span class="tm">~6:41</span><a class="file" href="#s101">aynı görsel: s101</a></header>
+ <blockquote>bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: sabit; yanında boy ölçeği çizilir <span class="lb">SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO</span></p>
+</article><article class="k" data-ref="s101">
+ <header><span class="no">127</span><span class="tm">~6:46</span><a class="file" href="#s101">aynı görsel: s101</a></header>
+ <blockquote>Bunlara sürgü taşı deniyor.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: taşa yaklaş </p>
+</article><article class="g" id="s103" data-img="s103">
+ <header><span class="no">128</span><span class="tm">~6:48</span><b class="file">s103.png</b></header>
+ <blockquote>Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.</blockquote>
+ <p class="pr">From inside a tunnel, two small figures rolling a massive round stone door across the passage with a wooden pole.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s103">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s103"> Üretildi</label></div>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">129</span><span class="tm">~6:52</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Ve her kat ayrı ayrı mühürlenebiliyordu.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: aşağı in; her katta kapı işareti yanar </p>
+</article><article class="g" id="s104" data-img="s104">
+ <header><span class="no">130</span><span class="tm">~6:55</span><b class="file">s104.png</b></header>
+ <blockquote>Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.</blockquote>
+ <p class="pr">From outside, a soldier holding a torch faces a tunnel completely sealed by a round stone, only blank rock ahead.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s104">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s104"> Üretildi</label></div>
+</article><article class="g" id="s105" data-img="s105">
+ <header><span class="no">131</span><span class="tm">~7:00</span><b class="file">s105.png</b></header>
+ <blockquote>Koridorlar da tesadüfen dar ve alçak olmayabilir.</blockquote>
+ <p class="pr">A very narrow, low carved corridor winding into darkness, barely the height of a crouching person.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s105">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s105"> Üretildi</label></div>
+</article><article class="g" id="s106" data-img="s106">
+ <header><span class="no">132</span><span class="tm">~7:03</span><b class="file">s106.png</b></header>
+ <blockquote>İçeri girmeyi başaran bir düşman,</blockquote>
+ <p class="pr">A soldier with a torch squeezing through a low dark doorway into a rock tunnel, seen from inside.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s106">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s106"> Üretildi</label></div>
+</article><article class="g" id="s107" data-img="s107">
+ <header><span class="no">133</span><span class="tm">~7:06</span><b class="file">s107.png</b></header>
+ <blockquote>karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.</blockquote>
+ <p class="pr">Soldiers crouching in single file through a low narrow tunnel holding torches, cramped.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s107">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s107"> Üretildi</label></div>
+</article><article class="g" id="s108" data-img="s108">
+ <header><span class="no">134</span><span class="tm">~7:10</span><b class="file">s108.png</b></header>
+ <blockquote>Ve bir sonraki köşede onu kimin beklediğini bilemezdi.</blockquote>
+ <p class="pr">A dark tunnel corner with a hidden niche in the wall where a defender&#x27;s shadow waits, torchlight approaching from the other side.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s108">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s108"> Üretildi</label></div>
+</article><article class="g" id="s109" data-img="s109">
+ <header><span class="no">135</span><span class="tm">~7:14</span><b class="file">s109.png</b></header>
+ <blockquote>Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu.</blockquote>
+ <p class="pr">Cutaway of a town where many houses each have a hidden passage from the basement down into one shared underground network.</p>
+ <p class="mv">Kamera: yavaş uzaklaş <span class="lb">600+ GİRİŞ</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s109">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s109"> Üretildi</label></div>
+</article><article class="k" data-ref="s013">
+ <header><span class="no">136</span><span class="tm">~7:18</span><a class="file" href="#s013">aynı görsel: s013</a></header>
+ <blockquote>Bir kısmı, tıpkı bin dokuz yüz altmış üçteki o ev gibi, sıradan evlerin bodrumlarında.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş </p>
+</article><article class="g" id="s110" data-img="s110">
+ <header><span class="no">137</span><span class="tm">~7:24</span><b class="file">s110.png</b></header>
+ <blockquote>Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?</blockquote>
+ <p class="pr">An abandoned underground hall covered in dust and cobwebs, an old extinguished lamp, faint light from above.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s110">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s110"> Üretildi</label></div>
+</article></section><section class="part" id="b-son"><h2><span>Kapanış</span>Neden unutuldu?</h2>
+<p class="pc" data-sec="son"></p><article class="g" id="s111" data-img="s111">
+ <header><span class="no">138</span><span class="tm">~7:29</span><b class="file">s111.png</b></header>
+ <blockquote>İşte en şaşırtıcı kısım.</blockquote>
+ <p class="pr">A rock entrance at dusk with fresh footprints in the dust leading inside.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s111">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s111"> Üretildi</label></div>
+</article><article class="g" id="s112" data-img="s112">
+ <header><span class="no">139</span><span class="tm">~7:31</span><b class="file">s112.png</b></header>
+ <blockquote>Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil.</blockquote>
+ <p class="pr">Ancient broken columns overgrown with grass on the left, and on the right a lived-in carved doorway with a wooden door and a lamp beside it.</p>
+ <p class="mv">Kamera: soldan sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s112">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s112"> Üretildi</label></div>
+</article><article class="k" data-ref="s032">
+ <header><span class="no">140</span><span class="tm">~7:35</span><a class="file" href="#s032">aynı görsel: s032</a></header>
+ <blockquote>Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler,</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: sağa kay </p>
+</article><article class="k" data-ref="s020">
+ <header><span class="no">141</span><span class="tm">~7:38</span><a class="file" href="#s020">aynı görsel: s020</a></header>
+ <blockquote>yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: aşağı in </p>
+</article><article class="g" id="s113" data-img="s113">
+ <header><span class="no">142</span><span class="tm">~7:45</span><b class="file">s113.png</b></header>
+ <blockquote>Bin dokuz yüz dokuz yılında Adana&#x27;daki kanlı olayların haberi yayılınca,</blockquote>
+ <p class="pr">A messenger on horseback arriving at a village at dusk, villagers gathering anxiously around him.</p>
+ <p class="mv">Kamera: yavaş yaklaş <span class="lb">1909</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s113">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s113"> Üretildi</label></div>
+</article><article class="g" id="s114" data-img="s114">
+ <header><span class="no">143</span><span class="tm">~7:50</span><b class="file">s114.png</b></header>
+ <blockquote>bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.</blockquote>
+ <p class="pr">An early 1900s scholar writing in a notebook at a desk lit by an oil lamp, sketches of tunnels pinned on the wall.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s114">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s114"> Üretildi</label></div>
+</article><article class="g" id="s115" data-img="s115">
+ <header><span class="no">144</span><span class="tm">~7:56</span><b class="file">s115.png</b></header>
+ <blockquote>Sonra bin dokuz yüz yirmi üç geldi.</blockquote>
+ <p class="pr">Autumn wind blowing leaves across an empty Cappadocian village street of the 1920s, closed shutters.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s115">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s115"> Üretildi</label></div>
+</article><article class="k" data-ref="s050">
+ <header><span class="no">145</span><span class="tm">~7:58</span><a class="file" href="#s050">aynı görsel: s050</a></header>
+ <blockquote>Türkiye ile Yunanistan arasındaki nüfus mübadelesiyle,</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: Kapadokya&#x27;dan Yunanistan&#x27;a ok çizilir <span class="lb">1923 · NÜFUS MÜBADELESİ</span></p>
+</article><article class="g" id="s116" data-img="s116">
+ <header><span class="no">146</span><span class="tm">~8:02</span><b class="file">s116.png</b></header>
+ <blockquote>bölgenin Rum Ortodoks halkı Yunanistan&#x27;a gitti.</blockquote>
+ <p class="pr">Families with bundles and carts leaving a Cappadocian village along a dusty road, looking back, melancholic golden light.</p>
+ <p class="mv">Kamera: sola kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s116">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s116"> Üretildi</label></div>
+</article><article class="g" id="s117" data-img="s117">
+ <header><span class="no">147</span><span class="tm">~8:06</span><b class="file">s117.png</b></header>
+ <blockquote>Şehir terk edildi,</blockquote>
+ <p class="pr">An empty underground hall, lamps extinguished, a few clay jars left behind.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s117">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s117"> Üretildi</label></div>
+</article><article class="g" id="s118" data-img="s118">
+ <header><span class="no">148</span><span class="tm">~8:07</span><b class="file">s118.png</b></header>
+ <blockquote>girişleri evlerin bodrumlarında kaldı</blockquote>
+ <p class="pr">A basement storage room where a wall has been built over an old arched opening, sacks and tools in front of it.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s118">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s118"> Üretildi</label></div>
+</article><article class="k" data-ref="s118">
+ <header><span class="no">149</span><span class="tm">~8:10</span><a class="file" href="#s118">aynı görsel: s118</a></header>
+ <blockquote>ve zamanla unutuldu.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: kararır, toz çöker </p>
+</article><article class="g" id="s119" data-img="s119">
+ <header><span class="no">150</span><span class="tm">~8:11</span><b class="file">s119.png</b></header>
+ <blockquote>Yaklaşık kırk yıl boyunca.</blockquote>
+ <p class="pr">A Cappadocian town street from the 1920s to the 1960s: new electric poles and a radio on a windowsill, seasons passing.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">~40 YIL UNUTULDU</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s119">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s119"> Üretildi</label></div>
+</article><article class="k" data-ref="s012">
+ <header><span class="no">151</span><span class="tm">~8:13</span><a class="file" href="#s012">aynı görsel: s012</a></header>
+ <blockquote>Ta ki o duvar yıkılana kadar.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: hızlı yaklaş </p>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">152</span><span class="tm">~8:15</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Şimdi en baştaki sorulara dönelim.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş uzaklaş </p>
+</article><article class="k" data-ref="s016">
+ <header><span class="no">153</span><span class="tm">~8:18</span><a class="file" href="#s016">aynı görsel: s016</a></header>
+ <blockquote>Derinkuyu&#x27;yu kim kazdı?</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş <span class="lb">KİM?</span></p>
+</article><article class="g" id="s120" data-img="s120">
+ <header><span class="no">154</span><span class="tm">~8:19</span><b class="file">s120.png</b></header>
+ <blockquote>Tek bir halk değil.</blockquote>
+ <p class="pr">A row of small figures from different eras standing side by side in front of a rock wall: an ancient Phrygian, a Roman, a Byzantine villager and an early 1900s villager.</p>
+ <p class="mv">Kamera: soldan sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s120">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s120"> Üretildi</label></div>
+</article><article class="k" data-ref="s049">
+ <header><span class="no">155</span><span class="tm">~8:20</span><a class="file" href="#s049">aynı görsel: s049</a></header>
+ <blockquote>Belki Frigler başladı.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş </p>
+</article><article class="k" data-ref="s059">
+ <header><span class="no">156</span><span class="tm">~8:22</span><a class="file" href="#s059">aynı görsel: s059</a></header>
+ <blockquote>Romalılar, Bizanslılar ve Kapadokya köylüleri nesiller boyunca derinleştirdi.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: aşağı in <span class="lb">KİM? → NESİLLER BOYU</span></p>
+</article><article class="g" id="s121" data-img="s121">
+ <header><span class="no">157</span><span class="tm">~8:27</span><b class="file">s121.png</b></header>
+ <blockquote>Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.</blockquote>
+ <p class="pr">Many hands from different eras passing an oil lamp from one to the next in a chain, warm glow on a dark background.</p>
+ <p class="mv">Kamera: sağa kay </p>
+ <div class="act"><button class="cp" type="button" data-img="s121">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s121"> Üretildi</label></div>
+</article><article class="k" data-ref="s017">
+ <header><span class="no">158</span><span class="tm">~8:31</span><a class="file" href="#s017">aynı görsel: s017</a></header>
+ <blockquote>Neden kazdılar?</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş <span class="lb">NEDEN?</span></p>
+</article><article class="g" id="s122" data-img="s122">
+ <header><span class="no">159</span><span class="tm">~8:32</span><b class="file">s122.png</b></header>
+ <blockquote>Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.</blockquote>
+ <p class="pr">A family huddled safely together in a lamp-lit underground room, calm and protected, the round stone door closed behind them.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s122">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s122"> Üretildi</label></div>
+</article><article class="g" id="s123" data-img="s123">
+ <header><span class="no">160</span><span class="tm">~8:37</span><b class="file">s123.png</b></header>
+ <blockquote>Tehlike geçene kadar beklemek.</blockquote>
+ <p class="pr">An oil lamp burning low through a long night in an underground room, people asleep on carved benches.</p>
+ <p class="mv">Kamera: sabit </p>
+ <div class="act"><button class="cp" type="button" data-img="s123">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s123"> Üretildi</label></div>
+</article><article class="g" id="s124" data-img="s124">
+ <header><span class="no">161</span><span class="tm">~8:39</span><b class="file">s124.png</b></header>
+ <blockquote>Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.</blockquote>
+ <p class="pr">Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, vibrant gradient sky.</p>
+ <p class="mv">Kamera: yukarı çık </p>
+ <div class="act"><button class="cp" type="button" data-img="s124">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s124"> Üretildi</label></div>
+</article><article class="g" id="s125" data-img="s125">
+ <header><span class="no">162</span><span class="tm">~8:43</span><b class="file">s125.png</b></header>
+ <blockquote>Ama bazı sorular hâlâ cevapsız.</blockquote>
+ <p class="pr">A tunnel branching into several dark passages leading to unknown depths.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s125">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s125"> Üretildi</label></div>
+</article><article class="k" data-ref="s041">
+ <header><span class="no">163</span><span class="tm">~8:46</span><a class="file" href="#s041">aynı görsel: s041</a></header>
+ <blockquote>İlk odayı kim, ne zaman oydu?</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: yavaş yaklaş </p>
+</article><article class="k" data-ref="s015">
+ <header><span class="no">164</span><span class="tm">~8:48</span><a class="file" href="#s015">aynı görsel: s015</a></header>
+ <blockquote>Şehrin bugün sadece sekiz katı gezilebiliyor.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: üst katlar aydınlık, alt katlar karanlık <span class="lb">8 KAT GEZİLEBİLİR · GERİSİ?</span></p>
+</article><article class="g" id="s126" data-img="s126">
+ <header><span class="no">165</span><span class="tm">~8:51</span><b class="file">s126.png</b></header>
+ <blockquote>Peki geri kalan katlarda ne var?</blockquote>
+ <p class="pr">The bottom of an underground city: unexplored dark levels with collapsed rubble and a passage leading deeper into blackness.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s126">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s126"> Üretildi</label></div>
+</article><article class="g" id="s127" data-img="s127">
+ <header><span class="no">166</span><span class="tm">~8:53</span><b class="file">s127.png</b></header>
+ <blockquote>Ve belki en ilginci: İki bin on dört yılında Nevşehir&#x27;de,</blockquote>
+ <p class="pr">A modern construction site with excavators and new apartment blocks below a hilltop castle, vibrant gradient sky.</p>
+ <p class="mv">Kamera: sağa kay <span class="lb">2014 · NEVŞEHİR</span></p>
+ <div class="act"><button class="cp" type="button" data-img="s127">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s127"> Üretildi</label></div>
+</article><article class="g" id="s128" data-img="s128">
+ <header><span class="no">167</span><span class="tm">~8:57</span><b class="file">s128.png</b></header>
+ <blockquote>bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.</blockquote>
+ <p class="pr">An excavator bucket breaking through soil and revealing carved tunnels underneath, workers looking in amazement.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s128">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s128"> Üretildi</label></div>
+</article><article class="g" id="s129" data-img="s129">
+ <header><span class="no">168</span><span class="tm">~9:02</span><b class="file">s129.png</b></header>
+ <blockquote>İlk taramalara göre, Derinkuyu&#x27;dan bile büyük olabilir.</blockquote>
+ <p class="pr">Researchers with ground-scanning equipment on a hillside, a glowing scan of a huge hidden tunnel network beneath them.</p>
+ <p class="mv">Kamera: yavaş uzaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s129">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s129"> Üretildi</label></div>
+</article><article class="g" id="s130" data-img="s130">
+ <header><span class="no">169</span><span class="tm">~9:06</span><b class="file">s130.png</b></header>
+ <blockquote>Yani belki şu anda, Kapadokya&#x27;da birinin evinin altında,</blockquote>
+ <p class="pr">A quiet modern Cappadocian house at night with warm lit windows, fairy chimneys and a starry deep-blue gradient sky behind.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s130">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s130"> Üretildi</label></div>
+</article><article class="g" id="s131" data-img="s131">
+ <header><span class="no">170</span><span class="tm">~9:10</span><b class="file">s131.png</b></header>
+ <blockquote>hâlâ kimsenin görmediği bir şehir bekliyor.</blockquote>
+ <p class="pr">A peaceful modern Cappadocian village at night with lit windows, and in a cutaway below it a vast dark untouched underground city waiting.</p>
+ <p class="mv">Kamera: aşağı in </p>
+ <div class="act"><button class="cp" type="button" data-img="s131">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s131"> Üretildi</label></div>
+</article><article class="k" data-ref="s131">
+ <header><span class="no">171</span><span class="tm">~9:13</span><a class="file" href="#s131">aynı görsel: s131</a></header>
+ <blockquote>Sence Kapadokya&#x27;nın altında daha neler var? Yorumlarda buluşalım.</blockquote>
+ <p class="mv">Yeni görsel yok. Kamera: derine yavaşça in </p>
+</article><article class="g" id="s132" data-img="s132">
+ <header><span class="no">172</span><span class="tm">~9:18</span><b class="file">s132.png</b></header>
+ <blockquote>Bir sonraki videoda, Anadolu&#x27;nun çok daha eski bir sırrına ineceğiz.</blockquote>
+ <p class="pr">Mysterious ancient carved stone pillars half-buried on a hilltop at dawn, seen as silhouettes, vibrant gradient sky.</p>
+ <p class="mv">Kamera: yavaş yaklaş </p>
+ <div class="act"><button class="cp" type="button" data-img="s132">Kopyala</button>
+ <label class="ck"><input type="checkbox" data-img="s132"> Üretildi</label></div>
+</article></section>
+<p class="note" style="margin-top:24px">Tüm liste <b>sahneler.md</b>, montaj verisi <b>sahneler.json</b> olarak videonun klasöründe.</p>
+</div></main>
+<div class="toast" id="t" role="status" aria-live="polite"></div>
+<script>
+{
+ const P={"s001": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. View looking straight down a narrow rock-carved shaft into deep darkness, a tiny warm glow far at the bottom, extreme sense of depth. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s002": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway view of the ground: a tiny lamp-lit chamber at the very bottom and an enormous mass of layered tuff rock above it, rising to the surface where small houses stand under the sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s003": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Close-up of a small clay oil lamp with a single flickering flame in a carved rock niche, warm glow on rough tuff walls, darkness all around. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s004": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A large dim underground hall carved in rock, many small villager figures in Byzantine-era clothing sitting close together in silence, a few oil lamps. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s005": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s006": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small soldier silhouette stepping through the doorway of an empty stone house, an overturned stool and an open door, long shadows. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s007": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An empty village square seen from above, abandoned baskets and a lone chicken, no people, long evening shadows of fairy chimneys, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s008": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway split view: above ground, small riders searching a quiet village; directly beneath the surface, hidden carved chambers full of small villager figures and animals lit by oil lamps. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s009": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An old open book of legends on a wooden table, a softly glowing illustration of a hidden underground city rising from its pages like smoke. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s010": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The town of Derinkuyu in Cappadocia today: simple stone houses, a mosque with a minaret, a wide plain and a volcano on the horizon, vibrant gradient sky in the morning. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s011": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s012": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Inside a dim stone basement, a man in 1960s village clothes and a flat cap swinging a sledgehammer at a rough wall, dust flying, a bare light bulb hanging. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s013": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A freshly broken hole in a basement wall revealing a dark carved chamber behind it, dust floating in a beam of light, a small silhouette peering in. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s014": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Rock-carved stairs descending steeply into darkness, lit only by a handheld lamp at the top, mysterious depth. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s015": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Grand cutaway cross-section of a vast underground city carved into tuff beneath a small Anatolian town: many floors connected by stairs and tunnels, rooms, stables, wells and tall ventilation shafts, tiny figures inside, warm lamp light, the town and sky above. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s016": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A worn iron pickaxe leaning against a rough tuff wall covered with countless chisel marks, single lamp light, mysterious mood. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s017": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Split composition: on the left bright sunny fields under the sky, on the right a dark rock doorway leading underground, a small figure standing at the threshold between light and dark. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s018": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A dark tunnel opening in a rock face with rays of warm light spilling out from deep inside. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s019": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A huge round stone door half-rolled across a tunnel entrance, seen as a dark silhouette against a mysterious backlight. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s020": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s021": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A prehistoric empty plain with volcanic ash falling like grey snow from a dark sky, no people. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s022": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Wide panoramic layered landscape of central Anatolia: a twin-peaked volcano on the far left and a huge snow-capped cone volcano on the far right, rolling plains and fairy chimneys in the foreground, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s023": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The same two volcanoes erupting in the distant past, huge ash clouds spreading over the land, dramatic orange glow, layered plains. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s024": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of the ground showing many horizontal layers of pale volcanic ash pressed into soft rock, cream and ochre bands. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s025": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Close-up of a block of soft, porous, cream-colored tuff stone with a fine pitted texture on a plain background. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s026": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An iron pick cutting easily into a pale tuff rock face, chunks crumbling away, a small cloud of dust. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s027": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small tired worker chipping at a hard dark grey granite cliff, leaving only a tiny dent, sparks flying. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s028": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small worker easily carving a neat arched doorway into a soft cream tuff cliff, piles of loose stone, an oil lamp nearby. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s029": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cappadocian fairy chimneys with mushroom-shaped caps, vibrant gradient sky at sunrise. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s030": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A Byzantine church carved into a cliff face, arched doorways and small windows cut into tuff. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s031": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A tuff cliff dotted with many small carved pigeon-house holes, flocks of pigeons flying, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s032": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An old Cappadocian village scene, people in early 1900s clothing walking near a stone church and houses, warm afternoon light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s033": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A piece of soft tuff crumbling into sand in an open palm, gentle warm light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s034": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Stylized flat map of the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s035": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of a wide landscape with fairy chimneys on the surface and a vast maze of tunnels and chambers spreading beneath the ground. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s036": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A narrow tunnel ending abruptly at a blank rock wall, a lone oil lamp on the floor, tense mood. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s037": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Tools neatly arranged on a rock ledge: an iron pick, a chisel, a woven basket of stones and an oil lamp. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s038": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. View straight down a very deep carved shaft with tiny steps spiraling down into darkness. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s039": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Small villagers running toward a rock entrance carrying bundles, looking back over their shoulders, dust behind them, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s040": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A dark line of distant riders on the horizon under a stormy red-orange gradient sky, dust clouds rising over empty fields. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s041": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An iron pickaxe striking a tuff wall for the very first time, a burst of dust, dramatic lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s042": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Close-up of a rough carved wall with layers of old chisel marks crossing each other, lamp glow. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s043": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An ancient building under construction with stacked bricks, wooden scaffolding and mortar buckets, small builders at work. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s044": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A chamber hollowed out of solid rock, a carved arch with no bricks or joints, smooth curved walls. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s045": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Close-up of an old brick wall with mortar lines and a small trowel resting on it. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s046": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Small workers widening a carved rock room with picks, the walls pushed further out, stone dust in lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s047": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Close-up of a chisel scraping away old carved marks and a small older niche from a tuff wall, fresh smooth stone left behind. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s048": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of a large carved chamber with faint ghostly outlines of older, smaller rooms inside it. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s049": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s050": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Stylized flat map of Anatolia and the eastern Mediterranean seen from above: simplified coastlines and mountains, deep blue sea, warm land, no labels, no borders. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s051": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A legendary ancient king with a crown touching a cup that turns into shining gold, golden glow. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s052": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Ancient workers in simple tunics digging a small first tunnel into a tuff hillside, baskets of stones, oil lamps. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s053": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s054": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small simple carved cellar with clay jars of grain and hanging dried food, cool shadows, a doorway showing snow outside. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s055": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. First-person view: one hand holding a pickaxe, the other a small flickering oil lamp, facing a rough rock wall. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s056": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small worker carrying a woven basket full of rock rubble up carved steps toward daylight. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s057": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An old man figure resting inside a single small finished carved room, an oil lamp beside him. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s058": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway: below the first small room, a younger generation of figures carving a second level, stairs connecting the two. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s059": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway: a third level being carved beneath the other two, even smaller figures, deeper and darker rock. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s060": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of an ancient Anatolian hillside village: simple houses on the surface and dug-out cellars and rooms beneath them, small figures storing grain. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s061": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An ancient Greek commander in a crested helmet and red cloak leading a column of soldiers through snowy mountains. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s062": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Snowy eastern Anatolian mountain landscape with low earth mounds and thin smoke rising from holes in the ground, villages hidden underground, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s063": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A narrow round well-like opening in snowy ground with a wooden ladder going down and warm light glowing from below. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s064": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cozy underground earth house interior: goats, sheep, a cow and chickens sharing the space with a small family by a fire, a ladder coming down from a hole in the roof. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s065": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Side-by-side cutaway comparison: a tiny shallow cellar on the left and an enormous deep multi-level underground city on the right. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s066": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An underground fortress-like hall with heavy round stone doors, guard niches and narrow passages, lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s067": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A peaceful caravan of merchants with camels and donkeys passing between fairy chimneys, vibrant gradient sky at golden hour. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s068": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The same road with a long column of marching soldiers with spears and plain banners under a dark stormy gradient sky, dust rising. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s069": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Early Christians in simple robes widening a tunnel by lamp light, a small cross carved into the wall. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s070": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s071": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Two medieval cavalry armies facing each other across a mountain pass, plain banners, dramatic gradient sky, tense standoff without fighting. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s072": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An hourglass with sand running, standing on a rock ledge in warm light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s073": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A peaceful Byzantine-era Cappadocian village among fairy chimneys, smoke from chimneys, fields around it, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s074": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Villagers stacking freshly harvested wheat sheaves and baskets of grapes near stone houses, golden light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s075": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small figure on a flat rooftop shading their eyes, looking at a dust cloud rising on the distant horizon, tense orange sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s076": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Galloping riders emerging from a dust cloud, seen from a distance, dramatic gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s077": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Split composition: on the left villagers fleeing toward distant mountains, on the right villagers holding pitchforks and sticks at the edge of the village. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s078": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An abandoned house with its door open, an empty animal pen and scattered harvest, wind blowing dust. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s079": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A lone villager with a wooden pitchfork standing in the long shadow cast by many unseen riders, tense. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s080": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A carved rock doorway in the ground behind a house, partly hidden under hay, warm glow inside. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s081": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The same hidden doorway now closed and covered with hay, the village looking empty, a single leaf blowing. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s082": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A villager running through the village street ringing a hand bell, people looking up alarmed. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s083": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A line of villagers leading goats and sheep and carrying sacks down into a rock-carved entrance, lamps in hand. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s084": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A vast medieval army camp with tents and horsemen spreading across an Anatolian plain under a dark gradient sky, seen from a hill. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s085": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Late medieval villagers hurrying into a hidden underground passage at night, lamps glowing. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s086": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small figure in a dim underground room, the flame of an oil lamp bending in a faint draft. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s087": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An empty clay water jug tipped on its side beside clay storage jars and a nearly empty grain sack in a dark cellar. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s088": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A soldier's silhouette with a torch at the top of carved stairs, peering down into darkness. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s089": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An underground stable carved in tuff with stone feeding troughs and tethering holes, a few goats and a donkey, lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s090": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A donkey refusing to enter a very narrow, low tunnel while a small figure pulls its rope. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s091": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Underground wine press carved into rock: a stone basin where small figures tread grapes, juice flowing into a carved channel, lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s092": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Underground storage room with rows of clay jars, next to a long carved dining table with benches where small figures eat. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s093": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An underground kitchen with a round clay tandoor oven set into the floor, flatbread baking, smoke rising into a shaft. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s094": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Busy underground daily life: small figures weaving, children playing, a woman carrying water, lamps in wall niches, warm atmosphere. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s095": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A spacious underground hall with a barrel-vaulted ceiling carved in rock and long carved side benches, lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s096": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The same vaulted hall with small children sitting on carved benches listening to a teacher. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s097": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A small cross-shaped church carved deep in rock, a simple carved altar, a few lamps, quiet sacred atmosphere. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s098": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of a tall vertical ventilation shaft cutting through every level of an underground city from the surface to the bottom, air flow shown as soft light streaks. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s099": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Looking up from the bottom of a deep narrow shaft to a small square of blue sky far above. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s100": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of a deep stone well shaft with a rope and wooden bucket descending to dark water far below. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s101": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A giant round millstone-like stone door standing upright in a narrow rock-carved passage, fully visible in warm lamp light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s102": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A traditional round millstone at an old watermill, close view. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s103": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. From inside a tunnel, two small figures rolling a massive round stone door across the passage with a wooden pole. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s104": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. From outside, a soldier holding a torch faces a tunnel completely sealed by a round stone, only blank rock ahead. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s105": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A very narrow, low carved corridor winding into darkness, barely the height of a crouching person. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s106": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A soldier with a torch squeezing through a low dark doorway into a rock tunnel, seen from inside. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s107": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Soldiers crouching in single file through a low narrow tunnel holding torches, cramped. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s108": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A dark tunnel corner with a hidden niche in the wall where a defender's shadow waits, torchlight approaching from the other side. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s109": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Cutaway of a town where many houses each have a hidden passage from the basement down into one shared underground network. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s110": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An abandoned underground hall covered in dust and cobwebs, an old extinguished lamp, faint light from above. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s111": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A rock entrance at dusk with fresh footprints in the dust leading inside. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s112": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Ancient broken columns overgrown with grass on the left, and on the right a lived-in carved doorway with a wooden door and a lamp beside it. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s113": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A messenger on horseback arriving at a village at dusk, villagers gathering anxiously around him. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s114": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An early 1900s scholar writing in a notebook at a desk lit by an oil lamp, sketches of tunnels pinned on the wall. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s115": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Autumn wind blowing leaves across an empty Cappadocian village street of the 1920s, closed shutters. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s116": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Families with bundles and carts leaving a Cappadocian village along a dusty road, looking back, melancholic golden light. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s117": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An empty underground hall, lamps extinguished, a few clay jars left behind. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s118": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A basement storage room where a wall has been built over an old arched opening, sacks and tools in front of it. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s119": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A Cappadocian town street from the 1920s to the 1960s: new electric poles and a radio on a windowsill, seasons passing. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s120": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A row of small figures from different eras standing side by side in front of a rock wall: an ancient Phrygian, a Roman, a Byzantine villager and an early 1900s villager. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s121": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Many hands from different eras passing an oil lamp from one to the next in a chain, warm glow on a dark background. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s122": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A family huddled safely together in a lamp-lit underground room, calm and protected, the round stone door closed behind them. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s123": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An oil lamp burning low through a long night in an underground room, people asleep on carved benches. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s124": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s125": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A tunnel branching into several dark passages leading to unknown depths. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s126": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. The bottom of an underground city: unexplored dark levels with collapsed rubble and a passage leading deeper into blackness. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s127": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A modern construction site with excavators and new apartment blocks below a hilltop castle, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s128": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. An excavator bucket breaking through soil and revealing carved tunnels underneath, workers looking in amazement. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s129": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Researchers with ground-scanning equipment on a hillside, a glowing scan of a huge hidden tunnel network beneath them. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s130": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A quiet modern Cappadocian house at night with warm lit windows, fairy chimneys and a starry deep-blue gradient sky behind. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s131": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. A peaceful modern Cappadocian village at night with lit windows, and in a cutaway below it a vast dark untouched underground city waiting. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark.", "s132": "Modern flat vector illustration, bold geometric shapes, vibrant gradients, clean minimal style, layered depth with foreground, midground and background. No main character; any people are small, simple stylized figures. Mysterious ancient carved stone pillars half-buried on a hilltop at dawn, seen as silhouettes, vibrant gradient sky. Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow. 16:9, no text, no letters, no numbers, no watermark."};
+ const SEC={"kanca": ["s001", "s002", "s003", "s004", "s005", "s006", "s007", "s008", "s009", "s010", "s011", "s012", "s013", "s014", "s015", "s016", "s017", "s018", "s019", "s020"], "b1": ["s021", "s022", "s023", "s024", "s025", "s026", "s027", "s028", "s029", "s030", "s031", "s032", "s033", "s034", "s035", "s036", "s037", "s038", "s039", "s040"], "b2": ["s041", "s042", "s043", "s044", "s045", "s046", "s047", "s048", "s049", "s050", "s051", "s052", "s053", "s054", "s055", "s056", "s057", "s058", "s059", "s060", "s061", "s062", "s063", "s064", "s065", "s066"], "b3": ["s067", "s068", "s069", "s070", "s071", "s072", "s073", "s074", "s075", "s076", "s077", "s078", "s079", "s080", "s081", "s082", "s083", "s084", "s085", "s086", "s087", "s088"], "b4": ["s089", "s090", "s091", "s092", "s093", "s094", "s095", "s096", "s097", "s098", "s099", "s100", "s101", "s102", "s103", "s104", "s105", "s106", "s107", "s108", "s109", "s110"], "son": ["s111", "s112", "s113", "s114", "s115", "s116", "s117", "s118", "s119", "s120", "s121", "s122", "s123", "s124", "s125", "s126", "s127", "s128", "s129", "s130", "s131", "s132"]};
+ const KEY='derinkuyu-sahne-v1', N=132;
+ let done={};
+ try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+ const toast=document.getElementById('t');let tm;
+ const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove('on'),2200)};
+ const fill=document.querySelector('.fill'),pn=document.querySelector('.pn'),pb=document.querySelector('[role=progressbar]');
+ function paint(){
+  const n=Object.keys(P).filter(k=>done[k]).length;
+  fill.style.width=(100*n/N)+'%';pn.textContent=n+' / '+N;pb.setAttribute('aria-valuenow',n);
+  document.querySelectorAll('article.g').forEach(a=>{const d=!!done[a.dataset.img];a.classList.toggle('done',d);a.querySelector('input').checked=d});
+  document.querySelectorAll('.pc').forEach(p=>{const l=SEC[p.dataset.sec];const c=l.filter(k=>done[k]).length;p.textContent=c+' / '+l.length+' görsel üretildi'});
+ }
+ document.querySelectorAll('.ck input').forEach(i=>i.addEventListener('change',()=>{
+  if(i.checked)done[i.dataset.img]=1;else delete done[i.dataset.img];save();paint();
+ }));
+ document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  const k=b.dataset.img;
+  try{await navigator.clipboard.writeText(P[k]);b.classList.add('ok');b.textContent='Kopyalandı';say('Kopyalandı. Kaydederken adı: '+k+'.png');setTimeout(()=>{b.classList.remove('ok');b.textContent='Kopyala'},2500)}
+  catch(e){const p=b.closest('article').querySelector('.pr');p.textContent=P[k];const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);say('Kopyalanamadı; tam yazıyı seçtim, basılı tutup Kopyala de.')}
+ }));
+ const hd=document.getElementById('hd');
+ hd.addEventListener('click',()=>{const on=hd.getAttribute('aria-pressed')!=='true';hd.setAttribute('aria-pressed',on);document.body.classList.toggle('hide-done',on)});
+ paint();
+}
+</script>
+</body></html>
