@@ -15,7 +15,7 @@ Yeni bir oturumda önce bu dosyayı oku. Kullanıcıyla Türkçe konuş.
 1. **Format:** Uzun video, 8-10 dakika (8 dakika üstü = video ortasına reklam). Shorts sadece uzun videolardan kesilmiş fragmanlar.
 2. **Niş:** "İnsanlığın ve Anadolu'nun cevapsız soruları." Konuların ~%60'ı Anadolu, ~%40'ı dünya. İlk 10-15 video bu nişte kalır, sonra izlenme verisine göre genişler.
 3. **Başlık formülü:** Bir sır + "Ne Oldu? / Neden? / Kim?"
-4. **Çizim stili:** Modern düz vektör (flat vector), her videoda aynı sabit renk paleti.
+4. **Çizim stili:** Modern düz vektör (flat vector), her videoda aynı sabit renk paleti. (2026-12-11: kullanıcı referans videonun el çizimi tarzını düşündü, sonra düz vektörde kalmaya karar verdi.)
 5. **Karakter:** Yok.
 6. **İmza efekti:** Her video, yılların geriye doğru hızla aktığı bir geçişle açılır (ör. "2026 → MÖ 9600"), her seferinde aynı ses efektiyle.
 7. **Küçük resim:** Dramatik tek sahne, büyük soru yazısı, dikkat çeken ok ya da çember.
