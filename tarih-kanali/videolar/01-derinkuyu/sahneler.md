@@ -11,7 +11,7 @@ Açılış: yıl sayacı 2026 → 800, imza sesiyle (görsel gerekmez, montajda 
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette, simple uncluttered backgrounds with only a few ink strokes and calm empty space, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
+Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette. Environments are very simplified: landscapes and outdoor scenery reduced to a few flat shapes and a few ink strokes, plain pale sky, only the essential objects, lots of calm empty space. Clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
