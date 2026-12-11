@@ -15,7 +15,7 @@ Yeni bir oturumda önce bu dosyayı oku. Kullanıcıyla Türkçe konuş.
 1. **Format:** Uzun video, 8-10 dakika (8 dakika üstü = video ortasına reklam). Shorts sadece uzun videolardan kesilmiş fragmanlar.
 2. **Niş:** "İnsanlığın ve Anadolu'nun cevapsız soruları." Konuların ~%60'ı Anadolu, ~%40'ı dünya. İlk 10-15 video bu nişte kalır, sonra izlenme verisine göre genişler.
 3. **Başlık formülü:** Bir sır + "Ne Oldu? / Neden? / Kim?"
-4. **Çizim stili:** Modern düz vektör (flat vector), her videoda aynı sabit renk paleti. (2026-12-11: kullanıcı referans videonun el çizimi tarzını düşündü, sonra düz vektörde kalmaya karar verdi.)
+4. **Çizim stili:** Modern düz vektör. Stil her videoda aynı, **renk paleti videoya göre değişir** (kullanıcı, 2026-12-11). Stilin kaynağı kullanıcının ilk sohbette onayladığı prompt: "Modern flat vector illustration, bold geometric shapes, vibrant gradient sky, clean minimal style ... layered Anatolian hills behind. 16:9, no text." İçindeki kaşif karakter kullanılmaz. Sahne yazısı = stil + sahne + video paleti + son ek; ayrıntı `ortak/stil.md`. (Referans videonun el çizimi tarzı düşünüldü, düz vektörde kalındı.)
 5. **Karakter:** Yok.
 6. **İmza efekti:** Her video, yılların geriye doğru hızla aktığı bir geçişle açılır (ör. "2026 → MÖ 9600"), her seferinde aynı ses efektiyle.
 7. **Küçük resim:** Dramatik tek sahne, büyük soru yazısı, dikkat çeken ok ya da çember.
@@ -44,7 +44,7 @@ Ayrıntılı şema: `uretim-hatti.html`. Özet:
 
 ## Durum (2026-12-11)
 - Üretim hattı şeması çizildi (140 sahne planı kullanıcı tarafından onaylandı).
-- Derinkuyu metni yazıldı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800. Kullanıcı onayı bekleniyor.
-- Renk paleti ve stil cümlesi önerildi: `ortak/stil.md`. Kullanıcı onayı bekleniyor.
+- Derinkuyu metni yazıldı ve kullanıcı 2. taslağı onayladı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800. Kullanıcı onayı bekleniyor.
+- Stil `ortak/stil.md` içinde sabitlendi; Derinkuyu paleti ve 3 deneme görseli yazısı metin sayfasında. Kullanıcının deneme görselleri bekleniyor.
 - Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
 - Açık işler: metin ve stil onayı, sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
