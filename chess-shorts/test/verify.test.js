@@ -74,7 +74,7 @@ test('engine: a "good" move may be slower than the best but must keep the win', 
 test('square names in capitalised text (title, subtitle, cover) are errors', async () => {
   const res = await check(base([{ say: 'x' }], { title: 'ZAYIF KARE: g7', cover: { lines: ['h3 DEĞİL,', '*g3!*'] } }));
   assert.strictEqual(res.errors.filter((e) => /kare adı/.test(e)).length, 3);
-  const ok = await check(base([{ say: 'x' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik Motif Dersi' }));
+  const ok = await check(base([{ say: 'x' }], { title: 'TEST ÇATALI', subtitle: 'Taktik Motif Dersi' }));
   assert.deepStrictEqual(ok.errors, []);
 });
 
@@ -90,7 +90,7 @@ test('lesson numbers are errors anywhere; the subtitle must be the format name',
   assert.match(msg, /YouTube başlığı ders numarası/);
   assert.match(msg, /Sahne 1 anlatımı ders numarası/);
   assert.match(msg, /alt başlık formatın adı olmalı/);
-  const ok = await check(base([{ say: 'Çatal: bir taş, iki hedef.' }], { title: 'ATIN ÇATALI', subtitle: 'Taktik Motif Dersi', cover: { chip: 'Taktik Motif Dersi', lines: ['ÇATAL'] } }));
+  const ok = await check(base([{ say: 'Çatal: bir taş, iki hedef.' }], { title: 'TEST ÇATALI', subtitle: 'Taktik Motif Dersi', cover: { chip: 'Taktik Motif Dersi', lines: ['ÇATAL'] } }));
   assert.deepStrictEqual(ok.errors, []);
 });
 

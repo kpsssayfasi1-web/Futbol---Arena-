@@ -1,41 +1,42 @@
 # Chess Lab: üretim geçmişi
 
-Claude her yeni videoda bu tabloya bakarak format seçer (son 3 videonun formatı seçilmez, işlenmiş konu
-tekrarlanmaz) ve video bitince en alta bir satır ekler.
+Claude her yeni videoda bu tabloya bakarak format ve konu seçer: son 3 videonun formatı seçilmez; işlenmiş konu,
+başlık, mat deseni ve ana fikir tekrarlanmaz. Video bitince en alta bir satır ekler (ekran başlığı ve 3 YouTube
+başlığıyla). `src/verify.js` ayrıca aynı başlangıç pozisyonunu ve aynı başlıkları otomatik yakalar (`src/repeats.js`).
 
-| # | Tarih | Video (id) | Format | Konu |
-|---|-------|------------|--------|------|
-| 1 | 2026-12-05 | `saavedra` | 5. Efsane Oyunlar ve Etütler | Saavedra pozisyonu, 1895 |
-| 2 | 2026-12-05 | `lasker` | 5. Efsane Oyunlar ve Etütler | Ed. Lasker - Thomas, Londra 1912 |
-| 3 | 2026-12-05 | `englund` | 4. Açılış Tuzağı | Englund gambiti tuzağı |
-| 4 | 2026-12-05 | `bulmaca-01` | 3. Bulmaca | 3 hamlede mat |
-| 5 | 2026-12-05 | `bulmaca-02` | 3. Bulmaca | 2 hamlede mat |
-| 6 | 2026-12-05 | `bogulmus-mat` | 2. Mat Deseni Dersi | Ders 1: boğulmuş mat |
-| 7 | 2026-12-05 | `zorlayici-hamle` | 1. Laboratuvar Dersi | Zorlayıcı hamleler, kale eksikken 4 hamlede mat |
-| 8 | 2026-12-05 | `yedi-mat-deseni` | 6. Uzun Ders (yatay) | 7 temel mat deseni |
-| 9 | 2026-12-05 | `epolet-mati` | 2. Mat Deseni Dersi | Ders 2: epolet matı |
-| 10 | 2026-12-05 | `terfi-karesi` | 1. Laboratuvar Dersi | Terfi karesinin bekçisini uzaklaştırmak |
-| 11 | 2026-12-06 | `catal-at` | 7. Taktik Motif Dersi | Ders 1: atın çatalı (üçlü çatal, Af6+!) |
-| 12 | 2026-12-06 | `karsi-karsiya` | 8. Oyunsonu Tekniği | Ders 1: karşı karşıya gelme (opozisyon) |
-| 13 | 2026-12-06 | `yedinci-yatay` | 9. Taşın Gücü | Yedinci yataydaki iki kale (domuzlar), 3 hamlede mat · hafta konusu |
-| 14 | 2026-12-06 | `pencere-savunma` | 12. Savunma Dersi | Arka yatay: h3? değil g3! · hafta konusu |
-| 15 | 2026-12-06 | `zayif-kare-g7` | 14. Zayıf Kare | g7 karesi, Vh6! ve Vg7# · hafta konusu |
-| 16 | 2026-12-06 | `italyan-merkez` | 15. Açılış Fikri | İtalyan oyunu: c3 ve d4 ile merkez |
-| 17 | 2026-12-06 | `pat-hatasi` | 16. Tek Hata | Vezirle kazanırken pat (Vc7??) |
-| 18 | 2026-12-07 | `sah-avi` | 1. Laboratuvar Dersi | Vezir fedasıyla şah avı: Vxg7+!!, iki kale yedinci yatayda, 5 hamlede mat · hafta konusu |
-| 19 | 2026-12-07 | `anastasya-mati` | 2. Mat Deseni Dersi | Anastasya matı, sıra önemli: Ae7+! Vxh7+!! Kh3# · hafta konusu |
-| 20 | 2026-12-07 | `cifte-sah` | 7. Taktik Motif Dersi | Açarak şah ve çifte şah: Ae6+! ile 3 hamlede mat · hafta konusu |
-| 21 | 2026-12-07 | `at-terfisi` | 13. Kural ve İstisna | Terfide vezir değil at: f8=V?? mat olur, f8=A+! çatal |
-| 22 | 2026-12-07 | `merkezi-ac` | 11. Plan Dersi | Merkezde kalan şah: exd6+! ile dosyayı aç, d7# · hafta konusu |
-| 23 | 2026-12-07 | `tehdide-tehdit` | 12. Savunma Dersi | Üç tehdide tek kurtarış: Vg3? değil Vd2! |
-| 24 | 2026-12-08 | `opera-oyunu` | 30. Ölümsüz Oyun (uzun) | Opera Oyunu, Morphy 1858: Vb3!, Axb5!, Kxd7!, Vb8+!! ve opera matı · hafta konusu |
-| 25 | 2026-12-08 | `kolaydan-imkansiza` | 33. Kolaydan İmkânsıza (uzun) | 10 seviye mat: 1 hamleden 4 hamleye, tek çözümlü (son: Vh3!!) · hafta konusu |
-| 26 | 2026-12-08 | `handikap-maclari` | 39. Handikap Maçları (uzun) | Atsız, kalesiz, vezirsiz Stockfish (derinlik 18) beceri 5'e karşı: 3 maç, 3 galibiyet |
-| 27 | 2026-12-11 | `iki-tehdit` | 20. Kıl Payı | İkisi de mata bir hamle uzak: Vxf7+!, Kxh7+!! ve Vh5# · hafta konusu |
-| 28 | 2026-12-11 | `sessiz-piyon` | 19. Motorun Hamlesi | Sessiz c3!!: b1–h7 köşegenini açar, a5–e1'i kapatır; Vxg7# |
-| 29 | 2026-12-11 | `cilgin-feda` | 22. Ya Zafer Ya Felaket | İki fil fedası Fxh7+!!, Fg8+!!; Axf6+ ve Vh7# · hafta konusu |
-| 30 | 2026-12-11 | `kenardaki-at` | 28. Yanlış Bilinenler (ders) | "At kenarda kötüdür" tutmuyor: Ah5!! ve Vxh7# |
-| 31 | 2026-12-11 | `rokla-mat` | 25. Nadir Matlar | Ae5+!! ile c6'daki atı sapt, O-O-O# |
-| 32 | 2026-12-11 | `uc-seviye` | 23. Acemi, Orta, Usta | Vxh2+?? / Fxa4 (iyi) / Kh6!! ve Af2# |
-| 33 | 2026-12-11 | `deli-kale` | 17. Ters Köşe | Vxd5? sonrası deli kale Kxg2+!! ile pat; doğrusu Vd4+! ve Vg7# |
-| 34 | 2026-12-11 | `lucena-sirri` | 21. İlginç Bilgiler | Lucena pozisyonu Lucena'nın 1497 kitabında yok; ilk anlatım Salvio (1634). Köprü kurma |
+| # | Tarih | Video (id) | Format | Konu | Ekran başlığı | YouTube başlıkları |
+|---|-------|------------|--------|------|---------------|--------------------|
+| 1 | 2026-12-05 | `saavedra` | 5. Efsane Oyunlar ve Etütler | Saavedra pozisyonu, 1895 | VEZİR ÇIKARMAK = HATA?! | Vezir çıkarmak HATA! Kale çıkar ve kazan ♟️ · 1895'in efsane satranç bulmacası: Saavedra Pozisyonu · Piyonu sakın vezir yapma! Satrancın en ünlü tuzağı |
+| 2 | 2026-12-05 | `lasker` | 5. Efsane Oyunlar ve Etütler | Ed. Lasker - Thomas, Londra 1912 | EFSANE ŞAH AVI | Veziri feda etti, şahı tahtanın öbür ucunda mat etti! ♟️ · Satranç tarihinin en ünlü şah avı \| Lasker - Thomas 1912 · Normal bir pozisyon... 8 hamle sonra MAT! \| Vezir fedası |
+| 3 | 2026-12-05 | `englund` | 4. Açılış Tuzağı | Englund gambiti tuzağı | ENGLUND GAMBİTİ TUZAĞI | 8 hamlede MAT! Englund Gambiti tuzağı ♟️ · d4 oynayanlar dikkat: bu tuzağa düşme! · Tek hata, 8 hamlede mat \| Satranç açılış tuzakları |
+| 4 | 2026-12-05 | `bulmaca-01` | 3. Bulmaca | 3 hamlede mat | BULMACA #1 | 3 hamlede mat! Bu bulmacayı çözebilir misin? ♟️ · Piyonu vezir yap... ve feda et! \| Satranç Bulmacası #1 · İlk hamle çok şaşırtıcı! \| 3 hamlede mat bulmacası |
+| 5 | 2026-12-05 | `bulmaca-02` | 3. Bulmaca | 2 hamlede mat | BULMACA #2 | Şah çekmeden 2 hamlede mat! Bulabilir misin? ♟️ · Sessiz ama ölümcül hamle \| Satranç Bulmacası #2 · Bu fil hamlesini görebilir misin? 2 hamlede mat |
+| 6 | 2026-12-05 | `bogulmus-mat` | 2. Mat Deseni Dersi | Ders 1: boğulmuş mat | BOĞULMUŞ MAT | Boğulmuş mat: Satrancın en zarif matı! ♟️ · Vezirini feda et, atınla mat et! \| Satranç dersi · Şahı kendi taşları boğdu! \| Boğulmuş mat nasıl yapılır? |
+| 7 | 2026-12-05 | `zorlayici-hamle` | 1. Laboratuvar Dersi | Zorlayıcı hamleler, kale eksikken 4 hamlede mat | BİR KALE EKSİK, YİNE DE MAT | Bir kale eksik, yine de 4 hamlede mat! ♟️ · Şah çek, nefes aldırma! \| Zorlayıcı hamleler satranç dersi · Rakip mat tehdit ediyor... ama ilk mat eden sensin! \| Chess Lab |
+| 8 | 2026-12-05 | `yedi-mat-deseni` | 6. Uzun Ders (yatay) | 7 temel mat deseni | 7 TEMEL MAT DESENİ | 7 temel mat deseni: Adım adım satranç dersi ♟️ · Her satranççının bilmesi gereken 7 mat deseni \| Chess Lab · Merdivenden Boden'e: 7 mat deseni tek videoda |
+| 9 | 2026-12-05 | `epolet-mati` | 2. Mat Deseni Dersi | Ders 2: epolet matı | EPOLET MATI | Epolet matı: Şahı kendi kaleleri hapsediyor! ♟️ · Şahın iki omzunda iki kale... ve mat! \| Mat desenleri · Ders 2 · Epolet matı nasıl yapılır? 2 hamlede mat \| Chess Lab |
+| 10 | 2026-12-05 | `terfi-karesi` | 1. Laboratuvar Dersi | Terfi karesinin bekçisini uzaklaştırmak | PİYON VEZİR OLDU, MAT! | Vezirini ver, piyonla mat et! ♟️ · Piyon vezir oldu... ve mat! \| Terfi karesi satranç dersi · Terfi karesinin bekçisini uzaklaştır! 2 hamlede mat \| Chess Lab |
+| 11 | 2026-12-06 | `catal-at` | 7. Taktik Motif Dersi | Ders 1: atın çatalı (üçlü çatal, Af6+!) | ATIN ÇATALI | Atın çatalı: tek hamlede üç hedef! ♟️ · Şah, vezir ve kale aynı anda! \| Taktik motifleri · Ders 1 · Çatal nedir? Atla vezir kazanmak \| ChessLab |
+| 12 | 2026-12-06 | `karsi-karsiya` | 8. Oyunsonu Tekniği | Ders 1: karşı karşıya gelme (opozisyon) | KARŞI KARŞIYA | Karşı karşıya: şah ve piyon oyunsonunun sırrı ♟️ · Piyonu değil, şahı sür! \| Oyunsonu tekniği · Ders 1 · Opozisyon nedir? Tek hamle kazanır \| ChessLab |
+| 13 | 2026-12-06 | `yedinci-yatay` | 9. Taşın Gücü | Yedinci yataydaki iki kale (domuzlar), 3 hamlede mat · hafta konusu | YEDİNCİ YATAYDA İKİ KALE | Yedinci yatayda iki kale: domuzlar mat ediyor! ♟️ · Kale yedinci yatayı sever \| 3 hamlede mat · Domuz kaleler nedir? Taşın gücü dersi \| ChessLab |
+| 14 | 2026-12-06 | `pencere-savunma` | 12. Savunma Dersi | Arka yatay: h3? değil g3! · hafta konusu | DOĞRU PENCERE | Arka yatay matına karşı doğru pencere: g3! ♟️ · h3 değil, g3! Tek kurtaran savunma \| Savunma dersi · Pencere açmak yetmez, doğru kareyi seç \| ChessLab |
+| 15 | 2026-12-06 | `zayif-kare-g7` | 14. Zayıf Kare | g7 karesi, Vh6! ve Vg7# · hafta konusu | ZAYIF KARE | Zayıf kare g7: vezir girer, mat! ♟️ · Siyah kareli fil gidince g7 zayıflar \| 2 hamlede mat · Zayıf kare nedir? g7 dersi \| ChessLab |
+| 16 | 2026-12-06 | `italyan-merkez` | 15. Açılış Fikri | İtalyan oyunu: c3 ve d4 ile merkez | İTALYAN OYUNU | İtalyan oyunu: c3 ve d4 ile ideal merkez ♟️ · İtalyan açılışının ana fikri 60 saniyede \| Açılış fikri · İtalyan oyunu nasıl oynanır? c3 planı \| ChessLab |
+| 17 | 2026-12-06 | `pat-hatasi` | 16. Tek Hata | Vezirle kazanırken pat (Vc7??) | KAZANIRKEN BERABERE | Kazanırken berabere: pat hatası! ♟️ · Vezir varken berabere kalmak \| Tek hata · Pat nedir? Mat yerine pat yapma \| ChessLab |
+| 18 | 2026-12-07 | `sah-avi` | 1. Laboratuvar Dersi | Vezir fedasıyla şah avı: Vxg7+!!, iki kale yedinci yatayda, 5 hamlede mat · hafta konusu | ŞAH AVI | Vezir fedası ve 5 hamlede şah avı ♟️ · Vxg7+!! ile kalkanı kır, şahı avla \| Laboratuvar Dersi · İki kale yedinci yatayda: 5 hamlede mat \| ChessLab |
+| 19 | 2026-12-07 | `anastasya-mati` | 2. Mat Deseni Dersi | Anastasya matı, sıra önemli: Ae7+! Vxh7+!! Kh3# · hafta konusu | ANASTASYA MATI | Anastasya matı: önce at, sonra vezir fedası ♟️ · Sıra önemli: Ae7+! Vxh7+!! Kh3# \| Mat Deseni Dersi · Anastasya matı nedir? 3 hamlede mat \| ChessLab |
+| 20 | 2026-12-07 | `cifte-sah` | 7. Taktik Motif Dersi | Açarak şah ve çifte şah: Ae6+! ile 3 hamlede mat · hafta konusu | ÇİFTE ŞAH | Çifte şah: at çekilir, iki taş birden şah çeker ♟️ · Açarak şah ve çifte şahla 3 hamlede mat \| Taktik Motif Dersi · Çifte şah nedir? Şah kaçmak zorunda \| ChessLab |
+| 21 | 2026-12-07 | `at-terfisi` | 13. Kural ve İstisna | Terfide vezir değil at: f8=V?? mat olur, f8=A+! çatal | VEZİR DEĞİL, AT | Terfide vezir değil, at: kuralın istisnası ♟️ · f8=V?? mat olur, f8=A+! kazanır \| Kural ve İstisna · Ne zaman at terfisi yapılır? \| ChessLab |
+| 22 | 2026-12-07 | `merkezi-ac` | 11. Plan Dersi | Merkezde kalan şah: exd6+! ile dosyayı aç, d7# · hafta konusu | MERKEZİ AÇ | Şah merkezde kaldıysa dosyayı aç! ♟️ · exd6+! ile e dosyasını aç, 4 hamlede mat \| Plan Dersi · Rok yapmayan şaha karşı plan \| ChessLab |
+| 23 | 2026-12-07 | `tehdide-tehdit` | 12. Savunma Dersi | Üç tehdide tek kurtarış: Vg3? değil Vd2! | TEHDİDE TEHDİTLE | Üç tehdide karşı tek kurtarış: Vd2! ♟️ · Tehdide tehditle cevap ver \| Savunma Dersi · Mat tehdidi, çatal ve tek savunma \| ChessLab |
+| 24 | 2026-12-08 | `opera-oyunu` | 30. Ölümsüz Oyun (uzun) | Opera Oyunu, Morphy 1858: Vb3!, Axb5!, Kxd7!, Vb8+!! ve opera matı · hafta konusu | OPERA OYUNU | Opera Oyunu: Morphy'nin 17 hamlelik efsane satranç oyunu · Bir opera locasında oynanan en ünlü satranç oyunu · Morphy vezirini verdi: Opera Oyunu (1858) \| ChessLab |
+| 25 | 2026-12-08 | `kolaydan-imkansiza` | 33. Kolaydan İmkânsıza (uzun) | 10 seviye mat: 1 hamleden 4 hamleye, tek çözümlü (son: Vh3!!) · hafta konusu | 10 SEVİYE MAT | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor · 1 hamlede mattan 4 hamlede mata: 10 seviye satranç · 10 mat pozisyonu, her biri bir öncekinden zor \| ChessLab |
+| 26 | 2026-12-08 | `handikap-maclari` | 39. Handikap Maçları (uzun) | Atsız, kalesiz, vezirsiz Stockfish (derinlik 18) beceri 5'e karşı: 3 maç, 3 galibiyet | EKSİK TAŞLA | Atsız, kalesiz, vezirsiz Stockfish: 3 handikap maçı · Stockfish'i taş eksik başlattık: 3 maç, tekrar yok · Vezirsiz Stockfish zayıf Stockfish'e karşı \| ChessLab |
+| 27 | 2026-12-11 | `iki-tehdit` | 20. Kıl Payı | İkisi de mata bir hamle uzak: Vxf7+!, Kxh7+!! ve Vh5# · hafta konusu | BİR HAMLE FARK | İki taraf da mata bir hamle uzakta ♟️ · Kıl payı mat: Vxf7+! Kxh7+!! Vh5# \| ChessLab · Sıra beyazda: her hamlede şah, sonra mat \| Satranç |
+| 28 | 2026-12-11 | `sessiz-piyon` | 19. Motorun Hamlesi | Sessiz c3!!: b1–h7 köşegenini açar, a5–e1'i kapatır; Vxg7# | SESSİZ PİYON | Stockfish'in sessiz piyon hamlesi: c3!! ♟️ · Şah yok, alma yok, sadece c3 ve 3 hamlede mat \| ChessLab · İnsanın oynamayacağı motor hamlesi \| Satranç |
+| 29 | 2026-12-11 | `cilgin-feda` | 22. Ya Zafer Ya Felaket | İki fil fedası Fxh7+!!, Fg8+!!; Axf6+ ve Vh7# · hafta konusu | İKİ FİL FEDASI | Bu feda ya zaferle ya felaketle biter ♟️ · İki fil fedası ve 4 hamlede mat: Fxh7+!! Fg8+!! \| ChessLab · Atı kurtarmadı, iki fil verdi, mat etti \| Satranç |
+| 30 | 2026-12-11 | `kenardaki-at` | 28. Yanlış Bilinenler (ders) | "At kenarda kötüdür" tutmuyor: Ah5!! ve Vxh7# | KENARDAKİ AT | At kenarda kötüdür sözü her zaman doğru değil ♟️ · Kenardaki at mat etti: Ah5!! \| Yanlış Bilinenler · Atı kenara koy, 3 hamlede mat et \| ChessLab |
+| 31 | 2026-12-11 | `rokla-mat` | 25. Nadir Matlar | Ae5+!! ile c6'daki atı sapt, O-O-O# | ROKLA GELEN MAT | Satrancın en nadir matı: rokla mat ♟️ · At fedası, sonra O-O-O# \| ChessLab · Rok yaparak mat etmek: Ae5+!! ve O-O-O# \| Satranç |
+| 32 | 2026-12-11 | `uc-seviye` | 23. Acemi, Orta, Usta | Vxh2+?? / Fxa4 (iyi) / Kh6!! ve Af2# | ÜÇ OYUNCU, ÜÇ HAMLE | Acemi, orta, usta: aynı pozisyonda üç hamle ♟️ · Usta veziri dokunulmaz yaptı: Kh6!! \| ChessLab · Acemi şah çeker, usta mat eder \| Satranç |
+| 33 | 2026-12-11 | `deli-kale` | 17. Ters Köşe | Vxd5? sonrası deli kale Kxg2+!! ile pat; doğrusu Vd4+! ve Vg7# | DELİ KALE | Vezir varken berabere: deli kale ♟️ · Son piyonu aldı, oyun pat oldu \| ChessLab · Kazanan taraf tek hamlede beraberliğe düştü \| Satranç |
+| 34 | 2026-12-11 | `lucena-sirri` | 21. İlginç Bilgiler | Lucena pozisyonu Lucena'nın 1497 kitabında yok; ilk anlatım Salvio (1634). Köprü kurma | KİTAPTA OLMAYAN POZİSYON | Lucena pozisyonu Lucena'nın kitabında yok ♟️ · Satrancın en ünlü oyunsonunun yanlış adı \| ChessLab · Köprü kurmak: kale oyunsonunda terfi \| Satranç |

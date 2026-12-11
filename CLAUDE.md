@@ -15,7 +15,7 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
-   `GECMIS.md`'ye satır ekle, `npm test` çalıştır, commit edip `main`'e gönder.
+   `GECMIS.md`'ye satır ekle (ekran başlığı ve 3 YouTube başlığıyla), `npm test` çalıştır, commit edip `main`'e gönder.
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
 
@@ -29,7 +29,11 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
-- Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap.
+- Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap; toplu üretimde her
+  video farklı formattan olur.
+- **Tekrar yok:** konu seçmeden önce `GECMIS.md`'deki konulara ve başlıklara bak; aynı konu, mat deseni ya da ana fikir
+  başka kılıkta yeniden işlenmez. `verify.js` aynı başlangıç pozisyonunu, ekran başlığını ya da YouTube başlığını başka
+  bir senaryoda bulursa hata verir (bilerek eski pozisyonları toplayan derleme videoda `"verify": { "allowRepeat": true }`).
 - Shorts 55–60 sn (en fazla 65); uzun video yatay, olabildiğince 8 dk ve üstü ama dolgusuz (en az ~5 dk). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
@@ -40,6 +44,17 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
+  API "402 / Free users cannot use library voices" verirse (ücretsiz plan) aynı ses ve modelle ElevenLabs bağlayıcısının
+  `creative_generate_speech` aracı kullanılır (sahne başına bir üretim, metin `node src/tts.js scripts/<id>.json` çıktısından),
+  sesler `vo/<id>/NN.mp3` olarak indirilir. Ücretsiz planın kredisi düzenli yayına yetmez ve ticari kullanım hakkı yoktur;
+  bunu kanal sahibine hatırlat.
+- Ekrandaki metinle okunuşu farklı olması gereken satırlarda (yıllar, kısaltmalar) sahneye `"tts"` alanı yazılır.
+  Bir cümle çıkarılacaksa ses yeniden üretilmez, mevcut ses kırpılır.
+- Shorts 55 sn'nin altında kalırsa cümle eklenmez; fedadan önce ve mattan sonra sahnelere `"pause"` (0,4–1 sn) eklenir.
+- Teslim edilen video ve kapaklar `output/` altındadır ve depoya girmez; kanal sahibine dosya olarak gönderilir. Sesler
+  (`vo/`) depoda olduğu için video kredi harcamadan yeniden üretilebilir.
+- Görsel değişiklikleri kanal sahibi kısa bir demo videodan ya da örnek görsellerden seçer; büyük görsel değişikliği
+  uygulamadan önce demo göster.
 - Ekranda üstte yalnızca başlık, altında formatın adı (`subtitle`, ör. "Taktik Motif Dersi") büyük harfle çıkar;
   kapak çipi de format adıdır. "Ders 1", "Ders 2" gibi numaralar hiçbir yerde (başlık, kapak, YouTube başlığı,
   anlatım) kullanılmaz. Sol üstte logo ve altında küçük, saydam "CHESSLAB" yazısı.

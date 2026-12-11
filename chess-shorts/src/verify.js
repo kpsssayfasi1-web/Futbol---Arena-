@@ -17,9 +17,12 @@
 //       (default 50 centipawns, 90 in "fast" scenes); "?" and "??" moves must lose at least
 //       a pawn; "!" and "!!" moves must be the best move.
 //   house style (warnings): questions to the viewer, "Chess Lab" written apart.
+//   no repeats (src/repeats.js): the starting position, the on-screen title and the YouTube titles
+//     must not appear in any other script in scripts/.
 //
 // Per-script options: "verify": { "mode": "mate" | "eval" | "result" (endgames: every move keeps win/draw), "unique": true, "tolerance": 50,
-//   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca) }
+//   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca),
+//   "allowRepeat": true (a compilation that reuses earlier positions on purpose: repeats become warnings) }
 // Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
 //   "good": true (a good but not the best move, shown on purpose, e.g. the middle level in "Acemi, Orta, Usta":
 //   it must keep a clear win, mate or at least +2), "alt": true (a "what if" side line: the defender may play a weaker move on purpose;
@@ -29,6 +32,7 @@ const path = require('path');
 const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
+const { repeatChecks } = require('./repeats');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
@@ -379,6 +383,7 @@ async function verifyScript(script, { depth = 24, engine = true } = {}) {
   let scenes;
   try { scenes = replay(script); } catch (e) { out.errors.push(e.message); return out; }
   staticChecks(script, scenes, out);
+  repeatChecks(script, out);
   if (engine && !out.errors.length) await engineChecks(script, scenes, out, depth);
   return out;
 }
