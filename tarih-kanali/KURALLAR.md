@@ -147,3 +147,4 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 - 11 Aralık 2026 (akşam, 3): Kullanıcı: "Aşırı sadeleştirme olmuş biraz düzelt. Referans videodaki gibi olsun." Stil cümlesi referans videonun karelerine bakılarak yeniden yazıldı: çizgi roman havası, soluk toprak tonları, yumuşak gölge, kâğıt dokusu, orta ayrıntılı arka plan.
 - 11 Aralık 2026 (akşam, 4): Kullanıcı: "Olmuş ama biraz daha sade olması gerekiyor." Tarama çıkarıldı, gölge azaltıldı, arka planlar sadeleştirildi (birkaç çizgi, sakin boşluk).
 - 11 Aralık 2026 (akşam, 5): Kullanıcı: "İnsan silüetleri bu son verdiğin görsel stil tarzında olsun, ancak dış mekan ortamlar ve sahneler biraz daha sadeleşsin." İnsan figürleri aynen kaldı; mekânlar, özellikle açık hava, birkaç düz şekle ve birkaç çizgiye indirildi.
+- 11 Aralık 2026 (gece): Kullanıcı: "Tamam bu, bu stil tarzını kilitle." Stil kilitlendi; bundan sonraki bütün videolarda bu stil cümlesi aynen kullanılır, sadece palet değişir.
