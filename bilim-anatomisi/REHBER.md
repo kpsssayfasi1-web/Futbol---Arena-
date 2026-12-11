@@ -17,7 +17,7 @@
 | Renkler | Siyah `#000`, lacivert `#0E2236`, cyan `#00C4FB`, krem `#F2E8D5`, amber `#E0913A` |
 | Yazı tipleri | Başlık: Audiowide · Metin/altyazı: Sora |
 | Anlatıcı | ElevenLabs **Han** (sen üretirsin) |
-| Görsel stil | **C3 Basit Çizim**: çok sade, kalın çizgili, düz renkli, tek renk arka planlı çizim – bkz. `STIL_KARTI.md` |
+| Görsel stil | **C2.5 Sade Çizim**: basit şekiller, kalın çizgiler, sade yüzler, düz renk, birkaç büyük şekilden oluşan sade arka plan – bkz. `STIL_KARTI.md` |
 | Filigran | Sağ üst köşe, %80 görünürlük, logo + kanal adı |
 | Format | Yatay 16:9, 1920×1080, 8–12 dakika |
 

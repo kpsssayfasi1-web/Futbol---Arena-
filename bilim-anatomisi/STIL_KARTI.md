@@ -1,29 +1,30 @@
-# Bilim Anatomisi – Görsel Stil Kartı (C3 Basit Çizim) — KESİN KARAR (11.12.2026)
+# Bilim Anatomisi – Görsel Stil Kartı (C2.5 Sade Çizim) — KESİN KARAR (11.12.2026)
 
-> Kullanıcının kararı: **çok basit, sadeleştirilmiş çizim**, referans videodaki sadelik seviyesinde. Az çizgi, düz renk, gölge yok, tek renk arka plan, nokta gözler.
-> Referans kanala benzememe kuralı: çöp adam yok, kırmızı atkılı maskot yok. Karakterler basit ama tam vücutlu, kendi paletimizle.
+> Kullanıcının kararı: **C2 (sade karikatür) ile C3 (çok basit çizim) arası.** Basit şekiller ve kalın çizgiler; yüzler sade ama nokta gözden biraz daha fazlası; düz renk + en fazla bir hafif gölge; arka plan tek renk değil, birkaç büyük düz şekille kurulan sade bir ortam.
+> Referans kanala benzememe kuralı: çöp adam yok, kırmızı atkılı maskot yok. Tam vücutlu karakterler, kendi paletimiz.
 
 ## 1) Stil bloğu (her yeni sohbette ilk mesajda, sahneyle birlikte)
 ```
-STYLE: Very simple flat cartoon drawing, like a clean hand-drawn explainer doodle. Bold, thick, smooth dark navy outlines (#0B1726) of uniform weight. Minimal shapes and minimal lines: people are drawn simply with rounded shapes and simple full bodies (not stick figures), small dot eyes, simple eyebrows and a simple line mouth that clearly show the emotion; no realistic anatomy, no wrinkles, no fabric folds, no fine detail. Flat solid colors only: no shading, no gradients, no texture. Backgrounds are a single flat color (cream #F2E8D5 for day scenes, deep navy #0E2236 for night scenes) with at most one or two very simple props, lots of empty space. Limited palette: deep navy (#0E2236), cream (#F2E8D5), cerulean blue (#19A3E8), one warm amber accent (#E0913A) and white. Scientific objects (organs, animals, lab equipment) are drawn as simple clean icons but correct in basic shape and position. Wide landscape 16:9 composition, subject centered with generous margins, the bottom fifth empty. No text, no labels, no letters, no numbers, no borders, no watermark.
+STYLE: Simple, clean cartoon illustration with bold, thick, smooth dark navy outlines (#0B1726) of uniform weight. Characters are simply drawn and lightly caricatured: rounded shapes, simple full bodies with natural adult proportions (not chibi, not stick figures), small simple eyes, simple eyebrows, nose and mouth that clearly show the emotion; no wrinkles, no fabric folds, very few inner lines. Flat colors with at most one very light shadow tone per shape; no gradients, no texture. Simple backgrounds: the setting is only suggested with a few large flat shapes (for example a wall and a window, a floor line, or a horizon), with at most one or two simple props and plenty of empty space. Limited palette: deep navy (#0E2236), cream (#F2E8D5), cerulean blue (#19A3E8), one warm amber accent (#E0913A) and white. Scientific objects (organs, animals, lab equipment) are simplified but correct in shape and position. Wide landscape 16:9 composition, subject centered with generous margins, the bottom fifth empty. No text, no labels, no letters, no numbers, no borders, no watermark.
 ```
 
 ## 2) Sahne şablonu
 ```
-SCENE: [Kim/ne, ne yapıyor] [Yüz ifadesi] [En fazla 1–2 basit obje] [Gündüz mü gece mi]
+SCENE: [Kim/ne, ne yapıyor] [Yüz ifadesi] [Ortamı anlatan 1–2 büyük şekil + en fazla 1–2 obje] [Gündüz mü gece mi]
 ```
 
 ## 3) Aynı sohbette devam
 ```
-Next image. Keep exactly the same very simple flat cartoon style as the previous images: thick outlines, dot eyes, flat colors, no shading, single-color background.
+Next image. Keep exactly the same simple cartoon style as the previous images: thick outlines, simple faces, flat colors with at most one light shadow, simple background made of a few large flat shapes.
 SCENE: ...
 ```
 
 ## 4) Düzeltme satırları
-- Hâlâ detaylı çıktı → `Much simpler: fewer lines, dot eyes, flat colors, no shading, plain single-color background. Keep the characters recognizable.`
-- Arka plan dolu → `Remove the background details: plain single flat color background with only the main subject.`
-- Gölge/doku çıktı → `Flat solid colors only, no shading, no gradients, no texture.`
-- Çöp adama benzedi → `Simple full bodies with rounded shapes, not stick figures.`
+- Fazla detaylı çıktı → `A bit simpler: fewer inner lines, flatter colors, simpler background with a few large flat shapes. Keep the characters the same.`
+- Fazla basit çıktı → `A bit more detail: give faces simple eyes, nose and eyebrows, add a light shadow tone and a simple suggested setting. Keep it simple and clean.`
+- Arka plan dolu → `Simplify the background to a few large flat shapes with plenty of empty space.`
+- Çöp adama benzedi → `Simple full bodies with natural adult proportions, not stick figures.`
+- Fazla çocuksu çıktı → `Less childish: adult proportions, smaller heads, calmer expressions.`
 - Çizgiler ince çıktı → `Make all outlines thicker and bolder, uniform weight.`
 - Görselde yazı çıktı → `Remove all text, letters and numbers from the image.`
 - Alt kısım dolu → `Keep the bottom fifth of the image empty for subtitles.`
@@ -35,6 +36,11 @@ SCENE: ...
 - Basit çizimde bile bilimsel doğruluk korunur: organ konumu, hayvanın türü (sıçan ≠ fare), dönem kıyafeti.
 
 ---
+
+## Arşiv: C3 Basit Çizim (11.12.2026, fazla basit bulundu)
+```
+STYLE: Very simple flat cartoon drawing, like a clean hand-drawn explainer doodle. Bold, thick, smooth dark navy outlines (#0B1726) of uniform weight. Minimal shapes and minimal lines: people are drawn simply with rounded shapes and simple full bodies (not stick figures), small dot eyes, simple eyebrows and a simple line mouth that clearly show the emotion; no realistic anatomy, no wrinkles, no fabric folds, no fine detail. Flat solid colors only: no shading, no gradients, no texture. Backgrounds are a single flat color (cream #F2E8D5 for day scenes, deep navy #0E2236 for night scenes) with at most one or two very simple props, lots of empty space. Limited palette: deep navy (#0E2236), cream (#F2E8D5), cerulean blue (#19A3E8), one warm amber accent (#E0913A) and white. Scientific objects (organs, animals, lab equipment) are drawn as simple clean icons but correct in basic shape and position. Wide landscape 16:9 composition, subject centered with generous margins, the bottom fifth empty. No text, no labels, no letters, no numbers, no borders, no watermark.
+```
 
 ## Arşiv: C2 Sade Karikatür (11.12.2026, aynı gün C3 ile değişti)
 ```
