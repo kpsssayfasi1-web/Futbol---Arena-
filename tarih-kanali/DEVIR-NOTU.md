@@ -1,6 +1,6 @@
 # Animasyon Tarih Kanalı – Devir Notu
 
-Yeni bir oturumda önce bu dosyayı oku. Kullanıcıyla Türkçe konuş.
+Yeni bir oturumda önce bu dosyayı, sonra `KURALLAR.md` dosyasını (kanalın kurallar kitabı) oku. Kullanıcıyla Türkçe konuş. Kurallar kitabındaki "Değişmez kurallar" kullanıcının açık kararı olmadan değiştirilmez.
 
 ## Rol paylaşımı
 - Claude kanalı bir YouTuber gibi kurar: fikirleri bulur, ana kararları verir, gerekçesini açıklar ve kullanıcıya danışır.
@@ -45,6 +45,6 @@ Ayrıntılı şema: `uretim-hatti.html`. Özet:
 ## Durum (2026-12-11)
 - Üretim hattı şeması çizildi (140 sahne planı kullanıcı tarafından onaylandı).
 - Derinkuyu metni yazıldı ve kullanıcı 2. taslağı onayladı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). 2. taslak (belgesel/YouTube tarzı, kullanıcının isteğiyle): ~1.140 kelime, ~8.040 karakter, tahmini 8,5-10,4 dk anlatım. Kanca bir canlandırmayla açılır (800 civarı baskın), yıl sayacı 2026 → 800. Kullanıcı onayı bekleniyor.
-- Stil `ortak/stil.md` içinde sabitlendi; Derinkuyu paleti ve 3 deneme görseli yazısı metin sayfasında. Kullanıcının deneme görselleri bekleniyor.
+- Stil kullanıcı tarafından kilitlendi (2026-12-11): kanalın bütün videolarında aynı. Kurallar kitabı yazıldı: `KURALLAR.md` (+ sayfa `kurallar.html`).
 - Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
-- Açık işler: metin ve stil onayı, sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
+- Açık işler: sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
