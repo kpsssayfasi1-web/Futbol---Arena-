@@ -43,6 +43,8 @@ Ayrıntılı şema: `uretim-hatti.html`. Özet:
 6. Yayın (kullanıcı, YouTube Studio); başlık, açıklama, bölümler Claude'dan
 
 ## Durum (2026-12-11)
-- Üretim hattı şeması çizildi, kullanıcı onayı bekleniyor.
+- Üretim hattı şeması çizildi (140 sahne planı kullanıcı tarafından onaylandı).
+- Derinkuyu metni yazıldı: `videolar/01-derinkuyu/metin.md` (+ kopyala düğmeli sayfa `metin.html`). ~1.020 kelime, ~7.350 karakter, tahmini 7,9-9,6 dk anlatım. Kullanıcı onayı bekleniyor.
+- Renk paleti ve stil cümlesi önerildi: `ortak/stil.md`. Kullanıcı onayı bekleniyor.
 - Bu oturuma bağlı ElevenLabs hesabı ücretsiz planda (10.000 kredi/ay, 10 Ocak'ta yenilenir). Bir video ~9-10 bin kredi.
-- Açık işler: Derinkuyu metni, sabit palet + stil cümlesi, imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
+- Açık işler: metin ve stil onayı, sahne listesi (`sahneler.md`, ~140 sahne), imza sesi ve müzik, dosya köprüsünün (telefon ↔ Claude Code) denenmesi.
