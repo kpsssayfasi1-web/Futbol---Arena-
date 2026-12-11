@@ -39,7 +39,8 @@
           "g8",
           "yellow"
         ]
-      ]
+      ],
+      "pause": 0.6
     },
     {
       "move": "Qxf7+",
@@ -65,20 +66,23 @@
           "h8",
           "yellow"
         ]
-      ]
+      ],
+      "pause": 0.4
     },
     {
       "move": "Rxh7+",
       "glyph": "!!",
       "say": "Şimdi kale h7'deki piyonu alıp şah çekiyor. Bu bir feda.",
       "caption": "Kxh7+!! *KALE FEDASI*",
-      "mood": "shock"
+      "mood": "shock",
+      "pause": 0.6
     },
     {
       "move": "Kxh7",
       "say": "Şah kaleyi almak zorunda. g8'i hem vezir hem fil tutuyor, g7'de de kendi piyonu var.",
       "caption": "Şxh7 *ZORUNLU*",
-      "mood": "neutral"
+      "mood": "neutral",
+      "pause": 0.4
     },
     {
       "move": "Qh5#",
@@ -112,7 +116,8 @@
       },
       "fx": [
         "confetti"
-      ]
+      ],
+      "pause": 1
     },
     {
       "say": "Siyahın matı bir hamle uzaktaydı. Beyaz her hamlede şah çekerek o hamleyi hiç vermedi. Daha fazlası için abone ol.",

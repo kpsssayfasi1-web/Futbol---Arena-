@@ -53,7 +53,8 @@
       "move": "Nxe5",
       "say": "c6'daki at, beyaz atı alıyor. Artık d4'e gidemez. Şah c2'ye kaçsaydı, vezir b3'te mat ederdi.",
       "caption": "Axe5 *AT SAPTI*",
-      "mood": "neutral"
+      "mood": "neutral",
+      "pause": 0.6
     },
     {
       "move": "O-O-O#",
@@ -92,7 +93,8 @@
       },
       "fx": [
         "confetti"
-      ]
+      ],
+      "pause": 0.8
     },
     {
       "say": "Rok çoğu zaman savunma hamlesidir. Bu kez son vuruş oldu. Daha fazlası için abone ol.",

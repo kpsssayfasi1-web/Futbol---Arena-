@@ -15,14 +15,15 @@
       "threat": [
         "d5"
       ],
-      "threatAt": 3.0,
+      "threatAt": 3,
       "arrows": [
         [
           "e6",
           "d5",
           "red"
         ]
-      ]
+      ],
+      "pause": 0.5
     },
     {
       "move": "Bxh7+",
@@ -42,7 +43,8 @@
       "glyph": "!!",
       "say": "Fil durmuyor. g8'e gidip yine şah çekiyor. Bu ikinci feda.",
       "caption": "Fg8+!! *İKİNCİ FEDA*",
-      "mood": "shock"
+      "mood": "shock",
+      "pause": 0.5
     },
     {
       "move": "Kxg8",
@@ -90,7 +92,8 @@
       },
       "fx": [
         "confetti"
-      ]
+      ],
+      "pause": 0.8
     },
     {
       "say": "İki fil fedası, bir at, sonra mat. Bu kez feda zaferle bitti. Daha fazlası için abone ol.",
