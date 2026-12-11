@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — deli-kale
 
-Video: `output/deli-kale.mp4` (53 sn) · Kapak: `output/deli-kale_kapak.jpg`
+Video: `output/deli-kale.mp4` (56 sn) · Kapak: `output/deli-kale_kapak.jpg`
 
 ## Başlık önerileri
 
