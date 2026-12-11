@@ -2,7 +2,7 @@
 
 Stil her videoda aynı kalır. Renk paleti videoya göre değişir. Kanalın kendi karakteri yok.
 
-Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?") çok yakın, basit ve sade el çizimi çizgi film tarzı (kullanıcı kararı, 11 Aralık 2026). O kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. Önceki düz vektör stil bırakıldı.
+Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?") yakın ama ondan da sade, aşırı basitleştirilmiş çizim (kullanıcı kararları, 11 Aralık 2026: önce "referans gibi", sonra "aşırı basitleştirilmiş olsun"). O kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. Önceki düz vektör stil bırakıldı.
 
 ## Bir sahne yazısının yapısı
 
@@ -11,7 +11,7 @@ Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Tür
 ### Stil (sabit)
 
 ```
-Hand-drawn cartoon illustration in a simple editorial comic style: bold clean black ink outlines, flat muted colors with light hatching for shading, warm off-white paper tone, clear readable composition with simple but detailed backgrounds. No main character; any people are simple cartoon figures with natural skin-tone faces and minimal features, in period clothing.
+Extremely simplified minimalist doodle illustration: thick uniform black outlines, very few lines, flat muted color fills with no shading, no texture and no gradients, plain off-white background, only the few essential objects of the scene drawn as simple shapes, lots of empty space. No main character; any people are tiny, extremely simple figures with small plain skin-tone round heads and no facial features.
 ```
 
 ### Son ek (sabit)
@@ -41,5 +41,6 @@ Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep
 - Görsellerde yazı, harf, rakam yok. Etiketleri Claude montajda ekler.
 - Kanal karakteri yok; insanlar sadece küçük, sade figürler.
 - Gökyüzü sade ve soluk; yeraltı sahnelerinde gökyüzü yok, ışık kandilden gelir.
-- İnsanlar sade çizgi film figürleri: ten rengi yüz, az ayrıntı. Beyaz yuvarlak kafa yok.
+- İnsanlar minik, çok basit figürler: ten rengi küçük yuvarlak kafa, yüz çizgisi yok. Beyaz yuvarlak kafa yok.
+- Sahnede sadece birkaç temel nesne; boş alan bol. Ayrıntı, doku, gölge yok.
 - Derinlik için katmanlı kompozisyon: ön plan, orta plan, arka plan.

@@ -11,7 +11,7 @@ Açılış: yıl sayacı 2026 → 800, imza sesiyle (görsel gerekmez, montajda 
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Hand-drawn cartoon illustration in a simple editorial comic style: bold clean black ink outlines, flat muted colors with light hatching for shading, warm off-white paper tone, clear readable composition with simple but detailed backgrounds. No main character; any people are simple cartoon figures with natural skin-tone faces and minimal features, in period clothing.
+Extremely simplified minimalist doodle illustration: thick uniform black outlines, very few lines, flat muted color fills with no shading, no texture and no gradients, plain off-white background, only the few essential objects of the scene drawn as simple shapes, lots of empty space. No main character; any people are tiny, extremely simple figures with small plain skin-tone round heads and no facial features.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
