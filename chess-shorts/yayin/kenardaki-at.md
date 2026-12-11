@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — kenardaki-at
 
-Video: `output/kenardaki-at.mp4` (49 sn) · Kapak: `output/kenardaki-at_kapak.jpg`
+Video: `output/kenardaki-at.mp4` (56 sn) · Kapak: `output/kenardaki-at_kapak.jpg`
 
 ## Başlık önerileri
 
