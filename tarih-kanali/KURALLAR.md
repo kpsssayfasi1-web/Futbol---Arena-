@@ -6,7 +6,7 @@ Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son gün
 
 Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı gerekir ve kararı bu kitabın sonundaki değişiklik kaydına yazarız.
 
-- Görsel stil kilitli: referans videoya çok yakın el çizimi çizgi film (kalın siyah mürekkep çizgi, soluk toprak tonları, yumuşak gölge, hafif kâğıt dokusu, orta ayrıntılı arka plan). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
+- Görsel stil kilitli: referans videoya çok yakın el çizimi çizgi film (kalın siyah mürekkep çizgi, soluk toprak tonları, çok az yumuşak gölge, hafif kâğıt dokusu, sade ve kalabalık olmayan arka plan). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
 - Renk paleti videoya göre değişir; stil değişmez.
 - Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok.
 - Görsellerin içinde yazı, harf, rakam yok. Bütün yazıları montajda Claude ekler.
@@ -21,7 +21,7 @@ Kaynak: kullanıcının referans videosu (Meraklı Çubuk, «Diğer İnsan Türl
 **Stil cümlesi (sabit, her sahnenin başına)**
 
 ```
-Hand-drawn digital cartoon illustration in an editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, soft subtle shading with light ink hatching, faint paper grain and a soft vignette, moderately detailed backgrounds drawn with simple ink strokes, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
+Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette, simple uncluttered backgrounds with only a few ink strokes and calm empty space, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
 ```
 
 **Son ek (sabit, her sahnenin sonuna)**
@@ -33,7 +33,7 @@ Hand-drawn digital cartoon illustration in an editorial webcomic style: bold bla
 Bir sahne yazısı dört parçadır: **stil** + **sahne** + **videonun paleti** + **son ek**. Sahne listesinde Claude dördünü birleştirir; tek düğmeyle kopyalanır.
 
 - Sahne kısmı İngilizce yazılır; görsel uygulamaları İngilizceyi daha iyi anlar.
-- Her sahnede tek bir ana konu. Ana konu büyük ve ortada; arka plan orta ayrıntıda, konuyu boğmaz.
+- Her sahnede tek bir ana konu. Ana konu büyük ve ortada; arka plan sade, birkaç çizgi; konuyu boğmaz.
 - Gökyüzü sade ve soluk ("soft sky"); parlak renk geçişi yok. Yeraltı ve iç mekân sahnelerinde gökyüzü yok; ışık kandil, meşale ya da açıklıktan gelir.
 - Yatay 16:9, en az 1920×1080. Kamera gezintisi yapılacak büyük çizimler daha büyük istenir (sahne listesinde yazar).
 - İnsanlar sade çizgi film figürleri: ten rengi yuvarlak kafa, nokta göz, basit saç; dönemine uygun giysiler. Beyaz yuvarlak kafa kullanılmaz.
@@ -145,3 +145,4 @@ Derinkuyu metninde onaylanan YouTube belgesel tarzı.
 - 11 Aralık 2026 (akşam): Kullanıcı düz vektörü beğenmedi. Stil, referans videoya çok yakın basit, sade el çizimi çizgi film tarzına çevrildi. Referans kanalın karakterleri kullanılmaz; palet videoya göre değişir.
 - 11 Aralık 2026 (akşam, 2): Kullanıcı: "Aşırı basitleştirilmiş olsun." Stil cümlesi aşırı sade karalama çizime çevrildi: az çizgi, gölgesiz düz renk, boş zemin, birkaç temel nesne, minik yüzsüz figürler.
 - 11 Aralık 2026 (akşam, 3): Kullanıcı: "Aşırı sadeleştirme olmuş biraz düzelt. Referans videodaki gibi olsun." Stil cümlesi referans videonun karelerine bakılarak yeniden yazıldı: çizgi roman havası, soluk toprak tonları, yumuşak gölge, kâğıt dokusu, orta ayrıntılı arka plan.
+- 11 Aralık 2026 (akşam, 4): Kullanıcı: "Olmuş ama biraz daha sade olması gerekiyor." Tarama çıkarıldı, gölge azaltıldı, arka planlar sadeleştirildi (birkaç çizgi, sakin boşluk).

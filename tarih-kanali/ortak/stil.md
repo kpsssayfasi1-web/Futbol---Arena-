@@ -11,7 +11,7 @@ Kaynak: kullanıcının referans videosuna (Meraklı Çubuk, "Diğer İnsan Tür
 ### Stil (sabit)
 
 ```
-Hand-drawn digital cartoon illustration in an editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, soft subtle shading with light ink hatching, faint paper grain and a soft vignette, moderately detailed backgrounds drawn with simple ink strokes, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
+Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette, simple uncluttered backgrounds with only a few ink strokes and calm empty space, clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
 ```
 
 ### Son ek (sabit)
