@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — iki-tehdit
 
-Video: `output/iki-tehdit.mp4` (53 sn) · Kapak: `output/iki-tehdit_kapak.jpg`
+Video: `output/iki-tehdit.mp4` (56 sn) · Kapak: `output/iki-tehdit_kapak.jpg`
 
 ## Başlık önerileri
 
