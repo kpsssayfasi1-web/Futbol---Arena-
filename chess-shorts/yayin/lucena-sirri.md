@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — lucena-sirri
 
-Video: `output/lucena-sirri.mp4` (59 sn) · Kapak: `output/lucena-sirri_kapak.jpg`
+Video: `output/lucena-sirri.mp4` (61 sn) · Kapak: `output/lucena-sirri_kapak.jpg`
 
 ## Başlık önerileri
 
