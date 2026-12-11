@@ -204,6 +204,13 @@ async function build(scriptPath, opts = {}) {
       // and when the threatened pieces shake
       arrowsAt: scene.arrowsAt || null,
       threatAt: scene.threatAt ?? null,
+      // light effects and the tilted camera (renderer/fx.js)
+      beams: scene.beams || [],
+      beamsAt: scene.beamsAt || null,
+      lanes: scene.lanes || [],
+      lanesAt: scene.lanesAt || null,
+      spotlight: scene.spotlight || [],
+      camera: scene.camera || null,
     };
     steps.push(step);
     if (scene.mark) marks[scene.mark] = { fen: chess.fen(), line: line.slice() };

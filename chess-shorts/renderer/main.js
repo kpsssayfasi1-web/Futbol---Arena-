@@ -356,6 +356,7 @@
     }
 
     threatGlow(step, t, orient);
+    CS.drawLanes(ctx, step, t, orient);
 
     // check glow on the king
     const bs = boardState(step, t);
@@ -377,6 +378,7 @@
       drawPieces(bs.pieces, bs.anim, t, orient);
     }
     drawLandingFx(step, t, orient);
+    CS.drawSpotlight(ctx, step, t, orient);
 
     if (hlAge >= 0) {
       step.arrows.forEach(([from, to, col], k) => {
@@ -389,6 +391,8 @@
         ctx.restore();
       });
     }
+
+    CS.drawBeams(ctx, step, t, orient);
 
     if (last && last.glyph) {
       CS.drawBadge(ctx, last.to, last.glyph, orient, CS.prog(t, landing(last) + 0.05, 0.35), t - landing(last) - 0.05);
@@ -454,7 +458,16 @@
     CS.drawHeader(ctx, TL.meta, theme, t);
     const ev = evalAt(t);
     CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash, t);
-    drawBoardLayer(step, i, t);
+    const pose = CS.cameraPose(step, t);
+    if (pose) {
+      const main = ctx;
+      CS.drawThroughCamera(main, pose, TL.meta.orientation, (layer) => {
+        ctx = layer;
+        try { drawBoardLayer(step, i, t); } finally { ctx = main; }
+      });
+    } else {
+      drawBoardLayer(step, i, t);
+    }
     if (ev.delta) CS.drawEvalDelta(ctx, ev.share, ev.delta, TL.meta.orientation);
 
     if (step.timer) {
