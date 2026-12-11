@@ -17,7 +17,7 @@
 | Renkler | Siyah `#000`, lacivert `#0E2236`, cyan `#00C4FB`, krem `#F2E8D5`, amber `#E0913A` |
 | Yazı tipleri | Başlık: Audiowide · Metin/altyazı: Sora |
 | Anlatıcı | ElevenLabs **Han** (sen üretirsin) |
-| Görsel stil | **C1 Hibrit** el çizimi mürekkep illüstrasyon – bkz. `STIL_KARTI.md` |
+| Görsel stil | **C2 Sade Karikatür**: basit, kalın çizgili, kalabalık olmayan çizim – bkz. `STIL_KARTI.md` |
 | Filigran | Sağ üst köşe, %80 görünürlük, logo + kanal adı |
 | Format | Yatay 16:9, 1920×1080, 8–12 dakika |
 
@@ -58,7 +58,7 @@ Her aday 5 ölçüte göre 1–5 puan alır; **en az 18/25** olmayan konu seçil
 1. **Merak:** Başlığı okuyan biri "bunu bilmiyordum / merak ettim" der mi?
 2. **Kitle genişliği:** Yetişkin, bilimle arası olmayan biri de tıklar mı?
 3. **Kanıt gücü:** Konunun omurgası hakemli çalışmalarla desteklenebiliyor mu?
-4. **Görsellenebilirlik:** C1 Hibrit stilde 60+ farklı sahne çıkar mı?
+4. **Görsellenebilirlik:** Kanal stilinde 60+ farklı sahne çıkar mı?
 5. **Seri potansiyeli:** Devam videoları doğar mı?
 
 Yasak alanlar: referans kanalın konusu (insan türlerinin evrimi) ve tarzı; komplo teorileri; kanıtı zayıf "mucize" sağlık iddiaları; güncel siyaset.
