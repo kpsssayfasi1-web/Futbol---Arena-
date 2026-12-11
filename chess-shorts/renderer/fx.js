@@ -208,6 +208,8 @@
 
   let layerA = null;
   let layerB = null;
+  let layerC = null;
+  let layerD = null;
   function offscreen(c) {
     if (!c || c.width !== L.W || c.height !== L.H) {
       c = document.createElement('canvas');
@@ -216,49 +218,161 @@
     }
     return c;
   }
+  function fresh(c) {
+    const g = c.getContext('2d');
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.filter = 'none';
+    g.clearRect(0, 0, L.W, L.H);
+    return g;
+  }
+
+  // While the camera is tilted, pieces are not painted flat on the board layer: they are collected
+  // here and drawn standing up, in perspective, after the board.
+  let capture = null;
+  const flatDrawPiece = CS.drawPiece;
+  CS.drawPiece = function (g, code, cx, cy, s, opts = {}) {
+    if (capture && g === capture.ctx) {
+      const m = g.getTransform();
+      const p = m.transformPoint(new DOMPoint(cx, cy));
+      capture.list.push({ code, x: p.x, y: p.y, s: s * Math.hypot(m.a, m.b), opts: { ...opts }, alpha: g.globalAlpha });
+      return;
+    }
+    flatDrawPiece(g, code, cx, cy, s, opts);
+  };
+
+  const FRAME = 12; // visible frame around the squares
+  const THICK = 34; // board thickness
 
   // Draws `draw(layerCtx)` (the board layer) through the camera onto ctx.
-  CS.drawThroughCamera = function (ctx, pose, orient, draw) {
+  CS.drawThroughCamera = function (ctx, pose, orient, theme, draw) {
     layerA = offscreen(layerA);
     layerB = offscreen(layerB);
-    const a = layerA.getContext('2d');
-    a.setTransform(1, 0, 0, 1, 0, 0);
-    a.clearRect(0, 0, L.W, L.H);
-    draw(a);
+    layerC = offscreen(layerC);
+    layerD = offscreen(layerD);
+    const a = fresh(layerA);
+    capture = { ctx: a, list: [] };
+    try { draw(a); } finally { capture.ctx = null; }
+    const pieces = capture.list;
+    capture = null;
 
     const B = L.board;
     const centre = { x: B.x + B.size / 2, y: B.y + B.size / 2 };
     const focus = pose.square ? CS.squareCenter(pose.square, orient) : centre;
     // the point of the board in the middle of the screen moves from the focus square to the board centre
     const pivot = { x: centre.x + (focus.x - centre.x) * pose.k, y: centre.y + (focus.y - centre.y) * pose.k };
-
-    // B: the layer turned in its own plane, with the pivot in the middle
-    const b = layerB.getContext('2d');
-    b.setTransform(1, 0, 0, 1, 0, 0);
-    b.clearRect(0, 0, L.W, L.H);
-    b.translate(L.W / 2, L.H / 2);
-    b.rotate((pose.rotate * Math.PI) / 180);
-    b.translate(-pivot.x, -pivot.y);
-    b.drawImage(layerA, 0, 0);
-
-    // tilt back around the horizontal line through the pivot, row by row
+    const rot = (pose.rotate * Math.PI) / 180;
     const th = (pose.tilt * Math.PI) / 180;
     const sin = Math.sin(th);
     const cos = Math.cos(th);
-    // rows land on whole pixels and touch each other, so no seams show between them
+
+    // layer point -> screen point, with the perspective scale there
+    const proj = (x, y) => {
+      const dx = x - pivot.x;
+      const dy = y - pivot.y;
+      const xb = dx * Math.cos(rot) - dy * Math.sin(rot);
+      const ys = dx * Math.sin(rot) + dy * Math.cos(rot);
+      const k = (pose.zoom * DIST) / Math.max(200, DIST - ys * sin);
+      return { x: centre.x + k * xb, y: centre.y + k * ys * cos, k, ys };
+    };
+
+    // B: the layer turned in its own plane, with the pivot in the middle
+    const b = fresh(layerB);
+    b.translate(L.W / 2, L.H / 2);
+    b.rotate(rot);
+    b.translate(-pivot.x, -pivot.y);
+    b.drawImage(layerA, 0, 0);
+
+    const c = fresh(layerC);
+
+    // the board's sides that face the camera
+    const x0 = B.x - FRAME;
+    const y0 = B.y - FRAME;
+    const x1 = B.x + B.size + FRAME;
+    const y1 = B.y + B.size + FRAME;
+    const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => proj(x, y));
+    const normals = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+    corners.forEach((p, e) => {
+      const q = corners[(e + 1) % 4];
+      const [nx, ny] = normals[e];
+      if (nx * Math.sin(rot) + ny * Math.cos(rot) <= 0) return;
+      const dp = p.k * THICK * sin;
+      const dq = q.k * THICK * sin;
+      const g = c.createLinearGradient(0, Math.min(p.y, q.y), 0, Math.max(p.y, q.y) + Math.max(dp, dq));
+      g.addColorStop(0, theme.frame || '#4a2c1a');
+      g.addColorStop(1, '#0c0705');
+      c.fillStyle = g;
+      c.beginPath();
+      c.moveTo(p.x, p.y);
+      c.lineTo(q.x, q.y);
+      c.lineTo(q.x, q.y + dq);
+      c.lineTo(p.x, p.y + dp);
+      c.closePath();
+      c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.35)';
+      c.fill();
+    });
+
+    // the board surface, row by row; rows land on whole pixels and touch, so no seams show
     const strip = 2;
     const rowY = (ys) => centre.y + ((pose.zoom * DIST) / (DIST - ys * sin)) * ys * cos;
-    ctx.save();
-    ctx.imageSmoothingQuality = 'high';
+    c.imageSmoothingQuality = 'high';
     for (let ys = -L.H / 2; ys < L.H / 2; ys += strip) {
-      const depth = DIST - ys * sin;
-      if (depth < 200 || DIST - (ys + strip) * sin < 200) continue;
-      const k = (pose.zoom * DIST) / depth;
-      const y0 = Math.floor(rowY(ys));
-      const y1 = Math.ceil(rowY(ys + strip));
-      if (y1 < 0 || y0 > L.H || y1 <= y0) continue;
-      ctx.drawImage(layerB, 0, L.H / 2 + ys, L.W, strip, centre.x - (k * L.W) / 2, y0, k * L.W, y1 - y0);
+      if (DIST - ys * sin < 200 || DIST - (ys + strip) * sin < 200) continue;
+      const k = (pose.zoom * DIST) / (DIST - ys * sin);
+      const ya = Math.floor(rowY(ys));
+      const yb = Math.ceil(rowY(ys + strip));
+      if (yb < 0 || ya > L.H || yb <= ya) continue;
+      c.drawImage(layerB, 0, L.H / 2 + ys, L.W, strip, centre.x - (k * L.W) / 2, ya, k * L.W, yb - ya);
     }
-    ctx.restore();
+
+    // pieces standing on their squares, far ones first, each with a soft contact shadow
+    pieces
+      .map((pc) => ({ ...pc, p: proj(pc.x, pc.y) }))
+      .sort((u, v) => u.p.y - v.p.y)
+      .forEach((pc) => {
+        const size = pc.s * pc.p.k;
+        const lift = (size / 2) * sin * 0.92;
+        const op = pc.alpha * (pc.opts.alpha ?? 1);
+        c.save();
+        c.globalAlpha = 0.4 * sin * op;
+        c.fillStyle = '#000';
+        c.filter = 'blur(4px)';
+        c.beginPath();
+        c.ellipse(pc.p.x, pc.p.y + size * 0.06, size * 0.3, size * 0.3 * Math.max(0.3, cos), 0, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+        c.save();
+        c.globalAlpha = pc.alpha;
+        flatDrawPiece(c, pc.code, pc.p.x, pc.p.y - lift, size, pc.opts);
+        c.restore();
+      });
+
+    // depth: the far part of the board is soft and sinks into the haze
+    const top = Math.min(...corners.map((p) => p.y));
+    const mid = centre.y - (centre.y - top) * 0.15;
+    if (mid > top) {
+      const d = fresh(layerD);
+      d.filter = `blur(${(7 * pose.k).toFixed(1)}px)`;
+      d.drawImage(layerC, 0, 0);
+      d.filter = 'none';
+      d.globalCompositeOperation = 'destination-in';
+      const mask = d.createLinearGradient(0, top, 0, mid);
+      mask.addColorStop(0, 'rgba(0,0,0,1)');
+      mask.addColorStop(1, 'rgba(0,0,0,0)');
+      d.fillStyle = mask;
+      d.fillRect(0, 0, L.W, L.H);
+      c.drawImage(layerD, 0, 0);
+      c.globalCompositeOperation = 'source-atop';
+      const haze = c.createLinearGradient(0, top - 40, 0, mid);
+      haze.addColorStop(0, `rgba(8,6,12,${(0.7 * pose.k).toFixed(3)})`);
+      haze.addColorStop(1, 'rgba(8,6,12,0)');
+      c.fillStyle = haze;
+      c.fillRect(0, 0, L.W, L.H);
+      c.globalCompositeOperation = 'source-over';
+    }
+
+    ctx.drawImage(layerC, 0, 0);
   };
 })();
