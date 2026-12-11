@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — cilgin-feda
 
-Video: `output/cilgin-feda.mp4` (54 sn) · Kapak: `output/cilgin-feda_kapak.jpg`
+Video: `output/cilgin-feda.mp4` (56 sn) · Kapak: `output/cilgin-feda_kapak.jpg`
 
 ## Başlık önerileri
 
