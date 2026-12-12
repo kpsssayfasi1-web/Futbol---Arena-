@@ -1,6 +1,6 @@
 # Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?
 
-Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla görünür (MS ~800). Müzik ve ses efekti yok.
+Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla görünür (MS ~800). Altında çok kısık ortam müziği; birkaç anlamlı ses efekti (KURALLAR › Ses).
 
 Seslendirmeye sadece düz metin girer. `Etiketler` satırları ekrana yazılır, okunmaz.
 
@@ -82,7 +82,7 @@ Yaklaşık yedi yüz seksen ile bin yüz seksen yılları arasında Bizans ile A
 
 Bir köy düşün. Hasat yeni toplanmış. Ufukta bir toz bulutu beliriyor. Akıncılar geliyor.
 
-Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak. Kaçarsan her şeyini kaybedersin. Savaşırsan, muhtemelen canını.
+Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak. Kaçarsan her şeyini kaybedersin. Savaşırsan, muhtemelen canını. Sen olsan hangisini seçerdin?
 
 Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
 

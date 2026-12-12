@@ -1,8 +1,8 @@
 # Sahne listesi: Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?
 
-137 sahne, 112 görsel (4 büyük boy), yaklaşık 8:25 anlatım.
+138 sahne, 113 görsel (4 büyük boy), yaklaşık 8:27 anlatım.
 
-Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla yazılır. Müzik, ses efekti, sayaç yok.
+Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla yazılır. Sayaç yok; çok kısık ortam müziği, birkaç anlamlı ses efekti.
 
 - **Yeni görsel**: sahne yazısını kopyala, uygulamaya yapıştır, dosyayı verilen adla kaydet (s001.png …).
 - **Geri dönüş**: yeni görsel yok; önceki bir görsel bilinçli olarak yeniden gösterilir, bazen üstüne çizim animasyonu eklenir.
@@ -11,7 +11,7 @@ Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla yazıl
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette. Environments are very simplified: landscapes and outdoor scenery reduced to a few flat shapes and a few ink strokes, plain pale sky, only the essential objects, lots of calm empty space. Clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes and simple hair, in period clothing.
+Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette. Environments are very simplified: landscapes and outdoor scenery reduced to a few flat shapes and a few ink strokes, plain pale sky, only the essential objects, lots of calm empty space. Clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes, simple expressive eyebrows and simple hair, in period clothing. Keep the bottom edge of the image simple and uncluttered.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
@@ -443,59 +443,65 @@ An abandoned house with its door open, an empty animal pen and scattered harvest
 
 A lone villager with a wooden pitchfork standing in the long shadow cast by many unseen riders, tense.
 
-**073 · s066.png** · ~4:23  · Etiket: **KAÇ · SAVAŞ · KAYBOL**
+**073 · s066.png** · ~4:23 
+
+> Sen olsan hangisini seçerdin?
+
+A lone villager standing still at a fork in a dirt road, one path leading away to distant mountains, the other back to his village, a dust cloud on the horizon.
+
+**074 · s067.png** · ~4:24  · Etiket: **KAÇ · SAVAŞ · KAYBOL**
 
 > Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
 
 A carved rock doorway in the ground behind a house, partly hidden under hay, warm glow inside.
 
-**074 · s067.png** · ~4:26 
+**075 · s068.png** · ~4:27 
 
 > Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor.
 
 A line of villagers leading goats and sheep and carrying sacks down into a rock-carved entrance, lamps in hand.
 
-**075 · geri dönüş: s006.png** · ~4:31
+**076 · geri dönüş: s006.png** · ~4:32
 
 > Akıncılar geldiğinde boş evler, sessiz bir köy buluyor.
 
-**076 · geri dönüş: s007.png** · ~4:34
+**077 · geri dönüş: s007.png** · ~4:35
 
 > İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor.
 
-**077 · s068.png** · ~4:38 
+**078 · s069.png** · ~4:39 
 
 > Bir çocuğun ağlaması, bir keçinin melemesi bile her şeyi bitirebilirdi.
 
 Inside a dark underground room lit by one oil lamp, a mother gently hushing a small child, a goat standing beside them, everyone silent and still.
 
-**078 · geri dönüş: s061.png** · ~4:42
+**079 · geri dönüş: s061.png** · ~4:44
 
 > Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı.
 
-**079 · s069.png** · ~4:46  · Etiket: **TİMUR · 14. YÜZYIL**
+**080 · s070.png** · ~4:48  · Etiket: **TİMUR · 14. YÜZYIL**
 
 > On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de
 
 A vast medieval army camp with tents and horsemen spreading across an Anatolian plain under a dark sky, seen from a hill.
 
-**080 · s070.png** · ~4:50 
+**081 · s071.png** · ~4:52 
 
 > bölge halkının yeraltına sığındığı anlatılır.
 
 Late medieval villagers hurrying into a hidden underground passage at night, lamps glowing.
 
-**081 · geri dönüş: s004.png** · ~4:53
+**082 · geri dönüş: s004.png** · ~4:55
 
 > Ama bu, akla zor sorular getiriyor.
 
-**082 · s071.png** · ~4:55 
+**083 · s072.png** · ~4:57 
 
 > Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı? Ne içti? Ne yedi?
 
 A small figure in a dim underground room, the flame of an oil lamp bending in a faint draft.
 
-**083 · s072.png** · ~5:00 
+**084 · s073.png** · ~5:02 
 
 > Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?
 
@@ -503,147 +509,147 @@ A soldier's silhouette with a torch at the top of carved stairs, peering down in
 
 ## Bölüm 4: Taşın içindeki şehir
 
-**084 · geri dönüş: s013.png** · ~5:03 · Animasyon: en üst kattan kat kat aşağı in
+**085 · geri dönüş: s013.png** · ~5:05 · Animasyon: en üst kattan kat kat aşağı in
 
 > Şimdi o basamaklardan inelim. Kat kat, aşağıya.
 
-**085 · s073.png** · ~5:06  · Etiket: **AHIR**
+**086 · s074.png** · ~5:08  · Etiket: **AHIR**
 
 > İlk durak: ahırlar. Hayvanlar muhtemelen üst katlarda kalıyordu;
 
 An underground stable carved in tuff with stone feeding troughs and tethering holes, a few goats and a donkey, lamp light.
 
-**086 · s074.png** · ~5:10 
+**087 · s075.png** · ~5:12 
 
 > onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.
 
 A donkey refusing to enter a very narrow, low tunnel while a small figure pulls its rope.
 
-**087 · s075.png** · ~5:14  · Etiket: **ŞARAP İŞLİĞİ**
+**088 · s076.png** · ~5:16  · Etiket: **ŞARAP İŞLİĞİ**
 
 > Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler.
 
 Underground wine press carved into rock: a stone basin where small figures tread grapes, juice flowing into a carved channel, lamp light.
 
-**088 · s076.png** · ~5:18  · Etiket: **TANDIR**
+**089 · s077.png** · ~5:20  · Etiket: **TANDIR**
 
 > Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var.
 
 An underground kitchen with a round clay tandoor oven set into the floor, flatbread baking, smoke rising into a shaft.
 
-**089 · s077.png** · ~5:24 
+**090 · s078.png** · ~5:26 
 
 > Yani burası sadece bir saklanma yeri değil. Burası, yaşamak için tasarlanmış.
 
 Busy underground daily life: small figures weaving, children playing, a woman carrying water, lamps in wall niches, warm atmosphere.
 
-**090 · s078.png** · ~5:29  · Etiket: **OKUL?**
+**091 · s079.png** · ~5:30  · Etiket: **OKUL?**
 
 > Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor.
 
 The same vaulted hall with small children sitting on carved benches listening to a teacher.
 
-**091 · s079.png** · ~5:34  · Etiket: **KİLİSE**
+**092 · s080.png** · ~5:36  · Etiket: **KİLİSE**
 
 > Ve en alt katlarda, kayaya oyulmuş bir kilise.
 
 A small cross-shaped church carved deep in rock, a simple carved altar, a few lamps, quiet sacred atmosphere.
 
-**092 · s080.png** · ~5:37 
+**093 · s081.png** · ~5:39 
 
 > Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu.
 
 A carved rock corridor with a row of small arched niches cut into the wall, each holding a small burning clay oil lamp, deep darkness beyond.
 
-**093 · s081.png** · ~5:42  · Etiket: **HAVALANDIRMA BACASI**
+**094 · s082.png** · ~5:44  · Etiket: **HAVALANDIRMA BACASI**
 
 > Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar.
 
 Cutaway of a tall vertical ventilation shaft cutting through every level of an underground city from the surface to the bottom, air flow shown as soft light streaks.
 
-**094 · s082.png** · ~5:47 
+**095 · s083.png** · ~5:48 
 
 > Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi.
 
 Looking up from the bottom of a deep narrow shaft to a small square of blue sky far above.
 
-**095 · s083.png** · ~5:50  · Etiket: **~55 M KUYU**
+**096 · s084.png** · ~5:52  · Etiket: **~55 M KUYU**
 
 > Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış.
 
 Cutaway of a deep stone well shaft with a rope and wooden bucket descending to dark water far below.
 
-**096 · geri dönüş: s008.png** · ~5:55 · Etiket: **DERİN + KUYU**
+**097 · geri dönüş: s008.png** · ~5:57 · Etiket: **DERİN + KUYU**
 
 > İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.
 
-**097 · s084.png** · ~5:58 
+**098 · s085.png** · ~6:00 
 
 > Ve şimdi, başta sana söz verdiğim sır. Şehrin kapıları.
 
 A giant round millstone-like stone door standing upright in a narrow rock-carved passage, fully visible in warm lamp light.
 
-**098 · s085.png** · ~6:01  · Etiket: **1 M+ · YÜZLERCE KİLO**
+**099 · s086.png** · ~6:03  · Etiket: **1 M+ · YÜZLERCE KİLO**
 
 > Değirmen taşına benzeyen, bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar.
 
 A traditional round millstone at an old watermill, close view.
 
-**099 · geri dönüş: s084.png** · ~6:07 · Etiket: **SÜRGÜ TAŞI**
+**100 · geri dönüş: s085.png** · ~6:09 · Etiket: **SÜRGÜ TAŞI**
 
 > Bunlara sürgü taşı deniyor.
 
-**100 · s086.png** · ~6:09 
+**101 · s087.png** · ~6:10 
 
 > Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.
 
 From inside a tunnel, two small figures rolling a massive round stone door across the passage with a wooden pole.
 
-**101 · geri dönüş: s013.png** · ~6:12 · Animasyon: her katta bir kapı işareti kapanır
+**102 · geri dönüş: s013.png** · ~6:14 · Animasyon: her katta bir kapı işareti kapanır
 
 > Ve her kat ayrı ayrı mühürlenebiliyordu.
 
-**102 · s087.png** · ~6:14 
+**103 · s088.png** · ~6:16 
 
 > Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.
 
 From outside, a soldier holding a torch faces a tunnel completely sealed by a round stone, only blank rock ahead.
 
-**103 · s088.png** · ~6:19 
+**104 · s089.png** · ~6:21 
 
 > Koridorlar da tesadüfen dar ve alçak olmayabilir.
 
 A very narrow, low carved corridor winding into darkness, barely the height of a crouching person.
 
-**104 · s089.png** · ~6:22 
+**105 · s090.png** · ~6:24 
 
 > İçeri girmeyi başaran bir düşman,
 
 A soldier with a torch squeezing through a low dark doorway into a rock tunnel, seen from inside.
 
-**105 · s090.png** · ~6:24 
+**106 · s091.png** · ~6:26 
 
 > karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.
 
 Soldiers crouching in single file through a low narrow tunnel holding torches, cramped.
 
-**106 · s091.png** · ~6:27 
+**107 · s092.png** · ~6:29 
 
 > Ve bir sonraki köşede onu kimin beklediğini bilemezdi.
 
 A dark tunnel corner with a hidden niche in the wall where a defender's shadow waits, torchlight approaching from the other side.
 
-**107 · s092.png** · ~6:31  · Etiket: **600+ GİRİŞ**
+**108 · s093.png** · ~6:33  · Etiket: **600+ GİRİŞ**
 
 > Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu.
 
 Cutaway of a town where many houses each have a hidden passage from the basement down into one shared underground network.
 
-**108 · geri dönüş: s011.png** · ~6:35
+**109 · geri dönüş: s011.png** · ~6:37
 
 > Bir kısmı, tıpkı bin dokuz yüz altmış üçteki o ev gibi, sıradan evlerin bodrumlarında.
 
-**109 · s093.png** · ~6:40 
+**110 · s094.png** · ~6:42 
 
 > Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?
 
@@ -651,152 +657,152 @@ An abandoned underground hall covered in dust and cobwebs, an old extinguished l
 
 ## Kapanış: Neden unutuldu?
 
-**110 · s094.png** · ~6:44 
+**111 · s095.png** · ~6:46 
 
 > İşte en şaşırtıcı kısım.
 
 A rock entrance at dusk with fresh footprints in the dust leading inside.
 
-**111 · s095.png** · ~6:46 
+**112 · s096.png** · ~6:47 
 
 > Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil.
 
 Ancient broken columns overgrown with grass on the left, and on the right a lived-in carved doorway with a wooden door and a lamp beside it.
 
-**112 · s096.png** · ~6:49  · Etiket: **2.700 YIL = 1 GÜN**
+**113 · s097.png** · ~6:51  · Etiket: **2.700 YIL = 1 GÜN**
 
 > Şöyle düşün: Bu şehrin belki iki bin yedi yüz yıllık hikâyesini tek bir güne sığdırsak,
 
 A large simple clock face with two hands drawn on plain warm cream paper, nothing else.
 
-**113 · geri dönüş: s096.png** · ~6:54 · Animasyon: gece yarısından önceki son saat dilimi turkuazla boyanır · Etiket: **SON KULLANIM: 23.00**
+**114 · geri dönüş: s097.png** · ~6:56 · Animasyon: gece yarısından önceki son saat dilimi turkuazla boyanır · Etiket: **SON KULLANIM: 23.00**
 
 > insanların onu son kez kullandığı an, gece yarısına bir saat kala gelir.
 
-**114 · geri dönüş: s027.png** · ~6:58
+**115 · geri dönüş: s027.png** · ~7:00
 
 > Bölgede yaşayan Kapadokyalı Rumlar ve Ermeniler,
 
-**115 · geri dönüş: s017.png** · ~7:02
+**116 · geri dönüş: s017.png** · ~7:03
 
 > yirminci yüzyılın başında bile tehlike anlarında bu yeraltı şehirlerine iniyordu.
 
-**116 · s097.png** · ~7:07  · Etiket: **1909**
+**117 · s098.png** · ~7:09  · Etiket: **1909**
 
 > Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca,
 
 A messenger on horseback arriving at a village at dusk, villagers gathering anxiously around him.
 
-**117 · s098.png** · ~7:12 
+**118 · s099.png** · ~7:13 
 
 > bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
 
 An early 1900s scholar writing in a notebook at a desk lit by an oil lamp, sketches of tunnels pinned on the wall.
 
-**118 · geri dönüş: s056.png** · ~7:17 · Animasyon: Kapadokya'dan Yunanistan'a ok çizilir · Etiket: **1923 · NÜFUS MÜBADELESİ**
+**119 · geri dönüş: s056.png** · ~7:18 · Animasyon: Kapadokya'dan Yunanistan'a ok çizilir · Etiket: **1923 · NÜFUS MÜBADELESİ**
 
 > Sonra bin dokuz yüz yirmi üç geldi. Türkiye ile Yunanistan arasındaki nüfus mübadelesiyle,
 
-**119 · s099.png** · ~7:22 
+**120 · s100.png** · ~7:24 
 
 > bölgenin Rum Ortodoks halkı Yunanistan'a gitti.
 
 Families with bundles and carts leaving a Cappadocian village along a dusty road, looking back, melancholic golden light.
 
-**120 · s100.png** · ~7:25 
+**121 · s101.png** · ~7:27 
 
 > Şehir terk edildi, girişleri evlerin bodrumlarında kaldı ve zamanla unutuldu.
 
 A basement storage room where a wall has been built over an old arched opening, sacks and tools in front of it.
 
-**121 · geri dönüş: s010.png** · ~7:30 · Etiket: **~40 YIL**
+**122 · geri dönüş: s010.png** · ~7:32 · Etiket: **~40 YIL**
 
 > Yaklaşık kırk yıl boyunca. Ta ki o duvar yıkılana kadar.
 
-**122 · geri dönüş: s014.png** · ~7:33 · Etiket: **KİM?**
+**123 · geri dönüş: s014.png** · ~7:35 · Etiket: **KİM?**
 
 > Şimdi en baştaki sorulara dönelim. Derinkuyu'yu kim kazdı?
 
-**123 · s101.png** · ~7:37 
+**124 · s102.png** · ~7:38 
 
 > Tek bir halk değil. Belki Frigler başladı.
 
 A row of small figures from different eras standing side by side in front of a rock wall: an ancient Phrygian, a Roman, a Byzantine villager and an early 1900s villager.
 
-**124 · geri dönüş: s048.png** · ~7:39 · Etiket: **NESİLLER BOYU**
+**125 · geri dönüş: s048.png** · ~7:41 · Etiket: **NESİLLER BOYU**
 
 > Romalılar, Bizanslılar ve Kapadokya köylüleri nesiller boyunca derinleştirdi.
 
-**125 · s102.png** · ~7:44 
+**126 · s103.png** · ~7:45 
 
 > Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.
 
 Many hands from different eras passing an oil lamp from one to the next in a chain, warm glow on a dark background.
 
-**126 · s103.png** · ~7:47  · Etiket: **NEDEN?**
+**127 · s104.png** · ~7:49  · Etiket: **NEDEN?**
 
 > Neden kazdılar? Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.
 
 A family huddled safely together in a lamp-lit underground room, calm and protected, the round stone door closed behind them.
 
-**127 · s104.png** · ~7:52 
+**128 · s105.png** · ~7:54 
 
 > Tehlike geçene kadar beklemek.
 
 An oil lamp burning low through a long night in an underground room, people asleep on carved benches.
 
-**128 · s105.png** · ~7:54 
+**129 · s106.png** · ~7:56 
 
 > Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.
 
 Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, soft sky.
 
-**129 · s106.png** · ~7:57 
+**130 · s107.png** · ~7:59 
 
 > Ama bazı sorular hâlâ cevapsız. İlk odayı kim, ne zaman oydu?
 
 A tunnel branching into several dark passages leading to unknown depths.
 
-**130 · geri dönüş: s013.png** · ~8:01 · Animasyon: üst katlar aydınlık, alt katlar kararır · Etiket: **8 KAT GEZİLEBİLİR**
+**131 · geri dönüş: s013.png** · ~8:03 · Animasyon: üst katlar aydınlık, alt katlar kararır · Etiket: **8 KAT GEZİLEBİLİR**
 
 > Şehrin bugün sadece sekiz katı gezilebiliyor.
 
-**131 · s107.png** · ~8:04 
+**132 · s108.png** · ~8:06 
 
 > Peki geri kalan katlarda ne var?
 
 The bottom of an underground city: unexplored dark levels with collapsed rubble and a passage leading deeper into blackness.
 
-**132 · s108.png** · ~8:06  · Etiket: **2014 · NEVŞEHİR**
+**133 · s109.png** · ~8:08  · Etiket: **2014 · NEVŞEHİR**
 
 > Ve belki en ilginci: İki bin on dört yılında Nevşehir'de,
 
 A modern construction site with excavators and new apartment blocks below a hilltop castle, soft sky.
 
-**133 · s109.png** · ~8:09 
+**134 · s110.png** · ~8:11 
 
 > bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.
 
 An excavator bucket breaking through soil and revealing carved tunnels underneath, workers looking in amazement.
 
-**134 · s110.png** · ~8:13 
+**135 · s111.png** · ~8:15 
 
 > İlk taramalara göre, Derinkuyu'dan bile büyük olabilir.
 
 Researchers with ground-scanning equipment on a hillside, a glowing scan of a huge hidden tunnel network beneath them.
 
-**135 · s111.png** · ~8:17 
+**136 · s112.png** · ~8:19 
 
 > Yani belki şu anda, Kapadokya'da birinin evinin altında,
 
 A quiet modern Cappadocian house at night with warm lit windows, fairy chimneys and a starry deep-blue sky behind.
 
-**136 · s112.png** · ~8:21 
+**137 · s113.png** · ~8:22 
 
 > hâlâ kimsenin görmediği bir şehir bekliyor.
 
 A peaceful modern Cappadocian village at night with lit windows, and in a cutaway below it a vast dark untouched underground city waiting.
 
-**137 · geri dönüş: s011.png** · ~8:23 · Animasyon: yavaşça kararır
+**138 · geri dönüş: s011.png** · ~8:25 · Animasyon: yavaşça kararır
 
 > Tek bir duvarın arkasında.

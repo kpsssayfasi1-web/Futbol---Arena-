@@ -724,9 +724,9 @@
   "sec": "b3",
   "kind": "G",
   "img": "s066",
-  "frag": "Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.",
+  "frag": "Sen olsan hangisini seçerdin?",
   "move": "",
-  "label": "KAÇ · SAVAŞ · KAYBOL",
+  "label": "",
   "big": false
  },
  {
@@ -734,13 +734,23 @@
   "sec": "b3",
   "kind": "G",
   "img": "s067",
+  "frag": "Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.",
+  "move": "",
+  "label": "KAÇ · SAVAŞ · KAYBOL",
+  "big": false
+ },
+ {
+  "no": 75,
+  "sec": "b3",
+  "kind": "G",
+  "img": "s068",
   "frag": "Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 75,
+  "no": 76,
   "sec": "b3",
   "kind": "K",
   "img": "s006",
@@ -750,7 +760,7 @@
   "big": null
  },
  {
-  "no": 76,
+  "no": 77,
   "sec": "b3",
   "kind": "K",
   "img": "s007",
@@ -760,17 +770,17 @@
   "big": null
  },
  {
-  "no": 77,
+  "no": 78,
   "sec": "b3",
   "kind": "G",
-  "img": "s068",
+  "img": "s069",
   "frag": "Bir çocuğun ağlaması, bir keçinin melemesi bile her şeyi bitirebilirdi.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 78,
+  "no": 79,
   "sec": "b3",
   "kind": "K",
   "img": "s061",
@@ -780,27 +790,27 @@
   "big": null
  },
  {
-  "no": 79,
+  "no": 80,
   "sec": "b3",
   "kind": "G",
-  "img": "s069",
+  "img": "s070",
   "frag": "On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de",
   "move": "",
   "label": "TİMUR · 14. YÜZYIL",
   "big": false
  },
  {
-  "no": 80,
+  "no": 81,
   "sec": "b3",
   "kind": "G",
-  "img": "s070",
+  "img": "s071",
   "frag": "bölge halkının yeraltına sığındığı anlatılır.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 81,
+  "no": 82,
   "sec": "b3",
   "kind": "K",
   "img": "s004",
@@ -810,27 +820,27 @@
   "big": null
  },
  {
-  "no": 82,
+  "no": 83,
   "sec": "b3",
   "kind": "G",
-  "img": "s071",
+  "img": "s072",
   "frag": "Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı? Ne içti? Ne yedi?",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 83,
+  "no": 84,
   "sec": "b3",
   "kind": "G",
-  "img": "s072",
+  "img": "s073",
   "frag": "Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 84,
+  "no": 85,
   "sec": "b4",
   "kind": "K",
   "img": "s013",
@@ -840,23 +850,13 @@
   "big": null
  },
  {
-  "no": 85,
-  "sec": "b4",
-  "kind": "G",
-  "img": "s073",
-  "frag": "İlk durak: ahırlar. Hayvanlar muhtemelen üst katlarda kalıyordu;",
-  "move": "",
-  "label": "AHIR",
-  "big": false
- },
- {
   "no": 86,
   "sec": "b4",
   "kind": "G",
   "img": "s074",
-  "frag": "onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.",
+  "frag": "İlk durak: ahırlar. Hayvanlar muhtemelen üst katlarda kalıyordu;",
   "move": "",
-  "label": "",
+  "label": "AHIR",
   "big": false
  },
  {
@@ -864,9 +864,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s075",
-  "frag": "Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler.",
+  "frag": "onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.",
   "move": "",
-  "label": "ŞARAP İŞLİĞİ",
+  "label": "",
   "big": false
  },
  {
@@ -874,9 +874,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s076",
-  "frag": "Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var.",
+  "frag": "Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler.",
   "move": "",
-  "label": "TANDIR",
+  "label": "ŞARAP İŞLİĞİ",
   "big": false
  },
  {
@@ -884,9 +884,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s077",
-  "frag": "Yani burası sadece bir saklanma yeri değil. Burası, yaşamak için tasarlanmış.",
+  "frag": "Mutfaklarda, bugün Kapadokya köylerinde hâlâ kullanılan tandırların benzeri ocaklar var.",
   "move": "",
-  "label": "",
+  "label": "TANDIR",
   "big": false
  },
  {
@@ -894,9 +894,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s078",
-  "frag": "Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor.",
+  "frag": "Yani burası sadece bir saklanma yeri değil. Burası, yaşamak için tasarlanmış.",
   "move": "",
-  "label": "OKUL?",
+  "label": "",
   "big": false
  },
  {
@@ -904,9 +904,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s079",
-  "frag": "Ve en alt katlarda, kayaya oyulmuş bir kilise.",
+  "frag": "Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor.",
   "move": "",
-  "label": "KİLİSE",
+  "label": "OKUL?",
   "big": false
  },
  {
@@ -914,9 +914,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s080",
-  "frag": "Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu.",
+  "frag": "Ve en alt katlarda, kayaya oyulmuş bir kilise.",
   "move": "",
-  "label": "",
+  "label": "KİLİSE",
   "big": false
  },
  {
@@ -924,9 +924,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s081",
-  "frag": "Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar.",
+  "frag": "Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu.",
   "move": "",
-  "label": "HAVALANDIRMA BACASI",
+  "label": "",
   "big": false
  },
  {
@@ -934,9 +934,9 @@
   "sec": "b4",
   "kind": "G",
   "img": "s082",
-  "frag": "Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi.",
+  "frag": "Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar.",
   "move": "",
-  "label": "",
+  "label": "HAVALANDIRMA BACASI",
   "big": false
  },
  {
@@ -944,13 +944,23 @@
   "sec": "b4",
   "kind": "G",
   "img": "s083",
+  "frag": "Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi.",
+  "move": "",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 96,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s084",
   "frag": "Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış.",
   "move": "",
   "label": "~55 M KUYU",
   "big": false
  },
  {
-  "no": 96,
+  "no": 97,
   "sec": "b4",
   "kind": "K",
   "img": "s008",
@@ -960,47 +970,47 @@
   "big": null
  },
  {
-  "no": 97,
+  "no": 98,
   "sec": "b4",
   "kind": "G",
-  "img": "s084",
+  "img": "s085",
   "frag": "Ve şimdi, başta sana söz verdiğim sır. Şehrin kapıları.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 98,
+  "no": 99,
   "sec": "b4",
   "kind": "G",
-  "img": "s085",
+  "img": "s086",
   "frag": "Değirmen taşına benzeyen, bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar.",
   "move": "",
   "label": "1 M+ · YÜZLERCE KİLO",
   "big": false
  },
  {
-  "no": 99,
+  "no": 100,
   "sec": "b4",
   "kind": "K",
-  "img": "s084",
+  "img": "s085",
   "frag": "Bunlara sürgü taşı deniyor.",
   "move": "",
   "label": "SÜRGÜ TAŞI",
   "big": null
  },
  {
-  "no": 100,
+  "no": 101,
   "sec": "b4",
   "kind": "G",
-  "img": "s086",
+  "img": "s087",
   "frag": "Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 101,
+  "no": 102,
   "sec": "b4",
   "kind": "K",
   "img": "s013",
@@ -1010,21 +1020,11 @@
   "big": null
  },
  {
-  "no": 102,
-  "sec": "b4",
-  "kind": "G",
-  "img": "s087",
-  "frag": "Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.",
-  "move": "",
-  "label": "",
-  "big": false
- },
- {
   "no": 103,
   "sec": "b4",
   "kind": "G",
   "img": "s088",
-  "frag": "Koridorlar da tesadüfen dar ve alçak olmayabilir.",
+  "frag": "Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.",
   "move": "",
   "label": "",
   "big": false
@@ -1034,7 +1034,7 @@
   "sec": "b4",
   "kind": "G",
   "img": "s089",
-  "frag": "İçeri girmeyi başaran bir düşman,",
+  "frag": "Koridorlar da tesadüfen dar ve alçak olmayabilir.",
   "move": "",
   "label": "",
   "big": false
@@ -1044,7 +1044,7 @@
   "sec": "b4",
   "kind": "G",
   "img": "s090",
-  "frag": "karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.",
+  "frag": "İçeri girmeyi başaran bir düşman,",
   "move": "",
   "label": "",
   "big": false
@@ -1054,7 +1054,7 @@
   "sec": "b4",
   "kind": "G",
   "img": "s091",
-  "frag": "Ve bir sonraki köşede onu kimin beklediğini bilemezdi.",
+  "frag": "karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.",
   "move": "",
   "label": "",
   "big": false
@@ -1064,13 +1064,23 @@
   "sec": "b4",
   "kind": "G",
   "img": "s092",
+  "frag": "Ve bir sonraki köşede onu kimin beklediğini bilemezdi.",
+  "move": "",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 108,
+  "sec": "b4",
+  "kind": "G",
+  "img": "s093",
   "frag": "Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu.",
   "move": "",
   "label": "600+ GİRİŞ",
   "big": false
  },
  {
-  "no": 108,
+  "no": 109,
   "sec": "b4",
   "kind": "K",
   "img": "s011",
@@ -1080,21 +1090,11 @@
   "big": null
  },
  {
-  "no": 109,
+  "no": 110,
   "sec": "b4",
   "kind": "G",
-  "img": "s093",
-  "frag": "Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?",
-  "move": "",
-  "label": "",
-  "big": false
- },
- {
-  "no": 110,
-  "sec": "son",
-  "kind": "G",
   "img": "s094",
-  "frag": "İşte en şaşırtıcı kısım.",
+  "frag": "Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?",
   "move": "",
   "label": "",
   "big": false
@@ -1104,7 +1104,7 @@
   "sec": "son",
   "kind": "G",
   "img": "s095",
-  "frag": "Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil.",
+  "frag": "İşte en şaşırtıcı kısım.",
   "move": "",
   "label": "",
   "big": false
@@ -1114,23 +1114,33 @@
   "sec": "son",
   "kind": "G",
   "img": "s096",
+  "frag": "Derinkuyu, binlerce yıl önce terk edilmiş bir kalıntı değil.",
+  "move": "",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 113,
+  "sec": "son",
+  "kind": "G",
+  "img": "s097",
   "frag": "Şöyle düşün: Bu şehrin belki iki bin yedi yüz yıllık hikâyesini tek bir güne sığdırsak,",
   "move": "",
   "label": "2.700 YIL = 1 GÜN",
   "big": false
  },
  {
-  "no": 113,
+  "no": 114,
   "sec": "son",
   "kind": "K",
-  "img": "s096",
+  "img": "s097",
   "frag": "insanların onu son kez kullandığı an, gece yarısına bir saat kala gelir.",
   "move": "gece yarısından önceki son saat dilimi turkuazla boyanır",
   "label": "SON KULLANIM: 23.00",
   "big": null
  },
  {
-  "no": 114,
+  "no": 115,
   "sec": "son",
   "kind": "K",
   "img": "s027",
@@ -1140,7 +1150,7 @@
   "big": null
  },
  {
-  "no": 115,
+  "no": 116,
   "sec": "son",
   "kind": "K",
   "img": "s017",
@@ -1150,27 +1160,27 @@
   "big": null
  },
  {
-  "no": 116,
+  "no": 117,
   "sec": "son",
   "kind": "G",
-  "img": "s097",
+  "img": "s098",
   "frag": "Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca,",
   "move": "",
   "label": "1909",
   "big": false
  },
  {
-  "no": 117,
+  "no": 118,
   "sec": "son",
   "kind": "G",
-  "img": "s098",
+  "img": "s099",
   "frag": "bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 118,
+  "no": 119,
   "sec": "son",
   "kind": "K",
   "img": "s056",
@@ -1180,27 +1190,27 @@
   "big": null
  },
  {
-  "no": 119,
+  "no": 120,
   "sec": "son",
   "kind": "G",
-  "img": "s099",
+  "img": "s100",
   "frag": "bölgenin Rum Ortodoks halkı Yunanistan'a gitti.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 120,
+  "no": 121,
   "sec": "son",
   "kind": "G",
-  "img": "s100",
+  "img": "s101",
   "frag": "Şehir terk edildi, girişleri evlerin bodrumlarında kaldı ve zamanla unutuldu.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 121,
+  "no": 122,
   "sec": "son",
   "kind": "K",
   "img": "s010",
@@ -1210,7 +1220,7 @@
   "big": null
  },
  {
-  "no": 122,
+  "no": 123,
   "sec": "son",
   "kind": "K",
   "img": "s014",
@@ -1220,17 +1230,17 @@
   "big": null
  },
  {
-  "no": 123,
+  "no": 124,
   "sec": "son",
   "kind": "G",
-  "img": "s101",
+  "img": "s102",
   "frag": "Tek bir halk değil. Belki Frigler başladı.",
   "move": "",
   "label": "",
   "big": false
  },
  {
-  "no": 124,
+  "no": 125,
   "sec": "son",
   "kind": "K",
   "img": "s048",
@@ -1240,23 +1250,13 @@
   "big": null
  },
  {
-  "no": 125,
-  "sec": "son",
-  "kind": "G",
-  "img": "s102",
-  "frag": "Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.",
-  "move": "",
-  "label": "",
-  "big": false
- },
- {
   "no": 126,
   "sec": "son",
   "kind": "G",
   "img": "s103",
-  "frag": "Neden kazdılar? Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.",
+  "frag": "Bu şehir, yüzyıllar boyunca elden ele geçen bir ortak eser.",
   "move": "",
-  "label": "NEDEN?",
+  "label": "",
   "big": false
  },
  {
@@ -1264,9 +1264,9 @@
   "sec": "son",
   "kind": "G",
   "img": "s104",
-  "frag": "Tehlike geçene kadar beklemek.",
+  "frag": "Neden kazdılar? Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.",
   "move": "",
-  "label": "",
+  "label": "NEDEN?",
   "big": false
  },
  {
@@ -1274,7 +1274,7 @@
   "sec": "son",
   "kind": "G",
   "img": "s105",
-  "frag": "Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.",
+  "frag": "Tehlike geçene kadar beklemek.",
   "move": "",
   "label": "",
   "big": false
@@ -1284,13 +1284,23 @@
   "sec": "son",
   "kind": "G",
   "img": "s106",
-  "frag": "Ama bazı sorular hâlâ cevapsız. İlk odayı kim, ne zaman oydu?",
+  "frag": "Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.",
   "move": "",
   "label": "",
   "big": false
  },
  {
   "no": 130,
+  "sec": "son",
+  "kind": "G",
+  "img": "s107",
+  "frag": "Ama bazı sorular hâlâ cevapsız. İlk odayı kim, ne zaman oydu?",
+  "move": "",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 131,
   "sec": "son",
   "kind": "K",
   "img": "s013",
@@ -1300,23 +1310,13 @@
   "big": null
  },
  {
-  "no": 131,
-  "sec": "son",
-  "kind": "G",
-  "img": "s107",
-  "frag": "Peki geri kalan katlarda ne var?",
-  "move": "",
-  "label": "",
-  "big": false
- },
- {
   "no": 132,
   "sec": "son",
   "kind": "G",
   "img": "s108",
-  "frag": "Ve belki en ilginci: İki bin on dört yılında Nevşehir'de,",
+  "frag": "Peki geri kalan katlarda ne var?",
   "move": "",
-  "label": "2014 · NEVŞEHİR",
+  "label": "",
   "big": false
  },
  {
@@ -1324,9 +1324,9 @@
   "sec": "son",
   "kind": "G",
   "img": "s109",
-  "frag": "bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.",
+  "frag": "Ve belki en ilginci: İki bin on dört yılında Nevşehir'de,",
   "move": "",
-  "label": "",
+  "label": "2014 · NEVŞEHİR",
   "big": false
  },
  {
@@ -1334,7 +1334,7 @@
   "sec": "son",
   "kind": "G",
   "img": "s110",
-  "frag": "İlk taramalara göre, Derinkuyu'dan bile büyük olabilir.",
+  "frag": "bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.",
   "move": "",
   "label": "",
   "big": false
@@ -1344,7 +1344,7 @@
   "sec": "son",
   "kind": "G",
   "img": "s111",
-  "frag": "Yani belki şu anda, Kapadokya'da birinin evinin altında,",
+  "frag": "İlk taramalara göre, Derinkuyu'dan bile büyük olabilir.",
   "move": "",
   "label": "",
   "big": false
@@ -1354,13 +1354,23 @@
   "sec": "son",
   "kind": "G",
   "img": "s112",
-  "frag": "hâlâ kimsenin görmediği bir şehir bekliyor.",
+  "frag": "Yani belki şu anda, Kapadokya'da birinin evinin altında,",
   "move": "",
   "label": "",
   "big": false
  },
  {
   "no": 137,
+  "sec": "son",
+  "kind": "G",
+  "img": "s113",
+  "frag": "hâlâ kimsenin görmediği bir şehir bekliyor.",
+  "move": "",
+  "label": "",
+  "big": false
+ },
+ {
+  "no": 138,
   "sec": "son",
   "kind": "K",
   "img": "s011",
