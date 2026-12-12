@@ -1,12 +1,23 @@
 # Montaj araçları
 
-Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla videoyu kurar.
+Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla videoyu kurar. Video üretiminde dış servis (ElevenLabs vb.) kullanılmaz; hareketlerin hepsi kodla üretilir.
 
-1. `transcribe.py <ses> <çıktı.json> small`: seslendirmeyi kelime kelime zamanlar (faster-whisper; `HF_HUB_DISABLE_XET=1` gerekir).
+## Ses ve zamanlama
+1. `transcribe.py <ses> <çıktı.json> medium`: seslendirmeyi kelime kelime zamanlar (faster-whisper; `HF_HUB_DISABLE_XET=1` gerekir). `medium` modeli cümle başlarında `small`'dan belirgin şekilde daha isabetli.
 2. `align.py <sahneler.json> <kelimeler.json> <hizalı.json>`: metnin kelimelerini zamanlarla eşler.
-3. `build.py`: ses düzeltmesi, sahne zamanları (kesme cümle başında), uzun çekimlerin bölünmesi, altyazı parçaları, efekt yerleri, müzik ve −14 LUFS miks. `plan.json` yazar.
-4. `still.py <saniye> ...`: tek kare önizleme.
-5. `render.py plan.json <çıktı.mp4>`: 1920×1080 30 fps video.
-6. `muzik.py`, `sfx.py`: telifsiz, kodla üretilmiş ortam müziği ve ses efektleri.
+3. `onset.py <hizalı.json> <hizalı_o.json>`: duraklamadan sonra gelen kelimelerin başlangıcını sesin gerçek enerji başlangıcına oturtur (yazı ve kartlar sesten önce çıkmasın diye).
+4. `build.py`: ses düzeltmesi, sahne zamanları, uzun çekimlerin bölünmesi, bilgi kartlarının anahtar kelimeye göre zamanlanması (LABELS), altyazı, efektler, müzik ve −14 LUFS miks. `plan.json` yazar.
 
-Yollar ve sahneye özel animasyonlar (harita yolları, kesit katları) şimdilik Derinkuyu'ya göre yazılı; yeni videoda `build.py` içindeki ANIM listesi ve `render.py` içindeki koordinatlar güncellenir.
+## Görüntü
+- `canli.py`: görselleri canlandıran motor. SlimSAM ile kişi/nesne maskeleri, arka plan doldurma, katman hareketleri (nefes, yürüme, sallanma, çekiç vuruşu, sarkaç, yuvarlanma, bayrak dalgası…), alev titremesi ve ışık, toz, kar, kül, duman, kıvılcım, su, kuş, yıldız, şimşek gibi efektler. Her şey zamanın saf fonksiyonu; paralel render güvenli.
+- `hareket.py`: her görselin hareket tarifi (koordinatlar 1920×1080 görsel uzayında).
+- `sam.py`: SlimSAM ONNX nokta-istemli maske (modeller `scratchpad/models/sam/onnx/`).
+- `tablet.py`: taş tablet bilgi kartı (lacivert çerçeve, terrakota yüzey, güçlü gölge); çok parçalı kartlar parça parça belirir.
+- `render.py plan.json <çıktı.mp4> [baş] [son] [noaudio]`: kare üretimi; kamera, harita okları/iğneleri, taş kapı simgeleri, bölüm kartı, altyazı.
+- `par.py plan.json <çıktı.mp4> 4 [baş] [son]`: 4 parça paralel render, birleştirme ve sesi tek seferde ekleme.
+
+## Kontrol
+- `gridsheet.py`, `maskcheck.py`, `sheetall.py`, `testclip.py`, `still.py`: koordinat ızgarası, maske kontrolü, sahne karelerinin toplu önizlemesi, kısa deneme klibi.
+- `muzik.py`, `sfx.py`: telifsiz, kodla üretilmiş ortam müziği ve ses efektleri.
+
+Sahneye özel animasyonlar (harita yolları, kesit katları, hareket tarifleri) Derinkuyu'ya göre yazılı; yeni videoda `build.py` içindeki ANIM/LABELS, `render.py` içindeki koordinatlar ve `hareket.py` güncellenir.
