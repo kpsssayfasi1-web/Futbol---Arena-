@@ -73,12 +73,13 @@ class Shot:
 
     def lens(self, img, q, focus, t):
         c = self.cam
-        # depth of field: blend 3 blur levels by circle of confusion
-        coc = np.clip(np.abs(q - focus) * c.get('dof', 14.0), 0, 2.0)[:, :, None]
-        hs = cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
-        b1 = cv2.resize(cv2.GaussianBlur(hs, (0, 0), 1.1), (W, H)); b2 = cv2.resize(cv2.GaussianBlur(hs, (0, 0), 2.8), (W, H))
-        w1 = np.clip(coc, 0, 1); w2 = np.clip(coc - 1, 0, 1)
-        img = img * (1 - w1) + b1 * (w1 - w2) + b2 * w2
+        # depth of field (off when dof == 0: v3 keeps the whole miniature sharp)
+        if c.get('dof', 0) > 0:
+            coc = np.clip(np.abs(q - focus) * c['dof'], 0, 2.0)[:, :, None]
+            hs = cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+            b1 = cv2.resize(cv2.GaussianBlur(hs, (0, 0), 1.1), (W, H)); b2 = cv2.resize(cv2.GaussianBlur(hs, (0, 0), 2.8), (W, H))
+            w1 = np.clip(coc, 0, 1); w2 = np.clip(coc - 1, 0, 1)
+            img = img * (1 - w1) + b1 * (w1 - w2) + b2 * w2
         # bloom from bright warm highlights (lamps)
         hi = np.clip(img - 205, 0, 255)
         bl = cv2.GaussianBlur(cv2.resize(hi, (W // 4, H // 4)), (0, 0), 9)

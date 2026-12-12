@@ -38,9 +38,9 @@ def shot_for(sc):
     elif v == 3: cam = dict(tz=(0.0, 0.06), tx=(20, -20), ty=(18, -12), focus=(near, mid))
     elif v == 4: cam = dict(tz=(0.07, 0.0), tx=(-24, 24), ty=(0, 0), focus=(mid, near))
     else: cam = dict(tz=(0.0, 0.05), tx=(0, 0), ty=(-22, 16), focus=(near, near))
-    cam.update(split=split, pivot=mid, dof=5.0, bloom=0.55, grain=2.4, handheld=1.3, zoom=1.035)
+    cam.update(split=split, pivot=mid, dof=0.0, bloom=0.3, grain=2.4, handheld=1.3, zoom=1.035)
     if sc.get('anim') in CAM_ANIMS - {'punch'}: cam.update(tz=(0.0, 0.03), tx=(0, 0), ty=(0, 0))   # the pan/zoom move leads, depth adds life
-    if sc.get('anim') in ICON_ANIMS: cam.update(dof=2.5, focus=(mid, mid))              # map graphics stay readable
+    if sc.get('anim') in ICON_ANIMS: cam.update(focus=(mid, mid))              # map graphics stay readable
     sh = parallax.Shot(name, {}, cam); _shots[key] = sh   # no flames / dust / snow: only the miniature camera
     return sh
 
