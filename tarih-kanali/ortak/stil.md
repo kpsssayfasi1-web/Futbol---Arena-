@@ -2,7 +2,7 @@
 
 Stil her videoda aynı kalır. Renk paleti videoya göre değişir. Kanalın kendi karakteri yok.
 
-Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki düşük poligonlu (low-poly) 3D diorama tarzı ("Stili çok sevdim"). Kayıttaki marka, araçlar ve yazılar kullanılmaz; sadece görsel dil alınır. Figürlere yüz (nokta göz, kaş, ağız) eklendi ki duygu görünsün. Önceki el çizimi stil `gen_2d` yedeğinde.
+Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki low-poly 3D diorama ile 11 Aralık'ta kilitlenen el çizimi çizgi film stilinin karışımı (kullanıcı: "bu son iki stilin miksi"). Dünya ve kamera 3D'den, mürekkep çizgi, düz boyama ve kâğıt dokusu el çiziminden. Kayıttaki marka, araçlar ve yazılar kullanılmaz. Figürlerin yüzü var (nokta göz, kaş, ağız) ki duygu görünsün.
 
 ## Bir sahne yazısının yapısı
 
@@ -11,7 +11,7 @@ Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki düş�
 ### Stil (sabit)
 
 ```
-Low-poly 3D isometric diorama illustration, like a cozy stylized mobile game: objects built from simple faceted geometric shapes, outdoor ground made of chunky hexagonal tiles with visible earth-colored side walls, smooth matte shading with soft ambient occlusion and soft shadows, gentle atmospheric fog fading the background, soft pastel colors, clean uncluttered composition with only the essential objects, slightly elevated three-quarter camera with a soft tilt-shift depth of field, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are small stylized low-poly figures with rounded blocky bodies, natural skin-tone round heads, simple painted dot eyes, simple expressive eyebrows and a small mouth, simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
+Hand-drawn low-poly diorama illustration: a small 3D isometric world of chunky hexagonal tiles with visible earth-colored side walls and simple faceted geometric objects, drawn like a hand-inked editorial webcomic with bold black ink outlines of slightly varying line weight, flat cel shading with minimal soft shadows, muted soft pastel earthy colors, faint paper grain, gentle atmospheric fog fading the background and a soft vignette. Clean uncluttered composition with only the essential objects and calm empty space, slightly elevated three-quarter camera, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are simple cartoon figures with ink outlines, slightly blocky faceted bodies, natural skin-tone round heads, simple dot eyes, simple expressive eyebrows, a small mouth and simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
 ```
 
 ### Son ek (sabit)
@@ -41,7 +41,7 @@ Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep
 - Görsellerde yazı, harf, rakam yok. Etiketleri Claude montajda ekler.
 - Kanal karakteri yok; insanlar sadece küçük, sade figürler.
 - Gökyüzü sade ve soluk; yeraltı sahnelerinde gökyüzü yok, ışık kandilden gelir.
-- İnsanlar küçük low-poly figürler: yuvarlak blok gövde, ten rengi yuvarlak kafa, boyalı nokta göz, kaş ve küçük ağız; duygu yüzden ve duruştan okunur.
+- İnsanlar mürekkep çizgili sade çizgi film figürleri: hafif köşeli gövde, ten rengi yuvarlak kafa, nokta göz, kaş ve küçük ağız; duygu yüzden ve duruştan okunur.
 - Haritalar yukarıdan görülen low-poly kabartma haritadır: altıgen karolardan dağlar, ovalar, deniz.
 - Yeraltı ve iç mekânlar pasta dilimi gibi kesit blok olarak gösterilir.
 - Derinlik için katmanlı kompozisyon: ön plan, orta plan, arka plan.
