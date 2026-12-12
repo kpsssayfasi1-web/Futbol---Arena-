@@ -6,11 +6,11 @@ Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son gün
 
 Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı gerekir ve kararı bu kitabın sonundaki değişiklik kaydına yazarız. Çoğu, referans videonun 11 Aralık 2026'daki ayrıntılı incelemesinden çıktı (bkz. Referans analizi).
 
-- Görsel stil kilitli: referans videoya çok yakın el çizimi çizgi film (kalın siyah mürekkep çizgi, soluk toprak tonları, çok az yumuşak gölge, hafif kâğıt dokusu; mekânlar ve açık hava sahneleri çok sade, insan figürleri bu tarzda). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
+- Görsel stil kilitli (12 Aralık 2026): düşük poligonlu (low-poly) 3D minyatür dünya; altıgen karolu zemin, köşeli geometrik nesneler, pastel renkler, yumuşak sis, hafif yukarıdan çapraz kamera; yeraltı pasta dilimi gibi kesit. Figürlerin yüzü var (nokta göz, kaş, küçük ağız). Aşağıdaki sabit stil cümlesiyle; her videoda aynı.
 - Renk paleti videoya göre değişir; stil değişmez.
-- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok. İzleyiciyi hikâyeye anlatıcının "sen" diye hitabı bağlar.
-- Görsellerin içinde yazı yok. Etiketleri Claude montajda el yazısı görünümüyle ekler. Altyazı her zeminde okunur (koyu yarı saydam şerit).
-- Anlatım videonun ilk saniyesinde başlar. Jenerik, logo, sayaç yok; ilk karede yıl el yazısıyla görünür.
+- Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde küçük low-poly figürler olarak görünür; tekrar eden bir kahraman yok. İzleyiciyi hikâyeye anlatıcının "sen" diye hitabı bağlar.
+- Görsellerin içinde yazı yok. Etiketleri Claude montajda kalın, yuvarlak hatlı bir yazıyla ekler. Altyazı her zeminde okunur (koyu yarı saydam şerit).
+- Anlatım videonun ilk saniyesinde başlar. Jenerik, logo, sayaç yok; ilk karede yıl kalın yazıyla görünür.
 - Video en az 8:30, hedef 9:00 ve üstü; konu derinse 10, 15, hatta 20+ dakika. Referansın temposu (sahne başına 3,7 sn) alt sınırdır: ortalama hiçbir videoda bunu aşmaz, gerektiğinde daha sık görsel kullanılır (hedef 3,3–3,5 sn).
 - Ses: anlatım önde; altında çok kısık tek bir sakin ortam müziği ve videoda 6–10 anlamlı ses efekti. Son seviye −14 LUFS.
 - Sözlü "abone ol / beğen / yorum yaz" çağrısı yok. Video güçlü bir son cümleyle biter; ardından 12 saniyelik bitiş ekranı.
@@ -25,12 +25,12 @@ Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (yaklaşık 780 bin izlenme
 | Süre | 8:20 | En az 8:30, hedef 9:00+; konu derinliğine göre 10–20+ dk |
 | Anlatım | `1.108 kelime, 132 cümle, cümle başına 8,4 kelime` | `En az ~1.300 kelime (9 dk); her ek dakika ~140 kelime; kısa cümleler` |
 | Konuşma hızı | Dakikada 134 kelime, saniyede 5,8 hece | Aynı; süre hesabı bu hızla yapılır |
-| Sahne | 136 sahne; neredeyse her cümle bir sahne | Aynı ölçü: Derinkuyu 137 sahne |
+| Sahne | 136 sahne; neredeyse her cümle bir sahne | Daha sık: Derinkuyu 167 sahne |
 | Sahne süresi | Ortalama 3,7 sn; en kısa 1,6, en uzun 6,1 | Ortalama en fazla 3,7 sn (alt sınır), hedef 3,3–3,5 sn; en fazla 6 sn |
 | Kesme | Hepsi düz kesme; kesme yeni cümlenin başında | Aynı |
 | Kamera | Görseller durağan; yakınlaşma ya da kayma yok | Durağan; en fazla %2–3 çok yavaş yaklaşma |
 | Görsel tekrarı | Her sahne yeni görsel; birkaç bilinçli geri dönüş | Aynı |
-| Görseldeki yazı | Sahnelerin yaklaşık yarısında el yazısı etiket | Etiketleri Claude el yazısı görünümüyle ekler |
+| Görseldeki yazı | Sahnelerin yaklaşık yarısında el yazısı etiket | Etiketleri Claude montajda ekler (kalın, yuvarlak hatlı yazı) |
 | Ses | Sadece anlatım; müzik ve efekt yok; ses seviyesi düşük (−23,7 LUFS) | Anlatım + çok kısık ortam müziği + 6–10 ses efekti; −14 LUFS |
 | Açılış | İlk saniyede anlatım; ilk karede yıl yazılı taş | İlk saniyede anlatım; ilk karede yıl |
 | Kapanış | `Özet + son cümle ("O dal da biziz."); abone ol/beğen çağrısı yok` | Aynı yapı |
@@ -44,6 +44,7 @@ Referans 780 bin izlendi ama eksikleri var. 12 Aralık 2026'da ölçülen eksikl
 
 | Referansın eksiği | Bizim yaptığımız |
 |---|---|
+| Çizim stili türde yaygın el çizimi | Türde nadir düşük poligonlu 3D minyatür dünya; ilk bakışta tanınır, yeraltı kesitleri çok net |
 | Altyazı 136 sahnenin 51'inde açık zemin üstünde beyaz yazı: okunmuyor | Altyazının arkasında koyu yarı saydam şerit; görsellerin alt kenarı sade çizilir |
 | Ses kısık (−23,7 LUFS) ve kuru: 8 dakika boyunca tek ses | −14 LUFS; çok kısık ortam müziği; kazma, taş kapı, rüzgâr gibi 6–10 anlamlı ses efekti |
 | 136 sahnenin tamamı kıpırtısız | Durağan temel korunur; etiketler, oklar ve harita yolları çizilerek belirir; kesitte kat kat inilir |
@@ -55,12 +56,12 @@ Referans 780 bin izlendi ama eksikleri var. 12 Aralık 2026'da ölçülen eksikl
 
 ## 4. Görsel stil
 
-Kaynak: kullanıcının referans videosu (Meraklı Çubuk, «Diğer İnsan Türlerine Ne Oldu?»). Çizim dili ona çok yakın tutulur; o kanalın imzası olan beyaz yuvarlak kafalı çöp adamlar ve kaşif kız kullanılmaz. 11 Aralık 2026'da kilitlendi.
+Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydı ("Stili çok sevdim"). Kayıttaki düşük poligonlu 3D diorama dili alınır; kayıttaki marka, araçlar ve yazılar kullanılmaz. İki zayıf noktası düzeltildi: yüzsüz figürler duygu gösteremiyordu (artık nokta göz, kaş, ağız var) ve 3D görünümü 136 görselde tutturmak zor (sabit stil cümlesi, sabit kamera, sabit figür tarifi, önce test görselleri). Önceki el çizimi stil 11 Aralık'ta kilitlenmişti; 12 Aralık'ta bununla değiştirildi.
 
 **Stil cümlesi (sabit, her sahnenin başına)**
 
 ```
-Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette. Environments are very simplified: landscapes and outdoor scenery reduced to a few flat shapes and a few ink strokes, plain pale sky, only the essential objects, lots of calm empty space. Clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes, simple expressive eyebrows and simple hair, in period clothing. Keep the bottom edge of the image simple and uncluttered.
+Low-poly 3D isometric diorama illustration, like a cozy stylized mobile game: objects built from simple faceted geometric shapes, outdoor ground made of chunky hexagonal tiles with visible earth-colored side walls, smooth matte shading with soft ambient occlusion and soft shadows, gentle atmospheric fog fading the background, soft pastel colors, clean uncluttered composition with only the essential objects, slightly elevated three-quarter camera with a soft tilt-shift depth of field, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are small stylized low-poly figures with rounded blocky bodies, natural skin-tone round heads, simple painted dot eyes, simple expressive eyebrows and a small mouth, simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
 ```
 
 **Son ek (sabit, her sahnenin sonuna)**
@@ -72,15 +73,17 @@ Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bo
 Bir sahne yazısı dört parçadır: **stil** + **sahne** + **videonun paleti** + **son ek**. Sahne listesinde Claude dördünü birleştirir; tek düğmeyle kopyalanır.
 
 - Sahne kısmı İngilizce yazılır; görsel uygulamaları İngilizceyi daha iyi anlar.
-- Her sahnede tek bir ana konu. Ana konu büyük ve ortada; mekân çok sade: açık hava manzarası birkaç düz şekil ve birkaç çizgi, düz soluk gökyüzü, sadece gerekli nesneler.
+- Her sahnede tek bir ana konu. Ana konu büyük ve ortada; sadece gerekli nesneler. Açık hava zemini hep altıgen karolardan; kamera hep hafif yukarıdan, çapraz.
+- Yeraltı, oda ve tünel sahneleri pasta dilimi gibi kesilmiş kaya blok olarak gösterilir; izleyici içeriyi yandan görür. Derinkuyu'nun katları bu dille en güçlü haliyle anlatılır.
+- Duygu anlarında kamera yaklaşır ("Close view of ..."): yüz, kaş ve duruş net görünür; ışık duyguyu destekler (tek kandil, soğuk mavi karanlık).
 - Gökyüzü sade ve soluk ("soft sky"); parlak renk geçişi yok. Yeraltı ve iç mekân sahnelerinde gökyüzü yok; ışık kandil, meşale ya da açıklıktan gelir.
 - Yatay 16:9, en az 1920×1080. Kamera gezintisi yapılacak büyük çizimler daha büyük istenir (sahne listesinde yazar).
-- İnsanlar sade çizgi film figürleri: ten rengi yuvarlak kafa, nokta göz, basit saç; dönemine uygun giysiler. Beyaz yuvarlak kafa kullanılmaz.
-- Haritalar eski parşömen harita gibi mürekkeple çizilir. Şehir noktaları, sınırlar, oklar ve adlar montajda Claude tarafından eklenir; böylece konumlar doğru olur.
+- İnsanlar küçük low-poly figürler: yuvarlak blok gövde, ten rengi yuvarlak kafa, boyalı nokta göz, basit kaş ve küçük ağız, basit saç; dönemine uygun giysiler. Yüzsüz figür kullanılmaz.
+- Haritalar yukarıdan görülen low-poly kabartma haritadır: altıgen karolardan dağlar, ovalar, deniz. Şehir noktaları, sınırlar, oklar ve adlar montajda Claude tarafından eklenir; böylece konumlar doğru olur.
 
 **Kullanılmaz:**
 
-- Gerçekçi, fotoğraf gibi ya da 3D görünüm; düz vektör, parlak renk geçişleri, doygun ya da neon renkler; aşırı sadeleştirilmiş boş sahneler.
+- Gerçekçi, fotoğraf gibi görünüm; parlak plastik oyuncak yüzeyi; yüksek ayrıntılı dokular; doygun ya da neon renkler; mürekkep çizgisi ya da el çizimi görünümü (stiller karışmaz).
 - Kan, yara, ceset ya da açık şiddet. Savaş ve baskın gerilimi ima edilir: toz bulutu, gölgeler, boş köy, kapanan kapı. Reklam geliri için şart.
 - Gerçek marka, logo, bayrak ya da bugünkü kişilerin yüzleri.
 - Başka kanalların karakterleri: referans kanalın çöp adamları ve kaşif kızı dahil. Tarz yakın, karakterler bizim değilse kullanılmaz.
@@ -110,11 +113,11 @@ Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep
 
 ## 6. Ekrandaki yazılar
 
-Görsellerde yazı olmadığı için bütün yazılar montajda eklenir; Türkçe harfler (ş, ğ, ı, İ) hep doğru çıkar. Görünüm referanstaki gibi elle yazılmış.
+Görsellerde yazı olmadığı için bütün yazılar montajda eklenir; Türkçe harfler (ş, ğ, ı, İ) hep doğru çıkar. Görünüm 3D stile uyar: kalın, yuvarlak hatlı, sade.
 
-- Etiketler: siyah mürekkep görünümlü el yazısı, büyük harf, en fazla 5 kelime. Türkçe harfleri tam destekleyen el yazısı yazı tipi montajdan önce seçilir ve buraya yazılır. Plaka ya da kutu yok; görselin boş kısmına yazılır.
+- Etiketler: kalın, yuvarlak hatlı geometrik yazı tipi, koyu lacivert, büyük harf, en fazla 5 kelime. Türkçe harfleri tam destekleyen yazı tipi montajdan önce seçilir ve buraya yazılır. Plaka ya da kutu yok; görselin boş, sisli kısmına yazılır.
 - Etiketli sahnelerin görsel yazısı, görselin üst kısmını boş bırakır ("Keep the upper part of the image calm and empty.").
-- Daire ve oklar: elle çizilmiş gibi siyah ya da videonun vurgu renginde; çizilerek belirir.
+- Daire ve oklar: kalın, yuvarlak uçlu, lacivert ya da videonun vurgu renginde; çizilerek belirir.
 - Altyazı: videoya gömülü, alt ortada, tek satır, 3–7 kelimelik parçalar; beyaz kalın yazı, arkasında koyu yarı saydam şerit. Referansta 136 sahnenin 51'inde altyazı açık zeminde okunmuyordu; bizde her zeminde okunur.
 - Etiket konuşulan şeyle aynı anda çıkar; ekranda aynı anda tek etiket.
 - Metinde etiketler lacivert kutularda yazar; seslendirmede okunmaz.
@@ -138,7 +141,7 @@ Referansın ritmi: neredeyse her cümle yeni bir görsel, durağan görüntü, d
 
 İlk 40–60 saniye videonun kaderini belirler. Kalıp referanstan çıkarıldı.
 
-- Anlatım 0. saniyede başlar. İlk karede olayın yılı el yazısıyla (Derinkuyu: MS ~800). Jenerik, logo, sayaç yok; ortam müziği ilk saniyeden çok kısık.
+- Anlatım 0. saniyede başlar. İlk karede olayın yılı kalın yazıyla (Derinkuyu: MS ~800). Jenerik, logo, sayaç yok; ortam müziği ilk saniyeden çok kısık.
 - 1. Sen'li bir canlandırma: izleyiciyi olayın içine koyar ("Seksen beş metre aşağıdasın.").
 - 2. İki üç hızlı, çarpıcı görüntü: kısa cümleler, hızlı kesmeler.
 - 3. Şaşırtan gerçek: "Bu bir efsane değil. Bu yer gerçekten var."
@@ -187,8 +190,8 @@ Referansta sözlü çağrı yok; video güçlü bir son cümleyle biter. İzleyi
 Referansın küçük resmi bu oturumda indirilemedi (erişim kapalı); kullanıcı ekran görüntüsünü gönderirse bu bölüm ona göre inceltilir.
 
 - Başlık: bir sır + Ne Oldu? / Neden? / Kim? Ör. "Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?"
-- Küçük resim videoyla aynı el çizimi stilde, ayrıca üretilir: tek büyük konu, sade zemin, telefonda küçükken bile okunur.
-- Üstünde 2–4 kelimelik büyük el yazısı soru ya da rakam (ör. "−85 METRE", "KİM KAZDI?") ve tek bir vurgu: daire ya da ok (vurgu renginde).
+- Küçük resim videoyla aynı low-poly 3D stilde, ayrıca üretilir: tek büyük konu, sade zemin, telefonda küçükken bile okunur.
+- Üstünde 2–4 kelimelik büyük, kalın soru ya da rakam (ör. "−85 METRE", "KİM KAZDI?") ve tek bir vurgu: daire ya da ok (vurgu renginde).
 - Başlık ile küçük resim aynı cümleyi tekrarlamaz; birbirini tamamlar.
 - Küçük resmin yazısını ve okunu Claude ekler. Her videoya iki küçük resim hazırlanır; YouTube'un karşılaştırma özelliğiyle denenir.
 
@@ -229,3 +232,4 @@ Videonun ömrü yüklemeden sonra başlar.
 - 11 Aralık 2026 (gece): Kullanıcı kararları Claude'a bıraktı: "Referans videosunu baştan sona tekrar incele ... tüm durumları en güzel şekilde belirle." Referans incelendi (136 sahne, tam anlatım dökümü, ses ölçümü). Değişenler: yıl sayacı + imza sesi kaldırıldı (anlatım ilk saniyede başlar); müzik ve efekt yok; her cümleye bir durağan görsel; kamera hareketi yok denecek kadar az; etiketler el yazısı görünümlü; sözlü abone/beğen çağrısı yok, bitiş ekranı var; kapanış son cümlesi başa döner; konuşma hızı 5,8 hece/sn. Stil cümlesi değişmedi.
 - 12 Aralık 2026: Kullanıcı görsel stili ve iyileştirmeleri Claude'a bıraktı. Stil cümlesine iki ekleme: figürlerde duygu taşıyan basit kaşlar, görselin alt kenarı sade (altyazı için). "Referanstan daha iyi" bölümü eklendi: okunur altyazı, kısık ortam müziği + 6–10 ses efekti, çizilerek beliren etiketler, izleyiciye soru, bitiş ekranı, İngilizce altyazı, Shorts. Metne "Sen olsan hangisini seçerdin?" eklendi.
 - 12 Aralık 2026: Kullanıcı: "Sahne sayısında referans en az olan ölçek olsun, gerektiğinde artır. Minimum süremiz 8,5–9 dakika; konuya göre 10–15, hatta 20+ dakika." Süre kuralı en az 8:30 / hedef 9:00+ oldu; sahne ortalaması tavanı 3,7 sn, hedef 3,3–3,5 sn. Derinkuyu metni 1.311 kelimeye çıktı (~9:21): tüf depoları, ayak sesleri gerilimi, isli tavanlar, içeriden açılan taşlar, Kaymaklı tüneli. Sahne listesi 167 sahne, 136 görsel.
+- 12 Aralık 2026: Kullanıcı bir ekran kaydı gönderdi (düşük poligonlu 3D diorama) ve "Stili çok sevdim, eksi kısmını da düzenlersek bu stili kullanalım" dedi. Stil değişti ve yeniden kilitlendi. Eksileri düzeltildi: figürlere yüz (nokta göz, kaş, küçük ağız), duygu anlarında yakın kamera, yeraltı kesit blok dili, sabit kamera ve zemin. Haritalar low-poly kabartma haritaya, etiketler kalın yuvarlak yazıya geçti. Önce 3 test görseli üretilir.

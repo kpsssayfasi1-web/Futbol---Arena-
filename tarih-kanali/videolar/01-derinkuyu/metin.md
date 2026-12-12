@@ -1,6 +1,6 @@
 # Yerin 85 Metre Altındaki Şehri Kim, Neden Kazdı?
 
-Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla görünür (MS ~800). Altında çok kısık ortam müziği; birkaç anlamlı ses efekti (KURALLAR › Ses).
+Açılış: anlatım ilk saniyede başlar; ilk karede yıl kalın yazıyla görünür (MS ~800). Altında çok kısık ortam müziği; birkaç anlamlı ses efekti (KURALLAR › Ses).
 
 Seslendirmeye sadece düz metin girer. `Etiketler` satırları ekrana yazılır, okunmaz.
 

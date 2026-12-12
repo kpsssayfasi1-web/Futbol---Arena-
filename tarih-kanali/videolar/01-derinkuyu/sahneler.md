@@ -2,7 +2,7 @@
 
 167 sahne, 136 görsel (4 büyük boy), yaklaşık 9:21 anlatım.
 
-Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla yazılır. Sayaç yok; çok kısık ortam müziği, birkaç anlamlı ses efekti.
+Açılış: anlatım ilk saniyede başlar; ilk karede yıl kalın yazıyla yazılır. Sayaç yok; çok kısık ortam müziği, birkaç anlamlı ses efekti.
 
 - **Yeni görsel**: sahne yazısını kopyala, uygulamaya yapıştır, dosyayı verilen adla kaydet (s001.png …).
 - **Geri dönüş**: yeni görsel yok; önceki bir görsel bilinçli olarak yeniden gösterilir, bazen üstüne çizim animasyonu eklenir.
@@ -11,7 +11,7 @@ Açılış: anlatım ilk saniyede başlar; ilk karede yıl el yazısıyla yazıl
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Hand-drawn digital cartoon illustration in a simple editorial webcomic style: bold black ink outlines with slightly varying line weight, muted desaturated earthy colors, minimal soft shading, faint paper grain and a soft vignette. Environments are very simplified: landscapes and outdoor scenery reduced to a few flat shapes and a few ink strokes, plain pale sky, only the essential objects, lots of calm empty space. Clear cinematic composition with the main subject large and centered. No main character; any people are simple cartoon figures with natural skin-tone round heads, simple dot eyes, simple expressive eyebrows and simple hair, in period clothing. Keep the bottom edge of the image simple and uncluttered.
+Low-poly 3D isometric diorama illustration, like a cozy stylized mobile game: objects built from simple faceted geometric shapes, outdoor ground made of chunky hexagonal tiles with visible earth-colored side walls, smooth matte shading with soft ambient occlusion and soft shadows, gentle atmospheric fog fading the background, soft pastel colors, clean uncluttered composition with only the essential objects, slightly elevated three-quarter camera with a soft tilt-shift depth of field, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are small stylized low-poly figures with rounded blocky bodies, natural skin-tone round heads, simple painted dot eyes, simple expressive eyebrows and a small mouth, simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
 …
 Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
 16:9, no text, no letters, no numbers, no watermark.
@@ -211,7 +211,7 @@ A piece of soft tuff crumbling into sand in an open palm, gentle warm light.
 
 > Derinkuyu yalnız da değil. Kayseri ile Nevşehir arasında,
 
-Aged parchment map drawn in ink, showing the Cappadocia region seen from above: plains, a river, two volcanoes and many small round markers scattered across the land, no labels.
+Low-poly 3D relief map of the Cappadocia region seen from high above, built from hexagonal tiles: plains, a river, two faceted volcanoes and many small round markers scattered across the land, no labels.
 
 **033 · geri dönüş: s032.png** · ~1:47 · Animasyon: haritada noktalar tek tek belirir · Etiket: **200+ YERALTI YERLEŞİMİ**
 
@@ -309,7 +309,7 @@ An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timb
 
 > Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan,
 
-Aged parchment map drawn in ink of central Anatolia only, a few simple mountain ranges and one small hilltop settlement drawn as tiny houses, no labels.
+Low-poly 3D relief map of central Anatolia only, seen from high above, built from hexagonal tiles: a few simple mountain ranges and one small hilltop settlement of tiny houses, no labels.
 
 **050 · s047.png** · ~2:37  · Etiket: **KRAL MİDAS**
 
@@ -433,7 +433,7 @@ An underground fortress-like hall with heavy round stone doors, guard niches and
 
 > Haritaya bak. Kapadokya, Anadolu'nun tam ortasında,
 
-Aged parchment map drawn in ink, showing Anatolia and the eastern Mediterranean seen from above: simplified coastlines and a few mountain ranges, faded blue-grey sea, no labels, no borders.
+Low-poly 3D relief map of Anatolia and the eastern Mediterranean seen from high above, built from hexagonal tiles: simplified coastlines, a few mountain ranges, soft blue-grey sea tiles, no labels, no borders.
 
 **071 · geri dönüş: s065.png** · ~3:53 · Animasyon: yollar doğudan ve batıdan Kapadokya'ya çizilir · Etiket: **ORDULARIN YOLU**
 
@@ -829,7 +829,7 @@ Ancient broken columns overgrown with grass on the left, and on the right a live
 
 > Şöyle düşün: Bu şehrin belki iki bin yedi yüz yıllık hikâyesini tek bir güne sığdırsak,
 
-A large simple clock face with two hands drawn on plain warm cream paper, nothing else.
+A large simple low-poly clock with two hands standing on a single hexagonal tile, plain soft background, nothing else.
 
 **142 · geri dönüş: s119.png** · ~7:51 · Animasyon: gece yarısından önceki son saat dilimi turkuazla boyanır · Etiket: **SON KULLANIM: 23.00**
 
