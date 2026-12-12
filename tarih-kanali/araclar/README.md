@@ -9,9 +9,11 @@ Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla vid
 4. `build.py`: ses düzeltmesi, sahne zamanları, uzun çekimlerin bölünmesi, bilgi kartlarının anahtar kelimeye göre zamanlanması (LABELS), altyazı, efektler, müzik ve −14 LUFS miks. `plan.json` yazar.
 
 ## Görüntü
-- `parallax.py`: önemli anlarda "maketi gerçek kamerayla çekme": Depth Anything (ONNX) derinliği, iki katman + LaMa (ONNX) ile açılan boşluk dolgusu, kamera itme/kaydırma, odak kayması (alan derinliği), el kamerası kıpırtısı, ışık parlaması, gren.
+- **v3 (Derinkuyu son hali):** her sahne maket kamerasıyla çekilir; alev, toz, kar gibi ortam efektleri kapalıdır (`parallax.Shot(isim, {}, kamera)`). Kamera hareketi sahneden sahneye değişir (içeri itme, geri çekilme, sağa/sola kayma, yükselme); pan/zoom gereken sahnelerde bunun üstüne 2B kamera hareketi eklenir.
+- `ikon.py`: taş tablet tarzında ikonlar: köşeli 3D kabartma ok şeridi (lacivert kenar, gölge, çizilerek ilerler), kesikli sınır, düşüp yere oturan konum iğnesi ve yer halkası, altıgen rozet, yuvarlanan taş kapı, saat dilimi, yön okçukları, küçük taş tablet harita etiketleri. İkonlar kameradan sonra çizilir; `render.Cam` görsel koordinatını derinliğe göre ekrandaki yerine taşır, böylece ikonlar haritaya yapışık kalır ve net görünür.
+- `parallax.py`: "maketi gerçek kamerayla çekme": Depth Anything (ONNX) derinliği, iki katman + LaMa (ONNX) ile açılan boşluk dolgusu, kamera itme/kaydırma, odak kayması (alan derinliği), el kamerası kıpırtısı, ışık parlaması, gren.
 - `derinlik.py`, `lama.py`: derinlik haritası ve boşluk doldurma (CPU, önbellekli). `prepass.py`: render öncesi derinlik/dolguları paralel hazırlar.
-- `grafik.py`: belgesel hareketli grafikleri: ışıldayan rotalar, rota üzerinde akan ışık parçacıkları, nabız atan konum noktaları, kesikli sınır, ışık halkası vurgusu, saat dilimi.
+- `grafik.py` (v2, artık kullanılmıyor): belgesel hareketli grafikleri: ışıldayan rotalar, rota üzerinde akan ışık parçacıkları, nabız atan konum noktaları, kesikli sınır, ışık halkası vurgusu, saat dilimi.
 - Figür kaydırma ve eklemli yürütme (kukla) denendi, gerçekçi bulunmadı; kullanılmıyor. Figürlerde yalnız nefes; ortamda alev, ışık, toz, kar, su, duman.
 - `canli.py`: görselleri canlandıran motor. SlimSAM ile kişi/nesne maskeleri, arka plan doldurma, katman hareketleri (nefes, yürüme, sallanma, çekiç vuruşu, sarkaç, yuvarlanma, bayrak dalgası…), alev titremesi ve ışık, toz, kar, kül, duman, kıvılcım, su, kuş, yıldız, şimşek gibi efektler. Her şey zamanın saf fonksiyonu; paralel render güvenli.
 - `hareket.py`: her görselin hareket tarifi (koordinatlar 1920×1080 görsel uzayında).
@@ -21,6 +23,7 @@ Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla vid
 - `par.py plan.json <çıktı.mp4> 4 [baş] [son]`: 4 parça paralel render, birleştirme ve sesi tek seferde ekleme.
 
 ## Kontrol
+- `kareler.py <çıktı.jpg> <saniye>...`: son videodan istenen anların karelerini tek sayfada gösterir. `demo_maket_ikon.py <n>`: maket kamerası + ikon demosu.
 - `gridsheet.py`, `maskcheck.py`, `sheetall.py`, `testclip.py`, `still.py`: koordinat ızgarası, maske kontrolü, sahne karelerinin toplu önizlemesi, kısa deneme klibi.
 - `muzik.py`, `sfx.py`: telifsiz, kodla üretilmiş ortam müziği ve ses efektleri.
 

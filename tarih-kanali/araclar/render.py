@@ -2,7 +2,7 @@
 import json, sys, math, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import canli, tablet, grafik
+import canli, tablet, grafik, ikon
 from hareket import S as _MOTION_ALL
 import parallax, zlib
 
@@ -31,19 +31,41 @@ def shot_for(sc):
     split = float(np.clip(thr / 255 + 0.04, 0.35, 0.85))
     fgq = q[q > split]; near = float(np.percentile(fgq, 60)) if fgq.size else 0.8
     mid = float(np.median(q))
-    v = zlib.crc32(f"{sc['no']}".encode()) % 5
+    v = zlib.crc32(f"{sc['no']}".encode()) % 6
     if v == 0: cam = dict(tz=(0.0, 0.07), tx=(0, 0), ty=(0, 0), focus=(near, near))
     elif v == 1: cam = dict(tz=(0.02, 0.04), tx=(-46, 46), ty=(0, 0), focus=(near, near))
     elif v == 2: cam = dict(tz=(0.02, 0.04), tx=(46, -46), ty=(6, -6), focus=(near, near))
     elif v == 3: cam = dict(tz=(0.0, 0.06), tx=(20, -20), ty=(18, -12), focus=(near, mid))
-    else: cam = dict(tz=(0.07, 0.0), tx=(-24, 24), ty=(0, 0), focus=(mid, near))
+    elif v == 4: cam = dict(tz=(0.07, 0.0), tx=(-24, 24), ty=(0, 0), focus=(mid, near))
+    else: cam = dict(tz=(0.0, 0.05), tx=(0, 0), ty=(-22, 16), focus=(near, near))
     cam.update(split=split, pivot=mid, dof=5.0, bloom=0.55, grain=2.4, handheld=1.3, zoom=1.035)
-    spec = MOTION.get(name, {})
-    sh = parallax.Shot(name, spec, cam); _shots[key] = sh
+    if sc.get('anim') in CAM_ANIMS - {'punch'}: cam.update(tz=(0.0, 0.03), tx=(0, 0), ty=(0, 0))   # the pan/zoom move leads, depth adds life
+    if sc.get('anim') in ICON_ANIMS: cam.update(dof=2.5, focus=(mid, mid))              # map graphics stay readable
+    sh = parallax.Shot(name, {}, cam); _shots[key] = sh   # no flames / dust / snow: only the miniature camera
     return sh
 
 def use_parallax(sc):
-    return sc['img'] in _MOTION_ALL and sc.get('anim', '') not in NO_PARALLAX_ANIM and not MOTION.get(sc['img'], {}).get('cam')
+    return True
+
+CAM_ANIMS = {'pan_x', 'pan_x_rev', 'pan_down', 'map_reveal', 'frontier_zoom', 'door_zoom', 'soldiers_exit', 'look_up', 'descend', 'punch'}
+ICON_ANIMS = {'dots', 'dots_two', 'roads', 'arrows_flow', 'frontier', 'frontier_zoom', 'greece', 'map_reveal', 'doors_close', 'clock'}
+
+class Cam:
+    """maps image points to where the miniature camera (+ optional 2D pan/zoom M) shows them"""
+    def __init__(self, sh, t, d, M=None):
+        self.sh, self.M = sh, M; self.tx, self.ty, self.tz, _, self.rot = sh.camera(t, d)
+        c = sh.cam; self.cx, self.cy = c.get('center', (W / 2, H / 2)); self.z0 = c.get('zoom', 1.0); self.q0 = c.get('pivot', 0.5)
+        self.k = self.z0 * (1 + self.tz * self.q0) * (math.hypot(M[0, 0], M[0, 1]) if M is not None else 1.0)   # icon scale
+    def __call__(self, P):
+        P = np.atleast_2d(np.asarray(P, float))
+        xi = np.clip(P[:, 0].astype(int), 0, W - 1); yi = np.clip(P[:, 1].astype(int), 0, H - 1)
+        q = self.sh.q[yi, xi]; s = (1 + self.tz * q) * self.z0
+        Xr, Yr = (P[:, 0] - self.cx) * s, (P[:, 1] - self.cy) * s
+        cr, sr = math.cos(math.radians(self.rot)), math.sin(math.radians(self.rot))
+        out = np.stack([cr * Xr - sr * Yr + self.cx + self.tx * (q - self.q0), sr * Xr + cr * Yr + self.cy + self.ty * (q - self.q0)], 1)
+        if self.M is not None: out = out @ self.M[:, :2].T + self.M[:, 2]
+        return out
+    def pt(self, p): return tuple(self(p)[0])
 
 W, H, FPS = 1920, 1080, 30
 ROOT = '/tmp/claude-0/s/744081443849/scratchpad'
@@ -263,7 +285,7 @@ def camera(sc, p):
     elif m == 'descend': z0 = z1 = 1.7; c0, c1 = (900, 318), (1020, 762)
     elif m == 'fade_end': z0, z1 = 1.0, 1.06
     elif m == 'punch': z0, z1 = 1.17, 1.20; c0 = c1 = (960 + sc.get('dx', 0), 540 + sc.get('dy', 0))
-    spec = MOTION.get(sc['img'], {})
+    spec = {}   # v3: no spiral / shake camera tricks
     if spec.get('cam') and spec['cam'][0] == 'spiral' and not m:
         z0, z1 = 1.0, 1.32; c0, c1 = (960, 540), spec['cam'][1]['center']
     e = ease(p) if m in ('soldiers_exit', 'descend', 'map_reveal', 'frontier_zoom', 'door_zoom', 'pan_x', 'pan_x_rev', 'pan_down') else p
@@ -347,6 +369,87 @@ def overlay_image_space(img, sc, t, p):
         q = ease((t - 0.3) / max(0.6, d * 0.55))
         if q > 0.01: grafik.wedge(img, CLOCK_C, CLOCK_R, -120, -120 + 30 * q, grafik.GOLD, 0.45)
 
+# ---------- v3 icons: faceted tablet-style graphics, drawn after the camera so they stay crisp ----------
+RE, RW = ikon.trim(ROAD_E, 0, 48), ikon.trim(ROAD_W, 0, 48); GR = ikon.trim(GREECE, 34, 0)
+DK_KM = ikon.trim(smooth([DERINKUYU, (1150, 560), (1110, 330), KAYMAKLI]), 40, 40)
+DOORS2 = [(695, 378), (1090, 395), (980, 525), (1100, 628), (1030, 738), (728, 928)]
+def map_label(text): return cached(('ml', text), lambda: tablet.tablet(text, None, 34, seed=len(text)))
+
+def _roads(f, X, q=1.0, alpha=1.0):
+    for k, road in enumerate((RE, RW)):
+        qq = q if k == 0 else max(0.0, q * 1.15 - 0.15)
+        if qq > 0.02: ikon.ribbon(f, ikon.poly_partial(X(road), qq), ikon.TERRA, 15 * X.k, alpha=alpha)
+
+def _chevrons(f, X, t, t0):
+    if t <= t0: return
+    for road in (X(RE), X(RW)):
+        for j in range(3):
+            s = ((t - t0) * 0.22 + j / 3) % 1.0
+            if s > 0.86: continue
+            pp, a = ikon.point_at(road, s); fade = min(1, (t - t0) / 0.4) * min(1, (0.86 - s) / 0.08, s / 0.08)
+            ikon.blit_c(f, ikon.rotated(ikon.chevron(13, ikon.CREAM), a), pp[0], pp[1], fade, X.k)
+
+def overlay_icons(f, sc, t, X):
+    m = sc['anim']; d = sc['dur']; c = X.pt(CAPPA)
+    if m == 'dots':
+        n = len(S032_DOTS); order = sorted(range(n), key=lambda i: S032_DOTS[i][0] * 0.3 + S032_DOTS[i][1])
+        for k, i in enumerate(order):
+            if i == 20: continue
+            q = (t - 0.15 * d - 0.55 * d * k / n) / 0.4
+            if q > 0: ikon.pop(f, ikon.hex_badge(15, ikon.GOLD), X.pt(S032_DOTS[i]), q)
+        ikon.drop_pin(f, X.pt(S032_DOTS[20]), (t - 0.7 * d) / 0.7, 24)
+    elif m == 'dots_two':
+        u = d / 3.6
+        ikon.drop_pin(f, X.pt(DERINKUYU), (t - 0.15 * u) / 0.6, 26)
+        ikon.drop_pin(f, X.pt(KAYMAKLI), (t - 0.45 * u) / 0.6, 26, ikon.TEAL)
+        q = ease((t - 1.0 * u) / (1.3 * u))
+        if q > 0.02: ikon.ribbon(f, ikon.poly_partial(X(DK_KM), q), ikon.CREAM, 9, head=q > 0.15, taper=False, dashed=True, dash=22, gap=14)
+        ikon.pop(f, map_label('DERİNKUYU'), X.pt((DERINKUYU[0], DERINKUYU[1] + 62)), (t - 0.55 * u) / 0.4)
+        ikon.pop(f, map_label('KAYMAKLI'), X.pt((KAYMAKLI[0] + 185, KAYMAKLI[1] - 30)), (t - 0.85 * u) / 0.4)
+    elif m == 'map_reveal':
+        ikon.drop_pin(f, c, (t - 0.45 * d) / 0.7, 26 * min(1.3, X.k))
+    elif m == 'roads':
+        _roads(f, X, ease((t - 0.1) / max(0.8, 0.55 * d)))
+        ikon.drop_pin(f, c, (t - 0.5 * d) / 0.6, 26)
+        ikon.pop(f, map_label('KAPADOKYA'), X.pt((CAPPA[0], CAPPA[1] + 60)), (t - 0.68 * d) / 0.45)
+    elif m == 'arrows_flow':
+        _roads(f, X); _chevrons(f, X, t, 0.2); ikon.drop_pin(f, c, 1.0, 26)
+        ikon.blit_c(f, map_label('KAPADOKYA'), *X.pt((CAPPA[0], CAPPA[1] + 60)))
+    elif m in ('frontier', 'frontier_zoom'):
+        _roads(f, X, alpha=0.55); ikon.drop_pin(f, c, 1.0, 26 * min(1.3, X.k))
+        q = ease((t - 0.2) / max(0.6, 0.6 * d)) if m == 'frontier' else 1.0
+        if q > 0.02: ikon.ribbon(f, ikon.poly_partial(X(FRONTIER), q), ikon.CRIMSON, 11 * X.k, head=False, taper=False, dashed=True, dash=34 * X.k, gap=18 * X.k)
+        if m == 'frontier': ikon.pop(f, map_label('SINIR BÖLGESİ'), X.pt((1560, 735)), (t - 0.75 * d) / 0.45)
+    elif m == 'greece':
+        _roads(f, X, alpha=0.55); ikon.drop_pin(f, c, 1.0, 26)
+        g = ease((t - 0.15) / max(0.8, 0.6 * d))
+        if g > 0.02: ikon.ribbon(f, ikon.poly_partial(X(GR), g), ikon.TEAL, 17)
+        ikon.pop(f, map_label('YUNANİSTAN'), X.pt((250, 350)), (t - 0.15 - 0.6 * d) / 0.45)
+    elif m == 'doors_close':
+        for k, dp in enumerate(DOORS2):
+            q = (t - 0.15 - (d - 1.2) * k / len(DOORS2)) / 0.8
+            if q <= 0: continue
+            x, y = X.pt(dp); dist = 140 * (1 - ikon.ease_back(min(1, q)))
+            ikon.blit_c(f, ikon.stone_disc(35, round(dist / 35 / 0.04) * 0.04), x + dist, y, min(1, q * 3))
+            if q > 0.85: ikon.ripple(f, (x, y + 34), (q - 0.85) / 0.6, 10, 50)
+    elif m == 'clock':
+        q = ease((t - 0.3) / max(0.8, 0.55 * d))
+        ikon.wedge(f, X.pt(CLOCK_C), 295 * X.k, -120, -120 + 30 * q, ikon.GOLD, 0.5)
+
+def overlay_pre(fr, sc, t, p):
+    m = sc['anim']; d = sc['dur']
+    if m == 'floors_light':
+        dark = fr * 0.38; out = dark.copy()
+        for k, (y0, y1) in enumerate(FLOORS):
+            q = ease((t - 0.1 * d - 0.8 * d * k / len(FLOORS)) / 0.7)
+            if q > 0: out[y0:y1] = dark[y0:y1] * (1 - q) + fr[y0:y1] * q
+        out[:205] = fr[:205]; return out
+    if m == 'visitable':
+        q = ease((t - 0.3) / 1.2)
+        grad = cached('vgrad', lambda: np.clip((np.arange(H) - 760) / 160.0, 0, 1)[:, None, None].astype(np.float32))
+        return fr * (1 - 0.78 * q * grad)
+    return fr
+
 def tag_rgba(text):
     """small map label: cream caps with soft dark backing."""
     f = font(34, 'ExtraBold'); bb = f.getbbox(text); w, h = bb[2] - bb[0] + 44, bb[3] - bb[1] + 26
@@ -413,18 +516,13 @@ def make_frame(plan, T):
         while si + 1 < len(scenes) and T >= scenes[si + 1]['start']: si += 1
         sc = scenes[si]; t = T - sc['start']; p = t / sc['dur'] if sc['dur'] > 0 else 0
         mt = T - sc.get('mt0', sc['start']); md = sc.get('mdur', sc['dur'])
-        if use_parallax(sc):
-            frame = shot_for(sc).render(mt, md)
-            if sc.get('anim') == 'punch':
-                frame = cv2.warpAffine(frame, cam_matrix(sc, p, t), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-        else:
-            if sc['img'] in MOTION:
-                img = canli.get(sc['img'], MOTION[sc['img']]).render(mt, md)
-            else:
-                img = base_image(sc['img']).copy()
-            overlay_image_space(img, sc, t, p)
-            M = cam_matrix(sc, p, t)
-            frame = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        sh = shot_for(sc)
+        sh.pre = (lambda fr: overlay_pre(fr, sc, t, p)) if sc.get('anim') in ('floors_light', 'visitable') else None
+        frame = sh.render(mt, md)
+        M = cam_matrix(sc, p, t) if sc.get('anim') in CAM_ANIMS else None
+        if M is not None:
+            frame = cv2.warpAffine(frame, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if sc.get('anim') in ICON_ANIMS: overlay_icons(frame, sc, t, Cam(sh, mt, md, M))
         overlay_screen(frame, sc, t, p)
         # end darkening
         if sc.get('fade_to'):

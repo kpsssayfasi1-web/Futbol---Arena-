@@ -57,6 +57,7 @@ class Shot:
         tx, ty, tz, focus, rot = self.camera(t, d)
         q0 = self.cam.get('pivot', 0.5)
         frame = self.sc.render(t, d).astype(np.float32)          # flames, light flicker, dust, breathing…
+        if getattr(self, 'pre', None): frame = self.pre(frame)    # image-space overlays that must sit inside the scene
         bgsrc = frame * (1 - self.hole) + self.fill.astype(np.float32) * self.hole
         mx, my = self.warp_maps(self.q_bg, tx, ty, tz, rot, q0)
         bg = cv2.remap(bgsrc, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
