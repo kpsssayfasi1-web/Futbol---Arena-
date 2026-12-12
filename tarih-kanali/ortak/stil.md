@@ -2,8 +2,7 @@
 
 Stil her videoda aynı kalır. Renk paleti videoya göre değişir. Kanalın kendi karakteri yok.
 
-Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki low-poly 3D diorama ile 11 Aralık'ta kilitlenen el çizimi çizgi film stilinin karışımı (kullanıcı: "bu son iki stilin miksi"). Dünya ve kamera 3D'den, mürekkep çizgi, düz boyama ve kâğıt dokusu el çiziminden. Kayıttaki marka, araçlar ve yazılar kullanılmaz. Figürlerin yüzü var (nokta göz, kaş, ağız) ki duygu görünsün.
-
+Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki low-poly 3D diorama tarzı. Kullanıcı üç deneme görselinden sonra kilitledi ("Stili çok sevdim, bu stili koruyalım"). Figürlerde oyuncak gibi en sade yüz; kare kenardan kenara dolu. Kayıttaki marka, araçlar ve yazılar kullanılmaz.
 ## Bir sahne yazısının yapısı
 
 `[STİL] [SAHNE] [VİDEONUN PALETİ] [SON EK]`
@@ -11,7 +10,7 @@ Kaynak: kullanıcının 12 Aralık 2026'da gönderdiği ekran kaydındaki low-po
 ### Stil (sabit)
 
 ```
-Hand-drawn low-poly diorama illustration: a small 3D isometric world of chunky hexagonal tiles with visible earth-colored side walls and simple faceted geometric objects, drawn like a hand-inked editorial webcomic with bold black ink outlines of slightly varying line weight, flat cel shading with minimal soft shadows, muted soft pastel earthy colors, faint paper grain, gentle atmospheric fog fading the background and a soft vignette. Clean uncluttered composition with only the essential objects and calm empty space, slightly elevated three-quarter camera, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are simple cartoon figures with ink outlines, slightly blocky faceted bodies, natural skin-tone round heads, simple dot eyes, simple expressive eyebrows, a small mouth and simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
+Low-poly 3D isometric diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion, gentle fog, muted pastel colors, three-quarter camera from slightly above, soft depth of field. The scene fills the entire 16:9 frame edge to edge: the rock, ground or landscape continues past all four borders and is cropped by the frame, with no empty background, no floating block and no empty dark corners. Underground and interior spaces are shown as a close cutaway cross-section whose cut rock fills the whole frame. People are simple low-poly figures in period clothing whose round heads have a minimal printed toy-like face: two small black dot eyes, short line eyebrows and a single thin line mouth, the eyebrows and mouth showing the emotion given in the scene. Animals keep simple natural animal faces with no eyebrows and no human expressions. Keep the bottom edge of the image simple and uncluttered.
 ```
 
 ### Son ek (sabit)
@@ -25,23 +24,25 @@ Hand-drawn low-poly diorama illustration: a small 3D isometric world of chunky h
 ### 01 Derinkuyu
 
 ```
-Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
+Color palette: soft rose-beige tuff, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm orange lamp light.
 ```
 
-- **Tüf kreması** `#EFE3CC`: gökyüzü, açık zemin, gün ışığı
+- **Tüf gül beji** `#DDBFAA`: kaya, açık zemin, gün ışığı
 - **Kayısı okeri** `#E0A458`: toprak, kaya yüzeyi, sıcak ışık
 - **Kapadokya kızılı** `#C0603A`: kaya gölgeleri, kiremit, giysi
 - **Toprak kahvesi** `#6B3E26`: derin kaya, ahşap, koyu gölge
 - **Gece mavisi** `#1F2A44`: yeraltı karanlığı, gece, gölge
 - **Turkuaz** `#2A9D8F`: vurgu: önemli nesne, su, tek nokta
-- **Kandil sarısı** `#F4C95D`: kandil ve meşale ışığı, parıltı
+- **Kandil turuncusu** `#F29B4B`: kandil ve meşale ışığı, parıltı
 
 ## Kurallar
 
 - Görsellerde yazı, harf, rakam yok. Etiketleri Claude montajda ekler.
 - Kanal karakteri yok; insanlar sadece küçük, sade figürler.
 - Gökyüzü sade ve soluk; yeraltı sahnelerinde gökyüzü yok, ışık kandilden gelir.
-- İnsanlar mürekkep çizgili sade çizgi film figürleri: hafif köşeli gövde, ten rengi yuvarlak kafa, nokta göz, kaş ve küçük ağız; duygu yüzden ve duruştan okunur.
-- Haritalar yukarıdan görülen low-poly kabartma haritadır: altıgen karolardan dağlar, ovalar, deniz.
+- İnsanlar low-poly figürler; yüz sadece iki nokta göz, kısa çizgi kaşlar ve tek çizgi ağız. Her sahnede duygu ayrıca yazılır.
+- Hayvanlara insan kaşı ya da ifadesi verilmez.
+- Kare kenardan kenara dolu: boş arka plan, havada duran blok, boş köşe yok.
+- Haritalar yukarıdan görülen low-poly kabartma haritadır: altıgen karolardan dağlar, ovalar, deniz; kareyi kenardan kenara doldurur.
 - Yeraltı ve iç mekânlar pasta dilimi gibi kesit blok olarak gösterilir.
 - Derinlik için katmanlı kompozisyon: ön plan, orta plan, arka plan.

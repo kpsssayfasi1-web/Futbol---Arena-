@@ -11,9 +11,9 @@ Açılış: anlatım ilk saniyede başlar; ilk karede yıl kalın yazıyla yazı
 Her sahne yazısı şu kalıptadır: `[STİL] [SAHNE] [PALET] [SON EK]`. Aşağıda sadece SAHNE kısmı yazılı; tam yazı sayfadaki Kopyala düğmesindedir.
 
 ```
-Hand-drawn low-poly diorama illustration: a small 3D isometric world of chunky hexagonal tiles with visible earth-colored side walls and simple faceted geometric objects, drawn like a hand-inked editorial webcomic with bold black ink outlines of slightly varying line weight, flat cel shading with minimal soft shadows, muted soft pastel earthy colors, faint paper grain, gentle atmospheric fog fading the background and a soft vignette. Clean uncluttered composition with only the essential objects and calm empty space, slightly elevated three-quarter camera, the main subject large and centered. Underground and interior spaces are shown as cutaway blocks of rock, like a slice of cake. No main character; any people are simple cartoon figures with ink outlines, slightly blocky faceted bodies, natural skin-tone round heads, simple dot eyes, simple expressive eyebrows, a small mouth and simple hair, in period clothing, showing emotion clearly through face and posture. Keep the bottom edge of the image simple and uncluttered.
+Low-poly 3D isometric diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion, gentle fog, muted pastel colors, three-quarter camera from slightly above, soft depth of field. The scene fills the entire 16:9 frame edge to edge: the rock, ground or landscape continues past all four borders and is cropped by the frame, with no empty background, no floating block and no empty dark corners. Underground and interior spaces are shown as a close cutaway cross-section whose cut rock fills the whole frame. People are simple low-poly figures in period clothing whose round heads have a minimal printed toy-like face: two small black dot eyes, short line eyebrows and a single thin line mouth, the eyebrows and mouth showing the emotion given in the scene. Animals keep simple natural animal faces with no eyebrows and no human expressions. Keep the bottom edge of the image simple and uncluttered.
 …
-Color palette: warm tuff cream, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm candle-light yellow.
+Color palette: soft rose-beige tuff, apricot ochre, terracotta red, earth brown, deep night blue, turquoise accents, warm orange lamp light.
 16:9, no text, no letters, no numbers, no watermark.
 ```
 
@@ -41,13 +41,13 @@ Close-up of a small clay oil lamp with a single flickering flame in a carved roc
 
 > Ve etrafında, karanlıkta nefesini tutan yüzlerce, belki binlerce insan.
 
-A large dim underground hall carved in rock, many small villager figures in Byzantine-era clothing sitting close together in silence, a few oil lamps.
+A large dim underground hall carved in rock, many small villager figures in Byzantine-era clothing sitting close together in silence, a few oil lamps. Faces: worried eyebrows slanted up in the middle, thin flat line mouths, everyone holding their breath.
 
 **005 · s005.png** · ~0:13 
 
 > Yukarıda, köyünün sokaklarında yabancı askerler dolaşıyor.
 
-A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, soft sky.
+A Cappadocian village street at dusk between stone houses and fairy chimneys, a few small riders with spears slowly walking their horses, soft sky. The riders' faces: stern eyebrows angled down, straight line mouths.
 
 **006 · s006.png** · ~0:17 
 
@@ -59,7 +59,7 @@ An empty village square seen from above, abandoned baskets and a lone chicken, n
 
 > Çünkü bütün köy, onların ayaklarının altında kayboldu.
 
-Cutaway split view: above ground, small riders searching a quiet village; directly beneath the surface, hidden carved chambers full of small villager figures and animals lit by oil lamps.
+Cutaway split view: above ground, small riders searching a quiet village; directly beneath the surface, hidden carved chambers full of small villager figures and animals lit by oil lamps. The riders above: puzzled raised eyebrows; the villagers below: worried eyebrows slanted up, thin flat mouths.
 
 **008 · s008.png** · ~0:23 
 
@@ -71,19 +71,19 @@ The town of Derinkuyu in Cappadocia today: simple stone houses, a mosque with a 
 
 > Bin dokuz yüz altmış üç. Nevşehir'in Derinkuyu ilçesi.
 
-A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, soft sky.
+A 1960s Anatolian town street with old stone houses, a vintage truck and a man in a flat cap walking, soft sky. The man's face: relaxed straight eyebrows, a gentle upturned line mouth.
 
 **010 · s010.png** · ~0:29 
 
 > Bir adam evini onarırken bodrumdaki bir duvarı yıkıyor.
 
-Inside a dim stone basement, a man in 1960s village clothes and a flat cap swinging a sledgehammer at a rough wall, dust flying, a bare light bulb hanging.
+Inside a dim stone basement, a man in 1960s village clothes and a flat cap swinging a sledgehammer at a rough wall, dust flying, a bare light bulb hanging. His face: focused eyebrows angled down, a straight line mouth.
 
 **011 · s011.png** · ~0:32 
 
 > Duvarın arkasında, orada olmaması gereken bir oda.
 
-A freshly broken hole in a basement wall revealing a dark carved chamber behind it, dust floating in a beam of light, a small silhouette peering in.
+A freshly broken hole in a basement wall revealing a dark carved chamber behind it, dust floating in a beam of light, a man in a flat cap peering in. His face: eyebrows raised high in surprise, a small flat line mouth.
 
 **012 · s012.png** · ~0:36 
 
@@ -107,7 +107,7 @@ A worn iron pickaxe leaning against a rough tuff wall covered with countless chi
 
 > İnsanlar neden güneşi bırakıp kendilerini taşın içine gömdü?
 
-Split composition: on the left bright sunny fields under the sky, on the right a dark rock doorway leading underground, a small figure standing at the threshold between light and dark.
+Split composition: on the left bright sunny fields under the sky, on the right a dark rock doorway leading underground, a small figure standing at the threshold between light and dark. The figure's face: uncertain eyebrows slanted up, a small flat mouth.
 
 **016 · s016.png** · ~0:49 
 
@@ -125,7 +125,7 @@ A huge round stone door half-rolled across a tunnel entrance, seen as a dark sil
 
 > Üstelik sadece yüz yıl kadar önce bile hâlâ kullanılıyordu.
 
-Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, soft sky.
+Early 1900s Anatolian villagers in simple clothing carrying bundles and lamps, descending into a rock-carved entrance at dusk, soft sky. Faces: anxious eyebrows slanted up, thin flat mouths.
 
 **019 · s019.png** · ~0:58 
 
@@ -169,13 +169,13 @@ An iron pick cutting easily into a pale tuff rock face, chunks crumbling away, a
 
 > Granitte bir oda oymak yıllar sürebilir.
 
-A small tired worker chipping at a hard dark grey granite cliff, leaving only a tiny dent, sparks flying.
+A small tired worker chipping at a hard dark grey granite cliff, leaving only a tiny dent, sparks flying. The worker's face: exhausted drooping eyebrows, a downturned line mouth.
 
 **026 · s026.png** · ~1:26 
 
 > Tüfü ise demir bir kazmayla, adım adım oyabilirsin.
 
-A small worker easily carving a neat arched doorway into a soft cream tuff cliff, piles of loose stone, an oil lamp nearby.
+A small worker easily carving a neat arched doorway into a soft cream tuff cliff, piles of loose stone, an oil lamp nearby. The worker's face: pleased relaxed eyebrows, a small upturned line mouth.
 
 **027 · s027.png** · ~1:29 
 
@@ -199,7 +199,7 @@ A tuff cliff dotted with many small carved pigeon-house holes, flocks of pigeons
 
 > Bölgede yaşayan Rumlar Derinkuyu'ya Malakopia diyordu.
 
-An old Cappadocian village scene, people in early 1900s clothing walking near a stone church and houses, warm afternoon light.
+An old Cappadocian village scene, people in early 1900s clothing walking near a stone church and houses, warm afternoon light. Faces: calm relaxed eyebrows, gentle upturned line mouths.
 
 **031 · s031.png** · ~1:39  · Etiket: **"YUMUŞAK"**
 
@@ -285,7 +285,7 @@ Close-up of an old brick wall with mortar lines and a small trowel resting on it
 
 > Ve her yeni nesil odaları genişlettikçe,
 
-Small workers widening a carved rock room with picks, the walls pushed further out, stone dust in lamp light.
+Small workers widening a carved rock room with picks, the walls pushed further out, stone dust in lamp light. Faces: focused eyebrows angled down, straight line mouths.
 
 **046 · s043.png** · ~2:25 
 
@@ -303,7 +303,7 @@ Cutaway of a large carved chamber with faint ghostly outlines of older, smaller 
 
 > Yine de bir şüpheli var: Frigler.
 
-An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, soft sky.
+An ancient Phrygian village on a hilltop in central Anatolia around 700 BC, timber and stone houses, people in Phrygian caps, soft sky. Faces: calm straight eyebrows, neutral line mouths.
 
 **049 · s046.png** · ~2:33  · Etiket: **MÖ 8.–7. YÜZYIL**
 
@@ -315,19 +315,19 @@ Low-poly 3D relief map of central Anatolia only, seen from high above, built fro
 
 > Kral Midas efsanesiyle bilinen bu halkın
 
-A legendary ancient king with a crown touching a cup that turns into shining gold, golden glow.
+A legendary ancient king with a crown touching a cup that turns into shining gold, golden glow. The king's face: eyebrows raised high in wonder, a small upturned line mouth.
 
 **051 · s048.png** · ~2:39 
 
 > ilk tünelleri açmış olabileceği düşünülüyor.
 
-Ancient workers in simple tunics digging a small first tunnel into a tuff hillside, baskets of stones, oil lamps.
+Ancient workers in simple tunics digging a small first tunnel into a tuff hillside, baskets of stones, oil lamps. Faces: focused eyebrows angled down, straight line mouths.
 
 **052 · s049.png** · ~2:42  · Etiket: **HİTİTLER?**
 
 > Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.
 
-A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, soft sky.
+A Bronze Age stone city gate flanked by carved lion sculptures, small figures in Hittite-era clothing, soft sky. Faces: calm straight eyebrows, neutral line mouths.
 
 **053 · s050.png** · ~2:47 
 
@@ -363,13 +363,13 @@ First-person view: one hand holding a pickaxe, the other a small flickering oil 
 
 > Her gün birkaç sepet taş çıkarıyorsun.
 
-A small worker carrying a woven basket full of rock rubble up carved steps toward daylight.
+A small worker carrying a woven basket full of rock rubble up carved steps toward daylight. The worker's face: tired but determined eyebrows angled down, a straight line mouth.
 
 **059 · s056.png** · ~3:10 
 
 > Senin ömrün belki tek bir odaya yetiyor.
 
-An old man figure resting inside a single small finished carved room, an oil lamp beside him.
+An old man figure resting inside a single small finished carved room, an oil lamp beside him. The old man's face: calm content eyebrows, a faint upturned line mouth.
 
 **060 · s057.png** · ~3:12 
 
@@ -385,13 +385,13 @@ Cutaway: a third level being carved beneath the other two, even smaller figures,
 
 > Üstelik yeraltında yaşamak eski Anadolu'da tuhaf bir fikir değildi.
 
-Cutaway of an ancient Anatolian hillside village: simple houses on the surface and dug-out cellars and rooms beneath them, small figures storing grain.
+Cutaway of an ancient Anatolian hillside village: simple houses on the surface and dug-out cellars and rooms beneath them, small figures storing grain. Faces: calm relaxed eyebrows, neutral line mouths.
 
 **063 · s059.png** · ~3:25  · Etiket: **KSENOFON · ~MÖ 400**
 
 > Yaklaşık iki bin dört yüz yıl önce Yunanlı komutan Ksenofon,
 
-An ancient Greek commander in a crested helmet and red cloak leading a column of soldiers through snowy mountains.
+An ancient Greek commander in a crested helmet and red cloak leading a column of soldiers through snowy mountains. The commander's face: determined eyebrows angled down, a straight mouth; the soldiers: tired drooping eyebrows.
 
 **064 · s060.png** · ~3:28 
 
@@ -409,7 +409,7 @@ A narrow round well-like opening in snowy ground with a wooden ladder going down
 
 > insanlar merdivenle iniyor, hayvanlar da onlarla birlikte aşağıda yaşıyor.
 
-Cozy underground earth house interior: goats, sheep, a cow and chickens sharing the space with a small family by a fire, a ladder coming down from a hole in the roof.
+Cozy underground earth house interior: goats, sheep, a cow and chickens sharing the space with a small family by a fire, a ladder coming down from a hole in the roof. The family's faces: content relaxed eyebrows, gentle upturned line mouths.
 
 **067 · s063.png** · ~3:39 
 
@@ -443,7 +443,7 @@ Low-poly 3D relief map of Anatolia and the eastern Mediterranean seen from high 
 
 > Bu, barış zamanında bir nimet. Savaş zamanında ise bir lanet.
 
-Split composition: on the left a peaceful merchant caravan with camels between fairy chimneys under a pale sky, on the right a column of marching soldiers with spears on the same road under a dark stormy sky.
+Split composition: on the left a peaceful merchant caravan with camels between fairy chimneys under a pale sky, on the right a column of marching soldiers with spears on the same road under a dark stormy sky. The merchants: relaxed eyebrows and gentle smiles; the soldiers: stern eyebrows angled down, straight mouths.
 
 **073 · geri dönüş: s065.png** · ~4:00 · Animasyon: oklar doğudan batıya, batıdan doğuya akar
 
@@ -459,7 +459,7 @@ Early Christians in simple robes widening a tunnel by lamp light, a small cross 
 
 > Ama şehir asıl son halini Bizans döneminde aldı.
 
-A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, soft sky.
+A Byzantine-era Cappadocian village with a small domed stone church, villagers in Byzantine clothing, fairy chimneys behind, soft sky. Faces: calm relaxed eyebrows, neutral line mouths.
 
 **076 · geri dönüş: s065.png** · ~4:12 · Animasyon: güneydoğuda sınır şeridi çizilir · Etiket: **ARAP–BİZANS SAVAŞLARI · ~780–1180**
 
@@ -479,19 +479,19 @@ Two medieval cavalry armies facing each other across a mountain pass, plain bann
 
 > Bir köy düşün. Hasat yeni toplanmış.
 
-A peaceful Byzantine-era Cappadocian village among fairy chimneys, villagers stacking freshly harvested wheat sheaves, thin smoke from chimneys, plain pale sky.
+A peaceful Byzantine-era Cappadocian village among fairy chimneys, villagers stacking freshly harvested wheat sheaves, thin smoke from chimneys, plain pale sky. Faces: happy relaxed eyebrows, upturned line mouths.
 
 **080 · s071.png** · ~4:24 
 
 > Ufukta bir toz bulutu beliriyor. Akıncılar geliyor.
 
-A small figure on a flat rooftop shading their eyes, looking at a dust cloud rising on the distant horizon, tense orange sky.
+A small figure on a flat rooftop shading their eyes, looking at a dust cloud rising on the distant horizon, tense orange sky. The figure's face: eyebrows raised high in alarm, a small flat line mouth.
 
 **081 · s072.png** · ~4:28  · Etiket: **KAÇ · SAVAŞ**
 
 > Köylünün önünde iki seçenek var: Kaçmak ya da savaşmak.
 
-Split composition: on the left villagers fleeing toward distant mountains, on the right villagers holding pitchforks and sticks at the edge of the village.
+Split composition: on the left villagers fleeing toward distant mountains, on the right villagers holding pitchforks and sticks at the edge of the village. The fleeing villagers: frightened eyebrows slanted up; the villagers with pitchforks: tense eyebrows angled down, tight straight mouths.
 
 **082 · s073.png** · ~4:31 
 
@@ -503,13 +503,13 @@ An abandoned house with its door open, an empty animal pen and scattered harvest
 
 > Savaşırsan, muhtemelen canını.
 
-A lone villager with a wooden pitchfork standing in the long shadow cast by many unseen riders, tense.
+A lone villager with a wooden pitchfork standing in the long shadow cast by many unseen riders, tense. His face: scared but brave, eyebrows slanted up in the middle, a tight straight mouth.
 
 **084 · s075.png** · ~4:35 
 
 > Sen olsan hangisini seçerdin?
 
-A lone villager standing still at a fork in a dirt road, one path leading away to distant mountains, the other back to his village, a dust cloud on the horizon.
+A lone villager standing still at a fork in a dirt road, one path leading away to distant mountains, the other back to his village, a dust cloud on the horizon. His face: torn and unsure, one eyebrow raised, a small wavy line mouth.
 
 **085 · s076.png** · ~4:37  · Etiket: **KAÇ · SAVAŞ · KAYBOL**
 
@@ -521,7 +521,7 @@ A carved rock doorway in the ground behind a house, partly hidden under hay, war
 
 > Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor.
 
-A line of villagers leading goats and sheep and carrying sacks down into a rock-carved entrance, lamps in hand.
+A line of villagers leading goats and sheep and carrying sacks down into a rock-carved entrance, lamps in hand. Faces: hurried and worried, eyebrows slanted up, flat line mouths.
 
 **087 · geri dönüş: s006.png** · ~4:44
 
@@ -535,13 +535,13 @@ A line of villagers leading goats and sheep and carrying sacks down into a rock-
 
 > Bir çocuğun ağlaması, bir keçinin melemesi bile her şeyi bitirebilirdi.
 
-Inside a dark underground room lit by one oil lamp, a mother gently hushing a small child, a goat standing beside them, everyone silent and still.
+Inside a dark underground room lit by one oil lamp, a mother gently hushing a small child, a goat standing beside them, everyone silent and still. The mother: worried eyebrows slanted up, a finger to her lips, a thin flat mouth; the child: frightened raised eyebrows, a small downturned mouth.
 
 **090 · s079.png** · ~4:56 
 
 > Yukarıdan ayak sesleri geliyor.
 
-Cross-section of the ground: soldiers' boots walking along a village street on the surface, below them a dark rock room of silent villagers looking up at the ceiling.
+Cross-section of the ground: soldiers' boots walking along a village street on the surface, below them a dark rock room of silent villagers looking up at the ceiling. The villagers below: frightened raised eyebrows, thin flat line mouths.
 
 **091 · geri dönüş: s079.png** · ~4:58 · Animasyon: yukarıdaki askerler kadrajdan çıkar
 
@@ -551,7 +551,7 @@ Cross-section of the ground: soldiers' boots walking along a village street on t
 
 > Ama kimse kıpırdamıyor.
 
-Close view of a few frightened villagers in near darkness, wide eyes, eyebrows raised, one still lamp flame.
+Close view of a few frightened villagers in near darkness, one still lamp flame. Faces: frightened eyebrows raised high and slanted up in the middle, thin tight line mouths.
 
 **093 · geri dönüş: s079.png** · ~5:01 · Animasyon: yukarısı boş; aşağıda herkes hâlâ yukarı bakıyor
 
@@ -571,7 +571,7 @@ A vast medieval army camp with tents and horsemen spreading across an Anatolian 
 
 > bölge halkının yeraltına sığındığı anlatılır.
 
-Late medieval villagers hurrying into a hidden underground passage at night, lamps glowing.
+Late medieval villagers hurrying into a hidden underground passage at night, lamps glowing. Faces: hurried and worried, eyebrows slanted up, flat line mouths.
 
 **097 · geri dönüş: s004.png** · ~5:15
 
@@ -581,13 +581,13 @@ Late medieval villagers hurrying into a hidden underground passage at night, lam
 
 > Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı? Ne içti? Ne yedi?
 
-A small figure in a dim underground room, the flame of an oil lamp bending in a faint draft.
+A small figure in a dim underground room, the flame of an oil lamp bending in a faint draft. The figure's face: curious raised eyebrows, a small flat mouth, watching the flame.
 
 **099 · s084.png** · ~5:22 
 
 > Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?
 
-A soldier's silhouette with a torch at the top of carved stairs, peering down into darkness.
+A soldier with a torch at the top of carved stairs, peering down into darkness. The soldier's face: suspicious eyebrows angled down, a straight line mouth.
 
 ## Bölüm 4: Taşın içindeki şehir
 
@@ -605,13 +605,13 @@ An underground stable carved in tuff with stone feeding troughs and tethering ho
 
 > onları dar tünellerden aşağı indirmek neredeyse imkânsızdı.
 
-A donkey refusing to enter a very narrow, low tunnel while a small figure pulls its rope.
+A donkey refusing to enter a very narrow, low tunnel while a small figure pulls its rope. The figure's face: strained eyebrows angled down, a tight straight mouth.
 
 **103 · s087.png** · ~5:36  · Etiket: **ŞARAP İŞLİĞİ**
 
 > Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler.
 
-Underground wine press carved into rock: a stone basin where small figures tread grapes, juice flowing into a carved channel, lamp light.
+Underground wine press carved into rock: a stone basin where small figures tread grapes, juice flowing into a carved channel, lamp light. Faces: cheerful relaxed eyebrows, small upturned line mouths.
 
 **104 · s088.png** · ~5:41  · Etiket: **TANDIR**
 
@@ -627,7 +627,7 @@ An underground kitchen with a round clay tandoor oven set into the floor, flatbr
 
 > Burası, yaşamak için tasarlanmış.
 
-Busy underground daily life: small figures weaving, children playing, a woman carrying water, lamps in wall niches, warm atmosphere.
+Busy underground daily life: small figures weaving, children playing, a woman carrying water, lamps in wall niches, warm atmosphere. Faces: cheerful relaxed eyebrows, small upturned line mouths.
 
 **107 · s090.png** · ~5:51 
 
@@ -639,7 +639,7 @@ A spacious underground hall with a barrel-vaulted ceiling carved in rock and lon
 
 > Bunun bir okul olduğu düşünülüyor.
 
-The same vaulted hall with small children sitting on carved benches listening to a teacher.
+The same vaulted hall with small children sitting on carved benches listening to a teacher. The children: curious raised eyebrows, small upturned mouths; the teacher: calm eyebrows, a gentle smile.
 
 **109 · s092.png** · ~5:56  · Etiket: **KİLİSE**
 
@@ -669,7 +669,7 @@ A low carved rock ceiling blackened by centuries of soot above an old stone hear
 
 > Bir düşün: Haftalarca, o titrek ışıktan başka hiçbir şey görmeden yaşamak.
 
-A child sitting alone beside a tiny oil lamp in a dark rock room, looking at the flame, deep shadows around.
+A child sitting alone beside a tiny oil lamp in a dark rock room, looking at the flame, deep shadows around. The child's face: sad drooping eyebrows, a small downturned line mouth.
 
 **114 · s097.png** · ~6:14  · Etiket: **HAVALANDIRMA BACASI**
 
@@ -709,7 +709,7 @@ A traditional round millstone at an old watermill, close view.
 
 > bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar.
 
-A huge round stone door standing upright in a carved rock passage, a small human figure beside it for scale.
+A huge round stone door standing upright in a carved rock passage, a small human figure beside it for scale. The figure's face: eyebrows raised high in amazement, a small flat mouth.
 
 **121 · geri dönüş: s100.png** · ~6:39 · Etiket: **SÜRGÜ TAŞI**
 
@@ -719,13 +719,13 @@ A huge round stone door standing upright in a carved rock passage, a small human
 
 > Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.
 
-From inside a tunnel, two small figures rolling a massive round stone door across the passage with a wooden pole.
+From inside a tunnel, two small figures rolling a massive round stone door across the passage with a wooden pole. Faces: determined eyebrows angled down, tight straight line mouths.
 
 **123 · s104.png** · ~6:44  · Etiket: **SADECE İÇERİDEN**
 
 > Anlatılana göre bu taşlar sadece içeriden hareket ettirilebiliyordu.
 
-Inside a lamp-lit passage, a villager wedging a wooden beam behind a rolled round stone door that now seals the tunnel.
+Inside a lamp-lit passage, a villager wedging a wooden beam behind a rolled round stone door that now seals the tunnel. The villager's face: determined eyebrows angled down, a straight line mouth.
 
 **124 · s105.png** · ~6:49 
 
@@ -741,7 +741,7 @@ Seen from outside the passage: a smooth round stone door completely filling a da
 
 > Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.
 
-From outside, a soldier holding a torch faces a tunnel completely sealed by a round stone, only blank rock ahead.
+From outside, a soldier holding a torch faces a tunnel completely sealed by a round stone, only blank rock ahead. The soldier's face: frustrated eyebrows angled down, a downturned line mouth.
 
 **127 · s107.png** · ~6:58 
 
@@ -753,13 +753,13 @@ A very narrow, low carved corridor winding into darkness, barely the height of a
 
 > İçeri girmeyi başaran bir düşman,
 
-A soldier with a torch squeezing through a low dark doorway into a rock tunnel, seen from inside.
+A soldier with a torch squeezing through a low dark doorway into a rock tunnel, seen from inside. The soldier's face: nervous eyebrows slanted up, a tight flat mouth.
 
 **129 · s109.png** · ~7:03 
 
 > karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı.
 
-Soldiers crouching in single file through a low narrow tunnel holding torches, cramped.
+Soldiers crouching in single file through a low narrow tunnel holding torches, cramped. The soldiers' faces: uneasy eyebrows slanted up, tight flat mouths.
 
 **130 · s110.png** · ~7:07 
 
@@ -803,7 +803,7 @@ A narrow carved tunnel opening closed off by a simple iron gate, lamp light in f
 
 > Ama tehlike anında insanlar, belki de yüzeye hiç çıkmadan bir şehirden ötekine geçebiliyordu.
 
-Villagers with oil lamps and a donkey walking single file through a long narrow rock tunnel, darkness ahead.
+Villagers with oil lamps and a donkey walking single file through a long narrow rock tunnel, darkness ahead. Faces: calm and focused, relaxed eyebrows, straight line mouths.
 
 **138 · s116.png** · ~7:36 
 
@@ -847,13 +847,13 @@ A large simple low-poly clock with two hands standing on a single hexagonal tile
 
 > Bin dokuz yüz dokuz yılında Adana'daki kanlı olayların haberi yayılınca,
 
-A messenger on horseback arriving at a village at dusk, villagers gathering anxiously around him.
+A messenger on horseback arriving at a village at dusk, villagers gathering anxiously around him. The villagers: alarmed raised eyebrows, small downturned mouths; the messenger: grim eyebrows angled down.
 
 **146 · s121.png** · ~8:08 
 
 > bölgedeki bir köyün halkının büyük kısmının yeraltına sığındığı kayıtlara geçti.
 
-An early 1900s scholar writing in a notebook at a desk lit by an oil lamp, sketches of tunnels pinned on the wall.
+An early 1900s scholar writing in a notebook at a desk lit by an oil lamp, sketches of tunnels pinned on the wall. The scholar's face: thoughtful focused eyebrows, a straight line mouth.
 
 **147 · s122.png** · ~8:13  · Etiket: **1923**
 
@@ -889,7 +889,7 @@ A basement storage room where a wall has been built over an old arched opening, 
 
 > Tek bir halk değil. Belki Frigler başladı.
 
-A row of small figures from different eras standing side by side in front of a rock wall: an ancient Phrygian, a Roman, a Byzantine villager and an early 1900s villager.
+A row of small figures from different eras standing side by side in front of a rock wall: an ancient Phrygian, a Roman, a Byzantine villager and an early 1900s villager. Faces: proud calm eyebrows, gentle upturned line mouths.
 
 **154 · geri dönüş: s057.png** · ~8:35 · Etiket: **NESİLLER BOYU**
 
@@ -905,19 +905,19 @@ Many hands from different eras passing an oil lamp from one to the next in a cha
 
 > Neden kazdılar? Çünkü burada saklanmak bir korkaklık değil, bir hayatta kalma stratejisiydi.
 
-A family huddled safely together in a lamp-lit underground room, calm and protected, the round stone door closed behind them.
+A family huddled safely together in a lamp-lit underground room, calm and protected, the round stone door closed behind them. Faces: relieved calm eyebrows, small gentle upturned mouths.
 
 **157 · s128.png** · ~8:49 
 
 > Tehlike geçene kadar beklemek.
 
-An oil lamp burning low through a long night in an underground room, people asleep on carved benches.
+An oil lamp burning low through a long night in an underground room, people asleep on carved benches. Faces: asleep, eyes drawn as short curved lines, relaxed eyebrows.
 
 **158 · s129.png** · ~8:51 
 
 > Sonra yukarı çıkıp, hayata kaldığın yerden devam etmek.
 
-Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, soft sky.
+Villagers climbing out of an underground entrance into bright morning sunlight, returning to their fields, soft sky. Faces: relieved relaxed eyebrows, upturned smiling line mouths.
 
 **159 · s130.png** · ~8:54 
 
@@ -945,7 +945,7 @@ A modern construction site with excavators and new apartment blocks below a hill
 
 > bir kentsel dönüşüm kazısı sırasında başka bir yeraltı şehri bulundu.
 
-An excavator bucket breaking through soil and revealing carved tunnels underneath, workers looking in amazement.
+An excavator bucket breaking through soil and revealing carved tunnels underneath, workers looking in amazement. The workers' faces: eyebrows raised high in amazement, small flat line mouths.
 
 **164 · s134.png** · ~9:10 
 
