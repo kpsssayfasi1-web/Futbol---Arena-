@@ -86,7 +86,7 @@ def layer_mask(name, L):
 class Layer:
     def __init__(self, img, m, L):
         self.L = L; ys, xs = np.nonzero(m)
-        pad = 4; x0, y0 = max(0, xs.min() - pad), max(0, ys.min() - pad); x1, y1 = min(W, xs.max() + pad + 1), min(H, ys.max() + pad + 1)
+        pad = L.get('pad', 40 if L.get('rig') else 4); x0, y0 = max(0, xs.min() - pad), max(0, ys.min() - pad); x1, y1 = min(W, xs.max() + pad + 1), min(H, ys.max() + pad + 1)
         self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
         a = cv2.GaussianBlur(m[y0:y1, x0:x1].astype(np.float32) / 255, (0, 0), L.get('feather', 1.3))
         if L.get('soft_edge'):  # fade one side (e.g. waist seam) so the cut is invisible
@@ -97,7 +97,7 @@ class Layer:
             elif side == 'left': a *= np.clip((xx - v) / w, 0, 1)
             elif side == 'right': a *= np.clip((v - xx) / w, 0, 1)
         self.a = a; self.rgb = img[y0:y1, x0:x1].astype(np.float32)
-        self.pivot0 = ((x0 + x1) / 2, y1 - pad)
+        self.pivot0 = ((x0 + x1) / 2, min(H, ys.max() + 1))
         self.center = (float(xs.mean()), float(ys.mean()))
 
 def affine(angle_deg=0.0, pivot=(0, 0), dx=0.0, dy=0.0, sx=1.0, sy=1.0):
@@ -271,14 +271,12 @@ class Scene:
                 m = np.zeros((H, W), np.uint8); m[lay.y0:lay.y1, lay.x0:lay.x1] = (lay.a > 0.02).astype(np.uint8) * 255
                 hole |= cv2.dilate(m, np.ones((15, 15), np.uint8))
         if hole.any():
-            k = _key(self.name, 'bg', [l.L for l in self.layers if l.L.get('inpaint')])
+            k = _key(self.name, 'bgl', [l.L for l in self.layers if l.L.get('inpaint')])
             p = f'{CACHE}/{name}_bg_{k}.png'
             if os.path.exists(p): bg = cv2.imread(p)
             else:
-                small = cv2.inpaint(cv2.resize(self.img, (W // 2, H // 2)), cv2.resize(hole, (W // 2, H // 2)), 9, cv2.INPAINT_TELEA)
-                up = cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC)
-                hm = cv2.GaussianBlur(hole.astype(np.float32) / 255, (0, 0), 3)[:, :, None]
-                bg = (self.img * (1 - hm) + up * hm).astype(np.uint8)
+                import lama
+                bg = lama.inpaint(self.img, hole)
                 # keep stone texture: add back high-frequency grain from the surroundings
                 cv2.imwrite(p, bg)
             self.bg = bg.astype(np.float32)
@@ -312,9 +310,15 @@ class Scene:
         for f in self.flames:
             off = (0, 0)
             if f.attach:
-                lay = [l for l in self.layers if l.L['name'] == f.attach][0]
-                M = motion(lay.L, lay, t, d); bx, by = f.base
-                off = (M[0, 0] * bx + M[0, 1] * by + M[0, 2] - bx, M[1, 0] * bx + M[1, 1] * by + M[1, 2] - by)
+                lay = [l for l in self.layers if l.L['name'] == f.attach][0]; bx, by = f.base
+                if lay.L.get('rig'):
+                    import rig as _rig
+                    M = motion(lay.L, lay, t, d) if 'motion' in lay.L else affine()
+                    ox, oy = _rig.point_offset(lay.L['rig'], t, d, bx, by)
+                    off = (M[0, 0] * bx + M[0, 1] * by + M[0, 2] - bx + ox, M[1, 0] * bx + M[1, 1] * by + M[1, 2] - by + oy)
+                else:
+                    M = motion(lay.L, lay, t, d)
+                    off = (M[0, 0] * bx + M[0, 1] * by + M[0, 2] - bx, M[1, 0] * bx + M[1, 1] * by + M[1, 2] - by)
             f.draw(out, t, off)
         for lay in self.layers:
             if lay.L.get('top'): self._draw_layer(out, lay, t, d)
@@ -327,7 +331,14 @@ class Scene:
 
     def _draw_layer(self, out, lay, t, d):
         L = lay.L; m = L.get('motion', ('still',))
-        if m[0] == 'wave':
+        if L.get('rig'):
+            import rig as _rig
+            rgb, a = _rig.deform(lay, L['rig'], t)
+            tx, ty = _rig.travel(L['rig'], t, d)
+            M = motion(L, lay, t, d) if 'motion' in L else affine()
+            M = M.copy(); M[0, 2] += tx; M[1, 2] += ty
+            composite(out, lay, M, rgb, a)
+        elif m[0] == 'wave':
             rgb, a = wave_crop(lay, m[1], t); composite(out, lay, affine(), rgb, a)
         elif m[0] == 'aim':  # rod held at a pivot whose tip follows a point on another layer
             p = m[1]; tgt = [l for l in self.layers if l.L['name'] == p['target']][0]

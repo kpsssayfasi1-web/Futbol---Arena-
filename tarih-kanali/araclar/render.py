@@ -2,8 +2,48 @@
 import json, sys, math, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import canli, tablet
-from hareket import S as MOTION
+import canli, tablet, grafik
+from hareket import S as _MOTION_ALL
+import parallax, zlib
+
+KEEP_MOTION = {'breath', 'pendulum', 'wave', 'rotate', 'still'}   # no sliding / puppet figures
+def _clean(spec):
+    sp = dict(spec)
+    lays = [L for L in spec.get('layers', []) if not L.get('rig') and L.get('motion', ('still',))[0] in KEEP_MOTION]
+    names = {L['name'] for L in lays}
+    sp['layers'] = lays
+    if 'flame_attach' in sp: sp['flame_attach'] = [f for f in sp['flame_attach'] if f[2] in names]
+    return sp
+MOTION = {k: _clean(v) for k, v in _MOTION_ALL.items()}
+
+NO_PARALLAX_ANIM = {'dots', 'dots_two', 'roads', 'arrows_flow', 'frontier', 'frontier_zoom', 'greece', 'map_reveal', 'floors_light',
+                    'doors_close', 'visitable', 'clock', 'soldiers_exit', 'look_up', 'descend'}
+_shots = {}
+def shot_for(sc):
+    """a depth-parallax shot for an important scene (one per scene group)."""
+    key = (sc['img'], sc.get('mt0', sc['start']))
+    if key in _shots: return _shots[key]
+    if len(_shots) > 6: _shots.pop(next(iter(_shots)))
+    name = sc['img']; im = canli.image(name)
+    import derinlik
+    q = derinlik.depth(name, im)
+    thr, _ = cv2.threshold((q * 255).astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    split = float(np.clip(thr / 255 + 0.04, 0.35, 0.85))
+    fgq = q[q > split]; near = float(np.percentile(fgq, 60)) if fgq.size else 0.8
+    mid = float(np.median(q))
+    v = zlib.crc32(f"{sc['no']}".encode()) % 5
+    if v == 0: cam = dict(tz=(0.0, 0.07), tx=(0, 0), ty=(0, 0), focus=(near, near))
+    elif v == 1: cam = dict(tz=(0.02, 0.04), tx=(-46, 46), ty=(0, 0), focus=(near, near))
+    elif v == 2: cam = dict(tz=(0.02, 0.04), tx=(46, -46), ty=(6, -6), focus=(near, near))
+    elif v == 3: cam = dict(tz=(0.0, 0.06), tx=(20, -20), ty=(18, -12), focus=(near, mid))
+    else: cam = dict(tz=(0.07, 0.0), tx=(-24, 24), ty=(0, 0), focus=(mid, near))
+    cam.update(split=split, pivot=mid, dof=5.0, bloom=0.55, grain=2.4, handheld=1.3, zoom=1.035)
+    spec = MOTION.get(name, {})
+    sh = parallax.Shot(name, spec, cam); _shots[key] = sh
+    return sh
+
+def use_parallax(sc):
+    return sc['img'] in _MOTION_ALL and sc.get('anim', '') not in NO_PARALLAX_ANIM and not MOTION.get(sc['img'], {}).get('cam')
 
 W, H, FPS = 1920, 1080, 30
 ROOT = '/tmp/claude-0/s/744081443849/scratchpad'
@@ -251,58 +291,46 @@ def overlay_image_space(img, sc, t, p):
     if m == 'dots':
         n = len(S032_DOTS); order = sorted(range(n), key=lambda i: (S032_DOTS[i][0] * 0.3 + S032_DOTS[i][1]))
         for k, i in enumerate(order):
-            t0 = 0.15 * d + 0.65 * d * k / n
-            if t > t0: pin(img, S032_DOTS[i], TURQ if i != 20 else TERRA, (t - t0) / 0.45, 22)
+            t0 = 0.15 * d + 0.6 * d * k / n
+            grafik.marker(img, S032_DOTS[i], grafik.CRIMSON if i == 20 else grafik.GOLD, (t - t0) / 0.45, t + k * 0.13, 10, pulse=(i == 20))
     elif m == 'dots_two':
-        q = ease((t - 0.2) / 0.4); pin(img, DERINKUYU, TURQ, (t - 0.2) / 0.5, 32)
-        lab1 = cached('lab_dk', lambda: text_rgba('DERİNKUYU', 44, sw=6))
-        lab2 = cached('lab_km', lambda: text_rgba('KAYMAKLI', 44, sw=6))
-        blit_img(img, lab1, DERINKUYU[0] + 10, DERINKUYU[1] + 62, q)
-        q2 = ease((t - 0.6) / 0.4)
-        if q2 > 0:
-            pin(img, KAYMAKLI, TERRA, (t - 0.6) / 0.5, 32); blit_img(img, lab2, KAYMAKLI[0], KAYMAKLI[1] + 62, q2)
-        q3 = ease((t - 1.0) / max(0.5, d - 1.4))
+        path = smooth([DERINKUYU, (1120, 520), (1060, 330), KAYMAKLI])
+        q3 = ease((t - 0.9) / max(0.5, d - 1.4))
         if q3 > 0:
-            seg = poly_partial(smooth([DERINKUYU, (1120, 520), (1060, 330), KAYMAKLI]), q3)
-            if len(seg) > 1: draw_dashed(img, seg, TERRA, 7, 20, 12, phase=t * 40)
+            seg = poly_partial(path, q3); grafik.dashed(img, seg, grafik.WHITE, 4, 18, 12, phase=-t * 30)
+        grafik.marker(img, DERINKUYU, grafik.GOLD, (t - 0.2) / 0.5, t, 15)
+        grafik.marker(img, KAYMAKLI, grafik.TEAL, (t - 0.6) / 0.5, t + 0.3, 15)
+        lab1 = cached('lab_dk', lambda: tag_rgba('DERİNKUYU')); lab2 = cached('lab_km', lambda: tag_rgba('KAYMAKLI'))
+        blit_img(img, lab1, DERINKUYU[0], DERINKUYU[1] + 52, ease((t - 0.4) / 0.4))
+        blit_img(img, lab2, KAYMAKLI[0], KAYMAKLI[1] + 52, ease((t - 0.8) / 0.4))
     elif m in ('roads', 'arrows_flow', 'frontier', 'frontier_zoom', 'greece', 'map_reveal_dot'):
         pr = 1.0 if m != 'roads' else ease((t - 0.1) / max(0.6, d * 0.75))
         for road in (ROAD_E, ROAD_W):
-            seg = poly_partial(road, pr); draw_path(img, seg, TURQ, 9)
-            if 0.02 < pr < 1 and len(seg) > 3: arrow_head(img, seg[-1], seg[-1] - seg[-4], TURQ, 30)
-        pulse = 1 + 0.12 * math.sin(t * 4.0)
-        ring(img, CAPPA, 30 * pulse, TERRA, 7, True)
-        if m != 'map_reveal_dot':
-            u = (t * 0.8) % 1; ring(img, CAPPA, 34 + 60 * u, TERRA, 4, False, 0.7 * (1 - u))
+            seg = poly_partial(road, pr)
+            if len(seg) > 1: grafik.route(img, seg, grafik.GOLD, 6, 16)
+            if m == 'roads' and 0.02 < pr < 1:
+                f = img.astype(np.float32); grafik.glow_dot(f, seg[-1][0], seg[-1][1], 9, grafik.WHITE, 1.2); img[:] = np.clip(f, 0, 255).astype(np.uint8)
         if m == 'arrows_flow':
-            for k in range(3):
-                ph = ((t / 2.6) + k / 3) % 1
-                a = point_at(ROAD_E, ph); b = point_at(ROAD_E, min(1, ph + 0.01)); arrow_head(img, b, b - a, TERRA, 36)
-                a = point_at(ROAD_W, ph); b = point_at(ROAD_W, min(1, ph + 0.01)); arrow_head(img, b, b - a, TERRA, 36)
-                # reverse direction
-                ph2 = 1 - ph
-                a = point_at(ROAD_E, ph2); b = point_at(ROAD_E, max(0, ph2 - 0.01)); arrow_head(img, b, b - a, LAMP, 30)
-                a = point_at(ROAD_W, ph2); b = point_at(ROAD_W, max(0, ph2 - 0.01)); arrow_head(img, b, b - a, LAMP, 30)
+            grafik.flow(img, ROAD_E, t, 3, 0.25, grafik.WHITE, 6); grafik.flow(img, ROAD_W, t, 3, 0.25, grafik.WHITE, 6)
+            grafik.flow(img, ROAD_E, t + 0.5, 2, 0.2, grafik.CRIMSON, 5, reverse=True); grafik.flow(img, ROAD_W, t + 0.5, 2, 0.2, grafik.CRIMSON, 5, reverse=True)
+        grafik.marker(img, CAPPA, grafik.CRIMSON, 1.0 if m != 'roads' else (t - 0.3) / 0.5, t, 14)
         if m in ('frontier', 'frontier_zoom'):
             fp = ease((t - 0.2) / max(0.6, d * 0.6)) if m == 'frontier' else 1.0
-            blink = 1.0 if m == 'frontier' else 0.55 + 0.45 * math.cos(2 * math.pi * t / 0.9)
             seg = poly_partial(FRONTIER, fp)
-            if len(seg) > 1:
-                ov = img.copy(); draw_dashed(ov, seg, TERRA, 14, 30, 14, phase=t * 30)
-                cv2.addWeighted(ov, blink, img, 1 - blink, 0, img)
+            if len(seg) > 1: grafik.dashed(img, seg, grafik.CRIMSON, 8, 28, 14, phase=-t * 25)
         if m == 'greece':
             gp = ease((t - 0.2) / max(0.6, d * 0.7))
             seg = poly_partial(GREECE, gp)
-            if len(seg) > 2:
-                draw_path(img, seg, TERRA, 12); arrow_head(img, seg[-1], seg[-1] - seg[-3], TERRA, 44)
-            lab = cached('lab_gr', lambda: text_rgba('YUNANİSTAN', 42, sw=6))
-            if gp > 0.85: blit_img(img, lab, 230, 330, ease((gp - 0.85) / 0.15))
+            if len(seg) > 3:
+                grafik.route(img, seg, grafik.TEAL, 6, 16); grafik.chevron(img, seg[-1], seg[-1] - seg[-4], grafik.TEAL, 28)
+            lab = cached('lab_gr', lambda: tag_rgba('YUNANİSTAN'))
+            if gp > 0.85: blit_img(img, lab, 230, 340, ease((gp - 0.85) / 0.15))
     elif m == 'floors_light':
         src = img.copy(); dark = (src.astype(np.float32) * 0.38).astype(np.uint8)
         out = dark.copy()
         for k, (y0, y1) in enumerate(FLOORS):
             t0 = 0.1 * d + 0.8 * d * k / len(FLOORS)
-            q = ease((t - t0) / 0.5)
+            q = ease((t - t0) / 0.7)
             if q > 0:
                 out[y0:y1] = (dark[y0:y1].astype(np.float32) * (1 - q) + src[y0:y1].astype(np.float32) * q).astype(np.uint8)
         out[:205] = src[:205]
@@ -310,28 +338,27 @@ def overlay_image_space(img, sc, t, p):
     elif m == 'doors_close':
         for k, (x, y) in enumerate(DOORS):
             t0 = 0.1 * d + 0.75 * d * k / len(DOORS)
-            q = ease((t - t0) / 0.45)
-            if q > 0:
-                cx = x + 120 * (1 - q); ang = -(120 * (1 - q)) / 42
-                stone_door(img, (cx, y - 4 * abs(math.sin(q * math.pi * 3)) * (1 - q)), 42, ang, min(1, q * 2.5))
-                if q >= 1 and t - t0 - 0.45 < 0.4:   # thud ring when it locks
-                    u = (t - t0 - 0.45) / 0.4; ring(img, (x, y), 40 + 40 * u, CREAM, 4, False, 1 - u)
+            grafik.spotlight(img, (x, y), 58, (t - t0) / 0.6, t)
     elif m == 'visitable':
         q = ease((t - 0.3) / 1.2)
         grad = cached('vgrad', lambda: np.clip((np.arange(H) - 760) / 160.0, 0, 1)[:, None, None].astype(np.float32))
         img[:] = (img.astype(np.float32) * (1 - 0.78 * q * grad)).astype(np.uint8)
     elif m == 'clock':
         q = ease((t - 0.3) / max(0.6, d * 0.55))
-        if q > 0:
-            ov = img.copy()
-            # 12 o'clock = -90 deg in cv2 coords; 11 o'clock = -120
-            cv2.ellipse(ov, CLOCK_C, (CLOCK_R, CLOCK_R), 0, -120, -120 + 30 * q, bgr(TURQ), -1, cv2.LINE_AA)
-            cv2.addWeighted(ov, 0.62, img, 0.38, 0, img)
-            cv2.ellipse(img, CLOCK_C, (CLOCK_R, CLOCK_R), 0, -120, -120 + 30 * q, bgr(CREAM), 5, cv2.LINE_AA)
+        if q > 0.01: grafik.wedge(img, CLOCK_C, CLOCK_R, -120, -120 + 30 * q, grafik.GOLD, 0.45)
+
+def tag_rgba(text):
+    """small map label: cream caps with soft dark backing."""
+    f = font(34, 'ExtraBold'); bb = f.getbbox(text); w, h = bb[2] - bb[0] + 44, bb[3] - bb[1] + 26
+    im = Image.new('RGBA', (w + 30, h + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((15, 15, 15 + w, 15 + h), radius=h // 2, fill=(20, 24, 38, 190))
+    d.text((15 + 22 - bb[0], 15 + 13 - bb[1]), text, font=f, fill=(255, 245, 230, 255))
+    im = Image.alpha_composite(im.filter(ImageFilter.GaussianBlur(0)), Image.new('RGBA', im.size, (0, 0, 0, 0)))
+    return np.asarray(im)
 
 def overlay_screen(frame, sc, t, p):
     m = sc.get('anim', '')
-    if m == 'question':
+    if m == 'question_off':
         q = ease((t - 0.2) / 0.35)
         g = cached('qmark', lambda: text_rgba('?', 400, fill=TERRA, sw=16))
         if q > 0:
@@ -385,14 +412,19 @@ def make_frame(plan, T):
         si = 0
         while si + 1 < len(scenes) and T >= scenes[si + 1]['start']: si += 1
         sc = scenes[si]; t = T - sc['start']; p = t / sc['dur'] if sc['dur'] > 0 else 0
-        if sc['img'] in MOTION:
-            mt = T - sc.get('mt0', sc['start']); md = sc.get('mdur', sc['dur'])
-            img = canli.get(sc['img'], MOTION[sc['img']]).render(mt, md)
+        mt = T - sc.get('mt0', sc['start']); md = sc.get('mdur', sc['dur'])
+        if use_parallax(sc):
+            frame = shot_for(sc).render(mt, md)
+            if sc.get('anim') == 'punch':
+                frame = cv2.warpAffine(frame, cam_matrix(sc, p, t), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         else:
-            img = base_image(sc['img']).copy()
-        overlay_image_space(img, sc, t, p)
-        M = cam_matrix(sc, p, t)
-        frame = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            if sc['img'] in MOTION:
+                img = canli.get(sc['img'], MOTION[sc['img']]).render(mt, md)
+            else:
+                img = base_image(sc['img']).copy()
+            overlay_image_space(img, sc, t, p)
+            M = cam_matrix(sc, p, t)
+            frame = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         overlay_screen(frame, sc, t, p)
         # end darkening
         if sc.get('fade_to'):

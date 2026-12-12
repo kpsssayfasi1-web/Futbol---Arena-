@@ -9,6 +9,10 @@ Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla vid
 4. `build.py`: ses düzeltmesi, sahne zamanları, uzun çekimlerin bölünmesi, bilgi kartlarının anahtar kelimeye göre zamanlanması (LABELS), altyazı, efektler, müzik ve −14 LUFS miks. `plan.json` yazar.
 
 ## Görüntü
+- `parallax.py`: önemli anlarda "maketi gerçek kamerayla çekme": Depth Anything (ONNX) derinliği, iki katman + LaMa (ONNX) ile açılan boşluk dolgusu, kamera itme/kaydırma, odak kayması (alan derinliği), el kamerası kıpırtısı, ışık parlaması, gren.
+- `derinlik.py`, `lama.py`: derinlik haritası ve boşluk doldurma (CPU, önbellekli). `prepass.py`: render öncesi derinlik/dolguları paralel hazırlar.
+- `grafik.py`: belgesel hareketli grafikleri: ışıldayan rotalar, rota üzerinde akan ışık parçacıkları, nabız atan konum noktaları, kesikli sınır, ışık halkası vurgusu, saat dilimi.
+- Figür kaydırma ve eklemli yürütme (kukla) denendi, gerçekçi bulunmadı; kullanılmıyor. Figürlerde yalnız nefes; ortamda alev, ışık, toz, kar, su, duman.
 - `canli.py`: görselleri canlandıran motor. SlimSAM ile kişi/nesne maskeleri, arka plan doldurma, katman hareketleri (nefes, yürüme, sallanma, çekiç vuruşu, sarkaç, yuvarlanma, bayrak dalgası…), alev titremesi ve ışık, toz, kar, kül, duman, kıvılcım, su, kuş, yıldız, şimşek gibi efektler. Her şey zamanın saf fonksiyonu; paralel render güvenli.
 - `hareket.py`: her görselin hareket tarifi (koordinatlar 1920×1080 görsel uzayında).
 - `sam.py`: SlimSAM ONNX nokta-istemli maske (modeller `scratchpad/models/sam/onnx/`).
