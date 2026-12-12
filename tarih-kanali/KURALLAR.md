@@ -11,7 +11,7 @@ Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı
 - Kanalın kendi karakteri, maskotu ya da sunucusu yok. İnsanlar sahnelerde sade çizgi film figürleri olarak görünür; tekrar eden bir kahraman yok. İzleyiciyi hikâyeye anlatıcının "sen" diye hitabı bağlar.
 - Görsellerin içinde yazı yok. Etiketleri Claude montajda el yazısı görünümüyle ekler. Altyazı her zeminde okunur (koyu yarı saydam şerit).
 - Anlatım videonun ilk saniyesinde başlar. Jenerik, logo, sayaç yok; ilk karede yıl el yazısıyla görünür.
-- Video en az 8:00 (reklam arası için), hedef 8:15–8:45. Neredeyse her cümleye bir görsel; sahne başına ortalama 3,7 saniye.
+- Video en az 8:30, hedef 9:00 ve üstü; konu derinse 10, 15, hatta 20+ dakika. Referansın temposu (sahne başına 3,7 sn) alt sınırdır: ortalama hiçbir videoda bunu aşmaz, gerektiğinde daha sık görsel kullanılır (hedef 3,3–3,5 sn).
 - Ses: anlatım önde; altında çok kısık tek bir sakin ortam müziği ve videoda 6–10 anlamlı ses efekti. Son seviye −14 LUFS.
 - Sözlü "abone ol / beğen / yorum yaz" çağrısı yok. Video güçlü bir son cümleyle biter; ardından 12 saniyelik bitiş ekranı.
 - Niş: İnsanlığın ve Anadolu'nun cevapsız soruları. Başlık formülü: bir sır + Ne Oldu? / Neden? / Kim?
@@ -22,11 +22,11 @@ Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (yaklaşık 780 bin izlenme
 
 | Ölçülen | Referans | Bizim kural |
 |---|---|---|
-| Süre | 8:20 | 8:15–8:45, en az 8:00 |
-| Anlatım | `1.108 kelime, 132 cümle, cümle başına 8,4 kelime` | `1.150–1.250 kelime, kısa cümleler` |
+| Süre | 8:20 | En az 8:30, hedef 9:00+; konu derinliğine göre 10–20+ dk |
+| Anlatım | `1.108 kelime, 132 cümle, cümle başına 8,4 kelime` | `En az ~1.300 kelime (9 dk); her ek dakika ~140 kelime; kısa cümleler` |
 | Konuşma hızı | Dakikada 134 kelime, saniyede 5,8 hece | Aynı; süre hesabı bu hızla yapılır |
 | Sahne | 136 sahne; neredeyse her cümle bir sahne | Aynı ölçü: Derinkuyu 137 sahne |
-| Sahne süresi | Ortalama 3,7 sn; en kısa 1,6, en uzun 6,1 | Ortalama 3,5–4 sn, en fazla 6 sn |
+| Sahne süresi | Ortalama 3,7 sn; en kısa 1,6, en uzun 6,1 | Ortalama en fazla 3,7 sn (alt sınır), hedef 3,3–3,5 sn; en fazla 6 sn |
 | Kesme | Hepsi düz kesme; kesme yeni cümlenin başında | Aynı |
 | Kamera | Görseller durağan; yakınlaşma ya da kayma yok | Durağan; en fazla %2–3 çok yavaş yaklaşma |
 | Görsel tekrarı | Her sahne yeni görsel; birkaç bilinçli geri dönüş | Aynı |
@@ -123,8 +123,12 @@ Görsellerde yazı olmadığı için bütün yazılar montajda eklenir; Türkçe
 
 Referansın ritmi: neredeyse her cümle yeni bir görsel, durağan görüntü, düz kesme.
 
-- Her cümle bir sahne. Kısa cümleler aynı görselde birleşir (2 saniyenin altı), uzun cümle ikiye bölünür (6 saniyenin üstü).
-- Sahne başına ortalama 3,5–4 saniye; çok kısa vurucu cümleler ("Oyuldu.") 1,5 saniyeye kadar inebilir.
+- Her cümle bir sahne. Çok kısa cümleler aynı görselde birleşir (1,5 saniyenin altı); 4,5–5 saniyeyi aşan cümle doğal bir virgülde ikiye bölünür, iki ayrı görsel.
+- Referansın 3,7 saniyelik ortalaması bir tavandır, hedef değil: ortalama 3,3–3,5 saniye. Derinkuyu: 167 sahne, ortalama 3,36 sn (referans 3,66).
+- Sayılan listelerde her öge kendi görselini alır (peribacaları · kiliseler · güvercinlikler).
+- Gerilim anlarında kısa cümleler ve 2 saniyelik hızlı kesmeler (Derinkuyu: "Yukarıdan ayak sesleri geliyor. Sonra sesler uzaklaşıyor.").
+- Uzun videolarda tempo düşmez: sahne sayısı süreyle birlikte artar, dakikada ~18 sahne (10 dk ≈ 180, 15 dk ≈ 270, 20 dk ≈ 360 sahne).
+- Çok kısa vurucu cümleler ("Oyuldu.") 1,5 saniyeye kadar inebilir.
 - Kesme, yeni cümlenin başladığı anda yapılır (cümle arasındaki kısa sessizliğin sonunda).
 - Görüntü durağandır; en fazla %2–3 çok yavaş yaklaşma. Kayma, döndürme, geçiş efekti yok. Hareket çizimden gelir: etiket, ok ve harita yolları çizilerek belirir.
 - Her sahne yeni görsel. İstisna: geri dönüşler. Önemli imgeler (ör. kazma, kesit, duvar) sonda bilinçli olarak yeniden gösterilir; haritalar ve büyük kesitler üzerine çizilerek beliren yol, ok, nokta animasyonlarıyla birkaç kez kullanılır.
@@ -164,7 +168,7 @@ Referansın anlatım tekniği; Derinkuyu metni bu kurallara göre düzenlendi.
 - Yanlış bilinen bir şey düzeltilir (referans: "Bu resim baştan beri yanlıştı.").
 - Kesin olmayan bilgi temkinli yazılır: "düşünülüyor", "tahmin ediliyor", "anlatılır". Uydurma ayrıntı yok; canlandırmalar canlandırma olarak sunulur.
 - Rakamlar ve yıllar yazıyla yazılır (seslendirme doğru okusun).
-- Uzunluk: 1.150–1.250 kelime, yaklaşık 8.000–8.500 karakter (= ElevenLabs kredisi). Kaynaklar metnin sonunda.
+- Uzunluk: en az ~1.300 kelime ve ~9.200 karakter (9 dakika); her ek dakika ~140 kelime, ~1.000 karakter. Karakter sayısı = ElevenLabs kredisi. Süreyi konu belirler: derin konu 10–20+ dakikaya uzar, ama dolgu cümle yazılmaz. Kaynaklar metnin sonunda.
 
 ## 11. Kapanış, abone ve beğeni
 
@@ -224,3 +228,4 @@ Videonun ömrü yüklemeden sonra başlar.
 - 11 Aralık 2026 (gece): Kullanıcı: "Tamam bu, bu stil tarzını kilitle." Stil kilitlendi; bundan sonraki bütün videolarda bu stil cümlesi aynen kullanılır, sadece palet değişir.
 - 11 Aralık 2026 (gece): Kullanıcı kararları Claude'a bıraktı: "Referans videosunu baştan sona tekrar incele ... tüm durumları en güzel şekilde belirle." Referans incelendi (136 sahne, tam anlatım dökümü, ses ölçümü). Değişenler: yıl sayacı + imza sesi kaldırıldı (anlatım ilk saniyede başlar); müzik ve efekt yok; her cümleye bir durağan görsel; kamera hareketi yok denecek kadar az; etiketler el yazısı görünümlü; sözlü abone/beğen çağrısı yok, bitiş ekranı var; kapanış son cümlesi başa döner; konuşma hızı 5,8 hece/sn. Stil cümlesi değişmedi.
 - 12 Aralık 2026: Kullanıcı görsel stili ve iyileştirmeleri Claude'a bıraktı. Stil cümlesine iki ekleme: figürlerde duygu taşıyan basit kaşlar, görselin alt kenarı sade (altyazı için). "Referanstan daha iyi" bölümü eklendi: okunur altyazı, kısık ortam müziği + 6–10 ses efekti, çizilerek beliren etiketler, izleyiciye soru, bitiş ekranı, İngilizce altyazı, Shorts. Metne "Sen olsan hangisini seçerdin?" eklendi.
+- 12 Aralık 2026: Kullanıcı: "Sahne sayısında referans en az olan ölçek olsun, gerektiğinde artır. Minimum süremiz 8,5–9 dakika; konuya göre 10–15, hatta 20+ dakika." Süre kuralı en az 8:30 / hedef 9:00+ oldu; sahne ortalaması tavanı 3,7 sn, hedef 3,3–3,5 sn. Derinkuyu metni 1.311 kelimeye çıktı (~9:21): tüf depoları, ayak sesleri gerilimi, isli tavanlar, içeriden açılan taşlar, Kaymaklı tüneli. Sahne listesi 167 sahne, 136 görsel.

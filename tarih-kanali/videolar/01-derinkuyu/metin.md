@@ -60,7 +60,7 @@ Bir binanın yaşını tuğlasından, harcından anlarsın. Ama burada eklenmiş
 
 Yine de bir şüpheli var: Frigler. Yaklaşık iki bin yedi yüz yıl önce Orta Anadolu'da yaşayan, Kral Midas efsanesiyle bilinen bu halkın ilk tünelleri açmış olabileceği düşünülüyor. Bazı araştırmacılar izi daha da geriye, Hititlere kadar sürüyor.
 
-İlk odalar büyük ihtimalle sadece serin depolar ve kış sığınaklarıydı.
+İlk odalar büyük ihtimalle sadece serin depolar ve kış sığınaklarıydı. Çünkü tüfün bir özelliği daha var: İçini yaz kış neredeyse aynı serinlikte tutar. Kapadokya'da bugün bile, kayaya oyulmuş depolarda tonlarca limon ve patates, hiçbir soğutucu olmadan saklanıyor.
 
 Şimdi kendini onların yerine koy. Elinde bir kazma ve titreyen bir kandil var. Her gün birkaç sepet taş çıkarıyorsun. Senin ömrün belki tek bir odaya yetiyor. Torunların bir kat daha aşağı iniyor. Onların torunları, bir kat daha. Derinkuyu büyük ihtimalle böyle büyüdü: yavaş yavaş, nesilden nesile.
 
@@ -68,7 +68,7 @@ Yine de bir şüpheli var: Frigler. Yaklaşık iki bin yedi yüz yıl önce Orta
 
 Ama bir mahzen ile seksen beş metrelik bir şehir arasında dağlar kadar fark var. Birileri bu küçük odaları bir yeraltı kalesine çevirdi. Ve bunun için çok iyi bir nedenleri vardı.
 
-Etiketler: İNŞA DEĞİL, OYMA | FRİGLER · MÖ 8.–7. YÜZYIL | KRAL MİDAS | HİTİTLER? | NESİLDEN NESİLE | KSENOFON · ~MÖ 400
+Etiketler: İNŞA DEĞİL, OYMA | FRİGLER · MÖ 8.–7. YÜZYIL | KRAL MİDAS | HİTİTLER? | NESİLDEN NESİLE | YAZ KIŞ SERİN | KSENOFON · ~MÖ 400
 
 ## Bölüm 3: Kaybolmanın sanatı
 
@@ -88,6 +88,8 @@ Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.
 
 Tehlike haberi gelince bütün köy, hayvanlarıyla, erzakıyla yerin altına iniyor. Akıncılar geldiğinde boş evler, sessiz bir köy buluyor. İnsanlar ise ayaklarının altında, nefeslerini tutup bekliyor. Bir çocuğun ağlaması, bir keçinin melemesi bile her şeyi bitirebilirdi.
 
+Yukarıdan ayak sesleri geliyor. Sonra sesler uzaklaşıyor. Ama kimse kıpırdamıyor. Çünkü kimse, yukarıda neyin beklediğini bilmiyor.
+
 Bu yöntem o kadar işe yaradı ki yüzyıllar boyunca bırakılmadı. On dördüncü yüzyılda Timur'un ordusu Anadolu'ya girdiğinde de bölge halkının yeraltına sığındığı anlatılır.
 
 Ama bu, akla zor sorular getiriyor. Haftalarca yerin altında kalan binlerce insan nasıl nefes aldı? Ne içti? Ne yedi? Ve düşman peşlerinden aşağı inmeye kalkarsa ne oldu?
@@ -104,21 +106,23 @@ Biraz daha aşağıda şarap ve yağ işlikleri, erzak depoları, yemekhaneler. 
 
 Daha da aşağıda, tonozlu tavanı olan geniş bir oda. Bunun bir okul olduğu düşünülüyor. Ve en alt katlarda, kayaya oyulmuş bir kilise.
 
-Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu.
+Her yerde duvarlara oyulmuş küçük nişler var: kandiller için. Burada gün ışığı hiç yoktu. Bazı odaların tavanları, yüzyıllar boyunca yanan kandillerin ve ocakların isiyle hâlâ kapkara. Bir düşün: Haftalarca, o titrek ışıktan başka hiçbir şey görmeden yaşamak.
 
 Peki bu derinlikte binlerce insan nasıl nefes aldı? Cevap: dikey bacalar. Yüzeyden derinlere inen bu bacalar, şehrin ciğerleriydi. Bunlardan biri yaklaşık elli beş metre derinliğinde ve kuyu olarak kullanılmış. İlçenin adı da bu derin kuyulardan geliyor: Derinkuyu.
 
 Ve şimdi, başta sana söz verdiğim sır. Şehrin kapıları.
 
-Değirmen taşına benzeyen, bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar. Bunlara sürgü taşı deniyor. Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu. Ve her kat ayrı ayrı mühürlenebiliyordu. Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.
+Değirmen taşına benzeyen, bir metreyi aşan çapta, yüzlerce kilo ağırlığında yuvarlak taşlar. Bunlara sürgü taşı deniyor. Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu. Anlatılana göre bu taşlar sadece içeriden hareket ettirilebiliyordu. Dışarıdan, tutunacak hiçbir yer yoktu. Ve her kat ayrı ayrı mühürlenebiliyordu. Dışarıdan gelen biri için geçit, bir anda taş bir duvara dönüşüyordu.
 
 Koridorlar da tesadüfen dar ve alçak olmayabilir. İçeri girmeyi başaran bir düşman, karanlıkta, eğilmiş halde, tek sıra ilerlemek zorundaydı. Ve bir sonraki köşede onu kimin beklediğini bilemezdi.
 
 Bugüne kadar bu şehre açılan altı yüzden fazla giriş bulundu. Bir kısmı, tıpkı bin dokuz yüz altmış üçteki o ev gibi, sıradan evlerin bodrumlarında.
 
+Üstelik bu şehrin bir de kardeşi var. Derinkuyu'nun, kuzeydeki Kaymaklı yeraltı şehrine sekiz dokuz kilometrelik bir tünelle bağlı olduğu düşünülüyor. Bu tünel bugün ziyarete kapalı. Ama tehlike anında insanlar, belki de yüzeye hiç çıkmadan bir şehirden ötekine geçebiliyordu.
+
 Bu kadar kusursuz bir sığınak, peki nasıl oldu da tamamen unutuldu?
 
-Etiketler: AHIR | ŞARAP İŞLİĞİ | TANDIR | OKUL? | KİLİSE | HAVALANDIRMA BACASI | ~55 M KUYU | SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO | 600+ GİRİŞ
+Etiketler: AHIR | ŞARAP İŞLİĞİ | TANDIR | OKUL? | KİLİSE | HAVALANDIRMA BACASI | ~55 M KUYU | SÜRGÜ TAŞI · 1 M+ · YÜZLERCE KİLO | 600+ GİRİŞ | KAYMAKLI ↔ DERİNKUYU · ~8–9 KM
 
 ## Kapanış: Neden unutuldu?
 
@@ -151,4 +155,6 @@ Etiketler: 1909 | 1923 · NÜFUS MÜBADELESİ | ~40 YIL UNUTULDU | KİM? → NES
 - [Ksenofon, Anabasis 4.5.25 (Perseus)](https://cts.perseids.org/read/greekLit/tlg0032/tlg006/perseus-eng2/4.5.17-4.5.36): kuyu ağzı gibi girişli yeraltı evleri, merdiven, hayvanlar
 - [National Geographic, Nevşehir yeraltı şehri (2015)](https://www.nationalgeographic.com/history/article/150325-underground-city-cappadocia-turkey-archaeology): 2014 keşfi, Derinkuyu'dan büyük olabileceği tahmini
 - [Hürriyet Daily News, Nevşehir'de yeraltı şehri (2014)](https://www.hurriyetdailynews.com/massive-ancient-underground-city-discovered-in-turkeys-nevsehir--76196): kentsel dönüşüm kazısı sırasında bulunması
+- [Kaymaklı Underground City, Wikipedia (İngilizce)](https://en.wikipedia.org/wiki/Kaymakl%C4%B1_Underground_City): Derinkuyu ile 8–9 km tünel bağlantısı
+- [Anadolu Ajansı, Cappadocia: a natural cold room](https://aa.com.tr/en/life/cappadocia-a-natural-cold-room-in-central-turkey/185598): tüf depolarda soğutucusuz limon ve patates saklama
 - [EarthDate, Lost Underground City](https://www.earthdate.org/episodes/lost-underground-city): sürgü taşlarının boyutu ve ağırlığı
