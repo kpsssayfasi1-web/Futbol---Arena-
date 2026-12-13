@@ -3,6 +3,13 @@
 Bu depo "Chess Lab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
 klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
 
+## Güncel plan (14 Aralık 2026 – 10 Ocak 2027)
+
+Bu depo yalnızca Chess Lab içindir; başka kanal yok. Geçerli strateji, format dağılımı (deney %40, ders %35,
+Türk satranç hikâyeleri %25), tempo, kapak kuralları ve 4 haftalık takvim `chess-shorts/DEVIR-NOTU.md` dosyasında.
+Her oturumda önce onu oku. Aşağıdaki kurallarla ya da `YAYIN-PLANI.md` ile çelişen yerde (yayın günleri, günlük
+Shorts sayısı, uzun video sonundaki soru) devir notu geçerlidir.
+
 ## Oturum başlangıcı
 
 Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
