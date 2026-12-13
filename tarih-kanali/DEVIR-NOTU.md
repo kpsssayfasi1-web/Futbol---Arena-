@@ -13,7 +13,7 @@ Yeni bir oturumda önce bu dosyayı, sonra `KURALLAR.md` dosyasını (kanalın k
 
 ## Kilitlenen kararlar
 1. **Format (2026-12-12, kullanıcı):** Uzun video, en az 8:30, hedef 9:00 ve üstü; konu derinse 10, 15, hatta 20+ dakika (dolgu yok, süreyi konu belirler). Shorts sadece uzun videolardan kesilmiş fragmanlar.
-2. **Niş:** "İnsanlığın ve Anadolu'nun cevapsız soruları." Konuların ~%60'ı Anadolu, ~%40'ı dünya. İlk 10-15 video bu nişte kalır, sonra izlenme verisine göre genişler.
+2. **Niş:** "Tarihin cevapsız soruları." Kanal adı Cevapsız Sorular. Önce Anadolu konuları, sonra tüm dünya. Kanal kimliği (açıklama, logo, banner, listeler) tek bir bölgeye değil meraklı izleyiciye göre kurulur (kullanıcı kararı, 13 Aralık 2026).
 3. **Başlık formülü:** Bir sır + "Ne Oldu? / Neden? / Kim?"
 4. **Çizim stili: KİLİTLİ, low-poly 3D (2026-12-12, üç deneme görselinden sonra kullanıcı: "Stili çok sevdim, bu stili koruyalım").** Kullanıcının gönderdiği ekran kaydındaki düşük poligonlu 3D diorama dili: köşeli şekiller, pastel renkler, yumuşak sis, hafif yukarıdan çapraz kamera; yeraltı yakın kesit. Yüzler oyuncak figür gibi en sade: iki nokta göz, çizgi kaş, çizgi ağız; her insanlı sahnede duygu ayrıca yazılır (kullanıcı: "ağız, göz ve kaş durumunda tüm sahnelerde dikkat edelim"). Hayvanlara insan yüzü verilmez. Kare kenardan kenara dolu; boş köşe ve havada duran blok yok (denemelerde köşeler boştu). Arada denenen el çizimi + 3D karışımı bırakıldı. Stil cümlesi `ortak/stil.md`de; yalnızca palet videoya göre değişir.
 5. **Karakter:** Yok.

@@ -14,7 +14,7 @@ Bunlar her videoda aynıdır. Değiştirmek için kullanıcının açık kararı
 - Video en az 8:30, hedef 9:00 ve üstü; konu derinse 10, 15, hatta 20+ dakika. Referansın temposu (sahne başına 3,7 sn) alt sınırdır: ortalama hiçbir videoda bunu aşmaz, gerektiğinde daha sık görsel kullanılır (hedef 3,3–3,5 sn).
 - Ses: anlatım önde; altında çok kısık tek bir sakin ortam müziği ve videoda 6–10 anlamlı ses efekti. Son seviye −14 LUFS.
 - Sözlü "abone ol / beğen / yorum yaz" çağrısı yok. Video güçlü bir son cümleyle biter; ardından 12 saniyelik bitiş ekranı.
-- Niş: İnsanlığın ve Anadolu'nun cevapsız soruları. Başlık formülü: bir sır + Ne Oldu? / Neden? / Kim?
+- Niş: Tarihin cevapsız soruları; önce Anadolu, sonra tüm dünya. Kanal kimliği bölgeye değil kitleye göre. Başlık formülü: bir sır + Ne Oldu? / Neden? / Kim?
 
 ## 2. Referans analizi
 
