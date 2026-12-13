@@ -19,7 +19,7 @@ Kullanıcı adının boş olup olmadığını ben buradan kontrol edemedim. Stud
 |---|---|---|
 | `profil_800.png` | Profil resmi | Senin seçtiğin yüzeyli altın soru işareti, noktası turkuaz taş. Küçük dairede de okunsun diye biraz yakından kırpıldı. |
 | `banner_2560x1440.jpg` | Banner resmi | Senin seçtiğin "merak manzarası". Yazı: yüzeyli altın "CEVAPSIZ SORULAR" + lacivert yüzeyli levhada "TARİH ◆ GİZEM ◆ BİLİM ◆ UZAY". |
-| `filigran_150.png` | Ayarlar → Kanal → Marka → Video filigranı | Şeffaf arka planlı soru işareti, lacivert kenarlı; açık ve koyu sahnede okunur. **"Videonun tamamı"** seç. |
+| `filigran_150.png` | Ayarlar → Kanal → Marka → Video filigranı | Yuvarlak rozet: profil resmi, ince altın halkalı daire (köşeler şeffaf). Sıcak renkli sahnelerden net ayrışır. **"Videonun tamamı"** seç. |
 | `banner_guvenli_alan.jpg` | Yüklenmez | Önizleme: mavi çerçeve telefonun gösterdiği kısım. |
 
 Banner yüklerken YouTube "Düzenle" ekranında kırpma çerçevesini oynatma; dosya zaten doğru ölçüde.
