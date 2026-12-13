@@ -1,6 +1,6 @@
 # Video üretim adımları
 
-**Durum: TASLAK.** Senin onayınla kilitlenir. Kilitlendikten sonra "Cevapsız Sorular kanalına video üretelim" dediğinde Claude bu dosyayı açar ve 1. adımdan başlar.
+**Durum: KİLİTLİ (13 Aralık 2026, kullanıcı onayı).** "Cevapsız Sorular kanalına video üretelim" denince Claude bu dosyayı açar ve 1. adımdan başlar. Değişiklik gerekirse kullanıcıyla birlikte düşünülür, karar verilir ve sondaki değişiklik kaydına yazılır.
 
 Derinkuyu videosunda attığımız adımlardan çıkarıldı (kanal kurulumu ve efekt denemeleri hariç). ★ ile işaretli olanları Claude ekledi.
 
@@ -209,3 +209,7 @@ Her adımda kimin ne yaptığı ve ne çıktığı yazıyor. ✅ olan adımlarda
 | Bitmiş video | 15 |
 
 Bunların dışında Claude kararı kendisi verir ve sebebini kısaca söyler.
+
+## Değişiklik kaydı
+
+- 13 Aralık 2026: İlk sürüm kilitlendi. Kullanıcı: "Kilitle. Değişiklik olursa zaten beraber düşünür karar veririz."
