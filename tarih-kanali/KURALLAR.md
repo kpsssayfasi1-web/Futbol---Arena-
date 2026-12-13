@@ -1,6 +1,6 @@
 # Kanal kurallar kitabı
 
-Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son güncelleme: 11 Aralık 2026.
+Animasyon tarih kanalının bütün videoları için geçerli kurallar. Son güncelleme: 13 Aralık 2026. Video üretiminin adım adım sırası: `URETIM-ADIMLARI.md`.
 
 ## 1. Değişmez kurallar
 
@@ -28,7 +28,7 @@ Meraklı Çubuk, "Diğer İnsan Türlerine Ne Oldu?" (yaklaşık 780 bin izlenme
 | Sahne | 136 sahne; neredeyse her cümle bir sahne | Daha sık: Derinkuyu 167 sahne |
 | Sahne süresi | Ortalama 3,7 sn; en kısa 1,6, en uzun 6,1 | Ortalama en fazla 3,7 sn (alt sınır), hedef 3,3–3,5 sn; en fazla 6 sn |
 | Kesme | Hepsi düz kesme; kesme yeni cümlenin başında | Aynı |
-| Kamera | Görseller durağan; yakınlaşma ya da kayma yok | Durağan; en fazla %2–3 çok yavaş yaklaşma |
+| Kamera | Görseller durağan; yakınlaşma ya da kayma yok | Aynı: tamamen durağan |
 | Görsel tekrarı | Her sahne yeni görsel; birkaç bilinçli geri dönüş | Aynı |
 | Görseldeki yazı | Sahnelerin yaklaşık yarısında el yazısı etiket | Etiketleri Claude montajda ekler (kalın, yuvarlak hatlı yazı) |
 | Ses | Sadece anlatım; müzik ve efekt yok; ses seviyesi düşük (−23,7 LUFS) | Anlatım + çok kısık ortam müziği + 6–10 ses efekti; −14 LUFS |
@@ -146,7 +146,7 @@ Referansın ritmi: neredeyse her cümle yeni bir görsel, durağan görüntü, d
 - Uzun videolarda tempo düşmez: sahne sayısı süreyle birlikte artar, dakikada ~18 sahne (10 dk ≈ 180, 15 dk ≈ 270, 20 dk ≈ 360 sahne).
 - Çok kısa vurucu cümleler ("Oyuldu.") 1,5 saniyeye kadar inebilir.
 - Kesme, yeni cümlenin başladığı anda yapılır (cümle arasındaki kısa sessizliğin sonunda).
-- Görüntü durağandır; en fazla %2–3 çok yavaş yaklaşma. Kayma, döndürme, geçiş efekti yok. Hareket çizimden gelir: etiket, ok ve harita yolları çizilerek belirir.
+- Görüntü tamamen durağandır (13 Aralık 2026 kararı): yaklaşma, kayma, maket kamerası (derinlik/parallax), bulanıklık, alev/toz/kar, parıltı ve kumlanma yok; düz kesme. Hareket sadece kurgu öğelerinden gelir: ikon, ok, harita yolu, etiket, sayı. Kurallar: `URETIM-ADIMLARI.md` → Animasyon kuralları.
 - Her sahne yeni görsel. İstisna: geri dönüşler. Önemli imgeler (ör. kazma, kesit, duvar) sonda bilinçli olarak yeniden gösterilir; haritalar ve büyük kesitler üzerine çizilerek beliren yol, ok, nokta animasyonlarıyla birkaç kez kullanılır.
 - Görsel sayısı kullanıcının zamanına göre kısılmaz: "Kaç görsel gerekiyorsa o kadar üretelim, video kusursuz olsun."
 
@@ -248,3 +248,4 @@ Videonun ömrü yüklemeden sonra başlar.
 - 12 Aralık 2026: Kullanıcı bir ekran kaydı gönderdi (düşük poligonlu 3D diorama) ve "Stili çok sevdim, eksi kısmını da düzenlersek bu stili kullanalım" dedi. Stil değişti ve yeniden kilitlendi. Eksileri düzeltildi: figürlere yüz (nokta göz, kaş, küçük ağız), duygu anlarında yakın kamera, yeraltı kesit blok dili, sabit kamera ve zemin. Haritalar low-poly kabartma haritaya, etiketler kalın yuvarlak yazıya geçti. Önce 3 test görseli üretilir.
 - 12 Aralık 2026: Kullanıcı el çizimi ile low-poly 3D'nin karışımını denedi, sonra saf low-poly 3D promptlarını denedi ve bunu seçti; yüzler için "Legolardaki gibi nokta göz, çizgi kaş, çizgi ağız, aşırı basit" dedi. Üç deneme görselinden sonra kilitlendi: "Stili çok sevdim, bu stili koruyalım." Eklenen kurallar: her insanlı sahnede duygu yazılır, hayvanlara insan yüzü verilmez, kare kenardan kenara dolu (denemelerde köşeler boştu). 54 sahneye yüz ifadesi eklendi. Derinkuyu paleti deneme görsellerine göre güncellendi (gül beji tüf, turuncu kandil).
 - 12 Aralık 2026: Dördüncü deneme görseli (aile sahnesi) kare dolu, keçi doğal yüzlü çıktı; kural tuttu. Görselde cam fener vardı (dönemine uymaz); stil cümlesine "açık toprak kandil, cam fener yok" eklendi.
+- 13 Aralık 2026: Kullanıcı: bundan sonraki videolarda maket kamerası ve başka efekt yok; görseller referans belgeseldeki gibi durağan. İkon, simge ve harita animasyonlarına daha çok özen: kurguya hizmet eden, dikkat çeken ama sırıtmayan profesyonel iş. Görsel yükleme sayfası ve YouTube yükleme kiti her videoda tekrarlanır. Üretim adımları `URETIM-ADIMLARI.md` dosyasına yazıldı (taslak, kullanıcı onayıyla kilitlenecek).
