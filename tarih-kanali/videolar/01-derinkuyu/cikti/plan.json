@@ -1,0 +1,3916 @@
+{
+ "total": 639.96,
+ "audio": "/tmp/claude-0/s/744081443849/scratchpad/montaj/audio/mix_final.wav",
+ "scenes": [
+  {
+   "no": 1,
+   "img": "s001",
+   "start": 0.0,
+   "sec": "kanca",
+   "anim": "",
+   "label": "MS ~800 · KAPADOKYA",
+   "dx": 0,
+   "dy": 0,
+   "label_big": true,
+   "label_t": -1.0,
+   "end": 1.96,
+   "dur": 1.96
+  },
+  {
+   "no": 2,
+   "img": "s002",
+   "start": 1.96,
+   "sec": "kanca",
+   "anim": "",
+   "label": "−85 METRE",
+   "dx": 40,
+   "dy": -20,
+   "end": 4.58,
+   "dur": 2.62
+  },
+  {
+   "no": 2,
+   "img": "s002",
+   "start": 4.58,
+   "sec": "kanca",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 6.8,
+   "dur": 2.22
+  },
+  {
+   "no": 3,
+   "img": "s003",
+   "start": 6.8,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 9.72,
+   "dur": 2.92
+  },
+  {
+   "no": 4,
+   "img": "s004",
+   "start": 9.72,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 12.6,
+   "dur": 2.88
+  },
+  {
+   "no": 4,
+   "img": "s004",
+   "start": 12.6,
+   "sec": "kanca",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 15.42,
+   "dur": 2.82
+  },
+  {
+   "no": 5,
+   "img": "s005",
+   "start": 15.42,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 19.08,
+   "dur": 3.66
+  },
+  {
+   "no": 6,
+   "img": "s006",
+   "start": 19.08,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 22.02,
+   "dur": 2.94
+  },
+  {
+   "no": 7,
+   "img": "s007",
+   "start": 22.02,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 25.78,
+   "dur": 3.76
+  },
+  {
+   "no": 8,
+   "img": "s008",
+   "start": 25.78,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 28.99,
+   "dur": 3.21
+  },
+  {
+   "no": 9,
+   "img": "s009",
+   "start": 28.99,
+   "sec": "kanca",
+   "anim": "",
+   "label": "1963 · DERİNKUYU",
+   "dx": 40,
+   "dy": 20,
+   "end": 32.8,
+   "dur": 3.81
+  },
+  {
+   "no": 10,
+   "img": "s010",
+   "start": 32.8,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 36.16,
+   "dur": 3.36
+  },
+  {
+   "no": 11,
+   "img": "s011",
+   "start": 36.16,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 39.26,
+   "dur": 3.1
+  },
+  {
+   "no": 12,
+   "img": "s012",
+   "start": 39.26,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 42.76,
+   "dur": 3.5
+  },
+  {
+   "no": 13,
+   "img": "s013",
+   "start": 42.76,
+   "sec": "kanca",
+   "anim": "pan_down",
+   "label": "~20.000 KİŞİ",
+   "dx": -40,
+   "dy": 20,
+   "end": 48.7,
+   "dur": 5.94
+  },
+  {
+   "no": 14,
+   "img": "s014",
+   "start": 48.7,
+   "sec": "kanca",
+   "anim": "",
+   "label": "KİM?",
+   "dx": 40,
+   "dy": 20,
+   "end": 50.3,
+   "dur": 1.6
+  },
+  {
+   "no": 15,
+   "img": "s015",
+   "start": 50.3,
+   "sec": "kanca",
+   "anim": "",
+   "label": "NEDEN?",
+   "dx": -40,
+   "dy": -20,
+   "end": 54.06,
+   "dur": 3.76
+  },
+  {
+   "no": 16,
+   "img": "s016",
+   "start": 54.06,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 56.6,
+   "dur": 2.54
+  },
+  {
+   "no": 17,
+   "img": "s017",
+   "start": 56.6,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 60.38,
+   "dur": 3.78
+  },
+  {
+   "no": 18,
+   "img": "s018",
+   "start": 60.38,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 64.22,
+   "dur": 3.84
+  },
+  {
+   "no": 19,
+   "img": "s019",
+   "start": 64.22,
+   "sec": "kanca",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 67.3,
+   "dur": 3.08
+  },
+  {
+   "no": 19,
+   "img": "s019",
+   "start": 67.3,
+   "sec": "kanca",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 70.76,
+   "dur": 3.46
+  },
+  {
+   "no": 20,
+   "img": "s020",
+   "start": 70.76,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 75.08,
+   "dur": 4.32
+  },
+  {
+   "no": 21,
+   "img": "s021",
+   "start": 75.08,
+   "sec": "b1",
+   "anim": "pan_x",
+   "label": "HASANDAĞI · ERCİYES",
+   "dx": 0,
+   "dy": 0,
+   "end": 79.66,
+   "dur": 4.58
+  },
+  {
+   "no": 22,
+   "img": "s022",
+   "start": 79.66,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 84.4,
+   "dur": 4.74
+  },
+  {
+   "no": 23,
+   "img": "s023",
+   "start": 84.4,
+   "sec": "b1",
+   "anim": "",
+   "label": "TÜF = SIKIŞMIŞ VOLKAN KÜLÜ",
+   "dx": -40,
+   "dy": 20,
+   "end": 86.74,
+   "dur": 2.34
+  },
+  {
+   "no": 23,
+   "img": "s023",
+   "start": 86.74,
+   "sec": "b1",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 90.34,
+   "dur": 3.6
+  },
+  {
+   "no": 24,
+   "img": "s024",
+   "start": 90.34,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 95.06,
+   "dur": 4.72
+  },
+  {
+   "no": 25,
+   "img": "s025",
+   "start": 95.06,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 97.64,
+   "dur": 2.58
+  },
+  {
+   "no": 26,
+   "img": "s026",
+   "start": 97.64,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 101.22,
+   "dur": 3.58
+  },
+  {
+   "no": 27,
+   "img": "s027",
+   "start": 101.22,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 102.9,
+   "dur": 1.68
+  },
+  {
+   "no": 28,
+   "img": "s028",
+   "start": 102.9,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 104.6,
+   "dur": 1.7
+  },
+  {
+   "no": 29,
+   "img": "s029",
+   "start": 104.6,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 107.08,
+   "dur": 2.48
+  },
+  {
+   "no": 30,
+   "img": "s030",
+   "start": 107.08,
+   "sec": "b1",
+   "anim": "",
+   "label": "MALAKOPİA",
+   "dx": -40,
+   "dy": -20,
+   "end": 110.54,
+   "dur": 3.46
+  },
+  {
+   "no": 31,
+   "img": "s031",
+   "start": 110.54,
+   "sec": "b1",
+   "anim": "",
+   "label": "\"YUMUŞAK\"",
+   "dx": 0,
+   "dy": 0,
+   "end": 115.22,
+   "dur": 4.68
+  },
+  {
+   "no": 32,
+   "img": "s032",
+   "start": 115.22,
+   "sec": "b1",
+   "anim": "pan_x_rev",
+   "label": "KAYSERİ · NEVŞEHİR",
+   "dx": 40,
+   "dy": -20,
+   "end": 118.56,
+   "dur": 3.34
+  },
+  {
+   "no": 33,
+   "img": "s032",
+   "start": 118.56,
+   "sec": "b1",
+   "anim": "dots",
+   "label": "200+ YERALTI YERLEŞİMİ",
+   "dx": -40,
+   "dy": 20,
+   "end": 123.08,
+   "dur": 4.52
+  },
+  {
+   "no": 34,
+   "img": "s033",
+   "start": 123.08,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 127.68,
+   "dur": 4.6
+  },
+  {
+   "no": 35,
+   "img": "s034",
+   "start": 127.68,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 129.78,
+   "dur": 2.1
+  },
+  {
+   "no": 36,
+   "img": "s035",
+   "start": 129.78,
+   "sec": "b1",
+   "anim": "",
+   "label": "NASIL? ✓",
+   "dx": 0,
+   "dy": 0,
+   "end": 133.2,
+   "dur": 3.42
+  },
+  {
+   "no": 37,
+   "img": "s035",
+   "start": 133.2,
+   "sec": "b1",
+   "anim": "question",
+   "label": "NEDEN?",
+   "dx": 40,
+   "dy": -20,
+   "end": 134.5,
+   "dur": 1.3
+  },
+  {
+   "no": 38,
+   "img": "s036",
+   "start": 134.5,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 139.26,
+   "dur": 4.76
+  },
+  {
+   "no": 39,
+   "img": "s037",
+   "start": 139.26,
+   "sec": "b1",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 141.84,
+   "dur": 2.58
+  },
+  {
+   "no": 39,
+   "img": "s037",
+   "start": 141.84,
+   "sec": "b1",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 144.08,
+   "dur": 2.24
+  },
+  {
+   "no": 40,
+   "img": "s038",
+   "start": 144.08,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 146.48,
+   "dur": 2.4
+  },
+  {
+   "no": 41,
+   "img": "s039",
+   "start": 146.48,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 150.96,
+   "dur": 4.48
+  },
+  {
+   "no": 42,
+   "img": "s040",
+   "start": 150.96,
+   "sec": "b2",
+   "anim": "",
+   "label": "İNŞA DEĞİL, OYMA",
+   "dx": 40,
+   "dy": -20,
+   "end": 153.68,
+   "dur": 2.72
+  },
+  {
+   "no": 43,
+   "img": "s041",
+   "start": 153.68,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 157.04,
+   "dur": 3.36
+  },
+  {
+   "no": 44,
+   "img": "s040",
+   "start": 157.04,
+   "sec": "b2",
+   "anim": "",
+   "label": "İNŞA DEĞİL, OYMA",
+   "dx": 40,
+   "dy": 20,
+   "end": 159.58,
+   "dur": 2.54
+  },
+  {
+   "no": 45,
+   "img": "s042",
+   "start": 159.58,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 162.46,
+   "dur": 2.88
+  },
+  {
+   "no": 46,
+   "img": "s043",
+   "start": 162.46,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 165.78,
+   "dur": 3.32
+  },
+  {
+   "no": 47,
+   "img": "s044",
+   "start": 165.78,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 169.14,
+   "dur": 3.36
+  },
+  {
+   "no": 48,
+   "img": "s045",
+   "start": 169.14,
+   "sec": "b2",
+   "anim": "",
+   "label": "FRİGLER",
+   "dx": -40,
+   "dy": 20,
+   "end": 171.82,
+   "dur": 2.68
+  },
+  {
+   "no": 49,
+   "img": "s046",
+   "start": 171.82,
+   "sec": "b2",
+   "anim": "",
+   "label": "MÖ 8.–7. YÜZYIL",
+   "dx": 40,
+   "dy": 20,
+   "end": 175.26,
+   "dur": 3.44
+  },
+  {
+   "no": 50,
+   "img": "s047",
+   "start": 175.26,
+   "sec": "b2",
+   "anim": "",
+   "label": "KRAL MİDAS",
+   "dx": -40,
+   "dy": -20,
+   "end": 178.1,
+   "dur": 2.84
+  },
+  {
+   "no": 51,
+   "img": "s048",
+   "start": 178.1,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 180.98,
+   "dur": 2.88
+  },
+  {
+   "no": 52,
+   "img": "s049",
+   "start": 180.98,
+   "sec": "b2",
+   "anim": "",
+   "label": "HİTİTLER?",
+   "dx": 40,
+   "dy": -20,
+   "end": 185.04,
+   "dur": 4.06
+  },
+  {
+   "no": 53,
+   "img": "s050",
+   "start": 185.04,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 187.66,
+   "dur": 2.62
+  },
+  {
+   "no": 53,
+   "img": "s050",
+   "start": 187.66,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 190.44,
+   "dur": 2.78
+  },
+  {
+   "no": 54,
+   "img": "s051",
+   "start": 190.44,
+   "sec": "b2",
+   "anim": "",
+   "label": "YAZ KIŞ SERİN",
+   "dx": 40,
+   "dy": 20,
+   "end": 192.92,
+   "dur": 2.48
+  },
+  {
+   "no": 54,
+   "img": "s051",
+   "start": 192.92,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 196.48,
+   "dur": 3.56
+  },
+  {
+   "no": 55,
+   "img": "s052",
+   "start": 196.48,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 199.56,
+   "dur": 3.08
+  },
+  {
+   "no": 56,
+   "img": "s053",
+   "start": 199.56,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 204.24,
+   "dur": 4.68
+  },
+  {
+   "no": 57,
+   "img": "s054",
+   "start": 204.24,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 206.98,
+   "dur": 2.74
+  },
+  {
+   "no": 57,
+   "img": "s054",
+   "start": 206.98,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 209.6,
+   "dur": 2.62
+  },
+  {
+   "no": 58,
+   "img": "s055",
+   "start": 209.6,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 212.16,
+   "dur": 2.56
+  },
+  {
+   "no": 59,
+   "img": "s056",
+   "start": 212.16,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 214.46,
+   "dur": 2.3
+  },
+  {
+   "no": 60,
+   "img": "s057",
+   "start": 214.46,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 217.34,
+   "dur": 2.88
+  },
+  {
+   "no": 60,
+   "img": "s057",
+   "start": 217.34,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": -60,
+   "end": 219.64,
+   "dur": 2.3
+  },
+  {
+   "no": 61,
+   "img": "s013",
+   "start": 219.64,
+   "sec": "b2",
+   "anim": "floors_light",
+   "label": "NESİLDEN NESİLE",
+   "dx": 0,
+   "dy": 0,
+   "end": 224.92,
+   "dur": 5.28
+  },
+  {
+   "no": 62,
+   "img": "s058",
+   "start": 224.92,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 229.38,
+   "dur": 4.46
+  },
+  {
+   "no": 63,
+   "img": "s059",
+   "start": 229.38,
+   "sec": "b2",
+   "anim": "",
+   "label": "KSENOFON · ~MÖ 400",
+   "dx": -40,
+   "dy": 20,
+   "end": 232.962,
+   "dur": 3.582
+  },
+  {
+   "no": 64,
+   "img": "s060",
+   "start": 232.962,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 237.28,
+   "dur": 4.318
+  },
+  {
+   "no": 65,
+   "img": "s061",
+   "start": 237.28,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 239.68,
+   "dur": 2.4
+  },
+  {
+   "no": 66,
+   "img": "s062",
+   "start": 239.68,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 242.1,
+   "dur": 2.42
+  },
+  {
+   "no": 66,
+   "img": "s062",
+   "start": 242.1,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 244.54,
+   "dur": 2.44
+  },
+  {
+   "no": 67,
+   "img": "s063",
+   "start": 244.54,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 247.24,
+   "dur": 2.7
+  },
+  {
+   "no": 67,
+   "img": "s063",
+   "start": 247.24,
+   "sec": "b2",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 250.04,
+   "dur": 2.8
+  },
+  {
+   "no": 68,
+   "img": "s064",
+   "start": 250.04,
+   "sec": "b2",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 253.28,
+   "dur": 3.24
+  },
+  {
+   "no": 69,
+   "img": "s064",
+   "start": 253.28,
+   "sec": "b2",
+   "anim": "door_zoom",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 257.16,
+   "dur": 3.88
+  },
+  {
+   "no": 70,
+   "img": "s065",
+   "start": 257.16,
+   "sec": "b3",
+   "anim": "map_reveal",
+   "label": "KAPADOKYA",
+   "dx": -40,
+   "dy": -20,
+   "end": 260.94,
+   "dur": 3.78
+  },
+  {
+   "no": 71,
+   "img": "s065",
+   "start": 260.94,
+   "sec": "b3",
+   "anim": "roads",
+   "label": "ORDULARIN YOLU",
+   "dx": 0,
+   "dy": 0,
+   "end": 264.26,
+   "dur": 3.32
+  },
+  {
+   "no": 72,
+   "img": "s066",
+   "start": 264.26,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 268.74,
+   "dur": 4.48
+  },
+  {
+   "no": 73,
+   "img": "s065",
+   "start": 268.74,
+   "sec": "b3",
+   "anim": "arrows_flow",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 273.84,
+   "dur": 5.1
+  },
+  {
+   "no": 74,
+   "img": "s067",
+   "start": 273.84,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 277.86,
+   "dur": 4.02
+  },
+  {
+   "no": 75,
+   "img": "s068",
+   "start": 277.86,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 281.38,
+   "dur": 3.52
+  },
+  {
+   "no": 76,
+   "img": "s065",
+   "start": 281.38,
+   "sec": "b3",
+   "anim": "frontier",
+   "label": "ARAP–BİZANS SAVAŞLARI · ~780–1180",
+   "dx": 0,
+   "dy": 0,
+   "end": 284.54,
+   "dur": 3.16
+  },
+  {
+   "no": 77,
+   "img": "s069",
+   "start": 284.54,
+   "sec": "b3",
+   "anim": "",
+   "label": "400 YIL",
+   "dx": 40,
+   "dy": -20,
+   "end": 286.8,
+   "dur": 2.26
+  },
+  {
+   "no": 77,
+   "img": "s069",
+   "start": 286.8,
+   "sec": "b3",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 289.62,
+   "dur": 2.82
+  },
+  {
+   "no": 78,
+   "img": "s065",
+   "start": 289.62,
+   "sec": "b3",
+   "anim": "frontier_zoom",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 292.98,
+   "dur": 3.36
+  },
+  {
+   "no": 79,
+   "img": "s070",
+   "start": 292.98,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 295.18,
+   "dur": 2.2
+  },
+  {
+   "no": 80,
+   "img": "s071",
+   "start": 295.18,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 299.1,
+   "dur": 3.92
+  },
+  {
+   "no": 81,
+   "img": "s072",
+   "start": 299.1,
+   "sec": "b3",
+   "anim": "",
+   "label": "KAÇ · SAVAŞ",
+   "dx": 0,
+   "dy": 0,
+   "end": 303.2,
+   "dur": 4.1
+  },
+  {
+   "no": 82,
+   "img": "s073",
+   "start": 303.2,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 305.36,
+   "dur": 2.16
+  },
+  {
+   "no": 83,
+   "img": "s074",
+   "start": 305.36,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 307.66,
+   "dur": 2.3
+  },
+  {
+   "no": 84,
+   "img": "s075",
+   "start": 307.66,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 309.62,
+   "dur": 1.96
+  },
+  {
+   "no": 85,
+   "img": "s076",
+   "start": 309.62,
+   "sec": "b3",
+   "anim": "",
+   "label": "KAÇ · SAVAŞ · KAYBOL",
+   "dx": -40,
+   "dy": -20,
+   "end": 313.04,
+   "dur": 3.42
+  },
+  {
+   "no": 86,
+   "img": "s077",
+   "start": 313.04,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 315.14,
+   "dur": 2.1
+  },
+  {
+   "no": 86,
+   "img": "s077",
+   "start": 315.14,
+   "sec": "b3",
+   "anim": "punch",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 318.08,
+   "dur": 2.94
+  },
+  {
+   "no": 87,
+   "img": "s006",
+   "start": 318.08,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 321.32,
+   "dur": 3.24
+  },
+  {
+   "no": 88,
+   "img": "s007",
+   "start": 321.32,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 325.74,
+   "dur": 4.42
+  },
+  {
+   "no": 89,
+   "img": "s078",
+   "start": 325.74,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 330.1,
+   "dur": 4.36
+  },
+  {
+   "no": 90,
+   "img": "s079",
+   "start": 330.1,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 332.04,
+   "dur": 1.94
+  },
+  {
+   "no": 91,
+   "img": "s079",
+   "start": 332.04,
+   "sec": "b3",
+   "anim": "soldiers_exit",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 334.02,
+   "dur": 1.98
+  },
+  {
+   "no": 92,
+   "img": "s080",
+   "start": 334.02,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 335.74,
+   "dur": 1.72
+  },
+  {
+   "no": 93,
+   "img": "s079",
+   "start": 335.74,
+   "sec": "b3",
+   "anim": "look_up",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 339.02,
+   "dur": 3.28
+  },
+  {
+   "no": 94,
+   "img": "s070",
+   "start": 339.02,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 342.96,
+   "dur": 3.94
+  },
+  {
+   "no": 95,
+   "img": "s081",
+   "start": 342.96,
+   "sec": "b3",
+   "anim": "",
+   "label": "TİMUR · 14. YÜZYIL",
+   "dx": -40,
+   "dy": -20,
+   "end": 346.48,
+   "dur": 3.52
+  },
+  {
+   "no": 96,
+   "img": "s082",
+   "start": 346.48,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 348.96,
+   "dur": 2.48
+  },
+  {
+   "no": 97,
+   "img": "s004",
+   "start": 348.96,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 351.8,
+   "dur": 2.84
+  },
+  {
+   "no": 98,
+   "img": "s083",
+   "start": 351.8,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 354.94,
+   "dur": 3.14
+  },
+  {
+   "no": 98,
+   "img": "s083",
+   "start": 354.94,
+   "sec": "b3",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 357.82,
+   "dur": 2.88
+  },
+  {
+   "no": 99,
+   "img": "s084",
+   "start": 357.82,
+   "sec": "b3",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 360.24,
+   "dur": 2.42
+  },
+  {
+   "no": 99,
+   "img": "s084",
+   "start": 360.24,
+   "sec": "b3",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 362.84,
+   "dur": 2.6
+  },
+  {
+   "no": 100,
+   "img": "s013",
+   "start": 362.84,
+   "sec": "b4",
+   "anim": "descend",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 367.22,
+   "dur": 4.38
+  },
+  {
+   "no": 101,
+   "img": "s085",
+   "start": 367.22,
+   "sec": "b4",
+   "anim": "",
+   "label": "AHIR",
+   "dx": 0,
+   "dy": 0,
+   "end": 371.74,
+   "dur": 4.52
+  },
+  {
+   "no": 102,
+   "img": "s086",
+   "start": 371.74,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 375.34,
+   "dur": 3.6
+  },
+  {
+   "no": 103,
+   "img": "s087",
+   "start": 375.34,
+   "sec": "b4",
+   "anim": "",
+   "label": "ŞARAP İŞLİĞİ",
+   "dx": -40,
+   "dy": 20,
+   "end": 378.6,
+   "dur": 3.26
+  },
+  {
+   "no": 103,
+   "img": "s087",
+   "start": 378.6,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 380.78,
+   "dur": 2.18
+  },
+  {
+   "no": 104,
+   "img": "s088",
+   "start": 380.78,
+   "sec": "b4",
+   "anim": "",
+   "label": "TANDIR",
+   "dx": 40,
+   "dy": 20,
+   "end": 383.6,
+   "dur": 2.82
+  },
+  {
+   "no": 104,
+   "img": "s088",
+   "start": 383.6,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 386.4,
+   "dur": 2.8
+  },
+  {
+   "no": 105,
+   "img": "s007",
+   "start": 386.4,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 389.0,
+   "dur": 2.6
+  },
+  {
+   "no": 106,
+   "img": "s089",
+   "start": 389.0,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 391.52,
+   "dur": 2.52
+  },
+  {
+   "no": 107,
+   "img": "s090",
+   "start": 391.52,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 394.84,
+   "dur": 3.32
+  },
+  {
+   "no": 108,
+   "img": "s091",
+   "start": 394.84,
+   "sec": "b4",
+   "anim": "",
+   "label": "OKUL?",
+   "dx": -40,
+   "dy": 20,
+   "end": 396.9,
+   "dur": 2.06
+  },
+  {
+   "no": 109,
+   "img": "s092",
+   "start": 396.9,
+   "sec": "b4",
+   "anim": "",
+   "label": "KİLİSE",
+   "dx": 40,
+   "dy": 20,
+   "end": 400.14,
+   "dur": 3.24
+  },
+  {
+   "no": 110,
+   "img": "s093",
+   "start": 400.14,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 403.84,
+   "dur": 3.7
+  },
+  {
+   "no": 111,
+   "img": "s094",
+   "start": 403.84,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 406.18,
+   "dur": 2.34
+  },
+  {
+   "no": 112,
+   "img": "s095",
+   "start": 406.18,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 409.06,
+   "dur": 2.88
+  },
+  {
+   "no": 112,
+   "img": "s095",
+   "start": 409.06,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 412.3,
+   "dur": 3.24
+  },
+  {
+   "no": 113,
+   "img": "s096",
+   "start": 412.3,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 415.06,
+   "dur": 2.76
+  },
+  {
+   "no": 113,
+   "img": "s096",
+   "start": 415.06,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 417.5,
+   "dur": 2.44
+  },
+  {
+   "no": 114,
+   "img": "s097",
+   "start": 417.5,
+   "sec": "b4",
+   "anim": "",
+   "label": "HAVALANDIRMA BACASI",
+   "dx": 40,
+   "dy": 20,
+   "end": 420.4,
+   "dur": 2.9
+  },
+  {
+   "no": 114,
+   "img": "s097",
+   "start": 420.4,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 422.9,
+   "dur": 2.5
+  },
+  {
+   "no": 115,
+   "img": "s098",
+   "start": 422.9,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 426.9,
+   "dur": 4.0
+  },
+  {
+   "no": 116,
+   "img": "s099",
+   "start": 426.9,
+   "sec": "b4",
+   "anim": "",
+   "label": "~55 M KUYU",
+   "dx": 0,
+   "dy": 0,
+   "end": 429.26,
+   "dur": 2.36
+  },
+  {
+   "no": 116,
+   "img": "s099",
+   "start": 429.26,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 431.74,
+   "dur": 2.48
+  },
+  {
+   "no": 117,
+   "img": "s008",
+   "start": 431.74,
+   "sec": "b4",
+   "anim": "",
+   "label": "DERİN + KUYU",
+   "dx": 40,
+   "dy": -20,
+   "end": 434.06,
+   "dur": 2.32
+  },
+  {
+   "no": 117,
+   "img": "s008",
+   "start": 434.06,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 436.74,
+   "dur": 2.68
+  },
+  {
+   "no": 118,
+   "img": "s100",
+   "start": 436.74,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 441.5,
+   "dur": 4.76
+  },
+  {
+   "no": 119,
+   "img": "s101",
+   "start": 441.5,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 442.86,
+   "dur": 1.36
+  },
+  {
+   "no": 120,
+   "img": "s102",
+   "start": 442.86,
+   "sec": "b4",
+   "anim": "",
+   "label": "1 M+ · YÜZLERCE KİLO",
+   "dx": -40,
+   "dy": -20,
+   "end": 445.38,
+   "dur": 2.52
+  },
+  {
+   "no": 120,
+   "img": "s102",
+   "start": 445.38,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": -60,
+   "end": 447.94,
+   "dur": 2.56
+  },
+  {
+   "no": 121,
+   "img": "s100",
+   "start": 447.94,
+   "sec": "b4",
+   "anim": "",
+   "label": "SÜRGÜ TAŞI",
+   "dx": 0,
+   "dy": 0,
+   "end": 450.04,
+   "dur": 2.1
+  },
+  {
+   "no": 122,
+   "img": "s103",
+   "start": 450.04,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 453.56,
+   "dur": 3.52
+  },
+  {
+   "no": 123,
+   "img": "s104",
+   "start": 453.56,
+   "sec": "b4",
+   "anim": "",
+   "label": "SADECE İÇERİDEN",
+   "dx": -40,
+   "dy": 20,
+   "end": 458.28,
+   "dur": 4.72
+  },
+  {
+   "no": 124,
+   "img": "s105",
+   "start": 458.28,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 460.6,
+   "dur": 2.32
+  },
+  {
+   "no": 125,
+   "img": "s013",
+   "start": 460.6,
+   "sec": "b4",
+   "anim": "doors_close",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 464.12,
+   "dur": 3.52
+  },
+  {
+   "no": 126,
+   "img": "s106",
+   "start": 464.12,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 468.8,
+   "dur": 4.68
+  },
+  {
+   "no": 127,
+   "img": "s107",
+   "start": 468.8,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 472.5,
+   "dur": 3.7
+  },
+  {
+   "no": 128,
+   "img": "s108",
+   "start": 472.5,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 474.28,
+   "dur": 1.78
+  },
+  {
+   "no": 129,
+   "img": "s109",
+   "start": 474.28,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 478.74,
+   "dur": 4.46
+  },
+  {
+   "no": 130,
+   "img": "s110",
+   "start": 478.74,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 482.72,
+   "dur": 3.98
+  },
+  {
+   "no": 131,
+   "img": "s111",
+   "start": 482.72,
+   "sec": "b4",
+   "anim": "",
+   "label": "600+ GİRİŞ",
+   "dx": 0,
+   "dy": 0,
+   "end": 486.52,
+   "dur": 3.8
+  },
+  {
+   "no": 132,
+   "img": "s011",
+   "start": 486.52,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 490.3,
+   "dur": 3.78
+  },
+  {
+   "no": 132,
+   "img": "s011",
+   "start": 490.3,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 492.78,
+   "dur": 2.48
+  },
+  {
+   "no": 133,
+   "img": "s032",
+   "start": 492.78,
+   "sec": "b4",
+   "anim": "dots_two",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 495.54,
+   "dur": 2.76
+  },
+  {
+   "no": 134,
+   "img": "s112",
+   "start": 495.54,
+   "sec": "b4",
+   "anim": "",
+   "label": "KAYMAKLI",
+   "dx": 40,
+   "dy": 20,
+   "end": 498.62,
+   "dur": 3.08
+  },
+  {
+   "no": 135,
+   "img": "s113",
+   "start": 498.62,
+   "sec": "b4",
+   "anim": "",
+   "label": "~8–9 KM TÜNEL",
+   "dx": -40,
+   "dy": -20,
+   "end": 502.62,
+   "dur": 4.0
+  },
+  {
+   "no": 136,
+   "img": "s114",
+   "start": 502.62,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 504.98,
+   "dur": 2.36
+  },
+  {
+   "no": 137,
+   "img": "s115",
+   "start": 504.98,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 508.16,
+   "dur": 3.18
+  },
+  {
+   "no": 137,
+   "img": "s115",
+   "start": 508.16,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 511.44,
+   "dur": 3.28
+  },
+  {
+   "no": 138,
+   "img": "s116",
+   "start": 511.44,
+   "sec": "b4",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 514.3,
+   "dur": 2.86
+  },
+  {
+   "no": 138,
+   "img": "s116",
+   "start": 514.3,
+   "sec": "b4",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": 60,
+   "end": 517.28,
+   "dur": 2.98
+  },
+  {
+   "no": 139,
+   "img": "s117",
+   "start": 517.28,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 519.4,
+   "dur": 2.12
+  },
+  {
+   "no": 140,
+   "img": "s118",
+   "start": 519.4,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 523.2,
+   "dur": 3.8
+  },
+  {
+   "no": 141,
+   "img": "s119",
+   "start": 523.2,
+   "sec": "son",
+   "anim": "",
+   "label": "2.700 YIL = 1 GÜN",
+   "dx": 0,
+   "dy": 0,
+   "end": 526.0,
+   "dur": 2.8
+  },
+  {
+   "no": 141,
+   "img": "s119",
+   "start": 526.0,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 528.64,
+   "dur": 2.64
+  },
+  {
+   "no": 142,
+   "img": "s119",
+   "start": 528.64,
+   "sec": "son",
+   "anim": "clock",
+   "label": "SON KULLANIM: 23.00",
+   "dx": 40,
+   "dy": -20,
+   "end": 533.54,
+   "dur": 4.9
+  },
+  {
+   "no": 143,
+   "img": "s030",
+   "start": 533.54,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 536.224,
+   "dur": 2.684
+  },
+  {
+   "no": 144,
+   "img": "s018",
+   "start": 536.224,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 540.92,
+   "dur": 4.696
+  },
+  {
+   "no": 145,
+   "img": "s120",
+   "start": 540.92,
+   "sec": "son",
+   "anim": "",
+   "label": "1909",
+   "dx": -40,
+   "dy": -20,
+   "end": 543.68,
+   "dur": 2.76
+  },
+  {
+   "no": 145,
+   "img": "s120",
+   "start": 543.68,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": -60,
+   "end": 545.82,
+   "dur": 2.14
+  },
+  {
+   "no": 146,
+   "img": "s121",
+   "start": 545.82,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 550.52,
+   "dur": 4.7
+  },
+  {
+   "no": 147,
+   "img": "s122",
+   "start": 550.52,
+   "sec": "son",
+   "anim": "",
+   "label": "1923",
+   "dx": 40,
+   "dy": -20,
+   "end": 552.98,
+   "dur": 2.46
+  },
+  {
+   "no": 148,
+   "img": "s065",
+   "start": 552.98,
+   "sec": "son",
+   "anim": "greece",
+   "label": "NÜFUS MÜBADELESİ",
+   "dx": -40,
+   "dy": 20,
+   "end": 556.28,
+   "dur": 3.3
+  },
+  {
+   "no": 149,
+   "img": "s123",
+   "start": 556.28,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 559.34,
+   "dur": 3.06
+  },
+  {
+   "no": 150,
+   "img": "s124",
+   "start": 559.34,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 562.36,
+   "dur": 3.02
+  },
+  {
+   "no": 150,
+   "img": "s124",
+   "start": 562.36,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": -160,
+   "dy": -60,
+   "end": 564.66,
+   "dur": 2.3
+  },
+  {
+   "no": 151,
+   "img": "s010",
+   "start": 564.66,
+   "sec": "son",
+   "anim": "",
+   "label": "~40 YIL",
+   "dx": 0,
+   "dy": 0,
+   "end": 568.56,
+   "dur": 3.9
+  },
+  {
+   "no": 152,
+   "img": "s014",
+   "start": 568.56,
+   "sec": "son",
+   "anim": "",
+   "label": "KİM?",
+   "dx": 40,
+   "dy": -20,
+   "end": 570.84,
+   "dur": 2.28
+  },
+  {
+   "no": 152,
+   "img": "s014",
+   "start": 570.84,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": -60,
+   "end": 573.44,
+   "dur": 2.6
+  },
+  {
+   "no": 153,
+   "img": "s125",
+   "start": 573.44,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 576.28,
+   "dur": 2.84
+  },
+  {
+   "no": 154,
+   "img": "s057",
+   "start": 576.28,
+   "sec": "son",
+   "anim": "",
+   "label": "NESİLLER BOYU",
+   "dx": 40,
+   "dy": 20,
+   "end": 578.68,
+   "dur": 2.4
+  },
+  {
+   "no": 154,
+   "img": "s057",
+   "start": 578.68,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 581.52,
+   "dur": 2.84
+  },
+  {
+   "no": 155,
+   "img": "s126",
+   "start": 581.52,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 585.74,
+   "dur": 4.22
+  },
+  {
+   "no": 156,
+   "img": "s127",
+   "start": 585.74,
+   "sec": "son",
+   "anim": "",
+   "label": "NEDEN?",
+   "dx": 0,
+   "dy": 0,
+   "end": 589.2,
+   "dur": 3.46
+  },
+  {
+   "no": 156,
+   "img": "s127",
+   "start": 589.2,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 592.08,
+   "dur": 2.88
+  },
+  {
+   "no": 157,
+   "img": "s128",
+   "start": 592.08,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 594.08,
+   "dur": 2.0
+  },
+  {
+   "no": 158,
+   "img": "s129",
+   "start": 594.08,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 597.32,
+   "dur": 3.24
+  },
+  {
+   "no": 159,
+   "img": "s130",
+   "start": 597.32,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 600.52,
+   "dur": 3.2
+  },
+  {
+   "no": 159,
+   "img": "s130",
+   "start": 600.52,
+   "sec": "son",
+   "anim": "punch",
+   "label": "",
+   "dx": 160,
+   "dy": 60,
+   "end": 602.84,
+   "dur": 2.32
+  },
+  {
+   "no": 160,
+   "img": "s013",
+   "start": 602.84,
+   "sec": "son",
+   "anim": "visitable",
+   "label": "8 KAT GEZİLEBİLİR",
+   "dx": -40,
+   "dy": -20,
+   "end": 605.76,
+   "dur": 2.92
+  },
+  {
+   "no": 161,
+   "img": "s131",
+   "start": 605.76,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 608.02,
+   "dur": 2.26
+  },
+  {
+   "no": 162,
+   "img": "s132",
+   "start": 608.02,
+   "sec": "son",
+   "anim": "",
+   "label": "2014 · NEVŞEHİR",
+   "dx": 40,
+   "dy": -20,
+   "end": 611.72,
+   "dur": 3.7
+  },
+  {
+   "no": 163,
+   "img": "s133",
+   "start": 611.72,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": 20,
+   "end": 615.9,
+   "dur": 4.18
+  },
+  {
+   "no": 164,
+   "img": "s134",
+   "start": 615.9,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 40,
+   "dy": 20,
+   "end": 619.1,
+   "dur": 3.2
+  },
+  {
+   "no": 165,
+   "img": "s135",
+   "start": 619.1,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": -40,
+   "dy": -20,
+   "end": 622.58,
+   "dur": 3.48
+  },
+  {
+   "no": 166,
+   "img": "s136",
+   "start": 622.58,
+   "sec": "son",
+   "anim": "",
+   "label": "",
+   "dx": 0,
+   "dy": 0,
+   "end": 625.3,
+   "dur": 2.72
+  },
+  {
+   "no": 167,
+   "img": "s011",
+   "start": 625.3,
+   "sec": "son",
+   "anim": "fade_end",
+   "label": "",
+   "dx": 40,
+   "dy": -20,
+   "end": 639.96,
+   "dur": 14.66,
+   "fade_start": 2.66,
+   "fade_to": 0.6
+  }
+ ],
+ "subs": [
+  {
+   "text": "85 metre aşağıdasın.",
+   "start": -0.04,
+   "end": 2.02
+  },
+  {
+   "text": "Başının üstünde, 20 katlı bir apartmandan",
+   "start": 1.98,
+   "end": 4.62
+  },
+  {
+   "text": "daha yüksek bir kaya kütlesi var.",
+   "start": 4.58,
+   "end": 6.86
+  },
+  {
+   "text": "Güneş yok.",
+   "start": 6.82,
+   "end": 7.72
+  },
+  {
+   "text": "Sadece titreyen bir kandilin ışığı.",
+   "start": 7.68,
+   "end": 9.78
+  },
+  {
+   "text": "Ve etrafında, karanlıkta nefesini",
+   "start": 9.74,
+   "end": 12.28
+  },
+  {
+   "text": "tutan yüzlerce, belki binlerce insan.",
+   "start": 12.24,
+   "end": 15.48
+  },
+  {
+   "text": "Yukarıda, köyünün sokaklarında",
+   "start": 15.44,
+   "end": 17.22
+  },
+  {
+   "text": "yabancı askerler dolaşıyor.",
+   "start": 17.18,
+   "end": 19.14
+  },
+  {
+   "text": "Evlere giriyorlar.",
+   "start": 19.1,
+   "end": 20.02
+  },
+  {
+   "text": "Ama kimseyi bulamıyorlar.",
+   "start": 19.98,
+   "end": 22.08
+  },
+  {
+   "text": "Çünkü bütün köy,",
+   "start": 22.04,
+   "end": 23.1
+  },
+  {
+   "text": "onların ayaklarının altında kayboldu.",
+   "start": 23.06,
+   "end": 25.84
+  },
+  {
+   "text": "Bu bir efsane değil.",
+   "start": 25.8,
+   "end": 27.28
+  },
+  {
+   "text": "Bu yer gerçekten var.",
+   "start": 27.24,
+   "end": 29.05
+  },
+  {
+   "text": "1963. Nevşehir'in Derinkuyu ilçesi.",
+   "start": 29.01,
+   "end": 32.86
+  },
+  {
+   "text": "Bir adam evini onarırken",
+   "start": 32.82,
+   "end": 34.22
+  },
+  {
+   "text": "bodrumdaki bir duvarı yıkıyor.",
+   "start": 34.18,
+   "end": 36.22
+  },
+  {
+   "text": "Duvarın arkasında, orada olmaması gereken bir oda.",
+   "start": 36.18,
+   "end": 39.32
+  },
+  {
+   "text": "Ve odanın dibinde, karanlığa inen basamaklar.",
+   "start": 39.28,
+   "end": 42.82
+  },
+  {
+   "text": "Adamın bulduğu şey,",
+   "start": 42.78,
+   "end": 43.92
+  },
+  {
+   "text": "20.000 kişiyi saklayabildiği tahmin",
+   "start": 43.88,
+   "end": 46.22
+  },
+  {
+   "text": "edilen dev bir yeraltı şehriydi.",
+   "start": 46.18,
+   "end": 48.76
+  },
+  {
+   "text": "Peki bunu kim kazdı?",
+   "start": 48.72,
+   "end": 50.36
+  },
+  {
+   "text": "İnsanlar neden güneşi bırakıp",
+   "start": 50.32,
+   "end": 52.02
+  },
+  {
+   "text": "kendilerini taşın içine gömdü?",
+   "start": 51.98,
+   "end": 54.12
+  },
+  {
+   "text": "Cevap, sandığından çok daha şaşırtıcı.",
+   "start": 54.08,
+   "end": 56.66
+  },
+  {
+   "text": "Bu şehrin asıl sırrı derinliği değil, kapıları.",
+   "start": 56.62,
+   "end": 60.44
+  },
+  {
+   "text": "Üstelik sadece 100 yıl kadar",
+   "start": 60.4,
+   "end": 62.08
+  },
+  {
+   "text": "önce bile hâlâ kullanılıyordu.",
+   "start": 62.04,
+   "end": 64.28
+  },
+  {
+   "text": "Ama bu sırrı çözmek için önce,",
+   "start": 64.24,
+   "end": 66.18
+  },
+  {
+   "text": "bu şehrin neden tam burada",
+   "start": 66.14,
+   "end": 68.04
+  },
+  {
+   "text": "kazılabildiğini anlamamız gerekiyor.",
+   "start": 68.0,
+   "end": 70.44
+  },
+  {
+   "text": "Her şey milyonlarca yıl önce,",
+   "start": 70.78,
+   "end": 72.82
+  },
+  {
+   "text": "gökten yağan külle başladı.",
+   "start": 72.78,
+   "end": 75.14
+  },
+  {
+   "text": "Kapadokya'nın ufkunda iki dev yükselir:",
+   "start": 75.1,
+   "end": 77.88
+  },
+  {
+   "text": "Erciyes ve Hasandağı.",
+   "start": 77.84,
+   "end": 79.72
+  },
+  {
+   "text": "Bugün sessiz duran bu yanardağlar,",
+   "start": 79.68,
+   "end": 81.84
+  },
+  {
+   "text": "bölgenin üzerine defalarca kül yağdırdı.",
+   "start": 81.8,
+   "end": 84.46
+  },
+  {
+   "text": "Kül katman katman birikti,",
+   "start": 84.42,
+   "end": 86.78
+  },
+  {
+   "text": "sıkıştı ve taşa dönüştü.",
+   "start": 86.74,
+   "end": 88.92
+  },
+  {
+   "text": "Bu taşın adı tüf.",
+   "start": 88.88,
+   "end": 90.4
+  },
+  {
+   "text": "Ve tüfün, bu hikâyeyi mümkün kılan",
+   "start": 90.36,
+   "end": 92.68
+  },
+  {
+   "text": "bir özelliği var: Yumuşaktır.",
+   "start": 92.64,
+   "end": 95.12
+  },
+  {
+   "text": "Granitte bir oda oymak yıllar sürebilir.",
+   "start": 95.08,
+   "end": 97.7
+  },
+  {
+   "text": "Tüfü ise demir bir kazmayla,",
+   "start": 97.66,
+   "end": 99.6
+  },
+  {
+   "text": "adım adım oyabilirsin.",
+   "start": 99.56,
+   "end": 101.28
+  },
+  {
+   "text": "Kapadokya'nın peribacaları,",
+   "start": 101.24,
+   "end": 102.96
+  },
+  {
+   "text": "kayaya oyulmuş kiliseleri,",
+   "start": 102.92,
+   "end": 104.66
+  },
+  {
+   "text": "güvercinlikleri hep bu taşın eseri.",
+   "start": 104.62,
+   "end": 107.14
+  },
+  {
+   "text": "Bölgede yaşayan Rumlar",
+   "start": 107.1,
+   "end": 108.32
+  },
+  {
+   "text": "Derinkuyu'ya Malakopia diyordu.",
+   "start": 108.28,
+   "end": 110.6
+  },
+  {
+   "text": "Adın, \"yumuşak\" anlamına gelen bir",
+   "start": 110.56,
+   "end": 112.86
+  },
+  {
+   "text": "Yunanca kelimeden geldiği düşünülüyor.",
+   "start": 112.82,
+   "end": 115.28
+  },
+  {
+   "text": "Derinkuyu yalnız da değil.",
+   "start": 115.24,
+   "end": 117.06
+  },
+  {
+   "text": "Kayseri ile Nevşehir arasında,",
+   "start": 117.02,
+   "end": 118.62
+  },
+  {
+   "text": "en az iki katlı 200'ü aşkın",
+   "start": 118.58,
+   "end": 121.08
+  },
+  {
+   "text": "yeraltı yerleşimi olduğu söylenir.",
+   "start": 121.04,
+   "end": 123.14
+  },
+  {
+   "text": "Yani bu topraklar, yüzeyin hemen",
+   "start": 123.1,
+   "end": 125.12
+  },
+  {
+   "text": "altında koca bir labirent saklıyor.",
+   "start": 125.08,
+   "end": 127.74
+  },
+  {
+   "text": "Ama dur.",
+   "start": 127.7,
+   "end": 128.54
+  },
+  {
+   "text": "Burada bir sorun var.",
+   "start": 128.5,
+   "end": 129.84
+  },
+  {
+   "text": "Yumuşak taş, bir şehrin nasıl",
+   "start": 129.8,
+   "end": 131.48
+  },
+  {
+   "text": "kazılabildiğini açıklıyor.",
+   "start": 131.44,
+   "end": 133.26
+  },
+  {
+   "text": "Neden kazıldığını değil.",
+   "start": 133.22,
+   "end": 134.56
+  },
+  {
+   "text": "85 metre aşağı inmek için insanın",
+   "start": 134.52,
+   "end": 137.48
+  },
+  {
+   "text": "çok güçlü bir sebebi olmalı.",
+   "start": 137.44,
+   "end": 139.32
+  },
+  {
+   "text": "Ya bir şeyden kaçıyordu.",
+   "start": 139.28,
+   "end": 140.7
+  },
+  {
+   "text": "Ya da bir şey, ona doğru geliyordu.",
+   "start": 140.66,
+   "end": 143.68
+  },
+  {
+   "text": "Peki ilk kazmayı kim vurdu?",
+   "start": 144.1,
+   "end": 146.54
+  },
+  {
+   "text": "İşte bu, Derinkuyu'nun en inatçı sırrı.",
+   "start": 146.5,
+   "end": 149.28
+  },
+  {
+   "text": "Ve sebebi çok basit: Bu şehir inşa edilmedi.",
+   "start": 149.24,
+   "end": 152.86
+  },
+  {
+   "text": "Oyuldu.",
+   "start": 152.82,
+   "end": 153.74
+  },
+  {
+   "text": "Bir binanın yaşını tuğlasından,",
+   "start": 153.7,
+   "end": 155.54
+  },
+  {
+   "text": "harcından anlarsın.",
+   "start": 155.5,
+   "end": 157.1
+  },
+  {
+   "text": "Ama burada eklenmiş tek bir tuğla bile yok.",
+   "start": 157.06,
+   "end": 159.64
+  },
+  {
+   "text": "Ve her yeni nesil odaları genişlettikçe,",
+   "start": 159.6,
+   "end": 162.52
+  },
+  {
+   "text": "kendinden öncekilerin",
+   "start": 162.48,
+   "end": 163.98
+  },
+  {
+   "text": "izlerini de kazıyıp attı.",
+   "start": 163.94,
+   "end": 165.84
+  },
+  {
+   "text": "Yani bu şehir, kendi geçmişini silerek büyüdü.",
+   "start": 165.8,
+   "end": 169.2
+  },
+  {
+   "text": "Yine de bir şüpheli var: Frigler.",
+   "start": 169.16,
+   "end": 171.88
+  },
+  {
+   "text": "Yaklaşık 2.700 yıl önce Orta Anadolu'da",
+   "start": 171.84,
+   "end": 174.88
+  },
+  {
+   "text": "yaşayan, Kral Midas efsanesiyle",
+   "start": 174.84,
+   "end": 177.06
+  },
+  {
+   "text": "bilinen bu halkın ilk tünelleri",
+   "start": 177.02,
+   "end": 179.04
+  },
+  {
+   "text": "açmış olabileceği düşünülüyor.",
+   "start": 179.0,
+   "end": 181.04
+  },
+  {
+   "text": "Bazı araştırmacılar izi daha da geriye,",
+   "start": 181.0,
+   "end": 183.64
+  },
+  {
+   "text": "Hititlere kadar sürüyor.",
+   "start": 183.6,
+   "end": 185.1
+  },
+  {
+   "text": "İlk odalar büyük ihtimalle sadece",
+   "start": 185.06,
+   "end": 187.7
+  },
+  {
+   "text": "serin depolar ve kış sığınaklarıydı.",
+   "start": 187.66,
+   "end": 190.5
+  },
+  {
+   "text": "Çünkü tüfün bir özelliği daha var:",
+   "start": 190.46,
+   "end": 192.96
+  },
+  {
+   "text": "İçini yaz kış neredeyse aynı serinlikte tutar.",
+   "start": 192.92,
+   "end": 196.54
+  },
+  {
+   "text": "Kapadokya'da bugün bile,",
+   "start": 196.5,
+   "end": 197.96
+  },
+  {
+   "text": "kayaya oyulmuş depolarda",
+   "start": 197.92,
+   "end": 199.62
+  },
+  {
+   "text": "tonlarca limon ve patates,",
+   "start": 199.58,
+   "end": 201.48
+  },
+  {
+   "text": "hiçbir soğutucu olmadan saklanıyor.",
+   "start": 201.44,
+   "end": 204.3
+  },
+  {
+   "text": "Şimdi kendini onların yerine koy.",
+   "start": 204.26,
+   "end": 206.68
+  },
+  {
+   "text": "Elinde bir kazma ve titreyen bir kandil var.",
+   "start": 206.64,
+   "end": 209.66
+  },
+  {
+   "text": "Her gün birkaç sepet taş çıkarıyorsun.",
+   "start": 209.62,
+   "end": 212.22
+  },
+  {
+   "text": "Senin ömrün belki tek bir odaya yetiyor.",
+   "start": 212.18,
+   "end": 214.52
+  },
+  {
+   "text": "Torunların bir kat daha aşağı iniyor.",
+   "start": 214.48,
+   "end": 217.38
+  },
+  {
+   "text": "Onların torunları, bir kat daha.",
+   "start": 217.34,
+   "end": 219.7
+  },
+  {
+   "text": "Derinkuyu büyük ihtimalle böyle büyüdü:",
+   "start": 219.66,
+   "end": 222.42
+  },
+  {
+   "text": "yavaş yavaş, nesilden nesile.",
+   "start": 222.38,
+   "end": 224.98
+  },
+  {
+   "text": "Üstelik yeraltında yaşamak eski",
+   "start": 224.94,
+   "end": 227.08
+  },
+  {
+   "text": "Anadolu'da tuhaf bir fikir değildi.",
+   "start": 227.04,
+   "end": 229.44
+  },
+  {
+   "text": "Yaklaşık 2.400 yıl önce",
+   "start": 229.4,
+   "end": 231.34
+  },
+  {
+   "text": "Yunanlı komutan Ksenofon,",
+   "start": 231.3,
+   "end": 233.022
+  },
+  {
+   "text": "Anadolu'nun doğusunda toprağın",
+   "start": 232.982,
+   "end": 235.1
+  },
+  {
+   "text": "altına kazılmış köyler anlatır:",
+   "start": 235.06,
+   "end": 237.34
+  },
+  {
+   "text": "Girişleri bir kuyu ağzı kadar dar,",
+   "start": 237.3,
+   "end": 239.74
+  },
+  {
+   "text": "insanlar merdivenle iniyor,",
+   "start": 239.7,
+   "end": 241.3
+  },
+  {
+   "text": "hayvanlar da onlarla birlikte aşağıda yaşıyor.",
+   "start": 241.26,
+   "end": 244.6
+  },
+  {
+   "text": "Ama bir mahzen ile 85 metrelik bir",
+   "start": 244.56,
+   "end": 247.28
+  },
+  {
+   "text": "şehir arasında dağlar kadar fark var.",
+   "start": 247.24,
+   "end": 250.1
+  },
+  {
+   "text": "Birileri bu küçük odaları",
+   "start": 250.06,
+   "end": 251.58
+  },
+  {
+   "text": "bir yeraltı kalesine çevirdi.",
+   "start": 251.54,
+   "end": 253.34
+  },
+  {
+   "text": "Ve bunun için çok iyi bir nedenleri vardı.",
+   "start": 253.3,
+   "end": 256.46
+  },
+  {
+   "text": "Haritaya bak.",
+   "start": 257.18,
+   "end": 258.72
+  },
+  {
+   "text": "Kapadokya, Anadolu'nun tam ortasında,",
+   "start": 258.68,
+   "end": 261.0
+  },
+  {
+   "text": "doğu ile batı arasındaki",
+   "start": 260.96,
+   "end": 262.52
+  },
+  {
+   "text": "yolların kesiştiği yerde.",
+   "start": 262.48,
+   "end": 264.32
+  },
+  {
+   "text": "Bu, barış zamanında bir nimet.",
+   "start": 264.28,
+   "end": 266.76
+  },
+  {
+   "text": "Savaş zamanında ise bir lanet.",
+   "start": 266.72,
+   "end": 268.8
+  },
+  {
+   "text": "Çünkü doğudan batıya, batıdan doğuya",
+   "start": 268.76,
+   "end": 271.52
+  },
+  {
+   "text": "giden ordular hep buradan geçti.",
+   "start": 271.48,
+   "end": 273.9
+  },
+  {
+   "text": "Roma döneminde ilk Hristiyanların",
+   "start": 273.86,
+   "end": 275.8
+  },
+  {
+   "text": "tünelleri genişlettiği düşünülüyor.",
+   "start": 275.76,
+   "end": 277.92
+  },
+  {
+   "text": "Ama şehir asıl son halini Bizans döneminde aldı.",
+   "start": 277.88,
+   "end": 281.44
+  },
+  {
+   "text": "Yaklaşık 780 ile 1180 yılları",
+   "start": 281.4,
+   "end": 284.14
+  },
+  {
+   "text": "arasında Bizans ile Arap",
+   "start": 284.1,
+   "end": 285.92
+  },
+  {
+   "text": "devletleri arasında savaşlar sürdü.",
+   "start": 285.88,
+   "end": 288.24
+  },
+  {
+   "text": "Tam 400 yıl.",
+   "start": 288.2,
+   "end": 289.68
+  },
+  {
+   "text": "Ve Kapadokya, bu savaşların tam sınırındaydı.",
+   "start": 289.64,
+   "end": 293.04
+  },
+  {
+   "text": "Bir köy düşün.",
+   "start": 293.0,
+   "end": 294.04
+  },
+  {
+   "text": "Hasat yeni toplanmış.",
+   "start": 294.0,
+   "end": 295.24
+  },
+  {
+   "text": "Ufukta bir toz bulutu beliriyor.",
+   "start": 295.2,
+   "end": 297.72
+  },
+  {
+   "text": "Akıncılar geliyor.",
+   "start": 297.68,
+   "end": 299.02
+  },
+  {
+   "text": "Köylünün önünde iki seçenek var:",
+   "start": 299.12,
+   "end": 301.3
+  },
+  {
+   "text": "Kaçmak ya da savaşmak.",
+   "start": 301.26,
+   "end": 303.26
+  },
+  {
+   "text": "Kaçarsan her şeyini kaybedersin.",
+   "start": 303.22,
+   "end": 305.42
+  },
+  {
+   "text": "Savaşırsan, muhtemelen canını.",
+   "start": 305.38,
+   "end": 307.72
+  },
+  {
+   "text": "Sen olsan hangisini seçerdin?",
+   "start": 307.68,
+   "end": 309.68
+  },
+  {
+   "text": "Kapadokyalılar üçüncü bir yol buldu: Kaybolmak.",
+   "start": 309.64,
+   "end": 313.1
+  },
+  {
+   "text": "Tehlike haberi gelince bütün köy,",
+   "start": 313.06,
+   "end": 315.18
+  },
+  {
+   "text": "hayvanlarıyla, erzakıyla yerin altına iniyor.",
+   "start": 315.14,
+   "end": 318.14
+  },
+  {
+   "text": "Akıncılar geldiğinde boş evler,",
+   "start": 318.1,
+   "end": 320.04
+  },
+  {
+   "text": "sessiz bir köy buluyor.",
+   "start": 320.0,
+   "end": 321.38
+  },
+  {
+   "text": "İnsanlar ise ayaklarının altında,",
+   "start": 321.34,
+   "end": 323.64
+  },
+  {
+   "text": "nefeslerini tutup bekliyor.",
+   "start": 323.6,
+   "end": 325.8
+  },
+  {
+   "text": "Bir çocuğun ağlaması, bir keçinin",
+   "start": 325.76,
+   "end": 327.7
+  },
+  {
+   "text": "melemesi bile her şeyi bitirebilirdi.",
+   "start": 327.66,
+   "end": 330.16
+  },
+  {
+   "text": "Yukarıdan ayak sesleri geliyor.",
+   "start": 330.12,
+   "end": 332.1
+  },
+  {
+   "text": "Sonra sesler uzaklaşıyor.",
+   "start": 332.06,
+   "end": 334.08
+  },
+  {
+   "text": "Ama kimse kıpırdamıyor.",
+   "start": 334.04,
+   "end": 335.8
+  },
+  {
+   "text": "Çünkü kimse, yukarıda neyin beklediğini bilmiyor.",
+   "start": 335.76,
+   "end": 339.08
+  },
+  {
+   "text": "Bu yöntem o kadar işe yaradı ki",
+   "start": 339.04,
+   "end": 341.1
+  },
+  {
+   "text": "yüzyıllar boyunca bırakılmadı.",
+   "start": 341.06,
+   "end": 343.02
+  },
+  {
+   "text": "14. yüzyılda Timur'un ordusu",
+   "start": 342.98,
+   "end": 345.14
+  },
+  {
+   "text": "Anadolu'ya girdiğinde de bölge",
+   "start": 345.1,
+   "end": 346.98
+  },
+  {
+   "text": "halkının yeraltına sığındığı anlatılır.",
+   "start": 346.94,
+   "end": 349.02
+  },
+  {
+   "text": "Ama bu, akla zor sorular getiriyor.",
+   "start": 348.98,
+   "end": 351.86
+  },
+  {
+   "text": "Haftalarca yerin altında kalan",
+   "start": 351.82,
+   "end": 353.6
+  },
+  {
+   "text": "binlerce insan nasıl nefes aldı?",
+   "start": 353.56,
+   "end": 356.12
+  },
+  {
+   "text": "Ne içti?",
+   "start": 356.08,
+   "end": 357.08
+  },
+  {
+   "text": "Ne yedi?",
+   "start": 357.04,
+   "end": 357.88
+  },
+  {
+   "text": "Ve düşman peşlerinden aşağı",
+   "start": 357.84,
+   "end": 359.42
+  },
+  {
+   "text": "inmeye kalkarsa ne oldu?",
+   "start": 359.38,
+   "end": 361.34
+  },
+  {
+   "text": "Şimdi o basamaklardan inelim.",
+   "start": 362.86,
+   "end": 365.56
+  },
+  {
+   "text": "Kat kat, aşağıya.",
+   "start": 365.52,
+   "end": 367.28
+  },
+  {
+   "text": "İlk durak: ahırlar.",
+   "start": 367.24,
+   "end": 369.1
+  },
+  {
+   "text": "Hayvanlar muhtemelen üst katlarda kalıyordu;",
+   "start": 369.06,
+   "end": 371.8
+  },
+  {
+   "text": "onları dar tünellerden aşağı",
+   "start": 371.76,
+   "end": 373.44
+  },
+  {
+   "text": "indirmek neredeyse imkânsızdı.",
+   "start": 373.4,
+   "end": 375.4
+  },
+  {
+   "text": "Biraz daha aşağıda şarap ve yağ işlikleri,",
+   "start": 375.36,
+   "end": 378.64
+  },
+  {
+   "text": "erzak depoları, yemekhaneler.",
+   "start": 378.6,
+   "end": 380.84
+  },
+  {
+   "text": "Mutfaklarda, bugün Kapadokya",
+   "start": 380.8,
+   "end": 382.62
+  },
+  {
+   "text": "köylerinde hâlâ kullanılan",
+   "start": 382.58,
+   "end": 384.24
+  },
+  {
+   "text": "tandırların benzeri ocaklar var.",
+   "start": 384.2,
+   "end": 386.46
+  },
+  {
+   "text": "Yani burası sadece bir saklanma yeri değil.",
+   "start": 386.42,
+   "end": 389.06
+  },
+  {
+   "text": "Burası, yaşamak için tasarlanmış.",
+   "start": 389.02,
+   "end": 391.58
+  },
+  {
+   "text": "Daha da aşağıda,",
+   "start": 391.54,
+   "end": 392.54
+  },
+  {
+   "text": "tonozlu tavanı olan geniş bir oda.",
+   "start": 392.5,
+   "end": 394.9
+  },
+  {
+   "text": "Bunun bir okul olduğu düşünülüyor.",
+   "start": 394.86,
+   "end": 396.96
+  },
+  {
+   "text": "Ve en alt katlarda, kayaya oyulmuş bir kilise.",
+   "start": 396.92,
+   "end": 400.2
+  },
+  {
+   "text": "Her yerde duvarlara oyulmuş",
+   "start": 400.16,
+   "end": 401.84
+  },
+  {
+   "text": "küçük nişler var: kandiller için.",
+   "start": 401.8,
+   "end": 403.9
+  },
+  {
+   "text": "Burada gün ışığı hiç yoktu.",
+   "start": 403.86,
+   "end": 406.24
+  },
+  {
+   "text": "Bazı odaların tavanları,",
+   "start": 406.2,
+   "end": 407.6
+  },
+  {
+   "text": "yüzyıllar boyunca yanan kandillerin",
+   "start": 407.56,
+   "end": 409.82
+  },
+  {
+   "text": "ve ocakların isiyle hâlâ kapkara.",
+   "start": 409.78,
+   "end": 412.36
+  },
+  {
+   "text": "Bir düşün: Haftalarca, o titrek ışıktan",
+   "start": 412.32,
+   "end": 415.1
+  },
+  {
+   "text": "başka hiçbir şey görmeden yaşamak.",
+   "start": 415.06,
+   "end": 417.56
+  },
+  {
+   "text": "Peki bu derinlikte binlerce",
+   "start": 417.52,
+   "end": 419.36
+  },
+  {
+   "text": "insan nasıl nefes aldı?",
+   "start": 419.32,
+   "end": 421.16
+  },
+  {
+   "text": "Cevap: dikey bacalar.",
+   "start": 421.12,
+   "end": 422.96
+  },
+  {
+   "text": "Yüzeyden derinlere inen bu bacalar,",
+   "start": 422.92,
+   "end": 424.98
+  },
+  {
+   "text": "şehrin ciğerleriydi.",
+   "start": 424.94,
+   "end": 426.96
+  },
+  {
+   "text": "Bunlardan biri yaklaşık 55 metre",
+   "start": 426.92,
+   "end": 429.3
+  },
+  {
+   "text": "derinliğinde ve kuyu olarak kullanılmış.",
+   "start": 429.26,
+   "end": 431.8
+  },
+  {
+   "text": "İlçenin adı da bu derin kuyulardan geliyor:",
+   "start": 431.76,
+   "end": 435.52
+  },
+  {
+   "text": "Derinkuyu.",
+   "start": 435.62,
+   "end": 436.8
+  },
+  {
+   "text": "Ve şimdi, başta sana söz verdiğim sır.",
+   "start": 436.76,
+   "end": 439.9
+  },
+  {
+   "text": "Şehrin kapıları.",
+   "start": 440.02,
+   "end": 441.44
+  },
+  {
+   "text": "Değirmen taşına benzeyen,",
+   "start": 441.52,
+   "end": 442.92
+  },
+  {
+   "text": "bir metreyi aşan çapta,",
+   "start": 442.88,
+   "end": 444.56
+  },
+  {
+   "text": "yüzlerce kilo ağırlığında yuvarlak taşlar.",
+   "start": 444.52,
+   "end": 448.0
+  },
+  {
+   "text": "Bunlara sürgü taşı deniyor.",
+   "start": 447.96,
+   "end": 449.98
+  },
+  {
+   "text": "Bu taşlar içeriden yuvarlanıp geçidi kapatıyordu.",
+   "start": 450.06,
+   "end": 453.62
+  },
+  {
+   "text": "Anlatılana göre bu taşlar sadece",
+   "start": 453.58,
+   "end": 455.72
+  },
+  {
+   "text": "içeriden hareket ettirilebiliyordu.",
+   "start": 455.68,
+   "end": 458.34
+  },
+  {
+   "text": "Dışarıdan, tutunacak hiçbir yer yoktu.",
+   "start": 458.3,
+   "end": 460.66
+  },
+  {
+   "text": "Ve her kat ayrı ayrı mühürlenebiliyordu.",
+   "start": 460.62,
+   "end": 464.18
+  },
+  {
+   "text": "Dışarıdan gelen biri için geçit,",
+   "start": 464.14,
+   "end": 466.0
+  },
+  {
+   "text": "bir anda taş bir duvara dönüşüyordu.",
+   "start": 465.96,
+   "end": 468.86
+  },
+  {
+   "text": "Koridorlar da tesadüfen dar ve alçak olmayabilir.",
+   "start": 468.82,
+   "end": 472.56
+  },
+  {
+   "text": "İçeri girmeyi başaran bir düşman,",
+   "start": 472.52,
+   "end": 474.34
+  },
+  {
+   "text": "karanlıkta, eğilmiş halde,",
+   "start": 474.3,
+   "end": 476.5
+  },
+  {
+   "text": "tek sıra ilerlemek zorundaydı.",
+   "start": 476.46,
+   "end": 478.8
+  },
+  {
+   "text": "Ve bir sonraki köşede onu",
+   "start": 478.76,
+   "end": 480.56
+  },
+  {
+   "text": "kimin beklediğini bilemezdi.",
+   "start": 480.52,
+   "end": 482.78
+  },
+  {
+   "text": "Bugüne kadar bu şehre açılan",
+   "start": 482.74,
+   "end": 484.54
+  },
+  {
+   "text": "600'den fazla giriş bulundu.",
+   "start": 484.5,
+   "end": 486.58
+  },
+  {
+   "text": "Bir kısmı, tıpkı 1963'teki o ev gibi,",
+   "start": 486.54,
+   "end": 490.34
+  },
+  {
+   "text": "sıradan evlerin bodrumlarında.",
+   "start": 490.3,
+   "end": 492.84
+  },
+  {
+   "text": "Üstelik bu şehrin bir de kardeşi var.",
+   "start": 492.8,
+   "end": 495.6
+  },
+  {
+   "text": "Derinkuyu'nun, kuzeydeki Kaymaklı",
+   "start": 495.56,
+   "end": 497.76
+  },
+  {
+   "text": "yeraltı şehrine 8-9 kilometrelik bir",
+   "start": 497.72,
+   "end": 500.36
+  },
+  {
+   "text": "tünelle bağlı olduğu düşünülüyor.",
+   "start": 500.32,
+   "end": 502.58
+  },
+  {
+   "text": "Bu tünel bugün ziyarete kapalı.",
+   "start": 502.64,
+   "end": 505.04
+  },
+  {
+   "text": "Ama tehlike anında insanlar,",
+   "start": 505.0,
+   "end": 506.7
+  },
+  {
+   "text": "belki de yüzeye hiç çıkmadan bir",
+   "start": 506.66,
+   "end": 509.14
+  },
+  {
+   "text": "şehirden ötekine geçebiliyordu.",
+   "start": 509.1,
+   "end": 511.5
+  },
+  {
+   "text": "Bu kadar kusursuz bir sığınak,",
+   "start": 511.46,
+   "end": 513.3
+  },
+  {
+   "text": "peki nasıl oldu da tamamen unutuldu?",
+   "start": 513.26,
+   "end": 516.52
+  },
+  {
+   "text": "İşte en şaşırtıcı kısım.",
+   "start": 517.3,
+   "end": 519.46
+  },
+  {
+   "text": "Derinkuyu, binlerce yıl önce",
+   "start": 519.42,
+   "end": 521.3
+  },
+  {
+   "text": "terk edilmiş bir kalıntı değil.",
+   "start": 521.26,
+   "end": 523.26
+  },
+  {
+   "text": "Şöyle düşün: Bu şehrin belki 2.700",
+   "start": 523.22,
+   "end": 526.04
+  },
+  {
+   "text": "yıllık hikâyesini tek bir güne sığdırsak,",
+   "start": 526.0,
+   "end": 528.7
+  },
+  {
+   "text": "insanların onu son kez kullandığı an,",
+   "start": 528.66,
+   "end": 530.98
+  },
+  {
+   "text": "gece yarısına bir saat kala gelir.",
+   "start": 530.94,
+   "end": 533.6
+  },
+  {
+   "text": "Bölgede yaşayan Kapadokyalı",
+   "start": 533.56,
+   "end": 535.16
+  },
+  {
+   "text": "Rumlar ve Ermeniler, 20. yüzyılın",
+   "start": 535.12,
+   "end": 537.5
+  },
+  {
+   "text": "başında bile tehlike anlarında",
+   "start": 537.46,
+   "end": 539.24
+  },
+  {
+   "text": "bu yeraltı şehirlerine iniyordu.",
+   "start": 539.2,
+   "end": 540.98
+  },
+  {
+   "text": "1909 yılında Adana'daki kanlı",
+   "start": 540.94,
+   "end": 544.1
+  },
+  {
+   "text": "olayların haberi yayılınca,",
+   "start": 544.06,
+   "end": 545.88
+  },
+  {
+   "text": "bölgedeki bir köyün halkının büyük kısmının",
+   "start": 545.84,
+   "end": 548.08
+  },
+  {
+   "text": "yeraltına sığındığı kayıtlara geçti.",
+   "start": 548.04,
+   "end": 550.58
+  },
+  {
+   "text": "Sonra 1923 geldi.",
+   "start": 550.54,
+   "end": 553.04
+  },
+  {
+   "text": "Türkiye ile Yunanistan arasındaki",
+   "start": 553.0,
+   "end": 554.66
+  },
+  {
+   "text": "nüfus mübadelesiyle, bölgenin Rum",
+   "start": 554.62,
+   "end": 557.02
+  },
+  {
+   "text": "Ortodoks halkı Yunanistan'a gitti.",
+   "start": 556.98,
+   "end": 559.4
+  },
+  {
+   "text": "Şehir terk edildi, girişleri evlerin",
+   "start": 559.36,
+   "end": 561.66
+  },
+  {
+   "text": "bodrumlarında kaldı ve zamanla unutuldu.",
+   "start": 561.62,
+   "end": 564.72
+  },
+  {
+   "text": "Yaklaşık 40 yıl boyunca.",
+   "start": 564.68,
+   "end": 566.66
+  },
+  {
+   "text": "Ta ki o duvar yıkılana kadar.",
+   "start": 566.62,
+   "end": 568.62
+  },
+  {
+   "text": "Şimdi en baştaki sorulara dönelim.",
+   "start": 568.58,
+   "end": 571.64
+  },
+  {
+   "text": "Derinkuyu'yu kim kazdı?",
+   "start": 571.6,
+   "end": 573.5
+  },
+  {
+   "text": "Tek bir halk değil.",
+   "start": 573.46,
+   "end": 574.72
+  },
+  {
+   "text": "Belki Frigler başladı.",
+   "start": 574.68,
+   "end": 576.34
+  },
+  {
+   "text": "Romalılar, Bizanslılar ve Kapadokya",
+   "start": 576.3,
+   "end": 578.72
+  },
+  {
+   "text": "köylüleri nesiller boyunca derinleştirdi.",
+   "start": 578.68,
+   "end": 581.58
+  },
+  {
+   "text": "Bu şehir, yüzyıllar boyunca",
+   "start": 581.54,
+   "end": 583.36
+  },
+  {
+   "text": "elden ele geçen bir ortak eser.",
+   "start": 583.32,
+   "end": 585.8
+  },
+  {
+   "text": "Neden kazdılar?",
+   "start": 585.76,
+   "end": 587.24
+  },
+  {
+   "text": "Çünkü burada saklanmak bir korkaklık değil,",
+   "start": 587.2,
+   "end": 589.86
+  },
+  {
+   "text": "bir hayatta kalma stratejisiydi.",
+   "start": 589.82,
+   "end": 592.14
+  },
+  {
+   "text": "Tehlike geçene kadar beklemek.",
+   "start": 592.1,
+   "end": 594.14
+  },
+  {
+   "text": "Sonra yukarı çıkıp,",
+   "start": 594.1,
+   "end": 595.3
+  },
+  {
+   "text": "hayata kaldığın yerden devam etmek.",
+   "start": 595.26,
+   "end": 597.38
+  },
+  {
+   "text": "Ama bazı sorular hâlâ cevapsız.",
+   "start": 597.34,
+   "end": 600.56
+  },
+  {
+   "text": "İlk odayı kim, ne zaman oydu?",
+   "start": 600.52,
+   "end": 602.9
+  },
+  {
+   "text": "Şehrin bugün sadece 8 katı gezilebiliyor.",
+   "start": 602.86,
+   "end": 605.82
+  },
+  {
+   "text": "Peki geri kalan katlarda ne var?",
+   "start": 605.78,
+   "end": 608.08
+  },
+  {
+   "text": "Ve belki en ilginci:",
+   "start": 608.04,
+   "end": 609.72
+  },
+  {
+   "text": "2014 yılında Nevşehir'de,",
+   "start": 609.68,
+   "end": 611.78
+  },
+  {
+   "text": "bir kentsel dönüşüm kazısı sırasında",
+   "start": 611.74,
+   "end": 613.8
+  },
+  {
+   "text": "başka bir yeraltı şehri bulundu.",
+   "start": 613.76,
+   "end": 615.96
+  },
+  {
+   "text": "İlk taramalara göre,",
+   "start": 615.92,
+   "end": 616.92
+  },
+  {
+   "text": "Derinkuyu'dan bile büyük olabilir.",
+   "start": 616.88,
+   "end": 619.16
+  },
+  {
+   "text": "Yani belki şu anda,",
+   "start": 619.12,
+   "end": 620.76
+  },
+  {
+   "text": "Kapadokya'da birinin evinin altında,",
+   "start": 620.72,
+   "end": 622.64
+  },
+  {
+   "text": "hâlâ kimsenin görmediği bir şehir bekliyor.",
+   "start": 622.6,
+   "end": 625.36
+  },
+  {
+   "text": "Tek bir duvarın arkasında.",
+   "start": 625.32,
+   "end": 627.66
+  }
+ ],
+ "chapters": [
+  {
+   "num": "BÖLÜM 1",
+   "title": "Gökten yağan taş",
+   "start": 70.76
+  },
+  {
+   "num": "BÖLÜM 2",
+   "title": "İlk kazma darbesi",
+   "start": 144.08
+  },
+  {
+   "num": "BÖLÜM 3",
+   "title": "Kaybolmanın sanatı",
+   "start": 257.16
+  },
+  {
+   "num": "BÖLÜM 4",
+   "title": "Taşın içindeki şehir",
+   "start": 362.84
+  },
+  {
+   "num": "KAPANIŞ",
+   "title": "Neden unutuldu?",
+   "start": 517.28
+  }
+ ],
+ "sfx": [
+  [
+   "alev",
+   7.819999999999999,
+   0.1
+  ],
+  [
+   "adimlar",
+   17.02,
+   0.3
+  ],
+  [
+   "duvar",
+   35.46,
+   0.3
+  ],
+  [
+   "volkan",
+   70.41999999999999,
+   0.38
+  ],
+  [
+   "kazma",
+   98.32,
+   0.22
+  ],
+  [
+   "akinci",
+   295.44,
+   0.32
+  ],
+  [
+   "adimlar_uzaklasan",
+   330.05999999999995,
+   0.4
+  ],
+  [
+   "ruzgar",
+   421.59999999999997,
+   0.22
+  ],
+  [
+   "tas_kapi",
+   450.86,
+   0.3
+  ],
+  [
+   "boom",
+   627.4100000000001,
+   0.42
+  ]
+ ]
+}
