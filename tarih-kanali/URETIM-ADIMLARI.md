@@ -112,24 +112,31 @@ Her adımda kimin ne yaptığı ve ne çıktığı yazıyor. ✅ olan adımlarda
 **16. Kapak**
 - Claude 4 kapak yazısı verir; sen üretirsin.
 - Claude kalın başlığı ekler (Türkçe harfler kusursuz çıkar).
-- 2 kapak seçilir: YouTube'da karşılaştırma testi için.
+- 2 kapak seçilir: 1. kapak ve test kapağı. YouTube'un "Test ve karşılaştırma" aracıyla denenir.
+- **Kapaklar sohbette ayrı dosya olarak gönderilir** (1280×720 JPG, 2 MB altı).
 - Çıktı: `cikti/kapak_*.jpg`.
 
 **17. YouTube yükleme kiti**
-- Claude hazırlar, iki şekilde: dosya olarak ve telefon sayfası olarak (her alanda "kopyala" düğmesi). İçinde:
+- **Önce bütün dosyalar sohbette, her biri ayrı dosya olarak gönderilir.** Telefona doğrudan inerler:
+  - video;
+  - 2 kapak;
+  - Türkçe altyazı (`_tr.srt`);
+  - İngilizce altyazı (`_en.srt`).
+  Kit sayfasındaki indirme düğmelerine güvenilmez (Derinkuyu'da sayfadan dosya inmedi).
+- Sonra telefon sayfası: **sadece metinler**, her alanda "kopyala" düğmesi. İçinde:
   - başlık ve 2 alternatif;
   - açıklama;
   - bölüm zamanları;
   - kaynaklar;
   - etiketler;
   - ayarlar tablosu;
-  - TR ve EN altyazı dosyaları (.srt);
   - İngilizce başlık ve açıklama;
   - bitiş ekranı ve kart planı;
   - sabitlenmiş yorum;
   - oynatma listesi;
-  - yayın saati;
-  - kapaklar.
+  - yayın saati.
+- Kitte **adım adım yükleme sırası** var: uygulamada yapılanlar ve masaüstü sitesinde yapılanlar (kapak testi, altyazı, bitiş ekranı) ayrı ayrı, menü adlarıyla. Ortak rehber: `ortak/kapak-testi-ve-yukleme.md`.
+- Kit gönderilince Claude sorar: "Dosyaların hepsi telefonuna indi mi?" İnmeyen olursa hemen başka biçimde yeniden gönderir.
 - Çıktı: `yukleme-kiti.md` ve yeni bir telefon sayfası.
 
 **18. Yükleme**
@@ -192,6 +199,7 @@ Her adımda kimin ne yaptığı ve ne çıktığı yazıyor. ✅ olan adımlarda
 |---|---|
 | Görsel yükleme sayfası (her video için video kodu yazılır) | https://claude.ai/artifact/KmLtouGwWn1dCyCEY6TeUX |
 | Yükleme kiti sayfası | Her videoya yenisi yapılır (Derinkuyu örneği: https://claude.ai/artifact/Y5TV5VXRSK8fy868GC8esA) |
+| Kapak testi ve telefondan yükleme rehberi | `ortak/kapak-testi-ve-yukleme.md` |
 | Kurallar kitabı | `KURALLAR.md` |
 | Stil ve paletler | `ortak/stil.md` |
 | Montaj araçları | `araclar/` (README'de) |
@@ -213,3 +221,4 @@ Bunların dışında Claude kararı kendisi verir ve sebebini kısaca söyler.
 ## Değişiklik kaydı
 
 - 13 Aralık 2026: İlk sürüm kilitlendi. Kullanıcı: "Kilitle. Değişiklik olursa zaten beraber düşünür karar veririz."
+- 13 Aralık 2026: Kullanıcı Derinkuyu kit sayfasından altyazıları ve kapakları indiremedi. Karar (kullanıcının isteğiyle): dosyalar her videoda sohbette ayrı ayrı gönderilir; kit sayfası sadece metinler içindir; kitte adım adım yükleme sırası ve kapak testi rehberi (`ortak/kapak-testi-ve-yukleme.md`) bulunur.

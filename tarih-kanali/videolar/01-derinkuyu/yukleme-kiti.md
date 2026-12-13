@@ -1,6 +1,6 @@
 # YouTube yükleme kiti: Derinkuyu
 
-Dosyalar `cikti/` klasöründe: video (`derinkuyu.mp4`), kapaklar (`kapak_H.jpg`, `kapak_I.jpg`), altyazılar (`derinkuyu_tr.srt`, `derinkuyu_en.srt`).
+Dosyalar `cikti/` klasöründe: video (`derinkuyu.mp4`), kapaklar (`kapak_H.jpg`, `kapak_I.jpg`), altyazılar (`derinkuyu_tr.srt`, `derinkuyu_en.srt`). Hepsi sohbette ayrı dosya olarak da gönderildi (13 Aralık 2026). Kapak testi, altyazı yükleme ve telefonda masaüstü sitesi: `ortak/kapak-testi-ve-yukleme.md`.
 
 ## 1. Başlık
 
@@ -68,7 +68,7 @@ derinkuyu, derinkuyu yeraltı şehri, yeraltı şehri, kapadokya, kapadokya tari
 | Yorumlar | Açık, "Uygunsuz olabilecek yorumları incelemeye al" |
 | Lisans | Standart YouTube lisansı |
 | Oynatma listesi | "Kayıp Şehirler" (yeni oluştur) |
-| Küçük resim | `kapak_H.jpg`, sonra "Test ve karşılaştır" ile `kapak_I.jpg` ekle |
+| Küçük resim | 1. kapak `kapak_H.jpg`; sonra "Test ve karşılaştırma" ile `kapak_I.jpg` eklenir (adım adım: `ortak/kapak-testi-ve-yukleme.md`) |
 
 ## 5. Altyazılar
 
