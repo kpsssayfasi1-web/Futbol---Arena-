@@ -13,18 +13,18 @@ Sırayla yap. Her adım telefondan **YouTube Studio** uygulamasıyla ya da taray
 
 Kullanıcı adının boş olup olmadığını ben buradan kontrol edemedim. Studio "kullanıcı adı müsait" derse al.
 
-## 2. Görseller
-
-Logo ve banner'ı sen üreteceksin: promptlar `logo-banner-promptlari.md` dosyasında (4 logo, 4 banner; konudan bağımsız, genel merak teması). Seçtiğin görsele kanal adını ve sloganı ben eklerim, doğru boyutlara getiririm.
-
-Geçici yedek (kodla yapıldı; senin görsellerin gelince değişecek) `gorseller/` klasöründe:
+## 2. Görseller (son hali, `gorseller/` klasörü)
 
 | Dosya | Nereye | Not |
 |---|---|---|
-| `profil_800.png` | Profil resmi | Taş tablette soru işareti (geçici). |
-| `banner_2560x1440.jpg` | Banner resmi | Slogan: "Cevabı hâlâ aranan sorular". Arka plan Kapadokya olduğu için sadece geçici. |
-| `filigran_150.png` | Ayarlar → Kanal → Marka → Video filigranı | **"Videonun tamamı"** seç. Logo seçilince bu da yenilenir. |
+| `profil_800.png` | Profil resmi | Senin seçtiğin yüzeyli altın soru işareti, noktası turkuaz taş. Küçük dairede de okunsun diye biraz yakından kırpıldı. |
+| `banner_2560x1440.jpg` | Banner resmi | Senin seçtiğin "merak manzarası". Yazı: yüzeyli altın "CEVAPSIZ SORULAR" + lacivert yüzeyli levhada "TARİH ◆ GİZEM ◆ BİLİM ◆ UZAY". |
+| `filigran_150.png` | Ayarlar → Kanal → Marka → Video filigranı | **"Videonun tamamı"** seç. |
 | `banner_guvenli_alan.jpg` | Yüklenmez | Önizleme: mavi çerçeve telefonun gösterdiği kısım. |
+
+Banner yüklerken YouTube "Düzenle" ekranında kırpma çerçevesini oynatma; dosya zaten doğru ölçüde.
+
+Ham görseller `gorseller/ham/`, denenen yazı seçenekleri `gorseller/banner-secenek/` içinde.
 
 ## 3. Kanal açıklaması (kopyala, yapıştır)
 

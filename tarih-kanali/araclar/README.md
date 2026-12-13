@@ -36,3 +36,7 @@ Kanal görsellerini (profil 800×800, banner 2560×1440, filigran 150×150) kodl
 ## banner_yazi.py
 
 Kullanıcının ürettiği banner'a (`kanal/gorseller/ham/banner.png`) kanal adını ve alt metni dört stilde yazar: A yüzeyli altın + turkuaz taş levha, B krem-altın + yıldız ayraçlı kelimeler, C ışıltılı krem + lacivert cam kapsül, D altın gradyan + turkuaz çerçeveli kapsül. Yazılar telefon güvenli alanına (1546×423) sığdırılır. Çıktı: `kanal/gorseller/banner-secenek/`.
+
+## banner_son.py
+
+Kanalın son banner'ı: A'nın yüzeyli altın başlığı + B'nin konu kelimeleri (TARİH, GİZEM, BİLİM, UZAY), lacivert yüzeyli, altın kenarlı levhada, turkuaz taş ayraçlarla (`V2`). V1 ve V3 denenen diğer levhalar. Çıktı: `kanal/gorseller/banner_2560x1440.jpg`.
