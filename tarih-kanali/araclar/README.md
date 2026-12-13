@@ -32,3 +32,7 @@ Sahneye özel animasyonlar (harita yolları, kesit katları, hareket tarifleri) 
 ## kanal_gorselleri.py
 
 Kanal görsellerini (profil 800×800, banner 2560×1440, filigran 150×150) kodla üretir. Profil: video etiketleriyle aynı taş tablet stili ve soru işareti. Banner: s027 sahnesi, ortada koyu şerit, kanal adı ve slogan güvenli alanın (1546×423) içinde. Çıktı: `kanal/gorseller/`.
+
+## banner_yazi.py
+
+Kullanıcının ürettiği banner'a (`kanal/gorseller/ham/banner.png`) kanal adını ve alt metni dört stilde yazar: A yüzeyli altın + turkuaz taş levha, B krem-altın + yıldız ayraçlı kelimeler, C ışıltılı krem + lacivert cam kapsül, D altın gradyan + turkuaz çerçeveli kapsül. Yazılar telefon güvenli alanına (1546×423) sığdırılır. Çıktı: `kanal/gorseller/banner-secenek/`.
