@@ -7,8 +7,10 @@ klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı 
 
 Bu depo yalnızca Chess Lab içindir; başka kanal yok. Geçerli strateji, format dağılımı (deney %40, ders %35,
 Türk satranç hikâyeleri %25), tempo, kapak kuralları ve 4 haftalık takvim `chess-shorts/DEVIR-NOTU.md` dosyasında.
-Her oturumda önce onu oku. Aşağıdaki kurallarla ya da `YAYIN-PLANI.md` ile çelişen yerde (yayın günleri, günlük
-Shorts sayısı, uzun video sonundaki soru) devir notu geçerlidir.
+Her oturumda önce onu, sonra `chess-shorts/YAYIN-PLANI.md`'yi oku (13 Aralık'ta güncellenen takvim, saatler, yeni
+başlıklar). Aşağıdaki eski kurallarla çelişen yerde (yayın günleri, günde en fazla 1 Short, izleyiciye soru) bu iki
+dosya geçerlidir. Hikâye videolarının hamleleri `chess-shorts/pgn/` klasöründeki gerçek kayıtlardan alınır; yeni
+kayıtlar Lichess yayınlarından (`https://lichess.org/api/broadcast/<id>.pgn`) çekilir.
 
 ## Oturum başlangıcı
 
@@ -47,7 +49,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
 - Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok, kapanış "Daha fazlası için abone ol."); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
-- İzleyiciye soru yok; kapanış ve sabit yorum düz cümle.
+- 13 Aralık'tan beri uzun videolar "Sıradaki deney ne olsun?" sorusuyla biter; bulmaca ve "Sen olsan?" Short'ları
+  izleyiciye soru sorar. Bunların dışında dolgu soru yok.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.

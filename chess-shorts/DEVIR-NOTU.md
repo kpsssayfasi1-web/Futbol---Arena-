@@ -39,6 +39,9 @@ Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir
 - Prompt'lar İngilizce yazılır, yazı Türkçe; kanal sahibi ChatGPT'de üretir.
 
 ## 4 haftalık takvim (14 Aralık 2026 – 10 Ocak 2027)
+
+> 13 Aralık'ta gözden geçirildi: başlıklar çeşitlendirildi, 26 Aralık "İki Fil mi, İki At mı?" oldu, saatler eklendi.
+> Güncel takvim `YAYIN-PLANI.md`'de; aşağıdaki tablo ilk hâlidir.
 Tam tablo (Short'lar ve durum sütunuyla): https://claude.ai/artifact/8iJfXcL33ZNrPDvrNMY2tL
 
 | Tarih | Uzun video | Sütun | Kapak yazısı |

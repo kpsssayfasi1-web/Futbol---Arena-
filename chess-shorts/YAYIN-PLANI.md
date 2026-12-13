@@ -1,116 +1,87 @@
 # Chess Lab: yayın planı
 
-*Başlangıç: 7 Aralık 2026 (Pazartesi). Bütün saatler Türkiye saati (UTC+3).*
+*13 Aralık 2026'da devir notuna (`DEVIR-NOTU.md`) göre baştan yazıldı. Saatler Türkiye saati (UTC+3).*
+*Bu dönem: 14 Aralık 2026 – 10 Ocak 2027. 4 hafta sonunda verilere göre yeniden ayarlanır (3 aylık taahhüt).*
 
-Videolar oturumlarda toplu üretilir; kanal sahibi onları YouTube Studio'da **Zamanla** ile aşağıdaki saatlere kurar.
-6 Aralık'ta kanal sahibi kanala yüklenmeye karar verdi: ilk günden itibaren haftada 3 uzun video ve günde 3 Shorts.
+## Haftalık düzen
 
-## Haftalık takvim (7 Aralık'tan itibaren)
-
-| Gün | Shorts | Uzun video |
+| Gün | Uzun video | Short |
 |---|---|---|
-| Pazartesi, Salı, Perşembe, Cumartesi | 12:00, 17:00, 21:00 | — |
-| Çarşamba | 12:00, 21:00 | **18:00** |
-| Cuma | 12:00, 21:00 | **18:00** |
-| Pazar | 11:00, 21:00 | **13:00** |
+| Salı | **18:00** | 20:00 (o günün uzun videosundan kesit) |
+| Perşembe | **18:00** | 20:00 (o günün uzun videosundan kesit) |
+| Cumartesi | **13:00** | 20:00 (o günün uzun videosundan kesit) |
+| Pazartesi, Çarşamba, Cuma, Pazar | — | 12:00 |
 
-Haftada **18 Shorts + 3 uzun video**. Uzun video günlerinde 2 Shorts çıkar; o günün ana işi uzun videodur.
-Akşam Shorts'u her gün aynı saatte, 21:00'de çıkar.
+* Haftada 3 uzun video, günde **en fazla 1** Short (haftada 7).
+* Uzun video günlerinde Short o videodan kesittir ve **İlgili video** alanına o video yazılır. Bağlantı çalışsın diye
+  Short uzun videodan sonra, 20:00'de çıkar.
+* Diğer günlerin Short türleri: "2 hamlede mat" bulmacası (doğru cevabı ilk vereni ertesi gün sabitle),
+  "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" soruları. İlgili video: yayında olan
+  ve konusuna en yakın uzun video.
+* Uzun video süresi yavaş yavaş 7–8 dakikaya çıkar; dolgu eklenmez. Ara reklam 8:00'de açılır.
 
-Saatlerin dayanağı (6 Aralık araştırması): YouTube'a göre yükleme saati uzun vadede belirleyici değil; farklar
-küçük (en iyi ve en kötü gün arası ~%8), düzenli paylaşım daha önemli. Genel verilerde en güçlü yükleme aralığı
-21:00–00:00; Shorts için Cuma 16:00–19:00, uzun video için hafta sonu (özellikle Pazar) öne çıkıyor. 12:00 öğle
-arasına, 17:00 okul ve iş çıkışına denk gelir; Pazar 13:00 akşam maçlarıyla çakışmaz.
+## Format dağılımı (üç sütun)
 
-**4. Shorts** henüz yok; "Ölçüm ve karar kuralları"ndaki koşul sağlanınca Pazartesi, Salı, Perşembe ve Cumartesi
-günlerine 14:30'da bir Shorts eklenir (haftada 22 Shorts).
+1. **Deney (~%40):** Stockfish ile kurulan, sonucu başka yerde olmayan deneyler.
+2. **Bilmen gereken (~%35):** geniş kitle, arama trafiği; her birinde bir deney ya da Stockfish dokunuşu.
+3. **Türk satranç hikâyeleri (~%25):** Ediz Gürel, Yağız Kaan Erdoğmuş, tarihi oyunlar. Gerçek fotoğraf yok;
+   kapakta maskot ve tahta. Hamleler yalnızca gerçek kayıttan (`pgn/` klasörü, Lichess yayınları).
+
+## Başlık ve kapak çeşitliliği
+
+* Aynı başlık kalıbı bu takvimde iki kez kullanılmaz ("Stockfish'e … Oynattık", "Bunları Bilmeyen …",
+  "X, Y'yi Nasıl Yendi?" gibi). Kapak yazıları da birbirini tekrar etmez.
+* Kapak: en fazla 3 öğe, en fazla 4 kelime (sayı ve "vs" dahil), bir soru ya da iddia. Her videoda 2 kapak.
+* **Deney başlıkları çalışma başlığıdır.** Deney önce çalıştırılır, kapak ve başlık sonuca göre kesinleşir.
+  Kapak videoda olmayan bir şey vaat etmez.
+* Deneylerde her maç farklı başlar (farklı açılış ya da güç seviyesi). Stockfish aynı ayarla aynı oyunu
+  tekrarlar, "10 maç" bu yüzden 10 farklı oyun olmalıdır.
+
+## Takvim (14 Aralık 2026 – 10 Ocak 2027)
+
+| Tarih | Saat | Sütun | Çalışma başlığı | Kapak | Not |
+|---|---|---|---|---|---|
+| 15 Ara Sal | 18:00 | Ders | Damiano'dan Kırlangıç Kuyruğuna: 7 Mat Deseni Daha | 7 YENİ MAT | Damiano, Legal, Greco, Morphy, Pillsbury, Lolli, kırlangıç kuyruğu. İlk videonun 7 deseni, epolet ve opera matı tekrar edilmez. Kapanış kısa. |
+| 17 Ara Per | 18:00 | Deney | Tek Vezir Sekiz Piyonu Durdurabilir mi? | VEZİR vs 8 PİYON | 10 farklı başlangıç. |
+| 19 Ara Cmt | 13:00 | Hikâye | Semerkant'ta Tarih: Ediz Gürel, Dünya Şampiyonu Gukesh'e Karşı | ŞAMPİYON DÜŞTÜ | Grand Swiss 2025, 7. tur, 11 Eylül 2025, Caro-Kann, 1-0. Kayıt: `pgn/gurel-gukesh-2025.pgn`. Resmi oyunda görevdeki dünya şampiyonunu yenen ilk Türk. |
+| 22 Ara Sal | 18:00 | Ders | Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası | SEN DE YAPIYORSUN | |
+| 24 Ara Per | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. |
+| 26 Ara Cmt | 13:00 | Deney | İki Fil mi, İki At mı? Asırlık Tartışmayı Stockfish Çözüyor | FİL Mİ, AT MI? | 13 Aralık'ta "8 At vs 8 Piyon" yerine geldi. |
+| 29 Ara Sal | 18:00 | Ders | Lichess Verisiyle: En Çok Kurban Alan 5 Açılış Tuzağı | BU TUZAĞA DÜŞME | Lichess açılış istatistikleri. Englund tuzağı (Short) tekrar edilmez. |
+| 31 Ara Per | **13:00** | Hikâye | 14 Yaşında 2700: Yağız Kaan, Topalov'a Karşı 6 Oyun | 14 YAŞINDA 2700 | Monte Carlo, Nisan 2026, 5-1 (4 galibiyet, 2 beraberlik). Kayıt: `pgn/topalov-erdogmus-2026.pgn`. Yılbaşı gecesi olduğu için 13:00. |
+| 2 Oca Cmt | 13:00 | Deney | Beyazla Başlamak Hile mi? 20 Maçlık Test | BEYAZ HİLE Mİ? | Tam güçte çoğu oyun berabere biter; deney farklı güç seviyeleriyle kurulur. |
+| 5 Oca Sal | 18:00 | Ders | Beraberlikten Kurtaran 5 Oyun Sonu | BERABERE KALMA | Philidor, kare kuralı, yanlış renkli fil, vezire karşı 7. yatay piyonu, üçgen manevrası. Lucena, opozisyon, pat tekrar edilmez. |
+| 7 Oca Per | 18:00 | Deney | Sizin Seçtiğiniz Deney | SİZ SEÇTİNİZ | Yorumlar 3 Ocak'ta kapanır. Yeterli fikir gelmezse yedek: 8 At vs 8 Piyon. |
+| 9 Oca Cmt | 13:00 | Hikâye | Ölümsüz Oyun (1851): Vezir, İki Kale ve Bir Fil Feda | HER ŞEYİNİ VERDİ | Anderssen – Kieseritzky, Londra. |
+
+**Hazır yedek:** `kolaydan-imkansiza` (10 Seviye Mat) 8 Aralık'ta üretildi, henüz yüklenmedi. Bir video
+yetişmezse onun yerine çıkar.
+
+**Sonraki aylar için havuz** (kanal sahibi 13 Aralık'ta istedi): 8 At vs 8 Piyon ve başka taş kombinasyonları.
+Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** serisi olarak planlanabilir.
+
+## Her uzun videonun sonu
+
+"Sıradaki deney ne olsun?" sorusu. Kanal sahibi kendi tahminini sabitlenmiş yorum olarak yazar.
 
 ## Para kazanma hedefi
 
-Reklam geliri için 1.000 abone ve şunlardan biri gerekir: son 365 günde uzun videolarda **4.000 saat** izlenme ya da
-son 90 günde **10 milyon** Shorts izlenmesi. Shorts izlenmeleri saat eşiğine sayılmaz.
-Arama sonuçlarına göre **1 Şubat 2027'den itibaren** yeni başvurularda eşik **8.000 saat** ya da
-**20 milyon** Shorts izlenmesi olacak (YouTube'un resmi duyurusundan teyit edilmeli).
+1 Şubat 2027'den itibaren yeni başvurularda: 1.000 abone ve son 365 günde **8.000 saat** uzun video izlenmesi
+(ya da 90 günde 20 milyon Shorts izlenmesi). Shorts izlenmesi saat eşiğine sayılmaz. Ara basamak: 500 abone ve
+3.000 saat ile kanal üyeliği ve Süper Teşekkürler açılır.
 
-* Asıl yol uzun videolardaki izlenme saati; Shorts abone kazandırır ve izleyiciyi uzun videoya taşır.
-* Örnek hesap: 10 dakikalık video ortalama 4 dakika izlenirse 8.000 saat ≈ 120.000 izlenme (6 dakikalık ders
-  ortalama 3 dakika izlenirse ≈ 160.000). Uzun videolar 2026-12-07'den beri olabildiğince 8 dakika ve üstü (8 dakikadan sonra ara reklam açılır), ama dolgusuz. Bunu tek tek videolar
-  değil, birikmiş ders arşivi taşır.
-* İlk gelir büyük olasılıkla alt seviyeden (kanal üyeliği, Super Thanks) gelir; Türkiye'de reklam geliri düşük
-  olduğundan ileride sponsorluk, özel ders ve kurs da düşünülür.
+8.000 saat ayda yaklaşık 670 saat uzun video izlenmesi demek. 7 dakikalık video ortalama 3,5 dakika izlenirse bu,
+ayda yaklaşık 11.500 uzun video izlenmesi eder (12–13 videoyla video başına ~1.000).
 
-## Üretim düzeni
+## Seslendirme ve kredi
 
-* Haftada yaklaşık 5–6 oturum:
-  * 3 oturumda birer uzun video ("Chess Lab için uzun video yapalım."); format havuzu ve YouTube kuralları
-    `FORMATLAR.md`, "Uzun videolar" (olabildiğince 8+ dk ama dolgusuz, ilk 30 sn kuralı, bölümler).
-  * 2–3 oturumda toplu Shorts ("Chess Lab için 6 shorts videosu yapalım."), haftada toplam 18.
-* Her toplu Shorts teslimi bir **yayın sırası tablosu** içerir: hangi Shorts hangi gün, saat kaçta çıkacak ve
-  İlgili video alanına ne yazılacak. Kanal sahibi Studio'da bu tabloya göre zamanlar.
-* **Saatlere format dağıtımı:** bir format hep aynı saate düşmez; aynı format sırayla 12:00, 17:00 ve 21:00'e
-  verilir. Örnek: Mat Deseni Dersi bu hafta 12:00'de çıktıysa bir sonrakinde 17:00'de, sonra 21:00'de çıkar.
-  Böylece bir saatin iyi görünmesi, o saate hep güçlü bir format düştüğü için olmaz; saatler adil karşılaştırılır.
-* **Shorts süresi: 55–60 sn** (en fazla 65 sn). Giriş ve kapanış cümleleri kısa tutulur, içerikten kesilmez.
-  `render.js` 65 sn'yi aşan Shorts için uyarı verir.
-* Aynı gün çıkacak Shorts'lar farklı formatlardan olur.
-* Video sayısı artsa da kalite kuralları aynıdır: her video `verify.js` ile hatasız doğrulanır; aceleyle ders çıkmaz.
+* Kanal sahibi kendi sesini klonlayacak; klon hazır olunca yeni `voice_id` CLAUDE.md'ye yazılır.
+* Tahmini harcama: uzun video ~6.000–7.000 kredi, Short ~900. Her üretimden önce kalan kredi kontrol edilir,
+  yetmiyorsa kanal sahibine söylenir.
+* Ücretsiz paket ticari kullanıma izin vermez; para kazanan kanalda ücretli paket gerekir.
 
-## Hafta konusu
+## Haftalık kontrol (her Pazar)
 
-Her haftanın bir konusu vardır. O haftanın uzun videolarının en az biri bu konudandır ve her toplu Shorts
-üretiminde en az 2 Shorts bu konudan seçilir.
-
-**İlgili video kuralı:** Her Shorts'un YouTube bilgilerine (`youtube.relatedVideo`) yalnızca o Shorts'un yayın
-anında **zaten yayında olan** ve konusuna en yakın uzun video yazılır; kanal sahibi yüklerken bunu **İlgili video**
-alanına ekler. Henüz yayınlanmamış uzun videoya bağlantı kurulmaz (bağlantı çalışmaz ve Shorts izleyiciyi hiçbir
-yere taşımaz). Bu yüzden haftanın ana bağlantısı genellikle bir önceki haftanın uzun videolarıdır. Yayında uygun
-uzun video yoksa alan boş bırakılır ve yayın sırası tablosuna "uzun video çıkınca ekle: <video>" diye not düşülür;
-kanal sahibi o uzun video yayına girince bağlantıyı Studio'dan sonradan ekler.
-
-En çok izlenen Shorts konuları sonraki haftaların uzun dersleri olur. Yeni haftanın konusunu Claude önerir ve bu
-tabloya yazar.
-
-| Hafta | Tarih | Uzun videolar (Çarşamba, Cuma, Pazar) | Hafta konusu |
-|---|---|---|---|
-| 1 | 7–13 Aralık | Çarşamba: `yedi-mat-deseni`, hazır (konu videosu) · Cuma 11 Aralık: `opera-oyunu`, hazır (opera matı) · Pazar 13 Aralık: `kolaydan-imkansiza`, hazır (konu videosu) | Mat desenleri (Çarşamba 18:00'den önceki Shorts'lara bağlantı, video yayına girince eklenir) |
-| 2 | 14–20 Aralık | Çarşamba 16 Aralık: `handikap-maclari`, hazır (maçlar terfi ve oyun sonuyla bitiyor) · Cuma: belirlenecek · Pazar: belirlenecek | Terfi ve oyun sonu (öneri; ilgili video: `handikap-maclari` yayına girince, önceki Shorts'lara `kolaydan-imkansiza`) |
-| 3 | 21–27 Aralık | Belirlenecek | Belirlenecek |
-
-## Kredi bütçesi (ElevenLabs Creator: ayda 121.214 kredi; yenilenme her ayın 10'u, 13:10)
-
-| Kalem | Video başına | Ayda | Kredi |
-|---|---|---|---|
-| Shorts (55–60 sn) | ~900 | ~78 | ~70.000 |
-| Uzun video (8–12 dk) | ~8.000 | ~13 | ~104.000 |
-| **Toplam** | | | **~174.000** |
-| 4. Shorts eklenirse | ~900 | +~17 | **~190.000** |
-
-Uzun video başına kredi, dakikada ~880 kredi üzerinden hesaplanır (6 dakikalık ders ~5.300 kredi tuttu); 10 dakikalık
-video ~8.800 kredi.
-
-**Bu plan Creator paketine sığmaz.** Paket 10 Aralık yenilenmesinden önce bir üst pakete yükseltilmelidir;
-yükseltilmezse ayın kredisi yaklaşık 21 güne yeter. Toplu üretimden önce kalan kredi kontrol edilir;
-yetmiyorsa kanal sahibine söylenir.
-
-## Ölçüm ve karar kuralları
-
-İlk hafta sonuca göre karar verilmez. 3. haftanın sonunda (27 Aralık) ve sonra ayda bir YouTube Studio'da bakılır:
-
-* **Shorts:** ilk 48 saatteki izlenme ve "İzlemeyi seçti" oranı
-* **Uzun video:** kapak tıklanma oranı, ortalama izleme süresi ve toplam izlenme saati
-* **Saatler:** her paylaşım saatinin (12:00, 17:00, 21:00) Shorts'larının ilk 48 saatlik ortalama izlenmesi
-  karşılaştırılır. Bir saat diğerlerinden ~%20'den fazla geride kalırsa o saat kaydırılır; küçük farklara göre
-  değişiklik yapılmaz.
-* **Kitle saatleri:** Analiz → Kitle → "İzleyicilerinizin YouTube'da olduğu zamanlar" raporu yeterli izleyici
-  birikince görünür (beklenen: Ocak ortası). Saatlerle ilgili asıl karar bu rapora göre verilir.
-
-İleri adım kuralı:
-
-* **4. Shorts:** son 2 haftada Shorts başına 48 saatlik izlenme ve "İzlemeyi seçti" oranı düşmüyorsa ve kredi
-  yetiyorsa günde 4 Shorts'a geçilir (yukarıdaki 14:30 yuvası).
-
-Geri adım kuralları:
-
-1. Shorts başına izlenme belirgin şekilde düşerse: günde 2 Shorts'a dönülür.
-2. Uzun videoların kalitesi ya da izlenme süresi düşerse: haftada 2 uzun videoya (Çarşamba, Pazar) dönülür.
-3. Kredi yetmezse: önce Shorts kısaltılır, sonra ElevenLabs paketinin yükseltilmesi önerilir.
+YouTube Studio'da (uzun videolar için "Uzun videolar" filtresiyle): tıklama oranı, ortalama izleme süresi, toplam
+izlenme saati ve hangi sütunun tuttuğu. Şu an uzun video tıklama oranı %5,4. 4 hafta sonunda (10 Ocak) takvim
+verilere göre yeniden ayarlanır.
