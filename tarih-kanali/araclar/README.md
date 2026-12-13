@@ -40,3 +40,7 @@ Kullanıcının ürettiği banner'a (`kanal/gorseller/ham/banner.png`) kanal ad�
 ## banner_son.py
 
 Kanalın son banner'ı: A'nın yüzeyli altın başlığı + B'nin konu kelimeleri (TARİH, GİZEM, BİLİM, UZAY), lacivert yüzeyli, altın kenarlı levhada, turkuaz taş ayraçlarla (`V2`). V1 ve V3 denenen diğer levhalar. Çıktı: `kanal/gorseller/banner_2560x1440.jpg`.
+
+## filigran.py
+
+`python3 filigran.py logo.png filigran_150.png`: logodaki soru işaretini arka plandan ayırır, lacivert kenar ve hafif gölge ekler, şeffaf 150×150 PNG kaydeder.
