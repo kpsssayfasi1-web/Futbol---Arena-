@@ -1,83 +1,81 @@
-# Logo ve banner promptları
+# Logo ve banner promptları (2. tur)
 
-Kanalın kilitli stiliyle (low-poly 3D diorama). Kanal tek bir bölgeye bağlı değil: önce Anadolu, sonra tüm dünya. Bu yüzden görseller tek bir yeri değil, **merakı ve keşfi** anlatır.
+Kanal tek bir konuya bağlı değil. Bugün tarih ve Anadolu ile başlıyoruz; ileride dünya tarihi, bilim, doğa, uzay, insan... her türlü cevapsız soru gelebilir. Bu yüzden logo ve banner **taş, toprak, kazı** gibi tek bir konuyu çağrıştırmaz; **merakı** anlatır.
 
-**Yöntem:** Görselleri yazısız üret. Kanal adını ve sloganı ben kodla eklerim; Türkçe harfler (İ, Ş, Ğ, Ç) kusursuz çıkar.
+Stil yine bizim videolarımıza yakın: low-poly, yüzeyli (faceted), yumuşak ışık, oyuncak gibi temiz. Ama malzeme ve sahne konudan bağımsız.
 
-## Kanal paleti (her promptun içinde var)
-
-Gece mavisi + kandil turuncusu + altın + turkuaz. Bu dört renk her videonun kendi paletinin yanında kanalın imzası olur.
+**Yöntem:** Görselleri yazısız üret. Kanal adını ve sloganı ben kodla eklerim.
 
 ---
 
 ## LOGO (kare, 1:1)
 
-Logo telefonda çok küçük bir daire içinde görünür. Kural: **tek, kalın, net bir şekil**, sade arka plan, ince detay yok. Her logo promptunun sonuna bu **logo eki** gelir:
+Hepsi senin beğendiğin "tek büyük soru işareti" fikrinden gidiyor, sadece taş değil. Her logo promptunun sonuna bu **logo eki** gelir:
 
 ```
-Square 1:1 app-icon composition: one bold, simple, centered subject with a clear silhouette that stays readable when shrunk to a tiny circle, plain smooth dark night-blue background with a soft warm glow behind the subject, nothing touching the edges, generous margin around the subject. Color palette: deep night blue, warm orange lamp light, golden yellow, turquoise accents, soft cream. No text, no letters, no numbers, no watermark.
+Square 1:1 app-icon composition: one bold, simple, centered subject with a clear silhouette that stays readable when shrunk to a tiny circle, plain smooth dark night-blue background with a soft warm glow behind the subject, nothing touching the edges, generous margin around the subject. Color palette: deep night blue, warm golden yellow, warm orange light, turquoise accents, soft cream. No text, no letters, no numbers, no watermark.
 ```
 
-### L1. Taş soru işareti
+### S1. Altın soru işareti (en sade, en okunur)
 
 ```
-Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A thick question mark carved from ancient weathered stone, standing upright on a small round faceted rock base, with tiny carved ancient symbols on its surface and a few small green moss patches. Warm golden light rims its edges from behind, a single turquoise gem glows in the dot of the question mark.
+Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A thick, chunky question mark made of polished faceted golden material, each facet catching the light differently, floating slightly above its own soft shadow. A small turquoise faceted gem forms the dot of the question mark. Soft warm light from the upper left, a gentle rim light from behind.
 ```
 
-### L2. Sırlı dünya
+### S2. Dünyalardan soru işareti
 
 ```
-Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A small low-poly globe made of hexagonal tiles, turquoise seas and sandy ochre lands with tiny faceted mountains. A large ancient stone keyhole is set into the front of the globe, and warm golden light shines out of the keyhole as if a secret is hidden inside the world.
+Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A thick, chunky question mark whose body is made of different worlds flowing into each other: the top curve is a tiny ancient ruin with columns, it turns into a turquoise ocean wave in the middle, then into a small green forest, and the bottom of the stroke fades into a starry night sky. The dot of the question mark is a small faceted planet with a ring.
 ```
 
-### L3. Karanlıkta kandil
+### S3. Yıldızlardan soru işareti
 
 ```
-Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A single small open clay oil lamp with one bright flame, held up by a simple low-poly hand coming from the bottom of the frame. The flame's warm light reveals the faint shape of a large question mark made of floating glowing dust in the darkness above it.
+Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading. A large question mark drawn as a constellation in a deep night-blue sky: bright faceted golden stars connected by thin glowing lines form the curve of the question mark, and the dot is a small glowing faceted planet with a turquoise ring. A few tiny soft stars around it.
 ```
 
-### L4. Gizemli kapı
+### S4. Kitaptan yükselen soru işareti
 
 ```
-Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A tall ancient stone doorway carved into a faceted rock, its arch shaped like the top curve of a question mark. The doorway is slightly open and blinding warm golden light pours out of it, with a small round stone at the bottom of the doorway forming the dot of the question mark.
+Low-poly 3D object in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. An old open book with faceted pages lies at the bottom of the frame; from its pages rises a large, thick question mark made of swirling warm golden light particles and small faceted shards, as if curiosity is escaping from the book. The dot of the question mark is one bright glowing turquoise shard.
 ```
 
 ---
 
 ## BANNER (geniş, 16:9)
 
-YouTube banner'ı 2560×1440. Telefonda sadece **ortadaki ince yatay şerit** görünür, bilgisayarda biraz daha fazlası. Kural: önemli şey ve yazı yeri **ortada**, kenarlar sadece süs. Uygulaman 16:9 verir; ben 2560×1440'a büyütür, yazıyı eklerim. Her banner promptunun sonuna bu **banner eki** gelir:
+Telefonda sadece **ortadaki ince yatay şerit** görünür. Önemli şey ve yazı yeri ortada, kenarlar süs. Her banner promptunun sonuna bu **banner eki** gelir:
 
 ```
-Very wide panoramic composition for a YouTube channel banner: the center of the image is a calm, slightly darker horizontal band with simple empty space for a title, the interesting details are spread to the left and right sides, the scene fills the whole frame edge to edge. Color palette: deep night blue, warm orange lamp light, golden yellow, turquoise accents, soft rose-beige stone. 16:9, no text, no letters, no numbers, no watermark.
+Very wide panoramic composition for a YouTube channel banner: the center of the image is a calm, slightly darker horizontal band with simple empty space for a title, the interesting details are spread to the left and right sides, the scene fills the whole frame edge to edge. Color palette: deep night blue, warm golden yellow, warm orange light, turquoise accents, soft cream. 16:9, no text, no letters, no numbers, no watermark.
 ```
 
-### B1. Gizemler panoraması
+### G1. Merak manzarası
 
 ```
-Low-poly 3D isometric diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion, gentle fog. One continuous landscape at dusk that blends the great mysteries of the world side by side: on the far left Cappadocia fairy chimneys with small carved doors, then Egyptian pyramids in the sand, in the center calm low hills under a deep blue evening sky with the first stars, then a ring of Stonehenge standing stones, and on the far right Easter Island moai heads on a green hill above a turquoise sea. Tiny warm lamp lights glow in a few windows and doorways.
+Low-poly 3D diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion, gentle fog. One continuous wide landscape at dusk that flows through many kinds of mysteries from left to right: ancient pyramids and ruins on the far left, then a cutaway of a deep turquoise ocean with a sunken ship and a huge shadowy sea creature, a calm open plain in the center under a deep blue evening sky, then a dense jungle with a hidden temple, and on the far right a small observatory with a telescope pointing at large faceted planets and stars.
 ```
 
-### B2. Toprağın altındaki sorular
+### G2. Merak odası
 
 ```
-Low-poly 3D diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A very wide cutaway cross-section of the earth that fills the whole frame. On the thin surface at the top, small fields, trees and a quiet village. Below the surface, layer after layer of rose-beige and brown rock hides buried ancient worlds from different eras side by side: a carved underground city with tunnels and rooms on the left, a buried temple with stone pillars and carved animal reliefs, a sunken stone head, and a forgotten tomb with golden treasure on the right. The center band of rock is plain and calm. Small open clay oil lamps glow warm orange in a few of the buried rooms.
+Low-poly 3D isometric diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A long, wide explorer's desk in a cozy room at night, filling the whole frame. Spread across the left and right sides: an old globe, a brass telescope, a folded map, a dinosaur fossil, a small rocket model, a magnifying glass, a crystal, an hourglass, stacks of old books and a small open clay oil lamp. The center of the desk is a calm, clear empty area. Warm lamp light on the objects, deep night-blue shadows and a starry window behind.
 ```
 
-### B3. Işıldayan harita
+### G3. Pencereler
 
 ```
-Low-poly 3D relief map in the style of a cozy mobile game, seen from above at a slight angle: hexagonal tiles form continents with faceted mountains, plains and deserts, and a turquoise sea, filling the whole frame edge to edge. It is night: the map is in deep night-blue shade, and a dozen small warm golden lights glow at famous mystery sites across the world, connected by thin glowing dotted paths. The brightest light glows on Anatolia in the center-left.
+Low-poly 3D diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion. A long dark night-blue wall that fills the whole frame, with a row of tall arched windows; each window opens onto a different world glowing with its own light: desert pyramids at sunset, a deep ocean with glowing jellyfish, a colorful space nebula with planets, a misty jungle temple, an erupting volcano, a snowy mountain with northern lights. The center of the wall between the windows is plain and calm.
 ```
 
-### B4. Kâşifin feneri
+### G4. Işık huzmesi
 
 ```
-Low-poly 3D diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, soft ambient occlusion, gentle fog. A huge dark cave mouth spans the whole wide frame. On the left side, a small low-poly explorer figure holds up an open clay oil lamp; their round toy-like head has two small black dot eyes, short raised line eyebrows and a small open line mouth showing wonder. The warm lamp light reaches into the cave and reveals, on the right side, the outlines of a forgotten ancient city: stone columns, stairs, a giant carved face. The center of the cave is calm, deep and dark.
+Low-poly 3D diorama in the style of a cozy mobile game: simple faceted shapes, smooth flat shading, gentle fog. A small low-poly figure stands on a hill on the left side at night, holding up a lantern that sends a long warm golden beam of light across the whole wide frame. Along the beam, floating islands appear one after another, each holding a different mystery: an ancient stone head, a small pyramid, a sunken ship in a bubble of water, a giant fossil, a small planet. The center of the frame under the beam is calm, dark night sky. The figure's round toy-like head has two small black dot eyes, short raised line eyebrows and a small open line mouth showing wonder.
 ```
 
 ---
 
 ## Sonra
 
-Logodan 2, banner'dan 2 tanesini üret, bana gönder. Hangisinin küçükte daha iyi okunduğunu birlikte seçelim; seçtiğine yazıyı ve son ayarları ben eklerim.
+Logodan 2, banner'dan 2 tane üret, bana gönder. Küçük daire içinde ve telefon şeridinde nasıl durduğunu ben test edip göstereyim, sonra seçelim.

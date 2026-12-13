@@ -15,39 +15,37 @@ Kullanıcı adının boş olup olmadığını ben buradan kontrol edemedim. Stud
 
 ## 2. Görseller
 
-Logo ve banner'ı sen üreteceksin: promptlar `logo-banner-promptlari.md` dosyasında (4 logo, 4 banner). Seçtiğin görsele kanal adını ve sloganı ben eklerim, doğru boyutlara getiririm.
+Logo ve banner'ı sen üreteceksin: promptlar `logo-banner-promptlari.md` dosyasında (4 logo, 4 banner; konudan bağımsız, genel merak teması). Seçtiğin görsele kanal adını ve sloganı ben eklerim, doğru boyutlara getiririm.
 
-Hazır yedek (kodla yapıldı, istersen hemen kullanılabilir) `gorseller/` klasöründe:
+Geçici yedek (kodla yapıldı; senin görsellerin gelince değişecek) `gorseller/` klasöründe:
 
 | Dosya | Nereye | Not |
 |---|---|---|
-| `profil_800.png` | Profil resmi | Taş tablette soru işareti. |
-| `banner_2560x1440.jpg` | Banner resmi | Slogan: "Tarihin çözülmemiş gizemleri". |
+| `profil_800.png` | Profil resmi | Taş tablette soru işareti (geçici). |
+| `banner_2560x1440.jpg` | Banner resmi | Slogan: "Cevabı hâlâ aranan sorular". Arka plan Kapadokya olduğu için sadece geçici. |
 | `filigran_150.png` | Ayarlar → Kanal → Marka → Video filigranı | **"Videonun tamamı"** seç. Logo seçilince bu da yenilenir. |
 | `banner_guvenli_alan.jpg` | Yüklenmez | Önizleme: mavi çerçeve telefonun gösterdiği kısım. |
 
 ## 3. Kanal açıklaması (kopyala, yapıştır)
 
-Açıklama konuya değil **izleyiciye** seslenir: "Bu kanal senin için mi?" sorusuna cevap verir. Böylece Anadolu'dan Mısır'a, Maya'dan Okyanusya'ya hangi konuya geçersek geçelim açıklama hep doğru kalır.
+Açıklama konu saymaz, **izleyiciye** seslenir: "Bu kanal meraklı biri için mi?" sorusuna cevap verir. Tarih, bilim, doğa, uzay... hangi konuya geçersek geçelim hep doğru kalır.
 
 ```
-Bir belgesel izlerken "Peki ama neden?" diye soranlardansan doğru yerdesin.
+Bir şey izlerken ya da okurken "Peki ama neden?" diye soranlardansan doğru yerdesin.
 
-Cevapsız Sorular'da tarihin hâlâ çözülemeyen gizemlerini, sade ve akıcı animasyonlarla, kaynaklara dayanarak anlatıyoruz. Kim yaptı? Neden yaptı? Sonra ne oldu? Bilineni tahminden ayırıyor, cevabı hâlâ bilinmeyen kısmı da açıkça söylüyoruz.
+Cevapsız Sorular, insanlığın hâlâ tam cevaplayamadığı soruların peşine düşen bir animasyon kanalı. Her videoda tek bir büyük soru alıyoruz: Kim yaptı? Neden oldu? Nasıl mümkün? Sonra ne oldu? Bilineni tahminden ayırıyor, kaynaklara dayanıyor ve cevabı hâlâ bilinmeyen kısmı da açıkça söylüyoruz.
 
-Ezber yok, sıkıcı tarih dersi yok. Her videoda tek bir büyük soru, ve o soruyu senin de merak edeceğin şekilde anlatan bir hikâye.
-
-Kayıp şehirler, gömülü tapınaklar, kimsenin açıklayamadığı yapılar ve unutulmuş uygarlıklar... Yolculuğa kendi topraklarımızdan, Anadolu'dan başlıyoruz; sonra dünyanın dört bir yanına gidiyoruz.
+Ezber yok, sıkıcı ders yok. Sade animasyonlar, iyi bir hikâye ve cevabı aramanın keyfi.
 
 Her hafta yeni bir soru. Abone ol, cevabı birlikte arayalım.
 ```
 
 ## 4. Anahtar kelimeler
 
-Studio → Ayarlar → Kanal → Temel bilgiler → Anahtar kelimeler. İzleyicinin aradığı türden kelimeler (konu adları değil):
+Studio → Ayarlar → Kanal → Temel bilgiler → Anahtar kelimeler. İzleyicinin aradığı genel kelimeler:
 
 ```
-tarih, tarih belgeseli, belgesel, animasyon belgesel, tarih animasyonu, gizem, çözülmemiş gizemler, cevapsız sorular, kayıp şehirler, kayıp uygarlıklar, antik uygarlıklar, arkeoloji, dünya tarihi, anadolu tarihi, ilginç bilgiler, bilinmeyenler, merak edilenler
+cevapsız sorular, belgesel, animasyon belgesel, gizem, çözülmemiş gizemler, açıklanamayan olaylar, merak edilenler, ilginç bilgiler, bilinmeyenler, tarih, dünya tarihi, bilim, uzay, doğa, kayıp şehirler, antik uygarlıklar, gizemli yerler
 ```
 
 ## 5. Bağlantılar ve iletişim
@@ -57,14 +55,14 @@ tarih, tarih belgeseli, belgesel, animasyon belgesel, tarih animasyonu, gizem, �
 
 ## 6. Oynatma listeleri
 
-Listeler yere göre değil, **izleyicinin ilgisine göre** (tür) kurulur. Böylece Derinkuyu da, ileride Pompeii ya da Petra da aynı listeye girer.
+Listeler yere ya da tek bir bilime göre değil, **izleyicinin ilgisine göre** kurulur ve yeni konular geldikçe yenisi eklenir.
 
 | Liste | Açıklama (kopyala) | İlk video |
 |---|---|---|
-| **Kayıp Şehirler** | Yerin altında, kumun altında, unutulmuş şehirler. Kim kurdu, neden terk edildi? | Derinkuyu |
-| **Antik Uygarlıklar** | Tarihe iz bırakıp kaybolan halklar ve sırları. | (ilk uygun konu) |
-| **Çözülmemiş Gizemler** | Bugün bile kimsenin tam açıklayamadığı yapılar ve olaylar. | (ilk uygun konu) |
-| **Shorts: 60 Saniyede Tarih** | Tek bir soru, bir dakika. | Derinkuyu Shorts'ları |
+| **Kayıp Şehirler** | Yerin altında, kumun altında, suyun altında unutulmuş şehirler. | Derinkuyu |
+| **Tarihin Sırları** | Geçmişte olan ama hâlâ tam açıklanamayan olaylar ve yapılar. | (ilk uygun konu) |
+| **Çözülmemiş Gizemler** | Bilimin, doğanın ve evrenin hâlâ cevap bekleyen soruları. | (ilk uygun konu) |
+| **Shorts: 60 Saniyede Bir Soru** | Tek bir soru, bir dakika. | Derinkuyu Shorts'ları |
 
 Bir video birden fazla listede olabilir. İlk açılışta sadece içi dolu olan listeleri oluştur (önce "Kayıp Şehirler" ve Shorts); boş liste kanalı yarım gösterir.
 
@@ -90,9 +88,9 @@ Studio → Ayarlar → Yükleme varsayılanları:
 | Açıklama sonu (her videoya eklenir) | aşağıdaki metin |
 
 ```
-Cevapsız Sorular: tarihin çözülmemiş gizemleri, animasyonla.
+Cevapsız Sorular: merak edilen her sorunun peşinde, animasyonla.
 Abone ol: bir sonraki soru yakında.
-#Tarih #Belgesel #CevapsızSorular
+#Belgesel #Gizem #CevapsızSorular
 ```
 
 ## 9. Özellik doğrulama (önemli)
