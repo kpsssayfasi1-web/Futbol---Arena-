@@ -44,3 +44,7 @@ Kanalın son banner'ı: A'nın yüzeyli altın başlığı + B'nin konu kelimele
 ## filigran.py
 
 `python3 filigran.py logo.png filigran_150.png`: logodaki soru işaretini arka plandan ayırır, lacivert kenar ve hafif gölge ekler, şeffaf 150×150 PNG kaydeder.
+
+## logo_netlestir.py
+
+`python3 logo_netlestir.py ham/logo.png cikti.png`: uygulamanın ürettiği logodaki yumuşak, parlamalı kenarları netleştirir. Arka planı temiz yumuşak geçişle yeniden çizer, soru işaretinin dış hattını keskin keser, yüzeyleri hafifçe keskinleştirir; ışıltı ve gölgeyi geri ekler. Profil (800) ve filigran (150, altın halkalı rozet) bu çıktıdan tek adımda küçültülür.
