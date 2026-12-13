@@ -67,7 +67,7 @@ derinkuyu, derinkuyu yeraltı şehri, yeraltı şehri, kapadokya, kapadokya tari
 | Ücretli tanıtım | Yok |
 | Yorumlar | Açık, "Uygunsuz olabilecek yorumları incelemeye al" |
 | Lisans | Standart YouTube lisansı |
-| Oynatma listesi | "Anadolu'nun Cevapsız Soruları" (yeni oluştur) |
+| Oynatma listesi | "Anadolu'nun Kayıp Şehirleri" (yeni oluştur) |
 | Küçük resim | `kapak_H.jpg`, sonra "Test ve karşılaştır" ile `kapak_I.jpg` ekle |
 
 ## 5. Altyazılar
@@ -110,7 +110,7 @@ Voice: ElevenLabs
 
 ## 7. Bitiş ekranı ve kartlar
 
-- **Bitiş ekranı** (son 20 sn, 10:20'den itibaren): "Abone ol" + "Oynatma listesi: Anadolu'nun Cevapsız Soruları". İkinci video çıkınca "Belirli video" olarak o eklenir.
+- **Bitiş ekranı** (son 20 sn, 10:20'den itibaren): "Abone ol" + "Oynatma listesi: Anadolu'nun Kayıp Şehirleri". İkinci video çıkınca "Belirli video" olarak o eklenir.
 - **Kart:** şimdilik yok. İkinci videodan sonra 8:37'ye ("Neden unutuldu?") seri oynatma listesi kartı eklenir.
 
 ## 8. Sabitlenmiş yorum

@@ -28,3 +28,7 @@ Bir videonun seslendirmesi ve görselleri hazır olunca Claude bu araçlarla vid
 - `muzik.py`, `sfx.py`: telifsiz, kodla üretilmiş ortam müziği ve ses efektleri.
 
 Sahneye özel animasyonlar (harita yolları, kesit katları, hareket tarifleri) Derinkuyu'ya göre yazılı; yeni videoda `build.py` içindeki ANIM/LABELS, `render.py` içindeki koordinatlar ve `hareket.py` güncellenir.
+
+## kanal_gorselleri.py
+
+Kanal görsellerini (profil 800×800, banner 2560×1440, filigran 150×150) kodla üretir. Profil: video etiketleriyle aynı taş tablet stili ve soru işareti. Banner: s027 sahnesi, ortada koyu şerit, kanal adı ve slogan güvenli alanın (1546×423) içinde. Çıktı: `kanal/gorseller/`.
