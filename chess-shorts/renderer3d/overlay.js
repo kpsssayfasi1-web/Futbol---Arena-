@@ -26,65 +26,193 @@ export function subtitleChunks(words) {
   return chunks;
 }
 // ChessLab altyazısı: lacivert yuvarlak kart, söylenen kelimenin arkasında altın vurgu (karaoke)
-export function drawSubtitle(ctx, st, t) {
+// Altyazı alanı: üst duvar bandında, sağ üstteki sunucu kartının solunda (maskot yoksa ortada)
+export const SUB = { cx: W / 2, maxW: 940, cy: 250 };
+export function setSubtitleArea(withHost) {
+  SUB.cx = withHost ? 412 : W / 2;
+  SUB.maxW = withHost ? 700 : 940;
+  SUB.cy = withHost ? 196 : 250;
+}
+// ChessLab altyazısı: buzlu cam kart (arkadaki sahne bulanık görünür), söylenen kelime altın renkte, hafif büyür
+// ve altında altın çizgi uzanır; tehlike kelimeleri mercan, anahtar kelimeler yeşil
+export function drawSubtitle(ctx, st, t, backdrop) {
   if (!st.words || !st.words.length) return;
   const chunks = st._chunks || (st._chunks = subtitleChunks(st.words));
   let chunk = chunks[0];
   for (const c of chunks) if (c[0].start - 0.05 <= t) chunk = c;
   if (st.index > 0 && t < chunk[0].start - 0.05) return;
   const g = ctx;
-  g.font = '800 64px Poppins';
-  const padX = 12;
-  const items = chunk.map((w) => ({ w, width: g.measureText(w.text).width + padX * 2 }));
+  g.font = '800 62px Poppins';
+  const gap = 30; // söylenen kelime büyüdüğünde komşusuna değmesin
+  const items = chunk.map((w) => ({ w, width: g.measureText(w.text).width }));
   const lines = [[]];
   let lw = 0;
   items.forEach((it) => {
-    if (lines[lines.length - 1].length && lw + it.width > 940) { lines.push([]); lw = 0; }
+    if (lines[lines.length - 1].length && lw + it.width > SUB.maxW - 60) { lines.push([]); lw = 0; }
     lines[lines.length - 1].push(it);
-    lw += it.width;
+    lw += it.width + gap;
   });
-  const lineH = 86;
-  const widest = Math.max(...lines.map((ln) => ln.reduce((a, it) => a + it.width, 0)));
-  const cardW = widest + 56;
-  const cardH = lines.length * lineH + 40;
-  const cy = 262;
-  const top = cy - cardH / 2;
-  // kart girişte hafifçe büyür
-  const pop = ease.outBack(prog(t, chunk[0].start - 0.05, 0.22), 1.6);
+  const lineH = 82;
+  const widths = lines.map((ln) => ln.reduce((a, it) => a + it.width, 0) + gap * (ln.length - 1));
+  const cardW = Math.max(...widths) + 76;
+  const cardH = lines.length * lineH + 44;
+  const x0 = SUB.cx - cardW / 2;
+  const top = SUB.cy - cardH / 2;
+  const pop = ease.outBack(prog(t, chunk[0].start - 0.05, 0.25), 1.8);
   g.save();
-  g.translate(W / 2, cy);
-  g.scale(0.92 + 0.08 * pop, 0.92 + 0.08 * pop);
-  g.translate(-W / 2, -cy);
-  g.fillStyle = 'rgba(0,0,0,0.22)';
-  g.beginPath(); g.roundRect((W - cardW) / 2, top + 8, cardW, cardH, 30); g.fill();
-  g.fillStyle = NAVY;
-  g.beginPath(); g.roundRect((W - cardW) / 2, top, cardW, cardH, 30); g.fill();
-  g.fillStyle = GOLD;
-  g.beginPath(); g.roundRect(W / 2 - 34, top - 5, 68, 10, 5); g.fill();
+  g.translate(SUB.cx, SUB.cy);
+  g.scale(0.9 + 0.1 * pop, 0.9 + 0.1 * pop);
+  g.translate(-SUB.cx, -SUB.cy);
+  // gölge
+  g.fillStyle = 'rgba(8,12,24,0.28)';
+  g.beginPath(); g.roundRect(x0, top + 10, cardW, cardH, 34); g.fill();
+  // buzlu cam: arkadaki kare bulanık çizilir, üstüne lacivert örtü
+  g.save();
+  g.beginPath(); g.roundRect(x0, top, cardW, cardH, 34); g.clip();
+  if (backdrop) { g.filter = 'blur(18px)'; g.drawImage(backdrop, 0, 0); g.filter = 'none'; }
+  const tint = g.createLinearGradient(0, top, 0, top + cardH);
+  tint.addColorStop(0, 'rgba(22,33,58,0.70)');
+  tint.addColorStop(1, 'rgba(12,18,34,0.84)');
+  g.fillStyle = tint;
+  g.fillRect(x0, top, cardW, cardH);
+  // üst kenarda ince parlama
+  const sheen = g.createLinearGradient(0, top, 0, top + cardH * 0.5);
+  sheen.addColorStop(0, 'rgba(255,255,255,0.14)');
+  sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = sheen;
+  g.fillRect(x0, top, cardW, cardH * 0.5);
+  g.restore();
+  g.strokeStyle = 'rgba(255,255,255,0.22)';
+  g.lineWidth = 2;
+  g.beginPath(); g.roundRect(x0 + 1, top + 1, cardW - 2, cardH - 2, 33); g.stroke();
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   lines.forEach((ln, li) => {
-    const total = ln.reduce((a, it) => a + it.width, 0);
-    let x = (W - total) / 2;
-    const y = top + 20 + lineH * li + lineH / 2;
+    let x = SUB.cx - widths[li] / 2;
+    const y = top + 22 + lineH * li + lineH / 2;
     ln.forEach((it) => {
       const w = it.w;
-      const speaking = t >= w.start - 0.03 && t < w.end + 0.06;
       const said = t >= w.start - 0.03;
-      if (speaking) {
-        g.fillStyle = GOLD;
-        g.beginPath(); g.roundRect(x + 2, y - 38, it.width - 4, 76, 16); g.fill();
-      }
+      const k = prog(t, w.start - 0.03, 0.14) * (1 - prog(t, w.end + 0.05, 0.18));
       const col = wordColor(w);
-      g.fillStyle = speaking ? NAVY : col || '#ffffff';
-      g.globalAlpha = said ? 1 : 0.55;
-      g.fillText(w.text, x + it.width / 2, y + 3);
-      g.globalAlpha = 1;
-      x += it.width;
+      const cx = x + it.width / 2;
+      g.save();
+      g.translate(cx, y);
+      const sc = 1 + 0.06 * ease.out(k);
+      g.scale(sc, sc);
+      g.globalAlpha = said ? 1 : 0.42;
+      g.shadowColor = 'rgba(0,0,0,0.35)';
+      g.shadowOffsetY = 3;
+      g.fillStyle = k > 0.5 ? GOLD : col || '#ffffff';
+      g.fillText(w.text, 0, 2);
+      g.restore();
+      if (k > 0) {
+        g.fillStyle = GOLD;
+        const uw = it.width * ease.out(k);
+        g.beginPath(); g.roundRect(cx - uw / 2, y + 36, uw, 7, 3.5); g.fill();
+      }
+      x += it.width + gap;
     });
   });
   g.restore();
 }
+
+// ŞAH MAT amblemi: kurdeleli altın çerçeveli levha, arkasında dönen ışık hüzmeleri; ekrana çarparak girer
+export function drawMateBanner(ctx, text, t, at, cy) {
+  if (t < at) return;
+  const age = t - at;
+  const g = ctx;
+  const k = ease.outBack(prog(age, 0, 0.32), 2.4);
+  const scale = 2.1 - 1.1 * k;
+  const alpha = prog(age, 0, 0.12);
+  const shake = age < 0.45 ? Math.sin(age * 70) * 9 * (1 - age / 0.45) : 0;
+  const label = text.toLocaleUpperCase('tr-TR');
+  g.save();
+  g.translate(W / 2 + shake, cy + Math.sin(age * 2.2) * 4 * prog(age, 0.4, 0.5));
+  g.globalAlpha = alpha;
+  // ışık hüzmeleri
+  g.save();
+  g.rotate(age * 0.35);
+  const rays = 14;
+  for (let i = 0; i < rays; i++) {
+    g.rotate((Math.PI * 2) / rays);
+    const grd = g.createLinearGradient(0, 0, 0, -420);
+    grd.addColorStop(0, 'rgba(244,192,78,0.32)');
+    grd.addColorStop(1, 'rgba(244,192,78,0)');
+    g.fillStyle = grd;
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(-38, -420); g.lineTo(38, -420); g.closePath(); g.fill();
+  }
+  g.restore();
+  g.scale(scale, scale);
+  g.font = '900 112px Poppins';
+  const tw = g.measureText(label).width;
+  const pw = tw + 110;
+  const ph = 168;
+  // kurdele uçları
+  [-1, 1].forEach((sd) => {
+    g.fillStyle = '#0c1326';
+    g.beginPath();
+    g.moveTo(sd * (pw / 2 - 30), -38);
+    g.lineTo(sd * (pw / 2 + 92), -38);
+    g.lineTo(sd * (pw / 2 + 62), 16);
+    g.lineTo(sd * (pw / 2 + 92), 70);
+    g.lineTo(sd * (pw / 2 - 30), 70);
+    g.closePath(); g.fill();
+    g.fillStyle = '#060a16';
+    g.beginPath(); g.moveTo(sd * (pw / 2 - 30), 70); g.lineTo(sd * (pw / 2), 70); g.lineTo(sd * (pw / 2), 92); g.closePath(); g.fill();
+  });
+  // levha
+  g.shadowColor = 'rgba(0,0,0,0.45)';
+  g.shadowBlur = 30;
+  g.shadowOffsetY = 12;
+  const body = g.createLinearGradient(0, -ph / 2, 0, ph / 2);
+  body.addColorStop(0, '#243358');
+  body.addColorStop(1, '#111a33');
+  g.fillStyle = body;
+  g.beginPath(); g.roundRect(-pw / 2, -ph / 2, pw, ph, 28); g.fill();
+  g.shadowColor = 'transparent';
+  const rim = g.createLinearGradient(-pw / 2, 0, pw / 2, 0);
+  rim.addColorStop(0, '#b8862b'); rim.addColorStop(0.5, '#ffe08a'); rim.addColorStop(1, '#b8862b');
+  g.strokeStyle = rim;
+  g.lineWidth = 9;
+  g.beginPath(); g.roundRect(-pw / 2 + 12, -ph / 2 + 12, pw - 24, ph - 24, 20); g.stroke();
+  // yazı: altın degrade, ışık yazının üstünden geçer
+  const gold = g.createLinearGradient(0, -50, 0, 50);
+  gold.addColorStop(0, '#fff1b8'); gold.addColorStop(0.5, '#f4c04e'); gold.addColorStop(1, '#c98a1c');
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.lineWidth = 10;
+  g.strokeStyle = '#0a1022';
+  g.strokeText(label, 0, 6);
+  g.fillStyle = gold;
+  g.fillText(label, 0, 6);
+  const sweep = prog(age, 0.35, 0.7);
+  if (sweep > 0 && sweep < 1) {
+    g.save();
+    g.beginPath(); g.roundRect(-pw / 2, -ph / 2, pw, ph, 28); g.clip();
+    g.globalCompositeOperation = 'lighter';
+    const sx = -pw / 2 + sweep * (pw + 200) - 100;
+    const sh = g.createLinearGradient(sx - 70, 0, sx + 70, 0);
+    sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(0.5, 'rgba(255,255,255,0.45)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = sh;
+    g.fillRect(-pw / 2, -ph / 2, pw, ph);
+    g.restore();
+  }
+  // küçük yıldızlar
+  for (let i = 0; i < 6; i++) {
+    const a = i * 1.05 + age * 0.8;
+    const r = pw / 2 + 40 + 30 * Math.sin(age * 3 + i);
+    const tw2 = 0.5 + 0.5 * Math.sin(age * 8 + i * 2);
+    g.fillStyle = `rgba(255,236,170,${0.85 * tw2})`;
+    g.save();
+    g.translate(Math.cos(a) * r, Math.sin(a) * (ph / 2 + 40));
+    g.rotate(Math.PI / 4);
+    g.fillRect(-6, -6, 12, 12);
+    g.restore();
+  }
+  g.restore();
+}
+
 export function drawDim(ctx, st, t) {
   if (!st.dim) return;
   const k = prog(t, st.t0, 0.3) * (1 - prog(t, st.t1 - 0.25, 0.25));

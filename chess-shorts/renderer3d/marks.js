@@ -202,3 +202,49 @@ export function drawLights(st, t) {
     }
   }
 }
+
+// Tehdit halkası (ChessLab): taşın altında yumuşak kırmızı ışık ve yavaş dönen kesik çizgili çember;
+// üç küçük ok çembere doğru içeri bakar (taş baskı altında)
+export function dangerRing(sq, color, t, alpha = 1, size = 1) {
+  if (alpha <= 0) return;
+  const p = px(sq);
+  const r = MPX * 0.44 * size;
+  mctx.save();
+  mctx.translate(p.x, p.y);
+  const glow = mctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.25);
+  glow.addColorStop(0, color + 'aa');
+  glow.addColorStop(1, color + '00');
+  mctx.globalAlpha = alpha * (0.7 + 0.3 * Math.sin(t * 6.5));
+  mctx.fillStyle = glow;
+  mctx.beginPath(); mctx.arc(0, 0, r * 1.25, 0, Math.PI * 2); mctx.fill();
+  mctx.globalAlpha = alpha;
+  mctx.rotate(t * 0.9);
+  mctx.strokeStyle = color;
+  mctx.lineWidth = 6;
+  mctx.setLineDash([16, 11]);
+  mctx.beginPath(); mctx.arc(0, 0, r, 0, Math.PI * 2); mctx.stroke();
+  mctx.setLineDash([]);
+  mctx.fillStyle = color;
+  for (let i = 0; i < 3; i++) {
+    mctx.save();
+    mctx.rotate((i * Math.PI * 2) / 3);
+    const d = r * (1.42 - 0.12 * (0.5 + 0.5 * Math.sin(t * 6.5)));
+    mctx.beginPath(); mctx.moveTo(d - 20, 0); mctx.lineTo(d + 4, -13); mctx.lineTo(d + 4, 13); mctx.closePath(); mctx.fill();
+    mctx.restore();
+  }
+  mctx.restore();
+}
+// Şah baskısı: köşeli dalgalar dışarıdan şaha doğru daralır (dalganın tersi)
+export function closingIn(sq, color, t, alpha = 1) {
+  const p = px(sq);
+  mctx.save();
+  mctx.strokeStyle = color;
+  for (let k = 0; k < 2; k++) {
+    const a = ((t * 1.1 + k * 0.5) % 1);
+    const half = lerp(1.5, 0.52, ease.out(a)) * MPX;
+    mctx.globalAlpha = alpha * Math.sin(a * Math.PI) * 0.85;
+    mctx.lineWidth = lerp(5, 12, a);
+    mctx.beginPath(); mctx.roundRect(p.x - half, p.y - half, half * 2, half * 2, half * 0.3); mctx.stroke();
+  }
+  mctx.restore();
+}

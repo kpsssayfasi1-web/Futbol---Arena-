@@ -188,23 +188,35 @@ test('Whisper alignment maps text words to heard words and fills numbers in betw
   assert.deepStrictEqual(fused.missing, []);
 });
 
-// Hamle simgeleri (src/icons.js): senaryo işareti önce gelir, yoksa Stockfish kaybına göre sınıf
-test('move icons: glyph wins, otherwise the loss in winning chances decides', () => {
-  const { iconFor, classifyByEval, whiteWinPct } = require('../src/icons');
-  const ev = (cp) => ({ cp, mate: null });
-  assert.strictEqual(whiteWinPct(ev(0)), 50);
-  assert.strictEqual(whiteWinPct({ cp: null, mate: 0, winner: 'b' }), 0);
-  assert.strictEqual(classifyByEval(ev(30), ev(25), 'w'), 'best');
-  assert.strictEqual(classifyByEval(ev(0), ev(-80), 'w'), 'good');
-  assert.strictEqual(classifyByEval(ev(0), ev(-900), 'w'), 'blunder');
-  // siyahın gözünden: beyazın değerlendirmesi yükselirse siyah kaybetmiştir
-  assert.strictEqual(classifyByEval(ev(0), ev(250), 'b'), 'mistake');
-  assert.strictEqual(classifyByEval(ev(0), ev(-250), 'b'), 'best');
-  const move = { color: 'w', eval: ev(-900), glyph: null };
-  assert.strictEqual(iconFor({ move, before: ev(0), isLast: true }), 'blunder');
-  assert.strictEqual(iconFor({ move: { ...move, glyph: '!!' }, before: ev(0), isLast: true }), 'brilliant');
-  assert.strictEqual(iconFor({ scene: { book: true }, move, before: ev(0), isLast: false }), 'book');
-  assert.strictEqual(iconFor({ scene: { icon: false }, move, before: ev(0), isLast: true }), null);
-  assert.strictEqual(iconFor({ scene: { icon: 'miss' }, move, before: ev(0), isLast: true }), 'miss');
-  assert.strictEqual(iconFor({ move, before: ev(0), isLast: true, enabled: false }), null);
+// Hamle simgeleri (src/icons.js): sınıf hamlenin kendisinden çıkar (kitap, feda, tek iyi hamle, kayıp)
+test('move icons follow real chess classes', () => {
+  const { classifyMove, isSacrifice, see, bookHas } = require('../src/icons');
+  const { Chess } = require('chess.js');
+  const rec = (fen, san, ev) => {
+    const c = new Chess(fen);
+    const mv = c.move(san);
+    return { fenBefore: fen, fen: c.fen(), from: mv.from, to: mv.to, promotion: mv.promotion, color: mv.color, captured: mv.captured, eval: ev };
+  };
+  const start = new Chess().fen();
+  // 1.e4 açılış kitabında
+  assert.ok(bookHas(rec(start, 'e4').fen));
+  assert.strictEqual(classifyMove(rec(start, 'e4', { cp: 30, mate: null }), [{ move: 'e2e4', cp: 30, mate: null }], { inBook: true }).icon, 'book');
+  // motorun ilk hamlesi: en iyi; biraz geride: mükemmel; çok geride: büyük hata
+  const lines = [{ move: 'e2e4', cp: 30, mate: null }, { move: 'd2d4', cp: 28, mate: null }];
+  assert.strictEqual(classifyMove(rec(start, 'e4', { cp: 30, mate: null }), lines).icon, 'best');
+  assert.strictEqual(classifyMove(rec(start, 'Nf3', { cp: 10, mate: null }), lines).icon, 'excellent');
+  assert.strictEqual(classifyMove(rec(start, 'g4', { cp: -900, mate: null }), lines).icon, 'blunder');
+  // rakip az önce hata yaptıysa ve hamle onu cezalandırmıyorsa: kaçırılan
+  assert.strictEqual(classifyMove(rec(start, 'a3', { cp: -150, mate: null }), lines, { prevIcon: 'blunder' }).icon, 'miss');
+  // tek iyi hamle: ikincisi çok geride → harika
+  const only = [{ move: 'e2e4', cp: 300, mate: null }, { move: 'd2d4', cp: 0, mate: null }];
+  assert.strictEqual(classifyMove(rec(start, 'e4', { cp: 300, mate: null }), only).icon, 'great');
+  // feda: fil f7'de karşılıksız alınabilir (piyon karşılığı)
+  const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 3';
+  const sac = rec(fen, 'Bxf7+');
+  assert.ok(isSacrifice(sac.fen, 'w', 1));
+  assert.strictEqual(see(new Chess(sac.fen), 'f7'), 3);
+  assert.strictEqual(classifyMove({ ...sac, eval: { cp: 200, mate: null } }, [{ move: 'c4f7', cp: 200, mate: null }]).icon, 'brilliant');
+  // korunan taşı vermek feda değildir
+  assert.ok(!isSacrifice(rec(start, 'Nf3').fen, 'w'));
 });

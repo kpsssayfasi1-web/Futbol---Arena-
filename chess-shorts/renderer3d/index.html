@@ -21,6 +21,12 @@
 <body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <canvas id="gl" width="1080" height="1920"></canvas>
+<!-- sunucu maskot: kanalın 2B maskot çizimi (renderer/mascot.js) ve ona gereken yardımcılar -->
+<script src="../renderer/util.js"></script>
+<script>
+  window.CS.hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
+</script>
+<script src="../renderer/mascot.js"></script>
 <script type="module" src="./scene.js"></script>
 </body>
 </html>

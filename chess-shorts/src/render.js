@@ -79,7 +79,7 @@ async function openRenderer(browser, timeline) {
 
 // 3B görünüm: sayfa ES modülleri (three.js) yüklediği için dosyalar sanal bir adresten sunulur.
 const LOCAL_HOST = 'http://chesslab.local/';
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.svg': 'image/svg+xml' };
 async function openRenderer3d(browser, timeline) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));

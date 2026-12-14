@@ -268,13 +268,17 @@ export function measurePiece(geo) {
 }
 const BODY_FROM = 0.14; // tabanın üstü
 const BODY_TO = 0.55; // yüksekliğin bu oranına kadar gövde
-function fitReal(geo, type) {
+export function fitReal(geo, type, opts = {}) {
   const now = measurePiece(geo);
   const want = REAL_SIZE[type];
+  // 2B setlerde taç ya da at başı tabandan geniş olabilir: taş kareden taşmasın
+  geo.computeBoundingBox();
+  const bb = geo.boundingBox;
+  const half = Math.max(-bb.min.x, bb.max.x, -bb.min.z, bb.max.z);
   const y0 = BODY_FROM;
   const y1 = now.height * BODY_TO;
   const k = (y1 - y0 + want.height - now.height) / (y1 - y0);
-  const sxz = want.baseRadius / now.baseRadius;
+  const sxz = Math.min(want.baseRadius / now.baseRadius, opts.maxHalfWidth ? opts.maxHalfWidth / half : Infinity);
   const pos = geo.attributes.position;
   const nor = geo.attributes.normal;
   for (let i = 0; i < pos.count; i++) {

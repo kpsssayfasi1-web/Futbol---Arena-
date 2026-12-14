@@ -8,10 +8,13 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildPieceGeometries, REAL_SIZE } from './pieces.js';
 import { makeCameraPath, BASE } from './camera.js';
+import { buildSvgPieceGeometries } from './svgpieces.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawIcon, ICON_STYLE } from './icons.js';
 import { W, H, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, clamp, prog, lerp, ease, upperTr, setOrient, orient, sqXZ, parseFen, makeCanvas, rng } from './util.js';
-import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, crosshair, dotPath, burst, ringSpec, drawLights } from './marks.js';
-import { drawSubtitle, drawDim, drawWatermark, drawOutro } from './overlay.js';
+import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, dangerRing, closingIn, dotPath, burst, ringSpec, drawLights } from './marks.js';
+import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
+import { drawHost, hostMoods } from './host.js';
 
 
 const MOVE_DUR = 0.34; // src/render.js ile aynı: taş sesi bu sürenin sonunda
@@ -206,9 +209,10 @@ function woodTexture(base, seed) {
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
-function buildPieces() {
+async function buildPieces() {
   const P = LOOK.pieces;
-  GEO = buildPieceGeometries(P.shape);
+  // "svg": 2B taş setimizin 3B hâli (svgpieces.js); yoksa elle modellenmiş takım (pieces.js)
+  GEO = P.svg ? await buildSvgPieceGeometries(P.svg) : buildPieceGeometries(P.shape);
   ['w', 'b'].forEach((c) => {
     const spec = P[c];
     MAT[c] = new THREE.MeshPhysicalMaterial({
@@ -220,28 +224,43 @@ function buildPieces() {
       clearcoatRoughness: 0.25,
     });
   });
-  MAT.hot = new THREE.MeshPhysicalMaterial({ color: DANGER, roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  // tehdit altındaki taş kendi renginde kalır, yalnızca çevresinde nabız gibi atan ince kırmızı hale
+  OUTLINE.hot = outlineMaterial(DANGER, 0.03);
   // ince kontur (ters yüz, normal boyunca şişirilmiş): açık renkli taşlar açık karelerde kaybolmasın
   OUTLINE.w = outlineMaterial(P.w.outline || '#3b342b', P.w.outlineWidth ?? 0.014);
   OUTLINE.b = P.b.outline ? outlineMaterial(P.b.outline, P.b.outlineWidth ?? 0.01) : null;
 }
 const OUTLINE = {};
 function outlineMaterial(color, width) {
-  const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, toneMapped: false });
+  const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, toneMapped: false, transparent: true });
+  m.userData.width = { value: width };
   m.onBeforeCompile = (sh) => {
-    sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${width.toFixed(4)};`);
+    sh.uniforms.uWidth = m.userData.width;
+    sh.vertexShader = 'uniform float uWidth;\n' + sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normalize(normal) * uWidth;');
   };
   return m;
 }
 const SCALE = { p: 1, r: 1, n: 1, b: 1, q: 1, k: 1 }; // boyutlar pieces.js içinde gerçek ölçüde
 const pool = {};
+// kontur için pürüzsüz normaller: köşeli yüzeylerde (at başı, haç) kontur kesik kesik görünmesin
+const OUTLINE_GEO = {};
+function outlineGeo(type) {
+  if (OUTLINE_GEO[type]) return OUTLINE_GEO[type];
+  let g = GEO[type].clone();
+  g.deleteAttribute('normal');
+  g.deleteAttribute('uv');
+  g = mergeVertices(g, 1e-3);
+  g.computeVertexNormals();
+  OUTLINE_GEO[type] = g;
+  return g;
+}
 function meshFor(kind, i) {
   pool[kind] = pool[kind] || [];
   while (pool[kind].length <= i) {
     const m = new THREE.Mesh(GEO[kind[0]], MAT.w);
     m.castShadow = true;
     m.receiveShadow = true;
-    const ol = new THREE.Mesh(GEO[kind[0]], OUTLINE.w);
+    const ol = new THREE.Mesh(outlineGeo(kind[0]), OUTLINE.w);
     m.add(ol);
     m.userData.outline = ol;
     scene.add(m);
@@ -368,6 +387,7 @@ function boardAt(t) {
 // --- kamera: yaylı yol renderer3d/camera.js'de; kareye dalış ve el titremesi burada ----------------------------
 const camera = new THREE.PerspectiveCamera(28, W / H, 0.5, 200);
 let pathPose = null;
+let HOST_EVENTS = [];
 const blend = (a, b, k) => Object.fromEntries(Object.keys(a).map((n) => [n, lerp(a[n], b[n], k)]));
 function camPose(t) {
   const st = stepAt(t);
@@ -406,19 +426,18 @@ function drawMarks(state, t) {
   (st.highlights || []).forEach(([sq, col]) => roundSq(sq, ARROW[col] || col || MUSTARD, 0.55));
   (st.threat || []).forEach((sq, i) => {
     const k = prog(t, st.t0 + (st.threatAt ? st.threatAt[i] : 0.3), 0.3);
-    roundSq(sq, DANGER, 0.32 * k);
-    crosshair(sq, DANGER, t * 1.4, 0.95 * k, lerp(1.5, 1, ease.out(k)));
+    dangerRing(sq, DANGER, t, k, lerp(1.4, 1, ease.out(k)));
   });
   const mate = mateInfo(t);
   if (mate && mate.t >= st.t0 - 0.01) {
     const k = prog(t, mate.t, 0.25);
-    roundSq(mate.king, DANGER, 0.85 * k, 4);
-    crosshair(mate.king, '#ffffff', 0, k, lerp(1.6, 1, ease.out(k)));
+    roundSq(mate.king, DANGER, 0.8 * k, 4);
+    dangerRing(mate.king, DANGER, mate.t + 0.4, k, lerp(1.6, 1.1, ease.out(k))); // mat: halka durur, oklar kilitlenir
     ring(mate.king, DANGER, ((t - mate.t) % 1.1) / 1.1, 1.6);
   } else if (last && last.check && !anim) {
     const ks = kingSquare(parseFen(last.fen), last.color === 'w' ? 'b' : 'w');
-    roundSq(ks, DANGER, 0.5 + 0.15 * Math.sin(t * 7), 6);
-    crosshair(ks, DANGER, t * 1.6, 1);
+    dangerRing(ks, DANGER, t, 1);
+    closingIn(ks, DANGER, t, 1);
   }
   // hamleden önce: hedefte nişangâh kapanır, noktalı yol uzanır
   st.moves.forEach((m) => {
@@ -459,15 +478,21 @@ function placePieces(state, t) {
   if (!anim && last && last.check) hot.add(kingSquare(parseFen(last.fen), last.color === 'w' ? 'b' : 'w'));
   if (mate && mate.t >= st.t0 - 0.01) hot.add(mate.king);
   (st.threat || []).forEach((sq, i) => { if (t >= st.t0 + (st.threatAt ? st.threatAt[i] : 0.3)) hot.add(sq); });
+  // nabız: hale kalınlaşıp incelir, ışıma yanıp söner (matta sabit ve güçlü)
+  const pulse = 0.5 + 0.5 * Math.sin(t * 6.5);
+  const mated = mate && mate.t >= st.t0 - 0.01;
+  OUTLINE.hot.userData.width.value = mated ? 0.026 : 0.014 + 0.012 * pulse;
+  OUTLINE.hot.opacity = mated ? 1 : 0.55 + 0.45 * pulse;
   const put = (sq, pc, pos, o = {}) => {
     const kind = pc.type + pc.color;
     used[kind] = used[kind] || 0;
     const mesh = meshFor(kind, used[kind]++);
     mesh.visible = true;
-    mesh.material = sq && hot.has(sq) ? MAT.hot : MAT[pc.color];
+    const isHot = sq && hot.has(sq);
+    mesh.material = MAT[pc.color];
     const ol = mesh.userData.outline;
-    ol.material = OUTLINE[pc.color] || OUTLINE.w;
-    ol.visible = !!OUTLINE[pc.color];
+    ol.material = isHot ? OUTLINE.hot : OUTLINE[pc.color] || OUTLINE.w;
+    ol.visible = isHot || !!OUTLINE[pc.color];
     const s = SCALE[pc.type] * (o.scale ?? 1);
     mesh.scale.set(s, s * (o.squash ?? 1), s);
     mesh.position.set(pos.x, pos.y || 0, pos.z);
@@ -533,8 +558,8 @@ function placeLabels(state, t) {
   const lastMove = st.moves[st.moves.length - 1];
   const items = [];
   const mate = mateInfo(t);
-  if (mate && mate.t >= st.t0 - 0.01) items.push({ text: (st.banner && st.banner.text) || 'Şah mat', at: mate.t + 0.25, big: true });
-  else if (st.label) {
+  const mated = mate && mate.t >= st.t0 - 0.01; // matta amblem 2B katmanda (overlay.js drawMateBanner)
+  if (mated) { /* etiket yok */ } else if (st.label) {
     const L = typeof st.label === 'string' ? { text: st.label } : st.label;
     items.push({ text: L.text, at: st.t0 + (L.at ?? (lastMove ? landing(lastMove) - st.t0 + 0.15 : 0.4)), square: L.square || (lastMove && lastMove.to) || 'd4' });
   } else if (st.banner && lastMove) items.push({ text: st.banner.text, at: landing(lastMove) + 0.15, square: lastMove.to });
@@ -594,15 +619,24 @@ function renderFrame(t) {
   const st = stepAt(t);
   drawDim(ctx, st, t);
   drawWatermark(ctx, watermark);
-  drawSubtitle(ctx, st, t);
+  const mate = mateInfo(t);
+  if (mate) {
+    // amblem şahın üstüne binmez: şah ekranın üst yarısındaysa alta, alt yarısındaysa üste
+    const kz = sqXZ(mate.king).z;
+    drawMateBanner(ctx, (st.banner && st.banner.text) || 'Şah mat', t, mate.t + 0.2, kz < 0 ? 1430 : 640);
+  }
+  drawSubtitle(ctx, st, t, glCanvas);
+  if (TL.meta.host) drawHost(ctx, TL, HOST_EVENTS, t);
   drawOutro(ctx, TL.meta.outro, watermark, t);
 }
-function init(tl) {
+async function init(tl) {
   TL = tl;
   setOrient(tl.meta.orientation);
   YOU = (tl.meta.orientation || 'white') === 'white' ? 'w' : 'b';
   buildLook(tl.meta.board, tl.meta.pieces3d);
-  buildPieces();
+  await buildPieces();
+  HOST_EVENTS = hostMoods(TL, landing, YOU);
+  setSubtitleArea(!!TL.meta.host);
   pathPose = makeCameraPath({ TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur: MOVE_DUR });
   renderFrame(0);
 }
@@ -629,7 +663,7 @@ async function boot() {
     img.onerror = () => res(null);
     img.src = '../assets/brand/watermark.png';
   });
-  window.CS = { init, renderFrame, debugShot };
+  window.CS = Object.assign(window.CS || {}, { init, renderFrame, debugShot });
   window.CS3 = { ready: true };
 }
 boot();

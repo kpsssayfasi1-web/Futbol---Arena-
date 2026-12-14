@@ -8,7 +8,7 @@ const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { styleOf, wordTimings, chunkWords } = require('./narration');
-const { iconFor } = require('./icons');
+const { classifyMove, isStart } = require('./icons');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'evals.json');
@@ -86,6 +86,44 @@ function moveRecord(chess, san, sceneIndex) {
   }
   if (mv.flags.includes('e')) rec.epSquare = mv.to[0] + mv.from[1];
   return rec;
+}
+
+async function analyseAll(fens, depth) {
+  const cache = loadCache();
+  const key = (f) => `${depth}|mpv2|${f}`;
+  const missing = [...new Set(fens)].filter((f) => !cache[key(f)] && !new Chess(f).isGameOver());
+  if (missing.length) {
+    const engine = new Engine();
+    for (const fen of missing) {
+      cache[key(fen)] = (await engine.analyse(fen, { depth, multipv: 2 })).map(({ move, cp, mate }) => ({ move, cp, mate }));
+      process.stdout.write('.');
+    }
+    engine.quit();
+    process.stdout.write('\n');
+    saveCache(cache);
+  }
+  return (fen) => cache[key(fen)] || null;
+}
+
+async function addIcons(steps, script, depth) {
+  const all = steps.flatMap((s) => s.moves);
+  console.log(`Hamle simgeleri için ${new Set(all.map((m) => m.fenBefore)).size} pozisyon inceleniyor`);
+  const linesOf = await analyseAll(all.map((m) => m.fenBefore), depth);
+  let prev = null;
+  let inBook = isStart(script.fen);
+  steps.forEach((s, i) => {
+    const scene = script.scenes[s.index] || {};
+    if (prev && prev.fen !== s.fenStart) { prev = null; inBook = false; } // geri sarma ya da yan hat: zincir kopar
+    s.moves.forEach((m, k) => {
+      const { icon, loss } = classifyMove(m, linesOf(m.fenBefore), { prevIcon: prev && prev.icon, prevTo: prev && prev.to, inBook });
+      if (icon !== 'book') inBook = false;
+      m.icon = scene.icon === false && k === s.moves.length - 1 ? null : icon;
+      m.iconClass = icon; // gizlense de sınıf zincir için tutulur
+      m.loss = Math.round(loss * 10) / 10;
+      prev = { fen: m.fen, icon, to: m.to };
+    });
+  });
+  console.log('Simgeler: ' + all.map((m) => `${m.sanTr} ${m.iconClass || '-'}`).join(' · '));
 }
 
 async function evaluateAll(fens, depth) {
@@ -245,16 +283,12 @@ async function build(scriptPath, opts = {}) {
   const fens = [script.fen, ...steps.flatMap((s) => [s.fenStart, ...s.moves.map((m) => m.fen)])];
   console.log(`Stockfish ile ${new Set(fens).size} pozisyon değerlendiriliyor`);
   const evalOf = await evaluateAll(fens, opts.depth || 20);
-  steps.forEach((s, i) => {
+  steps.forEach((s) => {
     s.evalStart = evalOf(s.fenStart);
-    let before = s.evalStart;
-    s.moves.forEach((m, k) => {
-      m.eval = evalOf(m.fen);
-      // hamle simgesi (src/icons.js); "icons": false senaryonun tamamında kapatır
-      m.icon = iconFor({ scene: script.scenes[s.index], move: m, before, isLast: k === s.moves.length - 1, enabled: modern && script.icons !== false });
-      before = m.eval;
-    });
+    s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
   });
+  // hamle simgeleri (src/icons.js): hamlenin kendisinden çıkar; "icons": false senaryonun tamamında kapatır
+  if (modern && script.icons !== false) await addIcons(steps, script, opts.depth || 20);
 
   const contentEnd = t;
   return {
@@ -278,6 +312,8 @@ async function build(scriptPath, opts = {}) {
       renderer: script.renderer ? (script.renderer === '3d' ? '3d' : '2d') : (modern ? '3d' : '2d'),
       board: script.board || null,
       pieces3d: script.pieces || null,
+      // sunucu maskot (3B): sağ üstte kart; "host": false kapatır
+      host: modern && (!script.renderer || script.renderer === '3d') && script.host !== false,
       style,
       modern,
       // kapanış yazısı: son sahnenin üstünde, doruk anının hemen ardından

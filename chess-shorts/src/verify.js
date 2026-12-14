@@ -38,7 +38,7 @@ const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
 const { narrationChecks, VIEWER } = require('./narration');
-const { ICONS, GLYPH_ICON } = require('./icons');
+const GLYPHS = ['!!', '!', '★', '!?', '?!', '?', '??'];
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
@@ -203,6 +203,7 @@ function staticChecks(script, scenes, out) {
   // 3B görünüm (ev kuralı 16): tahta ve taş seti renderer3d/looks.json'dan, ayrışmayan eşleşmeler yasak
   if (script.renderer != null && !['2d', '3d'].includes(script.renderer)) out.errors.push(`"renderer" "2d" ya da "3d" olmalı`);
   const looks = looks3d();
+  if (script.host != null && typeof script.host !== 'boolean') out.errors.push('"host" true ya da false olmalı (sunucu maskot)');
   if (script.board != null && !looks.boards.includes(script.board)) out.errors.push(`Bilinmeyen 3B tahta "${script.board}" (${looks.boards.join(', ')})`);
   if (script.pieces != null && !looks.pieces.includes(script.pieces)) out.errors.push(`Bilinmeyen 3B taş seti "${script.pieces}" (${looks.pieces.join(', ')})`);
   const pair = [script.pieces || looks.def.pieces, script.board || looks.def.board];
@@ -264,9 +265,10 @@ function staticChecks(script, scenes, out) {
       if (typeof scene.label === 'object' && scene.label.square && !SQ.test(scene.label.square)) err(i, `geçersiz kare "${scene.label.square}" (label)`);
     }
     // hamle simgeleri (src/icons.js): senaryo işareti ya da elle verilen simge tanınmalı
-    if (scene.glyph != null && !GLYPH_ICON[scene.glyph]) err(i, `bilinmeyen işaret "${scene.glyph}" (glyph: ${Object.keys(GLYPH_ICON).join(' ')})`);
-    if (scene.icon != null && scene.icon !== false && !ICONS.includes(scene.icon)) err(i, `bilinmeyen simge "${scene.icon}" (icon: ${ICONS.join(', ')} ya da false)`);
-    if ((scene.icon != null || scene.book) && !(scene.moves || scene.move)) err(i, 'icon/book yalnızca hamlesi olan sahnede kullanılır');
+    if (scene.glyph != null && !GLYPHS.includes(scene.glyph)) err(i, `bilinmeyen işaret "${scene.glyph}" (glyph: ${GLYPHS.join(' ')})`);
+    // simge hamleden çıkar (src/icons.js); senaryo yalnızca "icon": false ile gizleyebilir
+    if (scene.icon != null && scene.icon !== false) err(i, `"icon" yalnızca false olabilir: simge hamlenin kendisinden çıkar ("${scene.icon}" yazılamaz)`);
+    if (scene.icon === false && !(scene.moves || scene.move)) err(i, 'icon yalnızca hamlesi olan sahnede kullanılır');
     if (scene.dim != null && typeof scene.dim !== 'boolean') err(i, 'dim true ya da false olmalı');
     (scene.rings || []).forEach((r) => {
       const sq = typeof r === 'string' ? r : Array.isArray(r) ? r[0] : r && r.square;

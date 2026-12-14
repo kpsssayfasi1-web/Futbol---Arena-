@@ -174,7 +174,9 @@ function soundEvents(timeline, glyphs, moveDur) {
       if (m.promotion) name = 'promote';
       ev.push({ t: land - 0.02, name });
       if (m.mate) ev.push({ t: land, name: 'impact' });
-      if (m.glyph && glyphs[m.glyph]) ev.push({ t: land + 0.08, name: glyphs[m.glyph] });
+      // olumlu tık yalnızca parlak ve harika hamlede (simge hamleden çıkar); simgesiz eski videolarda senaryo işareti
+      const tick = m.iconClass !== undefined ? ICON_SFX[m.icon] : glyphs[m.glyph];
+      if (tick) ev.push({ t: land + 0.08, name: tick });
     });
     const fxT = s.moves.length ? s.moves[s.moves.length - 1].at + moveDur : s.t0 + (s.transition ? 1 : 0.3);
     // olumsuz olayda ses yok (kanal sahibi, 2026-12-14): kırmızı afiş sessiz, olumlu afişte alkış
@@ -184,6 +186,8 @@ function soundEvents(timeline, glyphs, moveDur) {
   });
   return ev;
 }
+
+const ICON_SFX = { brilliant: 'brilliant', great: 'good' };
 
 // taş sesleri sesin altında, alçak kalır (kanal sahibinin isteği)
 const BOARD_SOUNDS = new Set(['move', 'capture', 'check', 'promote']);
