@@ -96,10 +96,10 @@ Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
 
 **Ders ve normal video farkı:**
 
-* **Ders** formatlarında anlatım eğitici ve adım adım; kapanış "Yeni dersler için abone ol."
+* **Ders** formatlarında anlatım eğitici ve adım adım. Sesli kapanış cümlesi yok (Shorts kuralı 12).
 * **Normal** formatlarda anlatım bir hikâye gibi akar: merak uyandıran kanca, gerilim, sonuç. Kural öğretme,
   "bu derste" ya da "ders" sözü yoktur. Cümleler yine kısa ve nettir, dolgu yoktur, duygu minimaldir.
-  Kapanış "Daha fazlası için abone ol." Açıklamanın son satırı: "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
+  Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
   Açıklamada "Bu derste öğrenecekler" listesi yerine kısa bir "Videoda" listesi olur.
 * Doğrulama, mat görünümü, marka ve kapak kuralları iki türde de aynıdır.
 Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
@@ -715,10 +715,50 @@ oyunlar.
 
 > Chess Lab için uzun video yapalım. Format: Satranç Rekorları. Konu: sen seç.
 
+## Anlatım dili (2026-12-14'ten beri, her videoda)
+
+Kanal sahibi Lucena Short'unun ayrıntılı analizinden ve başka bir kanalın tuzak Short'undan sonra bu dili onayladı.
+Amaç: satranç bilmeyen biri de takip edebilsin, bilen biri hata bulamasın. Bu bölüm eski anlatım maddeleriyle
+çelişirse bu bölüm geçerlidir.
+
+1. **Şimdiki zaman:** "Kale d4'e geçiyor." Geniş zaman ("geçer", "alır", "sürer") kullanılmaz; ders kitabı gibi durur.
+2. **Kısa cümle:** bir cümle en fazla 14 kelime. Vurgu anından önce kısa bir cümle gelir: "Tuzak kapanıyor."
+3. **Sesli hamle listesi yok:** "Beyaz e4, siyah d5, beyaz f3'e at…" gibi okuma yapılmaz. Bir Short'ta sesli en fazla
+   3 kare adı söylenir; notasyon zaten ekranda.
+4. **Taşın rengi söylenir:** bir taş ilk anıldığında rengiyle anılır ("beyaz kale", "siyah kale"). İki taş karışabilecekse
+   (iki kale, iki at) her seferinde renk söylenir.
+5. **Hamlenin amacı söylenir,** yalnızca ne yaptığı değil: "şahı uzaklaştırmak için", "köprünün ilk taşı".
+6. **Tek ana benzetme:** her videoda bir benzetme seçilir (köprü, yem, kapan…) ve sonuna kadar o kullanılır.
+7. **Abartı kelimesi yok:** efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz. Duygu kelimeyle değil, olayın
+   kendisiyle ve duraklamayla verilir (minimal duygu kuralına uygun).
+
+**İtirazı kapatan soru (izinli):** anlatıcı izleyicinin aklına gelecek itirazı kendisi sorup hemen cevaplayabilir:
+"Peki siyah atı almazsa? Bu kez beyaz at h8'deki kaleyi alıyor." Videoda en fazla bir tane olur; cevap hemen aynı
+ya da bir sonraki cümlede gelir. İzleyiciye düşünme süresi, "sen ne oynardın?" ya da "yorumlara yaz" gibi sorular
+bu izne girmez (bulmaca ve "Sen olsan?" formatları ile uzun video kapanış sorusu hariç, bkz. CLAUDE.md).
+
+## Shorts kuralları (2026-12-14'ten beri)
+
+8. **İlk cümle sonucu ya da çelişkiyi söyler** ve ilk karede gösterilir: en fazla 12 kelime, ses 0. saniyede başlar.
+   İlk kare boş olmaz (boş balon, boş tahta yok); kapak kadar dolu olur. Mümkünse önce sonucun karesi gösterilir,
+   sonra başa sarılır.
+9. **Videonun yaklaşık %60'ında bir kıvrım:** "Ama…", "Asıl mesele şu:" gibi bir dönüş. İzleyiciyi ikinci yarıda tutan budur.
+10. **Her cümle ekranda bir değişiklik:** bir hamle, ok, ışık, görsel ya da yazı. Ekranda 3–4 saniyeden uzun süre
+    hiçbir şey değişmez. Tarih anlatılırken tahta beklemez; kitap sayfası, zaman çizgisi ya da harita gösterilir
+    (yalnızca konunun tarihî bir yanı varsa).
+11. **Vurgudan önce sessizlik:** asıl andan (feda, köprü, terfi, mat) önce yaklaşık 0,5 sn sessizlik olur. Sahnenin
+    `"pause"` alanı süreyi sahnenin **sonuna** ekler, bu yüzden vurgu sahnesinden **önceki** sahneye `"pause": 0.5` yazılır.
+12. **Doruk anında biter:** mat, terfi ya da sonuç anı videonun sonudur. Özet cümlesi ve sesli "abone ol" yok; kanal adı
+    ya da abone çağrısı en fazla 1,5 sn'lik bir yazıyla geçer. Son cümle, video başa döndüğünde ilk cümleye bağlanacak
+    şekilde yazılır (döngü).
+
+Örnek (Lucena, yeni dille): "Kale oyunsonlarının en ünlü pozisyonu, onu kitabına hiç koymamış bir adamın adını
+taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezir oluyor." (bitiş)
+
 ## Ev kuralları (her formatta)
 
 1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
-2. **Anlatım:** ders formatlarında eğitici ve adım adım; normal formatlarda hikâye gibi (yukarıdaki fark). İkisinde de sakin, dolgu cümle yok.
+2. **Anlatım:** ders formatlarında eğitici ve adım adım; normal formatlarda hikâye gibi (yukarıdaki fark). İkisinde de sakin, dolgu cümle yok. Dil ve kurgu için yukarıdaki "Anlatım dili" ve "Shorts kuralları" bölümleri geçerlidir.
 3. **Seslendirme (ElevenLabs):**
    * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
    * model: `eleven_v4`, her sahne için tek üretim

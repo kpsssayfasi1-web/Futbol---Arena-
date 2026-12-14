@@ -48,7 +48,13 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
-- Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok, kapanış "Daha fazlası için abone ol."); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
+- Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
+- **Anlatım dili ve Shorts kuralları (2026-12-14'ten beri, FORMATLAR.md'de 12 madde):** şimdiki zaman, en fazla 14
+  kelimelik cümle, sesli hamle listesi yok (Short'ta en fazla 3 kare adı), taşın rengi söylenir, hamlenin amacı söylenir,
+  tek ana benzetme, abartı kelimesi yok (efsane, şok, inanılmaz…). İlk cümle sonucu/çelişkiyi söyler ve ilk kare dolu olur;
+  %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
+  video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İtirazı kapatan, hemen cevaplanan
+  tek bir soru izinlidir.
 - 13 Aralık'tan beri uzun videolar "Sıradaki deney ne olsun?" sorusuyla biter; bulmaca ve "Sen olsan?" Short'ları
   izleyiciye soru sorar. Bunların dışında dolgu soru yok.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
