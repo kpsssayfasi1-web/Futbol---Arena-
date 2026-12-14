@@ -10,6 +10,7 @@ const { mix, writeWav, mouthEnvelope } = require('./audio');
 const { writeVoiceoverSheet } = require('./voiceover');
 const { writePublishSheet } = require('./publish');
 const { verifyScript, writeReport } = require('./verify');
+const { staticGaps } = require('./narration');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
@@ -169,6 +170,18 @@ async function main() {
   if (args.handle) channel.handle = args.handle;
 
   const timeline = await build(path.resolve(scriptPath), { fps, channel, depth: parseInt(args.depth || '20', 10) });
+  // Shorts kuralı 10: ekranda 4 sn'den uzun süre hiçbir şey değişmez (yeni videolar; atlamak: --no-verify)
+  if (timeline.meta.modern) {
+    const gaps = staticGaps(timeline);
+    if (gaps.length) {
+      const list = gaps.map((g) => `${g.from.toFixed(1)}–${g.to.toFixed(1)} sn`).join(', ');
+      if (args['no-verify']) console.warn(`UYARI: ekranda değişiklik olmayan aralıklar: ${list}`);
+      else {
+        console.error(`HATA: ekranda 4 sn'den uzun durgunluk: ${list}. Bu aralıklara hamle, ok, işaret, ışık ya da görsel ekle (Shorts kuralı 10).`);
+        process.exit(2);
+      }
+    }
+  }
   const outDir = path.join(ROOT, 'build', timeline.id);
   fs.mkdirSync(outDir, { recursive: true });
 

@@ -136,7 +136,7 @@
       const c = CS.squareCenter(sq, orient);
       let a = alpha;
       let dy = 0;
-      if (t < introEnd + 0.3) {
+      if (!TL.meta.modern && t < introEnd + 0.3) {
         const d = 0.05 + (idx % 32) * 0.018;
         const p = CS.ease.outBack(CS.prog(t, d, 0.35), 1.6);
         a *= CS.clamp(p);
@@ -488,12 +488,16 @@
       ctx.restore();
     }
 
-    const mp = CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
+    // yeni videolarda ilk kare dolu: maskot, başlık ve taşlar 0. saniyede yerinde
+    const mp = TL.meta.modern ? 1 : CS.ease.outBack(CS.prog(t, 0.15, 0.45), 1.8);
     ctx.save();
     ctx.globalAlpha = CS.clamp(mp);
     CS.drawMascot(ctx, mascotState(i, t), (TL.meta.channel && TL.meta.channel.name) || 'CHESSLAB', theme.accent);
     ctx.restore();
-    if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
+    const outro = TL.meta.outro;
+    if (outro && t >= outro.t) CS.drawOutro(ctx, t - outro.t, theme, (TL.meta.channel && TL.meta.channel.name) || 'CHESSLAB');
+    else if (TL.meta.modern && step.words && step.words.length) CS.drawSubtitle(ctx, step, t, theme);
+    else if (t >= step.t0) CS.drawBubble(ctx, step, t, theme);
     CS.drawEmote(ctx, step.mood, t - step.t0, t);
     if (L.chapters && TL.chapters && TL.chapters.length) CS.drawChapterList(ctx, TL.chapters, step.chapter, t, theme);
     ctx.restore();
@@ -502,7 +506,7 @@
     if (step.fx.includes('flash')) CS.drawFlash(ctx, fxAge);
     CS.drawWatermark(ctx);
     // short white fade-in at the very start
-    if (t < 0.25) {
+    if (!TL.meta.modern && t < 0.25) {
       ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.25})`;
       ctx.fillRect(0, 0, L.W, L.H);
     }

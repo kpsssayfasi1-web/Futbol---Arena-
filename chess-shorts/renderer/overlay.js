@@ -5,7 +5,8 @@
 
   // ---------- header ----------
   CS.drawHeader = function (ctx, meta, theme, t) {
-    const p = CS.ease.outBack(CS.prog(t, 0.05, 0.5), 1.4);
+    // yeni videolarda başlık 0. saniyede yerinde (ilk kare dolu)
+    const p = meta.modern ? 1 : CS.ease.outBack(CS.prog(t, 0.05, 0.5), 1.4);
     ctx.save();
     ctx.globalAlpha = CS.clamp(p);
     ctx.translate(0, (1 - p) * -60);
@@ -165,6 +166,117 @@
         wx += wd.w + lay.space;
       });
     });
+    ctx.restore();
+  };
+
+  // ---------- altyazı balonu (yeni videolar, 2026-12-14) ----------
+  // Balon, söylenen cümleyi 2 satırlık parçalar hâlinde gösterir. Söylenmiş kelimeler koyu, söylenen kelime
+  // tema renginde bir zeminle vurgulu, sıradaki kelimeler soluk. İlk karede ilk parça hazırdır (boş balon yok).
+  function bubbleShape(ctx, scale) {
+    const { x, y, w, h } = L.bubble;
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+    ctx.translate(-cx, -cy);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 30;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = '#fbf6ec';
+    CS.roundRect(ctx, x, y, w, h, 36);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x + 2, cy - 22);
+    ctx.lineTo(x - 26, cy + 4);
+    ctx.lineTo(x + 2, cy + 22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+  }
+
+  CS.drawSubtitle = function (ctx, step, t, theme) {
+    const { x, y, w, h } = L.bubble;
+    const words = step.words;
+    // gösterilen parça: başlamış son parça; konuşma başlamadıysa ilk parça
+    let ci = 0;
+    step.chunks.forEach((c, k) => { if (words[c[0]].start <= t) ci = k; });
+    const chunk = step.chunks[ci];
+    const chunkStart = ci === 0 ? step.t0 : words[chunk[0]].start;
+    const age = t - chunkStart;
+    const first = step.index === 0 && ci === 0;
+    const pop = first ? 1 : CS.ease.outBack(CS.prog(age, 0, 0.22), 1.8);
+    ctx.save();
+    bubbleShape(ctx, 0.96 + 0.04 * pop);
+
+    const toks = chunk.map((k) => [{ text: words[k].text, hl: false }]);
+    const padX = 34;
+    let size = 58;
+    let lay = layoutWords(ctx, toks, w - padX * 2, size);
+    while ((lay.lines.length * size * 1.22 > h - 30 || lay.lines.length > 3) && size > 30) {
+      size -= 2;
+      lay = layoutWords(ctx, toks, w - padX * 2, size);
+    }
+    const lh = size * 1.22;
+    const total = lay.lines.length * lh;
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    let idx = 0;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.font = `800 ${size}px Poppins`;
+    lay.lines.forEach((line, li) => {
+      const lw = line.reduce((sum, wd) => sum + wd.w, 0) + lay.space * (line.length - 1);
+      let wx = cx - lw / 2;
+      const wy = cy - total / 2 + lh * li + lh / 2 + 3;
+      line.forEach((wd) => {
+        const word = words[chunk[idx]];
+        idx++;
+        const spoken = t >= word.start;
+        const active = spoken && t < word.end + 0.06;
+        // ilk parçadaki kelimeler ilk karede de okunur; sıradakiler soluk
+        // videonun ilk karesinde (konuşma başlamadan) ilk parça tam okunur: kapak gibi dolu ilk kare
+        const opening = first && t < words[0].start;
+        const alpha = spoken || opening ? 1 : 0.32;
+        if (active) {
+          const k = CS.ease.outCubic(CS.prog(t, word.start, 0.12));
+          ctx.save();
+          ctx.globalAlpha = k;
+          ctx.fillStyle = theme.accent;
+          CS.roundRect(ctx, wx - 8, wy - size * 0.6, wd.w + 16, size * 1.16, 14);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = '#121212';
+        ctx.fillText(wd.segs[0].text, wx, wy);
+        ctx.restore();
+        wx += wd.w + lay.space;
+      });
+    });
+    ctx.restore();
+  };
+
+  // ---------- kapanış yazısı (Shorts kuralı 12: en fazla 1,5 sn, sessiz) ----------
+  CS.drawOutro = function (ctx, age, theme, name) {
+    const { x, y, w, h } = L.bubble;
+    const pop = CS.ease.outBack(CS.prog(age, 0, 0.25), 1.8);
+    ctx.save();
+    bubbleShape(ctx, 0.92 + 0.08 * pop);
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.globalAlpha = CS.clamp(pop);
+    ctx.font = '900 64px Poppins';
+    const nw = ctx.measureText(name).width;
+    ctx.fillStyle = theme.accent;
+    CS.roundRect(ctx, cx - nw / 2 - 18, cy - 62, nw + 36, 80, 18);
+    ctx.fill();
+    ctx.fillStyle = '#121212';
+    ctx.fillText(name, cx, cy - 20);
+    ctx.font = '800 40px Poppins';
+    ctx.fillText('ABONE OL', cx, cy + 58);
     ctx.restore();
   };
 

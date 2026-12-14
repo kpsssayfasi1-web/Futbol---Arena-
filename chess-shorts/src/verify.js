@@ -19,6 +19,8 @@
 //       (default 50 centipawns, 90 in "fast" scenes); "?" and "??" moves must lose at least
 //       a pawn; "!" and "!!" moves must be the best move.
 //   house style (warnings): questions to the viewer, "Chess Lab" written apart.
+//   narration rules (src/narration.js, since 2026-12-14): sentence length, hype words, spoken squares,
+//     spoken subscribe call, one answered objection question. Errors for new videos, warnings for old ones.
 //   no repeats (src/repeats.js): the starting position, the on-screen title and the YouTube titles
 //     must not appear in any other script in scripts/.
 //
@@ -35,6 +37,7 @@ const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
+const { narrationChecks, VIEWER } = require('./narration');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
@@ -183,6 +186,7 @@ function arrowMeaningError(a, b, col, positions, moves) {
 
 // Static checks: no engine needed.
 function staticChecks(script, scenes, out) {
+  const style = narrationChecks(script, out);
   const err = (i, msg) => out.errors.push(`Sahne ${i + 1}: ${msg}`);
   const warn = (i, msg) => out.warnings.push(`Sahne ${i + 1}: ${msg}`);
   const themes = themeNames();
@@ -262,7 +266,10 @@ function staticChecks(script, scenes, out) {
       if (!ok) err(i, `"${m[0]}" denmiş ama ${m[1]} karesinde o taş yok`);
     }
 
-    if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions)) warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
+    // eski videolarda her soru uyarı; yeni kurallarda itirazı kapatan tek soru izinli (narration.js), izleyiciye soru uyarı
+    if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions) && (style < 2 || VIEWER.test(scene.say || ''))) {
+      warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
+    }
   });
   // since 2026-12-06: no lesson numbers ("Ders 2", "birinci ders") anywhere; the subtitle is the format's name
   const numbered = /\bders\s*\d+|\b(birinci|ikinci|üçüncü|dördüncü|beşinci|altıncı|yedinci|sekizinci|dokuzuncu|onuncu)\s+ders\b/i;

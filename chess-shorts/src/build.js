@@ -7,6 +7,7 @@ const { execFileSync } = require('child_process');
 const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
+const { styleOf, wordTimings, chunkWords } = require('./narration');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'evals.json');
@@ -20,7 +21,8 @@ const TIMING = {
   fastGap: 0.5, // fast-forward scenes ("fast": true) that play a long finish
   moveDuration: 0.34,
   ctaMin: 4.2,
-  introPad: 0.6, // board intro animation before the first line
+  introPad: 0.6, // board intro animation before the first line (old videos)
+  outro: 1.5, // Shorts kuralı 12: kapanış yazısı en fazla 1,5 sn (yeni videolar)
 };
 
 function audioDuration(file) {
@@ -125,7 +127,12 @@ async function build(scriptPath, opts = {}) {
   const chess = new Chess(script.fen);
   const marks = {};
   const steps = [];
-  let t = TIMING.introPad;
+  const layout = script.layout === 'landscape' ? 'landscape' : 'portrait';
+  // yeni kurallar (2026-12-14): ilk kare dolu, ses 0. saniyede, kelime kelime altyazı, kısa kapanış yazısı.
+  // Eski videolar yeniden üretilirse eski görünümüyle çıkar. Şimdilik yalnızca dikey Shorts.
+  const style = styleOf({ ...script, id });
+  const modern = style >= 2 && layout === 'portrait';
+  let t = modern ? 0 : TIMING.introPad;
   let line = []; // move list currently on the board
   const chapters = []; // long videos: a scene with "chapter" + "fen" starts a new position
   let chapter = null;
@@ -211,6 +218,12 @@ async function build(scriptPath, opts = {}) {
       lanesAt: scene.lanesAt || null,
       spotlight: scene.spotlight || [],
     };
+    if (modern) {
+      const words = wordTimings(scene.say || '', voFile, speech)
+        .map((w) => ({ ...w, start: step.speechStart + w.start, end: step.speechStart + w.end }));
+      step.words = words;
+      step.chunks = chunkWords(words, 20, 2);
+    }
     steps.push(step);
     if (scene.mark) marks[scene.mark] = { fen: chess.fen(), line: line.slice() };
     t += dur;
@@ -224,7 +237,7 @@ async function build(scriptPath, opts = {}) {
     s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
   });
 
-  const layout = script.layout === 'landscape' ? 'landscape' : 'portrait';
+  const contentEnd = t;
   return {
     id,
     chapters,
@@ -242,8 +255,13 @@ async function build(scriptPath, opts = {}) {
       width: layout === 'landscape' ? 1920 : 1080,
       height: layout === 'landscape' ? 1080 : 1920,
       startFen: script.fen,
+      style,
+      modern,
+      // kapanış yazısı: son sahnenin üstünde, doruk anının hemen ardından
+      outro: modern ? { t: contentEnd, dur: TIMING.outro } : null,
     },
-    duration: t + 0.3,
+    contentEnd,
+    duration: contentEnd + (modern ? TIMING.outro : 0.3),
     steps,
   };
 }

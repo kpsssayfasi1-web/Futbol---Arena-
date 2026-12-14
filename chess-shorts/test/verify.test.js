@@ -95,12 +95,12 @@ test('lesson numbers are errors anywhere; the subtitle must be the format name',
 });
 
 test('normal (non-lesson) formats are valid subtitles and warn when they speak of a lesson', async () => {
-  const res = await check(base([{ say: 'Bu derste ters köşeyi göreceğiz.' }, { say: 'Yeni dersler için abone ol.' }], {
+  const res = await check(base([{ say: 'Bu derste ters köşeyi göreceğiz.' }, { say: 'Yeni dersler geliyor.' }], {
     title: 'SON ANDA PAT', subtitle: 'Ters Köşe', cover: { chip: 'Ters Köşe', lines: ['SON ANDA PAT'] },
   }));
   assert.deepStrictEqual(res.errors, []);
   assert.strictEqual(res.warnings.filter((w) => /normal video formatı/.test(w)).length, 2);
-  const ok = await check(base([{ say: 'Beyaz kazanmak üzere. Ama bir hamle her şeyi değiştiriyor.' }, { say: 'Daha fazlası için abone ol.' }], {
+  const ok = await check(base([{ say: 'Beyaz kazanmak üzere. Ama bir hamle her şeyi değiştiriyor.' }, { say: 'Siyah son anda kurtuluyor.' }], {
     title: 'SON ANDA PAT', subtitle: 'Ters Köşe', cover: { chip: 'Ters Köşe', lines: ['SON ANDA PAT'] },
   }));
   assert.deepStrictEqual(ok.warnings.filter((w) => /normal video formatı/.test(w)), []);
@@ -170,4 +170,42 @@ test('light beams and lanes keep the arrow colours; a lane is a straight line', 
   assert.match(timing.errors.join('\n'), /lanesAt/);
   const spot = await check(base([{ say: 'x', spotlight: ['z9'] }]));
   assert.match(spot.errors.join('\n'), /spotlight/);
+});
+
+// Anlatım dili ve Shorts kuralları (2026-12-14): yeni videolarda hata, eski videolarda uyarı
+test('narration rules: long sentences, hype words, spoken subscribe call and too many squares are errors', async () => {
+  const res = await check(base([
+    { say: 'Bu efsane hamle bütün oyunu tek başına değiştiriyor ve siyahın elinde hiçbir savunma ya da kaçış yolu kalmıyor artık.' },
+    { say: "Kale d1'den d8'e, şah g8'de, piyon h7'de duruyor." },
+    { say: 'Daha fazlası için abone ol.' },
+  ]));
+  const e = res.errors.join('\n');
+  assert.match(e, /kelime, en fazla 14/);
+  assert.match(e, /abartı kelimesi "efsane"/);
+  assert.match(e, /abone ol/);
+  assert.match(e, /4 kare adı/);
+});
+
+test('narration rules: one answered objection question passes, an unanswered or second one fails', async () => {
+  const ok = await check(base([{ say: 'Peki siyah kaleyi almazsa? O zaman beyaz kale sekizinci yataya iniyor.' }]));
+  assert.deepStrictEqual(ok.errors, []);
+  assert.deepStrictEqual(ok.warnings.filter((w) => /soru/.test(w)), []);
+  const open = await check(base([{ say: 'Peki siyah ne yapacak?' }]));
+  assert.match(open.errors.join('\n'), /hemen cevaplanmalı/);
+  const two = await check(base([{ say: 'Peki kaleyi alırsa? Mat geliyor. Peki almazsa? Yine mat geliyor.' }]));
+  assert.match(two.errors.join('\n'), /2 soru var/);
+});
+
+test('narration rules: old videos (before 2026-12-14 in GECMIS.md) only get warnings', async () => {
+  const res = await check(base([{ say: 'Bu efsane hamle. Daha fazlası için abone ol.' }], { legacy: true }));
+  assert.deepStrictEqual(res.errors, []);
+  assert.ok(res.warnings.some((w) => /abartı/.test(w)));
+});
+
+test('narration rules: a sentence ending in the aorist is warned, a conditional one is not', () => {
+  const { isAorist } = require('../src/narration');
+  assert.strictEqual(isAorist('Kale d4\'e geçer.'), true);
+  assert.strictEqual(isAorist('Kale d4\'e geçiyor.'), false);
+  assert.strictEqual(isAorist('Şah çekilirse siyah kale durmadan şah çeker.'), false);
+  assert.strictEqual(isAorist('Piyon vezir oluyor.'), false);
 });

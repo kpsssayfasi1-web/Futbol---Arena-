@@ -130,3 +130,43 @@ test('upload sheet names the related long video for Shorts', () => {
   fs.unlinkSync(file);
   assert.match(out, /## İlgili video[\s\S]*7 temel mat deseni/);
 });
+
+// Yeni kurallar (2026-12-14): ilk kare dolu, ses 0. saniyede, kelime kelime altyazı, 1,5 sn kapanış yazısı
+test('new videos: speech starts at 0, words carry timings, a 1.5 s outro closes the video', async () => {
+  const fs = require('fs');
+  const tmp = path.join(__dirname, 'modern.json');
+  fs.writeFileSync(tmp, JSON.stringify({
+    id: 'modern-test', title: 'T', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',
+    scenes: [{ say: 'Beyaz kale arka yatayı izliyor. Siyah şahın kaçacak yeri yok.', highlights: [['d1', 'green']] },
+      { move: 'Rd8#', say: 'Kale sekizinci yataya iniyor.' }],
+  }));
+  try {
+    const tl = await build(tmp, { depth: 8 });
+    assert.strictEqual(tl.meta.modern, true);
+    assert.strictEqual(tl.steps[0].t0, 0);
+    const w = tl.steps[0].words;
+    assert.strictEqual(w.length, 10);
+    assert.ok(w.every((x, k) => x.end > x.start && (k === 0 || x.start >= w[k - 1].start)));
+    assert.ok(tl.steps[0].chunks.length >= 2);
+    assert.strictEqual(tl.meta.outro.dur, 1.5);
+    assert.ok(Math.abs(tl.duration - tl.contentEnd - 1.5) < 1e-9);
+    // eski bir video eski görünümüyle kalır
+    const old = await build(path.join(__dirname, '..', 'scripts', 'saavedra.json'), { depth: 12 });
+    assert.strictEqual(old.meta.modern, false);
+    assert.ok(!old.steps[0].words);
+  } finally {
+    fs.unlinkSync(tmp);
+  }
+});
+
+test('Shorts rule 10: a stretch of more than 4 s with nothing new on screen is found', () => {
+  const { staticGaps } = require('../src/narration');
+  const step = (t0, t1, extra = {}) => ({ t0, t1, moves: [], arrows: [], beams: [], lanes: [], highlights: [], spotlight: [], threat: [], fx: [], banner: null, ...extra });
+  const tl = { contentEnd: 12, steps: [step(0, 6, { highlights: [['d1', 'green']] }), step(6, 12, { moves: [{ at: 6.4 }] })] };
+  assert.deepStrictEqual(staticGaps(tl).map((g) => [g.from, g.to]), [[0, 6.4], [6.4, 12]]);
+  tl.steps[0].arrows = [['a1', 'a8', 'red']];
+  tl.steps[0].arrowsAt = [3];
+  tl.steps[1].arrows = [['a1', 'a8', 'red']];
+  tl.steps[1].arrowsAt = [3];
+  assert.deepStrictEqual(staticGaps(tl), []);
+});

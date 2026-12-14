@@ -755,6 +755,25 @@ bu izne girmez (bulmaca ve "Sen olsan?" formatları ile uzun video kapanış sor
 Örnek (Lucena, yeni dille): "Kale oyunsonlarının en ünlü pozisyonu, onu kitabına hiç koymamış bir adamın adını
 taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezir oluyor." (bitiş)
 
+**Program bu kuralları kendisi uygular (2026-12-14'ten beri, `src/narration.js`):**
+
+* **Doğrulama (`verify.js`):** 14 kelimeyi aşan cümle, 12 kelimeyi aşan ilk cümle, abartı kelimesi, sesli "abone ol",
+  `"cta"` sahnesi, Short'ta 3'ten fazla sesli kare adı, birden fazla soru, cevapsız soru ya da izleyiciye yönelen soru
+  **hata** sayılır ve video üretilmez. Geniş zamanla biten cümle **uyarıdır**; koşul cümleleri ("çekilirse … çeker")
+  sayılmaz. Bilerek geniş zaman kullanılan sahneye `"lintOk": ["tense"]` yazılır.
+* **Durgunluk (`render.js`):** zaman çizelgesi kurulunca ekranda 4 sn'den uzun süre hamle, ok, işaretli kare, ışık,
+  tehdit, afiş ya da geçiş olmayan aralıklar aranır; varsa video üretilmez ve aralıklar saniyesiyle yazılır.
+  Altyazının değişmesi bu sayıma girmez.
+* **Görünüm:** ilk karede başlık, maskot, taşlar ve ilk altyazı yerindedir (açılış animasyonu ve karartma yok);
+  ses 0,08. saniyede başlar. Balon artık kısa anahtar kelime değil, **söylenen cümleyi kelime kelime** gösterir:
+  2 satırlık parçalar, söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları sesteki
+  duraklamalara (cümle sonu, virgül) ve hece sayısına göre hesaplanır, ayrıca bir şey yazılmaz.
+  Video doruk anında biter; ardından balonda 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı çıkar.
+* **Eski videolar:** `GECMIS.md`'de 14 Aralık'tan önce yer alan videolar yeniden üretilirse eski görünümüyle çıkar
+  ve yeni anlatım kuralları onlara yalnızca uyarı olarak yazılır. Bir senaryoyu elle seçmek için `"legacy": true/false`.
+* Uzun videolarda (yatay) anlatım dili kuralları (1–7) aynen denetlenir; altyazı, dolu ilk kare ve kapanış yazısı
+  şimdilik yalnızca Shorts'ta.
+
 ## Ev kuralları (her formatta)
 
 1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.

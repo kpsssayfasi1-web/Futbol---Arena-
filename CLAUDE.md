@@ -55,6 +55,11 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
   video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İtirazı kapatan, hemen cevaplanan
   tek bir soru izinlidir.
+  Program bunları uygular (`src/narration.js`): `verify.js` kural dışı anlatımı hata sayar (geniş zaman uyarıdır,
+  bilerek kullanılırsa sahneye `"lintOk": ["tense"]`), `render.js` 4 sn'den uzun durgunluk varsa video üretmez.
+  Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime gösterir, video doruk anında biter ve 1,5 sn
+  sessiz "CHESSLAB · ABONE OL" yazısıyla kapanır; `"cta"` sahnesi yazılmaz. 14 Aralık'tan önceki videolar eski
+  görünümüyle kalır.
 - 13 Aralık'tan beri uzun videolar "Sıradaki deney ne olsun?" sorusuyla biter; bulmaca ve "Sen olsan?" Short'ları
   izleyiciye soru sorar. Bunların dışında dolgu soru yok.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
