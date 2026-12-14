@@ -954,10 +954,16 @@
       ctx.textAlign = 'center';
       ctx.fillText(done ? '✓' : String(i + 1), cx, cy + 1);
       ctx.textAlign = 'left';
-      ctx.font = `${active ? 800 : 700} 28px Poppins`;
       ctx.fillStyle = active ? '#ffffff' : done ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.78)';
       let label = CS.upperTr(name);
       const maxW = colW - 96;
+      // uzun bölüm adı önce biraz küçülür (en az 23 px), sığmazsa kısaltılır
+      let size = 28;
+      ctx.font = `${active ? 800 : 700} ${size}px Poppins`;
+      while (ctx.measureText(label).width > maxW && size > 23) {
+        size -= 1;
+        ctx.font = `${active ? 800 : 700} ${size}px Poppins`;
+      }
       while (ctx.measureText(label).width > maxW && label.length > 4) label = label.slice(0, -2) + '…';
       ctx.fillText(label, cx + r + 16, cy + 2);
     });

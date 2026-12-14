@@ -73,7 +73,9 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
   API "402 / Free users cannot use library voices" verirse (ücretsiz plan) aynı ses ve modelle ElevenLabs bağlayıcısının
   `creative_generate_speech` aracı kullanılır (sahne başına bir üretim, metin `node src/tts.js scripts/<id>.json` çıktısından),
-  sesler `vo/<id>/NN.mp3` olarak indirilir. Ücretsiz planın kredisi düzenli yayına yetmez ve ticari kullanım hakkı yoktur;
+  sesler `vo/<id>/NN.mp3` olarak indirilir.
+  Kanal sahibi sesi ElevenLabs'te kendisi üretip tek ya da birkaç parça hâlinde gönderirse:
+  `node src/splitvo.js scripts/<id>.json parca1.mp3 [parca2.mp3 ...]` sesi Whisper ile sahnelere böler (`vo/<id>/NN.mp3`). Ücretsiz planın kredisi düzenli yayına yetmez ve ticari kullanım hakkı yoktur;
   bunu kanal sahibine hatırlat.
 - Ekrandaki metinle okunuşu farklı olması gereken satırlarda (yıllar, kısaltmalar) sahneye `"tts"` alanı yazılır.
   Bir cümle çıkarılacaksa ses yeniden üretilmez, mevcut ses kırpılır.
