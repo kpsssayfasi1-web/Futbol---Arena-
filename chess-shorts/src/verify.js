@@ -192,6 +192,8 @@ function staticChecks(script, scenes, out) {
   const themes = themeNames();
   const sets = pieceSets();
   if (script.theme && !themes.includes(script.theme)) out.errors.push(`Bilinmeyen tahta teması "${script.theme}" (${themes.join(', ')})`);
+  if (script.keywords != null && (!Array.isArray(script.keywords) || script.keywords.length > 3 || script.keywords.some((k) => typeof k !== 'string' || !k.trim())))
+    out.errors.push('"keywords" en fazla 3 kelimelik bir liste olmalı');
   if (script.pieceSet && !sets.includes(script.pieceSet)) out.errors.push(`Bilinmeyen taş seti "${script.pieceSet}" (${sets.join(', ')})`);
   scenes.forEach(({ scene, index: i, start, end, moves }) => {
     const text = `${scene.say || ''} ${(scene.caption || '').replace(/\*/g, '')}`;
@@ -222,6 +224,24 @@ function staticChecks(script, scenes, out) {
       if (at && (!Array.isArray(at) || at.length !== (scene[key] || []).length)) err(i, `"${key}At" her ${name} için bir zaman içermeli`);
     });
     (scene.spotlight || []).forEach((sq) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (spotlight)`); });
+    // kamera ve etiketler (ev kuralı 15): yaklaşma, kareye dalış, bölüm etiketi
+    if (scene.focus) {
+      const sqs = scene.focus.squares || (scene.focus.square ? [scene.focus.square] : []);
+      if (!sqs.length) err(i, 'focus: en az bir kare gerekli ("squares")');
+      sqs.forEach((sq) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (focus)`); });
+      const z = scene.focus.zoom ?? 1.7;
+      if (typeof z !== 'number' || z < 1.2 || z > 2.4) err(i, 'focus.zoom 1,2 ile 2,4 arasında olmalı');
+    }
+    if (scene.dive) {
+      if (!SQ.test(scene.dive)) err(i, `geçersiz kare "${scene.dive}" (dive)`);
+      if (!scene.fen) err(i, 'dive yalnızca yeni pozisyonla ("fen") açılan sahnede kullanılır');
+      if (i === 0) err(i, 'ilk sahnede dive olmaz (dalınacak önceki sahne yok)');
+    }
+    if (scene.tag != null) {
+      if (typeof scene.tag !== 'string' || !scene.tag.trim()) err(i, 'tag boş olamaz');
+      else if (scene.tag.length > 22) err(i, `tag en fazla 22 harf: "${scene.tag}"`);
+      else if (/\b[a-h][1-8]\b/i.test(scene.tag)) err(i, `tag kare adı içeremez: "${scene.tag}"`);
+    }
     if (scene.movesAt) {
       const n = (scene.moves || (scene.move ? [scene.move] : [])).length;
       const ok = Array.isArray(scene.movesAt) && scene.movesAt.length === n && scene.movesAt.every((v, k) => typeof v === 'number' && v >= 0 && (k === 0 || v > scene.movesAt[k - 1]));

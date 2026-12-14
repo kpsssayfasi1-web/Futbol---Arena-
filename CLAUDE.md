@@ -92,6 +92,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   aynı anda çizilir (`arrowsAt`). `verify.js` denetler (FORMATLAR.md, ev kuralı 13).
 - Hamle animasyonları: asıl anlarda ışık hüzmesi (`beams`), parlayan hat (`lanes`) ve spot ışığı (`spotlight`), okların
   renk anlamıyla; bir videoda 3–5 an. Kamera eğilmez, tahta hep tepeden görünür (FORMATLAR.md, ev kuralı 14).
+- Yeni Shorts'ta kamera ve etiketler (FORMATLAR.md, ev kuralı 15): önemli anda yaklaşma (`focus`), yeni pozisyona
+  kareye dalarak geçiş (`dive`), tahtanın üstünde bölüm etiketi (`tag`) ve altyazıda yeşil anahtar kelime (`keywords`).
 
 ## Kurulum (her yeni oturumda bir kez)
 

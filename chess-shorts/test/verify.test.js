@@ -209,3 +209,24 @@ test('narration rules: a sentence ending in the aorist is warned, a conditional 
   assert.strictEqual(isAorist('Şah çekilirse siyah kale durmadan şah çeker.'), false);
   assert.strictEqual(isAorist('Piyon vezir oluyor.'), false);
 });
+
+test('camera and labels: focus, dive, tag and keywords are checked', async () => {
+  const good = await check(base([
+    { move: 'Rd7', say: 'Kale d7.', tag: 'Hazırlık', focus: { squares: ['d7', 'f7'], at: 0.4, zoom: 1.8 } },
+    { fen: FEN, dive: 'd1', move: 'Rd8#', say: 'Kale d8, bu mat.', tag: 'Mat' },
+  ], { keywords: ['mat'] }));
+  assert.deepStrictEqual(good.errors, []);
+  const bad = await check(base([
+    { move: 'Rd7', say: 'Kale d7.', dive: 'd1', tag: 'Kale d7 ile çok uzun bir bölüm adı', focus: { squares: ['z9'], zoom: 3 } },
+    { move: 'Kh8', say: 'Şah köşeye gidiyor.', dive: 'd7' },
+  ], { keywords: 'mat' }));
+  const msg = bad.errors.join('\n');
+  assert.match(msg, /geçersiz kare "z9" \(focus\)/);
+  assert.match(msg, /focus.zoom/);
+  assert.match(msg, /ilk sahnede dive olmaz/);
+  assert.match(msg, /Sahne 2: dive yalnızca yeni pozisyonla/);
+  assert.match(msg, /tag en fazla 22 harf/);
+  assert.match(msg, /"keywords"/);
+  const square = await check(base([{ move: 'Rd7', say: 'Kale d7.', tag: 'Kale d7' }]));
+  assert.match(square.errors.join('\n'), /tag kare adı içeremez/);
+});

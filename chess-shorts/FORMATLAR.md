@@ -891,6 +891,18 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * Zamanlama oklar gibi: `"beamsAt"`, `"lanesAt"` (sahne başından saniye, her öğe için bir değer).
    * Ölçülü kullanılır: bir videoda 3–5 an; her hamlede ışık olmaz. Kamera eğilmez, tahta hep tepeden görünür
      (kanal sahibi eğik 3B kamerayı denedi ve istemedi).
+15. **Kamera yaklaşması, kareye dalış, bölüm etiketi, anahtar kelime (2026-12-14'ten beri, yeni Shorts):** kanal sahibi
+   demodan dördünü de seçti. Tahta hep tepeden görünür; kamera yalnızca yaklaşır ve uzaklaşır.
+   * `"focus": { "squares": ["b8", "b7"], "at": 0.4, "hold": 2.4, "zoom": 1.8 }`: anlatıcı önemli kareden söz ederken
+     kamera 0,7 sn'de o karelere yaklaşır, `hold` kadar bekler, 0,6 sn'de geri çekilir. `zoom` 1,2–2,4 (varsayılan 1,7).
+     Videoda 2–4 kez; her sahnede değil.
+   * `"dive": "d1"`: yeni pozisyonla (`"fen"`) açılan sahnede kullanılır. Önceki sahnenin son 0,45 sn'sinde kamera bu
+     kareye dalar, yeni pozisyon aynı kareden açılır (bölüm kartı yerine). Dalınan kare yeni sahnenin asıl taşıdır.
+   * `"tag": "Köprü hazırlığı"`: tahtanın üst kenarında bölüm etiketi (en fazla 22 harf, kare adı yok). Bir sonraki
+     etikete kadar kalır. Shorts'ta 3–4 bölüm, her bölümün ilk sahnesinde.
+   * `"keywords": ["köprü"]` (senaryonun üstünde, en fazla 3): altyazıda bu kelimeyle başlayan kelimeler yeşil yanar.
+     Videonun ana fikrini taşıyan kelime; kare adı ya da taş adı değil.
+   * `verify.js` kareleri, yakınlaşma oranını, etiket uzunluğunu ve dive'ın yeni pozisyonlu sahnede olduğunu denetler.
 
 ## Komutlar
 
