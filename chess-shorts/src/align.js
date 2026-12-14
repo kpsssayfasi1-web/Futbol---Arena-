@@ -133,8 +133,12 @@ function speechCheck(spokenText, heardRaw) {
   const expected = String(spokenText || '').replace(/\[[^\]]*\]/g, ' ').split(/\s+/)
     .filter((w) => /\p{L}/u.test(w) && !/\d/.test(w) && norm(w).length > 1);
   if (!expected.length) return { ratio: 1, missing: [] };
-  const pairs = matchSequence(expected, mergeSuffixes(heardRaw));
-  const missing = expected.filter((_, k) => pairs[k] < 0);
+  const heard = mergeSuffixes(heardRaw);
+  const pairs = matchSequence(expected, heard);
+  // Whisper bazen iki kelimeyi bitişik yazar ("Şah mat" → "Şahmat"): komşusuyla birleşince duyulan kelime de sayılır
+  const heardNorms = heard.map((h) => norm(h.w));
+  const fused = (k, l) => l >= 0 && l < expected.length && heardNorms.some((h) => similarity(norm(expected[Math.min(k, l)]) + norm(expected[Math.max(k, l)]), h) >= 0.8);
+  const missing = expected.filter((_, k) => pairs[k] < 0 && !fused(k, k - 1) && !fused(k, k + 1));
   return { ratio: 1 - missing.length / expected.length, missing };
 }
 

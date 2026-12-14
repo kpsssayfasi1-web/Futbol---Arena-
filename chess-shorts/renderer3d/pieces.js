@@ -158,15 +158,75 @@ function knight() {
     e.translate(-0.15, 0.85, z * 0.84);
     parts.push(e.toNonIndexed());
   }
-  return mergeGeometries(parts.map((x) => { x.deleteAttribute('uv'); return x; }));
+  return mergeGeometries(parts);
 }
 
-export function buildPieceGeometries() {
-  const strip = (g) => {
-    const x = g.index ? g.toNonIndexed() : g;
-    if (x.getAttribute('uv')) x.deleteAttribute('uv');
-    return x;
-  };
+// --- "modern" set: yalın, geometrik silüetler (klasik setten açıkça ayrışır) ---------------------------------
+function mBase(r) {
+  return [[0, 0], [r, 0], [r, 0.05], [r - 0.02, 0.07], [r - 0.06, 0.08]];
+}
+function mPawn() {
+  const p = mBase(0.27);
+  p.push([0.15, 0.1], [0.1, 0.4], [0.16, 0.42], [0.16, 0.45], [0.085, 0.47]);
+  arc(p, 0, 0.59, 0.125, -45, 90, 12);
+  return lathe(p);
+}
+function mRook() {
+  const p = mBase(0.31);
+  p.push([0.21, 0.1], [0.2, 0.66], [0.17, 0.68], [0.17, 0.71], [0.23, 0.73], [0.23, 0.88], [0.15, 0.88], [0.15, 0.82], [0, 0.82]);
+  return lathe(p);
+}
+function mBishop() {
+  const p = mBase(0.29);
+  p.push([0.17, 0.1], [0.1, 0.62], [0.17, 0.64], [0.17, 0.67], [0.09, 0.69], [0.13, 0.78], [0.135, 0.9], [0.1, 1.0], [0.05, 1.05]);
+  arc(p, 0, 1.09, 0.045, -60, 90, 8);
+  const body = lathe(p).toNonIndexed();
+  // eğik kesik: başın önünde ince bir disk (piskopos şapkasının yarığı)
+  const cut = new THREE.CylinderGeometry(0.15, 0.15, 0.018, 40);
+  cut.rotateZ(0.75);
+  cut.translate(-0.02, 0.9, 0);
+  return mergeGeometries([body, cut.toNonIndexed()]);
+}
+function mQueen() {
+  const p = mBase(0.33);
+  p.push([0.19, 0.1], [0.11, 0.74], [0.19, 0.76], [0.19, 0.8], [0.1, 0.82], [0.12, 0.92], [0.22, 1.12], [0.22, 1.15], [0.16, 1.15], [0.12, 1.12]);
+  arc(p, 0, 1.12, 0.12, 0, 90, 8);
+  const body = lathe(p).toNonIndexed();
+  const top = new THREE.SphereGeometry(0.06, 24, 16);
+  top.translate(0, 1.3, 0);
+  return mergeGeometries([body, top.toNonIndexed()]);
+}
+function mKing() {
+  const p = mBase(0.34);
+  p.push([0.2, 0.1], [0.12, 0.84], [0.2, 0.86], [0.2, 0.9], [0.11, 0.92], [0.12, 1.02], [0.19, 1.2], [0.19, 1.24], [0, 1.24]);
+  const body = lathe(p).toNonIndexed();
+  const v = new THREE.BoxGeometry(0.07, 0.26, 0.07);
+  v.translate(0, 1.37, 0);
+  const h = new THREE.BoxGeometry(0.2, 0.07, 0.07);
+  h.translate(0, 1.4, 0);
+  return mergeGeometries([body, v.toNonIndexed(), h.toNonIndexed()]);
+}
+function mKnight() {
+  const b = mBase(0.31);
+  b.push([0.2, 0.1], [0, 0.1]);
+  // köşeli, stilize at başı: düz yüzeyler ve pahlı kenarlar
+  const pts = [[0.2, 0.08], [0.22, 0.5], [0.15, 0.82], [0.06, 1.02], [0.02, 1.12], [-0.04, 1.0], [-0.3, 0.82], [-0.34, 0.68], [-0.22, 0.64], [-0.08, 0.6], [-0.18, 0.3], [-0.2, 0.08]];
+  const s = new THREE.Shape();
+  s.moveTo(pts[0][0], pts[0][1]);
+  pts.slice(1).forEach(([x, y]) => s.lineTo(x, y));
+  s.closePath();
+  const head = new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.03, bevelSegments: 1, curveSegments: 4 });
+  head.translate(0, 0, -0.1);
+  return mergeGeometries([lathe(b).toNonIndexed(), head.toNonIndexed()]);
+}
+
+export const PIECE_SHAPES = ['klasik', 'modern'];
+
+export function buildPieceGeometries(shape = 'klasik') {
+  const strip = (g) => (g.index ? g.toNonIndexed() : g);
+  if (shape === 'modern') {
+    return { p: strip(mPawn()), r: strip(mRook()), n: mKnight(), b: strip(mBishop()), q: strip(mQueen()), k: strip(mKing()) };
+  }
   return {
     p: strip(pawn()),
     r: strip(rook()),

@@ -230,3 +230,32 @@ test('camera and labels: focus, dive, tag and keywords are checked', async () =>
   const square = await check(base([{ move: 'Rd7', say: 'Kale d7.', tag: 'Kale d7' }]));
   assert.match(square.errors.join('\n'), /tag kare adı içeremez/);
 });
+
+test('3D look: board, piece set, label, dim and rings are checked', async () => {
+  const good = await check(base([
+    { move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', label: 'Hazırlık', rings: ['d7'], ringsAt: [0.5] },
+    { move: 'Kh8', say: 'Rakip şahını köşeye kaçırıyor.', dim: true },
+  ], { renderer: '3d', board: 'adacayi', pieces: 'klasik' }));
+  assert.deepStrictEqual(good.errors, []);
+  const bad = await check(base([
+    { move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', label: 'Kale d7 çok uzun bir etiket adı', rings: ['z9'], dim: 'evet' },
+  ], { renderer: '4d', board: 'yok', pieces: 'yok' }));
+  const msg = bad.errors.join('\n');
+  assert.match(msg, /"renderer"/);
+  assert.match(msg, /Bilinmeyen 3B tahta "yok"/);
+  assert.match(msg, /Bilinmeyen 3B taş seti "yok"/);
+  assert.match(msg, /label en fazla 20 harf/);
+  assert.match(msg, /geçersiz kare "z9" \(rings\)/);
+  assert.match(msg, /dim true ya da false/);
+  const clash = await check(base([{ move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.' }], { board: 'ceviz', pieces: 'ahsap' }));
+  assert.match(clash.errors.join('\n'), /ayrışmıyor/);
+});
+
+test('narration: no comment bait, and "sen" language instead of colour subjects', async () => {
+  const bait = await check(base([{ move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor. Cevabını yorumlara yaz.' }]));
+  assert.match(bait.errors.join('\n'), /yorum çağrısı yok/);
+  const third = await check(base([{ move: 'Rd7', say: 'Beyaz kalesini yedinci sıraya çıkarıyor.' }]));
+  assert.match(third.warnings.join('\n'), /sen dili/);
+  const ok = await check(base([{ move: 'Rd7', say: 'Beyaz kalesini yedinci sıraya çıkarıyor.' }], { anlatim: 'ucuncu' }));
+  assert.doesNotMatch(ok.warnings.join('\n'), /sen dili/);
+});

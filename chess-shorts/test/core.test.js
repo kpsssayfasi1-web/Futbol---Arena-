@@ -183,4 +183,7 @@ test('Whisper alignment maps text words to heard words and fills numbers in betw
   assert.strictEqual(ok.ratio, 1);
   const bad = speechCheck('Kale dördüncü yataya geçiyor.', [{ w: 'Kale', s: 0, e: 1 }, { w: 'geçiyor', s: 1, e: 2 }]);
   assert.deepStrictEqual(bad.missing, ['dördüncü', 'yataya']);
+  // Whisper "Şah mat"ı bitişik yazabilir; iki kelime de duyulmuş sayılır
+  const fused = speechCheck('At sıçrıyor. Şah mat.', [{ w: 'At', s: 0, e: 0.3 }, { w: 'sıçrıyor.', s: 0.3, e: 1 }, { w: 'Şahmat.', s: 1.2, e: 1.6 }]);
+  assert.deepStrictEqual(fused.missing, []);
 });

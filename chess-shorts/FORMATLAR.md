@@ -92,7 +92,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 42 | **Satranç Rekorları** | Normal | En uzun oyun, en kısa mat ve diğer rekorlar | 8–12 dk | Uzun video | — |
 
 Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
-Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir.
+Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir. Videoda yorum çağrısı yok (2026-12-14).
 
 **Ders ve normal video farkı:**
 
@@ -144,10 +144,10 @@ Kısa ve etkileşimli bir format.
   2. DÜŞÜN sayacı
   3. çözüm hamleleri
   4. MAT
-  5. "Sen bulabildin mi? Yorumlara yaz"
+  5. Çözüm videoda hemen gösterilir; yorum çağrısı yok (2026-12-14)
 * Pozisyon `src/puzzlegen.js` ya da özgün kurguyla üretilir, Stockfish ile doğrulanır.
 * Numara sırayla artar: `bulmaca-03`, `bulmaca-04`…
-* Otomatik seçilmez (izleyiciye soru sorar, sayaç verir); yalnızca kullanıcı isterse yapılır.
+* Otomatik seçilmez; yalnızca kullanıcı isterse yapılır. Soru videoda sorulur ve hemen videoda cevaplanır.
 
 > Chess Lab için shorts videosu yapalım. Format: Bulmaca, numara 3, zorluk orta. chess-shorts/FORMATLAR.md'deki kurallara uy.
 
@@ -725,8 +725,11 @@ Amaç: satranç bilmeyen biri de takip edebilsin, bilen biri hata bulamasın. Bu
 2. **Kısa cümle:** bir cümle en fazla 14 kelime. Vurgu anından önce kısa bir cümle gelir: "Tuzak kapanıyor."
 3. **Sesli hamle listesi yok:** "Beyaz e4, siyah d5, beyaz f3'e at…" gibi okuma yapılmaz. Bir Short'ta sesli en fazla
    3 kare adı söylenir; notasyon zaten ekranda.
-4. **Taşın rengi söylenir:** bir taş ilk anıldığında rengiyle anılır ("beyaz kale", "siyah kale"). İki taş karışabilecekse
-   (iki kale, iki at) her seferinde renk söylenir.
+4. **Sen dili (2026-12-14'ten beri):** anlatıcı izleyiciye "sen" diye seslenir. İzleyicinin tarafı "sen" ("Atını
+   merkeze sür.", "Kalen tehlikede."), karşı taraf "rakip" ("Rakip piyonu alıyor.", "Rakibin kalesi"). Renk yerine taraf
+   söylenir; aynı türden iki taş karışabilecekse konumuyla ayrılır ("köşedeki kalen"). Tahta izleyicinin tarafından
+   gösterilir (`orientation`). Tarihi oyun ve hikâyelerde üçüncü kişi anlatım bilerek seçilirse senaryoya
+   `"anlatim": "ucuncu"` yazılır; o zaman taşın rengi söylenir. `verify.js` "Beyaz/Siyah ..." ile başlayan cümleyi uyarır.
 5. **Hamlenin amacı söylenir,** yalnızca ne yaptığı değil: "şahı uzaklaştırmak için", "köprünün ilk taşı".
 6. **Tek ana benzetme:** her videoda bir benzetme seçilir (köprü, yem, kapan…) ve sonuna kadar o kullanılır.
 7. **Abartı kelimesi yok:** efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz. Duygu kelimeyle değil, olayın
@@ -735,7 +738,8 @@ Amaç: satranç bilmeyen biri de takip edebilsin, bilen biri hata bulamasın. Bu
 **İtirazı kapatan soru (izinli):** anlatıcı izleyicinin aklına gelecek itirazı kendisi sorup hemen cevaplayabilir:
 "Peki siyah atı almazsa? Bu kez beyaz at h8'deki kaleyi alıyor." Videoda en fazla bir tane olur; cevap hemen aynı
 ya da bir sonraki cümlede gelir. İzleyiciye düşünme süresi, "sen ne oynardın?" ya da "yorumlara yaz" gibi sorular
-bu izne girmez (bulmaca ve "Sen olsan?" formatları ile uzun video kapanış sorusu hariç, bkz. CLAUDE.md).
+bu izne girmez. **Yorum sorusu yok (2026-12-14, kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da,
+izleyici yoruma çağrılmaz; `verify.js` "yorumlara yaz", "yorumda" gibi çağrıları hata sayar.
 
 ## Shorts kuralları (2026-12-14'ten beri)
 
@@ -889,10 +893,12 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      yanar. Açık hat, köşegen, kalenin ya da filin baktığı yol için.
    * `"spotlight": ["h7", "g8"]`: tahtanın geri kalanı hafifçe kararır, bu kareler aydınlık kalır. En büyük an için.
    * Zamanlama oklar gibi: `"beamsAt"`, `"lanesAt"` (sahne başından saniye, her öğe için bir değer).
-   * Ölçülü kullanılır: bir videoda 3–5 an; her hamlede ışık olmaz. Kamera eğilmez, tahta hep tepeden görünür
-     (kanal sahibi eğik 3B kamerayı denedi ve istemedi).
+   * Ölçülü kullanılır: bir videoda 3–5 an; her hamlede ışık olmaz. 2B görünümde kamera eğilmez. 3B görünümde
+     (ev kuralı 16) aynı alanlar tahtanın yüzeyinde çizilir: hüzme parlayan çizgi, hat sırayla yanan kareler, spot
+     çevredeki kareleri karartır.
 15. **Kamera yaklaşması, kareye dalış, bölüm etiketi, anahtar kelime (2026-12-14'ten beri, yeni Shorts):** kanal sahibi
-   demodan dördünü de seçti. Tahta hep tepeden görünür; kamera yalnızca yaklaşır ve uzaklaşır.
+   demodan dördünü de seçti. 2B görünümde kamera yalnızca yaklaşır ve uzaklaşır; 3B görünümde (ev kuralı 16) yaklaşma ve
+   dalış aynı alanlarla çalışır, bölüm etiketi tahtanın uzak kenarında koyu bir etiket olarak 2,4 sn görünür.
    * `"focus": { "squares": ["b8", "b7"], "at": 0.4, "hold": 2.4, "zoom": 1.8 }`: anlatıcı önemli kareden söz ederken
      kamera 0,7 sn'de o karelere yaklaşır, `hold` kadar bekler, 0,6 sn'de geri çekilir. `zoom` 1,2–2,4 (varsayılan 1,7).
      Videoda 2–4 kez; her sahnede değil.
@@ -903,6 +909,28 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * `"keywords": ["köprü"]` (senaryonun üstünde, en fazla 3): altyazıda bu kelimeyle başlayan kelimeler yeşil yanar.
      Videonun ana fikrini taşıyan kelime; kare adı ya da taş adı değil.
    * `verify.js` kareleri, yakınlaşma oranını, etiket uzunluğunu ve dive'ın yeni pozisyonlu sahnede olduğunu denetler.
+16. **3B masa görünümü (2026-12-14'ten beri, yeni Shorts'ta varsayılan):** kanal sahibi beyaz masada oynanan referans
+   Short'u seçti ve "tam olarak böyle" istedi. Kanalın kendi görsel dili budur; `renderer3d/` çizer.
+   * **Sahne:** üstte düz mavi-gri duvar bandı (altyazı burada), krem masa, tahta kareyi neredeyse boydan boya doldurur.
+     Kamera yukarıdan eğik bakar; her hamlede taşa doğru hafifçe kayar ve 2–3° döner, hep hafif hareket eder.
+     Ekranda başlık yazısı yok; marka tahtanın sağ kenarında dikey "CHESS**LAB**" (LAB hardal).
+   * **Hamle dili:** taş kalkmadan önce kaynaktan hedefe ince siyah bir çizgi uzanır; kaynak kare açık, hedef kare
+     koyu hardal olur; taş kayar; kaynakta bir halka genişler: **senin** hamlende hardal, **rakibin** hamlesinde kiremit.
+     Alınan taş devrilip hamle yönünde tahtadan düşer, alış karesinde koyu bir halka açılır.
+   * **Tehlike dili:** tehdit altındaki taş ve karesi kiremit/somon olur (`"threat"`). Şahta şah kiremit, karesi
+     taralı kiremit olur, etrafında halka açılır. Büyük fedada ekran kararır (`"dim": true`).
+   * **Etiket:** `"label": "Çatal"` (en fazla 20 harf, kare adı yok) olayın yanında tahtaya yatık, kiremit zeminli
+     büyük harf etiket olarak çıkar; `{ "text", "square", "at" }` de yazılabilir. `??` hamlesinde kendiliğinden "HATA".
+   * **Halkalar:** `"rings": ["f7"]` ya da `[["f7", "green"]]`, `"ringsAt": [1.2]`: anlatımın işaret ettiği karede halka.
+   * **Mat:** şah **devrilmez**; kiremit olur, karesi taralı kiremit. Kamera geri çekilip tahtanın tamamını hafif
+     dönük gösterir, tahtanın alt kısmına büyük "ŞAH MAT" etiketi yatar.
+   * **Altyazı:** duvar bandında, sıkı siyah kutular, kalın Poppins; tehlike/eylem kelimeleri (şah, mat, alıyor,
+     çatal, feda…) kiremit, taş adları, kareler ve `keywords` hardal kutuda. Bir anda en fazla 4 kelime.
+   * **Tahtalar ve taşlar** (`renderer3d/looks.json`): `"board"`: `adacayi` (krem–adaçayı, taralı; varsayılan),
+     `ceviz` (ahşap), `arduvaz` (gri–mavi). `"pieces"`: `klasik` (Staunton, fildişi–siyah; varsayılan), `ahsap`
+     (şimşir–gül ağacı), `modern` (sade geometrik). Taşlar hem birbirinden hem tahtadan ayrışmalı: `ahsap` taş
+     `ceviz` tahtada kullanılmaz (`verify.js` hata verir). Seçimi Claude formata ve havaya göre yapar.
+   * 2B görünüm eski videolar ve `"renderer": "2d"` yazılan senaryolar içindir.
 
 ## Komutlar
 

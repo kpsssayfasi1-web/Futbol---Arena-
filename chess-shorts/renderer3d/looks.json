@@ -1,0 +1,36 @@
+{
+  "_": "3B görünüm: tahta modelleri ve taş setleri. verify.js adları ve uyumsuz eşleşmeleri buradan okur.",
+  "boards": {
+    "adacayi": {
+      "label": "Adaçayı", "light": "#e7dec6", "dark": "#97b08d", "pattern": "hatch",
+      "frame": "#1c1e22", "frameText": "#ece8df", "wall": "#7489a4", "wallLight": "#90a2b9", "table": "#efe8d9"
+    },
+    "ceviz": {
+      "label": "Ceviz", "light": "#e6cc9c", "dark": "#94633f", "pattern": "grain",
+      "frame": "#3a2416", "frameText": "#d9b66e", "wall": "#7f8f7f", "wallLight": "#9aa89a", "table": "#efe8d9"
+    },
+    "arduvaz": {
+      "label": "Arduvaz", "light": "#e3e5e6", "dark": "#7f95ab", "pattern": "hatch",
+      "frame": "#1e2a39", "frameText": "#e3e5e6", "wall": "#a08b7c", "wallLight": "#b9a596", "table": "#f1ede6"
+    }
+  },
+  "pieces": {
+    "klasik": {
+      "label": "Klasik (fildişi ve abanoz)", "shape": "klasik",
+      "w": { "color": "#f6efe1", "roughness": 0.34, "clearcoat": 0.6 },
+      "b": { "color": "#19181b", "roughness": 0.3, "clearcoat": 0.9 }
+    },
+    "ahsap": {
+      "label": "Ahşap (şimşir ve gül ağacı)", "shape": "klasik", "wood": true,
+      "w": { "color": "#e8c690", "roughness": 0.45, "clearcoat": 0.5 },
+      "b": { "color": "#4b2416", "roughness": 0.4, "clearcoat": 0.6 }
+    },
+    "modern": {
+      "label": "Modern (porselen ve grafit)", "shape": "modern",
+      "w": { "color": "#f7f5f1", "roughness": 0.55, "clearcoat": 0.15 },
+      "b": { "color": "#2d3138", "roughness": 0.45, "clearcoat": 0.3, "metalness": 0.15 }
+    }
+  },
+  "avoid": [["ahsap", "ceviz"]],
+  "default": { "board": "adacayi", "pieces": "klasik" }
+}

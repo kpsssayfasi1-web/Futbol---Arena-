@@ -52,6 +52,11 @@ function themeNames() {
 function pieceSets() {
   return fs.readdirSync(path.join(ROOT, 'assets', 'pieces')).filter((d) => fs.statSync(path.join(ROOT, 'assets', 'pieces', d)).isDirectory());
 }
+// 3B görünüm adları (renderer3d/looks.json)
+function looks3d() {
+  const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'renderer3d', 'looks.json'), 'utf8'));
+  return { boards: Object.keys(L.boards), pieces: Object.keys(L.pieces), avoid: L.avoid || [], def: L.default };
+}
 // the format pool (FORMATLAR.md); a video's subtitle is one of these names
 const FORMAT_NAMES = ['Laboratuvar Dersi', 'Mat Deseni Dersi', 'Bulmaca: Sen Bul', 'Açılış Tuzağı', 'Efsane Oyunlar ve Etütler',
   'Uzun Ders (yatay)', 'Taktik Motif Dersi', 'Oyunsonu Tekniği', 'Taşın Gücü', 'Hamle Hamle Bir Oyun', 'Plan Dersi',
@@ -194,6 +199,13 @@ function staticChecks(script, scenes, out) {
   if (script.theme && !themes.includes(script.theme)) out.errors.push(`Bilinmeyen tahta teması "${script.theme}" (${themes.join(', ')})`);
   if (script.keywords != null && (!Array.isArray(script.keywords) || script.keywords.length > 3 || script.keywords.some((k) => typeof k !== 'string' || !k.trim())))
     out.errors.push('"keywords" en fazla 3 kelimelik bir liste olmalı');
+  // 3B görünüm (ev kuralı 16): tahta ve taş seti renderer3d/looks.json'dan, ayrışmayan eşleşmeler yasak
+  if (script.renderer != null && !['2d', '3d'].includes(script.renderer)) out.errors.push(`"renderer" "2d" ya da "3d" olmalı`);
+  const looks = looks3d();
+  if (script.board != null && !looks.boards.includes(script.board)) out.errors.push(`Bilinmeyen 3B tahta "${script.board}" (${looks.boards.join(', ')})`);
+  if (script.pieces != null && !looks.pieces.includes(script.pieces)) out.errors.push(`Bilinmeyen 3B taş seti "${script.pieces}" (${looks.pieces.join(', ')})`);
+  const pair = [script.pieces || looks.def.pieces, script.board || looks.def.board];
+  if (looks.avoid.some(([p, b]) => p === pair[0] && b === pair[1])) out.errors.push(`"${pair[0]}" taşları "${pair[1]}" tahtasında tahtadan ayrışmıyor; başka bir tahta ya da taş seti seç`);
   if (script.pieceSet && !sets.includes(script.pieceSet)) out.errors.push(`Bilinmeyen taş seti "${script.pieceSet}" (${sets.join(', ')})`);
   scenes.forEach(({ scene, index: i, start, end, moves }) => {
     const text = `${scene.say || ''} ${(scene.caption || '').replace(/\*/g, '')}`;
@@ -242,6 +254,20 @@ function staticChecks(script, scenes, out) {
       else if (scene.tag.length > 22) err(i, `tag en fazla 22 harf: "${scene.tag}"`);
       else if (/\b[a-h][1-8]\b/i.test(scene.tag)) err(i, `tag kare adı içeremez: "${scene.tag}"`);
     }
+    // 3B: tahtaya yatan etiket, karartma, halkalar
+    if (scene.label != null) {
+      const text = typeof scene.label === 'string' ? scene.label : scene.label && scene.label.text;
+      if (typeof text !== 'string' || !text.trim()) err(i, 'label boş olamaz');
+      else if (text.length > 20) err(i, `label en fazla 20 harf: "${text}"`);
+      else if (/\b[a-h][1-8]\b/i.test(text)) err(i, `label kare adı içeremez: "${text}"`);
+      if (typeof scene.label === 'object' && scene.label.square && !SQ.test(scene.label.square)) err(i, `geçersiz kare "${scene.label.square}" (label)`);
+    }
+    if (scene.dim != null && typeof scene.dim !== 'boolean') err(i, 'dim true ya da false olmalı');
+    (scene.rings || []).forEach((r) => {
+      const sq = typeof r === 'string' ? r : Array.isArray(r) ? r[0] : r && r.square;
+      if (!SQ.test(sq || '')) err(i, `geçersiz kare "${sq}" (rings)`);
+    });
+    if (scene.ringsAt && (!Array.isArray(scene.ringsAt) || scene.ringsAt.length !== (scene.rings || []).length)) err(i, '"ringsAt" her halka için bir zaman içermeli');
     if (scene.movesAt) {
       const n = (scene.moves || (scene.move ? [scene.move] : [])).length;
       const ok = Array.isArray(scene.movesAt) && scene.movesAt.length === n && scene.movesAt.every((v, k) => typeof v === 'number' && v >= 0 && (k === 0 || v > scene.movesAt[k - 1]));

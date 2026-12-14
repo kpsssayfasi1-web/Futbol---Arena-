@@ -63,8 +63,11 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 - **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
   akar (`vo/<id>/NN.words.json`, depoya girer) ve ses metinden saparsa (kelimelerin %85'inden azı duyulursa) uyarı
   çıkar; o sahnenin sesi yeniden üretilmeden video yayınlanmaz.
-- 13 Aralık'tan beri uzun videolar "Sıradaki deney ne olsun?" sorusuyla biter; bulmaca ve "Sen olsan?" Short'ları
-  izleyiciye soru sorar. Bunların dışında dolgu soru yok.
+- **Yorum sorusu yok (14 Aralık, DEVIR-NOTU ve YAYIN-PLANI'ndaki eski kuralın yerine):** hiçbir videoda izleyici yoruma
+  çağrılmaz, uzun videolar da soruyla bitmez. Videoda sorulan tek soru, anlatıcının o an kendisinin cevapladığı itiraz
+  sorusudur (bulmaca ve "Sen olsan?" Short'larında da cevap videoda hemen gelir).
+- **Sen dili (14 Aralık'tan beri):** anlatıcı izleyiciye "sen" der: izleyicinin tarafı "sen/senin", karşı taraf "rakip".
+  Tarihi oyunlarda bilerek üçüncü kişi anlatım seçilirse senaryoya `"anlatim": "ucuncu"` (FORMATLAR.md, anlatım kuralı 4).
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
@@ -79,10 +82,17 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   (`vo/`) depoda olduğu için video kredi harcamadan yeniden üretilebilir.
 - Görsel değişiklikleri kanal sahibi kısa bir demo videodan ya da örnek görsellerden seçer; büyük görsel değişikliği
   uygulamadan önce demo göster.
-- Ekranda üstte yalnızca başlık, altında formatın adı (`subtitle`, ör. "Taktik Motif Dersi") büyük harfle çıkar;
+- **3B masa görünümü (14 Aralık'tan beri yeni Shorts'ta varsayılan, FORMATLAR.md ev kuralı 16):** kanal sahibinin seçtiği
+  referans Short gibi: üstte mavi-gri duvar bandında altyazı, krem masa, tahta ekranı doldurur, kamera eğik ve hep hafif
+  hareketli. Hamle önce ince siyah çizgiyle gösterilir, kareler hardal olur, halka açılır (senin hamlen hardal, rakibinki
+  kiremit); tehdit ve şah kiremit; olaylar tahtaya yatan etiketle (`label`) adlandırılır. 3B'de ekranda başlık yazısı yok,
+  marka tahtanın kenarında. Tahtalar `adacayi`/`ceviz`/`arduvaz`, taşlar `klasik`/`ahsap`/`modern` (`board`, `pieces`;
+  `renderer3d/looks.json`); taşlar tahtadan ayrışmalı. Aşağıdaki 2B kuralları eski videolar ve `"renderer": "2d"` içindir.
+- (2B) Ekranda üstte yalnızca başlık, altında formatın adı (`subtitle`, ör. "Taktik Motif Dersi") büyük harfle çıkar;
   kapak çipi de format adıdır. "Ders 1", "Ders 2" gibi numaralar hiçbir yerde (başlık, kapak, YouTube başlığı,
   anlatım) kullanılmaz. Sol üstte logo ve altında küçük, saydam "CHESSLAB" yazısı.
-- Mat anında şah devrilmez/dönmez: yerinde griye döner, karesi kırmızılaşır. Kamera (uzaksa önce mat eden taşa) şaha
+- Mat anında şah devrilmez/dönmez (2B ve 3B). 3B'de şah kiremit olur, karesi taralı kiremit, kamera tahtanın tamamını
+  gösterir ve "ŞAH MAT" etiketi tahtaya yatar. 2B'de: şah yerinde griye döner, karesi kırmızılaşır. Kamera (uzaksa önce mat eden taşa) şaha
   yakınlaşır; "ŞAH MAT" tahtanın altındaki sonuç çubuğunda animasyonla çıkar, tahtanın ortasına yazı gelmez.
 - Kanal adı ekranda, logoda, banner'da ve filigranda her zaman birleşik yazılır: **CHESSLAB** ("CHESS LAB" değil).
 - Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,
@@ -91,7 +101,7 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 - Ok renklerinin sabit anlamı var: kırmızı saldırı/tehdit, yeşil iyi hamle/koruma, mavi plan, sarı dikkat; oklar anlatımla
   aynı anda çizilir (`arrowsAt`). `verify.js` denetler (FORMATLAR.md, ev kuralı 13).
 - Hamle animasyonları: asıl anlarda ışık hüzmesi (`beams`), parlayan hat (`lanes`) ve spot ışığı (`spotlight`), okların
-  renk anlamıyla; bir videoda 3–5 an. Kamera eğilmez, tahta hep tepeden görünür (FORMATLAR.md, ev kuralı 14).
+  renk anlamıyla; bir videoda 3–5 an. 2B'de kamera eğilmez; 3B'de aynı ışıklar tahta yüzeyinde (FORMATLAR.md, ev kuralı 14).
 - Yeni Shorts'ta kamera ve etiketler (FORMATLAR.md, ev kuralı 15): önemli anda yaklaşma (`focus`), yeni pozisyona
   kareye dalarak geçiş (`dive`), tahtanın üstünde bölüm etiketi (`tag`) ve altyazıda yeşil anahtar kelime (`keywords`).
 

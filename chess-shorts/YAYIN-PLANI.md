@@ -15,8 +15,8 @@
 * Haftada 3 uzun video, günde **en fazla 1** Short (haftada 7).
 * Uzun video günlerinde Short o videodan kesittir ve **İlgili video** alanına o video yazılır. Bağlantı çalışsın diye
   Short uzun videodan sonra, 20:00'de çıkar.
-* Diğer günlerin Short türleri: "2 hamlede mat" bulmacası (doğru cevabı ilk vereni ertesi gün sabitle),
-  "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" soruları. İlgili video: yayında olan
+* Diğer günlerin Short türleri: "2 hamlede mat" bulmacası (çözüm videoda hemen gösterilir),
+  "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" (soru videoda sorulur, hemen cevaplanır; yorum çağrısı yok). İlgili video: yayında olan
   ve konusuna en yakın uzun video.
 * Uzun video süresi yavaş yavaş 7–8 dakikaya çıkar; dolgu eklenmez. Ara reklam 8:00'de açılır.
 
@@ -62,7 +62,8 @@ Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** se
 
 ## Her uzun videonun sonu
 
-"Sıradaki deney ne olsun?" sorusu. Kanal sahibi kendi tahminini sabitlenmiş yorum olarak yazar.
+~~"Sıradaki deney ne olsun?" sorusu.~~ 14 Aralık'tan beri yorum sorusu yok: video doruk anında biter, izleyici yoruma
+çağrılmaz. 7 Ocak'taki "Sizin Seçtiğiniz Deney" için kanal sahibine sorulacak (yorum toplanmazsa yedek: 8 At vs 8 Piyon).
 
 ## Para kazanma hedefi
 

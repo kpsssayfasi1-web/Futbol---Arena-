@@ -24,6 +24,10 @@ const LIMITS = {
 const HYPE = /(^|[^\p{L}])(efsane\p{L}*|şok\p{L}*|inanılmaz\p{L}*|muhteşem\p{L}*|çılgın\p{L}*)/iu;
 const SQUARE = /(^|[^\p{L}\p{N}])([a-h][1-8])(?![\p{N}])/gu;
 const VIEWER = /(^|[^\p{L}])(sence|sizce|sen olsan|siz olsanız|ne oynardın|ne oynardınız|yorumlara|yoruma yaz|düşün)/iu;
+// yorum sorusu yok (2026-12-14): izleyiciyi yoruma çağıran hiçbir cümle olmaz, soru olmasa da
+const COMMENT_BAIT = /(^|[^\p{L}])(yorum(lara|a|da|larda|unu|unuzu)?\s*(yaz|bırak|belirt|söyle)\p{L}*|yorumlara|yorumlarda|yorumda)/iu;
+// sen dili: anlatıcı izleyiciye "sen" diye seslenir; "Beyaz/Siyah ..." ile başlayan özne cümlesi yerine "senin/rakibin"
+const COLOR_SUBJECT = /^(beyaz|siyah)(\s|,|$)/iu;
 
 function legacyIds() {
   try {
@@ -93,6 +97,13 @@ function narrationChecks(script, out) {
     });
     const hype = say.match(HYPE);
     if (hype) report(i, `abartı kelimesi "${hype[2]}" (efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz)`);
+    const bait = say.match(COMMENT_BAIT);
+    if (bait) report(i, `yorum çağrısı yok ("${bait[2]}"); izleyiciye yorum sorusu sorulmaz`);
+    if (style >= 2 && script.anlatim !== 'ucuncu') {
+      sentences(say).filter((s) => COLOR_SUBJECT.test(s.trim())).forEach((s) => {
+        out.warnings.push(`Sahne ${i + 1}: sen dili: "${s}" yerine izleyicinin tarafı "sen", karşı taraf "rakip" (bilerek üçüncü kişi anlatımsa senaryoya "anlatim": "ucuncu")`);
+      });
+    }
     if (portrait && /abone\s+ol/i.test(say)) report(i, 'sesli "abone ol" yok; kapanış yazısı videonun sonunda kendiliğinden çıkar');
     if (portrait && scene.cta && style >= 2) report(i, '"cta" sahnesi yok; video doruk anında biter, 1,5 sn kapanış yazısı kendiliğinden eklenir');
     squares += [...say.matchAll(SQUARE)].length;
@@ -272,4 +283,4 @@ function chunkWords(words, maxChars = 30, maxLines = 2) {
   return chunks;
 }
 
-module.exports = { VIEWER, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
+module.exports = { VIEWER, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };

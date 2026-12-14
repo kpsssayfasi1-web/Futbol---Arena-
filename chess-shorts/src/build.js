@@ -222,6 +222,11 @@ async function build(scriptPath, opts = {}) {
       focus: scene.focus || null,
       dive: scene.dive || null,
       tag: scene.tag || null,
+      // 3B görünüm: tahtaya yatık kavram etiketi, sahneyi karartma, ek halkalar
+      label: scene.label || null,
+      dim: !!scene.dim,
+      rings: scene.rings || [],
+      ringsAt: scene.ringsAt || null,
     };
     if (modern) {
       const words = wordTimings(scene.say || '', voFile, speech)
@@ -262,8 +267,10 @@ async function build(scriptPath, opts = {}) {
       width: layout === 'landscape' ? 1920 : 1080,
       height: layout === 'landscape' ? 1080 : 1920,
       startFen: script.fen,
-      // "renderer": "3d" → masa üstünde 3B tahta (renderer3d/), yoksa düz tahta (renderer/)
-      renderer: script.renderer === '3d' ? '3d' : '2d',
+      // 3B görünüm (renderer3d/): 14 Aralık'tan beri yeni Shorts'un varsayılanı; "renderer": "2d" ile düz tahta
+      renderer: script.renderer ? (script.renderer === '3d' ? '3d' : '2d') : (modern ? '3d' : '2d'),
+      board: script.board || null,
+      pieces3d: script.pieces || null,
       style,
       modern,
       // kapanış yazısı: son sahnenin üstünde, doruk anının hemen ardından

@@ -269,7 +269,15 @@ async function main() {
       if (from >= to) break;
       const seg = path.join(outDir, `seg${w}.mp4`);
       segs.push(seg);
-      jobs.push(renderSegment(browser, timeline, from, to, fps, seg, tick));
+      // her işçinin kendi tarayıcısı: ortak GPU süreci darboğaz olmaz (3B sahnede belirgin hızlanma)
+      jobs.push((async () => {
+        const own = await chromium.launch();
+        try {
+          await renderSegment(own, timeline, from, to, fps, seg, tick);
+        } finally {
+          await own.close();
+        }
+      })());
     }
     await Promise.all(jobs);
     process.stdout.write('\n');

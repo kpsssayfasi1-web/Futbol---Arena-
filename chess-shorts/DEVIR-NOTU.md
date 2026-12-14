@@ -25,7 +25,7 @@ Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir
 ## Özgünlük (YouTube "inauthentic content" kuralı)
 - Tahta/taş varyasyonu tek başına yetmez. Her video ayrı bir soru, hikâye akışı ve sonuç sunmalı.
 - Açılışlar, hikâye ve anlatım her videoda farklı olmalı; aynı kalıp cümleler tekrar etmemeli.
-- Her uzun videonun sonunda "Sıradaki deney ne olsun?" sorusu. Kanal sahibi kendi tahminini sabitlenmiş yorum olarak yazar.
+- ~~Her uzun videonun sonunda "Sıradaki deney ne olsun?" sorusu.~~ 14 Aralık'tan beri yorum sorusu yok (kanal sahibinin kararı): video doruk anında, soru sormadan biter.
 
 ## Tempo
 - Uzun video: Salı, Perşembe, Cumartesi (haftada 3). Süre yavaş yavaş 7-8 dakikaya çıkarılır, dolgu eklenmez.
@@ -59,7 +59,7 @@ Tam tablo (Short'lar ve durum sütunuyla): https://claude.ai/artifact/8iJfXcL33Z
 | 7 Oca Per | Sizin Seçtiğiniz Deney (yorumlardan en çok beğenilen fikir) | Deney | SİZ SEÇTİNİZ |
 | 9 Oca Cmt | Ölümsüz Oyun (1851): Her Şeyini Feda Edip Kazandı | Hikâye | HER ŞEYİNİ VERDİ |
 
-Short türleri: uzun videodan kesit, "2 hamlede mat" bulmacası (doğru cevabı ilk vereni ertesi gün sabitle), "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" soruları. 14 Aralık Short'u: 13 Aralık Stockfish videosundan kesit.
+Short türleri: uzun videodan kesit, "2 hamlede mat" bulmacası (çözüm videoda hemen gösterilir), "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" (soru videoda sorulur, hemen cevaplanır; yorum çağrısı yok). 14 Aralık Short'u: 13 Aralık Stockfish videosundan kesit.
 
 ## Hikâye videoları için hamle kayıtları (PGN)
 - Oyun kayıtları Lichess (lichess.org) ya da Chess.com'dan alınır. Bulut ortamının ağ ayarında bu alan adlarına izin yoksa, kanal sahibi PGN'i telefondan indirip yükler.
