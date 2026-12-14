@@ -136,9 +136,15 @@ function visualEvents(step) {
   at(step.arrows, step.arrowsAt);
   at(step.beams, step.beamsAt);
   at(step.lanes, step.lanesAt);
+  at(step.rings || [], step.ringsAt); // karede açılan halka (3B)
   if (step.highlights.length || step.spotlight.length || step.zoom || step.transition || step.image || step.tag) ev.push(step.t0);
   if (step.focus) ev.push(step.t0 + (step.focus.at ?? 0.3));
-  if (step.threat.length) ev.push(step.t0 + (step.threatAt ?? 0));
+  // threatAt kare başına bir zaman listesi ya da tek sayı olabilir
+  if (step.threat.length) {
+    const ta = step.threatAt;
+    if (Array.isArray(ta)) ta.forEach((v) => ev.push(step.t0 + v));
+    else ev.push(step.t0 + (ta ?? 0));
+  }
   if (step.banner || step.fx.length) ev.push(step.t0 + 0.3);
   return ev;
 }

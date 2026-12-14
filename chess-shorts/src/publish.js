@@ -12,7 +12,10 @@ const PIECE_CREDITS = {
   mpchess: 'Maxime Chupin (mpchess), GPLv3+',
   celtic: 'Maurizio Monge (celtic), MIT',
 };
-const credits = (set) => `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett} · Font: Poppins (SIL OFL)`;
+// 3B taşlar kanalın kendi modelleri (renderer3d/pieces.js): yalnızca font kredisi gerekir
+const credits = (set, renderer) => (renderer === '3d'
+  ? 'Font: Poppins (SIL OFL)'
+  : `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett} · Font: Poppins (SIL OFL)`);
 
 function tagsLength(tags) {
   // YouTube counts the commas, and tags containing spaces are wrapped in quotes.
@@ -45,7 +48,7 @@ function buildDescription(yt, channel, timeline) {
   const chapters = chapterLines(timeline, yt.chapterIntro);
   if (chapters.length) parts.push(['Bölümler:', ...chapters].join('\n'));
   if (channel && channel.handle) parts.push(`Yeni satranç dersleri için abone ol: ${channel.handle}`);
-  parts.push(credits(timeline && timeline.meta && timeline.meta.pieceSet));
+  parts.push(credits(timeline && timeline.meta && timeline.meta.pieceSet, timeline && timeline.meta && timeline.meta.renderer));
   parts.push(yt.hashtags.join(' '));
   return parts.join('\n\n');
 }
