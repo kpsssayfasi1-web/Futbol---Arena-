@@ -1,0 +1,200 @@
+{
+  "id": "bedava-piyon",
+  "title": "BEDAVA PİYONUN BEDELİ",
+  "subtitle": "Açılış Tuzağı",
+  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+  "orientation": "black",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "yem"
+  ],
+  "verify": {
+    "tolerance": 100
+  },
+  "source": "Tuzak: İtalyan oyununda 3...Ad4 tuzağı (Blackburne Shilling gambiti olarak da bilinir). Hamleler: 1.e4 e5 2.Af3 Ac6 3.Fc4 Ad4 4.Axe5? Vg5 5.Axf7?? Vxg2 6.Kf1 Vxe4+ 7.Fe2 Af3#. Stockfish derinlik 22: 3...Ad4 sonrası beyazın en iyisi 4.Axd4 (+1,2); yani Ad4 objektif olarak zayıf bir hamle, tuzak ancak rakip yemi alırsa işler.",
+  "scenes": [
+    {
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4"
+      ],
+      "movesAt": [
+        0.3,
+        1.2,
+        2.1,
+        3.0,
+        3.9
+      ],
+      "say": "Bir piyonunu yem olarak bırakıyorsun ve yedi hamlede mat ediyorsun. Açılış sakin başlıyor."
+    },
+    {
+      "move": "Nd4",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Atını merkeze sürüyorsun. Şah piyonun korumasız kalıyor. Bu senin yemin.",
+      "arrows": [
+        [
+          "f3",
+          "e5",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        2.0
+      ]
+    },
+    {
+      "move": "Nxe5",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Rakip yemi yutuyor. Oysa doğrusu atları değiştirmekti.",
+      "glyph": "?"
+    },
+    {
+      "move": "Qg5",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Vezirin öne çıkıyor. Hem ata hem kalenin önündeki piyona saldırıyor.",
+      "arrows": [
+        [
+          "g5",
+          "e5",
+          "red"
+        ],
+        [
+          "g5",
+          "g2",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.4,
+        2.4
+      ]
+    },
+    {
+      "move": "Nxf7",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Rakip açgözlü davranıyor. Atıyla çatal yapıyor. Kalen ve vezirin tehlikede.",
+      "threat": [
+        "h8",
+        "g5"
+      ],
+      "threatAt": [
+        2.6,
+        2.9
+      ],
+      "label": "Çatal",
+      "glyph": "??",
+      "pause": 0.5
+    },
+    {
+      "move": "Qxg2",
+      "movesAt": [
+        1.0
+      ],
+      "say": "Ama kaleni kurtarmıyorsun. Vezirin piyonu alıp rakibin kalesine saldırıyor.",
+      "dim": true,
+      "arrows": [
+        [
+          "g2",
+          "h1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.6
+      ]
+    },
+    {
+      "move": "Rf1",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Rakip kalesini kaçırıyor. Şahının çevresi boşalıyor."
+    },
+    {
+      "move": "Qxe4+",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Vezirin bir piyon daha alıyor ve şah çekiyor. Rakibin şahı yerinden kıpırdayamıyor."
+    },
+    {
+      "move": "Be2",
+      "movesAt": [
+        0.3
+      ],
+      "say": "Rakip filini araya koyuyor. Peki mat nerede? Merkezdeki atında.",
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "d4",
+          "f3",
+          "e1"
+        ],
+        "at": 2.4,
+        "hold": 1.6,
+        "zoom": 1.3
+      },
+      "glyph": "??"
+    },
+    {
+      "move": "Nf3#",
+      "movesAt": [
+        0.25
+      ],
+      "say": "Atın f3'e sıçrıyor. Şahın etrafı kendi taşlarıyla dolu. Şah mat.",
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "pause": 0.6
+    }
+  ],
+  "youtube": {
+    "titles": [
+      "Bedava piyonu alan 7 hamlede mat oluyor ♟️",
+      "Bu piyonu sakın alma: Ad4 tuzağı | ChessLab",
+      "İtalyan oyununda gizli kapan | Satranç tuzağı"
+    ],
+    "description": "Siyahla oynuyorsun ve şah piyonunu yem olarak bırakıyorsun. Rakip piyonu alırsa vezirin oyuna giriyor ve oyun yedinci hamlede atınla mat ile bitiyor.\n\nVideoda:\n• 3...Ad4: yem\n• 4.Axe5? rakip yemi yutuyor\n• 4...Vg5 ve 5.Axf7?? çatal hevesi\n• 5...Vxg2, 6...Vxe4+ ve 7...Af3#\n\nNot: Ad4 objektif olarak zayıf bir hamle. Rakip atları değiştirirse (4.Axd4) avantaj beyazda kalıyor; tuzak yalnızca yem alınırsa işliyor. Bu tuzak Blackburne Shilling gambiti adıyla da biliniyor.\n\n♟️ ChessLab: satrancın en ilginç anları.",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#satrançtuzağı",
+      "#italyanoyunu",
+      "#açılış",
+      "#şahmat"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "satranç tuzağı",
+      "açılış tuzağı",
+      "italyan oyunu",
+      "blackburne shilling gambiti",
+      "7 hamlede mat",
+      "hızlı mat",
+      "satranç açılışları",
+      "chess",
+      "chess shorts",
+      "chess trap",
+      "blackburne shilling gambit"
+    ],
+    "pinnedComment": "Ad4 objektif olarak zayıf bir hamle; tuzak ancak rakip piyonu alırsa işliyor. Doğru cevap 4.Axd4 ♟️"
+  }
+}
