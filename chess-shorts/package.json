@@ -10,6 +10,7 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "chess.js": "1.0.0"
+    "chess.js": "1.0.0",
+    "three": "^0.187.0"
   }
 }

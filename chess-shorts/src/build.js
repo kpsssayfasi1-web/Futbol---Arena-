@@ -262,6 +262,8 @@ async function build(scriptPath, opts = {}) {
       width: layout === 'landscape' ? 1920 : 1080,
       height: layout === 'landscape' ? 1080 : 1920,
       startFen: script.fen,
+      // "renderer": "3d" → masa üstünde 3B tahta (renderer3d/), yoksa düz tahta (renderer/)
+      renderer: script.renderer === '3d' ? '3d' : '2d',
       style,
       modern,
       // kapanış yazısı: son sahnenin üstünde, doruk anının hemen ardından
