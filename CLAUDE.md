@@ -82,17 +82,20 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   (`vo/`) depoda olduğu için video kredi harcamadan yeniden üretilebilir.
 - Görsel değişiklikleri kanal sahibi kısa bir demo videodan ya da örnek görsellerden seçer; büyük görsel değişikliği
   uygulamadan önce demo göster.
-- **3B masa görünümü (14 Aralık'tan beri yeni Shorts'ta varsayılan, FORMATLAR.md ev kuralı 16):** kanal sahibinin seçtiği
-  referans Short gibi: üstte mavi-gri duvar bandında altyazı, krem masa, tahta ekranı doldurur, kamera eğik ve hep hafif
-  hareketli. Hamle önce ince siyah çizgiyle gösterilir, kareler hardal olur, halka açılır (senin hamlen hardal, rakibinki
-  kiremit); tehdit ve şah kiremit; olaylar tahtaya yatan etiketle (`label`) adlandırılır. 3B'de ekranda başlık yazısı yok,
-  marka tahtanın kenarında. Tahtalar `adacayi`/`ceviz`/`arduvaz`, taşlar `klasik`/`ahsap`/`modern` (`board`, `pieces`;
-  `renderer3d/looks.json`); taşlar tahtadan ayrışmalı. Aşağıdaki 2B kuralları eski videolar ve `"renderer": "2d"` içindir.
+- **3B masa görünümü (14 Aralık'tan beri yeni Shorts'ta varsayılan, FORMATLAR.md ev kuralı 16):** referans Short'taki
+  masa düzeni, kanalın kendi "lab" stiliyle: üstte mavi-gri duvar bandında buzlu cam altyazı (söylenen kelime altın),
+  krem masa, tahta ekranı doldurur, taşlar gerçek oranlarda. Kamera **orta hareketli** (her hamlede biraz farklı açı,
+  yaylı ve yumuşak, sert kesme yok; bundan fazla artırılmaz), hamleler yavaş (taş 0,56 sn'de gider). Senin hamlen mavi,
+  rakibinki mercan. Tehdit ve şahta taş kırmızıya boyanmaz: saldıran taştan kızgın "fitil" hattı, kızaran kare; şahta
+  şok dalgası ve kısa titreme. Taşlarda gerçek satranç hamle simgeleri (kitap, ★, !!, !, ?!, ?, ??…; Stockfish ve
+  Lichess açılış veritabanına göre otomatik). Sağ üstte sunucu maskot kartı (dudak senkronu, simgelere tepki).
+  Tahtalar `adacayi`/`ceviz`/`arduvaz`, taşlar `klasik`/`ahsap`/`modern` (`board`, `pieces`; `renderer3d/looks.json`);
+  taşlar tahtadan ayrışmalı. Aşağıdaki 2B kuralları eski videolar ve `"renderer": "2d"` içindir.
 - (2B) Ekranda üstte yalnızca başlık, altında formatın adı (`subtitle`, ör. "Taktik Motif Dersi") büyük harfle çıkar;
   kapak çipi de format adıdır. "Ders 1", "Ders 2" gibi numaralar hiçbir yerde (başlık, kapak, YouTube başlığı,
   anlatım) kullanılmaz. Sol üstte logo ve altında küçük, saydam "CHESSLAB" yazısı.
-- Mat anında şah devrilmez/dönmez (2B ve 3B). 3B'de şah kiremit olur, karesi taralı kiremit, kamera tahtanın tamamını
-  gösterir ve "ŞAH MAT" etiketi tahtaya yatar. 2B'de: şah yerinde griye döner, karesi kırmızılaşır. Kamera (uzaksa önce mat eden taşa) şaha
+- Mat anında şah devrilmez/dönmez (2B ve 3B). 3B'de şahın karesi kırmızı, kamera tahtanın tamamını gösterir ve
+  kurdeleli altın çerçeveli "ŞAH MAT" amblemi ekrana çarparak girer. 2B'de: şah yerinde griye döner, karesi kırmızılaşır. Kamera (uzaksa önce mat eden taşa) şaha
   yakınlaşır; "ŞAH MAT" tahtanın altındaki sonuç çubuğunda animasyonla çıkar, tahtanın ortasına yazı gelmez.
 - Kanal adı ekranda, logoda, banner'da ve filigranda her zaman birleşik yazılır: **CHESSLAB** ("CHESS LAB" değil).
 - Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,

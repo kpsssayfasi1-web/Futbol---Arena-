@@ -910,26 +910,44 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      Videonun ana fikrini taşıyan kelime; kare adı ya da taş adı değil.
    * `verify.js` kareleri, yakınlaşma oranını, etiket uzunluğunu ve dive'ın yeni pozisyonlu sahnede olduğunu denetler.
 16. **3B masa görünümü (2026-12-14'ten beri, yeni Shorts'ta varsayılan):** kanal sahibi beyaz masada oynanan referans
-   Short'u seçti ve "tam olarak böyle" istedi. Kanalın kendi görsel dili budur; `renderer3d/` çizer.
-   * **Sahne:** üstte düz mavi-gri duvar bandı (altyazı burada), krem masa, tahta kareyi neredeyse boydan boya doldurur.
-     Kamera yukarıdan eğik bakar; her hamlede taşa doğru hafifçe kayar ve 2–3° döner, hep hafif hareket eder.
-     Ekranda başlık yazısı yok; marka tahtanın sağ kenarında dikey "CHESS**LAB**" (LAB hardal).
-   * **Hamle dili:** taş kalkmadan önce kaynaktan hedefe ince siyah bir çizgi uzanır; kaynak kare açık, hedef kare
-     koyu hardal olur; taş kayar; kaynakta bir halka genişler: **senin** hamlende hardal, **rakibin** hamlesinde kiremit.
-     Alınan taş devrilip hamle yönünde tahtadan düşer, alış karesinde koyu bir halka açılır.
-   * **Tehlike dili:** tehdit altındaki taş ve karesi kiremit/somon olur (`"threat"`). Şahta şah kiremit, karesi
-     taralı kiremit olur, etrafında halka açılır. Büyük fedada ekran kararır (`"dim": true`).
-   * **Etiket:** `"label": "Çatal"` (en fazla 20 harf, kare adı yok) olayın yanında tahtaya yatık, kiremit zeminli
-     büyük harf etiket olarak çıkar; `{ "text", "square", "at" }` de yazılabilir. `??` hamlesinde kendiliğinden "HATA".
-   * **Halkalar:** `"rings": ["f7"]` ya da `[["f7", "green"]]`, `"ringsAt": [1.2]`: anlatımın işaret ettiği karede halka.
-   * **Mat:** şah **devrilmez**; kiremit olur, karesi taralı kiremit. Kamera geri çekilip tahtanın tamamını hafif
-     dönük gösterir, tahtanın alt kısmına büyük "ŞAH MAT" etiketi yatar.
-   * **Altyazı:** duvar bandında, sıkı siyah kutular, kalın Poppins; tehlike/eylem kelimeleri (şah, mat, alıyor,
-     çatal, feda…) kiremit, taş adları, kareler ve `keywords` hardal kutuda. Bir anda en fazla 4 kelime.
+   Short'u seçti, sonra kanalın kendi "lab" stilini demolardan (demo-c, demo-d, demo-e) onayladı. `renderer3d/` çizer.
+   * **Sahne:** üstte mavi-gri duvar bandı (altyazı burada), krem masa, tahta ekranı neredeyse boydan boya doldurur.
+     Ekranda başlık yazısı yok; sol üstte saydam logo. Taşlar gerçek oranlarda (FIDE ölçüleri, kare 5,7 cm'ye göre).
+   * **Kamera (orta hareket):** her hamle kendi çekimidir; kamera hamlenin bölgesine yaklaşır, her hamlede biraz farklı
+     bir açıdan bakar (en fazla ~9° dönüş), taşı izler, sonra yavaşça yaklaşıp döner. Yeni çekime yayla süzülür, sert
+     kesme yok. Alış, şah ve matta hafif sarsıntı. Kanal sahibi önce "daha canlı", sonra "biraz düşür, orta olsun" dedi:
+     hareketi bundan fazla artırma.
+   * **Hamle hızı:** taş 0,56 sn'de gider (2B'de 0,34); çok hamleli sahnede hamle arası en az 0,95 sn. `movesAt`
+     yazılırken hamleler arasında en az ~0,9 sn bırakılır.
+   * **Hamle dili:** **senin** hamlen mavi, **rakibin** hamlesi mercan. Hamleden önce hedefte nişangâh kapanır ve
+     noktalı yol uzanır; taş havada süzülür, iner, karede yuvarlak köşeli dalga açılır. Alınan taş dönerek küçülür,
+     yerinde kıvılcım kalır.
+   * **Tehdit (`"threat"`):** taş kırmızıya **boyanmaz**. Saldıran taştan hedefe "fitil" gibi yanarak uzanan kırmızı
+     hat çizilir, üzerinde kıvılcım akar; hedef kare kenarlarından kor gibi kızarır, taşın konturu nabız gibi atar.
+     Saldıran taşlar `build.js` tarafından sahne sonundaki pozisyondan bulunur.
+   * **Şah:** şah veren taştan şaha aynı kırmızı hat, şahın karesi kızarır, şahtan dışarı şok dalgası yayılır, şah kısa
+     bir an titrer (devrilmez).
+   * **Mat:** şah **devrilmez**; karesi sabit kırmızı, hat ve şok dalgası sürer. Kamera tahtanın tamamını gösterir,
+     tahtanın altında (ya da üstünde) kurdeleli, altın çerçeveli lacivert "ŞAH MAT" amblemi çarparak girer.
+   * **Etiket:** `"label": "Çatal"` (en fazla 20 harf, kare adı yok) olayın yanında lacivert zeminli altın harf etiket;
+     `{ "text", "square", "at" }` de yazılabilir. Bölüm etiketi `"tag"`.
+   * **Hamle simgeleri (gerçek satranç sınıfları, `src/icons.js`):** her hamlenin taşında Stockfish'e göre simge çıkar:
+     kitap (Lichess açılış veritabanında olan hamle, `data/openings.json`), ★ en iyi, !! parlak (yalnızca gerçek taş
+     fedası: verilen taş geri alınamıyor ama hamle yine en iyi), ! harika (tek iyi hamle), iyi, mükemmel, ?! hatalı,
+     ? hata, ?? büyük hata (zorunlu mata izin veren hamle dahil), kaçırılan fırsat. Elle simge verilmez; anlatım
+     simgeyle çelişmemeli. Bir hamlenin simgesini gizlemek için sahneye `"icon": false`, hepsini kapatmak için
+     senaryoya `"icons": false`.
+   * **Altyazı:** duvar bandında buzlu cam görünümlü lacivert kart, kalın Poppins; söylenen kelime altın rengine döner,
+     hafif büyür ve altına altın çizgi uzanır. Tehlike kelimeleri mercan, `keywords` yeşil.
+   * **Sunucu maskot:** sağ üstte, YouTube düğmelerinin altında kartta maskot; ağzı sesle oynar, hamle simgesine göre
+     tepki verir (senin iyi hamlende sevinir, hatada şaşırır). Kapatmak için senaryoya `"host": false`.
+   * **Sesler:** hafif tahta sesi (hamle ve alış); olumsuz simge ve kırmızı uyarı için ses yok; !! ve ! için kısa olumlu
+     tını.
    * **Tahtalar ve taşlar** (`renderer3d/looks.json`): `"board"`: `adacayi` (krem–adaçayı, taralı; varsayılan),
      `ceviz` (ahşap), `arduvaz` (gri–mavi). `"pieces"`: `klasik` (Staunton, fildişi–siyah; varsayılan), `ahsap`
      (şimşir–gül ağacı), `modern` (sade geometrik). Taşlar hem birbirinden hem tahtadan ayrışmalı: `ahsap` taş
-     `ceviz` tahtada kullanılmaz (`verify.js` hata verir). Seçimi Claude formata ve havaya göre yapar.
+     `ceviz` tahtada kullanılmaz (`verify.js` hata verir). Seçimi Claude formata ve havaya göre yapar. `cburnett`,
+     `merida`, `mpchess` 2B setlerin 3B denemesidir: kanal sahibi onaylamadan kullanılmaz (3B'de karton gibi duruyor).
    * 2B görünüm eski videolar ve `"renderer": "2d"` yazılan senaryolar içindir.
 
 ## Komutlar
