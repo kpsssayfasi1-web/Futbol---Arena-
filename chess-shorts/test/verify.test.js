@@ -259,3 +259,16 @@ test('narration: no comment bait, and "sen" language instead of colour subjects'
   const ok = await check(base([{ move: 'Rd7', say: 'Beyaz kalesini yedinci sıraya çıkarıyor.' }], { anlatim: 'ucuncu' }));
   assert.doesNotMatch(ok.warnings.join('\n'), /sen dili/);
 });
+
+test('move icons: unknown glyph or icon is an error, icon needs a move', async () => {
+  const bad = await check(base([
+    { move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', glyph: '?!?', icon: 'harika' },
+    { say: 'Rakip düşünüyor.', icon: 'best' },
+  ]));
+  const msg = bad.errors.join('\n');
+  assert.match(msg, /bilinmeyen işaret "\?!\?"/);
+  assert.match(msg, /bilinmeyen simge "harika"/);
+  assert.match(msg, /icon\/book yalnızca hamlesi olan sahnede/);
+  const ok = await check(base([{ move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', icon: false }]));
+  assert.doesNotMatch(ok.errors.join('\n'), /simge/);
+});

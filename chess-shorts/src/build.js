@@ -8,6 +8,7 @@ const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { styleOf, wordTimings, chunkWords } = require('./narration');
+const { iconFor } = require('./icons');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'evals.json');
@@ -244,9 +245,15 @@ async function build(scriptPath, opts = {}) {
   const fens = [script.fen, ...steps.flatMap((s) => [s.fenStart, ...s.moves.map((m) => m.fen)])];
   console.log(`Stockfish ile ${new Set(fens).size} pozisyon değerlendiriliyor`);
   const evalOf = await evaluateAll(fens, opts.depth || 20);
-  steps.forEach((s) => {
+  steps.forEach((s, i) => {
     s.evalStart = evalOf(s.fenStart);
-    s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
+    let before = s.evalStart;
+    s.moves.forEach((m, k) => {
+      m.eval = evalOf(m.fen);
+      // hamle simgesi (src/icons.js); "icons": false senaryonun tamamında kapatır
+      m.icon = iconFor({ scene: script.scenes[s.index], move: m, before, isLast: k === s.moves.length - 1, enabled: modern && script.icons !== false });
+      before = m.eval;
+    });
   });
 
   const contentEnd = t;

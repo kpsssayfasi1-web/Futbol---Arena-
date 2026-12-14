@@ -86,9 +86,9 @@
     '!': { bg: '#5c8bb0', label: 'HARİKA', sfx: 'good' },
     '★': { bg: '#81b64c', label: 'EN İYİ HAMLE', sfx: 'good' },
     '!?': { bg: '#7aa6d6', label: 'İLGİNÇ', sfx: 'good' },
-    '?!': { bg: '#f0b630', label: 'ŞÜPHELİ', sfx: 'dubious' },
-    '?': { bg: '#ff9a3c', label: 'HATA', sfx: 'blunder' },
-    '??': { bg: '#fa412d', label: 'BÜYÜK HATA', sfx: 'blunder' },
+    '?!': { bg: '#f0b630', label: 'ŞÜPHELİ', sfx: null },
+    '?': { bg: '#ff9a3c', label: 'HATA', sfx: null },
+    '??': { bg: '#fa412d', label: 'BÜYÜK HATA', sfx: null },
   };
 
   CS.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

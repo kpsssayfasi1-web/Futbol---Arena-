@@ -82,10 +82,33 @@ function concat(...parts) {
   return out;
 }
 
+// Taş sesi (2026-12-14): tahtaya konan ahşap taşın kısa, kuru "tok" sesi; alışta iki taşın çarpışması.
+// Kanal sahibi çevrim içi satranç sitelerindeki gibi net ama alçak bir ses istedi; ses burada sentezlenir.
+function woodClick(gain = 1, pitch = 1, seed = 1, sharp = 1) {
+  const b = buf(0.14);
+  const r = rng(seed);
+  const modes = [[640, 1, 60], [1330, 0.55, 80], [2140, 0.42, 105], [3420, 0.22, 150]];
+  let lp = 0;
+  let hp = 0;
+  let prev = 0;
+  for (let i = 0; i < b.length; i++) {
+    const t = i / SR;
+    const n = r();
+    lp += 0.55 * (n - lp);
+    hp = 0.6 * (hp + lp - prev);
+    prev = lp;
+    let v = hp * Math.exp(-t * 700 * sharp) * 1.1; // değme anı
+    modes.forEach(([f, a, d], k) => { v += a * Math.sin(2 * Math.PI * f * pitch * t + k) * Math.exp(-t * d * sharp); });
+    v += 0.3 * Math.sin(2 * Math.PI * 150 * pitch * t) * Math.exp(-t * 75); // tahtanın gövdesi
+    b[i] = gain * v * 0.5;
+  }
+  return b;
+}
+
 const SFX = {
-  move: () => knock(0.9, 1, 3),
-  capture: () => concat([knock(1, 1.25, 5), 0], [knock(0.8, 0.9, 9), 0.045]),
-  check: () => concat([knock(0.9, 1, 3), 0], [tone([1318, 2637], 0.5, 9, 0.18), 0.02]),
+  move: () => woodClick(0.85, 1, 3),
+  capture: () => concat([woodClick(1, 1.18, 5, 1.3), 0], [woodClick(0.6, 0.92, 9), 0.032]),
+  check: () => concat([woodClick(0.9, 1.05, 3), 0], [tone([1318, 2637], 0.45, 10, 0.12), 0.02]),
   promote: () => concat([knock(0.8, 1, 4), 0], ...[1047, 1319, 1568, 2093].map((f, i) => [tone([f, f * 2], 0.6, 7, 0.16), 0.05 + i * 0.06])),
   brilliant: () => concat(...[784, 988, 1175, 1568, 1976].map((f, i) => [tone([f, f * 1.5], 0.9, 4.5, 0.15), i * 0.045]), [noiseSweep(0.5, 0.25, 7), 0]),
   good: () => concat([tone([880, 1320], 0.6, 7, 0.2), 0], [tone([1320, 1760], 0.6, 7, 0.14), 0.07]),
@@ -154,12 +177,17 @@ function soundEvents(timeline, glyphs, moveDur) {
       if (m.glyph && glyphs[m.glyph]) ev.push({ t: land + 0.08, name: glyphs[m.glyph] });
     });
     const fxT = s.moves.length ? s.moves[s.moves.length - 1].at + moveDur : s.t0 + (s.transition ? 1 : 0.3);
-    if (s.banner) ev.push({ t: fxT + 0.15, name: s.banner.color === 'red' ? 'impact' : 'cheer' });
+    // olumsuz olayda ses yok (kanal sahibi, 2026-12-14): kırmızı afiş sessiz, olumlu afişte alkış
+    if (s.banner && s.banner.color !== 'red') ev.push({ t: fxT + 0.15, name: 'cheer' });
     if (s.fx.includes('confetti')) ev.push({ t: fxT + 0.05, name: 'cheer', gain: 0.7 });
     if (s.cta) ev.push({ t: s.t0 + 1.5, name: 'pop' }, { t: s.t0 + 1.55, name: 'good' });
   });
   return ev;
 }
+
+// taş sesleri sesin altında, alçak kalır (kanal sahibinin isteği)
+const BOARD_SOUNDS = new Set(['move', 'capture', 'check', 'promote']);
+const BOARD_GAIN = 0.6;
 
 function mix(timeline, opts) {
   const total = buf(timeline.duration);
@@ -167,7 +195,7 @@ function mix(timeline, opts) {
   const cache = {};
   soundEvents(timeline, opts.glyphSfx, opts.moveDur).forEach((e) => {
     cache[e.name] = cache[e.name] || SFX[e.name]();
-    add(total, cache[e.name], e.t, (e.gain ?? 1) * 0.55);
+    add(total, cache[e.name], e.t, (e.gain ?? 1) * 0.55 * (BOARD_SOUNDS.has(e.name) ? BOARD_GAIN : 1));
   });
   let hasVoice = false;
   timeline.steps.forEach((s) => {

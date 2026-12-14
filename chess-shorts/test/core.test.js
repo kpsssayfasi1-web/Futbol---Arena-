@@ -187,3 +187,24 @@ test('Whisper alignment maps text words to heard words and fills numbers in betw
   const fused = speechCheck('At sıçrıyor. Şah mat.', [{ w: 'At', s: 0, e: 0.3 }, { w: 'sıçrıyor.', s: 0.3, e: 1 }, { w: 'Şahmat.', s: 1.2, e: 1.6 }]);
   assert.deepStrictEqual(fused.missing, []);
 });
+
+// Hamle simgeleri (src/icons.js): senaryo işareti önce gelir, yoksa Stockfish kaybına göre sınıf
+test('move icons: glyph wins, otherwise the loss in winning chances decides', () => {
+  const { iconFor, classifyByEval, whiteWinPct } = require('../src/icons');
+  const ev = (cp) => ({ cp, mate: null });
+  assert.strictEqual(whiteWinPct(ev(0)), 50);
+  assert.strictEqual(whiteWinPct({ cp: null, mate: 0, winner: 'b' }), 0);
+  assert.strictEqual(classifyByEval(ev(30), ev(25), 'w'), 'best');
+  assert.strictEqual(classifyByEval(ev(0), ev(-80), 'w'), 'good');
+  assert.strictEqual(classifyByEval(ev(0), ev(-900), 'w'), 'blunder');
+  // siyahın gözünden: beyazın değerlendirmesi yükselirse siyah kaybetmiştir
+  assert.strictEqual(classifyByEval(ev(0), ev(250), 'b'), 'mistake');
+  assert.strictEqual(classifyByEval(ev(0), ev(-250), 'b'), 'best');
+  const move = { color: 'w', eval: ev(-900), glyph: null };
+  assert.strictEqual(iconFor({ move, before: ev(0), isLast: true }), 'blunder');
+  assert.strictEqual(iconFor({ move: { ...move, glyph: '!!' }, before: ev(0), isLast: true }), 'brilliant');
+  assert.strictEqual(iconFor({ scene: { book: true }, move, before: ev(0), isLast: false }), 'book');
+  assert.strictEqual(iconFor({ scene: { icon: false }, move, before: ev(0), isLast: true }), null);
+  assert.strictEqual(iconFor({ scene: { icon: 'miss' }, move, before: ev(0), isLast: true }), 'miss');
+  assert.strictEqual(iconFor({ move, before: ev(0), isLast: true, enabled: false }), null);
+});

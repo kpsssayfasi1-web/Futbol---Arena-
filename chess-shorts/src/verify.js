@@ -38,6 +38,7 @@ const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
 const { narrationChecks, VIEWER } = require('./narration');
+const { ICONS, GLYPH_ICON } = require('./icons');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'verify.json');
@@ -262,6 +263,10 @@ function staticChecks(script, scenes, out) {
       else if (/\b[a-h][1-8]\b/i.test(text)) err(i, `label kare adı içeremez: "${text}"`);
       if (typeof scene.label === 'object' && scene.label.square && !SQ.test(scene.label.square)) err(i, `geçersiz kare "${scene.label.square}" (label)`);
     }
+    // hamle simgeleri (src/icons.js): senaryo işareti ya da elle verilen simge tanınmalı
+    if (scene.glyph != null && !GLYPH_ICON[scene.glyph]) err(i, `bilinmeyen işaret "${scene.glyph}" (glyph: ${Object.keys(GLYPH_ICON).join(' ')})`);
+    if (scene.icon != null && scene.icon !== false && !ICONS.includes(scene.icon)) err(i, `bilinmeyen simge "${scene.icon}" (icon: ${ICONS.join(', ')} ya da false)`);
+    if ((scene.icon != null || scene.book) && !(scene.moves || scene.move)) err(i, 'icon/book yalnızca hamlesi olan sahnede kullanılır');
     if (scene.dim != null && typeof scene.dim !== 'boolean') err(i, 'dim true ya da false olmalı');
     (scene.rings || []).forEach((r) => {
       const sq = typeof r === 'string' ? r : Array.isArray(r) ? r[0] : r && r.square;

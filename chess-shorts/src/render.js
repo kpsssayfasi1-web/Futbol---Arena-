@@ -18,7 +18,8 @@ const MOVE_DUR = 0.34;
 const SHORTS_MAX = 65; // seconds; target 55–60 (YAYIN-PLANI.md)
 const LONG_TARGET = 8 * 60; // seconds; long videos aim for 8+ min (mid-roll ads), never padded (FORMATLAR.md, "Uzun videolar")
 const LONG_MIN = 5 * 60; // seconds; below this a long video is too short
-const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good', '?!': 'dubious', '?': 'blunder', '??': 'blunder' };
+// olumlu işaretlerde kısa, hoş bir ses; olumsuz işaretlerde (?!, ?, ??) ses yok (kanal sahibi, 2026-12-14)
+const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good' };
 
 function parseArgs(argv) {
   const args = { _: [] };

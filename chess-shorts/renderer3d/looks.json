@@ -17,7 +17,7 @@
   "pieces": {
     "klasik": {
       "label": "Klasik (fildişi ve abanoz)", "shape": "klasik",
-      "w": { "color": "#f6efe1", "roughness": 0.34, "clearcoat": 0.6 },
+      "w": { "color": "#e6dcc8", "roughness": 0.38, "clearcoat": 0.6 },
       "b": { "color": "#19181b", "roughness": 0.3, "clearcoat": 0.9 }
     },
     "ahsap": {
@@ -27,7 +27,7 @@
     },
     "modern": {
       "label": "Modern (porselen ve grafit)", "shape": "modern",
-      "w": { "color": "#f7f5f1", "roughness": 0.55, "clearcoat": 0.15 },
+      "w": { "color": "#e9e5dc", "roughness": 0.5, "clearcoat": 0.2 },
       "b": { "color": "#2d3138", "roughness": 0.45, "clearcoat": 0.3, "metalness": 0.15 }
     }
   },
