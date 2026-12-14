@@ -152,7 +152,8 @@ async function build(scriptPath, opts = {}) {
         throw new Error(`Sahne ${i + 1}: geçersiz FEN (${e.message})`);
       }
       line = [];
-      transition = 'chapter';
+      // "dive": kamera bir önceki sahnede bu kareye dalar, yeni pozisyon aynı kareden açılır (bölüm kartı yok)
+      transition = scene.dive ? 'dive' : 'chapter';
     }
     if (scene.goto) {
       const m = marks[scene.goto];
@@ -217,10 +218,16 @@ async function build(scriptPath, opts = {}) {
       lanes: scene.lanes || [],
       lanesAt: scene.lanesAt || null,
       spotlight: scene.spotlight || [],
+      // kamera hareketleri ve etiketler (2026-12-14 demo): önemli anda yaklaşma, kareye dalış, bölüm etiketi
+      focus: scene.focus || null,
+      dive: scene.dive || null,
+      tag: scene.tag || null,
     };
     if (modern) {
       const words = wordTimings(scene.say || '', voFile, speech)
         .map((w) => ({ ...w, start: step.speechStart + w.start, end: step.speechStart + w.end }));
+      const keys = (script.keywords || []).map((k) => k.toLocaleLowerCase('tr-TR'));
+      words.forEach((w) => { w.key = keys.some((k) => w.text.toLocaleLowerCase('tr-TR').replace(/^[^\p{L}]+/u, '').startsWith(k)); });
       step.words = words;
       step.chunks = chunkWords(words, 20, 2);
     }

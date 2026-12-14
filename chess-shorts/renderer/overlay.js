@@ -237,23 +237,64 @@
         // videonun ilk karesinde (konuşma başlamadan) ilk parça tam okunur: kapak gibi dolu ilk kare
         const opening = first && t < words[0].start;
         const alpha = spoken || opening ? 1 : 0.32;
+        // anahtar kelime (senaryoda "keywords"): yeşil yazı; söylenirken yeşil zemin
+        const KEY_BG = '#7ee081';
+        const KEY_TEXT = '#0f7a3f';
         if (active) {
           const k = CS.ease.outCubic(CS.prog(t, word.start, 0.12));
           ctx.save();
           ctx.globalAlpha = k;
-          ctx.fillStyle = theme.accent;
+          ctx.fillStyle = word.key ? KEY_BG : theme.accent;
           CS.roundRect(ctx, wx - 8, wy - size * 0.6, wd.w + 16, size * 1.16, 14);
           ctx.fill();
           ctx.restore();
         }
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = '#121212';
+        ctx.fillStyle = word.key && !active ? KEY_TEXT : '#121212';
         ctx.fillText(wd.segs[0].text, wx, wy);
         ctx.restore();
         wx += wd.w + lay.space;
       });
     });
+    ctx.restore();
+  };
+
+  // ---------- bölüm etiketi (tahtanın üst kenarında, "tag") ----------
+  CS.drawTag = function (ctx, text, age, theme, first) {
+    const label = CS.upperTr(text);
+    const pop = first ? 1 : CS.ease.outBack(CS.prog(age, 0, 0.35), 2);
+    ctx.save();
+    ctx.font = '900 34px Poppins';
+    const w = ctx.measureText(label).width + 56;
+    const h = 54;
+    const cx = L.board.x + L.board.size / 2;
+    const cy = L.board.y + 2;
+    ctx.translate(cx, cy);
+    ctx.scale(0.6 + 0.4 * pop, 0.6 + 0.4 * pop);
+    ctx.globalAlpha = CS.clamp(pop * 1.5);
+    ctx.shadowColor = CS.hexA(theme.accent, 0.6);
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = theme.accent;
+    CS.roundRect(ctx, -w / 2, -h / 2, w, h, h / 2);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+    // içinden geçen ışık
+    const sx = -w / 2 + ((age * 900) % (w + 400)) - 200;
+    ctx.save();
+    CS.roundRect(ctx, -w / 2, -h / 2, w, h, h / 2);
+    ctx.clip();
+    const sg = ctx.createLinearGradient(sx - 60, 0, sx + 60, 0);
+    sg.addColorStop(0, 'rgba(255,255,255,0)');
+    sg.addColorStop(0.5, 'rgba(255,255,255,0.5)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sg;
+    ctx.fillRect(-w / 2, -h / 2, w, h);
+    ctx.restore();
+    ctx.fillStyle = '#0d1328';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 0, 3);
     ctx.restore();
   };
 

@@ -291,6 +291,56 @@
     return { x, y, z, out: o, barAt: am.t + arrive - 0.2 };
   }
 
+  // Önemli an kamerası (sahnede "focus"): kamera verilen karelerin ortasına yaklaşır, bekler, geri çekilir.
+  //   "focus": { "squares": ["d4"], "at": 1.4, "hold": 2.2, "zoom": 1.7 }  (zamanlar sahne başından saniye)
+  // Dalış ("dive": "d1" yeni pozisyonlu sahnede): önceki sahnenin son 0,45 sn'sinde kamera o kareye dalar,
+  // yeni pozisyon aynı karenin içinden geri çekilerek açılır.
+  const DIVE = { in: 0.45, out: 0.6, zin: 6, zout: 3.2 };
+  function clampCam(x, y, z) {
+    const B = L.board;
+    const half = B.size / (2 * z);
+    return { x: Math.min(Math.max(x, B.x + half), B.x + B.size - half), y: Math.min(Math.max(y, B.y + half), B.y + B.size - half), z };
+  }
+  function focusCamera(step, t) {
+    const f = step.focus;
+    if (!f) return null;
+    const orient = TL.meta.orientation;
+    const B = L.board;
+    const pts = (f.squares || [f.square]).map((s) => CS.squareCenter(s, orient));
+    const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length;
+    const cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+    const at = step.t0 + (f.at ?? 0.3);
+    const io = CS.ease.inOutCubic;
+    const k = io(CS.prog(t, at, 0.7)) * (1 - io(CS.prog(t, at + 0.7 + (f.hold ?? 2), 0.6)));
+    if (k <= 0.001) return null;
+    const lerp = (a, b) => a + (b - a) * k;
+    return clampCam(lerp(B.x + B.size / 2, cx), lerp(B.y + B.size / 2, cy), 1 + ((f.zoom ?? 1.7) - 1) * k);
+  }
+  function diveCamera(i, t) {
+    const orient = TL.meta.orientation;
+    const B = L.board;
+    const bc = { x: B.x + B.size / 2, y: B.y + B.size / 2 };
+    const next = TL.steps[i + 1];
+    const step = TL.steps[i];
+    let k = 0;
+    let sq = null;
+    let zmax = 1;
+    if (next && next.dive && t >= next.t0 - DIVE.in) {
+      k = CS.ease.inCubic(CS.prog(t, next.t0 - DIVE.in, DIVE.in));
+      sq = next.dive;
+      zmax = DIVE.zin;
+    } else if (step.dive && step.transition === 'dive' && t < step.t0 + DIVE.out) {
+      k = 1 - CS.ease.outCubic(CS.prog(t, step.t0, DIVE.out));
+      sq = step.dive;
+      zmax = DIVE.zout;
+    }
+    if (!sq || k <= 0.001) return null;
+    const c = CS.squareCenter(sq, orient);
+    const cam = clampCam(bc.x + (c.x - bc.x) * k, bc.y + (c.y - bc.y) * k, 1 + (zmax - 1) * k);
+    cam.flash = k;
+    return cam;
+  }
+
   function computeMateKings() {
     TL._mateKings = [];
     TL.steps.forEach((s, i) => {
@@ -327,7 +377,7 @@
       if (z > 1.001) CS.drawBoard(ctx, theme, orient);
     }
 
-    const cam = mateCamera(t);
+    const cam = mateCamera(t) || diveCamera(i, t) || focusCamera(step, t);
     if (cam && cam.z > 1.001) {
       ctx.translate(L.board.x + L.board.size / 2, L.board.y + L.board.size / 2);
       ctx.scale(cam.z, cam.z);
@@ -368,8 +418,8 @@
       if (sq) CS.drawSquareGlow(ctx, sq, orient, 'rgba(255,40,40,1)', 0.8 + 0.2 * Math.sin(t * 8));
     }
 
-    // rewind crossfade
-    if (step.transition && t < step.t0 + 0.9) {
+    // rewind crossfade (dalışta yeni pozisyon doğrudan görünür)
+    if (step.transition && step.transition !== 'dive' && t < step.t0 + 0.9) {
       const prev = TL.steps[i - 1];
       const p = CS.prog(t, step.t0 + 0.3, 0.5);
       drawPieces(CS.parseFen(prev.fenEnd), null, t, orient, 1 - p);
@@ -399,10 +449,10 @@
     }
     ctx.restore();
 
-    // while the mate camera is in, the board's edges darken a little
+    // while the mate camera is in, the board's edges darken a little (dalışta kesme anında karanlık geçiş)
     if (cam && cam.z > 1.001) {
       const B = L.board;
-      const k = (cam.z - 1) / (CAM.king - 1);
+      const k = cam.flash !== undefined ? cam.flash * 1.4 : Math.min(1, (cam.z - 1) / (CAM.king - 1));
       ctx.save();
       ctx.beginPath();
       ctx.rect(B.x, B.y, B.size, B.size);
@@ -460,6 +510,10 @@
     CS.drawEvalBar(ctx, ev.share, ev.label, TL.meta.orientation, ev.flash, t);
     drawBoardLayer(step, i, t);
     if (ev.delta) CS.drawEvalDelta(ctx, ev.share, ev.delta, TL.meta.orientation);
+    // bölüm etiketi: son "tag"li sahneden itibaren tahtanın üst kenarının üstünde
+    let tagStep = null;
+    for (let k = i; k >= 0; k--) if (TL.steps[k].tag) { tagStep = TL.steps[k]; break; }
+    if (tagStep) CS.drawTag(ctx, tagStep.tag, t - tagStep.t0, theme, tagStep.index === 0);
 
     if (step.timer) {
       if (step.timerStyle === 'overlay') CS.drawTimer(ctx, step.timer, t - step.t0);

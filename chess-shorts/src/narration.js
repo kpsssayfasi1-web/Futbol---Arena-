@@ -125,7 +125,8 @@ function visualEvents(step) {
   at(step.arrows, step.arrowsAt);
   at(step.beams, step.beamsAt);
   at(step.lanes, step.lanesAt);
-  if (step.highlights.length || step.spotlight.length || step.zoom || step.transition || (step.image)) ev.push(step.t0);
+  if (step.highlights.length || step.spotlight.length || step.zoom || step.transition || step.image || step.tag) ev.push(step.t0);
+  if (step.focus) ev.push(step.t0 + (step.focus.at ?? 0.3));
   if (step.threat.length) ev.push(step.t0 + (step.threatAt ?? 0));
   if (step.banner || step.fx.length) ev.push(step.t0 + 0.3);
   return ev;
