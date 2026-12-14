@@ -766,8 +766,11 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
   Altyazının değişmesi bu sayıma girmez.
 * **Görünüm:** ilk karede başlık, maskot, taşlar ve ilk altyazı yerindedir (açılış animasyonu ve karartma yok);
   ses 0,08. saniyede başlar. Balon artık kısa anahtar kelime değil, **söylenen cümleyi kelime kelime** gösterir:
-  2 satırlık parçalar, söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları sesteki
-  duraklamalara (cümle sonu, virgül) ve hece sayısına göre hesaplanır, ayrıca bir şey yazılmaz.
+  2 satırlık parçalar, söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları **Whisper** ile
+  sesten ölçülür (`node src/align.js scripts/<id>.json`; `render.js` kendisi çalıştırır, sonuç `vo/<id>/NN.words.json`
+  olarak depoya girer). Whisper kurulu değilse zamanlar sesteki duraklamalara ve hece sayısına göre tahmin edilir.
+* **Seslendirme kontrolü (Whisper):** ses, metindeki kelimelerin %85'inden azını söylüyorsa (ElevenLabs kelime atladı
+  ya da yanlış okudu) uyarı çıkar; duyulmayan kelimeler listelenir. Uyarı giderilmeden video yayınlanmaz.
   Video doruk anında biter; ardından balonda 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı çıkar.
 * **Eski videolar:** `GECMIS.md`'de 14 Aralık'tan önce yer alan videolar yeniden üretilirse eski görünümüyle çıkar
   ve yeni anlatım kuralları onlara yalnızca uyarı olarak yazılır. Bir senaryoyu elle seçmek için `"legacy": true/false`.

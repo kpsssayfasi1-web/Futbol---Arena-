@@ -170,3 +170,17 @@ test('Shorts rule 10: a stretch of more than 4 s with nothing new on screen is f
   tl.steps[1].arrowsAt = [3];
   assert.deepStrictEqual(staticGaps(tl), []);
 });
+
+// Whisper (src/align.js): metin kelimeleri duyulan kelimelere eşlenir; seslendirme kontrolü atlanan kelimeyi bulur
+test('Whisper alignment maps text words to heard words and fills numbers in between', () => {
+  const { alignedTimes, speechCheck } = require('../src/align');
+  const heard = [{ w: 'Lusena', s: 0, e: 0.5 }, { w: "'nın", s: 0.5, e: 0.68 }, { w: 'kitabı', s: 0.68, e: 1.2 },
+    { w: "1497'de", s: 1.24, e: 2.5 }, { w: 'basıldı.', s: 2.52, e: 3.1 }];
+  const syl = (w) => Math.max(1, (w.match(/[aeıioöuü]/gi) || []).length);
+  const t = alignedTimes(["Lucena'nın", 'kitabı', "1497'de", 'basıldı.'], heard, syl, 3.2);
+  assert.deepStrictEqual(t.map((x) => x.start), [0, 0.68, 1.24, 2.52]);
+  const ok = speechCheck('Kale dördüncü yataya geçiyor.', [{ w: 'Kale', s: 0, e: 1 }, { w: 'dördüncü', s: 1, e: 2 }, { w: 'yataya', s: 2, e: 3 }, { w: 'geçiyor', s: 3, e: 4 }]);
+  assert.strictEqual(ok.ratio, 1);
+  const bad = speechCheck('Kale dördüncü yataya geçiyor.', [{ w: 'Kale', s: 0, e: 1 }, { w: 'geçiyor', s: 1, e: 2 }]);
+  assert.deepStrictEqual(bad.missing, ['dördüncü', 'yataya']);
+});

@@ -60,6 +60,9 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime gösterir, video doruk anında biter ve 1,5 sn
   sessiz "CHESSLAB · ABONE OL" yazısıyla kapanır; `"cta"` sahnesi yazılmaz. 14 Aralık'tan önceki videolar eski
   görünümüyle kalır.
+- **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
+  akar (`vo/<id>/NN.words.json`, depoya girer) ve ses metinden saparsa (kelimelerin %85'inden azı duyulursa) uyarı
+  çıkar; o sahnenin sesi yeniden üretilmeden video yayınlanmaz.
 - 13 Aralık'tan beri uzun videolar "Sıradaki deney ne olsun?" sorusuyla biter; bulmaca ve "Sen olsan?" Short'ları
   izleyiciye soru sorar. Bunların dışında dolgu soru yok.
 - Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
@@ -96,4 +99,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 cd chess-shorts
 npm install
 sudo apt-get install -y stockfish   # ffmpeg ve Chromium ortamda hazır
+python3 -m venv .venv && .venv/bin/pip install faster-whisper   # Whisper: altyazı zamanları ve seslendirme kontrolü
 ```
+
+Whisper modeli (medium, ~1,5 GB) ilk kullanımda indirilir; ortamın ağında xethub kapalı olduğu için `src/align.py`
+indirmeyi `HF_HUB_DISABLE_XET=1` ile yapar. Kurulum yapılmazsa video yine üretilir, altyazı zamanları tahmin edilir.

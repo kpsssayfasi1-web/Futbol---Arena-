@@ -11,6 +11,7 @@ const { writeVoiceoverSheet } = require('./voiceover');
 const { writePublishSheet } = require('./publish');
 const { verifyScript, writeReport } = require('./verify');
 const { staticGaps } = require('./narration');
+const { alignScript } = require('./align');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
@@ -169,6 +170,12 @@ async function main() {
   if (args.name) channel.name = args.name;
   if (args.handle) channel.handle = args.handle;
 
+  // Whisper: seslendirmenin gerçek kelime zamanları (altyazı) ve seslendirme kontrolü (src/align.js)
+  if (!args['no-align']) {
+    const al = alignScript(script);
+    if (al.reason) console.log(`Bilgi: ${al.reason}`);
+    (al.warnings || []).forEach((w) => console.warn(`UYARI: ${w}`));
+  }
   const timeline = await build(path.resolve(scriptPath), { fps, channel, depth: parseInt(args.depth || '20', 10) });
   // Shorts kuralı 10: ekranda 4 sn'den uzun süre hiçbir şey değişmez (yeni videolar; atlamak: --no-verify)
   if (timeline.meta.modern) {

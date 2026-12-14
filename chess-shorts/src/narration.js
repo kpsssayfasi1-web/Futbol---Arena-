@@ -169,6 +169,13 @@ function silences(file) {
 function wordTimings(text, voFile, speech) {
   const sents = sentences(text).map(wordsOf).filter((w) => w.length);
   if (!sents.length) return [];
+  // Whisper zamanları varsa (vo/<id>/NN.words.json, src/align.js) gerçek konuşma zamanları kullanılır
+  const heard = voFile && require('./align').loadWords(voFile);
+  if (heard) {
+    const flat = sents.flatMap((ws, si) => ws.map((w) => ({ w, si })));
+    const times = require('./align').alignedTimes(flat.map((x) => x.w), heard, syllables, speech);
+    if (times) return flat.map((x, k) => ({ text: x.w, start: times[k].start, end: times[k].end, sentence: x.si }));
+  }
   // bölümler: cümle sonunda ve virgülde biten kelime grupları
   const parts = [];
   sents.forEach((ws, si) => {
