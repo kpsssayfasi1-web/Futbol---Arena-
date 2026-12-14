@@ -1,17 +1,19 @@
-// ChessLab 3B kamera (v3, 2026-12-14): kanal sahibinin "referans videodaki gibi daha canlı" isteği.
+// ChessLab 3B kamera (v4, 2026-12-14): önce "referans videodaki gibi daha canlı" (v3), sonra "hareketi biraz düşür,
+// orta olsun" isteği. v4: açılar ve yaklaşma v3'ün yaklaşık %60'ı, sahne başında sert kesme yok (kamera yumuşakça
+// savrulur), sarsıntı hafif.
 // Her hamle kendi çekimidir: kamera hamlenin olduğu bölgeye 5–6 kare genişliğinde yaklaşır, her hamlede farklı
 // bir açıdan (sağdan, soldan, daha dik ya da daha yatık) bakar, taş giderken onu izler; inişte kısa bir sarsıntı
 // verir, sonra hiç durmadan yavaşça yaklaşıp döner. Sahne geçişlerinde keskin kesme yapılır (whoosh sesiyle aynı an).
 // Yol açılışta 120 Hz'de bir kez hesaplanır (kritik sönümlü yay); her kare t'nin saf fonksiyonu kalır.
 
 const HZ = 120;
-const OMEGA = 6.2; // hızlı ama yumuşak savrulma (~0,6 sn)
+const OMEGA = 4.4; // orta hızda savrulma (~0,9 sn)
 const FRAME_K = 0.2805; // 2·tan(fov/2)·(W/H): görünen genişlik = mesafe × FRAME_K
 export const BASE = { tx: 0, tz: -0.75, dist: 27, azim: 0, elev: 60 };
 const KEYS = Object.keys(BASE);
 // hamle çekimlerinin açı sırası: art arda iki çekim aynı yerden bakmaz
-const ANGLES = [-10, 8, -5, 11, -12, 6, -8, 10];
-const ELEVS = [61, 65, 58, 67, 62, 59, 66, 57];
+const ANGLES = [-6, 5, -3, 7, -7, 4, -5, 6];
+const ELEVS = [61, 63, 59, 64, 62, 60, 63, 59];
 
 export function makeCameraPath(ctx) {
   const { TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur } = ctx;
@@ -29,25 +31,25 @@ export function makeCameraPath(ctx) {
     const follow = 0.3 + 0.55 * ease.inOut(prog(t, m.at, moveDur));
     const c = { x: lerp(a.x, b.x, follow), z: lerp(a.z, b.z, follow) };
     const span = Math.hypot(b.x - a.x, b.z - a.z);
-    const width = clamp(span * 0.5 + 5.0, 5.4, 6.9);
+    const width = clamp(span * 0.5 + 5.6, 6.0, 7.6);
     const side = c.x > 0.8 ? 1 : c.x < -0.8 ? -1 : 0;
-    const azim = clamp(ANGLES[idx % ANGLES.length] + side * 3, -14, 14);
+    const azim = clamp(ANGLES[idx % ANGLES.length] + side * 2, -9, 9);
     // inişten sonra: yavaş yaklaşma ve aynı yönde dönmeye devam
     const after = Math.max(0, t - landing(m));
     const drift = Math.min(after, 3);
     return {
-      tx: clamp(c.x * 0.75, -1.9, 1.9),
-      tz: clamp(c.z * 0.7 + 0.1, -2.4, 2.2),
-      dist: (width / FRAME_K) * (1 - 0.025 * drift),
-      azim: azim + Math.sign(azim || 1) * 0.9 * drift,
-      elev: ELEVS[idx % ELEVS.length] + 0.8 * drift,
+      tx: clamp(c.x * 0.65, -1.6, 1.6),
+      tz: clamp(c.z * 0.6 + 0.1, -2.1, 1.9),
+      dist: (width / FRAME_K) * (1 - 0.012 * drift),
+      azim: azim + Math.sign(azim || 1) * 0.45 * drift,
+      elev: ELEVS[idx % ELEVS.length] + 0.4 * drift,
     };
   }
   // hamlesi olmayan ya da ilk hamlesi gelmemiş sahne: tahtanın tamamına yakın, yavaşça dönen genel çekim
   function wideShot(t, st) {
     const k = clamp((t - st.t0) / Math.max(1, st.t1 - st.t0));
     const dir = st.index % 2 ? -1 : 1;
-    return { ...BASE, dist: BASE.dist * (1.02 - 0.08 * k), azim: dir * lerp(-9, 9, k), elev: BASE.elev + 4 * k };
+    return { ...BASE, dist: BASE.dist * (1.02 - 0.05 * k), azim: dir * lerp(-5, 5, k), elev: BASE.elev + 3 * k };
   }
   function focusShot(f) {
     const c = centroid(f.squares || [f.square]);
@@ -67,7 +69,7 @@ export function makeCameraPath(ctx) {
         const i = here[0];
         const m = moves[i].m;
         pose = moveShot(m.at - 0.6, m, i + 3);
-        pose.dist *= 1.15 - 0.05 * prog(t, st.t0, Math.max(0.5, m.at - 0.6 - st.t0));
+        pose.dist *= 1.1 - 0.04 * prog(t, st.t0, Math.max(0.5, m.at - 0.6 - st.t0));
       }
     } else {
       // hamlesiz sahne: önceki sahnenin son çekimi sürüyorsa onunla devam, yoksa genel çekim
@@ -85,13 +87,13 @@ export function makeCameraPath(ctx) {
     if (mate) {
       const s = t - mate.t;
       const k = mate.king ? sqXZ(mate.king) : { x: 0, z: 0 };
-      pose = { tx: k.x * 0.25, tz: BASE.tz + k.z * 0.2, dist: BASE.dist * 1.04, azim: -3 - 8 * (1 - Math.exp(-s / 1.4)), elev: BASE.elev + 8 };
+      pose = { tx: k.x * 0.25, tz: BASE.tz + k.z * 0.2, dist: BASE.dist * 1.04, azim: -2 - 5 * (1 - Math.exp(-s / 1.6)), elev: BASE.elev + 8 };
     }
     return pose;
   }
 
-  // keskin kesmeler: sahne başında (geri sarma ve dalış hariç) kamera yeni çekime atlar
-  const cuts = TL.steps.filter((st) => st.index > 0 && !st.transition).map((st) => st.t0);
+  // v4: sert kesme yok; kamera her yeni çekime yayla süzülür
+  const cuts = [];
   const n = Math.ceil(TL.duration * HZ) + 2;
   const samples = KEYS.map(() => new Float32Array(n));
   const cur = { ...target(0) };
@@ -112,7 +114,7 @@ export function makeCameraPath(ctx) {
     });
   }
   // inişte kısa sarsıntı (yalnızca alışta, şahta ve matta)
-  const shakes = moves.filter(({ m }) => m.captured || m.check).map(({ m }) => ({ t: landing(m), amp: m.mate ? 1.6 : m.captured ? 0.9 : 0.7 }));
+  const shakes = moves.filter(({ m }) => m.captured || m.check).map(({ m }) => ({ t: landing(m), amp: m.mate ? 0.9 : m.captured ? 0.5 : 0.4 }));
 
   return function pathPose(t) {
     const x = clamp(t * HZ, 0, n - 1.001);

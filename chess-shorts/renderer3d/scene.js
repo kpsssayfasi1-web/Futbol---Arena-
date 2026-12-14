@@ -12,12 +12,12 @@ import { buildSvgPieceGeometries } from './svgpieces.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawIcon, ICON_STYLE } from './icons.js';
 import { W, H, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, clamp, prog, lerp, ease, upperTr, setOrient, orient, sqXZ, parseFen, makeCanvas, rng } from './util.js';
-import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, dangerRing, closingIn, dotPath, burst, ringSpec, drawLights } from './marks.js';
+import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, fuseLine, heatSquare, shockwave, dotPath, burst, ringSpec, drawLights } from './marks.js';
 import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
 import { drawHost, hostMoods } from './host.js';
 
 
-const MOVE_DUR = 0.34; // src/render.js ile aynı: taş sesi bu sürenin sonunda
+let MOVE_DUR = 0.56; // build.js'teki meta.moveDur (init'te okunur): taş sesi bu sürenin sonunda
 const out = document.getElementById('c');
 const ctx = out.getContext('2d');
 const glCanvas = document.getElementById('gl');
@@ -425,19 +425,24 @@ function drawMarks(state, t) {
   }
   (st.highlights || []).forEach(([sq, col]) => roundSq(sq, ARROW[col] || col || MUSTARD, 0.55));
   (st.threat || []).forEach((sq, i) => {
-    const k = prog(t, st.t0 + (st.threatAt ? st.threatAt[i] : 0.3), 0.3);
-    dangerRing(sq, DANGER, t, k, lerp(1.4, 1, ease.out(k)));
+    const at = st.t0 + (st.threatAt ? st.threatAt[i] : 0.3);
+    if (t < at) return;
+    const from = (st.threatFrom && st.threatFrom[i]) || [];
+    from.forEach((f) => fuseLine(f, sq, DANGER, t, prog(t, at, 0.45)));
+    heatSquare(sq, DANGER, t, prog(t, at + (from.length ? 0.35 : 0), 0.3));
   });
   const mate = mateInfo(t);
   if (mate && mate.t >= st.t0 - 0.01) {
     const k = prog(t, mate.t, 0.25);
-    roundSq(mate.king, DANGER, 0.8 * k, 4);
-    dangerRing(mate.king, DANGER, mate.t + 0.4, k, lerp(1.6, 1.1, ease.out(k))); // mat: halka durur, oklar kilitlenir
-    ring(mate.king, DANGER, ((t - mate.t) % 1.1) / 1.1, 1.6);
+    (mate.move.checkers || []).forEach((f) => fuseLine(f, mate.king, DANGER, t, 1, k));
+    heatSquare(mate.king, DANGER, t, k, true);
+    shockwave(mate.king, DANGER, t - mate.t, k);
   } else if (last && last.check && !anim) {
     const ks = kingSquare(parseFen(last.fen), last.color === 'w' ? 'b' : 'w');
-    dangerRing(ks, DANGER, t, 1);
-    closingIn(ks, DANGER, t, 1);
+    const age = t - landing(last);
+    (last.checkers || []).forEach((f) => fuseLine(f, ks, DANGER, t, prog(age, 0, 0.3)));
+    heatSquare(ks, DANGER, t, prog(age, 0.1, 0.25));
+    shockwave(ks, DANGER, age, 1);
   }
   // hamleden önce: hedefte nişangâh kapanır, noktalı yol uzanır
   st.moves.forEach((m) => {
@@ -457,7 +462,6 @@ function drawMarks(state, t) {
     const col = sideColor(m.color);
     ring(m.to, col, (t - landing(m)) / 0.8, 1.9);
     if (m.captured) burst(captureSquare(m), col, (t - landing(m) + 0.05) / 0.6, i + 1);
-    if (m.check) ring(kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w'), DANGER, (t - landing(m) - 0.05) / 1.0, 2.2);
     if (m.icon && ICON_STYLE[m.icon]) ring(m.to, ICON_STYLE[m.icon].bg, (t - landing(m) - 0.12) / 0.9, 1.5);
   });
   (st.rings || []).forEach((r, i) => {
@@ -481,7 +485,7 @@ function placePieces(state, t) {
   // nabız: hale kalınlaşıp incelir, ışıma yanıp söner (matta sabit ve güçlü)
   const pulse = 0.5 + 0.5 * Math.sin(t * 6.5);
   const mated = mate && mate.t >= st.t0 - 0.01;
-  OUTLINE.hot.userData.width.value = mated ? 0.026 : 0.014 + 0.012 * pulse;
+  OUTLINE.hot.userData.width.value = mated ? 0.022 : 0.012 + 0.008 * pulse;
   OUTLINE.hot.opacity = mated ? 1 : 0.55 + 0.45 * pulse;
   const put = (sq, pc, pos, o = {}) => {
     const kind = pc.type + pc.color;
@@ -515,7 +519,13 @@ function placePieces(state, t) {
       const a = prog(t, landing(last), 0.3);
       if (a < 1) squash = 1 - Math.sin(a * Math.PI) * 0.12 * (1 - a);
     }
-    put(sq, pc, sqXZ(sq), { squash });
+    // şah çekilen şah kısa bir an titrer (devrilmez): sarsıntı 0,5 sn içinde söner
+    let tiltZ = 0;
+    if (last && last.check && !anim && pc.type === 'k' && pc.color !== last.color) {
+      const a = t - landing(last);
+      if (a >= 0 && a < 0.5) tiltZ = Math.sin(a * 60) * 0.06 * (1 - a / 0.5);
+    }
+    put(sq, pc, sqXZ(sq), { squash, tiltZ });
   });
   // alınan taş: vuran taş inerken dönerek küçülür ve tahtaya gömülür, yerinde kıvılcım kalır (şah hiç alınmaz)
   const vanish = (sq, pc, k) => {
@@ -631,6 +641,7 @@ function renderFrame(t) {
 }
 async function init(tl) {
   TL = tl;
+  MOVE_DUR = TL.meta.moveDur || 0.34;
   setOrient(tl.meta.orientation);
   YOU = (tl.meta.orientation || 'white') === 'white' ? 'w' : 'b';
   buildLook(tl.meta.board, tl.meta.pieces3d);

@@ -213,7 +213,7 @@ async function main() {
   const outDir = path.join(ROOT, 'build', timeline.id);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: MOVE_DUR, music: args.music || 'synth' });
+  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music: args.music || 'synth' });
   if (audio.voice) timeline.envelope = mouthEnvelope(audio.voice, fps);
   const wavFile = path.join(outDir, 'audio.wav');
   writeWav(wavFile, audio.samples);

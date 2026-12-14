@@ -21,6 +21,9 @@ const TIMING = {
   moveGap: 0.62, // spacing of moves in multi-move scenes
   fastGap: 0.5, // fast-forward scenes ("fast": true) that play a long finish
   moveDuration: 0.34,
+  // 3B masa: taş havada daha uzun süzülür (kanal sahibi, 14 Aralık: "hamle hızı biraz yavaş olsun")
+  moveDuration3d: 0.56,
+  moveGap3d: 0.95,
   ctaMin: 4.2,
   introPad: 0.6, // board intro animation before the first line (old videos)
   outro: 1.5, // Shorts kuralı 12: kapanış yazısı en fazla 1,5 sn (yeni videolar)
@@ -80,6 +83,11 @@ function moveRecord(chess, san, sceneIndex) {
     stalemate: chess.isStalemate(),
     moveNumber: parseInt(fenBefore.split(' ')[5], 10),
   };
+  // şah veren taşlar (3B'de şaha uzanan tehdit hattı bunlardan çizilir)
+  if (rec.check) {
+    const king = chess.board().flat().find((p) => p && p.type === 'k' && p.color !== mv.color);
+    rec.checkers = chess.attackers(king.square, mv.color);
+  }
   if (mv.flags.includes('k') || mv.flags.includes('q')) {
     const rank = mv.color === 'w' ? '1' : '8';
     rec.rook = mv.flags.includes('k') ? { from: 'h' + rank, to: 'f' + rank } : { from: 'a' + rank, to: 'd' + rank };
@@ -147,11 +155,11 @@ async function evaluateAll(fens, depth) {
   return (fen) => cache[`${depth}|${fen}`];
 }
 
-function sceneDuration(scene, speech, moveCount) {
+function sceneDuration(scene, speech, moveCount, pace) {
   const timed = Array.isArray(scene.movesAt) && scene.movesAt.length === moveCount && moveCount > 0;
   const moveSpan = !moveCount ? 0
-    : timed ? scene.movesAt[moveCount - 1] + TIMING.moveDuration + 0.5
-      : TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : TIMING.moveGap) + TIMING.moveDuration + 0.5;
+    : timed ? scene.movesAt[moveCount - 1] + pace.dur + 0.5
+      : TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : pace.gap) + pace.dur + 0.5;
   let d = Math.max(TIMING.minScene, speech + TIMING.tailPad, moveSpan);
   if (scene.timer) d = Math.max(d, scene.timer + 1.2);
   if (scene.cta) d = Math.max(d, TIMING.ctaMin);
@@ -171,6 +179,8 @@ async function build(scriptPath, opts = {}) {
   // Eski videolar yeniden üretilirse eski görünümüyle çıkar. Şimdilik yalnızca dikey Shorts.
   const style = styleOf({ ...script, id });
   const modern = style >= 2 && layout === 'portrait';
+  const is3d = script.renderer ? script.renderer === '3d' : modern;
+  const pace = is3d ? { dur: TIMING.moveDuration3d, gap: TIMING.moveGap3d } : { dur: TIMING.moveDuration, gap: TIMING.moveGap };
   let t = modern ? 0 : TIMING.introPad;
   let line = []; // move list currently on the board
   const chapters = []; // long videos: a scene with "chapter" + "fen" starts a new position
@@ -207,9 +217,9 @@ async function build(scriptPath, opts = {}) {
 
     const voFile = findVoiceFile(voDir, i);
     const speech = voFile ? audioDuration(voFile) : estimateSpeech(scene.say);
-    const dur = sceneDuration(scene, speech, moves.length);
+    const dur = sceneDuration(scene, speech, moves.length, pace);
     const gap = moves.length > 1
-      ? scene.fast ? TIMING.fastGap : Math.min(1.1, Math.max(TIMING.moveGap, (speech - 0.4) / moves.length))
+      ? scene.fast ? TIMING.fastGap : Math.min(1.3, Math.max(pace.gap, (speech - 0.4) / moves.length))
       : 0;
 
     // "movesAt": one start time per move (seconds from the scene start), to follow the narration
@@ -247,6 +257,11 @@ async function build(scriptPath, opts = {}) {
       theme: scene.theme || null, // a scene may show another board theme
       lastMoveColor: scene.lastMoveColor || null, // overrides the theme's last-move colour
       threat: scene.threat || [], // squares whose pieces shake briefly: they are under attack
+      // her tehdit karesine saldıran taşlar (sahne sonundaki pozisyonda): 3B tehdit hattı
+      threatFrom: (scene.threat || []).map((sq) => {
+        const pc = chess.get(sq);
+        return pc ? chess.attackers(sq, pc.color === 'w' ? 'b' : 'w') : [];
+      }),
       // timing to match the narration, in seconds from the scene start: when each arrow is drawn
       // and when the threatened pieces shake
       arrowsAt: scene.arrowsAt || null,
@@ -313,6 +328,7 @@ async function build(scriptPath, opts = {}) {
       board: script.board || null,
       pieces3d: script.pieces || null,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır
+      moveDur: pace.dur,
       host: modern && (!script.renderer || script.renderer === '3d') && script.host !== false,
       style,
       modern,

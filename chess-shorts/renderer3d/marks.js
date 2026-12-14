@@ -205,46 +205,92 @@ export function drawLights(st, t) {
 
 // Tehdit halkası (ChessLab): taşın altında yumuşak kırmızı ışık ve yavaş dönen kesik çizgili çember;
 // üç küçük ok çembere doğru içeri bakar (taş baskı altında)
-export function dangerRing(sq, color, t, alpha = 1, size = 1) {
-  if (alpha <= 0) return;
-  const p = px(sq);
-  const r = MPX * 0.44 * size;
+// --- Tehdit ve şah (v3, 2026-12-14: "şah ve tehditteki animasyonu daha iyi yapalım") ------------------------------
+// Fikir "fitil": saldıran taştan hedefe kızgın bir hat yanarak uzanır, üzerinde kıvılcım akar; hedef kare ısınır
+// (kenarları kor gibi parlar, içi açık kalır, taş görünür). Şahta ayrıca şahtan dışarı şok dalgası yayılır.
+
+// fitil hattı: k (0→1) hattın yanarak uzaması; hat hedef karenin kenarında durur
+export function fuseLine(fromSq, toSq, color, t, k = 1, alpha = 1) {
+  if (k <= 0 || alpha <= 0) return;
+  const a = px(fromSq);
+  const b = px(toSq);
+  const len = Math.hypot(b.x - a.x, b.y - a.y);
+  if (len < 1) return;
+  const ux = (b.x - a.x) / len;
+  const uy = (b.y - a.y) / len;
+  const s0 = MPX * 0.3; // saldıran taşın dibinden başlar
+  const s1 = len - MPX * 0.46; // hedef karenin kenarı
+  const head = lerp(s0, s1, ease.inOut(clamp(k)));
+  const P = (d) => [a.x + ux * d, a.y + uy * d];
   mctx.save();
-  mctx.translate(p.x, p.y);
-  const glow = mctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.25);
-  glow.addColorStop(0, color + 'aa');
-  glow.addColorStop(1, color + '00');
-  mctx.globalAlpha = alpha * (0.7 + 0.3 * Math.sin(t * 6.5));
-  mctx.fillStyle = glow;
-  mctx.beginPath(); mctx.arc(0, 0, r * 1.25, 0, Math.PI * 2); mctx.fill();
   mctx.globalAlpha = alpha;
-  mctx.rotate(t * 0.9);
-  mctx.strokeStyle = color;
-  mctx.lineWidth = 6;
-  mctx.setLineDash([16, 11]);
-  mctx.beginPath(); mctx.arc(0, 0, r, 0, Math.PI * 2); mctx.stroke();
-  mctx.setLineDash([]);
-  mctx.fillStyle = color;
-  for (let i = 0; i < 3; i++) {
-    mctx.save();
-    mctx.rotate((i * Math.PI * 2) / 3);
-    const d = r * (1.42 - 0.12 * (0.5 + 0.5 * Math.sin(t * 6.5)));
-    mctx.beginPath(); mctx.moveTo(d - 20, 0); mctx.lineTo(d + 4, -13); mctx.lineTo(d + 4, 13); mctx.closePath(); mctx.fill();
-    mctx.restore();
+  mctx.lineCap = 'round';
+  // dış ışıma
+  mctx.strokeStyle = color + '40';
+  mctx.lineWidth = 30;
+  mctx.beginPath(); mctx.moveTo(...P(s0)); mctx.lineTo(...P(head)); mctx.stroke();
+  // çekirdek: uçtan geriye doğru koyulaşan hat
+  const g = mctx.createLinearGradient(...P(s0), ...P(Math.max(head, s0 + 1)));
+  g.addColorStop(0, color + '66');
+  g.addColorStop(1, color);
+  mctx.strokeStyle = g;
+  mctx.lineWidth = 9;
+  mctx.beginPath(); mctx.moveTo(...P(s0)); mctx.lineTo(...P(head)); mctx.stroke();
+  // yanan uç (hat uzarken) ya da hat boyunca akan kıvılcımlar (hat tamamlanınca)
+  const sparks = k < 1 ? [head] : [0, 0.5].map((o) => lerp(s0, s1, ((t * 0.9 + o) % 1)));
+  sparks.forEach((d) => {
+    const [x, y] = P(d);
+    const sg = mctx.createRadialGradient(x, y, 0, x, y, 26);
+    sg.addColorStop(0, '#fff6e0');
+    sg.addColorStop(0.35, color + 'ee');
+    sg.addColorStop(1, color + '00');
+    mctx.fillStyle = sg;
+    mctx.beginPath(); mctx.arc(x, y, 26, 0, Math.PI * 2); mctx.fill();
+  });
+  // hedefte ok başı: kısa, kalın bir çentik
+  if (k >= 1) {
+    const [x, y] = P(s1);
+    mctx.fillStyle = color;
+    mctx.translate(x, y);
+    mctx.rotate(Math.atan2(uy, ux));
+    mctx.beginPath(); mctx.moveTo(6, 0); mctx.lineTo(-20, -15); mctx.lineTo(-13, 0); mctx.lineTo(-20, 15); mctx.closePath(); mctx.fill();
   }
   mctx.restore();
 }
-// Şah baskısı: köşeli dalgalar dışarıdan şaha doğru daralır (dalganın tersi)
-export function closingIn(sq, color, t, alpha = 1) {
+
+// ısınan kare: kenarlar kor gibi parlar, ortası açık; nefes alır gibi yanıp söner (frozen: matta sabit ve güçlü)
+export function heatSquare(sq, color, t, alpha = 1, frozen = false) {
+  if (alpha <= 0) return;
+  const p = px(sq);
+  const h = MPX / 2 - 5;
+  const breath = frozen ? 1 : 0.72 + 0.28 * Math.sin(t * 5.2);
+  mctx.save();
+  mctx.globalAlpha = alpha * breath;
+  const g = mctx.createRadialGradient(p.x, p.y, h * 0.35, p.x, p.y, h * 1.45);
+  g.addColorStop(0, color + '18');
+  g.addColorStop(0.6, color + '88');
+  g.addColorStop(1, color + 'ee');
+  mctx.fillStyle = g;
+  mctx.beginPath(); mctx.roundRect(p.x - h, p.y - h, h * 2, h * 2, 20); mctx.fill();
+  mctx.globalAlpha = alpha;
+  mctx.strokeStyle = color;
+  mctx.lineWidth = frozen ? 9 : 5 + 2 * breath;
+  mctx.beginPath(); mctx.roundRect(p.x - h + 3, p.y - h + 3, h * 2 - 6, h * 2 - 6, 18); mctx.stroke();
+  mctx.restore();
+}
+
+// şok dalgası: şahtan dışarı iki ince halka yayılıp söner (age: şahın gelişinden beri geçen süre)
+export function shockwave(sq, color, age, alpha = 1) {
+  if (age < 0 || alpha <= 0) return;
   const p = px(sq);
   mctx.save();
   mctx.strokeStyle = color;
-  for (let k = 0; k < 2; k++) {
-    const a = ((t * 1.1 + k * 0.5) % 1);
-    const half = lerp(1.5, 0.52, ease.out(a)) * MPX;
-    mctx.globalAlpha = alpha * Math.sin(a * Math.PI) * 0.85;
-    mctx.lineWidth = lerp(5, 12, a);
-    mctx.beginPath(); mctx.roundRect(p.x - half, p.y - half, half * 2, half * 2, half * 0.3); mctx.stroke();
+  for (let w = 0; w < 2; w++) {
+    const a = ((age + w * 0.6) % 1.2) / 1.2;
+    const r = lerp(0.42, 1.55, ease.out(a)) * MPX;
+    mctx.globalAlpha = alpha * (1 - a) * 0.8;
+    mctx.lineWidth = lerp(10, 2, a);
+    mctx.beginPath(); mctx.arc(p.x, p.y, r, 0, Math.PI * 2); mctx.stroke();
   }
   mctx.restore();
 }
