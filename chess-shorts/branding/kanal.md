@@ -18,7 +18,7 @@ harflerin kendisine dokunmadan, harf aralığı kadar kapatıldı; banner'lar ve
 | `chess-lab-banner-siyah.png` | 2560×1440 | Banner (önerilen, koyu) |
 | `chess-lab-banner-beyaz.png` | 2560×1440 | Banner (açık alternatif) |
 | `kapak-referans.jpg` | 1670×941 | Kapak stilinin referansı (KAPAK-STILI.md) |
-| `kapak-logo.png` | 1224×440 | Kapaklarda sağ alttaki beyaz yatay logo (at · CHESSLAB · taç) |
+| `kapak-logo.png` | 1224×440 | Kapaklarda maskotun olmadığı alt köşedeki beyaz yatay logo (at · CHESSLAB · taç) |
 
 ## Önceki denemeler
 

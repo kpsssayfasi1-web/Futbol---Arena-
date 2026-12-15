@@ -13,7 +13,8 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 ## 1. Sabit kurallar (her kapakta aynı)
 
 ### 1.1 Logo ve kanal adı
-* Yer: **sağ alt köşe**, kenarlardan genişliğin yaklaşık %3'ü kadar içeride. Başka bir köşeye taşınmaz.
+* Yer: **maskotun olmadığı alt köşe**, kenarlardan genişliğin yaklaşık %3'ü kadar içeride. Maskot soldaysa sağ
+  alt, sağdaysa sol alt köşe (maskot ortadaysa sağ alt). Üst köşelere ve kapağın ortasına konmaz.
 * Biçim: soldan sağa **beyaz at simgesi · ince dikey beyaz çizgi · "CHESSLAB"**; yazının altında ortada küçük bir
   taç, tacın iki yanında ince yatay çizgiler. Hepsi beyaz, ince koyu lacivert konturlu ve hafif gölgeli.
 * Boyut: logonun genişliği kapak genişliğinin **%20–23'ü** (1280x720'de yaklaşık 270 px).
@@ -23,7 +24,8 @@ değişir. Bir şey sabit listede yoksa değişkendir.
   `branding/kapak-logo.png` üstüne yapıştırılır. Logonun doğruluğu her kapakta gözle kontrol edilir.
 
 ### 1.2 Başlık yazısı (kullanım kuralları)
-* Yer: **üst orta ile sağ arası**, maskotun sağında. Maskotun yüzünü ve kahraman taşı kapatmaz.
+* Yer: **değişebilir** (referansta üst orta-sağ). Hangi yerde olursa olsun maskotun yüzünü, kahraman taşı ve
+  logoyu kapatmaz; logonun köşesine girmez. Genelde maskotun karşı tarafında ya da üstte durur.
 * **En fazla 4 kelime** (sayı ve "vs" dahil), **2–3 satır**, alt alta ve ortalı. Bir iddia ya da soru.
 * Hepsi **BÜYÜK HARF**, Türkçe harfler doğru: **İ (noktalı), Ş, Ğ, Ü, Ö, Ç**. "DESENI" değil "DESENİ".
   Kare adı yazılmaz ("G3" olur); hamle yazılmaz.
@@ -39,7 +41,7 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 * Başka yazı yok: alt yazı, slogan, ok yanına not, "PART 2" gibi ek yazılar konmaz (tek istisna aşağıdaki rozet).
 
 ### 1.3 Seri rozeti (yalnızca seri devamında)
-* Bir video adı konmuş bir serinin devamıysa ("7 Mat Deseni" → "7 Mat Deseni Daha") **sağ üst köşede** sarı-altın,
+* Bir video adı konmuş bir serinin devamıysa ("7 Mat Deseni" → "7 Mat Deseni Daha") **maskotun olmadığı üst köşede** (logoyla aynı taraf) sarı-altın,
   yuvarlak köşeli bir rozet içinde koyu lacivert **#2, #3…** yazar. Seri değilse rozet yoktur.
 * Rozette "Ders", "Bölüm", "Part" yazmaz; ders numarası yasağı (FORMATLAR.md) geçerlidir, yalnızca seri sırası "#N".
 
@@ -47,12 +49,14 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 * 3B, Pixar tarzı çizgi film genç: **gür, kıvırcık koyu kahverengi saç**, **kalın siyah çerçeveli yuvarlak gözlük**,
   iri kahverengi gözler, kalın koyu kaşlar, pembe yanaklar.
 * **Orman yeşili kapüşonlu**, beyaz bağcıklı; göğsün sol altında **beyaz at (satranç atı) arması**.
-* Yer: **sol taraf**, kadrajın yaklaşık %40'ı; göğüsten yukarı, alt kenardan kesik. Kapakta tek maskot olur;
+* Yer: **değişebilir** (sol, sağ ya da orta; referansta sol). Kadrajın yaklaşık %40'ı, göğüsten yukarı, alt
+  kenardan kesik. Logonun köşesini maskotun yeri belirler (1.1). Kapakta tek maskot olur;
   gerçek kişi fotoğrafı, ikinci karakter yok.
 * Saç, gözlük, kapüşonlu ve arma hiçbir kapakta değişmez.
 
 ### 1.5 Düzen, renk ve ışık
-* **En fazla 3 öğe:** maskot (sol), başlık (üst orta-sağ), kahraman sahne (sağ alt: tahta ve taş). Logo ve rozet sayılmaz.
+* **En fazla 3 öğe:** maskot, başlık, kahraman sahne (tahta ve taş). Logo ve rozet sayılmaz. Referans düzen
+  maskot solda, başlık üst orta-sağda, tahta sağ altta; maskot ve başlığın yeri değişebilir, öğeler birbirini kapatmaz.
 * Zemin: **koyu lacivert** (#001438 – #011744 civarı), kenarlara doğru kararır. Başlığın arkasında sıcak
   altın-turuncu ışık patlaması.
 * Işık: sıcak altın ışık üstten ve sahnenin arkasından; maskotta yumuşak stüdyo ışığı. Yüksek kontrast, doygun renk.
@@ -62,11 +66,13 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 
 ## 2. Değişebilenler (videonun konusuna göre)
 
+* **Maskotun yeri** (sol, sağ, orta) ve buna bağlı olarak logonun köşesi (1.1).
+* **Başlığın yeri** (1.2'deki sınırlar içinde).
 * **Maskotun ifadesi, bakışı, açısı ve hareketi:** her kapakta farklı (DEVIR-NOTU.md kuralı). Örnek: kaşı kalkık
   bilmiş gülüş, şaşkın ağız açık, kollar kavuşturulmuş özgüven, elini çenesine koymuş, eliyle tahtayı gösteren,
   şaşkınlıkla gözlüğünü tutan. Elinde konuyla ilgili bir taş tutabilir ya da hiç tutmayabilir.
 * **Başlık metni**, vurgu rengi (altın-sarı, kırmızı, turkuaz, yeşil…) ve yazının dokusu (degrade, parlama,
-  metalik) konuya göre değişir. Değişmeyen: 1.2'deki kurallar (yer, kelime sayısı, kontur, okunurluk).
+  metalik) konuya göre değişir. Değişmeyen: 1.2'deki kurallar (kelime sayısı, Türkçe harfler, kontur, okunurluk).
 * **Taşlar:** hangi taşlar, kaç taş ve rengi konuya göre (mat videosunda şah, vezir deneyinde vezir ve 8 piyon…).
   Kahraman taş tek ve büyük olur; kalabalık pozisyon kurulmaz. Mat olan şah devrilmiş çizilmez.
 * **Tahta:** açı (alçak yan açı, kuşbakışı yakın, çapraz), tahta renkleri (yeşil-krem, kahverengi, mermer, mavi…)
@@ -76,11 +82,11 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 ## 3. Shorts (9:16) yerleşimi
 
 Aynı stil, dikey yerleşim:
-* **Başlık üstte** (üst %30), ortalı, 2–3 satır; arkasında ışık patlaması.
-* **Maskot ortada-solda**, göğüsten yukarı; **tahta ve kahraman taş altta-sağda**.
-* **Logo sağ altta**, ama alt kenardan yüksekliğin %10'u kadar yukarıda (Shorts arayüzü alt şeridi kapatır);
+* **Başlık** genelde üst %30'da, 2–3 satır; arkasında ışık patlaması. Yeri değişebilir.
+* **Maskot** ortada solda ya da sağda, göğüsten yukarı; **tahta ve kahraman taş** maskotun karşı tarafında, altta.
+* **Logo maskotun olmadığı alt köşede**, ama alt kenardan yüksekliğin %10'u kadar yukarıda (Shorts arayüzü alt şeridi kapatır);
   genişliği kapağın %32–36'sı.
-* Seri rozeti varsa sağ üstte, başlığın üstüne binmeden.
+* Seri rozeti varsa maskotun olmadığı üst köşede, başlığın üstüne binmeden.
 
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 
@@ -94,41 +100,45 @@ light burst behind the title, high contrast, saturated colors.
 
 MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
 brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
-hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the [LEFT | RIGHT | CENTER], about
 40% of the frame, chest-up, cut off by the bottom edge.
 Expression and pose: [EXPRESSION AND POSE, e.g. "wide-eyed surprise, mouth open, both hands on his cheeks"].
 [HAND / PROP, e.g. "He holds a white queen between thumb and index finger near his face." | "Hands empty."]
 
 TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
 line 1: "[LINE 1]"  line 2: "[LINE 2]"  line 3: "[LINE 3 or delete]"
-Top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Position: [TITLE POSITION, e.g. "top center-right" | "top center-left" | "top center"], stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
 Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
 "[EMPHASIS WORD]" is the biggest line, in [EMPHASIS COLOR, e.g. "golden yellow gradient"]; the other lines are white.
 No other text anywhere except the title[, the badge] and the logo.
 
-[BADGE (only for a series sequel): Top-right corner: a rounded golden-yellow pill badge with a dark navy outline
+[BADGE (only for a series sequel): [TOP CORNER WITHOUT THE MASCOT, e.g. "Top-right"] corner: a rounded golden-yellow pill badge with a dark navy outline
 and the dark navy text "#[N]".]
 
-HERO SCENE (bottom right): [BOARD, e.g. "a glossy chessboard with dark green and cream squares in a walnut frame,
+HERO SCENE ([SCENE POSITION, e.g. "bottom right", opposite the mascot]): [BOARD, e.g. "a glossy chessboard with dark green and cream squares in a walnut frame,
 seen from a low side angle"], front edge slightly blurred (depth of field). [PIECES, e.g. "A single black king
 stands upright on a glowing red square, with a golden rim light behind it."] Real 8x8 board, correct square
 colors. The title and the mascot must not cover the hero piece.
 
-LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
+LOGO: Put the attached logo (image 2) in the [BOTTOM CORNER WITHOUT THE MASCOT: "bottom-right" if the mascot is left or center,
+"bottom-left" if the mascot is right] corner exactly as it is: white knight icon, thin
 vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
 recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
 
-Keep the layout and lighting of the reference: mascot left, title top center-right, hero scene bottom right,
-logo bottom right. At most these three main elements.
+Keep the lighting and look of the reference. Layout for this thumbnail: mascot [SIDE], title [TITLE POSITION],
+hero scene [SCENE POSITION], logo [LOGO CORNER]. Nothing covers the mascot's face, the hero piece or the logo.
+At most these three main elements.
 ```
 
 Shorts için şablonun ilk satırı 9:16 seçilir ve şu cümle eklenir:
-`Vertical layout: title in the top third, mascot in the middle-left, chessboard and hero piece at the bottom right,
-logo bottom right but raised about 10% above the bottom edge, logo width about 34% of the image.`
+`Vertical layout: title in the top third, mascot in the middle-[LEFT | RIGHT], chessboard and hero piece at the
+bottom on the other side, logo in the bottom corner without the mascot, raised about 10% above the bottom edge,
+logo width about 34% of the image.`
 
 ### Örnek (referans kapağın promptu)
 
 ```
+Mascot: LEFT. Title position: top center-right. Hero scene: bottom right. Logo: bottom-right. Badge: top-right.
 Expression and pose: smug, knowing half-smile showing teeth, one eyebrow raised, eyes glancing to the right,
 head slightly tilted. He holds a white queen between thumb and index finger near his face.
 TITLE: line 1 "7 MAT", line 2 "DESENİ", line 3 "DAHA". "7 MAT" in golden yellow gradient.
@@ -142,7 +152,7 @@ upright on a glowing red square with a golden rim light behind it.
 * Claude her video için `yayin/<id>.md` içine **"Kapak prompt'ları"** başlığıyla iki doldurulmuş prompt yazar
   (A ve B; farkları ifade, vurgu rengi ya da sahne açısı) ve kapak yazısını ayrıca verir.
 * Kanal sahibi kapağı üretince kontrol listesi:
-  1. Logo sağ altta, harfleri tam: **CHESSLAB**, at, çizgi, taç.
+  1. Logo maskotun olmadığı alt köşede, harfleri tam: **CHESSLAB**, at, çizgi, taç.
   2. Başlık en fazla 4 kelime, Türkçe harfler doğru (İ noktalı), yazım hatası yok.
   3. Maskot aynı kişi: kıvırcık saç, yuvarlak siyah gözlük, yeşil kapüşonlu, at arması.
   4. Tahta 8x8 ve doğru renk sırası; taşlar doğru (şah, vezir, fil, piyon birbirine karışmamış); mat şahı devrik değil.
