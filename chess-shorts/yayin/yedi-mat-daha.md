@@ -57,16 +57,78 @@ chess lab, satranç, satranç dersi, mat desenleri, satranç öğren, damiano ma
 Yedi desenin sırası: Damiano, Lolli, Legal, Greco, Morphy, Pillsbury, kırlangıç kuyruğu. Bölümler açıklamada; istediğin desene doğrudan atlayabilirsin. ♟️
 ```
 
-## Kapak promptları (ChatGPT, 1280x720; "Bedava Piyon Tuzağı" kapağının tasarımı ve stili, iki renkli başlık, sol altta logo | CHESSLAB, "#2")
+## Kapak promptları (KAPAK-STILI.md şablonu; ChatGPT'ye branding/kapak-referans.jpg ve branding/kapak-logo.png ile birlikte)
 
-**A (ana kapak):**
+Kapak yazısı A: **7 MAT DESENİ DAHA** (vurgu "7 MAT", altın) · B: **USTALARIN 7 ÜNLÜ MATI** (vurgu "7 ÜNLÜ", turkuaz)
 
-```
-YouTube thumbnail, 16:9 landscape, 1280x720. Copy exactly this design and art style: Pixar-style 3D cartoon render, deep navy-blue background with bright golden light rays bursting from behind the title, warm cinematic lighting, high contrast, saturated colors. Layout: at the top, huge chunky bold 3D title text with a thick dark-navy outline and a soft drop shadow, stacked in three tight lines and slightly tilted, in two colors: line 1 "7 MAT" in glossy yellow-gold (the emphasized words, biggest), line 2 "DESENİ" in glossy white, line 3 "DAHA" in glossy white. Lower-left (slightly in from the left edge): the channel mascot in a big close-up from the chest up, cropped by the bottom edge — voluminous curly dark-brown hair, thick black round glasses, rosy cheeks, dark-green hoodie with drawstrings and a small white chess-knight logo; his head is tilted, eyes half-closed, a smug sideways smirk with one eyebrow raised; his hand raised close to the camera, pinching a glossy ivory chess queen between thumb and index finger. Right side, behind him: a tilted chessboard with cream and green squares in a dark wooden frame, in perspective; a single black king stands on it with a bright golden glow and its square lit red. Bottom-left corner: the channel branding on one line — a small gold chess-knight head logo icon, then a thin vertical bar "|", then the word "CHESSLAB" in bold white letters with a navy outline. Top-right corner: a small rounded gold badge with bold navy text "#2". No other text, no faces on the chess pieces.
-```
-
-**B (deneme kapağı, Test ve karşılaştırma için):**
+**A:**
 
 ```
-YouTube thumbnail, 16:9 landscape, 1280x720. Copy exactly this design and art style: Pixar-style 3D cartoon render, deep navy-blue background with bright golden light rays bursting from behind the title, warm cinematic lighting, high contrast, saturated colors. Layout: at the top, huge chunky bold 3D title text with a thick dark-navy outline and a soft drop shadow, stacked in three tight lines and slightly tilted, in two colors: line 1 "USTALARIN" in glossy white, line 2 "7 ÜNLÜ" in glossy yellow-gold (emphasized, biggest), line 3 "MATI" in glossy yellow-gold (emphasized). Lower-left (slightly in from the left edge): the channel mascot in a big close-up from the chest up, cropped by the bottom edge — voluminous curly dark-brown hair, thick black round glasses, rosy cheeks, dark-green hoodie with drawstrings and a small white chess-knight logo; one eyebrow raised and a mischievous "I know a secret" smile, looking straight at the viewer; his hand raised close to the camera, pinching a glossy ivory chess bishop between thumb and index finger. Right side, behind him: a tilted chessboard with cream and green squares in a dark wooden frame, in perspective; a single black king stands on it with a bright golden glow and its square lit red. Bottom-left corner: the channel branding on one line — a small gold chess-knight head logo icon, then a thin vertical bar "|", then the word "CHESSLAB" in bold white letters with a navy outline. Top-right corner: a small rounded gold badge with bold navy text "#2". No other text, no faces on the chess pieces.
+Create a YouTube thumbnail, 16:9, 1280x720, in exactly the same style as the attached
+reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
+light burst behind the title, high contrast, saturated colors.
+
+MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
+brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
+40% of the frame, chest-up, cut off by the bottom edge.
+Expression and pose: smug, knowing half-smile showing teeth, one eyebrow raised, eyes glancing to the right, head slightly tilted.
+He holds a white queen between thumb and index finger near his face.
+
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
+line 1: "7 MAT"  line 2: "DESENİ"  line 3: "DAHA"
+Position: top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
+"7 MAT" is the biggest line, in golden yellow gradient; the other lines are white.
+No other text anywhere except the title, the badge and the logo.
+
+BADGE: Top-right corner: a rounded golden-yellow pill badge with a dark navy outline
+and the dark navy text "#2".
+
+HERO SCENE (bottom right): a glossy chessboard with dark green and cream squares in a walnut frame, seen from a low side angle, front edge slightly blurred (depth of field). A single black king stands upright on a glowing red square, with a golden rim light behind it. Real 8x8 board, correct square
+colors. The title and the mascot must not cover the hero piece.
+
+LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
+vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
+recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+
+Keep the lighting and look of the reference. Layout for this thumbnail: mascot left, title top center-right,
+hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, the hero piece or the logo.
+At most these three main elements.
+```
+
+**B:**
+
+```
+Create a YouTube thumbnail, 16:9, 1280x720, in exactly the same style as the attached
+reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
+light burst behind the title, high contrast, saturated colors.
+
+MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
+brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the RIGHT, about
+40% of the frame, chest-up, cut off by the bottom edge.
+Expression and pose: arms crossed, confident proud grin, one eyebrow raised, looking straight at the viewer.
+Hands empty.
+
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
+line 1: "USTALARIN"  line 2: "7 ÜNLÜ"  line 3: "MATI"
+Position: top center-left, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
+"7 ÜNLÜ" is the biggest line, in turquoise gradient; the other lines are white.
+No other text anywhere except the title, the badge and the logo.
+
+BADGE: Top-left corner: a rounded golden-yellow pill badge with a dark navy outline
+and the dark navy text "#2".
+
+HERO SCENE (bottom left): a glossy chessboard with dark green and cream squares in a walnut frame, seen from a high diagonal angle, front edge slightly blurred (depth of field). A white queen stands next to a black king; the king stands upright on a glowing red square, with a golden rim light behind it. Real 8x8 board, correct square
+colors. The title and the mascot must not cover the hero piece.
+
+LOGO: Put the attached logo (image 2) in the bottom-left corner exactly as it is: white knight icon, thin
+vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
+recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+
+Keep the lighting and look of the reference. Layout for this thumbnail: mascot right, title top center-left,
+hero scene bottom left, logo bottom-left. Nothing covers the mascot's face, the hero piece or the logo.
+At most these three main elements.
 ```
