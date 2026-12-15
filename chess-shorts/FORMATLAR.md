@@ -571,7 +571,7 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    ("Bir sonraki videoda …"), soru değildir. Mat sonrası özet yoktur.
 8. **Başlık:** en fazla 60 karakter, merak + aranan kelime ("satranç", oyuncu ya da açılış adı). 3 başlık önerilir.
    Başlık ve kapak yazısı aynı şeyi tekrar etmez, birbirini tamamlar.
-9. **Kapak (1280x720):** en fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
+9. **Kapak (1280x720):** stil ve prompt şablonu `KAPAK-STILI.md`'de (2026-12-15'ten beri). En fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
    "Test ve karşılaştır" ile kapak denemesi yapılabilir; teslimde gerekirse 2 kapak seçeneği verilir.
 10. **Açıklama:** ilk iki satır videonun vaadini ve aranan kelimeyi içerir; sonra bölümler ve kanaldaki ilgili videolar.
 11. **Anlatım:** normal formatlarda hikâye ya da spiker gibi; ders formatlarında adım adım. Ses ve duygu kuralları Shorts'la aynı.
@@ -819,7 +819,7 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      * **Sonuç çubuğu:** kamera şaha varınca hamle şeridinin yerinde açılır: ortadan altın bir çizgi iki yana açılır,
        çubuk açılır, "ŞAH MAT" harfleri tek tek iner, üstünden bir ışık geçer, biraz altın toz yükselir. Eğilme, zıplama yok.
      * PAT, TERFİ gibi diğer sonuçlar aynı çubukta kendi renginde çıkar (`banner.color`; `banner.label` üst yazıyı değiştirir).
-7. **Kapak:** `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
+7. **Kapak:** YouTube'a yüklenen kapak `KAPAK-STILI.md` stilindedir (ChatGPT, İngilizce prompt). Otomatik kapak `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
    * açıklama, sonunda: ders formatlarında "♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",

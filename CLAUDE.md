@@ -24,6 +24,7 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
+   Kapak `chess-shorts/KAPAK-STILI.md` stilindedir: `yayin/<id>.md`'ye o dosyadaki şablonla iki İngilizce kapak prompt'u (A/B) yazılır.
    `GECMIS.md`'ye satır ekle (ekran başlığı ve 3 YouTube başlığıyla), `npm test` çalıştır, commit edip `main`'e gönder.
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.

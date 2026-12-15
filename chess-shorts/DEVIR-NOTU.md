@@ -32,6 +32,7 @@ Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir
 - Short: günde EN FAZLA 1. Uzun video günlerinde o videodan kesit + "İlgili video" bağlantısı.
 
 ## Kapak kuralları
+- **15 Aralık'tan beri bütün kapaklar `KAPAK-STILI.md` stilinde** (referans: `branding/kapak-referans.jpg`; maskotun ve başlığın yeri değişebilir, logo maskotun olmadığı alt köşeye konur). Prompt şablonu o dosyada.
 - Maskot: kıvırcık koyu saç, yuvarlak gözlük, at logolu yeşil kapüşonlu. Lacivert + altın renkler.
 - En fazla 3 öğe (maskot, tek kahraman nesne/sahne, yazı), en fazla 4 kelime, bir soru ya da iddia.
 - Maskotun yüz ifadesi her kapakta farklı. Kapak videoda olmayan bir şey vaat etmemeli.
