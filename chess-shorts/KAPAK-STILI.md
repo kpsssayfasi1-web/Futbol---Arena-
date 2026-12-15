@@ -1,0 +1,151 @@
+# ChessLab kapak stili (15 Aralık 2026'dan beri)
+
+Bütün uzun video ve Shorts kapakları bu stille yapılır. Kanal sahibi kapakları ChatGPT'de üretir; Claude her
+videoda bu dosyadaki şablonla bir İngilizce prompt yazar (kapaktaki yazı Türkçe). Her videoda 2 kapak
+(YouTube "Test ve karşılaştır"), ikisi de bu stilde, farkları ifade, renk ya da sahne.
+
+* **Referans kapak:** `branding/kapak-referans.jpg` ("7 MAT DESENİ DAHA #2", kanal sahibinin seçtiği örnek)
+* **Logo dosyası:** `branding/kapak-logo.png` (beyaz, lacivert konturlu, saydam zeminli yatay logo; at | CHESSLAB, altında taçlı çizgi)
+
+Kurallar ikiye ayrılır: **sabit** olanlar hiçbir videoda değişmez; **değişken** olanlar videonun konusuna göre
+değişir. Bir şey sabit listede yoksa değişkendir.
+
+## 1. Sabit kurallar (her kapakta aynı)
+
+### 1.1 Logo ve kanal adı
+* Yer: **sağ alt köşe**, kenarlardan genişliğin yaklaşık %3'ü kadar içeride. Başka bir köşeye taşınmaz.
+* Biçim: soldan sağa **beyaz at simgesi · ince dikey beyaz çizgi · "CHESSLAB"**; yazının altında ortada küçük bir
+  taç, tacın iki yanında ince yatay çizgiler. Hepsi beyaz, ince koyu lacivert konturlu ve hafif gölgeli.
+* Boyut: logonun genişliği kapak genişliğinin **%20–23'ü** (1280x720'de yaklaşık 270 px).
+* Kanal adı tek kelime, büyük harf: **CHESSLAB**. "CHESS LAB", "Chess Lab", "ChessLab" logoda yazılmaz.
+* Logo renklendirilmez, eğilmez, 3B yapılmaz, parlatılmaz; arkasına kutu konmaz. Sahnenin (tahta, ışık) üstünde durur.
+* ChatGPT logoyu bozarsa (harf eksik, at farklı, taç yok) kapak kullanılmaz ya da logo yeri boş üretilip
+  `branding/kapak-logo.png` üstüne yapıştırılır. Logonun doğruluğu her kapakta gözle kontrol edilir.
+
+### 1.2 Başlık yazısı (kullanım kuralları)
+* Yer: **üst orta ile sağ arası**, maskotun sağında. Maskotun yüzünü ve kahraman taşı kapatmaz.
+* **En fazla 4 kelime** (sayı ve "vs" dahil), **2–3 satır**, alt alta ve ortalı. Bir iddia ya da soru.
+* Hepsi **BÜYÜK HARF**, Türkçe harfler doğru: **İ (noktalı), Ş, Ğ, Ü, Ö, Ç**. "DESENI" değil "DESENİ".
+  Kare adı yazılmaz ("G3" olur); hamle yazılmaz.
+* Yazı tipi: çok kalın, yuvarlak köşeli, geometrik bir sans (Lilita One / Luckiest Guy / Montserrat Black
+  ailesinden bir görünüm). İnce, el yazısı, serifli yazı yok.
+* Okunurluk: her harfte **kalın koyu kontur** (lacivert ya da siyaha yakın), altında **3B kabartma (extrude)** ve
+  gölge. Yazı telefonda küçük resimde de okunmalı.
+* **Vurgu:** başlığın en önemli parçası (sayı ya da anahtar kelime) en büyük satırdır ve **vurgu rengindedir**;
+  kalan satırlar beyazdır. Bir kapakta en fazla iki yazı rengi (vurgu + beyaz).
+* Yazı hafif yukarı eğik durur (saat yönünün tersine 3–5 derece) ve arkasında ondan yayılan bir **ışık patlaması**
+  (ışınlar) vardır.
+* Kapak yazısı video başlığını kelimesi kelimesine tekrar etmez; onu tamamlar. Videoda olmayan bir şeyi vaat etmez.
+* Başka yazı yok: alt yazı, slogan, ok yanına not, "PART 2" gibi ek yazılar konmaz (tek istisna aşağıdaki rozet).
+
+### 1.3 Seri rozeti (yalnızca seri devamında)
+* Bir video adı konmuş bir serinin devamıysa ("7 Mat Deseni" → "7 Mat Deseni Daha") **sağ üst köşede** sarı-altın,
+  yuvarlak köşeli bir rozet içinde koyu lacivert **#2, #3…** yazar. Seri değilse rozet yoktur.
+* Rozette "Ders", "Bölüm", "Part" yazmaz; ders numarası yasağı (FORMATLAR.md) geçerlidir, yalnızca seri sırası "#N".
+
+### 1.4 Maskot (kimlik)
+* 3B, Pixar tarzı çizgi film genç: **gür, kıvırcık koyu kahverengi saç**, **kalın siyah çerçeveli yuvarlak gözlük**,
+  iri kahverengi gözler, kalın koyu kaşlar, pembe yanaklar.
+* **Orman yeşili kapüşonlu**, beyaz bağcıklı; göğsün sol altında **beyaz at (satranç atı) arması**.
+* Yer: **sol taraf**, kadrajın yaklaşık %40'ı; göğüsten yukarı, alt kenardan kesik. Kapakta tek maskot olur;
+  gerçek kişi fotoğrafı, ikinci karakter yok.
+* Saç, gözlük, kapüşonlu ve arma hiçbir kapakta değişmez.
+
+### 1.5 Düzen, renk ve ışık
+* **En fazla 3 öğe:** maskot (sol), başlık (üst orta-sağ), kahraman sahne (sağ alt: tahta ve taş). Logo ve rozet sayılmaz.
+* Zemin: **koyu lacivert** (#001438 – #011744 civarı), kenarlara doğru kararır. Başlığın arkasında sıcak
+  altın-turuncu ışık patlaması.
+* Işık: sıcak altın ışık üstten ve sahnenin arkasından; maskotta yumuşak stüdyo ışığı. Yüksek kontrast, doygun renk.
+* Kahraman taşın arkasında altın bir parıltı (rim light); önemli kare (mat karesi, tehdit edilen kare) parlar.
+* Tahta önde hafif bulanık (alan derinliği), göz kahraman taşa gider.
+* Boyutlar: uzun video **1280x720 (16:9)**, Shorts **1080x1920 (9:16)**.
+
+## 2. Değişebilenler (videonun konusuna göre)
+
+* **Maskotun ifadesi, bakışı, açısı ve hareketi:** her kapakta farklı (DEVIR-NOTU.md kuralı). Örnek: kaşı kalkık
+  bilmiş gülüş, şaşkın ağız açık, kollar kavuşturulmuş özgüven, elini çenesine koymuş, eliyle tahtayı gösteren,
+  şaşkınlıkla gözlüğünü tutan. Elinde konuyla ilgili bir taş tutabilir ya da hiç tutmayabilir.
+* **Başlık metni**, vurgu rengi (altın-sarı, kırmızı, turkuaz, yeşil…) ve yazının dokusu (degrade, parlama,
+  metalik) konuya göre değişir. Değişmeyen: 1.2'deki kurallar (yer, kelime sayısı, kontur, okunurluk).
+* **Taşlar:** hangi taşlar, kaç taş ve rengi konuya göre (mat videosunda şah, vezir deneyinde vezir ve 8 piyon…).
+  Kahraman taş tek ve büyük olur; kalabalık pozisyon kurulmaz. Mat olan şah devrilmiş çizilmez.
+* **Tahta:** açı (alçak yan açı, kuşbakışı yakın, çapraz), tahta renkleri (yeşil-krem, kahverengi, mermer, mavi…)
+  ve çerçeve. Tahta gerçek 8x8 düzende ve doğru renk sırasıyla olur (her oyuncunun sağ alt köşesi açık kare).
+* Işık patlamasının ve vurgunun rengi, başlığın rengiyle uyumlu olarak değişebilir. Zemin her zaman koyu kalır.
+
+## 3. Shorts (9:16) yerleşimi
+
+Aynı stil, dikey yerleşim:
+* **Başlık üstte** (üst %30), ortalı, 2–3 satır; arkasında ışık patlaması.
+* **Maskot ortada-solda**, göğüsten yukarı; **tahta ve kahraman taş altta-sağda**.
+* **Logo sağ altta**, ama alt kenardan yüksekliğin %10'u kadar yukarıda (Shorts arayüzü alt şeridi kapatır);
+  genişliği kapağın %32–36'sı.
+* Seri rozeti varsa sağ üstte, başlığın üstüne binmeden.
+
+## 4. Prompt şablonu (ChatGPT, İngilizce)
+
+ChatGPT'ye üç şey verilir: `branding/kapak-referans.jpg` (stil), `branding/kapak-logo.png` (logo) ve aşağıdaki
+prompt. Köşeli parantezli yerleri Claude videoya göre doldurur; geri kalanı her seferinde aynen kalır.
+
+```
+Create a YouTube thumbnail, [16:9, 1280x720 | 9:16, 1080x1920], in exactly the same style as the attached
+reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
+light burst behind the title, high contrast, saturated colors.
+
+MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
+brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
+40% of the frame, chest-up, cut off by the bottom edge.
+Expression and pose: [EXPRESSION AND POSE, e.g. "wide-eyed surprise, mouth open, both hands on his cheeks"].
+[HAND / PROP, e.g. "He holds a white queen between thumb and index finger near his face." | "Hands empty."]
+
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
+line 1: "[LINE 1]"  line 2: "[LINE 2]"  line 3: "[LINE 3 or delete]"
+Top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
+"[EMPHASIS WORD]" is the biggest line, in [EMPHASIS COLOR, e.g. "golden yellow gradient"]; the other lines are white.
+No other text anywhere except the title[, the badge] and the logo.
+
+[BADGE (only for a series sequel): Top-right corner: a rounded golden-yellow pill badge with a dark navy outline
+and the dark navy text "#[N]".]
+
+HERO SCENE (bottom right): [BOARD, e.g. "a glossy chessboard with dark green and cream squares in a walnut frame,
+seen from a low side angle"], front edge slightly blurred (depth of field). [PIECES, e.g. "A single black king
+stands upright on a glowing red square, with a golden rim light behind it."] Real 8x8 board, correct square
+colors. The title and the mascot must not cover the hero piece.
+
+LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
+vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
+recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+
+Keep the layout and lighting of the reference: mascot left, title top center-right, hero scene bottom right,
+logo bottom right. At most these three main elements.
+```
+
+Shorts için şablonun ilk satırı 9:16 seçilir ve şu cümle eklenir:
+`Vertical layout: title in the top third, mascot in the middle-left, chessboard and hero piece at the bottom right,
+logo bottom right but raised about 10% above the bottom edge, logo width about 34% of the image.`
+
+### Örnek (referans kapağın promptu)
+
+```
+Expression and pose: smug, knowing half-smile showing teeth, one eyebrow raised, eyes glancing to the right,
+head slightly tilted. He holds a white queen between thumb and index finger near his face.
+TITLE: line 1 "7 MAT", line 2 "DESENİ", line 3 "DAHA". "7 MAT" in golden yellow gradient.
+BADGE: "#2".
+HERO SCENE: glossy chessboard, dark green and cream squares, walnut frame, low side angle; a single black king
+upright on a glowing red square with a golden rim light behind it.
+```
+
+## 5. Teslimde kapak
+
+* Claude her video için `yayin/<id>.md` içine **"Kapak prompt'ları"** başlığıyla iki doldurulmuş prompt yazar
+  (A ve B; farkları ifade, vurgu rengi ya da sahne açısı) ve kapak yazısını ayrıca verir.
+* Kanal sahibi kapağı üretince kontrol listesi:
+  1. Logo sağ altta, harfleri tam: **CHESSLAB**, at, çizgi, taç.
+  2. Başlık en fazla 4 kelime, Türkçe harfler doğru (İ noktalı), yazım hatası yok.
+  3. Maskot aynı kişi: kıvırcık saç, yuvarlak siyah gözlük, yeşil kapüşonlu, at arması.
+  4. Tahta 8x8 ve doğru renk sırası; taşlar doğru (şah, vezir, fil, piyon birbirine karışmamış); mat şahı devrik değil.
+  5. Rozet yalnızca seri devamında var.
+  6. Kapak küçültülünce (telefondaki boyut) başlık okunuyor.
+* `render.js`'in ürettiği `output/<id>_kapak.jpg` otomatik kapaktır; YouTube'a yüklenen kapak bu stille üretilen kapaktır.
