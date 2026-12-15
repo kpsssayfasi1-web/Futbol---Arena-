@@ -102,7 +102,7 @@ export function shotFor(t) {
   if (mate) {
     const s = t - mate.t;
     const kc = sqXZ(mate.king);
-    pose = { tx: kc.x * 0.7, ty: 0.4, tz: kc.z * 0.7 + 0.2, dist: 9.4 + 0.5 * Math.min(s, 6), azim: clampAz(-24 + 5 * s), elev: 27 + 2.5 * Math.min(s, 5), ap: 0.9, om: 2.0 };
+    pose = { tx: kc.x * 0.8, ty: 0.2, tz: kc.z * 0.8 + 0.3, dist: 12.4 + 0.25 * Math.min(s, 6), azim: clampAz(kc.x * 3 - 8 + 2.5 * s), elev: 44 + 1.2 * Math.min(s, 5), ap: 0.5, om: 1.8 };
   }
   return pose;
 }

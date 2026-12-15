@@ -252,3 +252,67 @@ export function sparks(bursts) {
   points.geometry.attributes.position.needsUpdate = true;
   points.geometry.attributes.color.needsUpdate = true;
 }
+
+// --- referans hamle dili (kanal sahibi, 2026-12-15): dolu renkli kareler, kırmızı saldırı hattı, çarpı ----------
+// dolu kare: düz, opak renk + yumuşak kenar ışıması (taşın altındaki kare tamamen boyanır)
+export function fill(sq, color, a, { pulse = 0, t = 0 } = {}) {
+  if (a <= 0.01) return;
+  const p = px(sq);
+  const s = PPU * 0.98;
+  const k = a * (1 - pulse * 0.25 + pulse * 0.25 * Math.sin(t * 6));
+  g.save();
+  g.shadowColor = rgba(color, 0.9 * k);
+  g.shadowBlur = PPU * 0.12;
+  g.fillStyle = rgba(color, 0.9 * k);
+  g.fillRect(p.x - s / 2, p.y - s / 2, s, s);
+  g.restore();
+  g.lineWidth = PPU * 0.04;
+  g.strokeStyle = rgba('#ffffff', 0.35 * k);
+  g.strokeRect(p.x - s / 2 + PPU * 0.04, p.y - s / 2 + PPU * 0.04, s - PPU * 0.08, s - PPU * 0.08);
+}
+// iki kare arasındaki düz ya da çapraz hat (uçlar hariç)
+export function lineSquares(a, b) {
+  const f = a.charCodeAt(0) - 97; const r = +a[1];
+  const tf = b.charCodeAt(0) - 97; const tr = +b[1];
+  const df = Math.sign(tf - f); const dr = Math.sign(tr - r);
+  const n = Math.max(Math.abs(tf - f), Math.abs(tr - r));
+  if (!(f === tf || r === tr || Math.abs(tf - f) === Math.abs(tr - r))) return [];
+  const out = [];
+  for (let i = 1; i < n; i++) out.push(String.fromCharCode(97 + f + df * i) + (r + dr * i));
+  return out;
+}
+// lazer: iki kare arasında parlak çift çizgi, k ile uzar
+export function laser(a, b, color, k) {
+  if (k <= 0.01) return;
+  const A = px(a); const B = px(b);
+  const x = A.x + (B.x - A.x) * ease.out(k); const y = A.y + (B.y - A.y) * ease.out(k);
+  g.save();
+  g.lineCap = 'round';
+  g.shadowColor = rgba(color, 1);
+  g.shadowBlur = PPU * 0.1;
+  g.strokeStyle = rgba(color, 0.95);
+  g.lineWidth = PPU * 0.1;
+  g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(x, y); g.stroke();
+  g.shadowBlur = 0;
+  g.strokeStyle = rgba('#ffffff', 0.8);
+  g.lineWidth = PPU * 0.03;
+  g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(x, y); g.stroke();
+  g.restore();
+}
+// çarpı: savunmasız ya da alınacak taşın karesinde
+export function cross(sq, color, a, t) {
+  if (a <= 0.01) return;
+  const p = px(sq);
+  const s = PPU * 0.24 * (0.6 + 0.4 * ease.out(clamp(a))) * (1 + 0.05 * Math.sin(t * 7));
+  g.save();
+  g.lineCap = 'round';
+  g.shadowColor = rgba(color, 1);
+  g.shadowBlur = PPU * 0.2;
+  g.strokeStyle = rgba('#ffffff', 0.95 * a);
+  g.lineWidth = PPU * 0.08;
+  g.beginPath();
+  g.moveTo(p.x - s, p.y - s); g.lineTo(p.x + s, p.y + s);
+  g.moveTo(p.x + s, p.y - s); g.lineTo(p.x - s, p.y + s);
+  g.stroke();
+  g.restore();
+}

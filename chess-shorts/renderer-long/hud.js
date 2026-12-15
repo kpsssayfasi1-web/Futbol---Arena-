@@ -349,102 +349,91 @@ function openingTitle(g, TL, st, t) {
 }
 
 // --- ŞAH MAT -------------------------------------------------------------------------------------------------------
+// ŞAH MAT (kanal sahibi, 2026-12-15: parlama ve ışın yok): yayın tarzı amblem. Lacivert panel ortadan açılır,
+// altın çizgiler uzar, harfler maskenin altından tek tek yükselir, desenin adı altın harflerle gelir.
 function mateTitle(g, mate, st, t) {
   const s = t - mate.t;
   if (s < 0) return;
   const cx = W / 2;
-  const cy = 210;
+  const cy = 140;
+  const PW = 860;
+  const PH = 176;
+  const open = ease.inOut(prog(s, 0, 0.42));
+  if (open <= 0) return;
   g.save();
-  // ilk an: beyaz parlama
-  if (s < 0.25) { g.fillStyle = `rgba(255,250,235,${0.55 * (1 - s / 0.25)})`; g.fillRect(0, 0, W, H); }
-  // arka ışık: dönen ışınlar ve şok dalgası
-  const rk = ease.out(prog(s, 0.05, 0.5));
-  g.save();
-  g.translate(cx, cy);
-  g.rotate(s * 0.25);
-  for (let i = 0; i < 16; i++) {
-    g.rotate((Math.PI * 2) / 16);
-    const gr = g.createLinearGradient(0, 0, 620, 0);
-    gr.addColorStop(0, `rgba(255,200,80,${0.28 * rk})`);
-    gr.addColorStop(1, 'rgba(255,200,80,0)');
-    g.fillStyle = gr;
-    g.beginPath(); g.moveTo(0, 0); g.lineTo(620 * rk, -36); g.lineTo(620 * rk, 36); g.closePath(); g.fill();
+  // panel: hafif gölge, koyu lacivert cam, iki ince altın çizgi
+  const w = PW * open;
+  g.shadowColor = 'rgba(0,0,0,0.45)';
+  g.shadowBlur = 24;
+  g.shadowOffsetY = 10;
+  RR(g, cx - w / 2, cy - PH / 2, w, PH, 18);
+  const bg = g.createLinearGradient(0, cy - PH / 2, 0, cy + PH / 2);
+  bg.addColorStop(0, 'rgba(18,30,58,0.94)');
+  bg.addColorStop(1, 'rgba(10,17,36,0.94)');
+  g.fillStyle = bg;
+  g.fill();
+  g.shadowColor = 'transparent';
+  const ln = ease.out(prog(s, 0.25, 0.45));
+  g.fillStyle = GOLD;
+  g.fillRect(cx - (PW / 2 - 26) * ln, cy - PH / 2 + 14, (PW - 52) * ln, 3);
+  g.fillRect(cx - (PW / 2 - 26) * ln, cy + PH / 2 - 17, (PW - 52) * ln, 3);
+  // yan süsler: kırmızı eşkenar dörtgenler
+  const dk = backOut(clamp((s - 0.5) / 0.3));
+  if (dk > 0) {
+    [-1, 1].forEach((sd) => {
+      g.save();
+      g.translate(cx + sd * (PW / 2 - 58), cy);
+      g.rotate(Math.PI / 4);
+      g.scale(dk, dk);
+      g.fillStyle = '#e8283d';
+      g.fillRect(-11, -11, 22, 22);
+      g.restore();
+    });
   }
-  g.restore();
-  if (s < 0.9) {
-    g.strokeStyle = `rgba(255,90,90,${0.85 * (1 - s / 0.9)})`;
-    g.lineWidth = 14 * (1 - s / 0.9);
-    g.beginPath(); g.ellipse(cx, cy, 120 + 900 * ease.out(s / 0.9), 40 + 300 * ease.out(s / 0.9), 0, 0, Math.PI * 2); g.stroke();
-  }
-  // harfler: tek tek, büyükten çarparak
+  // harfler maskenin altından yükselir
   const text = 'ŞAH MAT';
-  const FS = 150;
+  const FS = 112;
   g.font = `900 ${FS}px Poppins`;
   g.textBaseline = 'middle';
   g.textAlign = 'left';
   const letters = [...text];
+  const SP = 10;
   const ws = letters.map((ch) => g.measureText(ch).width);
-  const total = ws.reduce((a, b) => a + b, 0) + 8 * (letters.length - 1);
+  const total = ws.reduce((x, y) => x + y, 0) + SP * (letters.length - 1);
+  g.save();
+  g.beginPath(); g.rect(cx - PW / 2, cy - PH / 2 + 20, PW, PH - 40); g.clip();
   let x = cx - total / 2;
   letters.forEach((ch, i) => {
-    const w = ws[i];
-    const at = 0.08 + i * 0.055;
-    const k = clamp((s - at) / 0.28);
+    const lw = ws[i];
+    const k = ease.out(clamp((s - 0.3 - i * 0.05) / 0.38));
     const lx = x;
-    x += w + 8;
+    x += lw + SP;
     if (k <= 0 || ch === ' ') return;
-    const sc = 2.4 - 1.4 * backOut(k);
-    g.save();
-    g.globalAlpha = clamp(k * 2);
-    g.translate(lx + w / 2, cy);
-    g.scale(sc, sc);
-    // kabartma: koyu katmanlar aşağı doğru
-    for (let d = 9; d >= 1; d -= 2) { g.fillStyle = `rgb(${70 - d * 3},${22 - d},${12})`; g.fillText(ch, -w / 2, d); }
-    g.lineJoin = 'round';
-    g.lineWidth = 10;
-    g.strokeStyle = '#3a0a08';
-    g.strokeText(ch, -w / 2, 0);
-    const gr = g.createLinearGradient(0, -FS * 0.5, 0, FS * 0.5);
-    gr.addColorStop(0, '#fff6c8');
-    gr.addColorStop(0.42, '#ffd24a');
-    gr.addColorStop(0.58, '#e89a1c');
-    gr.addColorStop(1, '#b4620e');
-    g.fillStyle = gr;
-    g.shadowColor = 'rgba(255,60,40,0.65)';
-    g.shadowBlur = 30;
-    g.fillText(ch, -w / 2, 0);
-    g.restore();
+    const dy = (1 - k) * 120;
+    g.fillStyle = 'rgba(0,0,0,0.35)';
+    g.fillText(ch, lx + 3, cy + 6 + dy);
+    g.fillStyle = i >= 4 ? '#ff4b5c' : '#ffffff';
+    g.fillText(ch, lx, cy + 2 + dy);
   });
-  // parıltı: harflerin üstünden geçen ışık
-  const sh = prog(s, 0.75, 0.6);
-  if (sh > 0 && sh < 1) {
-    g.save();
-    g.globalCompositeOperation = 'lighter';
-    const sx = cx - total / 2 - 200 + (total + 400) * sh;
-    const gr = g.createLinearGradient(sx - 80, 0, sx + 80, 0);
-    gr.addColorStop(0, 'rgba(255,255,255,0)');
-    gr.addColorStop(0.5, 'rgba(255,255,255,0.55)');
-    gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr;
-    g.beginPath(); g.rect(cx - total / 2, cy - FS * 0.55, total, FS * 1.1); g.clip();
-    g.fillText(text, cx - total / 2, cy);
-    g.fillRect(sx - 80, cy - FS, 160, FS * 2);
-    g.restore();
-  }
-  // desenin adı
+  g.restore();
+  // desenin adı: panelin altında, aralıklı altın harfler
   const name = st.chapter && st.chapter.name;
-  const nk = ease.out(prog(s, 0.65, 0.4));
+  const nk = ease.out(prog(s, 0.85, 0.4));
   if (name && nk > 0) {
-    g.font = '900 34px Poppins';
-    const label = upperTr(name);
-    const tw = g.measureText(label).width + 60;
-    g.globalAlpha = nk;
-    RR(g, cx - tw / 2, cy + 104 + 20 * (1 - nk), tw, 58, 29);
-    g.fillStyle = '#e8283d';
-    g.fill();
-    g.fillStyle = '#fff';
+    const label = [...upperTr(name)].join(' ');
+    g.font = '800 30px Poppins';
     g.textAlign = 'center';
-    g.fillText(label, cx, cy + 135 + 20 * (1 - nk));
+    const tw = g.measureText(label).width + 56;
+    g.globalAlpha = nk;
+    const y = cy + PH / 2 + 18 - 12 * (1 - nk);
+    RR(g, cx - tw / 2, y, tw, 50, 25);
+    g.fillStyle = 'rgba(10,17,36,0.9)';
+    g.fill();
+    g.lineWidth = 2;
+    g.strokeStyle = GOLD;
+    g.stroke();
+    g.fillStyle = GOLD;
+    g.fillText(label, cx, y + 27);
   }
   g.restore();
 }

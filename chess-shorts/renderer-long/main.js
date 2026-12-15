@@ -50,7 +50,7 @@ const fxTex = new THREE.CanvasTexture(FX.canvas);
 fxTex.colorSpace = THREE.SRGBColorSpace;
 const fxMesh = new THREE.Mesh(
   new THREE.PlaneGeometry(FX.UNITS, FX.UNITS),
-  new THREE.MeshBasicMaterial({ map: fxTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, color: new THREE.Color(1.9, 1.9, 1.9) }),
+  new THREE.MeshBasicMaterial({ map: fxTex, transparent: true, depthWrite: false, blending: THREE.NormalBlending, toneMapped: false, color: new THREE.Color(1.05, 1.05, 1.05) }),
 );
 fxMesh.rotation.x = -Math.PI / 2;
 fxMesh.position.y = 0.006;
@@ -71,6 +71,9 @@ function take(pc) {
   const m = pool[kind][used[kind]++];
   m.visible = true;
   m.material.userData.glow.value.setRGB(0, 0, 0);
+  m.material.transparent = false;
+  m.material.opacity = 1;
+  m.castShadow = true;
   return m;
 }
 // atlar profilden görünür: beyazınki karşıya, siyahınki bize doğru, ikisi de biraz kameraya dönük
@@ -80,6 +83,7 @@ function put(pc, pos, o = {}) {
   m.position.set(pos.x, pos.y || 0, pos.z);
   m.rotation.set(o.rx || 0, faceOf(pc) + (o.ry || 0), o.rz || 0, 'YXZ');
   if (o.glow) m.material.userData.glow.value.copy(o.glow);
+  if (o.opacity != null && o.opacity < 1) { m.material.transparent = true; m.material.opacity = o.opacity; m.castShadow = false; }
   return m;
 }
 const glowOf = (hex, a) => new THREE.Color(hex).multiplyScalar(Math.max(0, a));
@@ -129,11 +133,11 @@ function placePieces(state, t) {
     if (threatSet.has(sq)) glow = glowOf(INK.red, 0.22 * prog(t, st.t0 + 0.5, 0.4) * (0.7 + 0.3 * Math.sin(t * 6)));
     // hamle yapacak taş: hamleden hemen önce kendi renginde yanmaya başlar
     const next = st.moves.find((m) => m.from === sq && t >= m.at - 0.55 && t < m.at);
-    if (next) glow = glowOf(L.side[next.color], (next.color === 'w' ? 0.22 : 0.3) * prog(t, next.at - 0.55, 0.4));
+    if (next) glow = glowOf(INK.yellow, (next.color === 'w' ? 0.55 : 0.9) * prog(t, next.at - 0.7, 0.3));
     // son inen taş: kısa süre parlak kalır
     if (last && last.to === sq && !anim) {
       const a = t - landing(last);
-      if (a < 1.2) glow = glow || glowOf(L.side[last.color], (last.color === 'w' ? 0.22 : 0.3) * (1 - a / 1.2));
+      if (a < 1.2) glow = glow || glowOf(INK.yellow, (last.color === 'w' ? 0.55 : 0.9) * (1 - a / 1.2));
     }
     put(pc, sqXZ(sq), { rx, glow });
   });
@@ -141,22 +145,12 @@ function placePieces(state, t) {
   const caps = capturedSoFar(st, t);
   const counts = { w: 0, b: 0 };
   caps.forEach(({ pc, tImp, m }) => {
-    const slot = restSlot(pc, counts[pc.color]++);
-    const s = (t - tImp) / FLIGHT;
+    // referanstaki gibi: alınan taş saydamlaşıp hafifçe yükselerek kaybolur
+    counts[pc.color]++;
+    const s = (t - tImp) / 0.7;
+    if (s >= 1) return;
     const a = sqXZ(captureSquare(m));
-    if (s >= 1) {
-      const b = Math.max(0, 1 - (t - tImp - FLIGHT) / 0.35);
-      put(pc, { x: slot.x, y: slot.y + 0.12 * Math.abs(Math.sin(b * Math.PI * 2)) * b, z: slot.z }, { rz: slot.rz });
-      return;
-    }
-    const from = sqXZ(m.from);
-    // vuruşun yönünde önce kısa bir sekme, sonra yüksek bir yayla masaya
-    const push = { x: a.x + (a.x - from.x) * 0.25, z: a.z + (a.z - from.z) * 0.25 };
-    const x = lerp(lerp(a.x, push.x, Math.min(1, s * 3)), slot.x, ease.inOut(s));
-    const z = lerp(lerp(a.z, push.z, Math.min(1, s * 3)), slot.z, ease.inOut(s));
-    const y = lerp(0, slot.y, s) + 2.4 * Math.sin(Math.PI * Math.min(1, s * 1.05)) * (1 - 0.2 * s);
-    const e = ease.out(s);
-    put(pc, { x, y, z }, { rx: 2 * Math.PI * 2 * e, rz: slot.rz * e, glow: glowOf(INK.red, 0.8 * (1 - s)) });
+    put(pc, { x: a.x, y: 0.35 * ease.out(s), z: a.z }, { glow: glowOf('#ffffff', 0.5 * (1 - s)), opacity: 0.7 * (1 - s) });
   });
   if (anim) {
     const { m, p } = anim;
@@ -177,7 +171,7 @@ function placePieces(state, t) {
     const lx = (dz / len) * lean;
     const lz = (-dx / len) * lean;
     put({ type: m.piece, color: m.color }, { x: lerp(a.x, b.x, e), y: hop, z: lerp(a.z, b.z, e) }, {
-      rx: lx * Math.cos(ry) - lz * Math.sin(ry), rz: lx * Math.sin(ry) + lz * Math.cos(ry), glow: glowOf(L.side[m.color], m.color === 'w' ? 0.22 : 0.3),
+      rx: lx * Math.cos(ry) - lz * Math.sin(ry), rz: lx * Math.sin(ry) + lz * Math.cos(ry), glow: glowOf(INK.yellow, m.color === 'w' ? 0.55 : 0.9),
     });
     const rc = rookCastle(m);
     if (rc) {
@@ -195,40 +189,41 @@ function drawFx(state, t) {
   FX.resetColumns();
   const { st, anim, last } = state;
   const bursts = [];
-  // son hamle: kalkış karesi soluk, varış karesi parlak
+  // hamle dili (Danish Gambit referansı, kanal sahibi 2026-12-15): hamleden önce taşın yolu sırayla dolu sarıya
+  // boyanır ve taş sarı parlar; alınacak taşın karesi kırmızı, üstünde çarpı; inişte varış karesi sarı kalır
+  const Y = INK.yellow;
   if (last && !anim) {
     const a = t - landing(last);
-    const col = L.side[last.color];
-    FX.tile(last.from, col, 0.28);
-    FX.tile(last.to, col, 0.42 + 0.3 * Math.max(0, 1 - a / 0.6));
-    FX.ripple(last.to, col, a);
-    FX.ripple(last.to, '#ffffff', a - 0.12, { dur: 0.7, max: 1.1, width: 0.05 });
+    FX.fill(last.from, Y, 0.22);
+    FX.fill(last.to, Y, 0.5 + 0.3 * Math.max(0, 1 - a / 0.6));
   }
   st.moves.forEach((m, i) => {
-    const col = L.side[m.color];
-    // hamleden önce: kalkış karesi yanar, varış karesi nabız gibi atar; hamlede yol sırayla yanar
-    const pre = prog(t, m.at - 0.55, 0.35);
+    const pre = prog(t, m.at - 0.7, 0.3);
     if (t < m.at + TLX.MOVE_DUR && pre > 0) {
-      const p = clamp((t - m.at) / TLX.MOVE_DUR);
-      FX.tile(m.from, col, 0.75 * pre);
-      FX.tile(m.to, col, 0.45 * pre, { pulse: 1, t });
-      FX.trail(m, col, p, pre);
-      FX.column(m.from, col, 0.5 * pre * (1 - p), 1.2);
-      if (m.captured) { FX.brackets(captureSquare(m), INK.red, pre, t); FX.tile(captureSquare(m), INK.red, 0.6 * pre, { pulse: 1, t }); }
+      const sqs = [m.from, ...FX.pathSquares(m), m.to];
+      sqs.forEach((q, j) => {
+        const on = prog(t, m.at - 0.7 + (0.45 * j) / sqs.length, 0.12);
+        const isCap = m.captured && q === captureSquare(m);
+        FX.fill(q, isCap ? INK.red : Y, (isCap ? 0.85 : 0.6) * on, isCap ? { pulse: 1, t } : {});
+      });
+      if (m.captured) {
+        FX.laser(m.from, captureSquare(m), INK.red, prog(t, m.at - 0.5, 0.3) * (1 - prog(t, m.at + 0.1, 0.2)));
+        FX.cross(captureSquare(m), INK.red, prog(t, m.at - 0.4, 0.2), t);
+      }
     }
     const a = t - landing(m);
     if (a >= -0.05 && a < 1.6) {
-      if (!m.mate) bursts.push({ sq: m.to, age: a, seed: seedOf(m.to + i + m.san), color: col, n: 26, power: 0.55, dur: 0.9 });
       if (m.captured) {
         const ai = t - (m.at + IMPACT * TLX.MOVE_DUR);
-        bursts.push({ sq: captureSquare(m), age: ai, seed: seedOf('x' + m.san), color: INK.red, n: 60, power: 1.0, dur: 1.0 });
-        FX.ripple(captureSquare(m), INK.red, ai, { dur: 0.9, max: 1.9, width: 0.12 });
+        FX.ripple(captureSquare(m), INK.red, ai, { dur: 0.8, max: 1.6, width: 0.08 });
       }
       if (m.check || m.mate) {
         const ks = kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w');
         if (ks) {
-          FX.ripple(ks, INK.red, a, { dur: 0.9, max: 2.4, width: 0.14 });
-          FX.ripple(ks, INK.red, a - 0.18, { dur: 0.9, max: 1.8, width: 0.08 });
+          // şah: saldıran taştan şaha kırmızı hat (kareler + lazer)
+          FX.lineSquares(m.to, ks).forEach((q, j) => FX.fill(q, INK.red, 0.55 * prog(a, 0.05 * j, 0.15)));
+          FX.laser(m.to, ks, INK.red, prog(a, 0, 0.35));
+          FX.ripple(ks, INK.red, a, { dur: 0.9, max: 2.2, width: 0.12 });
         }
       }
     }
@@ -237,27 +232,30 @@ function drawFx(state, t) {
   const mate = mateInfo(t);
   if (mate && mate.t >= st.t0 - 0.01) {
     const s = t - mate.t;
-    FX.tile(mate.king, INK.red, 0.95, { pulse: 0.6, t });
+    FX.fill(mate.king, INK.red, 0.95, { pulse: 0.6, t });
     FX.brackets(mate.king, INK.red, 1, t);
-    FX.column(mate.king, INK.red, 0.6, 2.4);
-    bursts.push({ sq: mate.king, age: s, seed: 77, color: '#ffcf4a', n: 140, power: 1.5, dur: 1.6 });
   } else if (last && last.check && !anim) {
     const ks = kingSquare(state.map, last.color === 'w' ? 'b' : 'w');
-    if (ks) FX.tile(ks, INK.red, 0.75, { pulse: 1, t });
+    if (ks) FX.fill(ks, INK.red, 0.8, { pulse: 1, t });
   }
   // anlatım işaretleri: renkli kareler, tehditler, oklar (anlatımla aynı anda)
   (st.highlights || []).forEach(([sq, c], i) => {
     const k = prog(t, st.t0 + (st.highlightsAt ? st.highlightsAt[i] : 0.25 + i * 0.15), 0.4);
     const col = INK[c || 'yellow'] || c;
-    FX.tile(sq, col, 0.8 * k, { pulse: 0.5, t: t + i });
-    if (c === 'red') FX.brackets(sq, col, k, t);
+    FX.fill(sq, col, 0.7 * k);
+    if (c === 'red') FX.cross(sq, col, k, t);
   });
   (st.threat || []).forEach((sq, i) => {
     const ta = Array.isArray(st.threatAt) ? st.threatAt[i] : (st.threatAt ?? 0.3);
     const at = st.t0 + ta;
-    ((st.threatFrom && st.threatFrom[i]) || []).forEach((f) => FX.arrow(f, sq, INK.red, prog(t, at, 0.6), t));
-    FX.brackets(sq, INK.red, prog(t, at + 0.3, 0.4), t);
-    FX.tile(sq, INK.red, 0.6 * prog(t, at + 0.3, 0.4), { pulse: 1, t });
+    ((st.threatFrom && st.threatFrom[i]) || []).forEach((f) => {
+      const line = FX.lineSquares(f, sq);
+      line.forEach((q, j) => FX.fill(q, INK.red, 0.5 * prog(t, at + 0.06 * j, 0.15)));
+      if (line.length) FX.laser(f, sq, INK.red, prog(t, at, 0.5));
+      else FX.arrow(f, sq, INK.red, prog(t, at, 0.6), t);
+    });
+    FX.fill(sq, INK.red, 0.8 * prog(t, at + 0.3, 0.3), { pulse: 1, t });
+    FX.cross(sq, INK.red, prog(t, at + 0.4, 0.25), t);
   });
   (st.arrows || []).forEach(([a, b, c], i) => {
     const at = st.arrowsAt ? st.t0 + st.arrowsAt[i] : st.t0 + 0.4 + i * 0.35;
@@ -390,7 +388,7 @@ async function init(tl) {
   composer.addPass(bokeh);
   blur = new ShaderPass(MotionBlurShader);
   composer.addPass(blur);
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.5, 1.6));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.12, 0.4, 2.2));
   composer.addPass(new OutputPass());
   grade = new ShaderPass(GradeShader);
   composer.addPass(grade);
