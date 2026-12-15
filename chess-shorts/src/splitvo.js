@@ -111,7 +111,8 @@ function boundaries(sceneRanges, map, heard, total, env) {
     const start = heard[b].s;
     const lo = Math.max(cuts[cuts.length - 1] + 0.3, Math.min(end, start) - 0.1);
     const hi = Math.max(lo, Math.max(end, start) + 0.25);
-    cuts.push(quietest(env, lo, hi));
+    // ses zarfı yoksa (testler) eski kural: boşluğun ortası
+    cuts.push(env ? quietest(env, lo, hi) : Math.max(end, Math.min((end + start) / 2, start - 0.05)));
   }
   cuts.push(total);
   return cuts;
