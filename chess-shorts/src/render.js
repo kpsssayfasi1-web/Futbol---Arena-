@@ -63,6 +63,7 @@ function watermarkDataUrl(name = 'watermark.png') {
 
 async function openRenderer(browser, timeline) {
   if (timeline.meta.renderer === '3d') return openRenderer3d(browser, timeline);
+  if (timeline.meta.renderer === 'long') return openRenderer3d(browser, timeline, 'renderer-long');
   const page = await browser.newPage();
   page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));
   await page.goto('file://' + path.join(ROOT, 'renderer', 'index.html'));
@@ -79,8 +80,8 @@ async function openRenderer(browser, timeline) {
 
 // 3B görünüm: sayfa ES modülleri (three.js) yüklediği için dosyalar sanal bir adresten sunulur.
 const LOCAL_HOST = 'http://chesslab.local/';
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.svg': 'image/svg+xml' };
-async function openRenderer3d(browser, timeline) {
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary' };
+async function openRenderer3d(browser, timeline, dir = 'renderer3d') {
   const page = await browser.newPage({ viewport: { width: timeline.meta.width || 1080, height: timeline.meta.height || 1920 } });
   page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('Sayfa:', m.text()); });
@@ -90,7 +91,7 @@ async function openRenderer3d(browser, timeline) {
     if (!file.startsWith(ROOT) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
     route.fulfill({ status: 200, contentType: MIME[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
-  await page.goto(LOCAL_HOST + 'renderer3d/index.html');
+  await page.goto(LOCAL_HOST + dir + '/index.html');
   await page.waitForFunction(() => window.CS3 && window.CS3.ready);
   await page.evaluate((tl) => window.CS.init(tl), timeline);
   return page;

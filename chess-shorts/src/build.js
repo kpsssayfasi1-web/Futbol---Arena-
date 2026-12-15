@@ -181,9 +181,11 @@ async function build(scriptPath, opts = {}) {
   const modern = style >= 2 && layout === 'portrait';
   // yatay 3B ders görünümü (uzun videolar, 2026-12-15): "renderer": "3d" ile; kelime kelime altyazı, hamle
   // simgeleri ve sunucu maskot Shorts'takiyle aynı, açılış boşluğu ve kapanış yazısı eski uzun videolardaki gibi
+  // uzun videoya özgü sinematik görünüm (2026-12-15, renderer-long/): "renderer": "long", "look": "gece" | "studyo"
+  const longLook = layout === 'landscape' && script.renderer === 'long';
   const lesson3d = layout === 'landscape' && script.renderer === '3d';
-  const rich = modern || lesson3d;
-  const is3d = script.renderer ? script.renderer === '3d' : modern;
+  const rich = modern || lesson3d || longLook;
+  const is3d = script.renderer ? ['3d', 'long'].includes(script.renderer) : modern;
   const pace = is3d ? { dur: TIMING.moveDuration3d, gap: TIMING.moveGap3d } : { dur: TIMING.moveDuration, gap: TIMING.moveGap };
   let t = modern ? 0 : TIMING.introPad;
   let line = []; // move list currently on the board
@@ -328,7 +330,8 @@ async function build(scriptPath, opts = {}) {
       height: layout === 'landscape' ? 1080 : 1920,
       startFen: script.fen,
       // 3B görünüm (renderer3d/): 14 Aralık'tan beri yeni Shorts'un varsayılanı; "renderer": "2d" ile düz tahta
-      renderer: script.renderer ? (script.renderer === '3d' ? '3d' : '2d') : (modern ? '3d' : '2d'),
+      renderer: script.renderer ? (['3d', 'long'].includes(script.renderer) ? script.renderer : '2d') : (modern ? '3d' : '2d'),
+      look: longLook ? script.look || 'gece' : null,
       board: script.board || null,
       pieces3d: script.pieces || null,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır
