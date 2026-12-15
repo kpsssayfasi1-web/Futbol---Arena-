@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — vezir-eksik
 
-Video: `output/vezir-eksik.mp4` (44 sn) · Kapak: `output/vezir-eksik_kapak.jpg`
+Video: `output/vezir-eksik.mp4` (41 sn) · Kapak: `output/vezir-eksik_kapak.jpg`
 
 ## Başlık önerileri
 
