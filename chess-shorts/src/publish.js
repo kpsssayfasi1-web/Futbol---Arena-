@@ -103,8 +103,20 @@ function writePublishSheet(script, timeline, file) {
   if (yt.pinnedComment) lines.push('## Sabitlenecek yorum', '', '```', yt.pinnedComment, '```', '');
   // Shorts only: the week's long video, to add in YouTube's "İlgili video" field (see YAYIN-PLANI.md)
   if (yt.relatedVideo) lines.push('## İlgili video', '', `Yüklerken **İlgili video** alanına ekle: ${yt.relatedVideo}`, '');
+  // the cover prompts (KAPAK-STILI.md) are written by hand under their own heading: keep them on a re-render
+  const kept = coverPromptSection(file);
+  if (kept) lines.push(kept);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, lines.join('\n'));
+}
+
+const COVER_HEADING = '## Kapak promptları';
+
+function coverPromptSection(file) {
+  if (!fs.existsSync(file)) return null;
+  const old = fs.readFileSync(file, 'utf8');
+  const at = old.indexOf(COVER_HEADING);
+  return at >= 0 ? old.slice(at).trimEnd() + '\n' : null;
 }
 
 module.exports = { writePublishSheet, validate, tagsLength, buildDescription, chapterLines };

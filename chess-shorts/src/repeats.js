@@ -53,7 +53,10 @@ function findRepeats(script, others) {
   const found = [];
   for (const other of others) {
     const theirs = fingerprint(other);
-    for (const pos of mine.positions) {
+    // a compilation or a cut ("allowRepeat") borrows its positions from another script on purpose: that
+    // script is not a repeat of it (the original is still checked against every other script)
+    const borrowed = other.verify && other.verify.allowRepeat;
+    for (const pos of borrowed ? [] : mine.positions) {
       if (theirs.positions.has(pos)) found.push(`pozisyon "${pos}" daha önce "${other.id}" videosunda kullanıldı`);
     }
     const theirTitles = new Set(theirs.titles.map((t) => t.key));

@@ -131,6 +131,24 @@ test('upload sheet names the related long video for Shorts', () => {
   assert.match(out, /## İlgili video[\s\S]*7 temel mat deseni/);
 });
 
+test('upload sheet keeps the hand-written cover prompts when it is written again', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { writePublishSheet } = require('../src/publish');
+  const yt = { titles: ['a', 'b', 'c'], description: 'd', hashtags: ['#chesslab'], tags: ['chess lab'] };
+  const tl = { duration: 58, meta: { channel: {} } };
+  const file = path.join(os.tmpdir(), `chesslab-cover-${process.pid}.md`);
+  writePublishSheet({ id: 'x', youtube: yt }, tl, file);
+  fs.appendFileSync(file, '\n## Kapak promptları (şablon)\n\n**A:** prompt metni\n');
+  writePublishSheet({ id: 'x', youtube: { ...yt, titles: ['yeni', 'b', 'c'] } }, tl, file);
+  const out = fs.readFileSync(file, 'utf8');
+  fs.unlinkSync(file);
+  assert.match(out, /1\. yeni/);
+  assert.match(out, /## Kapak promptları \(şablon\)\n\n\*\*A:\*\* prompt metni/);
+  assert.equal(out.match(/## Kapak promptları/g).length, 1);
+});
+
 // Yeni kurallar (2026-12-14): ilk kare dolu, ses 0. saniyede, kelime kelime altyazı, 1,5 sn kapanış yazısı
 test('new videos: speech starts at 0, words carry timings, a 1.5 s outro closes the video', async () => {
   const fs = require('fs');

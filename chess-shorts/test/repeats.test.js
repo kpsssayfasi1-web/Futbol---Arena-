@@ -51,6 +51,12 @@ test('repeats are errors, and warnings with allowRepeat', () => {
   assert.deepStrictEqual(loadOtherScripts('old', dir), []);
 });
 
+test('the original is not a repeat of a cut that borrows its position (allowRepeat)', () => {
+  const cut = video('cut', FEN_A, 'KESİT', [], { verify: { allowRepeat: true } });
+  assert.deepStrictEqual(findRepeats(video('long', FEN_A, 'UZUN'), [cut]), []);
+  assert.strictEqual(findRepeats(video('new', FEN_A, 'YENİ'), [cut, video('long', FEN_A, 'UZUN')]).length, 1);
+});
+
 test('no script in scripts/ repeats another one', () => {
   const all = loadOtherScripts(null);
   for (const s of all) {
