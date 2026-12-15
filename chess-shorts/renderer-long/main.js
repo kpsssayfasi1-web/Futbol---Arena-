@@ -15,7 +15,7 @@ import * as FX from './fx.js';
 import { setupHud, drawHud } from './hud.js';
 import { drawHost, hostMoods, HOST } from '../renderer3d/host.js';
 import { buildPath, poseAt, placeCamera } from './camera.js';
-import { TLX, setTimeline, landing, boardAt, mateInfo, rookCastle, captureSquare, chapterSpans, evalAt, kingSquare } from './timeline.js';
+import { TLX, setTimeline, landing, boardAt, mateInfo, rookCastle, captureSquare, chapterSpans, evalAt, mateAt, kingSquare } from './timeline.js';
 
 const W = 1920;
 const H = 1080;
@@ -348,7 +348,7 @@ function renderFrame(t) {
   ctx.drawImage(glCanvas, 0, 0);
   drawHud(ctx, {
     TL: TLX.TL, st: state.st, state, t, mate: mateInfo(t), spans: SPANS, landingOf: landing,
-    iconInfo: iconInfo(state, t), checkInfo: checkInfo(state, t), evalAt, watermark, look: L,
+    iconInfo: iconInfo(state, t), checkInfo: checkInfo(state, t), evalAt, mateAt, watermark, look: L,
   });
   drawHost(ctx, TLX.TL, HOST_EV, t);
 }

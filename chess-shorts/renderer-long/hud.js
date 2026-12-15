@@ -34,72 +34,94 @@ function winPct(ev) {
   if (ev <= -9.99) return 0;
   return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * ev * 100)) - 1);
 }
-function winBar(g, t, evalAt) {
-  // yumuşak geçiş: son 0,7 saniyenin ortalaması (her kare t'nin saf fonksiyonu)
+// kazanma çubuğu (kanal sahibi, 2026-12-15: "düzenle"): koyu kart, iki renkli çubuk, %25/%50/%75 çentikleri,
+// ayırıcı çizgide öndeki tarafın değerini gösteren çip (yüzde, "M3" gibi mat sayacı ya da sonuç), parlama yok
+function winBar(g, t, evalAt, mateAt) {
   let s = 0;
   let wsum = 0;
   for (let i = 0; i < 12; i++) { const w = 12 - i; s += winPct(evalAt(Math.max(0, t - i * 0.06))) * w; wsum += w; }
   const p = s / wsum;
   const now = winPct(evalAt(t));
   const old = winPct(evalAt(Math.max(0, t - 0.9)));
-  const flash = clamp(Math.abs(now - old) / 25) * (0.5 + 0.5 * Math.sin(t * 14));
-  const x = 46;
-  const y = 200;
-  const w = 34;
-  const h = 540;
+  const pop = clamp(Math.abs(now - old) / 25);
+  const x = 52;
+  const y = 214;
+  const w = 40;
+  const h = 500;
   g.save();
-  // başlık
-  g.font = '800 17px Poppins';
-  g.textAlign = 'left';
-  g.fillStyle = 'rgba(255,255,255,0.85)';
-  g.fillText('KAZANMA', x - 6, y - 52);
-  g.fillText('İHTİMALİ', x - 6, y - 32);
-  // gövde: üstte siyahın, altta beyazın payı
-  g.shadowColor = 'rgba(0,0,0,0.45)';
-  g.shadowBlur = 18;
-  RR(g, x, y, w, h, w / 2);
-  g.fillStyle = '#16181d';
+  // kart
+  g.shadowColor = 'rgba(0,0,0,0.35)';
+  g.shadowBlur = 16;
+  g.shadowOffsetY = 6;
+  RR(g, x - 22, y - 92, w + 44, h + 150, 18);
+  g.fillStyle = 'rgba(10,17,36,0.78)';
   g.fill();
-  g.shadowBlur = 0;
+  g.shadowColor = 'transparent';
+  g.lineWidth = 1.5;
+  g.strokeStyle = 'rgba(255,207,74,0.45)';
+  g.stroke();
+  g.font = '800 13px Poppins';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillStyle = GOLD;
+  g.fillText('KAZANMA', x + w / 2, y - 72);
+  g.fillText('İHTİMALİ', x + w / 2, y - 55);
+  // taraf işaretleri: üstte siyah, altta beyaz
+  const disc = (cy, fill, ink, ch) => {
+    g.beginPath(); g.arc(x + w / 2, cy, 13, 0, Math.PI * 2);
+    g.fillStyle = fill; g.fill();
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.5)'; g.stroke();
+    g.font = '900 14px Poppins'; g.fillStyle = ink; g.fillText(ch, x + w / 2, cy + 1);
+  };
+  disc(y - 24, '#1a1c22', '#ffffff', 'S');
+  disc(y + h + 26, '#f4efe4', '#1a1c22', 'B');
+  // çubuk
   g.save();
-  RR(g, x, y, w, h, w / 2);
+  RR(g, x, y, w, h, 10);
   g.clip();
   const split = y + h * (1 - p / 100);
-  const top = g.createLinearGradient(x, 0, x + w, 0);
-  top.addColorStop(0, L.pieces.b.color); top.addColorStop(1, '#1b0c12');
-  g.fillStyle = top;
+  g.fillStyle = '#1a1c22';
   g.fillRect(x, y, w, split - y);
   const bot = g.createLinearGradient(x, 0, x + w, 0);
-  bot.addColorStop(0, '#fffaf0'); bot.addColorStop(1, '#d9cfbd');
+  bot.addColorStop(0, '#fbf7ee'); bot.addColorStop(1, '#ddd3c0');
   g.fillStyle = bot;
   g.fillRect(x, split, w, y + h - split);
-  // ayırıcı çizgi: hamle renkleriyle parlar
+  [0.25, 0.5, 0.75].forEach((q) => {
+    const yy = y + h * q;
+    g.fillStyle = yy < split ? 'rgba(255,255,255,0.28)' : 'rgba(0,0,0,0.22)';
+    g.fillRect(x, yy - 1, q === 0.5 ? w : w * 0.35, 2);
+  });
   g.fillStyle = GOLD;
-  g.shadowColor = GOLD;
-  g.shadowBlur = 14 + 30 * flash;
-  g.fillRect(x, split - 2, w, 4);
+  g.fillRect(x, split - 1.5, w, 3);
   g.restore();
-  // orta çizgi (%50)
-  g.fillStyle = 'rgba(255,255,255,0.35)';
-  g.fillRect(x + w + 6, y + h / 2 - 1, 10, 2);
-  RR(g, x, y, w, h, w / 2);
+  RR(g, x, y, w, h, 10);
   g.lineWidth = 2;
-  g.strokeStyle = 'rgba(255,255,255,0.35)';
+  g.strokeStyle = 'rgba(255,255,255,0.4)';
   g.stroke();
-  // yüzdeler: kim öndeyse onun etiketi büyük
-  const lab = (txt, yy, big, dark) => {
-    g.font = `900 ${big ? 30 : 22}px Poppins`;
-    const tw = g.measureText(txt).width;
-    RR(g, x + w + 12, yy - (big ? 22 : 17), tw + 22, big ? 44 : 34, 12);
-    g.fillStyle = dark ? 'rgba(20,10,14,0.85)' : 'rgba(255,250,240,0.94)';
-    g.fill();
-    g.fillStyle = dark ? '#ffd6e2' : '#1a1410';
-    g.textBaseline = 'middle';
-    g.fillText(txt, x + w + 23, yy + 1);
-  };
-  const pw = Math.round(p);
-  lab('%' + (100 - pw), y + 24, pw < 50, true);
-  lab('%' + pw, y + h - 24, pw >= 50, false);
+  // çip: öndeki tarafın değeri
+  const mi = mateAt(t);
+  const whiteLeads = p >= 50;
+  let txt = '%' + Math.round(whiteLeads ? p : 100 - p);
+  if (mi.mated) txt = mi.mated === 'w' ? '1-0' : '0-1';
+  else if (mi.mate) txt = 'M' + Math.abs(mi.mate);
+  g.font = '900 24px Poppins';
+  const tw = Math.max(58, g.measureText(txt).width + 24);
+  const cy = Math.max(y + 18, Math.min(y + h - 18, split));
+  const cx = x + w + 14;
+  const sc = 1 + 0.18 * pop;
+  g.translate(cx, cy);
+  g.scale(sc, sc);
+  g.beginPath(); g.moveTo(-8, 0); g.lineTo(2, -9); g.lineTo(2, 9); g.closePath();
+  g.fillStyle = whiteLeads ? '#fbf7ee' : '#1a1c22';
+  g.fill();
+  RR(g, 0, -20, tw, 40, 12);
+  g.fill();
+  g.lineWidth = 2;
+  g.strokeStyle = GOLD;
+  g.stroke();
+  g.fillStyle = whiteLeads ? '#1a1c22' : '#ffffff';
+  g.textAlign = 'center';
+  g.fillText(txt, tw / 2, 2);
   g.restore();
 }
 
@@ -448,7 +470,7 @@ function watermarkLogo(g, img) {
 }
 
 export function drawHud(g, c) {
-  const { TL, st, state, t, mate, iconInfo, checkInfo, evalAt, watermark, landingOf } = c;
+  const { TL, st, state, t, mate, iconInfo, checkInfo, evalAt, mateAt, watermark, landingOf } = c;
   // altyazı okunsun: alt kenarda yumuşak karartma
   const lb = g.createLinearGradient(0, 860, 0, H);
   lb.addColorStop(0, 'rgba(0,0,0,0)');
@@ -457,7 +479,7 @@ export function drawHud(g, c) {
   g.fillRect(0, 860, W, H - 860);
   if (iconInfo && !(mate && mate.t >= st.t0 - 0.01)) iconBadge(g, iconInfo);
   if (checkInfo) checkChip(g, checkInfo);
-  winBar(g, t, evalAt);
+  winBar(g, t, evalAt, mateAt);
   if (!mate) captionTag(g, st, t);
   moveCard(g, state, t, landingOf);
   openingTitle(g, TL, st, t);

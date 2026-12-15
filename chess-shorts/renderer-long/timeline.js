@@ -83,3 +83,14 @@ export function evalAt(t) {
   if (ev.mate != null) return ev.mate > 0 ? 10 : ev.mate < 0 ? -10 : 0;
   return Math.max(-10, Math.min(10, (ev.cp || 0) / 100));
 }
+
+// kazanma çubuğu için: şu anki pozisyonda kaç hamlede mat var (beyaz için +, siyah için -), mat olduysa kazanan
+export function mateAt(t) {
+  const st = stepAt(t);
+  let ev = st.evalStart;
+  let mated = null;
+  st.moves.forEach((m) => { if (t >= landing(m)) { if (m.eval) ev = m.eval; mated = m.mate ? m.color : null; } });
+  const mi = mateInfo(t);
+  if (mi) mated = mi.move.color;
+  return { mate: ev && ev.mate != null ? ev.mate : null, mated };
+}

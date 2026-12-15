@@ -15,7 +15,6 @@ const { ttsPrompt } = require('./tts');
 
 const ROOT = path.join(__dirname, '..');
 const PYTHON = path.join(ROOT, '.venv', 'bin', 'python');
-const LEAD = 0.05; // kesimden önce bırakılan pay (sn)
 
 const norm = (w) => String(w).toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N}]/gu, '');
 
@@ -73,8 +72,34 @@ function alignWords(expected, heard) {
   return map;
 }
 
-// Sahne sınırları: sahne k'nin son duyulan kelimesi ile sahne k+1'in ilk duyulan kelimesi arasındaki boşluğun ortası
-function boundaries(sceneRanges, map, heard, total) {
+// Sahne sınırları (2026-12-15, kanal sahibi: "seslerde kesme olmuş"): Whisper'ın kelime sonları çoğu zaman erken
+// biter; sınırın ortadan kesilmesi son heceyi yutuyordu. Şimdi kesim, iki kelime arasındaki (iki yana 0,25 sn
+// genişletilmiş) aralığın en sessiz 60 ms'lik yerine düşer.
+const ENV_HZ = 100;
+function envelope(file) {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], { maxBuffer: 1 << 30 });
+  const pcm = new Int16Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.length / 2));
+  const step = 16000 / ENV_HZ;
+  const env = new Float32Array(Math.ceil(pcm.length / step));
+  for (let i = 0; i < env.length; i++) {
+    let a = 0;
+    for (let k = i * step; k < Math.min(pcm.length, (i + 1) * step); k++) a += pcm[k] * pcm[k];
+    env[i] = Math.sqrt(a / step);
+  }
+  return env;
+}
+function quietest(env, from, to) {
+  const W = 3; // 60 ms pencere (yarıçap 3 kare)
+  let best = (from + to) / 2;
+  let bestE = Infinity;
+  for (let i = Math.floor(from * ENV_HZ); i <= Math.ceil(to * ENV_HZ); i++) {
+    let e = 0;
+    for (let k = i - W; k <= i + W; k++) e += env[Math.max(0, Math.min(env.length - 1, k))];
+    if (e < bestE) { bestE = e; best = i / ENV_HZ; }
+  }
+  return best;
+}
+function boundaries(sceneRanges, map, heard, total, env) {
   const firstHeard = (r) => { for (let k = r.from; k < r.to; k++) if (map[k] >= 0) return map[k]; return -1; };
   const lastHeard = (r) => { for (let k = r.to - 1; k >= r.from; k--) if (map[k] >= 0) return map[k]; return -1; };
   const cuts = [0];
@@ -84,7 +109,9 @@ function boundaries(sceneRanges, map, heard, total) {
     if (a < 0 || b < 0) throw new Error(`Sahne ${s + 1}/${s + 2} sınırı bulunamadı (kelimeler duyulmadı); sesi kontrol et`);
     const end = heard[a].e;
     const start = heard[b].s;
-    cuts.push(Math.max(end, Math.min((end + start) / 2, start - LEAD)));
+    const lo = Math.max(cuts[cuts.length - 1] + 0.3, Math.min(end, start) - 0.1);
+    const hi = Math.max(lo, Math.max(end, start) + 0.25);
+    cuts.push(quietest(env, lo, hi));
   }
   cuts.push(total);
   return cuts;
@@ -132,11 +159,12 @@ function main() {
   console.log(`Eşleşen kelime: ${found}/${expected.length} (%${Math.round((100 * found) / expected.length)})`);
 
   const total = duration(full);
-  const cuts = boundaries(ranges, map, heard, total);
+  const cuts = boundaries(ranges, map, heard, total, envelope(full));
   script.scenes.forEach((_, s) => {
     const out = path.join(dir, `${String(s + 1).padStart(2, '0')}.mp3`);
     run('ffmpeg', ['-v', 'error', '-y', '-ss', cuts[s].toFixed(3), '-to', cuts[s + 1].toFixed(3), '-i', full,
-      '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
+      // baş ve sondaki sessizlik en fazla 0,12 sn kalacak biçimde kısalır (doğal nefes payı); kısa yumuşak geçiş
+      '-af', 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.12,areverse,silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.12,areverse,afade=t=in:d=0.015',
       '-c:a', 'libmp3lame', '-b:a', '128k', out]);
     console.log(`${path.relative(ROOT, out)}  ${(cuts[s + 1] - cuts[s]).toFixed(1)} sn`);
   });

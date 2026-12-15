@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — yedi-mat-daha
 
-Video: `output/yedi-mat-daha.mp4` (426 sn) · Kapak: `output/yedi-mat-daha_kapak.jpg`
+Video: `output/yedi-mat-daha.mp4` (438 sn) · Kapak: `output/yedi-mat-daha_kapak.jpg`
 
 ## Başlık önerileri
 
@@ -26,13 +26,13 @@ Pozisyonlar bu video için kurgulandı. Her çözüm Stockfish ile doğrulandı;
 
 Bölümler:
 0:00 Giriş
-0:21 1. Damiano matı
-1:29 2. Lolli matı
-2:26 3. Legal matı
-3:34 4. Greco matı
-4:27 5. Morphy matı
-5:22 6. Pillsbury matı
-6:17 7. Kırlangıç kuyruğu
+0:22 1. Damiano matı
+1:32 2. Lolli matı
+2:29 3. Legal matı
+3:41 4. Greco matı
+4:35 5. Morphy matı
+5:31 6. Pillsbury matı
+6:27 7. Kırlangıç kuyruğu
 
 Font: Poppins (SIL OFL)
 
