@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — kirlangic-kuyrugu
 
-Video: `output/kirlangic-kuyrugu.mp4` (50 sn) · Kapak: `output/kirlangic-kuyrugu_kapak.jpg`
+Video: `output/kirlangic-kuyrugu.mp4` (47 sn) · Kapak: `output/kirlangic-kuyrugu_kapak.jpg`
 
 ## Başlık önerileri
 

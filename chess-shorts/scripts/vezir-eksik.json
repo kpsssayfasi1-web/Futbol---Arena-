@@ -21,7 +21,7 @@
         ]
       ],
       "arrowsAt": [
-        2.0
+        2.6
       ],
       "tag": "Vezir eksik",
       "rings": [
@@ -70,10 +70,10 @@
         ]
       ],
       "ringsAt": [
-        1.6,
-        1.8,
-        2.0,
-        3.6
+        2.9,
+        3.1,
+        3.3,
+        1.9
       ]
     },
     {
@@ -92,9 +92,9 @@
       ],
       "arrowsAt": [
         1.4,
-        2.8
+        2.6
       ],
-      "pause": 0.4,
+      "pause": 0.6,
       "focus": {
         "squares": [
           "g6",
@@ -123,14 +123,14 @@
         ]
       ],
       "beamsAt": [
-        1.6
+        2.1
       ],
       "tag": "Birinci kale"
     },
     {
       "move": "Kh8",
       "movesAt": [
-        0.4
+        4.0
       ],
       "say": "Peki şah kaleyi alamaz mı? Alamıyor, kaleyi filin koruyor. Şah köşeye kaçıyor.",
       "lanes": [
@@ -141,23 +141,28 @@
         ]
       ],
       "lanesAt": [
-        2.4
+        3.1
       ],
-      "pause": 0.5,
+      "pause": 0.6,
       "rings": [
+        [
+          "g7",
+          "yellow"
+        ],
         [
           "f6",
           "green"
         ]
       ],
       "ringsAt": [
-        4.2
+        1.0,
+        3.4
       ]
     },
     {
       "move": "Rxh6+",
       "movesAt": [
-        0.9
+        2.5
       ],
       "say": "Ama asıl darbe öbür kalenden geliyor. Piyonu alıp kenar dosyadan şah çekiyor.",
       "lanes": [
@@ -168,7 +173,7 @@
         ]
       ],
       "lanesAt": [
-        2.6
+        3.8
       ],
       "tag": "İkinci kale",
       "beams": [
@@ -179,13 +184,13 @@
         ]
       ],
       "beamsAt": [
-        4.2
+        4.3
       ]
     },
     {
       "move": "Qh7",
       "movesAt": [
-        1.0
+        2.9
       ],
       "say": "Rakibin tek yasal hamlesi var. Vezirini geri çağırıp araya koyuyor.",
       "focus": {
@@ -197,7 +202,7 @@
         "hold": 1.8,
         "zoom": 1.7
       },
-      "pause": 0.5,
+      "pause": 0.6,
       "rings": [
         [
           "h7",
@@ -229,19 +234,19 @@
         "h8",
         "g8"
       ],
-      "pause": 0.6,
+      "pause": 1.0,
       "rings": [
-        [
-          "g8",
-          "yellow"
-        ],
         [
           "g7",
           "green"
+        ],
+        [
+          "g8",
+          "yellow"
         ]
       ],
       "ringsAt": [
-        1.8,
+        2.2,
         3.0
       ]
     }
