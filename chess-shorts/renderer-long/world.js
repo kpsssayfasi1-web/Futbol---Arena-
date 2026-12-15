@@ -3,6 +3,7 @@
 // Arkada derinlik için bulanık bir salon: renkli duvar, pencere ışığı, büyük yapraklı bitkiler, ışık noktaları.
 // Taşlar: Blender'da modellenen "sinema" takımı (blender/sinema_seti.py → assets/long3d/sinema.glb), parlak seramik.
 import * as THREE from 'three';
+import { buildPieceGeometries } from '../renderer3d/pieces.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { makeCanvas, rng, orient } from '../renderer3d/util.js';
@@ -12,6 +13,13 @@ export const LIP = 0.07; // çerçevenin karelerden yüksekliği
 
 // renk takımları: tahta, taşlar ve hamle ışıkları birlikte seçilir (taşlar tahtadan belirgin ayrışır)
 export const LOOKS = {
+  // kanal sahibi, 2026-12-15: yeşil tahtalı referansın düzeni (mat Staunton taşlar, ceviz çerçeve), bizim renklerimizle
+  lab: {
+    board: { light: '#e4e8ec', dark: '#6f95b4', groove: '#d9b65e', frame: '#3a2517', text: '#f0c766' },
+    pieces: { matte: true, w: { color: '#ead3a8', sheen: '#fff4e0' }, b: { color: '#26252b', sheen: '#b9c8ff' } },
+    room: { wall0: '#16242f', wall1: '#34505f', glow: '#ffd59a', leaf: '#163a2e', table: '#6b4429' },
+    side: { w: '#4fb3ff', b: '#ff7a5c' },
+  },
   zumrut: {
     board: { light: '#f3e6c6', dark: '#1f7d78', groove: '#e2bb5c', frame: '#4a2818', text: '#f0c766' },
     pieces: { w: { color: '#f6f0e4', sheen: '#fff4e0' }, b: { color: '#1a1d24', sheen: '#9fe8ff' } },
@@ -313,8 +321,11 @@ export function buildWorld(scene, L) {
 // --- taşlar -------------------------------------------------------------------------------------------------------
 // parlak seramik: iki kat cila, kenarda hafif renkli parıltı (sheen). Her taşın kendi malzemesi var, çünkü
 // hamle ve tehdit anlarında taşın kenarında renkli bir ışık hâlesi yanar (uGlow).
-function pieceMaterial(p) {
-  const m = new THREE.MeshPhysicalMaterial({
+function pieceMaterial(p, matte) {
+  const m = new THREE.MeshPhysicalMaterial(matte ? {
+    color: p.color, roughness: 0.5, metalness: 0, clearcoat: 0.3, clearcoatRoughness: 0.35,
+    sheen: 0.25, sheenColor: new THREE.Color(p.sheen), sheenRoughness: 0.6,
+  } : {
     color: p.color, roughness: 0.26, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06,
     sheen: 0.5, sheenColor: new THREE.Color(p.sheen), sheenRoughness: 0.4,
   });
@@ -328,6 +339,8 @@ function pieceMaterial(p) {
   return m;
 }
 export async function loadPieces(url, L) {
+  // mat takımda Shorts'un klasik Staunton taşları (renderer3d/pieces.js, gerçek boylar)
+  if (L.pieces.matte) return { geos: buildPieceGeometries('klasik'), L };
   const gltf = await new GLTFLoader().loadAsync(url);
   const geos = {};
   const TYPES = ['p', 'r', 'n', 'b', 'q', 'k'];
@@ -342,7 +355,7 @@ export async function loadPieces(url, L) {
   return { geos, L };
 }
 export function pieceMesh(lib, type, color) {
-  const m = new THREE.Mesh(lib.geos[type], pieceMaterial(lib.L.pieces[color]));
+  const m = new THREE.Mesh(lib.geos[type], pieceMaterial(lib.L.pieces[color], lib.L.pieces.matte));
   m.castShadow = true;
   m.receiveShadow = true;
   return m;

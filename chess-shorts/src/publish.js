@@ -13,7 +13,7 @@ const PIECE_CREDITS = {
   celtic: 'Maurizio Monge (celtic), MIT',
 };
 // 3B taşlar kanalın kendi modelleri (renderer3d/pieces.js): yalnızca font kredisi gerekir
-const credits = (set, renderer) => (renderer === '3d'
+const credits = (set, renderer) => (renderer === '3d' || renderer === 'long'
   ? 'Font: Poppins (SIL OFL)'
   : `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett} · Font: Poppins (SIL OFL)`);
 

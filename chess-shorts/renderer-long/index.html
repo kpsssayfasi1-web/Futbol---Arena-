@@ -31,6 +31,12 @@
 <body>
 <canvas id="c" width="1920" height="1080"></canvas>
 <canvas id="gl" width="1920" height="1080"></canvas>
+<!-- sunucu maskot: kanalın 2B maskotu (renderer/mascot.js), Shorts'takiyle aynı -->
+<script src="../renderer/util.js"></script>
+<script>
+  window.CS.hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
+</script>
+<script src="../renderer/mascot.js"></script>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

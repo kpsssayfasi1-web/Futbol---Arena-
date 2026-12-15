@@ -13,6 +13,7 @@ import { clamp, prog, lerp, ease, setOrient, sqXZ, parseFen } from '../renderer3
 import { LOOKS, INK, buildWorld, loadPieces, pieceMesh } from './world.js';
 import * as FX from './fx.js';
 import { setupHud, drawHud } from './hud.js';
+import { drawHost, hostMoods, HOST } from '../renderer3d/host.js';
 import { buildPath, poseAt, placeCamera } from './camera.js';
 import { TLX, setTimeline, landing, boardAt, mateInfo, rookCastle, captureSquare, chapterSpans, evalAt, kingSquare } from './timeline.js';
 
@@ -34,6 +35,7 @@ const camera = new THREE.PerspectiveCamera(30, W / H, 0.25, 120);
 const prevCam = camera.clone();
 
 let L = null;
+let HOST_EV = [];
 let LIB = null;
 let composer = null;
 let bokeh = null;
@@ -122,16 +124,16 @@ function placePieces(state, t) {
     if (last && last.check && !anim && pc.type === 'k' && pc.color !== last.color) {
       const a = t - landing(last);
       if (a >= 0 && a < 0.6) rx = Math.sin(a * 42) * 0.06 * (1 - a / 0.6);
-      glow = glowOf(INK.red, (mate ? 0.7 : 0.4) * (0.75 + 0.25 * Math.sin(t * 6)));
+      glow = glowOf(INK.red, (mate ? 0.22 : 0.14) * (0.75 + 0.25 * Math.sin(t * 6)));
     }
-    if (threatSet.has(sq)) glow = glowOf(INK.red, 0.45 * prog(t, st.t0 + 0.5, 0.4) * (0.7 + 0.3 * Math.sin(t * 6)));
+    if (threatSet.has(sq)) glow = glowOf(INK.red, 0.22 * prog(t, st.t0 + 0.5, 0.4) * (0.7 + 0.3 * Math.sin(t * 6)));
     // hamle yapacak taş: hamleden hemen önce kendi renginde yanmaya başlar
     const next = st.moves.find((m) => m.from === sq && t >= m.at - 0.55 && t < m.at);
-    if (next) glow = glowOf(L.side[next.color], (next.color === 'w' ? 0.35 : 0.6) * prog(t, next.at - 0.55, 0.4));
+    if (next) glow = glowOf(L.side[next.color], (next.color === 'w' ? 0.22 : 0.3) * prog(t, next.at - 0.55, 0.4));
     // son inen taş: kısa süre parlak kalır
     if (last && last.to === sq && !anim) {
       const a = t - landing(last);
-      if (a < 1.2) glow = glow || glowOf(L.side[last.color], (last.color === 'w' ? 0.35 : 0.6) * (1 - a / 1.2));
+      if (a < 1.2) glow = glow || glowOf(L.side[last.color], (last.color === 'w' ? 0.22 : 0.3) * (1 - a / 1.2));
     }
     put(pc, sqXZ(sq), { rx, glow });
   });
@@ -160,7 +162,7 @@ function placePieces(state, t) {
     const { m, p } = anim;
     if (m.captured && p < IMPACT) {
       const pc = parseFen(m.fenBefore)[captureSquare(m)];
-      if (pc) put(pc, sqXZ(captureSquare(m)), { glow: glowOf(INK.red, 0.8 * prog(p, 0.2, 0.5)) });
+      if (pc) put(pc, sqXZ(captureSquare(m)), { glow: glowOf(INK.red, 0.4 * prog(p, 0.2, 0.5)) });
     }
     const a = sqXZ(m.from);
     const b = sqXZ(m.to);
@@ -175,7 +177,7 @@ function placePieces(state, t) {
     const lx = (dz / len) * lean;
     const lz = (-dx / len) * lean;
     put({ type: m.piece, color: m.color }, { x: lerp(a.x, b.x, e), y: hop, z: lerp(a.z, b.z, e) }, {
-      rx: lx * Math.cos(ry) - lz * Math.sin(ry), rz: lx * Math.sin(ry) + lz * Math.cos(ry), glow: glowOf(L.side[m.color], m.color === 'w' ? 0.35 : 0.6),
+      rx: lx * Math.cos(ry) - lz * Math.sin(ry), rz: lx * Math.sin(ry) + lz * Math.cos(ry), glow: glowOf(L.side[m.color], m.color === 'w' ? 0.22 : 0.3),
     });
     const rc = rookCastle(m);
     if (rc) {
@@ -350,12 +352,16 @@ function renderFrame(t) {
     TL: TLX.TL, st: state.st, state, t, mate: mateInfo(t), spans: SPANS, landingOf: landing,
     iconInfo: iconInfo(state, t), checkInfo: checkInfo(state, t), evalAt, watermark, look: L,
   });
+  drawHost(ctx, TLX.TL, HOST_EV, t);
 }
 
 async function init(tl) {
   setTimeline(tl);
   setOrient(tl.meta.orientation);
-  L = LOOKS[tl.meta.look] || LOOKS.zumrut;
+  L = LOOKS[tl.meta.look] || LOOKS.lab;
+  // maskot kartı sağ üstte, hamle kartının altında
+  Object.assign(HOST, { x: W - 46 - 190, y: 150, size: 190 });
+  HOST_EV = hostMoods(tl, landing, tl.meta.orientation === 'black' ? 'b' : 'w');
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.35;
@@ -401,7 +407,7 @@ async function boot() {
     img.onerror = () => res(null);
     img.src = '../assets/brand/watermark.png';
   });
-  window.CS = { init, renderFrame };
+  window.CS = Object.assign(window.CS || {}, { init, renderFrame });
   window.CS3 = { ready: true };
 }
 boot();

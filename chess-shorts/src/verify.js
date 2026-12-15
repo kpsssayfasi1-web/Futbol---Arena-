@@ -201,7 +201,8 @@ function staticChecks(script, scenes, out) {
   if (script.keywords != null && (!Array.isArray(script.keywords) || script.keywords.length > 3 || script.keywords.some((k) => typeof k !== 'string' || !k.trim())))
     out.errors.push('"keywords" en fazla 3 kelimelik bir liste olmalı');
   // 3B görünüm (ev kuralı 16): tahta ve taş seti renderer3d/looks.json'dan, ayrışmayan eşleşmeler yasak
-  if (script.renderer != null && !['2d', '3d'].includes(script.renderer)) out.errors.push(`"renderer" "2d" ya da "3d" olmalı`);
+  if (script.renderer != null && !['2d', '3d', 'long'].includes(script.renderer)) out.errors.push(`"renderer" "2d", "3d" ya da "long" (uzun video, yatay) olmalı`);
+  if (script.renderer === 'long' && script.layout !== 'landscape') out.errors.push('"renderer": "long" yalnızca yatay (landscape) uzun videoda kullanılır');
   const looks = looks3d();
   if (script.host != null && typeof script.host !== 'boolean') out.errors.push('"host" true ya da false olmalı (sunucu maskot)');
   if (script.board != null && !looks.boards.includes(script.board)) out.errors.push(`Bilinmeyen 3B tahta "${script.board}" (${looks.boards.join(', ')})`);

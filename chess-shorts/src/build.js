@@ -331,7 +331,7 @@ async function build(scriptPath, opts = {}) {
       startFen: script.fen,
       // 3B görünüm (renderer3d/): 14 Aralık'tan beri yeni Shorts'un varsayılanı; "renderer": "2d" ile düz tahta
       renderer: script.renderer ? (['3d', 'long'].includes(script.renderer) ? script.renderer : '2d') : (modern ? '3d' : '2d'),
-      look: longLook ? script.look || 'zumrut' : null,
+      look: longLook ? script.look || 'lab' : null,
       board: script.board || null,
       pieces3d: script.pieces || null,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır

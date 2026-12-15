@@ -1,6 +1,8 @@
 {
   "id": "yedi-mat-daha",
   "layout": "landscape",
+  "renderer": "long",
+  "look": "lab",
   "title": "7 MAT DESENİ DAHA",
   "subtitle": "Uzun Ders (yatay)",
   "fen": "q2rkr2/pp2b1pp/8/3P4/8/7Q/PPP2PPP/4R1K1 w - - 0 1",

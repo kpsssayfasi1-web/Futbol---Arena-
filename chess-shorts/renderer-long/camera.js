@@ -15,7 +15,7 @@ import { parseFen } from '../renderer3d/util.js';
 import { TLX, stepAt, landing, mateInfo, kingSquare } from './timeline.js';
 
 export const KEYS = ['tx', 'ty', 'tz', 'dist', 'azim', 'elev', 'ap'];
-const WIDE = { tx: 0, ty: 0, tz: 0.3, dist: 16.5, azim: 0, elev: 38, ap: 0.6 };
+const WIDE = { tx: 0, ty: 0, tz: 0.2, dist: 18.2, azim: 0, elev: 47, ap: 0.4 };
 const D2R = Math.PI / 180;
 const hash = (n) => { let x = (n + 1) * 2654435761 >>> 0; x ^= x >>> 13; return (x * 1274126177 >>> 0) / 4294967296; };
 function centroid(sqs) {
@@ -35,34 +35,31 @@ function outerSide(c, base, dist, elev) {
   };
   return score(base + 90) >= score(base - 90) ? clampAz(base + 90) : clampAz(base - 90);
 }
+// kanal sahibi, 2026-12-15: iki referansın karması, gözü yormayan uzun video kamerası. Tahtanın tamamı çoğu an
+// görünür (yüksek 3/4 açı); hamlede orta yakınlaşma, almada taş hizasına yakın (piyon piyonu alınca), şahta ve matta
+// şaha dönük. Dönüşler yavaş, çekimler arası geçiş yumuşak.
 function moveShot(m, idx, t) {
   const a = sqXZ(m.from);
   const b = sqXZ(m.to);
   const f = ease.inOut(prog(t, m.at, TLX.MOVE_DUR));
-  const c = { x: lerp(a.x, b.x, 0.3 + 0.6 * f), z: lerp(a.z, b.z, 0.3 + 0.6 * f) };
+  const c = { x: lerp(a.x, b.x, 0.35 + 0.5 * f), z: lerp(a.z, b.z, 0.35 + 0.5 * f) };
   const after = Math.max(0, t - landing(m));
-  const dir = azOf(b.x - a.x, b.z - a.z); // hamlenin yönü
+  const dir = azOf(b.x - a.x, b.z - a.z);
   const side = hash(idx * 7) < 0.5 ? -1 : 1;
   if (m.captured) {
-    // alma: taş hizasında, hamleye dik; iniş anında hafif itme
-    const az = outerSide(b, dir, 7.6, 13) + 10 * side;
-    return { tx: lerp(a.x, b.x, 0.7), ty: 0.45, tz: lerp(a.z, b.z, 0.7), dist: 7.6 - 0.6 * ease.out(clamp(after / 1.5)), azim: az + 6 * clamp(after / 3), elev: 13 + 2 * clamp(after / 2), ap: 1.05, om: 3.0 };
+    const az = outerSide(b, dir, 8.6, 20) * 0.75 + 8 * side;
+    return { tx: lerp(a.x, b.x, 0.7) * 0.9, ty: 0.35, tz: lerp(a.z, b.z, 0.7) * 0.9, dist: 8.8 - 0.5 * ease.out(clamp(after / 1.5)), azim: clampAz(az) + 4 * clamp(after / 3), elev: 21 + 3 * clamp(after / 2), ap: 0.9, om: 2.2 };
   }
   if (m.check) {
     const k = sqXZ(kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w') || m.to);
-    const az = clampAz(azOf(k.x - b.x, k.z - b.z) + 180 + 25 * side);
-    return { tx: lerp(b.x, k.x, 0.55), ty: 0.5, tz: lerp(b.z, k.z, 0.55), dist: 7.4 - 0.4 * clamp(after / 2), azim: az, elev: 20 + 3 * clamp(after / 3), ap: 1.3, om: 3 };
+    const az = clampAz((azOf(k.x - b.x, k.z - b.z) + 180) * 0.5 + 18 * side);
+    return { tx: lerp(b.x, k.x, 0.55) * 0.8, ty: 0.3, tz: lerp(b.z, k.z, 0.55) * 0.8, dist: 9.6 - 0.4 * clamp(after / 2), azim: az, elev: 32 + 2 * clamp(after / 3), ap: 0.9, om: 2.2 };
   }
-  const kind = ['yan', 'kovala', 'yuksek', 'yan', 'kovala'][Math.floor(hash(idx) * 5)];
+  const kind = hash(idx) < 0.5 ? 'yan' : 'yuksek';
   if (kind === 'yan') {
-    return { tx: c.x, ty: 0.45, tz: c.z, dist: 7.2 - 0.4 * clamp(after / 2), azim: outerSide(c, dir, 7.2, 14) + 4 * side * clamp(after / 3), elev: 14 + 2 * clamp(after / 2), ap: 1.4, om: 2.8 };
+    return { tx: c.x * 0.7, ty: 0.25, tz: c.z * 0.7, dist: 10.4 - 0.4 * clamp(after / 2), azim: clampAz(dir * 0.15 + 26 * side), elev: 34 + 2 * clamp(after / 2), ap: 0.8, om: 2.0 };
   }
-  if (kind === 'kovala') {
-    // beyaz taş için arkasından; siyah taşın arkası tahtanın öbür yanı: önden, gelişine bakarak
-    const behind = clampAz(dir + 180 + 18 * side);
-    return { tx: lerp(c.x, b.x, 0.5), ty: 0.4, tz: lerp(c.z, b.z, 0.5), dist: 7.6, azim: behind, elev: 22 + 2 * clamp(after / 2), ap: 1.3, om: 2.8 };
-  }
-  return { tx: c.x * 0.8, ty: 0.2, tz: c.z * 0.8, dist: 10.5, azim: clampAz(30 * side + dir * 0.2), elev: 50 + 4 * clamp(after / 3), ap: 0.9, om: 2.6 };
+  return { tx: c.x * 0.6, ty: 0.1, tz: c.z * 0.6, dist: 13, azim: clampAz(16 * side + dir * 0.1), elev: 48 + 3 * clamp(after / 3), ap: 0.7, om: 2.0 };
 }
 
 export function shotFor(t) {
@@ -76,9 +73,9 @@ export function shotFor(t) {
   let pose;
   if (marks.length) {
     const c = centroid(marks);
-    pose = { tx: c.x * 0.35, ty: 0, tz: c.z * 0.35 + 0.4, dist: 14 - 1.2 * k, azim: dir * lerp(-10, 10, k), elev: 60 + 4 * k, ap: 0.5, om: 2.4 };
+    pose = { tx: c.x * 0.3, ty: 0, tz: c.z * 0.3 + 0.4, dist: 17 - 0.8 * k, azim: dir * lerp(-6, 6, k), elev: 58 + 3 * k, ap: 0.4, om: 1.8 };
   } else {
-    pose = { ...WIDE, dist: WIDE.dist - 2 * k, azim: dir * lerp(-28, 28, k), elev: WIDE.elev + 5 * k, om: 2.0 };
+    pose = { ...WIDE, dist: WIDE.dist - 1.2 * k, azim: dir * lerp(-14, 14, k), elev: WIDE.elev + 3 * k, om: 1.6 };
   }
   // hamle: o hamlenin çekimi; inişten 2,6 sn sonra yeniden pozisyonu gösteren orta çekime açılır
   const started = st.moves.filter((m) => m.at - 0.55 <= t);
@@ -86,8 +83,8 @@ export function shotFor(t) {
     const m = started[started.length - 1];
     const idx = TL.steps.slice(0, st.index).reduce((a, s) => a + s.moves.length, 0) + started.length;
     const ms = moveShot(m, idx, t);
-    const out = clamp((t - landing(m) - 2.6) / 1.0);
-    const reveal = { tx: sqXZ(m.to).x * 0.4, ty: 0, tz: sqXZ(m.to).z * 0.4 + 0.3, dist: 12.5, azim: ms.azim * 0.45, elev: 42, ap: 0.8, om: 2.2 };
+    const out = clamp((t - landing(m) - 2.2) / 1.0);
+    const reveal = { tx: sqXZ(m.to).x * 0.25, ty: 0, tz: sqXZ(m.to).z * 0.25 + 0.3, dist: 16.4, azim: ms.azim * 0.4, elev: 46, ap: 0.5, om: 1.7 };
     pose = out > 0 && !m.mate ? { ...reveal } : ms;
   }
   if (st.focus) {
@@ -95,17 +92,17 @@ export function shotFor(t) {
     const fk = prog(t, fa, 0.2) * (1 - prog(t, fa + 0.7 + (st.focus.hold ?? 2), 0.2));
     if (fk > 0) {
       const c = centroid(st.focus.squares || [st.focus.square]);
-      pose = { tx: c.x, ty: 0.3, tz: c.z, dist: 7.5, azim: pose.azim * 0.6, elev: 34, ap: 1.4, om: 3 };
+      pose = { tx: c.x * 0.8, ty: 0.2, tz: c.z * 0.8, dist: 9.5, azim: pose.azim * 0.6, elev: 40, ap: 0.9, om: 2.2 };
     }
   }
   // bölüm başı ve yeni pozisyon: yukarıdan inen vinç; ilk an hızlı süzülme
-  if (st.transition && age < 1.4) pose = { tx: 0, ty: 0, tz: 0, dist: 19, azim: dir * 22, elev: 82, ap: 0.3, om: 5.5 };
+  if (st.transition && age < 1.4) pose = { tx: 0, ty: 0, tz: 0, dist: 18, azim: dir * 12, elev: 72, ap: 0.3, om: 3.2 };
   // mat: şahın çevresinde alçak dönüş
   const mate = mateInfo(t);
   if (mate) {
     const s = t - mate.t;
     const kc = sqXZ(mate.king);
-    pose = { tx: kc.x * 0.85, ty: 0.55, tz: kc.z * 0.85 + 0.2, dist: 8.4 + 0.35 * Math.min(s, 6), azim: clampAz(-35 + 8 * s), elev: 17 + 2.2 * Math.min(s, 5), ap: 1.2, om: 2.6 };
+    pose = { tx: kc.x * 0.7, ty: 0.4, tz: kc.z * 0.7 + 0.2, dist: 9.4 + 0.5 * Math.min(s, 6), azim: clampAz(-24 + 5 * s), elev: 27 + 2.5 * Math.min(s, 5), ap: 0.9, om: 2.0 };
   }
   return pose;
 }
@@ -138,7 +135,7 @@ function shake(t) {
   TL.steps.forEach((st) => st.moves.forEach((m) => {
     const s = t - landing(m) + 0.08;
     if (s < 0 || s > 0.5) return;
-    const amp = m.mate ? 0.16 : m.captured ? 0.1 : m.check ? 0.07 : 0;
+    const amp = m.mate ? 0.1 : m.captured ? 0.05 : m.check ? 0.05 : 0;
     a = Math.max(a, amp * (1 - s / 0.5));
   }));
   return a;

@@ -121,24 +121,6 @@ function iconBadge(g, info) {
     g.beginPath(); g.arc(pos.x, pos.y + bob, 40 + 70 * ease.out(age / 0.6), 0, Math.PI * 2); g.stroke();
   }
   g.drawImage(ICONS[icon], pos.x - size / 2, pos.y - size / 2 + bob, size, size);
-  // ad: rozetin sağında açılan şerit
-  const name = ICON_NAME[icon];
-  const nk = ease.out(prog(age, 0.25, 0.35));
-  if (name && nk > 0) {
-    g.font = '900 26px Poppins';
-    const tw = g.measureText(name).width + 34;
-    const x0 = pos.x + 30;
-    g.save();
-    g.beginPath(); g.rect(x0, pos.y - 30 + bob, (tw + 20) * nk, 60); g.clip();
-    RR(g, x0, pos.y - 21 + bob, tw + 14, 42, 21);
-    g.fillStyle = ICON_STYLE[icon].bg;
-    g.fill();
-    g.fillStyle = '#fff';
-    g.textBaseline = 'middle';
-    g.textAlign = 'left';
-    g.fillText(name, x0 + 26, pos.y + 1 + bob);
-    g.restore();
-  }
   g.restore();
 }
 function checkChip(g, info) {
