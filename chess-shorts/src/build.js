@@ -179,6 +179,10 @@ async function build(scriptPath, opts = {}) {
   // Eski videolar yeniden üretilirse eski görünümüyle çıkar. Şimdilik yalnızca dikey Shorts.
   const style = styleOf({ ...script, id });
   const modern = style >= 2 && layout === 'portrait';
+  // yatay 3B ders görünümü (uzun videolar, 2026-12-15): "renderer": "3d" ile; kelime kelime altyazı, hamle
+  // simgeleri ve sunucu maskot Shorts'takiyle aynı, açılış boşluğu ve kapanış yazısı eski uzun videolardaki gibi
+  const lesson3d = layout === 'landscape' && script.renderer === '3d';
+  const rich = modern || lesson3d;
   const is3d = script.renderer ? script.renderer === '3d' : modern;
   const pace = is3d ? { dur: TIMING.moveDuration3d, gap: TIMING.moveGap3d } : { dur: TIMING.moveDuration, gap: TIMING.moveGap };
   let t = modern ? 0 : TIMING.introPad;
@@ -282,7 +286,7 @@ async function build(scriptPath, opts = {}) {
       rings: scene.rings || [],
       ringsAt: scene.ringsAt || null,
     };
-    if (modern) {
+    if (rich) {
       const words = wordTimings(scene.say || '', voFile, speech)
         .map((w) => ({ ...w, start: step.speechStart + w.start, end: step.speechStart + w.end }));
       const keys = (script.keywords || []).map((k) => k.toLocaleLowerCase('tr-TR'));
@@ -303,7 +307,7 @@ async function build(scriptPath, opts = {}) {
     s.moves.forEach((m) => { m.eval = evalOf(m.fen); });
   });
   // hamle simgeleri (src/icons.js): hamlenin kendisinden çıkar; "icons": false senaryonun tamamında kapatır
-  if (modern && script.icons !== false) await addIcons(steps, script, opts.depth || 20);
+  if (rich && script.icons !== false) await addIcons(steps, script, opts.depth || 20);
 
   const contentEnd = t;
   return {
@@ -329,7 +333,8 @@ async function build(scriptPath, opts = {}) {
       pieces3d: script.pieces || null,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır
       moveDur: pace.dur,
-      host: modern && (!script.renderer || script.renderer === '3d') && script.host !== false,
+      host: rich && (!script.renderer || script.renderer === '3d') && script.host !== false,
+      lesson3d,
       style,
       modern,
       // kapanış yazısı: son sahnenin üstünde, doruk anının hemen ardından

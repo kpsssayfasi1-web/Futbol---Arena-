@@ -12,12 +12,14 @@ export function wordColor(w) {
   return null;
 }
 export function subtitleChunks(words) {
+  const maxN = SUB.words;
+  const maxC = SUB.chars;
   const chunks = [];
   let cur = [];
   let len = 0;
   words.forEach((w, i) => {
     const prev = words[i - 1];
-    const brk = cur.length && (cur.length >= 4 || len + w.text.length > 20 || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
+    const brk = cur.length && (cur.length >= maxN || len + w.text.length > maxC || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
     if (brk) { chunks.push(cur); cur = []; len = 0; }
     cur.push(w);
     len += w.text.length + 1;
@@ -27,11 +29,13 @@ export function subtitleChunks(words) {
 }
 // ChessLab altyazısı: lacivert yuvarlak kart, söylenen kelimenin arkasında altın vurgu (karaoke)
 // Altyazı alanı: üst duvar bandında, sağ üstteki sunucu kartının solunda (maskot yoksa ortada)
-export const SUB = { cx: W / 2, maxW: 940, cy: 250 };
-export function setSubtitleArea(withHost) {
+export const SUB = { cx: W / 2, maxW: 940, cy: 250, font: 62, lineH: 82, words: 4, chars: 20, radius: 34 };
+export function setSubtitleArea(withHost, lesson) {
   SUB.cx = withHost ? 412 : W / 2;
   SUB.maxW = withHost ? 700 : 940;
   SUB.cy = withHost ? 196 : 250;
+  // yatay ders görünümü: altyazı tahtanın altında, tek satır ve daha uzun parçalar
+  if (lesson) Object.assign(SUB, { cx: lesson.cx, cy: lesson.cy, maxW: lesson.maxW, font: 50, lineH: 64, words: 7, chars: 38, radius: 28 });
 }
 // ChessLab altyazısı: buzlu cam kart (arkadaki sahne bulanık görünür), söylenen kelime altın renkte, hafif büyür
 // ve altında altın çizgi uzanır; tehlike kelimeleri mercan, anahtar kelimeler yeşil
@@ -42,8 +46,8 @@ export function drawSubtitle(ctx, st, t, backdrop) {
   for (const c of chunks) if (c[0].start - 0.05 <= t) chunk = c;
   if (st.index > 0 && t < chunk[0].start - 0.05) return;
   const g = ctx;
-  g.font = '800 62px Poppins';
-  const gap = 30; // söylenen kelime büyüdüğünde komşusuna değmesin
+  g.font = `800 ${SUB.font}px Poppins`;
+  const gap = Math.round(SUB.font * 0.48); // söylenen kelime büyüdüğünde komşusuna değmesin
   const items = chunk.map((w) => ({ w, width: g.measureText(w.text).width }));
   const lines = [[]];
   let lw = 0;
@@ -52,10 +56,10 @@ export function drawSubtitle(ctx, st, t, backdrop) {
     lines[lines.length - 1].push(it);
     lw += it.width + gap;
   });
-  const lineH = 82;
+  const lineH = SUB.lineH;
   const widths = lines.map((ln) => ln.reduce((a, it) => a + it.width, 0) + gap * (ln.length - 1));
   const cardW = Math.max(...widths) + 76;
-  const cardH = lines.length * lineH + 44;
+  const cardH = lines.length * lineH + Math.round(SUB.font * 0.7);
   const x0 = SUB.cx - cardW / 2;
   const top = SUB.cy - cardH / 2;
   const pop = ease.outBack(prog(t, chunk[0].start - 0.05, 0.25), 1.8);
@@ -65,10 +69,10 @@ export function drawSubtitle(ctx, st, t, backdrop) {
   g.translate(-SUB.cx, -SUB.cy);
   // gölge
   g.fillStyle = 'rgba(8,12,24,0.28)';
-  g.beginPath(); g.roundRect(x0, top + 10, cardW, cardH, 34); g.fill();
+  g.beginPath(); g.roundRect(x0, top + 10, cardW, cardH, SUB.radius); g.fill();
   // buzlu cam: arkadaki kare bulanık çizilir, üstüne lacivert örtü
   g.save();
-  g.beginPath(); g.roundRect(x0, top, cardW, cardH, 34); g.clip();
+  g.beginPath(); g.roundRect(x0, top, cardW, cardH, SUB.radius); g.clip();
   if (backdrop) { g.filter = 'blur(18px)'; g.drawImage(backdrop, 0, 0); g.filter = 'none'; }
   const tint = g.createLinearGradient(0, top, 0, top + cardH);
   tint.addColorStop(0, 'rgba(22,33,58,0.70)');
@@ -84,12 +88,12 @@ export function drawSubtitle(ctx, st, t, backdrop) {
   g.restore();
   g.strokeStyle = 'rgba(255,255,255,0.22)';
   g.lineWidth = 2;
-  g.beginPath(); g.roundRect(x0 + 1, top + 1, cardW - 2, cardH - 2, 33); g.stroke();
+  g.beginPath(); g.roundRect(x0 + 1, top + 1, cardW - 2, cardH - 2, SUB.radius - 1); g.stroke();
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   lines.forEach((ln, li) => {
     let x = SUB.cx - widths[li] / 2;
-    const y = top + 22 + lineH * li + lineH / 2;
+    const y = top + Math.round(SUB.font * 0.35) + lineH * li + lineH / 2;
     ln.forEach((it) => {
       const w = it.w;
       const said = t >= w.start - 0.03;
@@ -109,7 +113,7 @@ export function drawSubtitle(ctx, st, t, backdrop) {
       if (k > 0) {
         g.fillStyle = GOLD;
         const uw = it.width * ease.out(k);
-        g.beginPath(); g.roundRect(cx - uw / 2, y + 36, uw, 7, 3.5); g.fill();
+        g.beginPath(); g.roundRect(cx - uw / 2, y + SUB.font * 0.58, uw, 7, 3.5); g.fill();
       }
       x += it.width + gap;
     });
@@ -118,7 +122,7 @@ export function drawSubtitle(ctx, st, t, backdrop) {
 }
 
 // ŞAH MAT amblemi: kurdeleli altın çerçeveli levha, arkasında dönen ışık hüzmeleri; ekrana çarparak girer
-export function drawMateBanner(ctx, text, t, at, cy) {
+export function drawMateBanner(ctx, text, t, at, cy, cx = W / 2, size = 1) {
   if (t < at) return;
   const age = t - at;
   const g = ctx;
@@ -128,7 +132,8 @@ export function drawMateBanner(ctx, text, t, at, cy) {
   const shake = age < 0.45 ? Math.sin(age * 70) * 9 * (1 - age / 0.45) : 0;
   const label = text.toLocaleUpperCase('tr-TR');
   g.save();
-  g.translate(W / 2 + shake, cy + Math.sin(age * 2.2) * 4 * prog(age, 0.4, 0.5));
+  g.translate(cx + shake, cy + Math.sin(age * 2.2) * 4 * prog(age, 0.4, 0.5));
+  g.scale(size, size);
   g.globalAlpha = alpha;
   // ışık hüzmeleri
   g.save();

@@ -7,14 +7,15 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildPieceGeometries, REAL_SIZE } from './pieces.js';
-import { makeCameraPath, BASE } from './camera.js';
+import { makeCameraPath, BASE, configureCamera } from './camera.js';
 import { buildSvgPieceGeometries } from './svgpieces.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawIcon, ICON_STYLE } from './icons.js';
-import { W, H, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, clamp, prog, lerp, ease, upperTr, setOrient, orient, sqXZ, parseFen, makeCanvas, rng } from './util.js';
+import { W, H, setCanvasSize, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, clamp, prog, lerp, ease, upperTr, setOrient, orient, sqXZ, parseFen, makeCanvas, rng } from './util.js';
 import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, fuseLine, heatSquare, shockwave, dotPath, burst, ringSpec, drawLights } from './marks.js';
 import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
-import { drawHost, hostMoods } from './host.js';
+import { drawHost, hostMoods, HOST } from './host.js';
+import { LESSON, chapterSpans, drawLessonPanel, drawChapterCard, drawRewind, drawProgressBar } from './lesson.js';
 
 
 let MOVE_DUR = 0.56; // build.js'teki meta.moveDur (init'te okunur): taş sesi bu sürenin sonunda
@@ -346,13 +347,18 @@ function kingSquare(map, color) {
   return Object.keys(map).find((s) => map[s].type === 'k' && map[s].color === color);
 }
 function landing(m) { return m.at + MOVE_DUR; }
+// mat anı: yeni pozisyon ya da yan yola dönüş gelene kadar geçerli (uzun videoda her bölümün kendi matı var)
 function mateInfo(t) {
-  for (const st of TL.steps) {
-    for (const m of st.moves) {
-      if (m.mate && t >= landing(m)) return { t: landing(m), king: kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w'), move: m };
-    }
-  }
-  return null;
+  let found = null;
+  TL.steps.forEach((st, k) => {
+    st.moves.forEach((m) => {
+      if (!m.mate || t < landing(m)) return;
+      const next = TL.steps.find((s, j) => j > k && s.transition);
+      if (next && t >= next.t0) return;
+      found = { t: landing(m), king: kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w'), move: m };
+    });
+  });
+  return found;
 }
 function rookCastle(m) {
   if (!/[kq]/.test(m.flags)) return null;
@@ -630,24 +636,51 @@ function renderFrame(t) {
   drawDim(ctx, st, t);
   drawWatermark(ctx, watermark);
   const mate = mateInfo(t);
+  if (LESSON_ON) {
+    drawChapterCard(ctx, st, t);
+    drawRewind(ctx, st, t);
+    drawLessonPanel(ctx, TL, SPANS, st, t, glCanvas, landing);
+    drawProgressBar(ctx, TL, SPANS, t);
+  }
   if (mate) {
     // amblem şahın üstüne binmez: şah ekranın üst yarısındaysa alta, alt yarısındaysa üste
     const kz = sqXZ(mate.king).z;
-    drawMateBanner(ctx, (st.banner && st.banner.text) || 'Şah mat', t, mate.t + 0.2, kz < 0 ? 1430 : 640);
+    if (LESSON_ON) drawMateBanner(ctx, (st.banner && st.banner.text) || 'Şah mat', t, mate.t + 0.2, kz < 0 ? 760 : 250, LESSON.boardCx, 0.72);
+    else drawMateBanner(ctx, (st.banner && st.banner.text) || 'Şah mat', t, mate.t + 0.2, kz < 0 ? 1430 : 640);
   }
   drawSubtitle(ctx, st, t, glCanvas);
   if (TL.meta.host) drawHost(ctx, TL, HOST_EVENTS, t);
   drawOutro(ctx, TL.meta.outro, watermark, t);
 }
+// yatay ders görünümü (uzun videolar): tuval 1920x1080, tahta solda, sağda ders paneli (lesson.js)
+let LESSON_ON = false;
+let SPANS = [];
+function setupLandscape(tl) {
+  setCanvasSize(tl.meta.width, tl.meta.height);
+  [out, glCanvas].forEach((c) => { c.width = W; c.height = H; });
+  renderer.setSize(W, H, false);
+  // tahta ekranın ortasında değil, sol bölgenin ortasında: sanal görüntü sağa ve aşağı genişletilir
+  const fw = W + 2 * LESSON.shiftX;
+  const fh = H + 2 * LESSON.shiftY;
+  camera.aspect = fw / fh;
+  camera.setViewOffset(fw, fh, 2 * LESSON.shiftX, 2 * LESSON.shiftY, W, H);
+  camera.updateProjectionMatrix();
+  Object.assign(HOST, LESSON.host);
+  LESSON_ON = true;
+  SPANS = chapterSpans(tl);
+}
 async function init(tl) {
   TL = tl;
+  const landscape = tl.meta.layout === 'landscape';
+  if (landscape) setupLandscape(tl);
+  configureCamera(landscape);
   MOVE_DUR = TL.meta.moveDur || 0.34;
   setOrient(tl.meta.orientation);
   YOU = (tl.meta.orientation || 'white') === 'white' ? 'w' : 'b';
   buildLook(tl.meta.board, tl.meta.pieces3d);
   await buildPieces();
   HOST_EVENTS = hostMoods(TL, landing, YOU);
-  setSubtitleArea(!!TL.meta.host);
+  setSubtitleArea(!!TL.meta.host, LESSON_ON ? { cx: LESSON.boardCx, cy: 984, maxW: 1200 } : null);
   pathPose = makeCameraPath({ TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur: MOVE_DUR });
   renderFrame(0);
 }

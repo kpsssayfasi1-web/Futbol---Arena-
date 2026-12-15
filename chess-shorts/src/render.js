@@ -81,7 +81,7 @@ async function openRenderer(browser, timeline) {
 const LOCAL_HOST = 'http://chesslab.local/';
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.svg': 'image/svg+xml' };
 async function openRenderer3d(browser, timeline) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const page = await browser.newPage({ viewport: { width: timeline.meta.width || 1080, height: timeline.meta.height || 1920 } });
   page.on('pageerror', (e) => console.error('Sayfa hatası:', e.message));
   page.on('console', (m) => { if (m.type() === 'error') console.error('Sayfa:', m.text()); });
   await page.route(LOCAL_HOST + '**', (route) => {
@@ -145,7 +145,8 @@ function coverSpec(script, timeline) {
 }
 
 async function renderCover(browser, timeline, spec) {
-  const page = await openRenderer(browser, timeline);
+  // kapak her zaman 2B kapak çizicisiyle (renderer/cover.js); 3B sayfada kapak yok
+  const page = await openRenderer(browser, { ...timeline, meta: { ...timeline.meta, renderer: '2d' } });
   const data = await page.evaluate(([c, meta]) => {
     window.CS.renderCover(c, meta);
     return document.getElementById('c').toDataURL('image/jpeg', 0.94).split(',')[1];

@@ -1,7 +1,10 @@
 // ChessLab 3B: ortak yardımcılar ve renkler (scene.js, marks.js, overlay.js)
 
-export const W = 1080;
-export const H = 1920;
+// tuval ölçüsü: dikey Shorts 1080x1920; yatay uzun video (2026-12-15) 1920x1080, init'te setCanvasSize ile
+export let W = 1080;
+export let H = 1920;
+export const isLandscape = () => W > H;
+export function setCanvasSize(w, h) { W = w; H = h; }
 
 export const INK = '#1d1f24';
 export const MUSTARD = '#e0a92e';

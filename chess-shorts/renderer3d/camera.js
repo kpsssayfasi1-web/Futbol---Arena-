@@ -9,7 +9,17 @@
 const HZ = 120;
 const OMEGA = 4.4; // orta hızda savrulma (~0,9 sn)
 const FRAME_K = 0.2805; // 2·tan(fov/2)·(W/H): görünen genişlik = mesafe × FRAME_K
+const V_K = 0.4986; // 2·tan(fov/2): görünen yükseklik = mesafe × V_K (yatayda çekim yüksekliğe göre kurulur)
 export const BASE = { tx: 0, tz: -0.75, dist: 27, azim: 0, elev: 60 };
+// yatay uzun video (2026-12-15): tahta ekranın sol üç çeyreğinde, yüksekliği doldurur; sağda ders paneli
+const BASE_LANDSCAPE = { tx: 0, tz: -0.3, dist: 25, azim: 0, elev: 58 };
+let LAND = false;
+export function configureCamera(landscape) {
+  LAND = !!landscape;
+  if (LAND) Object.assign(BASE, BASE_LANDSCAPE);
+}
+// hamle çekiminin uzaklığı: dikeyde görünen genişlik, yatayda görünen yükseklik "width" kare olur
+const shotDist = (width) => (LAND ? (width + 1.4) / V_K : width / FRAME_K);
 const KEYS = Object.keys(BASE);
 // hamle çekimlerinin açı sırası: art arda iki çekim aynı yerden bakmaz
 const ANGLES = [-6, 5, -3, 7, -7, 4, -5, 6];
@@ -40,7 +50,7 @@ export function makeCameraPath(ctx) {
     return {
       tx: clamp(c.x * 0.65, -1.6, 1.6),
       tz: clamp(c.z * 0.6 + 0.1, -2.1, 1.9),
-      dist: (width / FRAME_K) * (1 - 0.012 * drift),
+      dist: shotDist(width) * (1 - 0.012 * drift),
       azim: azim + Math.sign(azim || 1) * 0.45 * drift,
       elev: ELEVS[idx % ELEVS.length] + 0.4 * drift,
     };
@@ -77,6 +87,8 @@ export function makeCameraPath(ctx) {
       moves.forEach(({ m, st: s }, i) => { if (s.index === st.index - 1) last = i; });
       pose = last >= 0 && !st.transition ? moveShot(t, moves[last].m, last) : wideShot(t, st);
     }
+    // yatay ders: yeni bölüm yukarıdan açılır, kamera vinç gibi alçalıp masaya eğilir (bölüm kartının arkasında)
+    if (LAND && st.transition === 'chapter' && t < st.t0 + 0.9) pose = { ...pose, elev: 80, dist: pose.dist * 1.18, azim: pose.azim * 0.3 };
     const f = st.focus;
     if (f) {
       const at = st.t0 + (f.at ?? 0.3);
