@@ -181,7 +181,7 @@ async function build(scriptPath, opts = {}) {
   const modern = style >= 2 && layout === 'portrait';
   // yatay 3B ders görünümü (uzun videolar, 2026-12-15): "renderer": "3d" ile; kelime kelime altyazı, hamle
   // simgeleri ve sunucu maskot Shorts'takiyle aynı, açılış boşluğu ve kapanış yazısı eski uzun videolardaki gibi
-  // uzun videoya özgü sinematik görünüm (2026-12-15, renderer-long/): "renderer": "long", "look": "gece" | "studyo"
+  // uzun videoya özgü sinematik görünüm (2026-12-15, renderer-long/): "renderer": "long", "look": "zumrut" | "bordo"
   const longLook = layout === 'landscape' && script.renderer === 'long';
   const lesson3d = layout === 'landscape' && script.renderer === '3d';
   const rich = modern || lesson3d || longLook;
@@ -331,7 +331,7 @@ async function build(scriptPath, opts = {}) {
       startFen: script.fen,
       // 3B görünüm (renderer3d/): 14 Aralık'tan beri yeni Shorts'un varsayılanı; "renderer": "2d" ile düz tahta
       renderer: script.renderer ? (['3d', 'long'].includes(script.renderer) ? script.renderer : '2d') : (modern ? '3d' : '2d'),
-      look: longLook ? script.look || 'gece' : null,
+      look: longLook ? script.look || 'zumrut' : null,
       board: script.board || null,
       pieces3d: script.pieces || null,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır

@@ -1,23 +1,23 @@
-// ChessLab uzun video çizicisi (2026-12-15): Shorts'tan ayrı, kendine özgü sinematik görünüm.
-// Kamera hamle hamle zıplamaz; her sahne bir "çekim"dir: düşük açılı yavaş kaydırma, açıklamada kuşbakışına yakın
-// diyagram çekimi, hamlede taşın yanına alçalan takip çekimi, bölüm başında yukarıdan inen vinç çekimi,
-// matta şahın çevresinde yavaş dönüş. Hiçbir an tam durmaz. Görünüm: world.js (gece / studyo).
+// ChessLab uzun video çizicisi "sinema" (2026-12-15). Shorts'tan ayrı, uzun videoya özgü görünüm:
+// world.js (tahta, salon, taşlar) · camera.js (çekim dili) · fx.js (hamle ışıkları) · hud.js (ekran grafikleri).
+// Alınan taş kameranın önünden fırlar ve tahtanın yanına, masaya düşer; o pozisyon bitene kadar orada yatar.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { clamp, prog, lerp, ease, setOrient, sqXZ } from '../renderer3d/util.js';
-import { STYLES, buildWorld, loadPieces, pieceMesh } from './world.js';
-import * as MK from './marks.js';
-import { setupHud, drawHud, LAYOUT } from './hud.js';
-import { TLX, setTimeline, stepAt, landing, boardAt, mateInfo, rookCastle, captureSquare, chapterSpans, evalAt } from './timeline.js';
+import { clamp, prog, lerp, ease, setOrient, sqXZ, parseFen } from '../renderer3d/util.js';
+import { LOOKS, INK, buildWorld, loadPieces, pieceMesh } from './world.js';
+import * as FX from './fx.js';
+import { setupHud, drawHud } from './hud.js';
+import { buildPath, poseAt, placeCamera } from './camera.js';
+import { TLX, setTimeline, landing, boardAt, mateInfo, rookCastle, captureSquare, chapterSpans, evalAt, kingSquare } from './timeline.js';
 
 const W = 1920;
 const H = 1080;
-const SHIFT_X = 260; // tahtanın ortası ekranda W/2 - SHIFT_X: sağda not kâğıdı / analiz paneli
 const out = document.getElementById('c');
 const ctx = out.getContext('2d');
 const glCanvas = document.getElementById('gl');
@@ -26,309 +26,375 @@ renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, (W + 2 * SHIFT_X) / H, 0.3, 200);
-camera.setViewOffset(W + 2 * SHIFT_X, H, 2 * SHIFT_X, 0, W, H);
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.25, 120);
+const prevCam = camera.clone();
 
-let S = null;
+let L = null;
 let LIB = null;
-let WORLD = null;
 let composer = null;
 let bokeh = null;
+let blur = null;
+let grade = null;
 let SPANS = [];
 let watermark = null;
-let YOU = 'w';
+const HIDE_IN_DEPTH = [];
 
-// --- işaret katmanı ---------------------------------------------------------------------------------------------
-const marksTex = new THREE.CanvasTexture(MK.canvas);
-marksTex.colorSpace = THREE.SRGBColorSpace;
-const marksMesh = new THREE.Mesh(new THREE.PlaneGeometry(MK.UNITS, MK.UNITS), new THREE.MeshBasicMaterial({ map: marksTex, transparent: true, depthWrite: false, toneMapped: false }));
-marksMesh.rotation.x = -Math.PI / 2;
-marksMesh.position.y = 0.004;
-marksMesh.renderOrder = 2;
+// tahtaya yatık ışık katmanı
+const fxTex = new THREE.CanvasTexture(FX.canvas);
+fxTex.colorSpace = THREE.SRGBColorSpace;
+const fxMesh = new THREE.Mesh(
+  new THREE.PlaneGeometry(FX.UNITS, FX.UNITS),
+  new THREE.MeshBasicMaterial({ map: fxTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, color: new THREE.Color(1.9, 1.9, 1.9) }),
+);
+fxMesh.rotation.x = -Math.PI / 2;
+fxMesh.position.y = 0.006;
+fxMesh.renderOrder = 2;
 
-// --- kamera çekimleri -------------------------------------------------------------------------------------------
-const KEYS = ['tx', 'tz', 'ty', 'dist', 'azim', 'elev'];
-const WIDE = { tx: 0, tz: 0.4, ty: 0, dist: 17.5, azim: 0, elev: 40 };
-const mix = (a, b, k) => Object.fromEntries(KEYS.map((n) => [n, lerp(a[n], b[n], k)]));
-function centroid(sqs) {
-  const p = sqs.map(sqXZ);
-  return { x: p.reduce((a, q) => a + q.x, 0) / p.length, z: p.reduce((a, q) => a + q.z, 0) / p.length };
-}
-function shotFor(t) {
-  const { TL } = TLX;
-  const st = stepAt(t);
-  const age = t - st.t0;
-  const dir = st.index % 2 ? -1 : 1;
-  const k = clamp(age / Math.max(2, st.t1 - st.t0));
-  // açıklama sahnesi: işaretler varsa diyagram çekimi (tahta kuşbakışına yakın), yoksa yavaş kayan geniş çekim
-  const marks = [...(st.arrows || []).flatMap((a) => [a[0], a[1]]), ...(st.highlights || []).map((h) => h[0])];
-  let pose;
-  if (marks.length && !st.moves.length) {
-    const c = centroid(marks);
-    pose = { tx: c.x * 0.3, tz: c.z * 0.3 + 0.2, ty: 0, dist: 15.5 - 1.2 * k, azim: dir * lerp(-5, 5, k), elev: 62 + 3 * k };
-  } else {
-    pose = { ...WIDE, dist: WIDE.dist - 1.6 * k, azim: dir * lerp(-16, 16, k), elev: WIDE.elev + 4 * k };
-  }
-  // hamle: taşın yanına alçalan takip çekimi, iniş sonrası yavaş yaklaşma ve dönme
-  const started = st.moves.filter((m) => m.at - 0.7 <= t);
-  if (started.length) {
-    const m = started[started.length - 1];
-    const idx = TL.steps.slice(0, st.index).reduce((a, s) => a + s.moves.length, 0) + started.length;
-    const a = sqXZ(m.from);
-    const b = sqXZ(m.to);
-    const f = ease.inOut(prog(t, m.at, TLX.MOVE_DUR));
-    const c = { x: lerp(a.x, b.x, 0.35 + 0.5 * f), z: lerp(a.z, b.z, 0.35 + 0.5 * f) };
-    const after = Math.max(0, t - landing(m));
-    const side = (idx % 2 ? -1 : 1) * (c.x > 1 ? -1 : 1);
-    pose = { tx: c.x * 0.75, tz: c.z * 0.7 + 0.3, ty: 0.3, dist: 11.5 - 0.35 * Math.min(after, 4), azim: side * (18 + 1.6 * Math.min(after, 5)), elev: 31 + 0.8 * Math.min(after, 4) };
-  }
-  if (st.focus) {
-    const fk = prog(t, st.t0 + (st.focus.at ?? 0.3), 0.2) * (1 - prog(t, st.t0 + (st.focus.at ?? 0.3) + 0.7 + (st.focus.hold ?? 2), 0.2));
-    const c = centroid(st.focus.squares || [st.focus.square]);
-    if (fk > 0) pose = mix(pose, { tx: c.x * 0.9, tz: c.z * 0.9 + 0.2, ty: 0.2, dist: 9, azim: pose.azim * 0.5, elev: 40 }, fk);
-  }
-  // bölüm başı: yukarıdan, kuşbakışı (yay bunu yavaşça indirir)
-  if (st.transition === 'chapter' && age < 1.3) pose = { tx: 0, tz: 0.1, ty: 0, dist: 19, azim: dir * 8, elev: 86 };
-  // mat: şahın çevresinde alçak, yavaş dönüş
-  const mate = mateInfo(t);
-  if (mate) {
-    const s = t - mate.t;
-    const kc = sqXZ(mate.king);
-    pose = { tx: kc.x * 0.6, tz: kc.z * 0.6 + 0.3, ty: 0.4, dist: 9.5 - 0.25 * Math.min(s, 4), azim: -24 + 7 * s, elev: 26 + 1.2 * Math.min(s, 4) };
-  }
-  return pose;
-}
-let PATH = null;
-const HZ = 60;
-function buildPath() {
-  const { TL } = TLX;
-  const n = Math.ceil(TL.duration * HZ) + 2;
-  const samples = KEYS.map(() => new Float32Array(n));
-  const cur = { ...shotFor(0) };
-  const vel = Object.fromEntries(KEYS.map((k) => [k, 0]));
-  const OM = 2.4; // sinematik: yavaş ve yumuşak yay (~1,6 sn)
-  const dt = 1 / HZ;
-  for (let i = 0; i < n; i++) {
-    const tg = shotFor(i * dt);
-    KEYS.forEach((k, j) => {
-      vel[k] += (OM * OM * (tg[k] - cur[k]) - 2 * OM * vel[k]) * dt;
-      cur[k] += vel[k] * dt;
-      samples[j][i] = cur[k];
-    });
-  }
-  PATH = { n, samples };
-}
-function poseAt(t) {
-  const x = clamp(t * HZ, 0, PATH.n - 1.001);
-  const i = Math.floor(x);
-  const f = x - i;
-  const p = Object.fromEntries(KEYS.map((k, j) => [k, PATH.samples[j][i] + (PATH.samples[j][i + 1] - PATH.samples[j][i]) * f]));
-  // el kamerası gibi çok hafif salınım
-  p.azim += 0.6 * Math.sin(t * 0.31) + 0.2 * Math.sin(t * 0.97);
-  p.elev += 0.4 * Math.sin(t * 0.23 + 1.3);
-  return p;
-}
-function applyCamera(t) {
-  const p = poseAt(t);
-  const az = THREE.MathUtils.degToRad(p.azim);
-  const el = THREE.MathUtils.degToRad(p.elev);
-  camera.position.set(p.tx + p.dist * Math.sin(az) * Math.cos(el), p.ty + p.dist * Math.sin(el), p.tz + p.dist * Math.cos(az) * Math.cos(el));
-  camera.lookAt(p.tx, p.ty, p.tz);
-  if (bokeh) bokeh.uniforms.focus.value = p.dist;
-  return p;
-}
-
-// --- taşlar ------------------------------------------------------------------------------------------------------
+// --- taşlar --------------------------------------------------------------------------------------------------------
 const pool = {};
-function meshFor(kind, i) {
+let used = {};
+function take(pc) {
+  const kind = pc.type + pc.color;
   pool[kind] = pool[kind] || [];
-  while (pool[kind].length <= i) {
-    const m = pieceMesh(LIB, kind[0], kind[1]);
+  used[kind] = used[kind] || 0;
+  while (pool[kind].length <= used[kind]) {
+    const m = pieceMesh(LIB, pc.type, pc.color);
     scene.add(m);
     pool[kind].push(m);
   }
-  return pool[kind][i];
+  const m = pool[kind][used[kind]++];
+  m.visible = true;
+  m.material.userData.glow.value.setRGB(0, 0, 0);
+  return m;
+}
+// atlar profilden görünür: beyazınki karşıya, siyahınki bize doğru, ikisi de biraz kameraya dönük
+const faceOf = (pc) => (pc.type !== 'n' ? 0 : pc.color === 'w' ? Math.PI / 2 - 0.55 : -Math.PI / 2 + 0.55);
+function put(pc, pos, o = {}) {
+  const m = take(pc);
+  m.position.set(pos.x, pos.y || 0, pos.z);
+  m.rotation.set(o.rx || 0, faceOf(pc) + (o.ry || 0), o.rz || 0, 'YXZ');
+  if (o.glow) m.material.userData.glow.value.copy(o.glow);
+  return m;
+}
+const glowOf = (hex, a) => new THREE.Color(hex).multiplyScalar(Math.max(0, a));
+
+// alınan taşın uçuşu: vuruş anında fırlar, takla atarak tahtanın yanındaki masaya düşer
+const IMPACT = 0.8; // hamlenin bu oranında vuruş
+const FLIGHT = 1.15;
+const TABLE_Y = -0.56;
+function restSlot(pc, n) {
+  const right = pc.color === 'b'; // siyah taşlar sağa, beyazlar sola
+  return { x: (right ? 1 : -1) * 5.25, y: TABLE_Y + 0.2, z: (right ? -3.0 : 3.0) + (right ? 1 : -1) * 0.78 * n, rz: right ? -Math.PI / 2 : Math.PI / 2 };
+}
+function capturedSoFar(st, t) {
+  const list = [];
+  st.moves.forEach((m) => {
+    if (!m.captured) return;
+    const tImp = m.at + IMPACT * TLX.MOVE_DUR;
+    if (t < tImp) return;
+    const pc = parseFen(m.fenBefore)[captureSquare(m)];
+    if (pc) list.push({ m, pc, tImp });
+  });
+  return list;
 }
 function placePieces(state, t) {
   Object.values(pool).forEach((l) => l.forEach((m) => { m.visible = false; }));
-  const used = {};
-  const { map, anim, last, tumbling } = state;
-  const put = (pc, pos, o = {}) => {
-    const kind = pc.type + pc.color;
-    used[kind] = used[kind] || 0;
-    const m = meshFor(kind, used[kind]++);
-    m.visible = true;
-    m.position.set(pos.x, pos.y || 0, pos.z);
-    const s = o.scale ?? 1;
-    m.scale.set(s, s, s);
-    // atlar yandan görünür; beyazınki sola, siyahınki sağa bakar, kameraya biraz döner
-    const face = pc.type === 'n' ? (pc.color === 'w' ? Math.PI - 0.35 : 0.35) : 0;
-    m.rotation.set(o.tilt || 0, face + (o.spin || 0), 0);
-  };
+  used = {};
+  const { st, map, anim, last } = state;
   const skip = new Set();
-  let capSq = null;
   if (anim) {
     skip.add(anim.m.from);
     const rc = rookCastle(anim.m);
     if (rc) skip.add(rc.from);
-    if (anim.m.captured) capSq = captureSquare(anim.m);
+    if (anim.m.captured) skip.add(captureSquare(anim.m));
   }
+  const mate = mateInfo(t);
+  const threatSet = new Set(st.threat || []);
   Object.entries(map).forEach(([sq, pc]) => {
-    if (skip.has(sq) || sq === capSq) return;
-    let tilt = 0;
-    // şah çekilen şah kısa bir an sarsılır (devrilmez)
+    if (skip.has(sq)) return;
+    let rx = 0;
+    let glow = null;
+    // şah çekilen şah kısa bir an sarsılır (devrilmez), kenarı kırmızı yanar
     if (last && last.check && !anim && pc.type === 'k' && pc.color !== last.color) {
       const a = t - landing(last);
-      if (a >= 0 && a < 0.6) tilt = Math.sin(a * 40) * 0.05 * (1 - a / 0.6);
+      if (a >= 0 && a < 0.6) rx = Math.sin(a * 42) * 0.06 * (1 - a / 0.6);
+      glow = glowOf(INK.red, (mate ? 0.7 : 0.4) * (0.75 + 0.25 * Math.sin(t * 6)));
     }
-    put(pc, sqXZ(sq), { tilt });
+    if (threatSet.has(sq)) glow = glowOf(INK.red, 0.45 * prog(t, st.t0 + 0.5, 0.4) * (0.7 + 0.3 * Math.sin(t * 6)));
+    // hamle yapacak taş: hamleden hemen önce kendi renginde yanmaya başlar
+    const next = st.moves.find((m) => m.from === sq && t >= m.at - 0.55 && t < m.at);
+    if (next) glow = glowOf(L.side[next.color], (next.color === 'w' ? 0.35 : 0.6) * prog(t, next.at - 0.55, 0.4));
+    // son inen taş: kısa süre parlak kalır
+    if (last && last.to === sq && !anim) {
+      const a = t - landing(last);
+      if (a < 1.2) glow = glow || glowOf(L.side[last.color], (last.color === 'w' ? 0.35 : 0.6) * (1 - a / 1.2));
+    }
+    put(pc, sqXZ(sq), { rx, glow });
   });
-  const vanish = (sq, pc, k) => {
-    const c = sqXZ(sq);
-    const e = ease.inOut(clamp(k));
-    put(pc, { x: c.x + e * 0.3, z: c.z, y: -0.4 * e }, { scale: 1 - 0.6 * e, tilt: e * 0.9 });
-  };
-  if (anim && anim.m.captured) {
-    const pc = state.capturedPiece;
-    if (pc) { if (anim.p < 0.75) put(pc, sqXZ(capSq)); else vanish(capSq, pc, ((anim.p - 0.75) * TLX.MOVE_DUR) / 0.45); }
-  }
-  tumbling.forEach(({ m, pc }) => {
-    const k = (t - landing(m) + 0.25 * TLX.MOVE_DUR) / 0.45;
-    if (k < 1 && pc) vanish(captureSquare(m), pc, k);
+  // alınan taşlar: vuruşa kadar yerinde (kırmızı yanar), sonra uçuş, sonra masada yatar
+  const caps = capturedSoFar(st, t);
+  const counts = { w: 0, b: 0 };
+  caps.forEach(({ pc, tImp, m }) => {
+    const slot = restSlot(pc, counts[pc.color]++);
+    const s = (t - tImp) / FLIGHT;
+    const a = sqXZ(captureSquare(m));
+    if (s >= 1) {
+      const b = Math.max(0, 1 - (t - tImp - FLIGHT) / 0.35);
+      put(pc, { x: slot.x, y: slot.y + 0.12 * Math.abs(Math.sin(b * Math.PI * 2)) * b, z: slot.z }, { rz: slot.rz });
+      return;
+    }
+    const from = sqXZ(m.from);
+    // vuruşun yönünde önce kısa bir sekme, sonra yüksek bir yayla masaya
+    const push = { x: a.x + (a.x - from.x) * 0.25, z: a.z + (a.z - from.z) * 0.25 };
+    const x = lerp(lerp(a.x, push.x, Math.min(1, s * 3)), slot.x, ease.inOut(s));
+    const z = lerp(lerp(a.z, push.z, Math.min(1, s * 3)), slot.z, ease.inOut(s));
+    const y = lerp(0, slot.y, s) + 2.4 * Math.sin(Math.PI * Math.min(1, s * 1.05)) * (1 - 0.2 * s);
+    const e = ease.out(s);
+    put(pc, { x, y, z }, { rx: 2 * Math.PI * 2 * e, rz: slot.rz * e, glow: glowOf(INK.red, 0.8 * (1 - s)) });
   });
   if (anim) {
     const { m, p } = anim;
+    if (m.captured && p < IMPACT) {
+      const pc = parseFen(m.fenBefore)[captureSquare(m)];
+      if (pc) put(pc, sqXZ(captureSquare(m)), { glow: glowOf(INK.red, 0.8 * prog(p, 0.2, 0.5)) });
+    }
     const a = sqXZ(m.from);
     const b = sqXZ(m.to);
-    const e = ease.inOut(p);
-    const lift = (m.piece === 'n' ? 0.75 : 0.28) * Math.sin(Math.PI * e);
-    put({ type: m.piece, color: m.color }, { x: lerp(a.x, b.x, e), z: lerp(a.z, b.z, e), y: lift });
+    const e = ease.inOut(clamp(p));
+    const hop = (m.piece === 'n' ? 0.95 : 0.32) * Math.sin(Math.PI * e);
+    const dx = b.x - a.x;
+    const dz = b.z - a.z;
+    const len = Math.hypot(dx, dz) || 1;
+    // gidiş yönüne doğru hafif eğilme, inişte düzelir
+    const lean = 0.16 * Math.sin(Math.PI * e);
+    const ry = faceOf({ type: m.piece, color: m.color });
+    const lx = (dz / len) * lean;
+    const lz = (-dx / len) * lean;
+    put({ type: m.piece, color: m.color }, { x: lerp(a.x, b.x, e), y: hop, z: lerp(a.z, b.z, e) }, {
+      rx: lx * Math.cos(ry) - lz * Math.sin(ry), rz: lx * Math.sin(ry) + lz * Math.cos(ry), glow: glowOf(L.side[m.color], m.color === 'w' ? 0.35 : 0.6),
+    });
     const rc = rookCastle(m);
     if (rc) {
-      const ra = sqXZ(rc.from); const rb = sqXZ(rc.to);
-      put({ type: 'r', color: m.color }, { x: lerp(ra.x, rb.x, e), z: lerp(ra.z, rb.z, e), y: 0.15 * Math.sin(Math.PI * p) });
+      const ra = sqXZ(rc.from);
+      const rb = sqXZ(rc.to);
+      put({ type: 'r', color: m.color }, { x: lerp(ra.x, rb.x, e), z: lerp(ra.z, rb.z, e), y: 0.2 * Math.sin(Math.PI * e) }, { glow: glowOf(L.side[m.color], 0.6) });
     }
   }
 }
 
-// --- işaretler --------------------------------------------------------------------------------------------------
-function ringSpec(r) {
-  if (typeof r === 'string') return { sq: r, col: 'yellow' };
-  if (Array.isArray(r)) return { sq: r[0], col: r[1] || 'yellow' };
-  return { sq: r && (r.square || r.sq), col: (r && (r.color || r.col)) || 'yellow' };
-}
-function drawMarks(state, t) {
-  MK.clear();
+// --- tahta ışıkları ----------------------------------------------------------------------------------------------
+const seedOf = (s) => [...s].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) >>> 0;
+function drawFx(state, t) {
+  FX.clear();
+  FX.resetColumns();
   const { st, anim, last } = state;
-  const lm = anim ? anim.m : last;
-  if (lm) MK.lastMove(lm, anim ? clamp(anim.p * 2) : 1);
-  (st.highlights || []).forEach(([sq, c], i) => MK.fill(sq, c || 'yellow', prog(t, st.t0 + 0.25 + i * 0.12, 0.5)));
+  const bursts = [];
+  // son hamle: kalkış karesi soluk, varış karesi parlak
+  if (last && !anim) {
+    const a = t - landing(last);
+    const col = L.side[last.color];
+    FX.tile(last.from, col, 0.28);
+    FX.tile(last.to, col, 0.42 + 0.3 * Math.max(0, 1 - a / 0.6));
+    FX.ripple(last.to, col, a);
+    FX.ripple(last.to, '#ffffff', a - 0.12, { dur: 0.7, max: 1.1, width: 0.05 });
+  }
+  st.moves.forEach((m, i) => {
+    const col = L.side[m.color];
+    // hamleden önce: kalkış karesi yanar, varış karesi nabız gibi atar; hamlede yol sırayla yanar
+    const pre = prog(t, m.at - 0.55, 0.35);
+    if (t < m.at + TLX.MOVE_DUR && pre > 0) {
+      const p = clamp((t - m.at) / TLX.MOVE_DUR);
+      FX.tile(m.from, col, 0.75 * pre);
+      FX.tile(m.to, col, 0.45 * pre, { pulse: 1, t });
+      FX.trail(m, col, p, pre);
+      FX.column(m.from, col, 0.5 * pre * (1 - p), 1.2);
+      if (m.captured) { FX.brackets(captureSquare(m), INK.red, pre, t); FX.tile(captureSquare(m), INK.red, 0.6 * pre, { pulse: 1, t }); }
+    }
+    const a = t - landing(m);
+    if (a >= -0.05 && a < 1.6) {
+      if (!m.mate) bursts.push({ sq: m.to, age: a, seed: seedOf(m.to + i + m.san), color: col, n: 26, power: 0.55, dur: 0.9 });
+      if (m.captured) {
+        const ai = t - (m.at + IMPACT * TLX.MOVE_DUR);
+        bursts.push({ sq: captureSquare(m), age: ai, seed: seedOf('x' + m.san), color: INK.red, n: 60, power: 1.0, dur: 1.0 });
+        FX.ripple(captureSquare(m), INK.red, ai, { dur: 0.9, max: 1.9, width: 0.12 });
+      }
+      if (m.check || m.mate) {
+        const ks = kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w');
+        if (ks) {
+          FX.ripple(ks, INK.red, a, { dur: 0.9, max: 2.4, width: 0.14 });
+          FX.ripple(ks, INK.red, a - 0.18, { dur: 0.9, max: 1.8, width: 0.08 });
+        }
+      }
+    }
+  });
+  // şah ve mat: şahın karesi kırmızı, ışık sütunu
+  const mate = mateInfo(t);
+  if (mate && mate.t >= st.t0 - 0.01) {
+    const s = t - mate.t;
+    FX.tile(mate.king, INK.red, 0.95, { pulse: 0.6, t });
+    FX.brackets(mate.king, INK.red, 1, t);
+    FX.column(mate.king, INK.red, 0.6, 2.4);
+    bursts.push({ sq: mate.king, age: s, seed: 77, color: '#ffcf4a', n: 140, power: 1.5, dur: 1.6 });
+  } else if (last && last.check && !anim) {
+    const ks = kingSquare(state.map, last.color === 'w' ? 'b' : 'w');
+    if (ks) FX.tile(ks, INK.red, 0.75, { pulse: 1, t });
+  }
+  // anlatım işaretleri: renkli kareler, tehditler, oklar (anlatımla aynı anda)
+  (st.highlights || []).forEach(([sq, c], i) => {
+    const k = prog(t, st.t0 + (st.highlightsAt ? st.highlightsAt[i] : 0.25 + i * 0.15), 0.4);
+    const col = INK[c || 'yellow'] || c;
+    FX.tile(sq, col, 0.8 * k, { pulse: 0.5, t: t + i });
+    if (c === 'red') FX.brackets(sq, col, k, t);
+  });
   (st.threat || []).forEach((sq, i) => {
     const ta = Array.isArray(st.threatAt) ? st.threatAt[i] : (st.threatAt ?? 0.3);
     const at = st.t0 + ta;
-    ((st.threatFrom && st.threatFrom[i]) || []).forEach((f) => MK.threat(f, sq, prog(t, at, 0.5)));
-    MK.circle(sq, 'red', prog(t, at + 0.3, 0.5));
-  });
-  const mate = mateInfo(t);
-  if (mate && mate.t >= st.t0 - 0.01) MK.check(mate.king, t - mate.t, true);
-  else if (last && last.check && !anim) {
-    const ks = Object.keys(state.map).find((s) => state.map[s].type === 'k' && state.map[s].color !== last.color);
-    if (ks) MK.check(ks, t - landing(last), false);
-  }
-  st.moves.forEach((m) => {
-    const k = prog(t, m.at - 0.6, 0.5);
-    const fade = 1 - prog(t, m.at + 0.1, 0.3);
-    MK.preview(m, m.color === YOU ? 'you' : 'opp', k, fade);
+    ((st.threatFrom && st.threatFrom[i]) || []).forEach((f) => FX.arrow(f, sq, INK.red, prog(t, at, 0.6), t));
+    FX.brackets(sq, INK.red, prog(t, at + 0.3, 0.4), t);
+    FX.tile(sq, INK.red, 0.6 * prog(t, at + 0.3, 0.4), { pulse: 1, t });
   });
   (st.arrows || []).forEach(([a, b, c], i) => {
-    const at = st.arrowsAt ? st.t0 + st.arrowsAt[i] : st.t0 + 0.4 + i * 0.3;
-    MK.arrow(a, b, c || 'blue', prog(t, at, 0.7));
+    const at = st.arrowsAt ? st.t0 + st.arrowsAt[i] : st.t0 + 0.4 + i * 0.35;
+    FX.arrow(a, b, INK[c || 'blue'] || c, prog(t, at, 0.7), t);
   });
-  (st.rings || []).forEach((r, i) => {
-    const { sq, col } = ringSpec(r);
-    MK.circle(sq, col, prog(t, st.t0 + (st.ringsAt ? st.ringsAt[i] : 0.3), 0.6));
-  });
-  marksTex.needsUpdate = true;
+  FX.sparks(bursts);
+  fxTex.needsUpdate = true;
 }
 
-// simge: son hamlenin taşının yanında (ekran koordinatı)
+// --- ekran izdüşümü (simgeler, şah etiketi) ------------------------------------------------------------------------
 const _v = new THREE.Vector3();
+function project(x, y, z) {
+  _v.set(x, y, z).project(camera);
+  return { x: (_v.x + 1) / 2 * W, y: (1 - _v.y) / 2 * H, front: _v.z < 1 };
+}
+const PIECE_H = { p: 0.877, r: 0.965, n: 1.053, b: 1.228, q: 1.491, k: 1.667 };
 function iconInfo(state, t) {
   const { anim, last } = state;
   if (anim || !last || !last.icon) return null;
   const c = sqXZ(last.to);
-  _v.set(c.x, 1.0, c.z).project(camera);
-  return { icon: last.icon, pos: { x: (_v.x + 1) / 2 * W, y: (1 - _v.y) / 2 * H }, age: t - landing(last) - 0.1 };
+  return { icon: last.icon, pos: project(c.x, PIECE_H[last.piece] + 0.32, c.z), age: t - landing(last) - 0.15 };
+}
+function checkInfo(state, t) {
+  const { anim, last } = state;
+  if (anim || !last || !last.check || last.mate) return null;
+  const ks = kingSquare(state.map, last.color === 'w' ? 'b' : 'w');
+  if (!ks) return null;
+  const c = sqXZ(ks);
+  return { pos: project(c.x, 1.95, c.z), age: t - landing(last) };
 }
 
-// lamba ışığı hamlenin olduğu yere doğru hafifçe kayar (gece)
-function lightFollow(state, t) {
-  if (!WORLD.lights.spot) return;
-  const m = state.anim ? state.anim.m : state.last;
-  const tg = m ? sqXZ(m.to) : { x: -0.4, z: 0.6 };
-  const sp = WORLD.lights.spot.target.position;
-  sp.x = lerp(-0.4, tg.x, 0.35);
-  sp.z = lerp(0.6, tg.z, 0.35);
+// hareket bulanıklığı: kameranın bir önceki kareye göre ekrandaki kayması boyunca örnekleme
+const MotionBlurShader = {
+  uniforms: { tDiffuse: { value: null }, uVel: { value: new THREE.Vector2() } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 uVel; varying vec2 vUv;
+    void main(){ vec4 c = vec4(0.0); for (int i = 0; i < 9; i++) { float f = float(i) / 8.0 - 0.5; c += texture2D(tDiffuse, vUv + uVel * f); } gl_FragColor = c / 9.0; }`,
+};
+// renk düzenleme: hafif kontrast ve doygunluk, kenar kararması, ince film greni
+const GradeShader = {
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+  vertexShader: MotionBlurShader.vertexShader,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime) * 43758.5453); }
+    void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+      c = mix(vec3(dot(c, vec3(0.299,0.587,0.114))), c, 1.1);
+      c = (c - 0.5) * 1.06 + 0.5;
+      vec2 d = vUv - 0.5; float v = smoothstep(0.85, 0.25, length(d * vec2(1.0, 0.8)));
+      c *= mix(0.62, 1.0, v);
+      c += (h(vUv * 1000.0) - 0.5) * 0.025;
+      gl_FragColor = vec4(c, 1.0); }`,
+};
+const SAMPLE = [[0, 0, 0], [3, 0, 3], [-3, 0, 3], [3, 0, -3], [-3, 0, -3], [0, 1, 0]];
+function cameraVelocity(t) {
+  placeCamera(prevCam, poseAt(Math.max(0, t - 1 / 30)));
+  let vx = 0;
+  let vy = 0;
+  SAMPLE.forEach(([x, y, z]) => {
+    _v.set(x, y, z).project(camera);
+    const ax = _v.x;
+    const ay = _v.y;
+    _v.set(x, y, z).project(prevCam);
+    vx += (ax - _v.x) / 2;
+    vy += (ay - _v.y) / 2;
+  });
+  vx /= SAMPLE.length;
+  vy /= SAMPLE.length;
+  const mag = Math.hypot(vx, vy);
+  const k = mag > 0.004 ? Math.min(1, (mag - 0.004) / mag) : 0; // küçük kaymalarda bulanıklık yok
+  // sınır: hızlı süzülmede bile hafif bir iz (görüntü ikilenmez)
+  const cap = Math.min(1, 0.022 / Math.max(1e-6, mag * k));
+  return { x: vx * k * 0.6 * cap, y: vy * k * 0.6 * cap };
 }
 
+const _tgt = new THREE.Vector3();
 function renderFrame(t) {
   const state = boardAt(t);
-  if (state.anim && state.anim.m.captured) {
-    const { parseFenCache } = renderFrame;
-    state.capturedPiece = parseFenCache(state.anim.m.fenBefore)[captureSquare(state.anim.m)];
-  }
-  applyCamera(t);
-  lightFollow(state, t);
-  drawMarks(state, t);
+  const pose = poseAt(t);
+  placeCamera(camera, pose);
+  bokeh.uniforms.focus.value = camera.position.distanceTo(_tgt.set(pose.tx, pose.ty, pose.tz));
+  bokeh.uniforms.aperture.value = 0.0012 * pose.ap;
+  const v = cameraVelocity(t);
+  blur.uniforms.uVel.value.set(v.x, v.y);
+  blur.enabled = Math.hypot(v.x, v.y) > 1e-4;
+  drawFx(state, t);
   placePieces(state, t);
-  if (composer) composer.render(); else renderer.render(scene, camera);
+  grade.uniforms.uTime.value = t % 10;
+  composer.render();
   ctx.clearRect(0, 0, W, H);
   ctx.drawImage(glCanvas, 0, 0);
   drawHud(ctx, {
-    TL: TLX.TL, st: state.st, t, style: S.name, mate: mateInfo(t), spans: SPANS, landingOf: landing,
-    iconInfo: iconInfo(state, t), ev: evalAt(t), watermark,
+    TL: TLX.TL, st: state.st, state, t, mate: mateInfo(t), spans: SPANS, landingOf: landing,
+    iconInfo: iconInfo(state, t), checkInfo: checkInfo(state, t), evalAt, watermark, look: L,
   });
 }
 
 async function init(tl) {
   setTimeline(tl);
   setOrient(tl.meta.orientation);
-  YOU = (tl.meta.orientation || 'white') === 'white' ? 'w' : 'b';
-  S = STYLES[tl.meta.look] || STYLES.gece;
-  renderer.toneMappingExposure = S.exposure;
+  L = LOOKS[tl.meta.look] || LOOKS.zumrut;
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = S.name === 'gece' ? 0.12 : 0.35;
-  WORLD = buildWorld(scene, S);
-  scene.add(marksMesh);
-  if (S.name === 'studyo') marksMesh.material.blending = THREE.AdditiveBlending;
-  MK.setMarkStyle(S);
-  setupHud(S.name);
-  LAYOUT.boardCx = W / 2 - SHIFT_X;
-  LIB = await loadPieces('../assets/long3d/turnuva.glb', S);
+  scene.environmentIntensity = 0.35;
+  buildWorld(scene, L);
+  scene.add(fxMesh);
+  FX.setupColumns(scene);
+  FX.setupSparks(scene);
+  FX.setColumnCamera(camera);
+  HIDE_IN_DEPTH.push(fxMesh);
+  scene.traverse((o) => { if (o !== fxMesh && (o.isPoints || (o.material && o.material.transparent))) HIDE_IN_DEPTH.push(o); });
+  setupHud(L);
+  LIB = await loadPieces('../assets/long3d/sinema.glb', L);
   composer = new EffectComposer(renderer);
   composer.setPixelRatio(1);
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
-  if (S.name === 'gece') {
-    bokeh = new BokehPass(scene, camera, { focus: 14, aperture: 0.0016, maxblur: 0.006 });
-    composer.addPass(bokeh);
-  } else {
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.32, 0.45, 0.985));
-  }
+  bokeh = new BokehPass(scene, camera, { focus: 10, aperture: 0.001, maxblur: 0.009 });
+  // alan derinliği hesaplanırken ışık katmanları gizlenir (yoksa ışık sütunları taşların derinliğini bozar)
+  const bokehRender = bokeh.render.bind(bokeh);
+  bokeh.render = (...a) => {
+    const vis = HIDE_IN_DEPTH.map((o) => o.visible);
+    HIDE_IN_DEPTH.forEach((o) => { o.visible = false; });
+    bokehRender(...a);
+    HIDE_IN_DEPTH.forEach((o, i) => { o.visible = vis[i]; });
+  };
+  composer.addPass(bokeh);
+  blur = new ShaderPass(MotionBlurShader);
+  composer.addPass(blur);
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.45, 0.5, 1.6));
   composer.addPass(new OutputPass());
+  grade = new ShaderPass(GradeShader);
+  composer.addPass(grade);
   SPANS = chapterSpans(tl);
   buildPath();
   renderFrame(0);
 }
 
 async function boot() {
-  await Promise.all(['600 44px Poppins', '900 40px Poppins', '700 50px Caveat', '900 120px "Playfair Display"', 'italic 700 40px "Playfair Display"'].map((f) => document.fonts.load(f, 'ŞşĞğİıÇçÖöÜü')));
-  const { parseFen } = await import('../renderer3d/util.js');
-  renderFrame.parseFenCache = parseFen;
+  await Promise.all(['600 44px Poppins', '800 40px Poppins', '900 40px Poppins', '900 120px "Playfair Display"'].map((f) => document.fonts.load(f, 'ŞşĞğİıÇçÖöÜü')));
   watermark = await new Promise((res) => {
     const img = new Image();
     img.onload = () => res(img);
