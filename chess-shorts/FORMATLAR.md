@@ -930,6 +930,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      bir an titrer (devrilmez).
    * **Mat:** şah **devrilmez**; karesi sabit kırmızı, hat ve şok dalgası sürer. Kamera tahtanın tamamını gösterir,
      tahtanın altında (ya da üstünde) kurdeleli, altın çerçeveli lacivert "ŞAH MAT" amblemi çarparak girer.
+     Videonun ortasındaki ara matlarda (ör. deneyde birkaç maçın sonu) sahneye `"banner": false` yazılır: mat kırmızı kare
+     ve şok dalgasıyla görünür, amblem yalnızca videonun doruğundaki matta çıkar; ara matta yerine `"label"` kullanılır.
    * **Etiket:** `"label": "Çatal"` (en fazla 20 harf, kare adı yok) olayın yanında lacivert zeminli altın harf etiket;
      `{ "text", "square", "at" }` de yazılabilir. Bölüm etiketi `"tag"`.
    * **Hamle simgeleri (gerçek satranç sınıfları, `src/icons.js`):** her hamlenin taşında Stockfish'e göre simge çıkar:

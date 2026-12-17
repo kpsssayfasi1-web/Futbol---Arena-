@@ -155,11 +155,12 @@ async function evaluateAll(fens, depth) {
   return (fen) => cache[`${depth}|${fen}`];
 }
 
-function sceneDuration(scene, speech, moveCount, pace) {
+// lead: yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar; son hamle sahne bitmeden inmeli
+function sceneDuration(scene, speech, moveCount, pace, lead = 0) {
   const timed = Array.isArray(scene.movesAt) && scene.movesAt.length === moveCount && moveCount > 0;
   const moveSpan = !moveCount ? 0
-    : timed ? scene.movesAt[moveCount - 1] + pace.dur + 0.5
-      : TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : pace.gap) + pace.dur + 0.5;
+    : lead + (timed ? scene.movesAt[moveCount - 1] + pace.dur + 0.5
+      : TIMING.firstMoveAt + (moveCount - 1) * (scene.fast ? TIMING.fastGap : pace.gap) + pace.dur + 0.5);
   let d = Math.max(TIMING.minScene, speech + TIMING.tailPad, moveSpan);
   if (scene.timer) d = Math.max(d, scene.timer + 1.2);
   if (scene.cta) d = Math.max(d, TIMING.ctaMin);
@@ -223,7 +224,7 @@ async function build(scriptPath, opts = {}) {
 
     const voFile = findVoiceFile(voDir, i);
     const speech = voFile ? audioDuration(voFile) : estimateSpeech(scene.say);
-    const dur = sceneDuration(scene, speech, moves.length, pace);
+    const dur = sceneDuration(scene, speech, moves.length, pace, transition ? 0.9 : 0);
     const gap = moves.length > 1
       ? scene.fast ? TIMING.fastGap : Math.min(1.3, Math.max(pace.gap, (speech - 0.4) / moves.length))
       : 0;
@@ -252,7 +253,7 @@ async function build(scriptPath, opts = {}) {
       line,
       arrows: scene.arrows || [],
       highlights: scene.highlights || [],
-      banner: scene.banner || null,
+      banner: scene.banner === false ? false : scene.banner || null, // false: matta ŞAH MAT amblemi çıkmaz
       fx: scene.fx || [],
       zoom: scene.zoom || null,
       timer: scene.timer || 0,

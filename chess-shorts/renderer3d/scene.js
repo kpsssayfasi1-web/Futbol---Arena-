@@ -642,7 +642,7 @@ function renderFrame(t) {
     drawLessonPanel(ctx, TL, SPANS, st, t, glCanvas, landing);
     drawProgressBar(ctx, TL, SPANS, t);
   }
-  if (mate) {
+  if (mate && st.banner !== false) { // "banner": false: ara mat, amblem yalnızca videonun doruğunda
     // amblem şahın üstüne binmez: şah ekranın üst yarısındaysa alta, alt yarısındaysa üste
     const kz = sqXZ(mate.king).z;
     if (LESSON_ON) drawMateBanner(ctx, (st.banner && st.banner.text) || 'Şah mat', t, mate.t + 0.2, kz < 0 ? 760 : 250, LESSON.boardCx, 0.72);
