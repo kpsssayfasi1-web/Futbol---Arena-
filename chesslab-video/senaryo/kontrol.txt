@@ -1,10 +1,10 @@
-Toplam süre: 7.9 dk (476 sn), kelime: 916, zamanlama: ses
-  00 giris        0.4 →    31.4 sn  (31 sn)
-  01 mac         31.7 →   112.8 sn  (81 sn)
-  02 acilis     113.1 →   176.1 sn  (63 sn)
-  03 donum      176.4 →   222.9 sn  (46 sn)
-  04 firsat     223.2 →   276.1 sn  (53 sn)
-  05 hatalar    276.4 →   338.6 sn  (62 sn)
-  06 fil        338.9 →   411.5 sn  (73 sn)
-  07 catal      411.8 →   471.0 sn  (59 sn)
+Toplam süre: 7.4 dk (444 sn), kelime: 916, zamanlama: ses
+  00 giris        0.4 →    28.2 sn  (28 sn)
+  01 mac         28.5 →   102.6 sn  (74 sn)
+  02 acilis     102.9 →   162.4 sn  (59 sn)
+  03 donum      162.7 →   205.9 sn  (43 sn)
+  04 firsat     206.2 →   256.1 sn  (50 sn)
+  05 hatalar    256.4 →   313.9 sn  (58 sn)
+  06 fil        314.2 →   382.5 sn  (68 sn)
+  07 catal      382.8 →   438.3 sn  (56 sn)
 Hata yok

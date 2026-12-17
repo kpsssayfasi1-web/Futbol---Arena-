@@ -20,7 +20,7 @@ from build_gf import tts_text  # noqa: E402
 
 SES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "senaryo", "ses")
 TIMING_OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "senaryo", "timing.json")
-PAD_IN, PAD_OUT = 0.06, 0.14
+LEAD, TAIL = 0.10, 0.22      # cümlenin önünde/arkasında bırakılan en fazla sessizlik (sn)
 SR = 16000
 # Kanal sahibinin istediği düzeltmeler: (bölüm, cümle no (1'den), kelime) -> o kelimenin içindeki duraksama kesilir
 CUT_RULES = [("mac", 1, "Aralık'ta")]
@@ -97,6 +97,44 @@ def silences(a, s, e, min_len=0.09, thr_db=-38):
     return out
 
 
+def envelope(a):
+    """10 ms pencerelerde ses düzeyi (dB)."""
+    hop = int(0.01 * SR)
+    fr = a[:len(a) // hop * hop].reshape(-1, hop)
+    return 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
+
+
+def longest_quiet(env, thr, lo, hi, min_len=0.03):
+    """[lo,hi] içinde eşiğin altındaki en uzun kesintisiz bölüm (sn); yoksa None."""
+    i0, i1 = max(0, int(lo * 100)), min(len(env), int(hi * 100) + 1)
+    best, i = None, i0
+    while i < i1:
+        if env[i] < thr:
+            j = i
+            while j < len(env) and env[j] < thr:
+                j += 1
+            j2 = j
+            # pencerenin dışına taşan sessizlik de sayılır (ortası pencerede kalsın diye kırpılmaz)
+            k = i
+            while k > 0 and env[k - 1] < thr:
+                k -= 1
+            if (j2 - k) * 0.01 >= min_len and (best is None or (j2 - k) > (best[1] - best[0]) * 100):
+                best = (k * 0.01, j2 * 0.01)
+            i = j
+        else:
+            i += 1
+    return best
+
+
+def speech_span(env, thr, s, e):
+    """[s,e] içindeki konuşmanın başı ve sonu (eşiği aşan ilk/son kare)."""
+    i0, i1 = int(s * 100), min(len(env), int(e * 100))
+    loud = [i for i in range(i0, i1) if env[i] >= thr]
+    if not loud:
+        return s, e
+    return loud[0] * 0.01, (loud[-1] + 1) * 0.01
+
+
 def main():
     from faster_whisper import WhisperModel
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
@@ -114,57 +152,64 @@ def main():
             json.dump(words, open(cache, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
         lines = [(ch, k, tts_text(L)) for ch in chs for k, L in enumerate(ch["lines"])]
         al = align([x[2] for x in lines], words)
-        for (ch, k, txt), r in zip(lines, al):
-            R = res.setdefault(ch["id"], dict(file=os.path.abspath(f), seg=[], dur=[], match=[], cuts=[], words=[]))
-            if r is None:
+        env = envelope(a)
+        thr = float(np.percentile(env, 95)) - 35.0          # konuşma/sessizlik eşiği (dB)
+        n = len(lines)
+        # 1) cümle sınırları: Whisper'ın verdiği sınırın çevresindeki en uzun sessizliğin ortası
+        cutp = [0.0] * (n + 1)
+        cutp[n] = len(a) / SR
+        for i in range(n - 1):
+            r0, r1 = al[i], al[i + 1]
+            if not r0 or not r1:
+                cutp[i + 1] = None; continue
+            lo, hi = min(r0["e"], r1["s"]) - 0.15, max(r0["e"], r1["s"]) + 0.35
+            run = longest_quiet(env, thr, lo, hi)
+            if not run:
+                warn.append(f"{lines[i][0]['id']} {lines[i][1]+1}/{lines[i][1]+2}: arada sessizlik bulunamadı")
+                cutp[i + 1] = round((r0["e"] + r1["s"]) / 2, 3)
+            else:
+                cutp[i + 1] = round((run[0] + run[1]) / 2, 3)
+        for i in range(1, n):
+            if cutp[i] is None:
+                cutp[i] = cutp[i - 1]
+        for i, ((ch, k, txt), r) in enumerate(zip(lines, al)):
+            R = res.setdefault(ch["id"], dict(file=os.path.abspath(f), seg=[], dur=[], match=[], cuts=[], words=[], speech=[]))
+            if not r:
                 warn.append(f"{ch['id']} {k+1}: seste bulunamadı: {txt}")
-                R["seg"].append(None); R["dur"].append(2.0); R["match"].append(0); R["cuts"].append([]); R["words"].append([])
+                for key, v in (("seg", None), ("dur", 2.0), ("match", 0), ("cuts", []), ("words", []), ("speech", None)):
+                    R[key].append(v)
                 continue
             if r["frac"] < 0.6:
                 warn.append(f"{ch['id']} {k+1}: eşleşme %{r['frac']*100:.0f}: {txt}")
-            s2, e2 = max(0, r["s"] - PAD_IN), r["e"] + PAD_OUT
+            # 2) cümlenin konuşma kısmı: kesme noktaları arasında eşiği aşan ilk ve son kare
+            on, off = speech_span(env, thr, cutp[i], cutp[i + 1])
+            s2 = round(max(cutp[i], on - LEAD), 3)
+            e2 = round(min(cutp[i + 1], off + TAIL), 3)
             cuts = []
             for (cid, no, word) in CUT_RULES:
                 if cid == ch["id"] and no == k + 1:
-                    # kelimeyi Whisper kelimeleri içinde bul (ilk harflerden), içindeki sessizliği kes
-                    key = norm(word)[:5]
+                    key = norm(word)[:4]
                     for w in words[r["k0"]:r["k1"] + 1]:
-                        if norm(w["w"]).startswith(key[:4]):
+                        if norm(w["w"]).startswith(key):
                             sil = silences(a, w["s"], w["e"] + 0.35, min_len=0.06)
                             sil = [c for c in sil if c[0] > w["s"] + 0.12]
                             if sil:
-                                c = sil[0]; cuts.append([round(c[0] + 0.02, 3), round(c[1] - 0.02, 3)])
+                                c = sil[0]; cuts.append([round(c[0] + 0.015, 3), round(c[1] - 0.015, 3)])
                             break
                     if not cuts:
                         warn.append(f"{ch['id']} {k+1}: '{word}' içinde kesilecek duraksama bulunamadı")
-            def sh(x):  # kesikten sonraki zamanlar kesik kadar öne kayar
+
+            def sh(x, s2=s2, cuts=cuts):  # kesikten sonraki zamanlar kesik kadar öne kayar
                 return x - s2 - sum(c[1] - c[0] for c in cuts if c[1] <= x)
             ws = [[round(sh(w["s"]), 3), round(sh(w["e"]), 3), w["w"]] for w in words[r["k0"]:r["k1"] + 1]]
             cut_len = sum(c[1] - c[0] for c in cuts)
-            R["seg"].append([round(s2, 3), round(e2, 3)])
-            R["dur"].append(round(e2 - s2 - cut_len + 0.05, 3))
+            R["seg"].append([s2, e2])
+            R["dur"].append(round(e2 - s2 - cut_len, 3))
+            R["speech"].append([round(sh(on), 3), round(sh(off), 3)])
             R["match"].append(round(r["frac"], 2)); R["cuts"].append(cuts); R["words"].append(ws)
     for cid, R in res.items():
-        seg = R["seg"]
-        for k in range(1, len(seg)):
-            if seg[k] and seg[k - 1] and seg[k][0] < seg[k - 1][1]:
-                mid = round((seg[k][0] + seg[k - 1][1]) / 2, 3)
-                seg[k - 1][1] = mid; seg[k][0] = mid
-        # cümle sonu, bir sonraki cümleden önceki son Whisper kelimesine kadar uzar (rakamla yazılan sayılar kısa kalmasın)
-        for k in range(len(seg) - 1):
-            if seg[k] and seg[k + 1]:
-                nxt = seg[k + 1][0] + PAD_IN
-                last = max([w["e"] for w in words if w["s"] >= seg[k][0] and w["e"] <= nxt - 0.02] or [0])
-                if last + PAD_OUT > seg[k][1]:
-                    seg[k][1] = round(min(last + PAD_OUT, nxt - 0.03), 3)
-                first = min([w["s"] for w in words if w["s"] >= seg[k][1] - 0.02 and w["e"] <= seg[k + 1][1]] or [99999])
-                if first - PAD_IN < seg[k + 1][0]:
-                    seg[k + 1][0] = round(max(first - PAD_IN, seg[k][1] + 0.01), 3)
-        for k in range(len(seg)):
-            if seg[k]:
-                R["dur"][k] = round(seg[k][1] - seg[k][0] - sum(c[1] - c[0] for c in R["cuts"][k]) + 0.05, 3)
         ch = next(c for c in SC.CHAPTERS if c["id"] == cid)
-        print(f"{ch['no']:02d}-{cid}: {len(seg)} cümle, {sum(R['dur']):.1f} sn, en düşük eşleşme %{min(R['match'])*100:.0f}"
+        print(f"{ch['no']:02d}-{cid}: {len(R['seg'])} cümle, {sum(R['dur']):.1f} sn, en düşük eşleşme %{min(R['match'])*100:.0f}"
               + "".join(f"  kesik {k+1}. cümle {c}" for k, c in enumerate(R["cuts"]) if c))
     json.dump(res, open(TIMING_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for w in warn:

@@ -184,8 +184,8 @@ CARDS = {
     "beyaz": dict(head="BEYAZ", rows=["GPT-6.3 Astra", "OpenAI"]),
     "siyah": dict(head="SİYAH", rows=["Claude Fable 5.2", "Anthropic"]),
     "ayar": dict(head="AYAR", big="3+", unit="SAAT", rows=["En yüksek akıl yürütme", "Video: 85 saniye"]),
-    "gecmis": dict(head="BİR YIL ÖNCE", big="758", unit="PUAN · ARALIK 2025", rows=["Kuralsız hamleyle kaybedilen oyunlar", "Bu oyun: 122 hamlenin hepsi kurallı"]),
+    "gecmis": dict(head="BİR YIL ÖNCE", big="758", unit="PUAN · ARALIK 2025", rows=["Kuralsız hamleyle oyun kaybı", "Bu oyun: 122 hamle, hepsi kurallı"]),
     "bulmaca": dict(head="BULMACA TESTİ", bars=[["GPT-6.3 Astra", 85], ["Claude Fable 5.2", 79]], rows=["Tahtada kazanan: Fable"]),
-    "bilinmeyen": dict(head="BİLİNMEYENLER", rows=["Talimatlar açıklanmadı", "Motor erişimi belli değil", "Kuralsız hamle denemesi belli değil"]),
-    "tek": dict(head="TEK OYUN", rows=["Renkler değişmedi", "Önceki oyunlarda GPT kazandı (bildirilen)", "Genel üstünlük göstermez"]),
+    "bilinmeyen": dict(head="BİLİNMEYENLER", rows=["Talimatlar açıklanmadı", "Motor erişimi belli değil", "Kuralsız deneme var mı, belli değil"]),
+    "tek": dict(head="TEK OYUN", rows=["Renkler değişmedi", "Önceki oyunlar: GPT (bildirilen)", "Genel üstünlük göstermez"]),
 }

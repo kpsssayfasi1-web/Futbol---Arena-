@@ -24,13 +24,13 @@ Oyunun 122 yarım hamlesinin hepsi kurallara uygun; her hamle Stockfish ile kont
 
 Bölümler:
 0:00 Giriş
-0:31 Maç nasıl oynandı
-1:53 Ezber açılış
-2:56 Dönüm noktası
-3:43 Kaçan fırsat
-4:36 Üç hata
-5:38 Fil düşüyor
-6:51 Çatal ve mat
+0:28 Maç nasıl oynandı
+1:42 Ezber açılış
+2:42 Dönüm noktası
+3:26 Kaçan fırsat
+4:16 Üç hata
+5:14 Fil düşüyor
+6:22 Çatal ve mat
 
 #satranç #chess #chesslab #yapayzeka #ai #gpt #claude
 ```

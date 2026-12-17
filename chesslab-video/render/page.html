@@ -7,7 +7,7 @@ document.write(`<canvas id="gl" width="${VW}" height="${VH}"></canvas><canvas id
 <script>
 let R,ctx,clip;
 window.setup=async(name)=>{for(const w of [600,700,800,900])await document.fonts.load(w+' 40px Montserrat');
- const m=new Image();m.src='../assets/mascot.png';await m.decode();window.MASC=m;
+ const m=new Image();m.src='../assets/mascot_hd.png';await m.decode();window.MASC=m;
  R=new Renderer(document.getElementById('gl'));R.setLabels(labelCanvas());ctx=document.getElementById('out').getContext('2d');clip=CLIPS[name];if(!clip)throw new Error('Klip yok: '+name);clip.init();return clip.dur;};
 window.frame=(t,q)=>{ctx.clearRect(0,0,VW,VH);clip.render(t,R,ctx,VW,VH);R.gl.finish();return document.getElementById('out').toDataURL('image/jpeg',q||0.92);};
 window.sfx=()=>clip.sfx?clip.sfx():[];

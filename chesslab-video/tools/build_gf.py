@@ -140,8 +140,8 @@ def check_lines():
 
 # ---------------- zamanlama ----------------
 WPS = 2.25            # tahmini konuşma hızı (kelime/sn), ses gelince timing.json kullanılır
-GAP = 0.35
-CH_LEAD = 1.7         # bölüm kartı + tarama geçişi, ilk cümleden önce
+GAP = 0.0 if "--audio" in sys.argv else 0.35   # gerçek seste cümle arası nefes payı ses parçasının içinde
+CH_LEAD = 3.4         # bölüm kartı + tarama geçişi: ilk cümle ve hamle kart çekilirken başlar
 MOVE_SLOT = 0.9 if SHORT else 1.05      # montajda hamle başına en az süre (Shorts'ta biraz daha hızlı)
 MOVE_D = 0.75 if SHORT else 0.85
 
@@ -158,6 +158,14 @@ WORDS = {}
 
 def norm_w(s):
     return re.sub(r"[^a-zçğıöşü0-9]", "", s.lower())
+
+
+SPEECH = {}
+
+
+def speech_of(cid, k):
+    s = SPEECH.get(cid)
+    return s[k] if s and k < len(s) else None
 
 
 def words_of(cid, k):
@@ -185,6 +193,9 @@ def timeline(durs):
                      t0=round(t0, 3), t1=round(t1, 3))
             if L.get("mood"):
                 M["mood"] = L["mood"]
+            sp = speech_of(ch["id"], k)
+            if sp:
+                M["sp"] = sp
             for key in ("ar", "hl", "card", "cam", "fx", "drop"):
                 if key in L:
                     M[key] = L[key]
@@ -231,13 +242,14 @@ def main():
         if SHORT:  # uzun videonun zamanlamasından seçilen cümleler
             one = dict(file=None, seg=[], dur=[], match=[], cuts=[], words=[])
             for cid, no in SC.SRC:
-                for key in ("seg", "dur", "match", "cuts", "words"):
+                for key in ("seg", "dur", "match", "cuts", "words", "speech"):
                     one[key].append(tm[cid][key][no - 1])
                 one["file"] = tm[cid]["file"]
             tm = {"short": one}
             json.dump(tm, open(os.path.join(ROOT, "senaryo", "timing_short.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         durs = {k: v["dur"] for k, v in tm.items()}
         WORDS.update({k: v.get("words") for k, v in tm.items()})
+        SPEECH.update({k: v.get("speech") for k, v in tm.items()})
     else:
         durs = estimate_durations()
     chapters, moves, total = timeline(durs)
