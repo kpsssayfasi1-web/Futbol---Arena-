@@ -88,6 +88,105 @@ Aynı stil, dikey yerleşim:
   genişliği kapağın %32–36'sı.
 * Seri rozeti varsa maskotun olmadığı üst köşede, başlığın üstüne binmeden.
 
+## 3.1 Shorts kapak standardı (17 Aralık 2026'dan beri, kanal sahibinin onayı)
+
+Kanal sahibi `vezir-sekiz-piyon` Short'u için yazılan iki promptu Shorts kapaklarının standardı yaptı. Bundan sonraki her
+Short'ta `yayin/<id>.md`'ye bu iki promptun **aynı yapısıyla** iki kapak yazılır; yalnızca köşeli parantezdeki şeyler
+(yazı, vurgu, maskotun ifadesi, kahraman sahne) videoya göre değişir.
+
+* **A kapağı = sonuç / iddia:** videonun doruğunu söyleyen kısa cümle ("SEKİZ PİYON / MAT ETTİ"). Vurgu satırı en büyük,
+  sıcak renkte (kırmızı-turuncu degrade). Maskot **sağda**, şaşkın (gözler büyük, ağız "o"), elinde konuya ait taş
+  (örnek: yenilen tarafın taşı, ona "beni yüzüstü bıraktın" der gibi bakıyor). Başlık üst orta-solda, sahne **sol altta**,
+  logo **sol altta**.
+* **B kapağı = karşılaştırma / merak:** "X vs Y" ya da iki taraflı bir ifade ("VEZİR / vs / 8 PİYON"); "vs" küçük, vurgu
+  satırı en büyük, altın-sarı degrade. Maskot **solda**, tek kaşı kalkık, meraklı yarım gülüş, kollar kavuşturulmuş, gözü
+  tahtada, eller boş. Başlık üst orta-sağda, sahne **sağ altta**, logo **sağ altta**.
+* **Kahraman sahne videodaki tahtayla aynıdır:** 3B Shorts'un tahtası (`adacayi`: adaçayı yeşili ve krem kareler, koyu
+  çerçeve), alçak yan açı, ön kenar hafif bulanık. Videonun ana fikrini tek bakışta anlatan az taş: A'da doruk anı
+  (ör. kırmızı karede şah ve önünde duvar gibi piyonlar), B'de iki tarafın karşı karşıya duruşu (ör. tek büyük vezir ve
+  karşısında sıra hâlinde 8 piyon). Altın kenar ışığı kahraman taşın arkasında.
+* Her iki promptta 9:16 dikey yerleşim cümlesi, maskot kimliği, logo paragrafı ve "en fazla üç ana öğe" kapanışı
+  aynen kalır. Kapak yazıları en fazla 4 kelime ("vs" ve sayı dahil), videoda olmayan bir şey vaat etmez.
+
+### Referans promptlar (vezir-sekiz-piyon, 17 Aralık 2026)
+
+**A:**
+
+```
+Create a YouTube thumbnail, 9:16, 1080x1920, in exactly the same style as the attached
+reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
+light burst behind the title, high contrast, saturated colors.
+Vertical layout: title in the top third, mascot in the middle-RIGHT, chessboard and hero piece at the
+bottom on the other side, logo in the bottom corner without the mascot, raised about 10% above the bottom edge,
+logo width about 34% of the image.
+
+MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
+brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the RIGHT, about
+40% of the frame, chest-up, cut off by the bottom edge.
+Expression and pose: wide-eyed disbelief, mouth open in a small "o", one hand pushing his glasses up, leaning back slightly.
+He holds a white queen between thumb and index finger near his shoulder, looking at it as if it failed him.
+
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
+line 1: "SEKİZ PİYON"  line 2: "MAT ETTİ"
+Position: top center-left, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
+"MAT ETTİ" is the biggest line, in a red-to-orange gradient; the other lines are white.
+No other text anywhere except the title and the logo.
+
+HERO SCENE (bottom left, opposite the mascot): a glossy chessboard with sage green and cream squares in a dark frame,
+seen from a low side angle, front edge slightly blurred (depth of field). A single white king stands upright on a
+glowing red square near the front edge; a row of glossy black pawns stands right in front of it like a wall, two of
+them one step from the king. Golden rim light behind the king. Real 8x8 board, correct square colors.
+The title and the mascot must not cover the hero piece.
+
+LOGO: Put the attached logo (image 2) in the bottom-left corner exactly as it is: white knight icon, thin
+vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
+recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+
+Keep the lighting and look of the reference. Layout for this thumbnail: mascot right, title top center-left,
+hero scene bottom left, logo bottom-left. Nothing covers the mascot's face, the hero piece or the logo.
+At most these three main elements.
+```
+
+**B:**
+
+```
+Create a YouTube thumbnail, 9:16, 1080x1920, in exactly the same style as the attached
+reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
+light burst behind the title, high contrast, saturated colors.
+Vertical layout: title in the top third, mascot in the middle-LEFT, chessboard and hero piece at the
+bottom on the other side, logo in the bottom corner without the mascot, raised about 10% above the bottom edge,
+logo width about 34% of the image.
+
+MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
+brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
+hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
+40% of the frame, chest-up, cut off by the bottom edge.
+Expression and pose: one eyebrow raised, a curious half-smile, arms crossed, eyes looking sideways at the board.
+Hands empty.
+
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
+line 1: "VEZİR"  line 2: "vs"  line 3: "8 PİYON"
+Position: top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
+Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
+"8 PİYON" is the biggest line, in a golden yellow gradient; the other lines are white, "vs" is small.
+No other text anywhere except the title and the logo.
+
+HERO SCENE (bottom right, opposite the mascot): a glossy chessboard with sage green and cream squares in a dark frame,
+seen from a low side angle, front edge slightly blurred (depth of field). One large white queen stands alone on the
+near side with a golden rim light; facing her, a straight line of eight small glossy black pawns across the board.
+Real 8x8 board, correct square colors. The title and the mascot must not cover the hero piece.
+
+LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
+vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
+recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+
+Keep the lighting and look of the reference. Layout for this thumbnail: mascot left, title top center-right,
+hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, the hero piece or the logo.
+At most these three main elements.
+```
+
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 
 ChatGPT'ye üç şey verilir: `branding/kapak-referans.jpg` (stil), `branding/kapak-logo.png` (logo) ve aşağıdaki
@@ -150,6 +249,7 @@ upright on a glowing red square with a golden rim light behind it.
 ## 5. Teslimde kapak
 
 * Claude her video için `yayin/<id>.md` içine **"Kapak prompt'ları"** başlığıyla iki doldurulmuş prompt yazar
+  (Shorts'ta bölüm 3.1'deki referans promptların yapısıyla: A sonuç/iddia, B karşılaştırma)
   (A ve B; farkları ifade, vurgu rengi ya da sahne açısı) ve kapak yazısını ayrıca verir.
 * Kanal sahibi kapağı üretince kontrol listesi:
   1. Logo maskotun olmadığı alt köşede, harfleri tam: **CHESSLAB**, at, çizgi, taç.

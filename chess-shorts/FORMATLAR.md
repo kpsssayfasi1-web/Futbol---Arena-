@@ -6,6 +6,9 @@ YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
 ## Yeni oturum: "Chess Lab için shorts videosu yapalım."
 
+> **Shorts kalite standardı (17 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki görünüm, kurgu, zamanlama ve
+> kapak promptu standardıyla üretilir (referans: `scripts/vezir-sekiz-piyon.json`). Çelişen yerde o dosya geçerlidir.
+
 Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
 
 1. `chess-shorts/GECMIS.md` ve `chess-shorts/YAYIN-PLANI.md` dosyalarını okur.
@@ -770,7 +773,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
   Altyazının değişmesi bu sayıma girmez.
 * **Görünüm:** ilk karede başlık, maskot, taşlar ve ilk altyazı yerindedir (açılış animasyonu ve karartma yok);
   ses 0,08. saniyede başlar. Balon artık kısa anahtar kelime değil, **söylenen cümleyi kelime kelime** gösterir:
-  2 satırlık parçalar, söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları **Whisper** ile
+  **tek satırlık** parçalar (2026-12-17, kanal sahibinin kararı: balon ikinci satıra taşmaz; parça karta sığdığı kadar
+  kelime alır, kelime hızı seslendirmeyle aynıdır), söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları **Whisper** ile
   sesten ölçülür (`node src/align.js scripts/<id>.json`; `render.js` kendisi çalıştırır, sonuç `vo/<id>/NN.words.json`
   olarak depoya girer). Whisper kurulu değilse zamanlar sesteki duraklamalara ve hece sayısına göre tahmin edilir.
 * **Seslendirme kontrolü (Whisper):** ses, metindeki kelimelerin %85'inden azını söylüyorsa (ElevenLabs kelime atladı
@@ -929,6 +933,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      bir an titrer (devrilmez).
    * **Mat:** şah **devrilmez**; karesi sabit kırmızı, hat ve şok dalgası sürer. Kamera tahtanın tamamını gösterir,
      tahtanın altında (ya da üstünde) kurdeleli, altın çerçeveli lacivert "ŞAH MAT" amblemi çarparak girer.
+     Videonun ortasındaki ara matlarda (ör. deneyde birkaç maçın sonu) sahneye `"banner": false` yazılır: mat kırmızı kare
+     ve şok dalgasıyla görünür, amblem yalnızca videonun doruğundaki matta çıkar; ara matta yerine `"label"` kullanılır.
    * **Etiket:** `"label": "Çatal"` (en fazla 20 harf, kare adı yok) olayın yanında lacivert zeminli altın harf etiket;
      `{ "text", "square", "at" }` de yazılabilir. Bölüm etiketi `"tag"`.
    * **Hamle simgeleri (gerçek satranç sınıfları, `src/icons.js`):** her hamlenin taşında Stockfish'e göre simge çıkar:

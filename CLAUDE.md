@@ -16,6 +16,9 @@ kayıtlar Lichess yayınlarından (`https://lichess.org/api/broadcast/<id>.pgn`)
 
 Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
 
+0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (17 Aralık 2026, kanal sahibinin kararı):** her yeni Short
+   `vezir-sekiz-piyon` kalitesinde ve görünümünde üretilir (3B lab, tahta `adacayi` + taşlar `klasik`, tek satır balon,
+   kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
@@ -58,7 +61,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   tek bir soru izinlidir.
   Program bunları uygular (`src/narration.js`): `verify.js` kural dışı anlatımı hata sayar (geniş zaman uyarıdır,
   bilerek kullanılırsa sahneye `"lintOk": ["tense"]`), `render.js` 4 sn'den uzun durgunluk varsa video üretmez.
-  Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime gösterir, video doruk anında biter ve 1,5 sn
+  Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime ve **tek satırda** gösterir (17 Aralık 2026: ikinci
+  satıra taşmaz; parça karta sığdığı kadar kelime alır, kelime hızı seslendirmenin gerçek zamanlarıdır), video doruk anında biter ve 1,5 sn
   sessiz "CHESSLAB · ABONE OL" yazısıyla kapanır; `"cta"` sahnesi yazılmaz. 14 Aralık'tan önceki videolar eski
   görünümüyle kalır.
 - **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
