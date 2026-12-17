@@ -6,6 +6,9 @@ YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
 ## Yeni oturum: "Chess Lab için shorts videosu yapalım."
 
+> **Shorts kalite standardı (17 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki görünüm, kurgu, zamanlama ve
+> kapak promptu standardıyla üretilir (referans: `scripts/vezir-sekiz-piyon.json`). Çelişen yerde o dosya geçerlidir.
+
 Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
 
 1. `chess-shorts/GECMIS.md` ve `chess-shorts/YAYIN-PLANI.md` dosyalarını okur.

@@ -16,6 +16,9 @@ kayıtlar Lichess yayınlarından (`https://lichess.org/api/broadcast/<id>.pgn`)
 
 Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
 
+0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (17 Aralık 2026, kanal sahibinin kararı):** her yeni Short
+   `vezir-sekiz-piyon` kalitesinde ve görünümünde üretilir (3B lab, tahta `adacayi` + taşlar `klasik`, tek satır balon,
+   kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
