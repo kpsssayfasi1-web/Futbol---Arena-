@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri: gpt63-fable52
 
-Video: `chesslab-video/out/gf.mp4` (477 sn, yatay 1920x1080) · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `chesslab-video/out/gf.mp4` (444 sn, yatay 1920x1080) · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
 
 ## Başlık önerileri
 
