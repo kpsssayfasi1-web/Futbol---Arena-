@@ -770,7 +770,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
   Altyazının değişmesi bu sayıma girmez.
 * **Görünüm:** ilk karede başlık, maskot, taşlar ve ilk altyazı yerindedir (açılış animasyonu ve karartma yok);
   ses 0,08. saniyede başlar. Balon artık kısa anahtar kelime değil, **söylenen cümleyi kelime kelime** gösterir:
-  2 satırlık parçalar, söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları **Whisper** ile
+  **tek satırlık** parçalar (2026-12-17, kanal sahibinin kararı: balon ikinci satıra taşmaz; parça karta sığdığı kadar
+  kelime alır, kelime hızı seslendirmeyle aynıdır), söylenen kelime tema renginde vurgulu, sıradakiler soluk. Kelime zamanları **Whisper** ile
   sesten ölçülür (`node src/align.js scripts/<id>.json`; `render.js` kendisi çalıştırır, sonuç `vo/<id>/NN.words.json`
   olarak depoya girer). Whisper kurulu değilse zamanlar sesteki duraklamalara ve hece sayısına göre tahmin edilir.
 * **Seslendirme kontrolü (Whisper):** ses, metindeki kelimelerin %85'inden azını söylüyorsa (ElevenLabs kelime atladı

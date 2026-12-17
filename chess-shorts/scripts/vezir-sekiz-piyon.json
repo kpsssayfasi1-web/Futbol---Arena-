@@ -1,0 +1,365 @@
+{
+  "id": "vezir-sekiz-piyon",
+  "title": "TEK VEZİR, SEKİZ PİYON",
+  "subtitle": "Hamle Hamle Bir Oyun",
+  "fen": "4k3/8/8/8/8/pppppppp/8/3QK3 b - - 0 1",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "piyon"
+  ],
+  "verify": {
+    "mode": "result",
+    "allowRepeat": true
+  },
+  "source": "17 Aralık 2026 deneyi (YAYIN-PLANI: 'Tek Vezir Sekiz Piyonu Durdurabilir mi?'). Şah ve vezir, şah ve sekiz piyona karşı; iki tarafı da Stockfish tam güçle (beceri 20, hamle başına derinlik 18) oynadı, her maç bir kez oynandı (maclar/vezir8-*.json). Sonuçlar: piyonlar 7. yatayda: vezir kazandı (25.Vg7#); 5. yatayda: vezir kazandı; 4. yatayda, ilk hamle piyonlarda: vezir kazandı (33.Va5#); 3. yatayda, ilk hamle vezirde: üç kez tekrarla berabere; 3. yatayda, ilk hamle piyonlarda: 1...f2+ 2.Şf1 g2# (siyah 2 hamlede mat eder). Stockfish derinlik 22 değerlendirmesi: 7.–4. yatayda beyaz +4,4 ile +5,9 arası; 3. yatayda beyaz oynarsa 0,00.",
+  "scenes": [
+    {
+      "say": "Sekiz piyon, tek bir veziri mat ediyor. Ama yalnızca bir koşulla.",
+      "tag": "Vezir ve 8 piyon",
+      "rings": [
+        [
+          "a3",
+          "red"
+        ],
+        [
+          "c3",
+          "red"
+        ],
+        [
+          "e3",
+          "red"
+        ],
+        [
+          "g3",
+          "red"
+        ],
+        [
+          "d1",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.0,
+        1.2,
+        1.4,
+        1.6,
+        2.2
+      ],
+      "focus": {
+        "squares": [
+          "d3",
+          "e3",
+          "f3",
+          "e1"
+        ],
+        "at": 2.6,
+        "hold": 1.8,
+        "zoom": 1.4
+      }
+    },
+    {
+      "say": "Vezir sende, piyonlar rakipte. İki tarafı da Stockfish tam güçle oynuyor.",
+      "lanes": [
+        [
+          "a3",
+          "h3",
+          "yellow"
+        ]
+      ],
+      "lanesAt": [
+        2.4
+      ],
+      "rings": [
+        [
+          "d1",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        0.6
+      ]
+    },
+    {
+      "fen": "4k3/pppppppp/8/8/8/8/8/3QK3 w - - 0 1",
+      "dive": "d1",
+      "tag": "Kendi yerinde",
+      "moves": [
+        "Qc2",
+        "c6",
+        "Qxh7"
+      ],
+      "movesAt": [
+        1.9,
+        2.9,
+        3.9
+      ],
+      "say": "Önce piyonlar kendi yerinden başlıyor. Vezirin hemen piyon toplamaya koyuluyor."
+    },
+    {
+      "fen": "7k/8/5KQ1/8/8/8/8/8 w - - 7 25",
+      "dive": "g6",
+      "move": "Qg7#",
+      "movesAt": [
+        2.6
+      ],
+      "say": "Piyonlar ilerleyemiyor. Yirmi beşinci hamlede vezirin şahı mat ediyor.",
+      "label": {
+        "text": "Vezir kazandı",
+        "square": "g7",
+        "at": 3.4
+      }
+    },
+    {
+      "fen": "4k3/8/8/8/pppppppp/8/8/3QK3 b - - 0 1",
+      "dive": "d1",
+      "tag": "Üç kare ileride",
+      "moves": [
+        "b3",
+        "Qxd4",
+        "h3",
+        "Qxe4+"
+      ],
+      "movesAt": [
+        1.4,
+        2.4,
+        3.4,
+        4.4
+      ],
+      "say": "Piyonlar üç kare ileride, ilk hamle de rakipte. Vezir yine onları topluyor."
+    },
+    {
+      "fen": "8/8/8/6Q1/8/k1K5/8/8 w - - 23 33",
+      "dive": "g5",
+      "move": "Qa5#",
+      "movesAt": [
+        1.2
+      ],
+      "say": "Bu maç da vezirin matıyla bitiyor.",
+      "label": {
+        "text": "Vezir kazandı",
+        "square": "a5",
+        "at": 1.9
+      },
+      "pause": 0.5
+    },
+    {
+      "fen": "4k3/8/8/8/8/pppppppp/8/3QK3 w - - 0 1",
+      "dive": "d1",
+      "tag": "İki kare kala",
+      "say": "Ama piyonları bir kare daha ilerlet. Terfiye artık iki kare kalıyor.",
+      "lanes": [
+        [
+          "b3",
+          "b1",
+          "blue"
+        ],
+        [
+          "g3",
+          "g1",
+          "blue"
+        ]
+      ],
+      "lanesAt": [
+        3.0,
+        3.5
+      ]
+    },
+    {
+      "moves": [
+        "Qxf3",
+        "b2"
+      ],
+      "movesAt": [
+        0.5,
+        2.3
+      ],
+      "say": "Vezirin bir piyonu alıyor. Ama bir başkası hemen bir adım iniyor."
+    },
+    {
+      "fen": "8/8/8/3Q4/1k6/p1p3p1/1p2K2p/8 w - - 28 23",
+      "dive": "d5",
+      "moves": [
+        "Qd4+",
+        "Kb3",
+        "Qd5+",
+        "Kb4"
+      ],
+      "movesAt": [
+        2.4,
+        3.4,
+        4.4,
+        5.4
+      ],
+      "say": "İki piyon terfinin eşiğinde. Vezirin ancak durmadan şah çekerek berabere kalıyor.",
+      "rings": [
+        [
+          "b2",
+          "red"
+        ],
+        [
+          "h2",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.6,
+        1.0
+      ],
+      "label": {
+        "text": "Berabere",
+        "square": "d5",
+        "at": 5.8
+      },
+      "pause": 0.5
+    },
+    {
+      "fen": "4k3/8/8/8/8/pppppppp/8/3QK3 b - - 0 1",
+      "dive": "f3",
+      "tag": "İlk hamle rakipte",
+      "say": "Aynı dizilişte ilk hamle rakibinse, oyun iki hamlede bitiyor.",
+      "pause": 0.5,
+      "rings": [
+        [
+          "f3",
+          "red"
+        ],
+        [
+          "g3",
+          "red"
+        ],
+        [
+          "e1",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.6,
+        2.0,
+        2.6
+      ],
+      "arrows": [
+        [
+          "f3",
+          "f2",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        3.2
+      ]
+    },
+    {
+      "moves": [
+        "f2+",
+        "Kf1"
+      ],
+      "movesAt": [
+        0.4,
+        2.8
+      ],
+      "say": "Piyon f2'ye inip şah çekiyor. Şahının kaçabileceği tek kare kalıyor."
+    },
+    {
+      "move": "g2#",
+      "movesAt": [
+        0.4
+      ],
+      "say": "Yanındaki piyon da bir kare iniyor. Şah mat.",
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "spotlight": [
+        "e1",
+        "f1",
+        "g1",
+        "e2",
+        "f2",
+        "g2"
+      ],
+      "pause": 1.0,
+      "arrows": [
+        [
+          "g2",
+          "f1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.6
+      ],
+      "rings": [
+        [
+          "f2",
+          "green"
+        ],
+        [
+          "g1",
+          "red"
+        ],
+        [
+          "e1",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.4,
+        2.7,
+        3.0
+      ]
+    }
+  ],
+  "cover": {
+    "scene": 11,
+    "lines": [
+      "TEK VEZİR",
+      "*SEKİZ PİYON*"
+    ],
+    "chip": "Hamle Hamle Bir Oyun",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Sekiz piyon tek veziri mat etti ♟️",
+      "Tek vezir 8 piyonu durdurabilir mi? Stockfish'e 6 maç oynattık | ChessLab",
+      "Vezir mi kazanır, 8 piyon mu? Cevap piyonların yerinde | Satranç"
+    ],
+    "description": "Şah ve vezir, şah ve sekiz piyona karşı. İki tarafı da Stockfish tam güçle oynadı ve piyonları her maçta biraz daha ileriden başlattık. Sonucu piyonların başladığı yatay belirliyor.\n\nVideoda:\n• Piyonlar kendi yerinde: vezir kazanıyor, 25. hamlede mat\n• Piyonlar iki kare ileride: vezir kazanıyor\n• Piyonlar üç kare ileride, ilk hamle piyonlarda: vezir yine kazanıyor\n• Piyonlar terfiye iki kare kala: vezir ancak şah çekerek berabere kalıyor\n• Aynı pozisyonda ilk hamle piyonlarda: 1...f2+ 2.Şf1 g2#\n\nDeneyde iki taraf da Stockfish (beceri 20, hamle başına derinlik 18); her maç bir kez oynandı, sonuçlar değiştirilmedi.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#stockfish",
+      "#şahmat",
+      "#vezir",
+      "#piyon",
+      "#satrançdeneyi"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "vezir 8 piyon",
+      "vezir piyonlara karşı",
+      "stockfish",
+      "satranç deneyi",
+      "şah mat",
+      "piyon",
+      "vezir",
+      "chess",
+      "chess shorts",
+      "queen vs 8 pawns",
+      "queen vs pawns"
+    ],
+    "pinnedComment": "Sınır 3. yatay: piyonlar oraya kadar gelirse vezir artık kazanamıyor. İlk hamle piyonlardaysa iki hamlede mat geliyor. ♟️",
+    "relatedVideo": "Atsız, kalesiz, vezirsiz Stockfish: 3 handikap maçı"
+  }
+}

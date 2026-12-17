@@ -11,18 +11,24 @@ export function wordColor(w) {
   if (/^[a-h][1-8]/.test(raw) || PIECE_WORDS.test(raw)) return '#8fc8ff';
   return null;
 }
-export function subtitleChunks(words) {
+// Altyazı parçaları TEK SATIRDIR (2026-12-17, kanal sahibinin kararı): bir parça, kartın genişliğine sığdığı kadar
+// kelime alır, ikinci satıra asla taşmaz. Kelimelerin ekrana geliş hızı seslendirmedeki gerçek kelime zamanlarıdır
+// (Whisper); parça kısaldıkça kart sesle aynı hızda daha sık yenilenir. measure(text) piksel genişliği döndürür.
+export function subtitleChunks(words, measure) {
   const maxN = SUB.words;
-  const maxC = SUB.chars;
+  const maxW = SUB.maxW - 76;
+  const gap = Math.round(SUB.font * 0.48);
+  const width = measure || ((text) => text.length * SUB.font * 0.6);
   const chunks = [];
   let cur = [];
-  let len = 0;
+  let lw = 0;
   words.forEach((w, i) => {
     const prev = words[i - 1];
-    const brk = cur.length && (cur.length >= maxN || len + w.text.length > maxC || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
-    if (brk) { chunks.push(cur); cur = []; len = 0; }
+    const ww = width(w.text) * 1.06; // söylenen kelime %6 büyür
+    const brk = cur.length && (cur.length >= maxN || lw + gap + ww > maxW || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
+    if (brk) { chunks.push(cur); cur = []; lw = 0; }
+    lw += (cur.length ? gap : 0) + ww;
     cur.push(w);
-    len += w.text.length + 1;
   });
   if (cur.length) chunks.push(cur);
   return chunks;
@@ -41,26 +47,27 @@ export function setSubtitleArea(withHost, lesson) {
 // ve altında altın çizgi uzanır; tehlike kelimeleri mercan, anahtar kelimeler yeşil
 export function drawSubtitle(ctx, st, t, backdrop) {
   if (!st.words || !st.words.length) return;
-  const chunks = st._chunks || (st._chunks = subtitleChunks(st.words));
+  const g = ctx;
+  g.font = `800 ${SUB.font}px Poppins`;
+  const chunks = st._chunks || (st._chunks = subtitleChunks(st.words, (text) => g.measureText(text).width));
   let chunk = chunks[0];
   for (const c of chunks) if (c[0].start - 0.05 <= t) chunk = c;
   if (st.index > 0 && t < chunk[0].start - 0.05) return;
-  const g = ctx;
-  g.font = `800 ${SUB.font}px Poppins`;
   const gap = Math.round(SUB.font * 0.48); // söylenen kelime büyüdüğünde komşusuna değmesin
   const items = chunk.map((w) => ({ w, width: g.measureText(w.text).width }));
-  const lines = [[]];
-  let lw = 0;
-  items.forEach((it) => {
-    if (lines[lines.length - 1].length && lw + it.width > SUB.maxW - 60) { lines.push([]); lw = 0; }
-    lines[lines.length - 1].push(it);
-    lw += it.width + gap;
-  });
+  // tek satır: tek kelime bile karta sığmıyorsa satır küçültülür, ikinci satıra geçilmez
+  const lineW = items.reduce((a, it) => a + it.width, 0) + gap * (items.length - 1);
+  const fit = Math.min(1, (SUB.maxW - 76) / (lineW * 1.06));
+  if (fit < 1) {
+    g.font = `800 ${Math.floor(SUB.font * fit)}px Poppins`;
+    items.forEach((it) => { it.width = g.measureText(it.w.text).width; });
+  }
+  const lines = [items];
   const lineH = SUB.lineH;
   const widths = lines.map((ln) => ln.reduce((a, it) => a + it.width, 0) + gap * (ln.length - 1));
-  const cardW = Math.max(...widths) + 76;
+  const cardW = Math.max(...widths) + 76 * Math.max(fit, 0.8);
   const cardH = lines.length * lineH + Math.round(SUB.font * 0.7);
-  const x0 = SUB.cx - cardW / 2;
+  const x0 = SUB.cx - cardW / 2; // kart tek satırlık: yüksekliği sabit
   const top = SUB.cy - cardH / 2;
   const pop = ease.outBack(prog(t, chunk[0].start - 0.05, 0.25), 1.8);
   g.save();
