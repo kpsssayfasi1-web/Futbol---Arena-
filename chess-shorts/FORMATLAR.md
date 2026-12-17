@@ -538,6 +538,10 @@ ve onun tutmadığı tek bir pozisyon.
 
 ## Uzun videolar (yatay, olabildiğince 8 dk ve üstü)
 
+> **Uzun video görsel standardı (17 Aralık 2026):** her yeni uzun video `UZUN-VIDEO-STANDARDI.md`'deki görünümle
+> (`chesslab-video/` 3B motoru, referans: GPT-6.3 – Fable 5.2 videosu) üretilir. Tek oyunda tek tahta teması; farklı
+> pozisyon ya da taktiklere geçişte temalı tahta geçişi. Format 6'daki eski 2B düzenin yerine geçer; çelişen yerde o dosya geçerlidir.
+
 Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–42)
 birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düzen format 6'daki gibidir
 (`"layout": "landscape"`, `chapter` + `fen` ile bölümler, 1280x720 kapak).

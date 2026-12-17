@@ -96,7 +96,10 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 ## Kanal sahibinin sonradan verdiği kararlar
 
 - **17 Aralık 2026 – Kanal adı:** sol üstteki marka yazısı (`brand()`, `scene.js`) **CHESSLAB** (tek kelime).
-  GPT-6.3 – Fable 5.2 uzun videosu (ilk video) eski "CHESS LAB" yazısıyla kaldı; sonraki bütün videolar CHESSLAB.
+  GPT-6.3 – Fable 5.2 uzun videosu da düzeltilmiş hâliyle CHESSLAB yazısıyla yeniden çizildi.
+- **17 Aralık 2026 – Uzun video standardı:** bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stilindedir
+  (`chess-shorts/UZUN-VIDEO-STANDARDI.md`). Tek oyun anlatan videoda tek tema; birkaç farklı pozisyon ya da taktik
+  işleyen videoda her yeni pozisyona tarama geçişiyle girilir ve tahta teması değişir (A → B → C → D).
 - **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),
   kanal sahibi kendi sesini klonlayana kadar kalıcı.
 - **Shorts (dikey 1080x1920):** uzun videonun kesiti aynı motorla dikey çizilir: maskot ve tek satır balon üstte,

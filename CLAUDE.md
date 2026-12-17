@@ -32,7 +32,9 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
 
-Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca aynı şekilde başla, ama uzun video formatlarından
+Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca önce `chess-shorts/UZUN-VIDEO-STANDARDI.md`'yi oku
+(17 Aralık 2026, kanal sahibinin kararı: bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stiliyle,
+`chesslab-video/` 3B motoruyla yapılır; farklı pozisyon/taktiklere geçişte temalı tahta geçişi). Sonra aynı şekilde başla, ama uzun video formatlarından
 (6, 29–42) seç ve FORMATLAR.md'deki "Uzun videolar" kurallarına uy: ilk 30 saniyede en çarpıcı an ve vaat,
 selamlama yok, 4–8 bölüm, her bölüm sonunda köprü cümlesi.
 
