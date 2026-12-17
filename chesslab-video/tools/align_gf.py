@@ -137,7 +137,9 @@ def main():
                             break
                     if not cuts:
                         warn.append(f"{ch['id']} {k+1}: '{word}' içinde kesilecek duraksama bulunamadı")
-            ws = [[round(w["s"] - s2, 3), round(w["e"] - s2, 3), w["w"]] for w in words[r["k0"]:r["k1"] + 1]]
+            def sh(x):  # kesikten sonraki zamanlar kesik kadar öne kayar
+                return x - s2 - sum(c[1] - c[0] for c in cuts if c[1] <= x)
+            ws = [[round(sh(w["s"]), 3), round(sh(w["e"]), 3), w["w"]] for w in words[r["k0"]:r["k1"] + 1]]
             cut_len = sum(c[1] - c[0] for c in cuts)
             R["seg"].append([round(s2, 3), round(e2, 3)])
             R["dur"].append(round(e2 - s2 - cut_len + 0.05, 3))
@@ -148,6 +150,16 @@ def main():
             if seg[k] and seg[k - 1] and seg[k][0] < seg[k - 1][1]:
                 mid = round((seg[k][0] + seg[k - 1][1]) / 2, 3)
                 seg[k - 1][1] = mid; seg[k][0] = mid
+        # cümle sonu, bir sonraki cümleden önceki son Whisper kelimesine kadar uzar (rakamla yazılan sayılar kısa kalmasın)
+        for k in range(len(seg) - 1):
+            if seg[k] and seg[k + 1]:
+                nxt = seg[k + 1][0] + PAD_IN
+                last = max([w["e"] for w in words if w["s"] >= seg[k][0] and w["e"] <= nxt - 0.02] or [0])
+                if last + PAD_OUT > seg[k][1]:
+                    seg[k][1] = round(min(last + PAD_OUT, nxt - 0.03), 3)
+                first = min([w["s"] for w in words if w["s"] >= seg[k][1] - 0.02 and w["e"] <= seg[k + 1][1]] or [99999])
+                if first - PAD_IN < seg[k + 1][0]:
+                    seg[k + 1][0] = round(max(first - PAD_IN, seg[k][1] + 0.01), 3)
         for k in range(len(seg)):
             if seg[k]:
                 R["dur"][k] = round(seg[k][1] - seg[k][0] - sum(c[1] - c[0] for c in R["cuts"][k]) + 0.05, 3)

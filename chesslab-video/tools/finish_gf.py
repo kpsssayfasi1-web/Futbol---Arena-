@@ -24,6 +24,25 @@ def decode(path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32).reshape(-1, 2) / 32768.0
 
 
+def cut_out(a, sg, cuts):
+    """Cümle parçasını alır; içindeki duraksamaları (cuts, dosya saniyesi) kısa geçişle çıkarır."""
+    keep, s = [], sg[0]
+    for c0, c1 in sorted(cuts):
+        if sg[0] < c0 < c1 < sg[1]:
+            keep.append((s, c0)); s = c1
+    keep.append((s, sg[1]))
+    xf = int(0.006 * SR)
+    out = a[int(keep[0][0] * SR):int(keep[0][1] * SR)].copy()
+    for s0, s1 in keep[1:]:
+        y = a[int(s0 * SR):int(s1 * SR)].copy()
+        if xf and len(out) > xf and len(y) > xf:
+            r = np.linspace(0, 1, xf)[:, None]
+            out[-xf:] = out[-xf:] * (1 - r) + y[:xf] * r
+            y = y[xf:]
+        out = np.concatenate([out, y])
+    return out
+
+
 def main():
     D = gf_data()
     total = D["total"]
@@ -46,10 +65,10 @@ def main():
             if not T:
                 sys.exit(f"{C['id']}: zamanlama yok")
             a = decode(T["file"])
-            for L, sg in zip(C["lines"], T["seg"]):
+            for L, sg, cuts in zip(C["lines"], T["seg"], T.get("cuts") or [[]] * len(T["seg"])):
                 if not sg:
                     continue
-                x = a[int(sg[0] * SR):int(sg[1] * SR)].copy()
+                x = cut_out(a, sg, cuts)
                 f = min(len(x), int(0.012 * SR))
                 if f:
                     x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
