@@ -69,7 +69,8 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   sorusudur (bulmaca ve "Sen olsan?" Short'larında da cevap videoda hemen gelir).
 - **Sen dili (14 Aralık'tan beri):** anlatıcı izleyiciye "sen" der: izleyicinin tarafı "sen/senin", karşı taraf "rakip".
   Tarihi oyunlarda bilerek üçüncü kişi anlatım seçilirse senaryoya `"anlatim": "ucuncu"` (FORMATLAR.md, anlatım kuralı 4).
-- Seslendirme: ElevenLabs, ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, sahne başına tek üretim,
+- Seslendirme: ElevenLabs, ses **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`; 17 Aralık 2026'da kanal sahibi kalıcı yaptı,
+  kendi sesini klonlayana kadar değişmez), model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
   API "402 / Free users cannot use library voices" verirse (ücretsiz plan) aynı ses ve modelle ElevenLabs bağlayıcısının

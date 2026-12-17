@@ -98,7 +98,7 @@ function subtitle(ctx,W,H,t,lines,y){for(const L of lines){const al=win(t,L.t0,L
   words.forEach((w,i)=>{const wt=L.t0+0.1+i*per;const on=t>=wt;const key=L.hi&&L.hi.includes(i);
     ctx.fillStyle=on?(key?'#f6c445':'#ffffff'):'rgba(255,255,255,0.78)';ctx.fillText(w,x,y+2);x+=ws[i]+sp;});ctx.restore();}}
 function brand(ctx,chap){ctx.save();ctx.fillStyle='#f6c445';ctx.font=`900 30px ${FONT}`;ctx.textBaseline='middle';ctx.fillText('♞',58,62);
-  ctx.fillStyle='#fff';ctx.font=`800 24px ${FONT}`;ctx.fillText('CHESS LAB',96,64);
+  ctx.fillStyle='#fff';ctx.font=`800 24px ${FONT}`;ctx.fillText('CHESSLAB',96,64);
   if(chap){ctx.fillStyle='rgba(255,255,255,0.65)';ctx.font=`600 20px ${FONT}`;ctx.fillText(chap,60,104);}ctx.restore();}
 function pill(ctx,x,y,text,col,al=1,size=26){if(al<=0)return;ctx.save();ctx.globalAlpha=al;ctx.font=`800 ${size}px ${FONT}`;const w=ctx.measureText(text).width+50,h=size*1.9;
   ctx.fillStyle='rgba(8,14,28,0.78)';rr(ctx,x-w/2,y-h/2,w,h,h/2);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.stroke();ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y+1);ctx.restore();}

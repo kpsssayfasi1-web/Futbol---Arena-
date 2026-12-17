@@ -92,3 +92,15 @@ eşlenir. Seslendirme dosyası `ffmpeg` ile tok ses kanalının üstüne karış
 
 **Kontrol:** Her yeni klipte önce `--stills` ile en kalabalık anların karelerini çıkarıp bak, sonra
 tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (mümkünse python-chess ile).
+
+## Kanal sahibinin sonradan verdiği kararlar
+
+- **17 Aralık 2026 – Kanal adı:** sol üstteki marka yazısı (`brand()`, `scene.js`) **CHESSLAB** (tek kelime).
+  GPT-6.3 – Fable 5.2 uzun videosu (ilk video) eski "CHESS LAB" yazısıyla kaldı; sonraki bütün videolar CHESSLAB.
+- **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),
+  kanal sahibi kendi sesini klonlayana kadar kalıcı.
+- **Shorts (dikey 1080x1920):** uzun videonun kesiti aynı motorla dikey çizilir: maskot ve tek satır balon üstte,
+  tahta ortada, kartlar ve ŞAH MAT bandı tahtanın altında; ilk kare dolu (siyahtan açılma yok), video matta biter,
+  son 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı. Örnek: `senaryo/gf_short.py`
+  (`python3 tools/build_gf.py --short --audio`, `node render/run_gf.js --vertical --data gfs_data.js --name gfs --range a,b`,
+  `python3 tools/finish_gf.py --short`). Kesitte yeni seslendirme yok: cümleler ve ses uzun videodan alınır.

@@ -13,11 +13,17 @@ import chess, chess.pgn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "senaryo"))
-import gpt63_fable52 as SC  # noqa: E402
+SHORT = "--short" in sys.argv
+if SHORT:
+    import gf_short as SC  # noqa: E402
+else:
+    import gpt63_fable52 as SC  # noqa: E402
 
 PGN = os.path.join(REPO, "chess-shorts", "pgn", "gpt63-fable52-2026.pgn")
 EVAL = os.path.join(REPO, "chess-shorts", "arastirma", "gpt63-fable52-analiz.json")
 TIMING = os.path.join(ROOT, "senaryo", "timing.json")
+DATA_OUT = os.path.join(ROOT, "src", "gfs_data.js" if SHORT else "gf_data.js")
+HOOK_PLY = getattr(SC, "HOOK_PLY", 120)
 MAX_WORDS = 14
 BOOK_PLIES = 16          # 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
 OVERRIDE = {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
@@ -113,7 +119,7 @@ def position_list(board):
 
 
 def check_lines():
-    expect = list(range(121, 123)) + list(range(1, 123))
+    expect = list(range(HOOK_PLY + 1, 123)) + ([] if SHORT else list(range(1, 123)))
     got = []
     for ch in SC.CHAPTERS:
         for k, L in enumerate(ch["lines"]):
@@ -136,8 +142,8 @@ def check_lines():
 WPS = 2.25            # tahmini konuşma hızı (kelime/sn), ses gelince timing.json kullanılır
 GAP = 0.35
 CH_LEAD = 1.7         # bölüm kartı + tarama geçişi, ilk cümleden önce
-MOVE_SLOT = 1.05      # montajda hamle başına en az süre
-MOVE_D = 0.85
+MOVE_SLOT = 0.9 if SHORT else 1.05      # montajda hamle başına en az süre (Shorts'ta biraz daha hızlı)
+MOVE_D = 0.75 if SHORT else 0.85
 
 
 def estimate_durations():
@@ -213,7 +219,8 @@ def timeline(durs):
             t = t1 + hold + GAP
         C["end"] = round(t, 3)
         chapters.append(C)
-    return chapters, moves, round(t + 5.2, 3)
+    # Shorts: mat bandı (~2,6 sn) + 1,5 sn kapanış yazısı; uzun video: bant + 5,2 sn
+    return chapters, moves, round(t + (2.3 + 1.5 if SHORT else 5.2), 3)
 
 
 def main():
@@ -221,6 +228,14 @@ def main():
     check_lines()
     if "--audio" in sys.argv:
         tm = json.load(open(TIMING, encoding="utf-8"))
+        if SHORT:  # uzun videonun zamanlamasından seçilen cümleler
+            one = dict(file=None, seg=[], dur=[], match=[], cuts=[], words=[])
+            for cid, no in SC.SRC:
+                for key in ("seg", "dur", "match", "cuts", "words"):
+                    one[key].append(tm[cid][key][no - 1])
+                one["file"] = tm[cid]["file"]
+            tm = {"short": one}
+            json.dump(tm, open(os.path.join(ROOT, "senaryo", "timing_short.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         durs = {k: v["dur"] for k, v in tm.items()}
         WORDS.update({k: v.get("words") for k, v in tm.items()})
     else:
@@ -229,11 +244,14 @@ def main():
     b = chess.Board()
     for mv in chess.pgn.read_game(open(PGN, encoding="utf-8")).mainline_moves():
         b.push(mv)
-        if len(b.move_stack) == 120:
+        if len(b.move_stack) == HOOK_PLY:
             hook_pos = position_list(b)
     data = dict(total=total, plies=plies, chapters=chapters, moves=moves, cards=SC.CARDS,
-                initial=position_list(chess.Board()), hook=hook_pos, audio=("--audio" in sys.argv))
-    with open(os.path.join(ROOT, "src", "gf_data.js"), "w", encoding="utf-8") as f:
+                initial=position_list(chess.Board()), hook=hook_pos, audio=("--audio" in sys.argv), hookPly=HOOK_PLY)
+    if SHORT:
+        pr = plies[HOOK_PLY - 1]
+        data.update(short=True, startCam=SC.START_CAM, hookEval=[pr["v"], pr["l"]])
+    with open(DATA_OUT, "w", encoding="utf-8") as f:
         f.write("// OTOMATİK ÜRETİLDİ: tools/build_gf.py (elle düzenleme)\nconst GF=" + json.dumps(data, ensure_ascii=False) + ";\n")
     # seslendirme metni
     md = ["# Seslendirme metni: " + SC.TITLE, "",
@@ -247,13 +265,14 @@ def main():
         md.append(" ".join(tts_text(L) for L in ch["lines"]))
         md.append("```")
         md.append("")
-    open(os.path.join(ROOT, "senaryo", "seslendirme.md"), "w", encoding="utf-8").write("\n".join(md))
+    if not SHORT:
+        open(os.path.join(ROOT, "senaryo", "seslendirme.md"), "w", encoding="utf-8").write("\n".join(md))
     words = sum(len(tts_text(L).split()) for ch in SC.CHAPTERS for L in ch["lines"])
     rep = [f"Toplam süre: {total/60:.1f} dk ({total:.0f} sn), kelime: {words}, zamanlama: {'ses' if data['audio'] else 'tahmin'}"]
     for C in chapters:
         rep.append(f"  {C['no']:02d} {C['id']:8s} {C['T']:7.1f} → {C['end']:7.1f} sn  ({C['end']-C['T']:.0f} sn)")
     rep += ["HATA: " + e for e in errors] or ["Hata yok"]
-    open(os.path.join(ROOT, "senaryo", "kontrol.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
+    open(os.path.join(ROOT, "senaryo", "kontrol_short.txt" if SHORT else "kontrol.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
     print("\n".join(rep))
     sys.exit(1 if errors else 0)
 

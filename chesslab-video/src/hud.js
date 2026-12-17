@@ -82,9 +82,9 @@ function matBanner(ctx,W,H,t,t0,t1,title,sub){const q=t-t0;if(q<0||t>t1+0.5)retu
   ctx.fillStyle='#0d1428';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(sub,cx,sy+24);
   ctx.restore();}
 // ===== mascot narrator: big mascot + single-line speech bubble + move list under it =====
-const MS=210,MX=()=>1920-44-MS,MY=26;
-const NARR_FONT=40,NARR_MAXW=1000;
-function chunkLine(ctx,L){if(L._ch)return L._ch;ctx.font=`800 ${NARR_FONT}px ${FONT}`;const words=L.s.split(' ');const sp=ctx.measureText(' ').width;
+const MS=210,MX=()=>(window.VW||1920)-44-MS,MY=26;const VERT=()=>(window.VH||1080)>(window.VW||1920);
+const NARR_FONT=40;let NARR_MAXW=1000;
+function chunkLine(ctx,L){if(L._ch)return L._ch;if(VERT())NARR_MAXW=640;ctx.font=`800 ${NARR_FONT}px ${FONT}`;const words=L.s.split(' ');const sp=ctx.measureText(' ').width;
   const ch=[];let cur=[],w=0;words.forEach((wd,i)=>{const ww=ctx.measureText(wd).width;if(cur.length&&w+sp+ww>NARR_MAXW){ch.push(cur);cur=[];w=0;}cur.push(i);w+=(cur.length>1?sp:0)+ww;});if(cur.length)ch.push(cur);
   // balance chunks so they are similar length
   if(ch.length>1){const n=ch.length,per=Math.ceil(words.length/n);const out=[];for(let k=0;k<n;k++)out.push([...Array(words.length).keys()].slice(k*per,(k+1)*per));
@@ -104,7 +104,7 @@ function narrate(ctx,W,t,lines){let bump=0,mood=null,act=null;
     ctx.save();rr(ctx,x,y,MS,MS,34);ctx.clip();ctx.drawImage(window.MASC,x,y,MS,MS);ctx.restore();rr(ctx,x,y,MS,MS,34);ctx.lineWidth=5;ctx.strokeStyle=col;ctx.stroke();ctx.restore();}
   if(!bubble)return;
   const {L,chunk,words,wi}=bubble;ctx.save();ctx.font=`800 ${NARR_FONT}px ${FONT}`;const sp=ctx.measureText(' ').width;const ws=chunk.map(i=>ctx.measureText(words[i]).width);
-  const tw=ws.reduce((a,b)=>a+b,0)+sp*(chunk.length-1);const bh=78,pad=34;const bw=tw+pad*2;const bx=x-26-bw,by=MY+MS*0.36-bh/2;
+  const tw=ws.reduce((a,b)=>a+b,0)+sp*(chunk.length-1);const bh=78,pad=34;const bw=tw+pad*2;const bx=x-26-bw,by=MY+MS*(VERT()?0.74:0.36)-bh/2;
   const a=Math.min(bubble.end,bubble.start);ctx.globalAlpha=a;const k=0.92+0.08*eback(bubble.pop);ctx.translate(bx+bw,by+bh/2);ctx.scale(k,k);ctx.translate(-(bx+bw),-(by+bh/2));
   ctx.shadowColor='rgba(0,0,0,0.5)';ctx.shadowBlur=22;ctx.fillStyle='rgba(12,19,38,0.94)';rr(ctx,bx,by,bw,bh,bh/2);ctx.fill();
   ctx.beginPath();ctx.moveTo(bx+bw-14,by+bh/2-13);ctx.lineTo(bx+bw+20,by+bh/2+2);ctx.lineTo(bx+bw-14,by+bh/2+13);ctx.closePath();ctx.fill();ctx.shadowColor='transparent';
