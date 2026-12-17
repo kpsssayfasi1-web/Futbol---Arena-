@@ -89,6 +89,10 @@ def main():
         if a != pos:
             sys.exit(f"Parça boşluğu/çakışması: {pos} sn'den devam beklenirken {os.path.basename(p)}")
         pos = b
+        du = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                  capture_output=True, text=True).stdout.strip() or 0)
+        if du < min(b, total) - a - 0.5:
+            sys.exit(f"{os.path.basename(p)} eksik ({du:.1f} sn): render bitmemiş olabilir")
     if pos < int(total):
         sys.exit(f"Parçalar {pos} sn'de bitiyor, video {total:.1f} sn")
     lst = os.path.join(OUT, "gf_parts.txt")
