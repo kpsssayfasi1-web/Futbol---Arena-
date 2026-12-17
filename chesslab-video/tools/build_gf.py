@@ -1,0 +1,262 @@
+# -*- coding: utf-8 -*-
+"""Senaryo + oyun kaydı + Stockfish değerleri -> src/gf_data.js (motorun okuduğu veri).
+
+Kullanım:
+  python3 tools/build_gf.py              # zamanlama tahmini (ses yokken taslak)
+  python3 tools/build_gf.py --audio      # zamanlama senaryo/timing.json'dan (Whisper ile hizalanmış ses)
+Ayrıca senaryo/seslendirme.md (ElevenLabs metni) ve senaryo/kontrol.txt yazılır.
+Hata varsa (14 kelimeyi aşan cümle, eksik/ fazla hamle, yanlış vurgu) çıkış kodu 1.
+"""
+import sys, os, json, re
+import chess, chess.pgn
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "senaryo"))
+import gpt63_fable52 as SC  # noqa: E402
+
+PGN = os.path.join(REPO, "chess-shorts", "pgn", "gpt63-fable52-2026.pgn")
+EVAL = os.path.join(REPO, "chess-shorts", "arastirma", "gpt63-fable52-analiz.json")
+TIMING = os.path.join(ROOT, "senaryo", "timing.json")
+MAX_WORDS = 14
+BOOK_PLIES = 16          # 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
+OVERRIDE = {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
+            64: "ok", 101: "blunder", 102: "great", 120: "best", 122: "best"}
+TR = str.maketrans({"K": "Ş", "Q": "V", "R": "K", "B": "F", "N": "A"})
+
+errors = []
+
+
+def tr_san(s):
+    return s.translate(TR)
+
+
+def tts_text(line):
+    if "tts" in line:
+        return line["tts"]
+    t = line["s"]
+    for a, b in SC.TTS_REPLACE:
+        t = t.replace(a, b)
+    return t
+
+
+def classify(ply, r):
+    if ply in OVERRIDE:
+        return OVERRIDE[ply]
+    if ply <= BOOK_PLIES:
+        return "book"
+    cap = lambda v: max(-1000, min(1000, v))
+    loss = (cap(r["cpb"]) - cap(r["cpa"])) if r["side"] == "W" else (cap(r["cpa"]) - cap(r["cpb"]))
+    if r["san"] == r["best"] or loss <= 10:
+        return "best"
+    if loss < 30:
+        return "good"
+    if loss < 50:
+        return "ok"
+    if loss < 100:
+        return "inacc"
+    if loss < 300:
+        return "mistake"
+    return "blunder"
+
+
+def eval_label(r, ply):
+    a = r["after"]
+    if ply == 122:
+        return -100, "0-1"
+    if a.startswith("#"):
+        n = int(a[1:])
+        return (10 if n > 0 else -10), ("M%d" % n if n > 0 else "-M%d" % -n)
+    v = r["cpa"] / 100.0
+    v = max(-9.9, min(9.9, v))
+    return v, ("%+.1f" % v)
+
+
+def build_plies():
+    game = chess.pgn.read_game(open(PGN, encoding="utf-8"))
+    ev = json.load(open(EVAL, encoding="utf-8"))
+    b = game.board()
+    out = []
+    for i, mv in enumerate(game.mainline_moves()):
+        ply = i + 1
+        r = ev[i]
+        san = b.san(mv)
+        d = dict(ply=ply, c="w" if b.turn else "b", n=b.fullmove_number, frm=chess.square_name(mv.from_square),
+                 to=chess.square_name(mv.to_square), san=tr_san(san))
+        if b.is_castling(mv):
+            rank = "1" if b.turn else "8"
+            d["rook"] = ["h" + rank, "f" + rank] if chess.square_file(mv.to_square) == 6 else ["a" + rank, "d" + rank]
+        if mv.promotion:
+            d["promo"] = chess.piece_symbol(mv.promotion)
+        b.push(mv)
+        if b.is_check():
+            ks = b.king(b.turn)
+            d["check"] = dict(k=chess.square_name(ks), by=[chess.square_name(s) for s in b.checkers()])
+        if b.is_checkmate():
+            ks = b.king(b.turn)
+            d["mate"] = True
+            d["esc"] = [chess.square_name(s) for s in chess.SquareSet(chess.BB_KING_ATTACKS[ks])
+                        if not b.piece_at(s) or b.piece_at(s).color == b.turn]
+        d["badge"] = classify(ply, r)
+        d["v"], d["l"] = eval_label(r, ply)
+        out.append(d)
+    if len(out) != 122 or not b.is_checkmate():
+        errors.append("Oyun kaydı 122 yarım hamle ve matla bitmiyor")
+    return out
+
+
+def position_list(board):
+    pos = []
+    for sq, pc in board.piece_map().items():
+        pos.append(("w" if pc.color else "b") + pc.symbol().upper() + chess.square_name(sq))
+    return sorted(pos)
+
+
+def check_lines():
+    expect = list(range(121, 123)) + list(range(1, 123))
+    got = []
+    for ch in SC.CHAPTERS:
+        for k, L in enumerate(ch["lines"]):
+            words = L["s"].split()
+            if len(words) > MAX_WORDS:
+                errors.append(f"{ch['id']} {k+1}: {len(words)} kelime (en fazla {MAX_WORDS}): {L['s']}")
+            for h in L.get("hi", []):
+                if h not in words:
+                    errors.append(f"{ch['id']} {k+1}: vurgu kelimesi yok: {h}")
+            for bad in ["efsane", "şok", "inanılmaz", "abone", "yorum"]:
+                if bad in L["s"].lower():
+                    errors.append(f"{ch['id']} {k+1}: yasak kelime: {bad}")
+            if "p" in L:
+                got += list(range(L["p"][0], L["p"][1] + 1))
+    if got != expect:
+        errors.append("Hamle sırası eksik ya da bozuk (giriş 121–122, sonra 1–122 sırayla olmalı)")
+
+
+# ---------------- zamanlama ----------------
+WPS = 2.25            # tahmini konuşma hızı (kelime/sn), ses gelince timing.json kullanılır
+GAP = 0.35
+CH_LEAD = 1.7         # bölüm kartı + tarama geçişi, ilk cümleden önce
+MOVE_SLOT = 1.05      # montajda hamle başına en az süre
+MOVE_D = 0.85
+
+
+def estimate_durations():
+    tm = {}
+    for ch in SC.CHAPTERS:
+        tm[ch["id"]] = [round(0.25 + len(tts_text(L).split()) / WPS, 2) for L in ch["lines"]]
+    return tm
+
+
+WORDS = {}
+
+
+def norm_w(s):
+    return re.sub(r"[^a-zçğıöşü0-9]", "", s.lower())
+
+
+def words_of(cid, k):
+    w = WORDS.get(cid)
+    return w[k] if w and k < len(w) else None
+
+
+def timeline(durs):
+    """Her cümleye global t0/t1, her hamleye başlangıç zamanı ver."""
+    t = 0.4
+    chapters, moves = [], {}
+    for ci, ch in enumerate(SC.CHAPTERS):
+        C = dict(id=ch["id"], no=ch["no"], title=ch.get("title", ""), sub=ch.get("sub", ""), theme=ch["theme"],
+                 start=ch.get("start", ""), lines=[])
+        if ci > 0:
+            t += 0.3
+        C["T"] = round(t, 3)
+        if ci > 0:
+            t += CH_LEAD
+        for k, L in enumerate(ch["lines"]):
+            t += L.get("pause", 0)
+            d = durs[ch["id"]][k]
+            t0, t1 = t, t + d
+            M = dict(s=L["s"], hi=[i for i, w in enumerate(L["s"].split()) if w in L.get("hi", [])],
+                     t0=round(t0, 3), t1=round(t1, 3))
+            if L.get("mood"):
+                M["mood"] = L["mood"]
+            for key in ("ar", "hl", "card", "cam", "fx", "drop"):
+                if key in L:
+                    M[key] = L[key]
+            if "chips" in L:
+                ws = words_of(ch["id"], k)
+                M["chips"] = []
+                for j, (w, a1, a2, bd) in enumerate(L["chips"]):
+                    wt = next((x[0] for x in ws if norm_w(x[2]).startswith(norm_w(w)[:4])), None) if ws else None
+                    if wt is None:
+                        idx = L["s"].split().index(w) if w in L["s"].split() else j
+                        wt = (idx / max(1, len(L["s"].split()))) * d
+                    M["chips"].append(dict(t=round(t0 + wt, 3), m=a1, l=a2, b=bd))
+            hold = 0.0
+            if "p" in L:
+                a, b = L["p"]
+                n = b - a + 1
+                if n == 1:
+                    st = [t0 + min(0.45 * d, 1.1)]
+                    need = st[0] + MOVE_D + 0.2 - t1
+                else:
+                    first = t0 + 0.25
+                    slot = max(MOVE_SLOT, (d - 0.25 - MOVE_D) / max(1, n - 1)) if n > 1 else MOVE_SLOT
+                    slot = min(slot, 1.6)
+                    st = [first + j * slot for j in range(n)]
+                    need = st[-1] + MOVE_D + 0.25 - t1
+                hold = max(0.0, need)
+                key = "hook" if ci == 0 else "game"
+                for j, ply in enumerate(range(a, b + 1)):
+                    moves.setdefault(key, {})[ply] = dict(t=round(st[j], 3), d=MOVE_D if n > 1 else 0.95, focus=(n <= 2))
+            M["hold"] = round(hold, 3)
+            C["lines"].append(M)
+            t = t1 + hold + GAP
+        C["end"] = round(t, 3)
+        chapters.append(C)
+    return chapters, moves, round(t + 5.2, 3)
+
+
+def main():
+    plies = build_plies()
+    check_lines()
+    if "--audio" in sys.argv:
+        tm = json.load(open(TIMING, encoding="utf-8"))
+        durs = {k: v["dur"] for k, v in tm.items()}
+        WORDS.update({k: v.get("words") for k, v in tm.items()})
+    else:
+        durs = estimate_durations()
+    chapters, moves, total = timeline(durs)
+    b = chess.Board()
+    for mv in chess.pgn.read_game(open(PGN, encoding="utf-8")).mainline_moves():
+        b.push(mv)
+        if len(b.move_stack) == 120:
+            hook_pos = position_list(b)
+    data = dict(total=total, plies=plies, chapters=chapters, moves=moves, cards=SC.CARDS,
+                initial=position_list(chess.Board()), hook=hook_pos, audio=("--audio" in sys.argv))
+    with open(os.path.join(ROOT, "src", "gf_data.js"), "w", encoding="utf-8") as f:
+        f.write("// OTOMATİK ÜRETİLDİ: tools/build_gf.py (elle düzenleme)\nconst GF=" + json.dumps(data, ensure_ascii=False) + ";\n")
+    # seslendirme metni
+    md = ["# Seslendirme metni: " + SC.TITLE, "",
+          "ElevenLabs: ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, minimal duygu.",
+          "Her bölümü **ayrı dosya** olarak üret ve adını başlıktaki gibi ver (ör. `00-giris.mp3`).",
+          "Cümleler arasında kısa nefes payı yeterli; ben sesi cümlelere Whisper ile bölüp zamanlıyorum.", ""]
+    for ch in SC.CHAPTERS:
+        md.append(f"## {ch['no']:02d}-{ch['id']}.mp3" + (f"  ({ch['title']})" if ch.get("title") else "  (Giriş)"))
+        md.append("")
+        md.append("```")
+        md.append(" ".join(tts_text(L) for L in ch["lines"]))
+        md.append("```")
+        md.append("")
+    open(os.path.join(ROOT, "senaryo", "seslendirme.md"), "w", encoding="utf-8").write("\n".join(md))
+    words = sum(len(tts_text(L).split()) for ch in SC.CHAPTERS for L in ch["lines"])
+    rep = [f"Toplam süre: {total/60:.1f} dk ({total:.0f} sn), kelime: {words}, zamanlama: {'ses' if data['audio'] else 'tahmin'}"]
+    for C in chapters:
+        rep.append(f"  {C['no']:02d} {C['id']:8s} {C['T']:7.1f} → {C['end']:7.1f} sn  ({C['end']-C['T']:.0f} sn)")
+    rep += ["HATA: " + e for e in errors] or ["Hata yok"]
+    open(os.path.join(ROOT, "senaryo", "kontrol.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
+    print("\n".join(rep))
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

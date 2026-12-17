@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+"""Parçaları birleştirir, tok sesleri ve seslendirmeyi karıştırır -> out/gf.mp4
+
+Kullanım:  python3 tools/finish_gf.py [--no-voice]
+Önce:     node render/run_gf.js --range a,b  (parçalar out/gf_part_*.mp4, aralıklar boşluksuz)
+Ses:      her taş inişinde tek tok ses (audio/sfx.py, kilitli). Seslendirme cümle cümle, balonun başladığı anda.
+"""
+import os, sys, json, glob, re, subprocess, wave
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "out")
+SR = 48000
+
+
+def gf_data():
+    s = open(os.path.join(ROOT, "src", "gf_data.js"), encoding="utf-8").read()
+    return json.loads(s[s.index("{"):s.rstrip().rstrip(";").rindex("}") + 1])
+
+
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "2", "-ar", str(SR), "-f", "s16le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32).reshape(-1, 2) / 32768.0
+
+
+def main():
+    D = gf_data()
+    total = D["total"]
+    n = int(total * SR) + SR
+    # 1) tok sesler
+    subprocess.run(["node", os.path.join(ROOT, "render", "run_gf.js"), "--sfx"], check=True)
+    sfxw = os.path.join(OUT, "gf_sfx.wav")
+    subprocess.run(["python3", os.path.join(ROOT, "audio", "sfx.py"), os.path.join(OUT, "gf.sfx.json"), sfxw], check=True)
+    sfx = decode(sfxw)
+    mix = np.zeros((n, 2), np.float32)
+    mix[:len(sfx)] += sfx[:n] * 0.5
+    # 2) seslendirme
+    if "--no-voice" not in sys.argv:
+        tm = json.load(open(os.path.join(ROOT, "senaryo", "timing.json"), encoding="utf-8"))
+        if not D.get("audio"):
+            sys.exit("gf_data.js tahmini zamanlamayla üretilmiş: önce python3 tools/build_gf.py --audio")
+        voice = np.zeros((n, 2), np.float32)
+        for C in D["chapters"]:
+            T = tm.get(C["id"])
+            if not T:
+                sys.exit(f"{C['id']}: zamanlama yok")
+            a = decode(T["file"])
+            for L, sg in zip(C["lines"], T["seg"]):
+                if not sg:
+                    continue
+                x = a[int(sg[0] * SR):int(sg[1] * SR)].copy()
+                f = min(len(x), int(0.012 * SR))
+                if f:
+                    x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
+                i = int(L["t0"] * SR)
+                voice[i:i + len(x)] += x[:max(0, n - i)]
+        pk = np.max(np.abs(voice)) or 1
+        mix += voice / pk * 0.95
+    pk = np.max(np.abs(mix)) or 1
+    mix = mix / max(pk, 1.0) * 0.97
+    wav = os.path.join(OUT, "gf_audio.wav")
+    with wave.open(wav, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+    # 3) görüntü parçaları
+    parts = sorted(glob.glob(os.path.join(OUT, "gf_part_*.mp4")))
+    rng = [tuple(map(int, re.findall(r"gf_part_(\d+)-(\d+)", p)[0])) for p in parts]
+    pos = 0
+    for (a, b), p in zip(rng, parts):
+        if a != pos:
+            sys.exit(f"Parça boşluğu/çakışması: {pos} sn'den devam beklenirken {os.path.basename(p)}")
+        pos = b
+    if pos < int(total):
+        sys.exit(f"Parçalar {pos} sn'de bitiyor, video {total:.1f} sn")
+    lst = os.path.join(OUT, "gf_parts.txt")
+    open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
+    vid = os.path.join(OUT, "gf.video.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
+    fin = os.path.join(OUT, "gf.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", fin], check=True)
+    print("HAZIR:", fin)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,94 @@
+# CLAUDE.md — Chess Lab video projesi
+
+Bu depo, Türkçe satranç kanalı **Chess Lab**'in 3D satranç videolarını kodla üretir.
+Görsel dil, kullanıcıyla tek tek demo yapılarak **onaylandı ve kilitlendi**. Aşağıdaki kurallar
+değiştirilmeden uygulanmalı. Kullanıcı açıkça istemedikçe bu kuralların dışına çıkma.
+
+## Kilitli kurallar (DEĞİŞTİRME)
+
+1. **Ses:** Her taş inişinde yalnızca **bir adet tok ses (Ses C)** çalar (`audio/sfx.py`).
+   Müzik, şah sesi, mat patlaması, tık, çıt, hışırtı gibi **başka hiçbir ses efekti yok**.
+   `render/run.js` sesi her klibin `sfx()` listesinden otomatik üretir.
+2. **Parlama yok:** Işıltı, ışık izi, parlayan halka, kıvılcım, flaş ve parlama geçişi kullanılmaz.
+   Bütün işaretler mattır, yani tahtanın rengine karışır. Eski parlamalı fonksiyonlar `fx.js`
+   içinde duruyor ama **kullanılmaz** (dosya başındaki listeye bak).
+3. **Taş hareketi** (`scene.js`, fizik tabanlı):
+   - Taş önce hafifçe çöküp güç alır, sonra kalkar (yükseklik `arc` 0.42–0.55).
+   - Taşırken gittiği yöne eğilir.
+   - Ağırlığıyla iner, ezilip sallanarak oturur. İnişte mat ve gri bir toz kalkar.
+4. **Yol animasyonu** (`moveFx7`):
+   - Hamleden önce varış karesinde mat altın bir halka esneyerek belirir. Alma hamlesinde halka koyu kırmızıdır.
+   - Taşın arkasında, boyanmış gibi duran ince altın bir çizgi uzar.
+   - Taşın geçtiği her karenin ortasına bir altın nokta bırakılır.
+   - İnişten sonra noktalar sırayla küçülüp kaybolur, çizgi de silinir. Tahtada iz kalmaz.
+5. **Alınan taş:** Mat kırmızıya döner, vurulduğu anda küçülüp kaybolur. **Tahtanın yanına düşmez.**
+6. **Şah (asla devrilmez):**
+   - Şah çekilince: şahın karesi mat kırmızı olur, şah titrer, saldırandan şaha kırmızı ok çizilir.
+   - Mat olunca: şahın karesi kırmızı olur, kaçış kareleri sırayla kırmızıya döner, tahta hafifçe kararır,
+     şah titreyip geriye hafifçe yaslanır (`slump`). Bunların hepsi `kingFx6` ile yapılır.
+7. **ŞAH MAT grafiği:** Varyasyon 1, yani yayın bandı (`matBanner`). Flaş ve parlama yok.
+   Mattan ~1.15 sn sonra girer, ~3.7 sn ekranda kalır.
+8. **Maskot:** Her zaman sağ üstte durur (210 px). **Anlatım maskotun konuşma balonundadır:**
+   - Balon tek satırdır, karaoke tarzında kelime kelime ilerler. Uzun cümleler otomatik parçalanır, ikinci satıra geçmez.
+   - Önemli kelimeler `hi` ile renklenir. Şah ve mat anlarında `mood:'red'` kullanılır.
+   - Hamle listesi maskotun altındadır, her hamlenin yanında rozeti vardır.
+   - Ekranın altında altyazı bandı **yoktur**.
+9. **Rozetler:** Taş indikten sonra taşın üstünde belirir. Tipleri:
+   `brilliant (!!)`, `great (!)`, `best (★)`, `good (👍)`, `ok (✓)`, `blunder (??)`, `miss (✗)`,
+   `mistake (?)`, `inacc (?!)`, `book (kitap)`.
+10. **Kazanma barı:** Solda durur. Etiketler `M3 → M2 → M1 → 1-0` ya da `+0.4`, `+7.9` gibi olur.
+    Değer, hamlenin iniş anında güncellenir.
+11. **Oklar** (`beam7`, mat): Ok tahtaya çiziliyormuş gibi uzar, ucu hafifçe esneyerek oturur.
+    Gövdesinde yön gösteren şeritler akar, kaybolurken hedefe doğru geri çekilir.
+    Renk anlamları: **altın = plan**, **yeşil = koruma**, **kırmızı = tehdit veya şah**.
+12. **Tahta temaları:** `THEMES.A` Chess Lab lacivert, `B` klasik ceviz, `C` turnuva yeşili,
+    `D` mermer & altın. Her bölüm farklı temayla açılabilir. Taşlar her temada aynı fildişi/abanozdur.
+13. **Bölüm geçişi (onaylı, değiştirme):**
+    - Tarama çizgisi tahtayı uzak taraftan yakına doğru geçer. Geçtiği yerde eski taşlar tahtaya gömülür,
+      yeni pozisyonun taşları yükselir ve tahta yeni temaya döner.
+    - Solda "02 / BÖLÜM ADI" kartı görünür.
+    - Örnek: `CLIPS.lolli` (0–6 sn).
+14. **Kamera (A+B):**
+    - Anlatım sırasında geniş 3/4 açı kullanılır (`el` 0.7–0.8, `dist` 14–17).
+    - Hamle ve mat anlarında aksiyon karesine yakın, alçak bir kamera kullanılır (`el` 0.4–0.46, `dist` 8.5–10).
+    - **Beyaz her zaman altta kalır** (`az` −0.4…0.6). Kamera asla yan yatmaz (roll yok).
+    - Hedefin `y` değeri ~1.2–1.35 olmalı ki tahta konuşma balonunun altında kalsın.
+15. **Notasyon Türkçe:** Ş = şah, V = vezir, K = kale, F = fil, A = at, piyonun harfi yoktur.
+    Örnekler: `Kh8+`, `Şxh8`, `Vh7#`, `... Vxb2`.
+
+## Yeni bölüm / klip ekleme (src/clips.js)
+
+`CLIPS.dam`'ı kopyalayıp şablon olarak kullan. Bir klip `{dur, init(), render(t,R,ctx,W,H), sfx()}` içerir.
+
+```js
+// 1) Pozisyon: renk(w/b) + İngilizce taş harfi (K Q R B N P) + kare
+const POS=['wKg1','wQd1', ... ,'bKg8', ...];
+// 2) Hamleler: move(başlangıç_sn, süre_sn, 'from', 'to', {arc})   iniş = başlangıç + süre
+const s=new Scene(POS);
+s.move(4.6,0.95,'h1','h8',{arc:.5});            // alma hamlesi otomatik algılanır
+s.trem.push({t0:5.55,t1:6.3,sq:'g8',a:.026});  // şah çekilen şah titrer
+s.slump.push({t0:14.25,sq:'g8',dir:norm2([0.35,-1])}); // mattan sonra şah yaslanır
+this.S=s.build();
+```
+
+`render()` içindeki sıra şöyledir (`CLIPS.dam`'daki gibi):
+1. `st={pieces:S.state(t),hl:[],rings:[],pts:[],fx:[]}`
+2. Açıklama okları: `beam7(st.fx,'e2','h5',t,t0,t1,COL.gold)`. Tehdit altındaki taş için `threatTint(st,t,'b2',t0,t1,S)`.
+3. `moveFx7(S,t,st)`, ardından `kingFx6(t,st,[{t0,t1,sq:'g8'}],null,MAT_ZAMANI,'g8',['h8','f8',...])`.
+4. Kamera: `camAt([{t,az,el,dist,tgt:[x,y,z],fov:30},...],t)`, `shake(...)`, ardından `R.render(st,cam,THEMES.A)`.
+5. Arayüz: `vignette`, `brand`, `evalBar`, `pieceBadges`, `narrate`, `moveList3`, `matBanner`.
+6. `sfx(){return sfxFromScene(this.S,MAT_ZAMANI);}`
+
+**Zamanlama kuralları:**
+- Rozet, hamle listesi satırı ve kazanma barı değişimi **iniş anında** (`t+d`) gelir.
+- Bir anlatım satırı bitmeden sonraki başlamaz.
+- ŞAH MAT bandı ekrandayken balonda uzun metin olmasın, bant ile balon çakışmasın.
+- Geçişli klipte eski sahne `T1` anında dondurulur. Eski taşların `sinkT` ve yeni taşların `riseT` değerleri
+  `swTime(z)` ile hesaplanır (`CLIPS.lolli.init`'e bak).
+
+**Seslendirme:** ElevenLabs sesi ayrı üretilir. Balon metni, sesin cümle zamanlarına göre `t0/t1` ile
+eşlenir. Seslendirme dosyası `ffmpeg` ile tok ses kanalının üstüne karıştırılabilir
+(tok sesler ses yatağının altında kalmasın).
+
+**Kontrol:** Her yeni klipte önce `--stills` ile en kalabalık anların karelerini çıkarıp bak, sonra
+tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (mümkünse python-chess ile).

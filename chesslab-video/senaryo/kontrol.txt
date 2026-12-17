@@ -1,0 +1,10 @@
+Toplam süre: 8.9 dk (535 sn), kelime: 916, zamanlama: tahmin
+  00 giris        0.4 →    37.3 sn  (37 sn)
+  01 mac         37.6 →   136.9 sn  (99 sn)
+  02 acilis     137.2 →   205.9 sn  (69 sn)
+  03 donum      206.2 →   257.7 sn  (52 sn)
+  04 firsat     258.0 →   317.3 sn  (59 sn)
+  05 hatalar    317.6 →   387.0 sn  (69 sn)
+  06 fil        387.3 →   462.9 sn  (76 sn)
+  07 catal      463.2 →   529.4 sn  (66 sn)
+Hata yok

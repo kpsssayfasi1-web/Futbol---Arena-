@@ -1,0 +1,13 @@
+{
+  "name": "chesslab-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chess Lab 3D satranç video üretici (WebGL + Playwright + ffmpeg)",
+  "scripts": {
+    "dam": "node render/run.js dam",
+    "lolli": "node render/run.js lolli"
+  },
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}
