@@ -1,6 +1,54 @@
 # YouTube yükleme bilgileri — gecerken-mat
 
-_Video seslendirme bekliyor; başlık, açıklama ve etiketler render sırasında bu dosyaya yazılır._
+Video: `output/gecerken-mat.mp4` (54 sn) · Kapak: `output/gecerken-mat_kapak.jpg`
+
+## Başlık önerileri
+
+1. Geçerken alarak mat: satrancın en nadir matı ♟️  _(47 karakter)_
+2. Rakibin tek yasal hamlesi onu mat ettirdi | ChessLab  _(52 karakter)_
+3. Geçerken alma kuralı nedir? 2 hamlede mat | Satranç  _(51 karakter)_
+
+## Açıklama
+
+```
+Rakibin tek yasal hamlesi piyonu iki kare sürmek. O piyon senin piyonunun yanından geçiyor ve geçerken alma kuralı devreye giriyor: piyon alınınca fil çaprazı açılıyor ve şah mat oluyor.
+
+Videoda:
+• Geçerken alma kuralı: iki kare ilerleyen piyon, yanındaki piyonun önünden geçerse hemen sonraki hamlede alınabilir
+• 1.Fb3+! d5 (tek yasal hamle)
+• 2.Fxd5+? cxd5 mat değil
+• 2.exd6# geçerken alarak mat
+
+Pozisyon özgün; Stockfish'e göre 1.Fb3+ tek iki hamlede mat.
+
+♟️ ChessLab: satrancın en ilginç anları. Abone ol!
+
+Font: Poppins (SIL OFL)
+
+#satranç #shorts #chess #chesslab #şahmat #geçerkenalma #enpassant #2hamledemat #nadirmat
+```
+
+## Hashtag'ler
+
+```
+#satranç #shorts #chess #chesslab #şahmat #geçerkenalma #enpassant #2hamledemat #nadirmat
+```
+
+## Etiketler (215/500 karakter)
+
+```
+chess lab, chesslab, satranç, satranç shorts, geçerken alma, geçerken alarak mat, en passant, en passant mat, nadir mat, 2 hamlede mat, satranç kuralları, şah mat, chess, chess shorts, en passant checkmate
+```
+
+## Sabitlenecek yorum
+
+```
+Geçerken alma hakkı yalnızca piyon iki kare ilerlediği anda var. Bir hamle bekleyen bu hakkı kaybediyor. ♟️
+```
+
+## İlgili video
+
+Yüklerken **İlgili video** alanına ekle: 7 Temel Mat Deseni: Bunları Bilmeyen Kaybeder
 
 ## Kapak promptları (KAPAK-STILI.md şablonu; ChatGPT'ye branding/kapak-referans.jpg ve branding/kapak-logo.png ile birlikte)
 

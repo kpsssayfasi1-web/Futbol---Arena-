@@ -19,22 +19,22 @@
       "tag": "Geçerken alma",
       "rings": [
         [
+          "d7",
+          "yellow"
+        ],
+        [
           "f7",
           "red"
         ],
         [
           "e5",
           "green"
-        ],
-        [
-          "d7",
-          "yellow"
         ]
       ],
       "ringsAt": [
-        1.0,
-        3.2,
-        4.2
+        1.2,
+        3.3,
+        5.5
       ],
       "focus": {
         "squares": [
@@ -42,8 +42,8 @@
           "e5",
           "f7"
         ],
-        "at": 1.6,
-        "hold": 2.4,
+        "at": 0.8,
+        "hold": 2.6,
         "zoom": 1.3
       }
     },
@@ -62,8 +62,17 @@
         ]
       ],
       "arrowsAt": [
-        0.8,
-        3.0
+        0.9,
+        3.9
+      ],
+      "rings": [
+        [
+          "e5",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.8
       ]
     },
     {
@@ -75,7 +84,7 @@
         ]
       ],
       "ringsAt": [
-        0.6
+        0.4
       ],
       "lanes": [
         [
@@ -85,7 +94,7 @@
         ]
       ],
       "lanesAt": [
-        3.0
+        2.4
       ]
     },
     {
@@ -114,11 +123,11 @@
         ]
       ],
       "ringsAt": [
-        2.0,
-        2.3,
         2.6,
-        2.9,
-        3.2
+        2.8,
+        3.0,
+        3.2,
+        3.4
       ],
       "focus": {
         "squares": [
@@ -127,8 +136,8 @@
           "f7",
           "g6"
         ],
-        "at": 0.4,
-        "hold": 3.0,
+        "at": 0.3,
+        "hold": 2.8,
         "zoom": 1.4
       }
     },
@@ -155,8 +164,8 @@
         ]
       ],
       "ringsAt": [
-        1.8,
-        2.4
+        1.9,
+        2.3
       ],
       "pause": 0.5
     },
@@ -177,14 +186,14 @@
         ]
       ],
       "beamsAt": [
-        1.6
+        1.4
       ]
     },
     {
       "say": "Rakibin tek yasal hamlesi var: piyonunu iki kare sürüp kapıyı kapatmak.",
       "move": "d5",
       "movesAt": [
-        3.0
+        2.4
       ],
       "rings": [
         [
@@ -193,7 +202,7 @@
         ]
       ],
       "ringsAt": [
-        3.6
+        3.3
       ]
     },
     {
@@ -211,8 +220,8 @@
         ]
       ],
       "arrowsAt": [
-        0.6,
-        3.2
+        1.2,
+        3.9
       ],
       "rings": [
         [
@@ -221,7 +230,7 @@
         ]
       ],
       "ringsAt": [
-        3.0
+        3.2
       ]
     },
     {
@@ -238,26 +247,16 @@
         ]
       ],
       "ringsAt": [
-        1.4,
-        2.4
+        0.8,
+        1.5
       ],
-      "focus": {
-        "squares": [
-          "d5",
-          "e5",
-          "d6"
-        ],
-        "at": 0.4,
-        "hold": 2.6,
-        "zoom": 1.5
-      },
       "pause": 0.5
     },
     {
       "say": "Piyonun onu geçerken alıyor. Kapı açılıyor, filin yeniden şah çekiyor. Yeni piyonun son kaçış karesini de tutuyor. Şah mat.",
       "move": "exd6#",
       "movesAt": [
-        0.6
+        0.7
       ],
       "beams": [
         [
@@ -267,7 +266,7 @@
         ]
       ],
       "beamsAt": [
-        2.4
+        3.0
       ],
       "rings": [
         [
@@ -280,8 +279,8 @@
         ]
       ],
       "ringsAt": [
-        5.2,
-        6.4
+        5.3,
+        7.1
       ],
       "banner": {
         "text": "Şah mat",
