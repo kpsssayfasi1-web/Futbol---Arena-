@@ -6,6 +6,11 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
 
 * FORMATLAR.md'deki uzun video kuralları geçerliliğini korur: ilk 30 saniye, açık döngü, köprü cümleleri, süre ve
   anlatım dili.
+* **Süre: her uzun video en az 8 dakikadır (18 Aralık 2026, kanal sahibinin kararı).** Senaryo taslağında
+  (`python3 tools/build_gf.py`, tahmini zamanlama) toplam süre ~8:30 hedeflenir; gerçek ses tahminden yaklaşık %19
+  kısa çıkar (GPT – Fable videosunda 9,1 dk tahmin, 7,4 dk ses), rapor bu yüzden "sesle tahmini" süreyi de yazar.
+  Taslak 8 dakikanın altındaysa seslendirme metni verilmez; `--audio` ile kurulan zaman çizelgesi 8:00'in altındaysa
+  `build_gf.py` hata verir ve video çizilmez. Süre dolgu cümleyle değil, gerçek içerikle (bölüm, pozisyon, açıklama) uzatılır.
 * FORMATLAR.md format 6'daki eski 2B yatay düzen yerine bu dosya geçerlidir: tahta solda ve bölüm listesi sağda olmaz.
 * Çelişen yerde bu dosya geçerlidir.
 
@@ -104,7 +109,7 @@ Motorun kodla yapılan geçişi şöyle işler:
    * Cümleler arasına yapay boşluk konmaz.
    * Bölüm başında tarama geçişi için ~3,4 sn bırakılır.
    * Hamlelerin süresi cümleden uzunsa sahne bekler.
-5. Çıktı: `node render/run_gf.js --range a,b`. Dört parça paralel çizilir; 7–8 dakikalık bir video yaklaşık 1 saat sürer.
+5. Çıktı: `node render/run_gf.js --range a,b`. Dört parça paralel çizilir; 8 dakikalık bir video yaklaşık 1 saat sürer.
    Ardından `python3 tools/finish_gf.py` çalıştırılır.
 
 ## 5. Kontrol (teslimden önce)

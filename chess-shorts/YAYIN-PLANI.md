@@ -18,7 +18,8 @@
 * Diğer günlerin Short türleri: "2 hamlede mat" bulmacası (çözüm videoda hemen gösterilir),
   "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" (soru videoda sorulur, hemen cevaplanır; yorum çağrısı yok). İlgili video: yayında olan
   ve konusuna en yakın uzun video.
-* Uzun video süresi yavaş yavaş 7–8 dakikaya çıkar; dolgu eklenmez. Ara reklam 8:00'de açılır.
+* **Uzun video en az 8 dakika (18 Aralık 2026, kanal sahibinin kararı).** Ara reklam 8:00'de açılır; dolgu eklenmez,
+  içerik baştan 8+ dakikaya göre planlanır.
 
 ## Format dağılımı (üç sütun)
 
