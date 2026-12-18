@@ -100,7 +100,9 @@ function gcItemW(ctx,it){const m=(f,s)=>{ctx.font=f;return ctx.measureText(s).wi
   return 500;}
 function gfCard2(ctx,W,H,t,cd,run,a){const pad=34;ctx.font=`800 26px ${FONT}`;const hw=ctx.measureText(cd.head).width+(cd.flag?80:0);
   const x=GF_COLX,y=300,w=cd.w||clamp(Math.max(hw,...cd.items.map(it=>gcItemW(ctx,it)))+2*pad,560,760);ctx.save();ctx.globalAlpha=a;const q0=eout(clamp((t-run.s0+0.1)/0.45,0,1));ctx.translate((1-q0)*-40,0);
-  const items=cd.items.map(it=>{const ta=gcAt(run,it.at)+(it.d||0);return {it,ta,q:clamp((t-ta)/0.45,0,1),h:gcItemH(it)+(it.gap||14)};});
+  // sonuçlar listesi satır satır uzar (henüz söylenmemiş tur için boş yer kalmaz)
+  const resH=it=>it.rows.reduce((s,r,i)=>s+GC_H.results*eio(clamp((t-gcAt(run,r[4]===undefined?i:r[4])+0.05)/0.45,0,1)),0)+(it.rows.some(r=>r[3])?26:0);
+  const items=cd.items.map(it=>{const ta=gcAt(run,it.at)+(it.d||0);return {it,ta,q:clamp((t-ta)/0.45,0,1),h:(it.k==='results'?resH(it):gcItemH(it))+(it.gap||14)};});
   let h=96;items.forEach(o=>{h+=o.h*eio(clamp((t-o.ta+0.05)/0.45,0,1));});h+=18;
   gfPanel(ctx,x,y,w,h,'rgba(246,196,69,0.42)');
   // başlık: altın yazı, bayrak sağda, altın çizgi uzar
