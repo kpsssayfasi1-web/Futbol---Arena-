@@ -1,12 +1,14 @@
 // ============================================================================
-// gf.js — "GPT-6.3 Astra – Claude Fable 5.2" uzun videosu.
-// Veri: src/gf_data.js (tools/build_gf.py üretir). Kilitli stil (CLAUDE.md) aynen kullanılır:
+// gf.js — tek oyun anlatan uzun videolar (ilk örnek: "GPT-6.3 Astra – Claude Fable 5.2").
+// Veri: src/<ID>_data.js (tools/build_gf.py üretir; GF.meta varsa adlar, sonuç ve giriş saati oradan gelir,
+// yoksa GPT – Fable videosunun sabit yazıları kullanılır). Kilitli stil (CLAUDE.md) aynen kullanılır:
 // moveFx7, beam7, kingFx6, threatTint, narrate, moveList3, pieceBadges, evalBar, matBanner, tarama geçişi.
 // Parlamasız: yeni eklenen kartlar da mat paneldir (gölge yok, ışıltı yok).
 // ============================================================================
 const GF_COL={gold:COL.gold,green:COL.green,red:COL.red};
 const GF_SW=2.3;            // tarama geçişinin süresi (sn)
-const GF_TOTAL_CH=7;
+const GF_TOTAL_CH=(typeof GF!=='undefined'&&GF.totalCh)||7;
+const GFM=(typeof GF!=='undefined'&&GF.meta)||null;   // senaryodaki META (yoksa GPT – Fable yazıları)
 const GF_CARD_END=3.2;      // bölüm kartı bu sürede çekilmeye başlar (0,5 sn'de kaybolur)
 const GF_PAN=2.7;           // kartlı bölümlerde (giriş, 1. bölüm) tahta sağa kayar, kartlar soldaki sütunda
 const GF_COLX=120;          // kart sütununun sol kenarı (değer çubuğunun sağında)
@@ -45,7 +47,12 @@ function gfInit(){if(GFV.ready)return;
     const t0=L.t0+0.35;GFV.drops.push(t0+0.55);
     GFV.SG.pieces.forEach(p=>{if(p.c!==c)return;if(p.sq[1]===pawn)p.dropT=t0;});
     'abcdefgh'.split('').forEach((f,i)=>{const p=GFV.SG.pieces.find(q=>q.sq===f+back);if(p){p.dropT=t0+0.75+i*0.2;GFV.drops.push(p.dropT+0.55);}});});}
-  GFV.mateT=gameT[122]?gameT[122].t+gameT[122].d:hookT[122].t+hookT[122].d;GFV.hookMateT=hookT[122].t+hookT[122].d;
+  // oyunun sonu: son yarım hamlenin inişi (matta ŞAH MAT bandı buradan sayılır; terkte bant "banner" satırında gelir)
+  const last=plies.length,lp=plies[last-1],landOf=m=>m?m.t+m.d:null;
+  GFV.mateT=landOf(gameT[last])??landOf(hookT[last]);
+  const hk=Object.keys(hookT).map(Number);const hl=hk.length?Math.max(...hk):null;
+  GFV.hookMateT=(hl&&plies[hl-1].mate)?landOf(hookT[hl]):null;
+  GFV.endMate=!!lp.mate;
   // satır listeleri
   GFV.lines=[];GFV.ch.forEach(C=>C.lines.forEach(L=>GFV.lines.push(L)));
   GFV.cam=gfCamKeys();GFV.ready=true;}
@@ -69,7 +76,7 @@ function gfMid(sqs){const c=gfClose(sqs);return {az:c.az*0.6,el:.68,dist:14,tgt:
 function gfCamKeys(){const K=[];const push=(t,k)=>{K.push(Object.assign(JSON.parse(JSON.stringify(k)),{t}));};
   GFV.ch.forEach((C,ci)=>{
     const map=ci===0?GFV.hookT:GFV.gameT;
-    if(ci===0)push(0,GF.startCam?gfMid(GF.startCam):gfClose(['g4','h4']));
+    if(ci===0)push(0,GF.startCam?gfMid(GF.startCam):gfClose(GF.hookCam||['g4','h4']));
     else{push(C.T,K.length?K[K.length-1]:GF_WIDE);push(C.T+GF_SW*0.9,Object.assign({},GF_WIDE,{el:.9,dist:17.2}));}
     let tilt=0;
     C.lines.forEach((L,li)=>{const sqs=[];let focus=false;
@@ -85,7 +92,7 @@ function gfCamKeys(){const K=[];const push=(t,k)=>{K.push(Object.assign(JSON.par
   K.sort((a,b)=>a.t-b.t);
   // kartlı bölümler (giriş ve 1. bölüm): tahta sağa kayar; 2. bölümün tarama geçişinde yerine döner
   const c2=GFV.ch[2];K.forEach(k=>{if(window.VH>window.VW||GF.short||(c2&&k.t>c2.T+0.01)){k.pan=0;return;}
-    if(k.dist>=12){k.pan=GF_PAN;k.dist*=1.14;}else{k.pan=GF_PAN*0.42;k.dist*=1.08;}});
+    if(k.dist>=12){k.pan=GF_PAN;k.dist*=1.14;}else{k.pan=GF_PAN*((GFM&&GFM.clock&&k.t<GFV.T1)?0.8:0.42);k.dist*=(GFM&&GFM.clock&&k.t<GFV.T1)?1.12:1.08;}});
   // dikey (Shorts): yatay görüş dar olduğu için geniş açı ve biraz daha uzak; tahta ekranın ortasında
   if(window.VH>window.VW)K.forEach(k=>{k.fov=GF_V.fov;k.dist*=GF_V.dist;k.tgt=[k.tgt[0]*0.8,k.tgt[1]+GF_V.dy,k.tgt[2]];});
   return K;}
@@ -149,7 +156,7 @@ function gfRender(t,R,ctx,W,H){gfInit();const V=H>W;const ci=gfChapterAt(t);cons
   ctx.drawImage(R.gl.canvas,0,0);vignette(ctx,W,H,.6);
   {const g=ctx.createLinearGradient(0,0,0,V?330:300);g.addColorStop(0,'rgba(6,10,22,0.62)');g.addColorStop(1,'rgba(6,10,22,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,V?330:300);
    const gx=ctx.createLinearGradient(W-560,0,W,0);gx.addColorStop(0,'rgba(6,10,22,0)');gx.addColorStop(1,'rgba(6,10,22,0.45)');ctx.fillStyle=gx;ctx.fillRect(W-560,0,560,V?700:620);}
-  brand(ctx,ci===0?'GPT-6.3 ASTRA  ·  CLAUDE FABLE 5.2':`${String(C.no).padStart(2,'0')} / ${String(GF_TOTAL_CH).padStart(2,'0')}  ·  ${C.title}`);
+  brand(ctx,ci===0?(GFM?GFM.brand:'GPT-6.3 ASTRA  ·  CLAUDE FABLE 5.2'):`${String(C.no).padStart(2,'0')} / ${String(GF_TOTAL_CH).padStart(2,'0')}  ·  ${C.title}`);
   // değer çubuğu
   const keys=[];if(t<GFV.T1){keys.push(GF.hookEval?{t:0,v:GF.hookEval[0],l:GF.hookEval[1]}:{t:0,v:-10,l:'-M2'});for(const p of GFV.plies){const m=GFV.hookT[p.ply];if(m)keys.push({t:m.t+m.d,v:p.v,l:p.l});}}
   else{keys.push({t:0,v:0.35,l:'+0.4'});for(const p of GFV.plies){const m=GFV.gameT[p.ply];if(m)keys.push({t:m.t+m.d,v:p.v,l:p.l});}}
@@ -164,7 +171,9 @@ function gfRender(t,R,ctx,W,H){gfInit();const V=H>W;const ci=gfChapterAt(t);cons
   narrate(ctx,W,t,GFV.lines.map(L=>({t0:L.t0,t1:L.t1,s:L.s,hi:L.hi,mood:L.mood,sp:L.sp})));
   if(ci>0)gfChapterCard(ctx,W,H,t,C);
   if(V){ctx.save();ctx.translate(W/2,GF_V.banner);ctx.scale(0.84,0.84);ctx.translate(-(W/2-70),-H*0.19);}
-  matBanner(ctx,W,H,t,GFV.mateT+1.15,GFV.mateT+4.85,'ŞAH MAT','61... Vg4#  ·  FABLE 5.2 KAZANDI');if(V)ctx.restore();
+  {const bL=GFV.lines.find(L=>L.banner);const b0=bL?bL.t0+0.4:GFV.mateT+1.15;const bn=GFM?GFM.banner:{title:'ŞAH MAT',sub:'61... Vg4#  ·  FABLE 5.2 KAZANDI'};
+   matBanner(ctx,W,H,t,b0,b0+3.7,bn.title,bn.sub);}if(V)ctx.restore();
+  if(C.clocks)gfClockStrip(ctx,W,H,t,C);
   if(GF.short)gfEndCard(ctx,W,H,t);
   if(!GF.short){ctx.fillStyle='rgba(0,0,0,'+(1-clamp(t/0.4,0,1))+')';ctx.fillRect(0,0,W,H);}ctx.fillStyle='rgba(0,0,0,'+clamp((t-(GF.total-0.5))/0.5,0,1)+')';ctx.fillRect(0,0,W,H);}
 
@@ -173,7 +182,7 @@ function gfSfx(){gfInit();const ev=[];
     // rok: kale için ayrı ses yok (tek iniş = tek tok ses)
     if(S.moves.some(o=>o!==m&&Math.abs(o.t-(m.t-0.12))<1e-6&&o.d===m.d))continue;
     const [x]=SQ(m.to);ev.push({t:land,v:1.0,heavy:(mate&&Math.abs(land-mate)<0.01)?0.8:(m.cap!==undefined?0.6:0),pan:+(x/5).toFixed(2)});}};
-  add(GFV.SH,0,GFV.T1,GFV.hookMateT);add(GFV.SG,GFV.T1,1e9,GFV.mateT);
+  add(GFV.SH,0,GFV.T1,GFV.hookMateT);add(GFV.SG,GFV.T1,1e9,GFV.endMate?GFV.mateT:null);
   GFV.drops.forEach(t=>ev.push({t:+t.toFixed(3),v:1.0,heavy:0,pan:0}));
   const promo=GFV.SG.pieces.filter(p=>p.promo&&p.dropT>GFV.T1).concat(GFV.SH.pieces.filter(p=>p.promo&&p.dropT<GFV.T1));
   promo.forEach(p=>ev.push({t:+(p.dropT+0.55).toFixed(3),v:0.9,heavy:0,pan:+(p.x0/5).toFixed(2)}));
@@ -201,7 +210,8 @@ function gfVsCol(ctx,t,a,b,al){ctx.save();ctx.globalAlpha=al;const x=GF_COLX,w=5
   const q1=eout(clamp((t-a)/0.6,0,1)),q2=eout(clamp((t-a-0.25)/0.6,0,1)),qv=eback(clamp((t-a-0.5)/0.45,0,1));
   const plate=(y,q,white,top,name)=>{ctx.save();ctx.translate(-(1-q)*200,0);gfPanel(ctx,x,y,w,h);gfPieceIcon(ctx,x+72,y+h/2,40,white);ctx.textBaseline='middle';
     ctx.font=`800 22px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText(top,x+132,y+42);ctx.font=`900 44px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText(name,x+132,y+88);ctx.restore();};
-  plate(y1,q1,true,'BEYAZ · OpenAI','GPT-6.3 Astra');plate(y2,q2,false,'SİYAH · Anthropic','Claude Fable 5.2');
+  const w_=GFM?GFM.white:{top:'BEYAZ · OpenAI',name:'GPT-6.3 Astra'},b_=GFM?GFM.black:{top:'SİYAH · Anthropic',name:'Claude Fable 5.2'};
+  plate(y1,q1,true,w_.top,w_.name+(w_.elo?'  '+w_.elo:''));plate(y2,q2,false,b_.top,b_.name+(b_.elo?'  '+b_.elo:''));
   ctx.save();ctx.translate(x+w/2,y1+h+35);ctx.scale(Math.max(0.01,qv),Math.max(0.01,qv));ctx.beginPath();ctx.arc(0,0,40,0,7);ctx.fillStyle='#f2b63c';ctx.fill();
   ctx.fillStyle='#0d1428';ctx.font=`900 32px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('VS',0,2);ctx.restore();ctx.restore();}
 function gfCounter(ctx,x,y,t,t0,val,unit,prefix='',suffix=''){const q=clamp((t-t0)/1.1,0,1);const v=Math.round(val*eout(q));const a=clamp((t-t0)/0.3,0,1);ctx.save();ctx.globalAlpha*=a;
@@ -211,8 +221,8 @@ function gfSayac(ctx,W,H,t,L){const [a,b]=gfLineWin(L,0.9);const al=win(t,a,b,.3
   if(H>W){const cx=W/2;gfCounter(ctx,cx-230,GF_V.card,t,a,3,'SAAT SÜRDÜ','','+');gfCounter(ctx,cx+230,GF_V.card,t,a+0.45,61,'HAMLEDE BİTTİ');}
   else{const cx=GF_COLX+210;gfCounter(ctx,cx,320,t,a,3,'SAAT SÜRDÜ','','+');gfCounter(ctx,cx,520,t,a+0.45,61,'HAMLEDE BİTTİ');}ctx.restore();}
 function gfKazanan(ctx,W,H,t,L){const [a,b]=gfLineWin(L,0.6);const al=win(t,a,b,.3,.4);if(al<=0)return;ctx.save();ctx.globalAlpha=al;const q=eout(clamp((t-a)/0.55,0,1));
-  const V=H>W;const w=V?860:600,h=150,x=V?W/2-w/2:GF_COLX,y=(V?GF_V.card:380)+(1-q)*40;gfPanel(ctx,x,y,w,h);gfPieceIcon(ctx,x+80,y+h/2,42,false);ctx.textBaseline='middle';
-  ctx.font=`800 24px ${FONT}`;ctx.fillStyle='#f2b63c';ctx.fillText('KAZANAN · SİYAH · 0-1',x+150,y+50);ctx.font=`900 50px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText('Claude Fable 5.2',x+150,y+102);ctx.restore();}
+  const V=H>W;const w=V?860:600,h=150,x=V?W/2-w/2:GF_COLX,y=(V?GF_V.card:380)+(1-q)*40;gfPanel(ctx,x,y,w,h);gfPieceIcon(ctx,x+80,y+h/2,42,!!(GFM&&GFM.winner.white));ctx.textBaseline='middle';
+  ctx.font=`800 24px ${FONT}`;ctx.fillStyle='#f2b63c';ctx.fillText(GFM?GFM.winner.top:'KAZANAN · SİYAH · 0-1',x+150,y+50);ctx.font=`900 50px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText(GFM?GFM.winner.name:'Claude Fable 5.2',x+150,y+102);ctx.restore();}
 function gfChips(ctx,W,H,t,L){if(!L.chips)return;const [a,b]=gfLineWin(L,1.2);if(t<a||t>b)return;const V=H>W;const cx=W/2,w=400,gap=36,tot=L.chips.length*w+(L.chips.length-1)*gap;
   L.chips.forEach((c,i)=>{const q=clamp((t-c.t)/0.4,0,1);if(q<=0)return;const out=clamp((b-t)/0.35,0,1);ctx.save();ctx.globalAlpha=out*Math.min(1,q*2);
     const x=V?cx-tot/2+i*(w+gap):GF_COLX+(1-eback(q))*-50,y=V?GF_V.card+(1-eback(q))*50:300+i*182;gfPanel(ctx,x,y,w,160);drawBadge(ctx,x+62,y+80,34,c.b);ctx.textBaseline='middle';
@@ -221,7 +231,7 @@ function gfKurali(ctx,W,H,t,L){const [a,b]=gfLineWin(L,0.9);const al=win(t,a,b,.
   const q=clamp((t-a-0.2)/1.4,0,1);const v=Math.round(122*eio(q));const w=620,h=170,x=H>W?W/2-w/2:GF_COLX,y=H>W?GF_V.card:380;gfPanel(ctx,x,y,w,h);ctx.textBaseline='middle';
   ctx.font=`900 80px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText(`${v} / 122`,x+50,y+75);ctx.font=`800 24px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.7)';ctx.fillText('YARIM HAMLE · STOCKFISH İLE KONTROL',x+52,y+138);
   if(q>=1){const s=eback(clamp((t-a-1.6)/0.4,0,1));ctx.save();ctx.translate(x+w-90,y+h/2);ctx.scale(Math.max(0.01,s),Math.max(0.01,s));drawBadge(ctx,0,0,46,'ok');ctx.restore();}ctx.restore();}
-function gfIntroFx(ctx,W,H,t){for(const L of GFV.ch[0].lines){if(L.fx==='vs')gfVs(ctx,W,H,t,L);else if(L.fx==='sayac')gfSayac(ctx,W,H,t,L);else if(L.fx==='kazanan')gfKazanan(ctx,W,H,t,L);else if(L.fx==='kurali')gfKurali(ctx,W,H,t,L);if(L.chips)gfChips(ctx,W,H,t,L);}}
+function gfIntroFx(ctx,W,H,t){if(GFM&&GFM.clock)gfSaat(ctx,W,H,t);for(const L of GFV.ch[0].lines){if(L.fx==='vs')gfVs(ctx,W,H,t,L);else if(L.fx==='sayac')gfSayac(ctx,W,H,t,L);else if(L.fx==='kazanan')gfKazanan(ctx,W,H,t,L);else if(L.fx==='kurali')gfKurali(ctx,W,H,t,L);if(L.chips)gfChips(ctx,W,H,t,L);}}
 
 // Shorts kapanışı: sessiz 1,5 sn "CHESSLAB · ABONE OL" yazısı (mat panel, parlama yok)
 function gfEndCard(ctx,W,H,t){const t0=GF.total-1.5;if(t<t0-0.3)return;const a=clamp((t-t0+0.3)/0.3,0,1);ctx.save();
@@ -231,3 +241,30 @@ function gfEndCard(ctx,W,H,t){const t0=GF.total-1.5;if(t<t0-0.3)return;const a=c
   ctx.fillStyle='#f2b63c';ctx.fillRect(W/2-lerp(0,180,q),H*0.5+62,lerp(0,360,q),5);
   ctx.font=`800 44px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.85)';ctx.fillText('ABONE OL',W/2,H*0.5+130);ctx.restore();}
 CLIPS.gfs=CLIPS.gf;
+
+// ---------------- saat grafikleri (GF.meta.clock varsa) ----------------
+function gfFmt(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return h?`${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${m}:${String(s).padStart(2,'0')}`;}
+function gfClockPlate(ctx,x,y,w,h,label,txt,white,hot,a){ctx.save();ctx.globalAlpha*=a;gfPanel(ctx,x,y,w,h,hot?'rgba(220,70,60,0.85)':'rgba(246,196,69,0.55)');
+  gfPieceIcon(ctx,x+46,y+h/2,24,white);ctx.textBaseline='middle';ctx.font=`800 ${Math.round(h*0.17)}px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.65)';ctx.fillText(label,x+84,y+h*0.3);
+  ctx.font=`900 ${Math.round(h*0.4)}px ${FONT}`;ctx.fillStyle=hot?'#ff6a5c':'#fff';ctx.fillText(txt,x+84,y+h*0.67);ctx.restore();}
+// Giriş: iki büyük satranç saati. Gukesh'in saati kayıttaki değerden (b_from) hamlenin yapıldığı andaki kayıt
+// değerine (b_to) iner, hamle inince durur; ardından 40. hamle tamamlandığı için "+50:00" eklenir.
+// İlk satırda tek başına sütunun üstünde, VS levhaları ekrandayken aşağı kayar, sonra geri çıkar; hamleden sonra kaybolur.
+function gfSaat(ctx,W,H,t){const K=GFM.clock,L0=GFV.ch[0].lines[0];const mv=GFV.hookT[K.move];if(!mv)return;const land=mv.t+mv.d;
+  const vsL=GFV.ch[0].lines.find(L=>L.fx==='vs');const t1=land+3.6;const a=win(t,L0.t0-0.2,t1,.3,.45);if(a<=0)return;
+  const vsE=vsL?vsL.t1+vsL.hold+0.9:0;const dn=vsL?eio(clamp((t-vsL.t0)/0.6,0,1))*(1-eio(clamp((t-vsE)/0.6,0,1))):0;const x=GF_COLX,w=560,h=lerp(150,118,dn),y=lerp(320,700,dn),gap=lerp(28,22,dn);
+  const q=clamp((t-L0.t0)/Math.max(0.1,land-L0.t0),0,1);let bs=lerp(K.b_from,K.b_to,q);
+  const bon=clamp((t-land-0.9)/0.9,0,1);if(bon>0)bs=K.b_to+K.bonus*eout(bon);
+  const W_=GFM.white,B_=GFM.black;const qi=eout(clamp((t-L0.t0+0.1)/0.5,0,1));
+  ctx.save();ctx.translate(-(1-qi)*60,0);
+  gfClockPlate(ctx,x,y,w,h,B_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(bs),false,q<1&&bon<=0,1);
+  gfClockPlate(ctx,x,y+h+gap,w,h,W_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(K.w),true,false,1);
+  if(bon>0){const s=eback(clamp((t-land-0.9)/0.45,0,1));ctx.save();ctx.translate(x+w-96,y+h/2);ctx.scale(Math.max(0.01,s),Math.max(0.01,s));
+    ctx.fillStyle='#f2b63c';rr(ctx,-74,-30,148,60,30);ctx.fill();ctx.fillStyle='#0d1428';ctx.font=`900 32px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+50:00',0,2);ctx.restore();}
+  ctx.restore();}
+// Saatli bölüm: sol altta iki küçük saat; değerler kayıttaki [%clk], her hamlenin inişinde güncellenir.
+function gfClockStrip(ctx,W,H,t,C){const a=win(t,C.T+GF_CARD_END+0.2,C.end+0.3,.4,.4);if(a<=0)return;const W_=GFM.white,B_=GFM.black;
+  let cw=null,cb=null;for(const p of GFV.plies){const m=GFV.gameT[p.ply];if(!m||p.clk===undefined||t<m.t+m.d)continue;if(p.c==='w')cw=p.clk;else cb=p.clk;}
+  if(cw===null||cb===null)return;const x=GF_COLX,y=H-150,w=330,h=96;
+  gfClockPlate(ctx,x,y,w,h,W_.name.toLocaleUpperCase('tr-TR'),gfFmt(cw),true,false,a);gfClockPlate(ctx,x+w+18,y,w,h,B_.name.toLocaleUpperCase('tr-TR'),gfFmt(cb),false,cb<300,a);}

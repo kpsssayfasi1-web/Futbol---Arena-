@@ -3,6 +3,7 @@
 
 Kullanım (Whisper ortamıyla):
   ../chess-shorts/.venv/bin/python tools/align_gf.py [ses_klasörü] [timing.json]
+  GF_SENARYO=gurel_gukesh ... tools/align_gf.py      # başka uzun video: senaryo/ses_<ID> -> senaryo/timing_<ID>.json
 Klasörde ya bölüm başına dosya (00-giris.mp3 ...) ya da bütün metni içeren tek dosya olur.
 Her cümlenin sesteki yeri, senaryo metni ile Whisper metninin harf harf hizalanmasıyla bulunur
 (sayılar ve adlar farklı yazılsa da çevresindeki kelimeler yeri sabitler).
@@ -15,15 +16,16 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "senaryo"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import gpt63_fable52 as SC  # noqa: E402
+import senaryo as P  # noqa: E402
 from build_gf import tts_text  # noqa: E402
+SC = P.SC
 
-SES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "senaryo", "ses")
-TIMING_OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "senaryo", "timing.json")
+SES = sys.argv[1] if len(sys.argv) > 1 else P.SES
+TIMING_OUT = sys.argv[2] if len(sys.argv) > 2 else P.TIMING
 LEAD, TAIL = 0.10, 0.22      # cümlenin önünde/arkasında bırakılan en fazla sessizlik (sn)
 SR = 16000
 # Kanal sahibinin istediği düzeltmeler: (bölüm, cümle no (1'den), kelime) -> o kelimenin içindeki duraksama kesilir
-CUT_RULES = [("mac", 1, "Aralık'ta")]
+CUT_RULES = getattr(SC, "CUT_RULES", [("mac", 1, "Aralık'ta")] if P.OLD else [])
 
 
 def norm(s):

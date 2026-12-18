@@ -4,7 +4,8 @@
 Kullanım:
   python3 tools/build_gf.py              # zamanlama tahmini (ses yokken taslak)
   python3 tools/build_gf.py --audio      # zamanlama senaryo/timing.json'dan (Whisper ile hizalanmış ses)
-Ayrıca senaryo/seslendirme.md (ElevenLabs metni) ve senaryo/kontrol.txt yazılır.
+  GF_SENARYO=gurel_gukesh python3 tools/build_gf.py   # başka bir uzun video (tools/senaryo.py)
+Ayrıca senaryo/seslendirme.md (ElevenLabs metni) ve senaryo/kontrol.txt yazılır (başka senaryoda _<ID> ekiyle).
 Hata varsa (14 kelimeyi aşan cümle, eksik/ fazla hamle, yanlış vurgu) çıkış kodu 1.
 """
 import sys, os, json, re
@@ -13,21 +14,26 @@ import chess, chess.pgn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "senaryo"))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 SHORT = "--short" in sys.argv
+import senaryo as P  # noqa: E402
 if SHORT:
     import gf_short as SC  # noqa: E402
 else:
-    import gpt63_fable52 as SC  # noqa: E402
+    SC = P.SC
 
-PGN = os.path.join(REPO, "chess-shorts", "pgn", "gpt63-fable52-2026.pgn")
-EVAL = os.path.join(REPO, "chess-shorts", "arastirma", "gpt63-fable52-analiz.json")
-TIMING = os.path.join(ROOT, "senaryo", "timing.json")
-DATA_OUT = os.path.join(ROOT, "src", "gfs_data.js" if SHORT else "gf_data.js")
+PGN = P.PGN
+EVAL = P.EVAL
+TIMING = P.TIMING
+DATA_OUT = os.path.join(ROOT, "src", "gfs_data.js") if SHORT else P.DATA
 HOOK_PLY = getattr(SC, "HOOK_PLY", 120)
 MAX_WORDS = 14
-BOOK_PLIES = 16          # 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
-OVERRIDE = {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
-            64: "ok", 101: "blunder", 102: "great", 120: "best", 122: "best"}
+LONG_MIN = 8 * 60        # uzun video en az 8 dakika (kanal sahibinin kararı, 18 Aralık 2026)
+VOICE_RATIO = 0.81       # gerçek ses / tahmini süre (GPT – Fable videosu: 444 / 547 sn)
+BOOK_PLIES = getattr(SC, "BOOK_PLIES", 16)   # GPT videosu: 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
+OVERRIDE = getattr(SC, "OVERRIDE", {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
+                                    64: "ok", 101: "blunder", 102: "great", 120: "best", 122: "best"})
+N_PLIES = 0              # oyun kaydındaki yarım hamle sayısı (build_plies doldurur)
 TR = str.maketrans({"K": "Ş", "Q": "V", "R": "K", "B": "F", "N": "A"})
 
 errors = []
@@ -66,10 +72,10 @@ def classify(ply, r):
     return "blunder"
 
 
-def eval_label(r, ply):
+def eval_label(r, ply, mate_end=None):
     a = r["after"]
-    if ply == 122:
-        return -100, "0-1"
+    if mate_end and ply == N_PLIES:
+        return (100 if mate_end == "1-0" else -100), mate_end
     if a.startswith("#"):
         n = int(a[1:])
         return (10 if n > 0 else -10), ("M%d" % n if n > 0 else "-M%d" % -n)
@@ -79,11 +85,17 @@ def eval_label(r, ply):
 
 
 def build_plies():
+    global N_PLIES
     game = chess.pgn.read_game(open(PGN, encoding="utf-8"))
     ev = json.load(open(EVAL, encoding="utf-8"))
+    nodes = list(game.mainline())
+    N_PLIES = len(nodes)
+    end = game.end().board()
+    mate_end = game.headers.get("Result") if end.is_checkmate() else None
     b = game.board()
     out = []
-    for i, mv in enumerate(game.mainline_moves()):
+    for i, node in enumerate(nodes):
+        mv = node.move
         ply = i + 1
         r = ev[i]
         san = b.san(mv)
@@ -104,10 +116,14 @@ def build_plies():
             d["esc"] = [chess.square_name(s) for s in chess.SquareSet(chess.BB_KING_ATTACKS[ks])
                         if not b.piece_at(s) or b.piece_at(s).color == b.turn]
         d["badge"] = classify(ply, r)
-        d["v"], d["l"] = eval_label(r, ply)
+        d["v"], d["l"] = eval_label(r, ply, mate_end)
+        if node.clock() is not None:
+            d["clk"] = int(round(node.clock()))
         out.append(d)
-    if len(out) != 122 or not b.is_checkmate():
-        errors.append("Oyun kaydı 122 yarım hamle ve matla bitmiyor")
+    if len(ev) != N_PLIES:
+        errors.append(f"Değer dosyası {len(ev)} yarım hamle, oyun kaydı {N_PLIES}")
+    if not b.is_checkmate() and game.headers.get("Result") not in ("1-0", "0-1", "1/2-1/2"):
+        errors.append("Oyun kaydı ne matla ne de sonuçla bitiyor")
     return out
 
 
@@ -119,7 +135,8 @@ def position_list(board):
 
 
 def check_lines():
-    expect = list(range(HOOK_PLY + 1, 123)) + ([] if SHORT else list(range(1, 123)))
+    hp = getattr(SC, "HOOK_PLIES", [HOOK_PLY + 1, N_PLIES])
+    expect = list(range(HOOK_PLY + 1, N_PLIES + 1)) if SHORT else list(range(hp[0], hp[1] + 1)) + list(range(1, N_PLIES + 1))
     got = []
     for ch in SC.CHAPTERS:
         for k, L in enumerate(ch["lines"]):
@@ -135,7 +152,7 @@ def check_lines():
             if "p" in L:
                 got += list(range(L["p"][0], L["p"][1] + 1))
     if got != expect:
-        errors.append("Hamle sırası eksik ya da bozuk (giriş 121–122, sonra 1–122 sırayla olmalı)")
+        errors.append(f"Hamle sırası eksik ya da bozuk (giriş {hp[0]}–{hp[1]}, sonra 1–{N_PLIES} sırayla olmalı)")
 
 
 # ---------------- zamanlama ----------------
@@ -180,6 +197,8 @@ def timeline(durs):
     for ci, ch in enumerate(SC.CHAPTERS):
         C = dict(id=ch["id"], no=ch["no"], title=ch.get("title", ""), sub=ch.get("sub", ""), theme=ch["theme"],
                  start=ch.get("start", ""), lines=[])
+        if ch.get("clocks"):
+            C["clocks"] = True
         if ci > 0:
             t += 0.3
         C["T"] = round(t, 3)
@@ -196,7 +215,7 @@ def timeline(durs):
             sp = speech_of(ch["id"], k)
             if sp:
                 M["sp"] = sp
-            for key in ("ar", "hl", "card", "cam", "fx", "drop"):
+            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner"):
                 if key in L:
                     M[key] = L[key]
             if "chips" in L:
@@ -263,6 +282,10 @@ def main():
     if SHORT:
         pr = plies[HOOK_PLY - 1]
         data.update(short=True, startCam=SC.START_CAM, hookEval=[pr["v"], pr["l"]])
+    elif hasattr(SC, "META"):   # GPT videosundan sonraki uzun videolar: adlar, giriş kamerası, bölüm sayısı
+        pr = plies[HOOK_PLY - 1]
+        data.update(meta=SC.META, hookCam=getattr(SC, "START_CAM", None), hookEval=[pr["v"], pr["l"]],
+                    totalCh=max(ch["no"] for ch in SC.CHAPTERS))
     with open(DATA_OUT, "w", encoding="utf-8") as f:
         f.write("// OTOMATİK ÜRETİLDİ: tools/build_gf.py (elle düzenleme)\nconst GF=" + json.dumps(data, ensure_ascii=False) + ";\n")
     # seslendirme metni
@@ -278,13 +301,21 @@ def main():
         md.append("```")
         md.append("")
     if not SHORT:
-        open(os.path.join(ROOT, "senaryo", "seslendirme.md"), "w", encoding="utf-8").write("\n".join(md))
+        open(P.SESLENDIRME, "w", encoding="utf-8").write("\n".join(md))
     words = sum(len(tts_text(L).split()) for ch in SC.CHAPTERS for L in ch["lines"])
     rep = [f"Toplam süre: {total/60:.1f} dk ({total:.0f} sn), kelime: {words}, zamanlama: {'ses' if data['audio'] else 'tahmin'}"]
+    if not SHORT:
+        if data["audio"]:
+            if total < LONG_MIN and not P.OLD:   # 17 Aralık GPT – Fable videosu (7:24) kuraldan önce
+                errors.append(f"Uzun video {total/60:.1f} dk; en az 8 dakika olmalı (FORMATLAR.md, Uzun videolar kural 1)")
+        else:
+            est = total * VOICE_RATIO
+            rep.append(f"Sesle tahmini süre: {est/60:.1f} dk ({int(est)//60}:{int(est)%60:02d})"
+                       + ("" if est >= LONG_MIN else "  ← 8 dakikanın altında: seslendirmeye geçmeden içerik ekle"))
     for C in chapters:
         rep.append(f"  {C['no']:02d} {C['id']:8s} {C['T']:7.1f} → {C['end']:7.1f} sn  ({C['end']-C['T']:.0f} sn)")
     rep += ["HATA: " + e for e in errors] or ["Hata yok"]
-    open(os.path.join(ROOT, "senaryo", "kontrol_short.txt" if SHORT else "kontrol.txt"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
+    open(os.path.join(ROOT, "senaryo", "kontrol_short.txt") if SHORT else P.KONTROL, "w", encoding="utf-8").write("\n".join(rep) + "\n")
     print("\n".join(rep))
     sys.exit(1 if errors else 0)
 
