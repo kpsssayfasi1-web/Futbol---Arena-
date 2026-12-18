@@ -1,0 +1,355 @@
+{
+  "id": "gecerken-mat",
+  "title": "GEÇERKEN ALARAK MAT",
+  "subtitle": "Nadir Matlar",
+  "fen": "4nrn1/pp1p1kbp/2p3p1/4P3/7Q/2P5/PP3PPP/3B2K1 w - - 0 1",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "geçerken"
+  ],
+  "verify": {
+    "unique": true
+  },
+  "source": "Özgün pozisyon, bu video için kurgulandı. Stockfish derinlik 26: 1.Fb3+! tek 2 hamlede mat (sonraki en iyi hamle +4,96). 1.Fb3+ sonrası siyahın tek yasal hamlesi 1...d5; 2.exd6 (geçerken alma) tek mat. Yan yol: 2.Fxd5+? cxd5 mat değil. Çapraz açılınca fil f7'deki şaha yeniden şah çekiyor, d6'ya gelen piyon e7'yi, vezir f6'yı tutuyor; e6'yı fil tutuyor, diğer kareleri siyahın kendi taşları kapatıyor.",
+  "scenes": [
+    {
+      "say": "Rakip mecbur olduğu hamleyi oynuyor ve bu hamle onu mat ettiriyor. Sebebi az bilinen bir kural.",
+      "tag": "Geçerken alma",
+      "rings": [
+        [
+          "f7",
+          "red"
+        ],
+        [
+          "e5",
+          "green"
+        ],
+        [
+          "d7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.0,
+        3.2,
+        4.2
+      ],
+      "focus": {
+        "squares": [
+          "d7",
+          "e5",
+          "f7"
+        ],
+        "at": 1.6,
+        "hold": 2.4,
+        "zoom": 1.3
+      }
+    },
+    {
+      "say": "Piyon iki kare ilerleyip senin piyonunun yanına gelirse, piyonun onu çapraz alabilir.",
+      "arrows": [
+        [
+          "d7",
+          "d5",
+          "blue"
+        ],
+        [
+          "e5",
+          "d6",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        0.8,
+        3.0
+      ]
+    },
+    {
+      "say": "Buna geçerken alma deniyor. Bu hak yalnızca o hamleden hemen sonra geçerli.",
+      "rings": [
+        [
+          "d6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.6
+      ],
+      "lanes": [
+        [
+          "d7",
+          "d5",
+          "yellow"
+        ]
+      ],
+      "lanesAt": [
+        3.0
+      ]
+    },
+    {
+      "say": "Şimdi rakibin şahına bak. Etrafındaki kareleri kendi taşları kapatıyor.",
+      "tag": "Kapalı şah",
+      "rings": [
+        [
+          "e8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ],
+        [
+          "g8",
+          "yellow"
+        ],
+        [
+          "g7",
+          "yellow"
+        ],
+        [
+          "g6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.0,
+        2.3,
+        2.6,
+        2.9,
+        3.2
+      ],
+      "focus": {
+        "squares": [
+          "e8",
+          "g8",
+          "f7",
+          "g6"
+        ],
+        "at": 0.4,
+        "hold": 3.0,
+        "zoom": 1.4
+      }
+    },
+    {
+      "say": "Vezirin de çapraz boyunca iki kaçış karesini tutuyor.",
+      "lanes": [
+        [
+          "h4",
+          "e7",
+          "green"
+        ]
+      ],
+      "lanesAt": [
+        0.8
+      ],
+      "rings": [
+        [
+          "f6",
+          "green"
+        ],
+        [
+          "e7",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.8,
+        2.4
+      ],
+      "pause": 0.5
+    },
+    {
+      "say": "Filin b3'e çıkıp şah çekiyor.",
+      "move": "Bb3+",
+      "glyph": "!",
+      "only": true,
+      "movesAt": [
+        0.4
+      ],
+      "tag": "Fil şahı",
+      "beams": [
+        [
+          "b3",
+          "f7",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        1.6
+      ]
+    },
+    {
+      "say": "Rakibin tek yasal hamlesi var: piyonunu iki kare sürüp kapıyı kapatmak.",
+      "move": "d5",
+      "movesAt": [
+        3.0
+      ],
+      "rings": [
+        [
+          "d5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.6
+      ]
+    },
+    {
+      "say": "Peki filin o piyonu alsa? Kapı açılmıyor, c6'daki piyon filini geri alıyor.",
+      "arrows": [
+        [
+          "b3",
+          "d5",
+          "blue"
+        ],
+        [
+          "c6",
+          "d5",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.6,
+        3.2
+      ],
+      "rings": [
+        [
+          "c6",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.0
+      ]
+    },
+    {
+      "say": "Ama rakibin piyonu tam senin piyonunun yanına geliyor.",
+      "tag": "Kapı açılıyor",
+      "rings": [
+        [
+          "d5",
+          "yellow"
+        ],
+        [
+          "e5",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.4,
+        2.4
+      ],
+      "focus": {
+        "squares": [
+          "d5",
+          "e5",
+          "d6"
+        ],
+        "at": 0.4,
+        "hold": 2.6,
+        "zoom": 1.5
+      },
+      "pause": 0.5
+    },
+    {
+      "say": "Piyonun onu geçerken alıyor. Kapı açılıyor, filin yeniden şah çekiyor. Yeni piyonun son kaçış karesini de tutuyor. Şah mat.",
+      "move": "exd6#",
+      "movesAt": [
+        0.6
+      ],
+      "beams": [
+        [
+          "b3",
+          "f7",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        2.4
+      ],
+      "rings": [
+        [
+          "e7",
+          "green"
+        ],
+        [
+          "f7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        5.2,
+        6.4
+      ],
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "spotlight": [
+        "e6",
+        "e7",
+        "e8",
+        "f6",
+        "f7",
+        "f8",
+        "g6",
+        "g7",
+        "g8"
+      ],
+      "pause": 1.0
+    }
+  ],
+  "cover": {
+    "scene": 9,
+    "lines": [
+      "GEÇERKEN",
+      "*ALARAK MAT*"
+    ],
+    "chip": "Nadir Matlar",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Geçerken alarak mat: satrancın en nadir matı ♟️",
+      "Rakibin tek yasal hamlesi onu mat ettirdi | ChessLab",
+      "Geçerken alma kuralı nedir? 2 hamlede mat | Satranç"
+    ],
+    "description": "Rakibin tek yasal hamlesi piyonu iki kare sürmek. O piyon senin piyonunun yanından geçiyor ve geçerken alma kuralı devreye giriyor: piyon alınınca fil çaprazı açılıyor ve şah mat oluyor.\n\nVideoda:\n• Geçerken alma kuralı: iki kare ilerleyen piyon, yanındaki piyonun önünden geçerse hemen sonraki hamlede alınabilir\n• 1.Fb3+! d5 (tek yasal hamle)\n• 2.Fxd5+? cxd5 mat değil\n• 2.exd6# geçerken alarak mat\n\nPozisyon özgün; Stockfish'e göre 1.Fb3+ tek iki hamlede mat.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#şahmat",
+      "#geçerkenalma",
+      "#enpassant",
+      "#2hamledemat",
+      "#nadirmat"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "geçerken alma",
+      "geçerken alarak mat",
+      "en passant",
+      "en passant mat",
+      "nadir mat",
+      "2 hamlede mat",
+      "satranç kuralları",
+      "şah mat",
+      "chess",
+      "chess shorts",
+      "en passant checkmate"
+    ],
+    "pinnedComment": "Geçerken alma hakkı yalnızca piyon iki kare ilerlediği anda var. Bir hamle bekleyen bu hakkı kaybediyor. ♟️",
+    "relatedVideo": "7 Temel Mat Deseni: Bunları Bilmeyen Kaybeder"
+  }
+}
