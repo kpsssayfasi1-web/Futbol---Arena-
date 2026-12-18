@@ -1,0 +1,10 @@
+Toplam süre: 10.3 dk (619 sn), kelime: 1113, zamanlama: tahmin
+Sesle tahmini süre: 8.4 dk (8:21)
+  00 giris        0.4 →    43.7 sn  (43 sn)
+  01 arka        44.0 →   146.4 sn  (102 sn)
+  02 piyon      146.7 →   258.4 sn  (112 sn)
+  03 ediz       258.7 →   334.0 sn  (75 sn)
+  04 hata       334.3 →   404.9 sn  (71 sn)
+  05 saat       405.2 →   493.7 sn  (89 sn)
+  06 final      494.0 →   614.2 sn  (120 sn)
+Hata yok
