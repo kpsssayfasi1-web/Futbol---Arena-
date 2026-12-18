@@ -16,7 +16,8 @@ REPO = os.path.dirname(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "senaryo"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 SHORT = "--short" in sys.argv
-import senaryo as P  # noqa: E402
+import senaryo as P
+from tts_tr import speak  # noqa: E402
 if SHORT:
     import gf_short as SC  # noqa: E402
 else:
@@ -45,11 +46,13 @@ def tr_san(s):
 
 def tts_text(line):
     if "tts" in line:
-        return line["tts"]
-    t = line["s"]
-    for a, b in SC.TTS_REPLACE:
-        t = t.replace(a, b)
-    return t
+        t = line["tts"]
+    else:
+        t = line["s"]
+        for a, b in SC.TTS_REPLACE:
+            t = t.replace(a, b)
+    # 18 Aralık 2026'dan sonraki videolar: kesme işaretsiz Türkçe okunuş (tools/tts_tr.py)
+    return t if P.OLD else speak(t)
 
 
 def classify(ply, r):
@@ -215,7 +218,7 @@ def timeline(durs):
             sp = speech_of(ch["id"], k)
             if sp:
                 M["sp"] = sp
-            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner"):
+            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner", "clock", "think", "bonus"):
                 if key in L:
                     M[key] = L[key]
             if "chips" in L:
@@ -290,16 +293,20 @@ def main():
         f.write("// OTOMATİK ÜRETİLDİ: tools/build_gf.py (elle düzenleme)\nconst GF=" + json.dumps(data, ensure_ascii=False) + ";\n")
     # seslendirme metni
     md = ["# Seslendirme metni: " + SC.TITLE, "",
-          "ElevenLabs: ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, minimal duygu.",
-          "Her bölümü **ayrı dosya** olarak üret ve adını başlıktaki gibi ver (ör. `00-giris.mp3`).",
-          "Cümleler arasında kısa nefes payı yeterli; ben sesi cümlelere Whisper ile bölüp zamanlıyorum.", ""]
-    for ch in SC.CHAPTERS:
-        md.append(f"## {ch['no']:02d}-{ch['id']}.mp3" + (f"  ({ch['title']})" if ch.get("title") else "  (Giriş)"))
-        md.append("")
-        md.append("```")
-        md.append(" ".join(tts_text(L) for L in ch["lines"]))
-        md.append("```")
-        md.append("")
+          "ElevenLabs: ses `vwmWyMlmlJtiiXeCVRKn`, model `eleven_v4`, minimal duygu."]
+    if P.OLD:
+        md += ["Her bölümü **ayrı dosya** olarak üret ve adını başlıktaki gibi ver (ör. `00-giris.mp3`).",
+               "Cümleler arasında kısa nefes payı yeterli; ben sesi cümlelere Whisper ile bölüp zamanlıyorum.", ""]
+        for ch in SC.CHAPTERS:
+            md.append(f"## {ch['no']:02d}-{ch['id']}.mp3" + (f"  ({ch['title']})" if ch.get("title") else "  (Giriş)"))
+            md += ["", "```", " ".join(tts_text(L) for L in ch["lines"]), "```", ""]
+    else:   # 18 Aralık 2026: tek parça metin, kesme işaretsiz Türkçe okunuş
+        body = "\n\n".join(" ".join(tts_text(L) for L in ch["lines"]) for ch in SC.CHAPTERS)
+        md += ["Metnin **tamamını tek seferde** üret ve tek dosya olarak gönder (ör. `tum.mp3`).",
+               "Kare adları okunuşuyla yazıldı (de üçe, fe beşteki) ve kesme işareti yok: ses ekte duraksamasın diye.",
+               "Paragraf araları bölüm geçişleridir. ElevenLabs uzunluk yüzünden kabul etmezse paragraf aralarından böl,",
+               "`parca1.mp3`, `parca2.mp3` ... diye sırayla gönder; ben uç uca eklerim.",
+               f"Uzunluk: {len(body)} karakter.", "", "```", body, "```", ""]
     if not SHORT:
         open(P.SESLENDIRME, "w", encoding="utf-8").write("\n".join(md))
     words = sum(len(tts_text(L).split()) for ch in SC.CHAPTERS for L in ch["lines"])

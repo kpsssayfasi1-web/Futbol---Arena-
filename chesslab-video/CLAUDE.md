@@ -7,7 +7,8 @@ değiştirilmeden uygulanmalı. Kullanıcı açıkça istemedikçe bu kuralları
 ## Kilitli kurallar (DEĞİŞTİRME)
 
 1. **Ses:** Her taş inişinde yalnızca **bir adet tok ses (Ses C)** çalar (`audio/sfx.py`).
-   Müzik, şah sesi, mat patlaması, tık, çıt, hışırtı gibi **başka hiçbir ses efekti yok**.
+   Şah sesi, mat patlaması, tık, çıt, hışırtı gibi **başka hiçbir ses efekti yok**. (Müzik için aşağıdaki
+   18 Aralık kararına bak: uzun videolarda alçak arka plan müziği var.)
    `render/run.js` sesi her klibin `sfx()` listesinden otomatik üretir.
 2. **Parlama yok:** Işıltı, ışık izi, parlayan halka, kıvılcım, flaş ve parlama geçişi kullanılmaz.
    Bütün işaretler mattır, yani tahtanın rengine karışır. Eski parlamalı fonksiyonlar `fx.js`
@@ -103,6 +104,11 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 - **18 Aralık 2026 – Süre:** her uzun video **en az 8 dakika** (kesin kural, `chess-shorts/UZUN-VIDEO-STANDARDI.md`).
   `tools/build_gf.py` taslakta sesle tahmini süreyi yazar (~8:30 hedeflenir); `--audio` ile 8:00'in altında hata verir.
   Süre dolguyla değil, gerçek içerikle uzatılır.
+- **18 Aralık 2026 – Müzik:** kanal sahibi arka plan müziği istedi. Uzun videolarda (GPT videosu hariç) özgün,
+  kodla bestelenmiş, telifsiz müzik çalar (`audio/music.py`): bölüm havası senaryodaki `MUSIC` sözlüğünden gelir,
+  konuşmanın ~21 dB altında durur ve konuşurken kısılır (`tools/finish_gf.py`, `--no-music` ile kapanır). Shorts müziksiz.
+- **18 Aralık 2026 – Seslendirme metni:** tek parça verilir, kesme işaretsiz Türkçe okunuşla (`tools/tts_tr.py`:
+  d3'e -> de üçe, Ediz'e -> Edize). Ses tek dosya (ya da sırayla `parca1.mp3`, `parca2.mp3` ...) gelir; `align_gf.py` böler.
 - **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),
   kanal sahibi kendi sesini klonlayana kadar kalıcı.
 - **Shorts (dikey 1080x1920):** uzun videonun kesiti aynı motorla dikey çizilir: maskot ve tek satır balon üstte,

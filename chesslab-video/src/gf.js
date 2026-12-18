@@ -111,9 +111,11 @@ function gfChapterCard(ctx,W,H,t,C){const t0=C.T+0.1,t1=C.T+GF_CARD_END;const ca
 
 // bilgi kartı: mat koyu panel, altın çizgi, satırlar sırayla girer. Soldaki sütunda durur (tahta sağa kaymıştır),
 // bölüm kartı çekilmeden girmez, genişliği yazıya göre ayarlanır.
-function gfInfoCard(ctx,W,H,t){const runs=[];let cur=null;GFV.lines.forEach(L=>{if(!L.card){cur=null;return;}if(cur&&cur.id===L.card){cur.t1=L.t1+L.hold;}else{cur={id:L.card,t0:L.t0,t1:L.t1+L.hold};runs.push(cur);}});
+function gfInfoCard(ctx,W,H,t){const runs=[];let cur=null;GFV.lines.forEach(L=>{if(!L.card){cur=null;return;}if(cur&&cur.id===L.card){cur.t1=L.t1+L.hold;cur.lines.push(L);}else{cur={id:L.card,t0:L.t0,t1:L.t1+L.hold,lines:[L]};runs.push(cur);}});
   for(const r of runs){const ci=gfChapterAt(r.t0);const s0=ci>0?Math.max(r.t0,GFV.ch[ci].T+GF_CARD_END+0.5):r.t0;
-    const a=win(t,s0-0.1,r.t1+0.25,.3,.35);if(a<=0)continue;const cd=GF.cards[r.id];ctx.save();
+    const a=win(t,s0-0.1,r.t1+0.25,.3,.35);if(a<=0)continue;const cd=GF.cards[r.id];
+    if(cd.items){r.s0=s0;gfCard2(ctx,W,H,t,cd,r,a);continue;}   // ikinci sürüm kartlar (src/gfcards.js)
+    ctx.save();
     ctx.font=`700 30px ${FONT}`;let tw=0;cd.rows.forEach(s=>{tw=Math.max(tw,ctx.measureText(s).width);});(cd.bars||[]).forEach(b=>{tw=Math.max(tw,ctx.measureText(b[0]).width+110);});
     ctx.font=`800 28px ${FONT}`;tw=Math.max(tw,ctx.measureText(cd.head).width);
     if(cd.big){ctx.font=`900 104px ${FONT}`;const bw=ctx.measureText(cd.big).width;ctx.font=`800 24px ${FONT}`;tw=Math.max(tw,bw+20+ctx.measureText(cd.unit||'').width);}
@@ -173,7 +175,7 @@ function gfRender(t,R,ctx,W,H){gfInit();const V=H>W;const ci=gfChapterAt(t);cons
   if(V){ctx.save();ctx.translate(W/2,GF_V.banner);ctx.scale(0.84,0.84);ctx.translate(-(W/2-70),-H*0.19);}
   {const bL=GFV.lines.find(L=>L.banner);const b0=bL?bL.t0+0.4:GFV.mateT+1.15;const bn=GFM?GFM.banner:{title:'ŞAH MAT',sub:'61... Vg4#  ·  FABLE 5.2 KAZANDI'};
    matBanner(ctx,W,H,t,b0,b0+3.7,bn.title,bn.sub);}if(V)ctx.restore();
-  if(C.clocks)gfClockStrip(ctx,W,H,t,C);
+  if(C.clocks)gfClockStrip(ctx,W,H,t,C);if(typeof gfLineClocks==='function')gfLineClocks(ctx,W,H,t);
   if(GF.short)gfEndCard(ctx,W,H,t);
   if(!GF.short){ctx.fillStyle='rgba(0,0,0,'+(1-clamp(t/0.4,0,1))+')';ctx.fillRect(0,0,W,H);}ctx.fillStyle='rgba(0,0,0,'+clamp((t-(GF.total-0.5))/0.5,0,1)+')';ctx.fillRect(0,0,W,H);}
 
@@ -264,7 +266,11 @@ function gfSaat(ctx,W,H,t){const K=GFM.clock,L0=GFV.ch[0].lines[0];const mv=GFV.
     ctx.fillStyle='#f2b63c';rr(ctx,-74,-30,148,60,30);ctx.fill();ctx.fillStyle='#0d1428';ctx.font=`900 32px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+50:00',0,2);ctx.restore();}
   ctx.restore();}
 // Saatli bölüm: sol altta iki küçük saat; değerler kayıttaki [%clk], her hamlenin inişinde güncellenir.
-function gfClockStrip(ctx,W,H,t,C){const a=win(t,C.T+GF_CARD_END+0.2,C.end+0.3,.4,.4);if(a<=0)return;const W_=GFM.white,B_=GFM.black;
+function gfClockStrip(ctx,W,H,t,C,al){const a=al!==undefined?al:win(t,C.T+GF_CARD_END+0.2,C.end+0.3,.4,.4);if(a<=0)return;const W_=GFM.white,B_=GFM.black;
   let cw=null,cb=null;for(const p of GFV.plies){const m=GFV.gameT[p.ply];if(!m||p.clk===undefined||t<m.t+m.d)continue;if(p.c==='w')cw=p.clk;else cb=p.clk;}
   if(cw===null||cb===null)return;const x=GF_COLX,y=H-150,w=330,h=96;
-  gfClockPlate(ctx,x,y,w,h,W_.name.toLocaleUpperCase('tr-TR'),gfFmt(cw),true,false,a);gfClockPlate(ctx,x+w+18,y,w,h,B_.name.toLocaleUpperCase('tr-TR'),gfFmt(cb),false,cb<300,a);}
+  // 40. hamle bonusu: kayıttaki değer bonustan önce; "elli dakika ekleniyor" cümlesinde (L.bonus) iki saate de eklenir
+  const bL=GFV.lines.find(L=>L.bonus),K=GFM.clock;let hotB=cb<300;
+  if(bL&&K&&t>bL.t0+0.3){const q=eout(clamp((t-bL.t0-0.3)/0.9,0,1));const lb=GFV.plies.filter(p=>p.c==='b'&&p.clk!==undefined&&GFV.gameT[p.ply]&&t>=GFV.gameT[p.ply].t+GFV.gameT[p.ply].d).pop();
+    if(lb&&lb.ply===K.move){cb+=K.bonus*q;hotB=false;}}
+  gfClockPlate(ctx,x,y,w,h,W_.name.toLocaleUpperCase('tr-TR'),gfFmt(cw),true,false,a);gfClockPlate(ctx,x+w+18,y,w,h,B_.name.toLocaleUpperCase('tr-TR'),gfFmt(cb),false,hotB,a);}

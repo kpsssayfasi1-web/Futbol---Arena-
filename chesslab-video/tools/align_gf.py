@@ -4,7 +4,8 @@
 Kullanım (Whisper ortamıyla):
   ../chess-shorts/.venv/bin/python tools/align_gf.py [ses_klasörü] [timing.json]
   GF_SENARYO=gurel_gukesh ... tools/align_gf.py      # başka uzun video: senaryo/ses_<ID> -> senaryo/timing_<ID>.json
-Klasörde ya bölüm başına dosya (00-giris.mp3 ...) ya da bütün metni içeren tek dosya olur.
+Klasörde ya bölüm başına dosya (00-giris.mp3 ...), ya bütün metni içeren tek dosya, ya da tek metnin sırayla
+üretilmiş parçaları (parca1.mp3, parca2.mp3 ...; uç uca eklenir) olur.
 Her cümlenin sesteki yeri, senaryo metni ile Whisper metninin harf harf hizalanmasıyla bulunur
 (sayılar ve adlar farklı yazılsa da çevresindeki kelimeler yeri sabitler).
 Cümle içindeki takılmalar (CUT_RULES) sessizlik ölçülerek kesilir.
@@ -40,7 +41,7 @@ def load_audio(path):
 
 
 def audio_files():
-    fs = sorted(f for f in os.listdir(SES) if f.lower().endswith((".mp3", ".wav", ".m4a")))
+    fs = sorted(f for f in os.listdir(SES) if f.lower().endswith((".mp3", ".wav", ".m4a")) and not f.startswith("_"))
     per = {}
     for ch in SC.CHAPTERS:
         for f in fs:
@@ -50,7 +51,20 @@ def audio_files():
         return [(per[ch["id"]], [ch]) for ch in SC.CHAPTERS]
     if len(fs) == 1:
         return [(os.path.join(SES, fs[0]), SC.CHAPTERS)]
-    sys.exit("Ses klasöründe ya her bölüm için bir dosya ya da tek dosya olmalı")
+    if fs:   # tek metnin sırayla üretilmiş parçaları (parca1.mp3, parca2.mp3 ...): uç uca eklenir
+        fs = sorted(fs, key=lambda f: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", f)])
+        out = os.path.join(SES, "_birlesik.wav")
+        src = [os.path.join(SES, f) for f in fs]
+        if not os.path.exists(out) or os.path.getmtime(out) < max(map(os.path.getmtime, src)):
+            cmd = ["ffmpeg", "-y", "-v", "error"]
+            for f in src:
+                cmd += ["-i", f]
+            cmd += ["-filter_complex", "".join(f"[{i}:a]" for i in range(len(src))) + f"concat=n={len(src)}:v=0:a=1[a]",
+                    "-map", "[a]", "-ar", "48000", "-ac", "2", out]
+            subprocess.run(cmd, check=True)
+        print("Parçalar sırayla birleştirildi:", ", ".join(fs))
+        return [(out, SC.CHAPTERS)]
+    sys.exit("Ses klasöründe ses dosyası yok")
 
 
 def align(lines, words):

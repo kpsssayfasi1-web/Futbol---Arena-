@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
 """Parçaları birleştirir, tok sesleri ve seslendirmeyi karıştırır -> out/gf.mp4
 
-Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice]     (--short: Shorts kesiti -> out/gfs.mp4)
+Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice] [--no-music]     (--short: Shorts kesiti -> out/gfs.mp4)
            GF_SENARYO=gurel_gukesh python3 tools/finish_gf.py      (başka uzun video -> out/<ID>.mp4)
 Önce:     node render/run_gf.js --range a,b  (parçalar out/gf_part_*.mp4, aralıklar boşluksuz)
 Ses:      her taş inişinde tek tok ses (audio/sfx.py, kilitli). Seslendirme cümle cümle, balonun başladığı anda.
+Müzik:    18 Aralık 2026'dan sonraki uzun videolarda alçak, özgün arka plan müziği (audio/music.py): bölüm havası
+          senaryodaki MUSIC'ten, konuşma sırasında kısılır. --no-music ile kapatılır. GPT videosu ve Shorts müziksiz.
 """
 import os, sys, json, glob, re, subprocess, wave
 import numpy as np
@@ -16,6 +18,9 @@ SHORT = "--short" in sys.argv          # Shorts: dikey, gfs_* dosyaları
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import senaryo as P  # noqa: E402
 PFX = "gfs" if SHORT else P.PFX
+sys.path.insert(0, os.path.join(ROOT, "audio"))
+MUSIC_UNDER = -21.0    # müzik, konuşmanın ortalama düzeyinin bu kadar dB altında (cümle aralarında)
+MUSIC_DUCK = 0.5       # konuşma sırasında müzik bu orana iner (~-6 dB daha)
 
 
 def gf_data():
@@ -81,7 +86,20 @@ def main():
                 i = int(L["t0"] * SR)
                 voice[i:i + len(x)] += x[:max(0, n - i)]
         pk = np.max(np.abs(voice)) or 1
-        mix += voice / pk * 0.95
+        voice = voice / pk * 0.95
+        mix += voice
+        # 3) arka plan müziği (yalnızca 18 Aralık sonrası uzun videolar)
+        if not SHORT and not P.OLD and "--no-music" not in sys.argv and getattr(P.SC, "MUSIC", None):
+            from music import compose, duck
+            secs = [(C["T"], C["end"], P.SC.MUSIC.get(C["id"], "sakin")) for C in D["chapters"]]
+            secs[-1] = (secs[-1][0], total + 1, secs[-1][2])
+            mus = compose(secs, n / SR, SR)[:n]
+            act = np.abs(voice).max(1) > 0.02
+            v_db = 10 * np.log10((voice[act] ** 2).mean() + 1e-12)
+            m_db = 10 * np.log10((mus ** 2).mean() + 1e-12)
+            mus *= 10 ** ((v_db + MUSIC_UNDER - m_db) / 20)
+            mix += duck(mus, voice, SR, depth=MUSIC_DUCK)
+            print(f"Müzik: konuşmanın {-MUSIC_UNDER:.0f} dB altında, konuşurken {20*np.log10(MUSIC_DUCK):.0f} dB daha kısık")
     pk = np.max(np.abs(mix)) or 1
     mix = mix / max(pk, 1.0) * 0.97
     wav = os.path.join(OUT, PFX + "_audio.wav")

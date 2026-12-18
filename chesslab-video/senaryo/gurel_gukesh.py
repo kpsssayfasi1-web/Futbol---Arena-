@@ -32,6 +32,9 @@ META = dict(
     clock=dict(b_from=110, b_to=67, w=797, bonus=3000, move=80),
 )
 
+# Arka plan müziği (audio/music.py): bölüm -> hava. Giriş gergin, saatle yarış en gergin, final çözülür.
+MUSIC = dict(giris="gergin", arka="sakin", piyon="sakin", ediz="yukselen", hata="karanlik", saat="saat", final="final")
+
 TTS_REPLACE = [
     ("Abhimanyu Mishra'ya", "Abimanyu Mişra'ya"),
     ("Mishra", "Mişra"),
@@ -49,19 +52,20 @@ TTS_REPLACE = [
 CHAPTERS = [
     # ------------------------------------------------------------------ 0  GİRİŞ
     dict(id="giris", no=0, title="", theme="A", start="hook", lines=[
-        dict(s="Dünya şampiyonunun saatinde iki dakikadan az zaman var.", hi=["iki", "dakikadan"], fx="saat"),
-        dict(s="Karşısında on altı yaşında bir Türk var: Ediz Gürel.", hi=["Ediz", "Gürel."], fx="vs"),
-        dict(s="Bir hamle daha yaparsa saatine elli dakika eklenecek.", hi=["elli", "dakika"]),
-        dict(s="Gukesh kalesini d3'e çekiyor.", p=[80, 80], hi=["d3'e"], mood="red", pause=0.4),
-        dict(s="Stockfish'e göre bu hamle, dengeyi Ediz'e çeviriyor.", hi=["Ediz'e"]),
-        dict(s="Ama asıl kırılma altı hamle sonra, tek bir fil hamlesiyle geliyor.", hi=["fil", "hamlesiyle"], hl=["f8"]),
-        dict(s="Elli ikinci hamlede dünya şampiyonu pes ediyor.", hi=["pes", "ediyor."], fx="kazanan"),
-        dict(s="Oysa maçtan sonra Ediz şöyle diyor: pozisyonumun çok kötü olduğunu düşündüm.",
+        dict(s="Dünya şampiyonu Gukesh'in saatinde iki dakikadan az zaman kalıyor.", hi=["iki", "dakikadan"], fx="saat"),
+        dict(s="Karşısında ise on altı yaşındaki Türk büyükusta Ediz Gürel oturuyor.", hi=["Ediz", "Gürel"], fx="vs"),
+        dict(s="Sıradaki hamle kırkıncı hamle; yaparsa saatine elli dakika eklenecek.", hi=["elli", "dakika"]),
+        dict(s="Gukesh elini kalesine uzatıyor ve onu d3'e çekiyor.", p=[80, 80], hi=["d3'e"], mood="red", pause=0.4),
+        dict(s="Stockfish'e göre bu tek hamle, dengeyi Ediz'den yana çeviriyor.", hi=["Ediz'den"]),
+        dict(s="Ama asıl kırılma, altı hamle sonra gelen bir fil hamlesinde saklı.", hi=["fil", "hamlesinde"], hl=["f8"]),
+        dict(s="Elli ikinci hamlede ise dünya şampiyonu pes ediyor.", hi=["pes", "ediyor."], fx="kazanan"),
+        dict(s="İşin ilginç yanı, Ediz maçtan sonra pozisyonunu çok kötü bulduğunu söylüyor.",
              hi=["çok", "kötü"], card="itiraf"),
-        dict(s="Bu oyunda zehirli bir piyon, bir hata ve saatle yarış var.", hi=["zehirli", "hata", "saatle"],
+        dict(s="Peki bu oyun nasıl tersine dönüyor?", hi=["tersine"]),
+        dict(s="Cevap üç anda saklı: zehirli bir piyon, bir hata ve saatle yarış.", hi=["zehirli", "hata", "saatle"],
              chips=[("zehirli", "12... Vxb2", "ZEHİRLİ PİYON", "best"), ("hata", "27. Vd1??", "EDİZ'İN HATASI", "blunder"),
                     ("saatle", "40... Kd3??", "SON DAKİKA", "blunder")]),
-        dict(s="Şimdi en başa, Semerkant'taki ilk hamleye dönelim.", hi=["Semerkant'taki"]),
+        dict(s="Hepsini sırayla izleyelim, Semerkant'taki ilk hamleden başlayarak.", hi=["Semerkant'taki"]),
     ]),
     # ------------------------------------------------------------------ 1  ARKA PLAN
     dict(id="arka", no=1, title="ŞAMPİYONUN ZOR HAFTASI", sub="Semerkant · Eylül 2025", theme="A", start="initial", lines=[
@@ -138,7 +142,7 @@ CHAPTERS = [
         dict(s="Gukesh atını c4'e yerleştiriyor.", p=[46, 46], hi=["c4'e"]),
         dict(s="Hiçbir beyaz piyon bu atı c4'ten kovalayamıyor.", hi=["kovalayamıyor."], hl=["c4"]),
         dict(s="Ediz'in f5'teki atı da öyle: siyahın e ve g piyonu yok.", hi=["f5'teki"], hl=["f5"]),
-        dict(s="Ediz sonraki hamlede yirmi dört dakika düşünüyor.", p=[47, 47], hi=["yirmi", "dört"]),
+        dict(s="Ediz sonraki hamlede yirmi dört dakika düşünüyor.", p=[47, 47], hi=["yirmi", "dört"], think=47),
         dict(s="Gukesh b6 oynuyor.", p=[48, 48], hi=["b6"]),
         dict(s="Ediz a3 ile b4 karesini kapatıyor, Gukesh kalesini e8'e getiriyor.", p=[49, 50], hi=["b4"]),
         dict(s="Ediz'in fili h6'ya çıkıyor.", p=[51, 51], hi=["h6'ya"]),
@@ -156,7 +160,7 @@ CHAPTERS = [
         dict(s="Gukesh atını a5'e atlatıp bu kaleye saldırıyor.", p=[54, 54], hi=["a5'e"], ar=[("a5", "b3", "red")]),
         dict(s="Kale f3'e kaçıyor ve vezirler değişiyor.", p=[55, 57], hi=["vezirler"]),
         dict(s="Değer çizgisi artı birden eksi bire düşüyor.", hi=["eksi", "bire"]),
-        dict(s="Saatte de Ediz geride: kırk bir dakikaya karşı elli yedi dakika.", hi=["kırk", "bir"]),
+        dict(s="Saatte de Ediz geride: yaklaşık kırk dakikaya karşı elli yedi dakika.", hi=["kırk", "elli"], clock=True),
         dict(s="Ediz maçtan sonra şöyle diyor: bir hata yaptım, bir hamleyi görmedim.",
              hi=["bir", "hata"]),
         dict(s="Gukesh kalesini h7'ye alıyor, beyaz fil g7'ye geçiyor.", p=[58, 59], hi=["g7'ye"]),
@@ -164,7 +168,7 @@ CHAPTERS = [
         dict(s="f8'deki bu fili aklında tut. Oyunun sonunda o karar veriyor.", hi=["fili"], hl=["f8"]),
         dict(s="Siyah at c4'e dönüyor, kale e2'ye iniyor.", p=[62, 64], hi=["c4'e"]),
         dict(s="Ediz şahını f1'e çekiyor, siyah kale d2'ye geçiyor.", p=[65, 66], hi=["d2'ye"]),
-        dict(s="Gukesh bu hamle için on iki dakikadan fazla düşünüyor.", hi=["on", "iki"]),
+        dict(s="Gukesh bu hamle için on iki dakikadan fazla düşünüyor.", hi=["on", "iki"], think=66),
         dict(s="Gukesh d4'teki piyonu da alıyor.", p=[67, 68], hi=["d4'teki"]),
         dict(s="Gukesh artık iki piyon önde.", hi=["iki", "piyon"]),
         dict(s="Ama bir sorun var: saati hızla azalıyor.", hi=["saati"]),
@@ -172,7 +176,7 @@ CHAPTERS = [
     # ------------------------------------------------------------------ 5  SAATLE YARIŞ
     dict(id="saat", no=5, title="SON DAKİKA", sub="Hamle 35–41", theme="A", clocks=True, lines=[
         dict(s="Ediz f6'daki piyonu alıyor.", p=[69, 69], hi=["f6'daki"]),
-        dict(s="Gukesh c5 hamlesi için yine on bir dakikadan fazla düşünüyor.", p=[70, 70], hi=["on", "bir"]),
+        dict(s="Gukesh c5 hamlesi için yine on bir dakikadan fazla düşünüyor.", p=[70, 70], hi=["on", "bir"], think=70),
         dict(s="Gukesh'in saatinde altı dakika kalıyor.", hi=["altı", "dakika"]),
         dict(s="Ediz'in saatinde ise yirmi üç dakika var.", hi=["yirmi", "üç"]),
         dict(s="Ediz kalesini f5'e çekiyor, Gukesh atla şah çekiyor.", p=[71, 72], hi=["şah"]),
@@ -190,8 +194,8 @@ CHAPTERS = [
         dict(s="Değer çizgisi bir anda beyaza dönüyor.", hi=["beyaza"]),
         dict(s="Ediz hemen h piyonunu h5'e sürüyor.", p=[81, 81], hi=["h5'e"], ar=[("h4", "h6", "gold")]),
         dict(s="h6 karesini f8'deki fil koruyor.", hi=["f8'deki", "fil"], ar=[("f8", "h6", "green")]),
-        dict(s="Kırk hamle tamam. İki saate de elli dakika ekleniyor.", hi=["elli", "dakika"]),
-        dict(s="Gukesh sıradaki hamlesi için on dört dakikadan fazla düşünüyor.", hi=["on", "dört"]),
+        dict(s="Kırk hamle tamam. İki saate de elli dakika ekleniyor.", hi=["elli", "dakika"], bonus=True),
+        dict(s="Gukesh sıradaki hamlesi için on dört dakikadan fazla düşünüyor.", hi=["on", "dört"], think=82),
         dict(s="Zaman geri geliyor, ama avantaj artık Ediz'de.", hi=["Ediz'de."]),
         dict(s="Şimdi iki taraf da piyonlarını terfiye sürüyor.", hi=["terfiye"]),
     ]),
@@ -212,7 +216,7 @@ CHAPTERS = [
         dict(s="f8'deki beyaz fil a3'e gidip siyah fili alıyor.", p=[93, 93], hi=["f8'deki"]),
         dict(s="Siyah kale h6'daki piyonu alıyor.", p=[94, 94], hi=["h6'daki"]),
         dict(s="Gukesh iki piyon için bir fil vermiş oluyor.", hi=["bir", "fil"]),
-        dict(s="Bu kez saatinde on üç dakika var.", hi=["on", "üç"]),
+        dict(s="Bu kez saatinde on üç dakika var.", hi=["on", "üç"], clock=True),
         dict(s="Ediz g piyonunu g5'e sürüyor, siyah kale g6'ya geliyor.", p=[95, 96], hi=["g5'e"]),
         dict(s="İki taraf da birer hata yapıyor ve değer artı üç buçuğa çıkıyor.", p=[97, 98], hi=["artı", "üç"]),
         dict(s="Beyaz fil d6 üzerinden f4'e geçiyor, siyah kale d3'e çekiliyor.", p=[99, 102], hi=["f4'e"]),
@@ -229,13 +233,39 @@ CHAPTERS = [
     ]),
 ]
 
-# Bilgi kartları (giriş ve 1. bölüm). Mat, parlamasız paneller. Alıntılar chess.com 7. tur haberinden çeviri.
+# Bilgi kartları (giriş ve 1. bölüm), ikinci sürüm (src/gfcards.js): kart anlatımla büyür, her öğe "at" sıradaki
+# cümle başlarken girer (kart koşusundaki cümle sırası, 0'dan). Mat, parlamasız. Alıntılar chess.com 7. tur haberinden çeviri.
 CARDS = {
-    "itiraf": dict(head="EDİZ GÜREL · MAÇTAN SONRA", rows=["“Pozisyonumun çok kötü", "olduğunu düşündüm.”", "Kaynak: chess.com"]),
-    "turnuva": dict(head="FIDE GRAND SWISS 2025", rows=["Semerkant · Özbekistan", "4–15 Eylül 2025", "11 tur · klasik"]),
-    "odul": dict(head="NEDEN ÖNEMLİ", big="2", unit="OYUNCU", rows=["Adaylar Turnuvası'na gider", "Kazanan → şampiyonluk maçı"]),
-    "gukesh": dict(head="SİYAH · GUKESH D.", big="2767", unit="ELO", rows=["Dünya şampiyonu", "Singapur, Aralık 2024", "18 yaşında · tarihin en genci"]),
-    "seri": dict(head="GUKESH · SON TURLAR", rows=["5. tur · Mishra (16) · yenilgi", "6. tur · Theodorou · yenilgi", "7. tur · Ediz Gürel (16)"]),
-    "ediz": dict(head="BEYAZ · EDİZ GÜREL", big="2631", unit="ELO · 16 YAŞ", rows=["Bursa · 5 Aralık 2008", "Büyükusta: 2024, 15 yaşında", "Fark: 136 puan"]),
-    "sure": dict(head="SÜRE", big="100", unit="DAKİKA · 40 HAMLE", rows=["40. hamleden sonra +50 dk", "Her hamlede +30 sn", "Süre biterse: yenilgi"]),
+    "itiraf": dict(head="EDİZ GÜREL · MAÇTAN SONRA", flag="tr", items=[
+        dict(k="quote", lines=["Pozisyonumun çok kötü", "olduğunu düşündüm."], src="Kaynak: chess.com, 7. tur haberi")]),
+    "turnuva": dict(head="FIDE GRAND SWISS 2025", flag="uz", items=[
+        dict(k="title", text="SEMERKANT", sub="ÖZBEKİSTAN · 4–15 EYLÜL 2025", icon="pin", at=0),
+        dict(k="dots", n=11, label="11 TUR · KLASİK SATRANÇ", hl=[7], at=1),
+        dict(k="pair", label="HER TUR: PUANI YAKIN RAKİP", pairs=["4 puan", "3½ puan", "3 puan"], at=2)]),
+    "odul": dict(head="NEDEN ÖNEMLİ", items=[
+        dict(k="row", icon="trophy", text="1. sıra", tag="ADAYLAR", at=0),
+        dict(k="row", icon="trophy", text="2. sıra", tag="ADAYLAR", at=0, d=0.5),
+        dict(k="row", icon="crown", text="Adaylar birincisi", tag="ŞAMPİYONLUK MAÇI", at=0, d=1.1)]),
+    "gukesh": dict(head="SİYAH · GUKESH D.", flag="in", items=[
+        dict(k="big", v="2767", unit="ELO · HİNDİSTAN", at=0),
+        dict(k="row", icon="crown", text="Dünya şampiyonu", at=0, d=0.5),
+        dict(k="row", icon="trophy", text="Singapur 2024 · Ding Liren'i yendi", at=1),
+        dict(k="row", icon="age", text="18 yaşında", tag="TARİHİN EN GENCİ", at=2),
+        dict(k="row", icon="check", text="Turnuvaya kendi isteğiyle girdi", at=3)]),
+    "seri": dict(head="GUKESH · GRAND SWISS TURLARI", items=[
+        dict(k="results", at=0, rows=[["5. TUR · SİYAH", "A. Mishra (16)", "L", "EN GENÇ GALİP", 0, 1],
+                                      ["6. TUR", "N. Theodorou", "L", None, 2],
+                                      ["7. TUR · SİYAH", "Ediz Gürel (16)", "?", None, 3]])]),
+    "ediz": dict(head="BEYAZ · EDİZ GÜREL", flag="tr", items=[
+        dict(k="big", v="2631", unit="ELO · 16 YAŞ", at=0),
+        dict(k="row", icon="pin", text="Bursa · 5 Aralık 2008", at=1),
+        dict(k="row", icon="age", text="Satranca 7 yaşında başladı", at=1, d=0.8),
+        dict(k="row", icon="star", text="Büyükusta: 2024, 15 yaşında", at=2),
+        dict(k="row", icon="trophy", text="O gün Türkiye'nin en genci", at=3),
+        dict(k="elo", label="ELO FARKI", bars=[["Gukesh", 2767, "in"], ["Ediz", 2631, "tr"]], lo=2500, hi=2800,
+             diff="FARK: 136 PUAN", at=4)]),
+    "sure": dict(head="SÜRE KONTROLÜ", items=[
+        dict(k="tc", at=0, at2=1, at4=3),
+        dict(k="row", icon="clock", text="Her hamlede +30 saniye", at=1, d=0.6),
+        dict(k="row", icon="x", col="red", text="Süre biterse: yenilgi", at=2)]),
 }

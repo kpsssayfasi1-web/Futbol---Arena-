@@ -45,7 +45,14 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
   * Anlatım sırasında geniş 3/4 açı.
   * Hamle ve mat anlarında aksiyona yakın, alçak açı. Hamleler tahtaya yayılmışsa ya da uzak yataydaysa kamera
     biraz yükselir ve geri çekilir; böylece tahtanın kenarı balonun ve hamle listesinin altına girmez.
-* **Ses efekti:** her taş inişinde tek bir tok ses çalar. Müzik ve başka efekt yoktur. Hiçbir yerde parlama yoktur.
+* **Ses efekti:** her taş inişinde tek bir tok ses çalar. Bunun dışında efekt yoktur. Hiçbir yerde parlama yoktur.
+* **Arka plan müziği (18 Aralık 2026, kanal sahibinin kararı):** uzun videolarda alçak bir arka plan müziği çalar.
+  Müzik kodla bestelenir (`chesslab-video/audio/music.py`), bu yüzden telifsizdir ve kredi harcamaz. Havası bölüme
+  göre değişir (senaryoda `MUSIC`: sakin, gergin, yükselen, karanlık, saat, final). Konuşmanın ~21 dB altında durur
+  ve konuşma sırasında biraz daha kısılır. Shorts'ta müzik yoktur.
+* **Seslendirme metni (18 Aralık 2026, kanal sahibinin kararı):** kanal sahibine **tek parça** verilir. Metinde kesme
+  işareti olmaz: kare adları okunuşuyla yazılır ("de üçe", "fe beşteki"), özel adlar ekleriyle bitişik yazılır
+  ("Edize"). Böylece ses ekte duraksamaz. Bunu `chesslab-video/tools/tts_tr.py` otomatik yapar.
 * **ŞAH MAT bandı** yalnızca videonun doruğundaki matta çıkar. Videonun girişinde aynı mat gösterilirse orada bant
   yerine kısa kartlar kullanılır.
 
