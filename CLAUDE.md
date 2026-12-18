@@ -49,7 +49,7 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
 - **Tekrar yok:** konu seçmeden önce `GECMIS.md`'deki konulara ve başlıklara bak; aynı konu, mat deseni ya da ana fikir
   başka kılıkta yeniden işlenmez. `verify.js` aynı başlangıç pozisyonunu, ekran başlığını ya da YouTube başlığını başka
   bir senaryoda bulursa hata verir (bilerek eski pozisyonları toplayan derleme videoda `"verify": { "allowRepeat": true }`).
-- Shorts 55–60 sn (en fazla 65); uzun video yatay, olabildiğince 8 dk ve üstü ama dolgusuz (en az ~5 dk). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
+- **Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz.** Uzun video yatay, olabildiğince 8 dk ve üstü ama dolgusuz (en az ~5 dk). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
@@ -87,7 +87,7 @@ anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz 
   bunu kanal sahibine hatırlat.
 - Ekrandaki metinle okunuşu farklı olması gereken satırlarda (yıllar, kısaltmalar) sahneye `"tts"` alanı yazılır.
   Bir cümle çıkarılacaksa ses yeniden üretilmez, mevcut ses kırpılır.
-- Shorts 55 sn'nin altında kalırsa cümle eklenmez; fedadan önce ve mattan sonra sahnelere `"pause"` (0,4–1 sn) eklenir.
+- `"pause"` yalnızca anlatım için kullanılır (vurgudan önce ~0,5 sn, mattan sonra en fazla 1 sn); süreyi uzatmak için eklenmez.
 - Teslim edilen video ve kapaklar `output/` altındadır ve depoya girmez; kanal sahibine dosya olarak gönderilir. Sesler
   (`vo/`) depoda olduğu için video kredi harcamadan yeniden üretilebilir.
 - Görsel değişiklikleri kanal sahibi kısa bir demo videodan ya da örnek görsellerden seçer; büyük görsel değişikliği

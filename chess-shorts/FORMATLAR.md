@@ -51,34 +51,34 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 
 | # | Format | Tür | Ne anlatır | Süre | Otomatik seçim | Örnek senaryo |
 |---|--------|-----|-----------|------|----------------|---------------|
-| 1 | **Laboratuvar Dersi** | Ders | Özgün, kurgulanmış bir pozisyon; adım adım mata | 55–60 sn | Evet | `zorlayici-hamle`, `terfi-karesi` |
-| 2 | **Mat Deseni Dersi** | Ders | Bilinen bir mat desenini öğretir (seri) | 55–60 sn | Evet | `bogulmus-mat`, `epolet-mati` |
-| 3 | **Bulmaca: Sen Bul** | Normal | İzleyiciye soru, sayaç, sonra çözüm | 30–50 sn | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
-| 4 | **Açılış Tuzağı** | Normal | Bir açılıştaki tuzak ve hızlı mat | 55–60 sn | Evet | `englund` |
-| 5 | **Efsane Oyunlar ve Etütler** | Normal | Tarihî bir oyunun ya da etüdün kritik anı | 55–60 sn | Evet (sayaçsız) | `lasker`, `saavedra` |
+| 1 | **Laboratuvar Dersi** | Ders | Özgün, kurgulanmış bir pozisyon; adım adım mata | serbest | Evet | `zorlayici-hamle`, `terfi-karesi` |
+| 2 | **Mat Deseni Dersi** | Ders | Bilinen bir mat desenini öğretir (seri) | serbest | Evet | `bogulmus-mat`, `epolet-mati` |
+| 3 | **Bulmaca: Sen Bul** | Normal | İzleyiciye soru, sayaç, sonra çözüm | serbest | Hayır (yalnız istenirse) | `bulmaca-01`, `bulmaca-02` |
+| 4 | **Açılış Tuzağı** | Normal | Bir açılıştaki tuzak ve hızlı mat | serbest | Evet | `englund` |
+| 5 | **Efsane Oyunlar ve Etütler** | Normal | Tarihî bir oyunun ya da etüdün kritik anı | serbest | Evet (sayaçsız) | `lasker`, `saavedra` |
 | 6 | **Uzun Ders (yatay)** | Ders | Bölümlere ayrılmış ders | 8–12 dk | Uzun video | `yedi-mat-deseni` |
-| 7 | **Taktik Motif Dersi** | Ders | Çatal, şiş, açarak şah, saptırma… (seri) | 55–60 sn | Evet | — |
-| 8 | **Oyunsonu Tekniği** | Ders | Vezir ya da kale ile mat, Lucena, opozisyon | 55–60 sn | Evet | — |
-| 9 | **Taşın Gücü** | Ders | Bir taşın en iyi işi | 55–60 sn | Evet | — |
-| 10 | **Hamle Hamle Bir Oyun** | Normal | Stockfish'in özgün oyunu, 2–3 kritik an | 55–60 sn | Evet | — |
-| 11 | **Plan Dersi** | Ders | Orta oyunda tek bir plan | 55–60 sn | Evet | — |
-| 12 | **Savunma Dersi** | Ders | Mat tehdidine karşı tek kurtaran hamle | 55–60 sn | Evet | — |
-| 13 | **Kural ve İstisna** | Ders | Bilinen bir kural ve bozulduğu pozisyon | 55–60 sn | Evet | — |
-| 14 | **Zayıf Kare** | Ders | f7, h7, arka yatay… | 55–60 sn | Evet | — |
-| 15 | **Açılış Fikri** | Ders | Bir açılışın ana fikri ve planı | 55–60 sn | Evet | — |
-| 16 | **Tek Hata** | Normal | Doğal görünen hamlenin neden kaybettiği | 55–60 sn | Evet | `pat-hatasi` |
-| 17 | **Ters Köşe** | Normal | Kazanıyor görünen tarafı bekleyen sürpriz son | 55–60 sn | Evet | — |
-| 18 | **Satranç Hikâyesi** | Normal | Tarihten gerçek bir olay ve tahtadaki kilit anı | 55–60 sn | Evet | — |
-| 19 | **Motorun Hamlesi** | Normal | İnsana çılgın görünen ama kazanan motor hamlesi | 55–60 sn | Evet | — |
-| 20 | **Kıl Payı** | Normal | İki tarafın da mat tehdidi var; bir tempo kazanır | 55–60 sn | Evet | — |
-| 21 | **İlginç Bilgiler** | Normal | Satrancın rekorları ve şaşırtıcı gerçekleri | 55–60 sn | Evet | — |
-| 22 | **Ya Zafer Ya Felaket** | Normal | Çılgın görünen bir feda; sonu ya mat ya felaket | 55–60 sn | Evet | — |
-| 23 | **Acemi, Orta, Usta** | Normal | Aynı pozisyonda üç seviyenin hamlesi | 55–60 sn | Evet | — |
-| 24 | **Şampiyonların Gafları** | Normal | Dünya şampiyonlarının gerçek hataları | 55–60 sn | Evet | — |
-| 25 | **Nadir Matlar** | Normal | Rokla, geçerken almayla, at terfisiyle mat | 55–60 sn | Evet | — |
-| 26 | **İlk 5** | Normal | Geri sayımlı sıralama: 5'ten 1'e | 55–60 sn | Evet | — |
-| 27 | **Seri Matlar** | Normal | Aynı fikirle art arda 5 mat | 55–60 sn | Evet | — |
-| 28 | **Yanlış Bilinenler** | Ders | Bilinen bir sözün tutmadığı pozisyon | 55–60 sn | Evet | — |
+| 7 | **Taktik Motif Dersi** | Ders | Çatal, şiş, açarak şah, saptırma… (seri) | serbest | Evet | — |
+| 8 | **Oyunsonu Tekniği** | Ders | Vezir ya da kale ile mat, Lucena, opozisyon | serbest | Evet | — |
+| 9 | **Taşın Gücü** | Ders | Bir taşın en iyi işi | serbest | Evet | — |
+| 10 | **Hamle Hamle Bir Oyun** | Normal | Stockfish'in özgün oyunu, 2–3 kritik an | serbest | Evet | — |
+| 11 | **Plan Dersi** | Ders | Orta oyunda tek bir plan | serbest | Evet | — |
+| 12 | **Savunma Dersi** | Ders | Mat tehdidine karşı tek kurtaran hamle | serbest | Evet | — |
+| 13 | **Kural ve İstisna** | Ders | Bilinen bir kural ve bozulduğu pozisyon | serbest | Evet | — |
+| 14 | **Zayıf Kare** | Ders | f7, h7, arka yatay… | serbest | Evet | — |
+| 15 | **Açılış Fikri** | Ders | Bir açılışın ana fikri ve planı | serbest | Evet | — |
+| 16 | **Tek Hata** | Normal | Doğal görünen hamlenin neden kaybettiği | serbest | Evet | `pat-hatasi` |
+| 17 | **Ters Köşe** | Normal | Kazanıyor görünen tarafı bekleyen sürpriz son | serbest | Evet | — |
+| 18 | **Satranç Hikâyesi** | Normal | Tarihten gerçek bir olay ve tahtadaki kilit anı | serbest | Evet | — |
+| 19 | **Motorun Hamlesi** | Normal | İnsana çılgın görünen ama kazanan motor hamlesi | serbest | Evet | — |
+| 20 | **Kıl Payı** | Normal | İki tarafın da mat tehdidi var; bir tempo kazanır | serbest | Evet | — |
+| 21 | **İlginç Bilgiler** | Normal | Satrancın rekorları ve şaşırtıcı gerçekleri | serbest | Evet | — |
+| 22 | **Ya Zafer Ya Felaket** | Normal | Çılgın görünen bir feda; sonu ya mat ya felaket | serbest | Evet | — |
+| 23 | **Acemi, Orta, Usta** | Normal | Aynı pozisyonda üç seviyenin hamlesi | serbest | Evet | — |
+| 24 | **Şampiyonların Gafları** | Normal | Dünya şampiyonlarının gerçek hataları | serbest | Evet | — |
+| 25 | **Nadir Matlar** | Normal | Rokla, geçerken almayla, at terfisiyle mat | serbest | Evet | — |
+| 26 | **İlk 5** | Normal | Geri sayımlı sıralama: 5'ten 1'e | serbest | Evet | — |
+| 27 | **Seri Matlar** | Normal | Aynı fikirle art arda 5 mat | serbest | Evet | — |
+| 28 | **Yanlış Bilinenler** | Ders | Bilinen bir sözün tutmadığı pozisyon | serbest | Evet | — |
 | 29 | **Satranç Belgeseli** | Normal | Tarihî bir maçın ya da rekabetin hikâyesi | 8–12 dk | Uzun video | — |
 | 30 | **Ölümsüz Oyun** | Normal | Efsane tek bir oyun, hamle hamle hikâye gibi | 8–12 dk | Uzun video | — |
 | 31 | **Dünya Şampiyonları** | Normal | Bir şampiyonun hayatı ve imza anları | 8–12 dk | Uzun video | — |
@@ -94,7 +94,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 41 | **Ekrandaki Satranç** | Normal | Film ve dizilerdeki satranç sahnelerinin gerçeği | 8–12 dk | Uzun video | — |
 | 42 | **Satranç Rekorları** | Normal | En uzun oyun, en kısa mat ve diğer rekorlar | 8–12 dk | Uzun video | — |
 
-Shorts süresi **55–60 sn**, en fazla 65 sn (`YAYIN-PLANI.md`); Bulmaca 30–50 sn.
+**Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz.**
 Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir. Videoda yorum çağrısı yok (2026-12-14).
 
 **Ders ve normal video farkı:**
@@ -861,7 +861,7 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * `dogrulama/<id>.md` (hatasız doğrulama raporu)
    * `GECMIS.md`'ye yeni satır
    * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
-11. **Süre:** Shorts 55–60 sn (en fazla 65). **Uzun video olabildiğince 8 dakika ve üstü** (ara reklam açılsın diye);
+11. **Süre:** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. **Uzun video olabildiğince 8 dakika ve üstü** (ara reklam açılsın diye);
     bunun için konu ve bölümler 8+ dakikayı dolduracak zenginlikte seçilir. Ama video en etkili hâli kadar sürer:
     anlatım 5–6 dakikaya sığıyorsa gereksiz cümle ya da bölümle uzatılmaz. Alt sınır yaklaşık 5 dakika.
 

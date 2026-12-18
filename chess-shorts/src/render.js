@@ -15,7 +15,7 @@ const { alignScript } = require('./align');
 
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
-const SHORTS_MAX = 65; // seconds; target 55–60 (YAYIN-PLANI.md)
+const SHORTS_MAX = 180; // seconds: YouTube's own Shorts limit (3 min). Our Shorts have no duration rule (2026-12-18).
 const LONG_TARGET = 8 * 60; // seconds; long videos aim for 8+ min (mid-roll ads), never padded (FORMATLAR.md, "Uzun videolar")
 const LONG_MIN = 5 * 60; // seconds; below this a long video is too short
 // olumlu işaretlerde kısa, hoş bir ses; olumsuz işaretlerde (?!, ?, ??) ses yok (kanal sahibi, 2026-12-14)
@@ -227,7 +227,7 @@ async function main() {
   if (script.youtube) writePublishSheet(script, timeline, path.join(ROOT, 'yayin', `${timeline.id}.md`));
   console.log(`Zaman çizelgesi: ${timeline.steps.length} sahne, ${timeline.duration.toFixed(1)} sn${audio.voice ? ' (seslendirme bulundu)' : ' (seslendirme yok, tahmini süreler)'}`);
   if (timeline.meta.layout !== 'landscape' && timeline.duration > SHORTS_MAX) {
-    console.warn(`UYARI: Shorts ${timeline.duration.toFixed(0)} sn; hedef 55–60 sn, en fazla ${SHORTS_MAX} sn (YAYIN-PLANI.md).`);
+    console.warn(`UYARI: Shorts ${timeline.duration.toFixed(0)} sn; YouTube Shorts sınırı ${SHORTS_MAX} sn.`);
   }
   if (timeline.meta.layout === 'landscape' && audio.voice) {
     const min = (timeline.duration / 60).toFixed(1);

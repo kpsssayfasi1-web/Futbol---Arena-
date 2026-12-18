@@ -28,8 +28,7 @@ dosya geçerlidir.
 
 ## 2. Kurgu ve anlatım
 
-* **12 sahne civarı, 55–60 sn, 115–120 kelime.** Batuhan Altınova – Warm sesi saniyede ~2,4 kelime okur; metin buna
-  göre yazılır, sonradan kırpılmaz.
+* **12 sahne civarı.** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. Metin anlatılacak şey kadar yazılır; ses sonradan kırpılmaz.
 * **İlk sahne doruğun pozisyonuyla açılır** ve ilk cümle sonucu söyler ("Sekiz piyon, tek bir veziri mat ediyor. Ama
   yalnızca bir koşulla."). Son sahne aynı doruğu gösterir, son cümle başa bağlanır (döngü).
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önceki sahneye `"pause": 0.5`.
