@@ -19,7 +19,8 @@ HOOK_PLIES = [80, 80]         # girişte oynanan yarım hamle: 40... Kd3
 START_CAM = ["d4", "d3"]      # ilk kare: d4'teki kale (40... Kd3 ile oynayacak taş)
 BOOK_PLIES = 8                # 1.e4 c6 2.d4 d5 3.e5 Ff5 4.h4 h5: Caro-Kann, ilerleme, Tal varyantı
 # Rozetler kayıttaki Lichess işaretleriyle aynı (??, ?, ?!); geri kalanı Stockfish kaybına göre otomatik.
-OVERRIDE = {24: "best", 53: "blunder", 55: "inacc", 70: "inacc", 80: "blunder", 81: "best", 83: "inacc",
+# 52 (26... Ke4): derinlik 24'te en iyi 26... Şb7 +0.77, Ke4 +1.30 (53 cp kayıp, ?!); anlatım "Stockfish'e göre bu bir hata" diyor.
+OVERRIDE = {24: "best", 52: "inacc", 53: "blunder", 55: "inacc", 70: "inacc", 80: "blunder", 81: "best", 83: "inacc",
             89: "inacc", 92: "blunder", 93: "best", 97: "mistake", 98: "blunder", 102: "inacc"}
 
 META = dict(
@@ -34,8 +35,8 @@ META = dict(
 
 
 # Arka plan müziği (audio/music.py): bölüm -> hava. Giriş gergin, saatle yarış en gergin, final çözülür.
-# MUSIC_STYLE: rekabetçi tarz (duello | saat | arena, audio/music_rekabet.py); kanal sahibinin seçimi bekleniyor.
-MUSIC_STYLE = None
+# MUSIC_STYLE: rekabetçi tarz (audio/music_rekabet.py). Kanal sahibi 19 Aralık 2026: 2+3 karışımı, aşırı hareketli olmasın.
+MUSIC_STYLE = "saat_arena_sakin"
 MUSIC = dict(giris="gergin", arka="sakin", piyon="sakin", ediz="yukselen", hata="karanlik", saat="saat", final="final")
 
 TTS_REPLACE = [
@@ -262,7 +263,7 @@ CARDS = {
         dict(k="big", v="2631", unit="ELO · 16 YAŞ", at=0),
         dict(k="row", icon="pin", text="Bursa · 5 Aralık 2008", at=1),
         dict(k="row", icon="age", text="Satranca 7 yaşında başladı", at=1, d=0.8),
-        dict(k="row", icon="star", text="Büyükusta: 2024, 15 yaşında", tag="TÜRKİYE'NİN EN GENCİ", at=2),
+        dict(k="row", icon="star", text="GM: 2024, 15 yaşında", tag="TÜRKİYE'NİN EN GENCİ", at=2),
         dict(k="elo", label="ELO FARKI", bars=[["Gukesh", 2767, "in"], ["Ediz", 2631, "tr"]], lo=2500, hi=2800,
              diff="FARK: 136 PUAN", at=3)]),
     "sure": dict(head="SÜRE KONTROLÜ", items=[

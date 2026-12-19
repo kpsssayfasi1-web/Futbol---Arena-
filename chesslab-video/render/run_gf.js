@@ -4,6 +4,7 @@
 //   node render/run_gf.js --range 0,120 [--fps 30]  -> out/gf_part_0000-0120.mp4
 //   node render/run_gf.js --sfx                     -> out/gf.sfx.json
 // Shorts (dikey 1080x1920): --vertical --data gfs_data.js --name gfs
+// three.js motoru: --engine three (src/engine3.js)
 const path=require('path'),fs=require('fs'),{spawn}=require('child_process');
 let chromium;try{({chromium}=require('playwright'));}catch(e){({chromium}=require('/opt/npm-tools/node_modules/playwright'));}
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'out');fs.mkdirSync(OUT,{recursive:true});
@@ -15,7 +16,7 @@ const DATA=arg('--data')||'gf_data.js';const PFX=arg('--name')||'gf';
  const opt={args};if(process.env.CHROME_PATH)opt.executablePath=process.env.CHROME_PATH;
  const b=await chromium.launch(opt);const p=await b.newPage({viewport:{width:VW,height:VH}});
  p.on('pageerror',e=>{console.log('HATA:',e.message);process.exitCode=1;});p.on('console',m=>{if(m.type()==='error')console.log('KONSOL:',m.text());});
- await p.goto('file://'+path.join(ROOT,'render','page.html')+`?w=${VW}&h=${VH}&data=${DATA}`);
+ await p.goto('file://'+path.join(ROOT,'render','page.html')+`?w=${VW}&h=${VH}&data=${DATA}${arg('--engine')?'&engine='+arg('--engine'):''}`);
  const dur=await p.evaluate(()=>setup('gf'));console.log('süre',dur.toFixed(1),'sn');
  if(process.argv.includes('--sfx')){const ev=await p.evaluate(()=>sfx());fs.writeFileSync(path.join(OUT,PFX+'.sfx.json'),JSON.stringify({dur,events:ev},null,1));console.log('ses olayları',ev.length);await b.close();return;}
  const st=arg('--stills');if(st){for(const t of st.split(',').map(Number)){const d=await p.evaluate(t=>frame(t),t);const f=path.join(OUT,`still_${PFX}_${t}.jpg`);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log('kare',f);}await b.close();return;}

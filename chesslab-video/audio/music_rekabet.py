@@ -7,6 +7,7 @@ Kodla bestelenir, telifsizdir. Tarzlar:
   arena  : turnuva arenası. La minör, 80 BPM, ağır. Tom davullu ritim, kesik yaylılar, büyük vuruşlar ve zil.
   saat_arena : 2 + 3 karışımı. La minör, 112 BPM. Ölçü başı taiko ve bakır kesik, kalp atışı davul, tik tak,
                geride on altılık arp, kesik yaylılar; her dördüncü ölçüde tom dizisi ve yükselen ses.
+  saat_arena_sakin : aynısının sakin hâli (104 BPM, sekizlik arp, dörtlük tik tak, trampetsiz). Gürel–Gukesh'te seçildi.
 Kullanım: compose(style, total, sr, intensity=None) -> (n, 2) float32 [-0.95, 0.95]
   intensity: zaman -> 0..1 eğrisi (None = tam). Düşükte yalnız yatak ve hafif ritim, yüksekte bütün katmanlar.
 Deneme:   python3 audio/music_rekabet.py duello out.wav [saniye]
@@ -258,9 +259,11 @@ def arena(total, sr=48000, intensity=None):
     return _mixdown(T, intensity, total, sr, wet=0.28)
 
 
-def saat_arena(total, sr=48000, intensity=None):
-    """2 + 3 karışımı: saat baskısının tik tak ve arp gerilimi, arenanın ağır vuruşları ve tom dizileri."""
-    bpm = 112
+def saat_arena(total, sr=48000, intensity=None, calm=False):
+    """2 + 3 karışımı: saat baskısının tik tak ve arp gerilimi, arenanın ağır vuruşları ve tom dizileri.
+    calm=True (kanal sahibi seçti, 19 Aralık 2026: "aşırı hareketli olmasın"): biraz yavaş, arp sekizlik ve geride,
+    tik tak dörtlük, trampet yok, tom dizisi ve yükselen ses 8 ölçüde bir."""
+    bpm = 104 if calm else 112
     b = 60 / bpm
     T = Track(total, sr)
     prog = [("A", [0, 3, 7, 12]), ("F", [0, 4, 7, 12]), ("C", [0, 4, 7, 12]), ("E", [0, 4, 7, 11])]
@@ -270,7 +273,7 @@ def saat_arena(total, sr=48000, intensity=None):
     while k * bar < total:
         root, iv = prog[k % 4]
         t0 = k * bar
-        last = k % 4 == 3
+        last = k % (8 if calm else 4) == (7 if calm else 3)
         # yaylı yatak (arena)
         m = int((bar + 0.6) * sr)
         for s in iv[:3]:
@@ -282,26 +285,27 @@ def saat_arena(total, sr=48000, intensity=None):
         for s in (0, 7, 12):
             y = saw(freq(root, 2, s), m3, sr, 16) * adsr(m3, sr, 0.01, 0.15, 0.4, 0.22)
             T.add("hit", t0, _smooth(y[:, None], 4)[:, 0], 0.07)
-        if k % 4 == 0:
-            T.add("hit", t0, crash(sr, 1.8), 0.5)
+        if k % (8 if calm else 4) == 0:
+            T.add("hit", t0, crash(sr, 1.8), 0.4 if calm else 0.5)
         # kalp atışı bas davul (saat)
         for bt in (2, 2.75):
             T.add("hit", t0 + bt * b, kick(sr), 0.7 if bt == 2 else 0.45)
         # on altılık arp (saat), biraz geride
-        for j in range(16):
+        for j in range(0, 16, 2 if calm else 1):
             m2 = int(0.13 * sr)
             y = saw(freq(root, 4, iv[arp[j]]), m2, sr, 12) * np.exp(-np.arange(m2) / sr / 0.045)
-            T.add("lead", t0 + j * b / 4, y, 0.10, 0.35 if j % 2 else -0.35)
+            T.add("lead", t0 + j * b / 4, y, 0.07 if calm else 0.10, 0.35 if j % 4 else -0.35)
         # kesik yaylılar sekizlik (arena)
         for j in range(8):
             m2 = int(0.15 * sr)
             y = saw(freq(root, 3, iv[j % 3]), m2, sr, 14) * adsr(m2, sr, 0.004, 0.06, 0.3, 0.04)
             T.add("rhythm", t0 + j * b / 2, _smooth(y[:, None], 3)[:, 0], 0.09, 0.3 if j % 2 else -0.3)
         # tik tak (saat)
-        for j in range(8):
-            T.add("rhythm", t0 + j * b / 2, hat(sr, 0.02 if j % 2 else 0.04), 0.55 if j % 2 else 0.85, 0.4)
-        T.add("rhythm", t0 + 1 * b, snare(sr), 0.3)
-        T.add("rhythm", t0 + 3 * b, snare(sr), 0.3)
+        for j in range(0, 8, 2 if calm else 1):
+            T.add("rhythm", t0 + j * b / 2, hat(sr, 0.02 if j % 2 else 0.04), 0.55 if j % 2 else (0.6 if calm else 0.85), 0.4)
+        if not calm:
+            T.add("rhythm", t0 + 1 * b, snare(sr), 0.3)
+            T.add("rhythm", t0 + 3 * b, snare(sr), 0.3)
         # her dördüncü ölçü: tom dizisi (arena) + yükselen gerilim (saat)
         if last:
             for bt, f0 in ((2.5, 150), (3, 120), (3.25, 135), (3.5, 150), (3.75, 170)):
@@ -311,7 +315,8 @@ def saat_arena(total, sr=48000, intensity=None):
     return _mixdown(T, intensity, total, sr, wet=0.22)
 
 
-STYLES = {"duello": duello, "saat": saat, "arena": arena, "saat_arena": saat_arena}
+STYLES = {"duello": duello, "saat": saat, "arena": arena, "saat_arena": saat_arena,
+          "saat_arena_sakin": lambda total, sr=48000, intensity=None: saat_arena(total, sr, intensity, calm=True)}
 
 
 def compose(style, total, sr=48000, intensity=None):

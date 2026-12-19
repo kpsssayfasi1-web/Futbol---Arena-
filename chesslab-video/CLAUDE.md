@@ -110,6 +110,11 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 - **19 Aralık 2026 – Rekabetçi müzik, bitiş:** `audio/music_rekabet.py` (`duello`, `saat`, `arena`, `saat_arena`);
   senaryoda `MUSIC_STYLE` varsa `finish_gf.py` onu `MUSIC` havalarından gelen yoğunluk eğrisiyle çalar. Bitiş ekranı
   **yok** (kanal sahibi istemedi). Ortada bir kez sessiz abone etiketi: satıra `fx="abone"` (`src/gfcards.js`).
+- **19 Aralık 2026 – three.js motoru (deneme):** kanal sahibi three.js kurulmasını istedi. `src/engine3.js` (`Renderer3`)
+  eski motorla aynı arayüzde (`render(st,cam,theme)`), aynı taş geometrisi, sahne ve efektlerle çizer; fiziksel malzeme,
+  yumuşak gölge ve ekran uzayı yansıması three.js'ten gelir. Kullanım: `node render/run_gf.js ... --engine three`.
+  Varsayılan motor değişmedi (`src/engine.js`); geçiş kanal sahibinin karşılaştırma demosundaki seçimine bağlı.
+- **19 Aralık 2026 – Gürel–Gukesh müziği:** `MUSIC_STYLE = "saat_arena_sakin"` (2+3 karışımı, "aşırı hareketli olmasın").
 - **18 Aralık 2026 – Seslendirme metni:** tek parça verilir, kesme işaretsiz Türkçe okunuşla (`tools/tts_tr.py`:
   d3'e -> de üçe, Ediz'e -> Edize). Ses tek dosya (ya da sırayla `parca1.mp3`, `parca2.mp3` ...) gelir; `align_gf.py` böler.
 - **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),
