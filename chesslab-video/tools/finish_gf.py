@@ -93,7 +93,18 @@ def main():
             from music import compose, duck
             secs = [(C["T"], C["end"], P.SC.MUSIC.get(C["id"], "sakin")) for C in D["chapters"]]
             secs[-1] = (secs[-1][0], total + 1, secs[-1][2])
-            mus = compose(secs, n / SR, SR)[:n]
+            style = getattr(P.SC, "MUSIC_STYLE", None)
+            if style:   # 19 Aralık 2026: rekabetçi tarz (audio/music_rekabet.py), yoğunluk bölüm havasından
+                import music_rekabet as MR
+                lvl = dict(sakin=0.3, gergin=0.8, yukselen=0.6, karanlik=0.5, saat=1.0, final=0.9)
+                xs, ys = [], []
+                for a, b, m in secs:
+                    xs += [a + 1.5, b - 1.0]; ys += [lvl.get(m, 0.5)] * 2
+                mus = MR.compose(style, n / SR, SR, (np.array(xs), np.array(ys)))[:n]
+                f = int(3 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
+                f = int(1.0 * SR); mus[:f] *= np.linspace(0, 1, f)[:, None]
+            else:
+                mus = compose(secs, n / SR, SR)[:n]
             act = np.abs(voice).max(1) > 0.02
             v_db = 10 * np.log10((voice[act] ** 2).mean() + 1e-12)
             m_db = 10 * np.log10((mus ** 2).mean() + 1e-12)

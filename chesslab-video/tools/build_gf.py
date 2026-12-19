@@ -252,8 +252,8 @@ def timeline(durs):
             t = t1 + hold + GAP
         C["end"] = round(t, 3)
         chapters.append(C)
-    # Shorts: mat bandı (~2,6 sn) + 1,5 sn kapanış yazısı; uzun video: bant + 5,2 sn
-    return chapters, moves, round(t + (2.3 + 1.5 if SHORT else 5.2), 3)
+    # Shorts: mat bandı (~2,6 sn) + 1,5 sn kapanış yazısı; uzun video: bant + 5,2 sn (ya da senaryodaki END_TAIL)
+    return chapters, moves, round(t + (2.3 + 1.5 if SHORT else getattr(SC, "END_TAIL", 5.2)), 3)
 
 
 def main():

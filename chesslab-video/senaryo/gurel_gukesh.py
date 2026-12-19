@@ -32,7 +32,10 @@ META = dict(
     clock=dict(b_from=110, b_to=67, w=797, bonus=3000, move=80),
 )
 
+
 # Arka plan müziği (audio/music.py): bölüm -> hava. Giriş gergin, saatle yarış en gergin, final çözülür.
+# MUSIC_STYLE: rekabetçi tarz (duello | saat | arena, audio/music_rekabet.py); kanal sahibinin seçimi bekleniyor.
+MUSIC_STYLE = None
 MUSIC = dict(giris="gergin", arka="sakin", piyon="sakin", ediz="yukselen", hata="karanlik", saat="saat", final="final")
 
 TTS_REPLACE = [
@@ -50,6 +53,8 @@ TTS_REPLACE = [
 ]
 
 CHAPTERS = [
+    # YouTube düzeni (19 Aralık 2026): başlık/kapak sözü ilk cümlede; ilk 30 sn'de adlar ve turnuva; her bölüm bir merak
+    # cümlesiyle açılır ve köprü cümlesiyle biter; arka plan bölümü kısa (izlenme düşüşü); sonda 12 sn bitiş ekranı.
     # ------------------------------------------------------------------ 0  GİRİŞ
     dict(id="giris", no=0, title="", theme="A", start="hook", lines=[
         dict(s="Dünya şampiyonu Gukesh'in saatinde iki dakikadan az zaman kalıyor.", hi=["iki", "dakikadan"], fx="saat"),
@@ -65,15 +70,14 @@ CHAPTERS = [
         dict(s="Cevap üç anda saklı: zehirli bir piyon, bir hata ve saatle yarış.", hi=["zehirli", "hata", "saatle"],
              chips=[("zehirli", "12... Vxb2", "ZEHİRLİ PİYON", "best"), ("hata", "27. Vd1??", "EDİZ'İN HATASI", "blunder"),
                     ("saatle", "40... Kd3??", "SON DAKİKA", "blunder")]),
-        dict(s="Hepsini sırayla izleyelim, Semerkant'taki ilk hamleden başlayarak.", hi=["Semerkant'taki"]),
+        dict(s="Yer Semerkant, turnuva Grand Swiss. Şimdi en başa dönelim.", hi=["Grand", "Swiss."]),
     ]),
-    # ------------------------------------------------------------------ 1  ARKA PLAN
+    # ------------------------------------------------------------------ 1  ARKA PLAN (kısa: kartlar anlatımla büyür)
     dict(id="arka", no=1, title="ŞAMPİYONUN ZOR HAFTASI", sub="Semerkant · Eylül 2025", theme="A", start="initial", lines=[
         dict(s="Eylül 2025, Özbekistan'ın Semerkant şehri.", tts="Eylül iki bin yirmi beş, Özbekistan'ın Semerkant şehri.",
              hi=["Semerkant"], card="turnuva"),
         dict(s="Burada FIDE Grand Swiss oynanıyor: on bir tur, klasik satranç.", hi=["Grand", "Swiss"], card="turnuva"),
-        dict(s="İsviçre sisteminde herkes her tur, puanı kendine yakın biriyle eşleşiyor.", hi=["İsviçre"], card="turnuva"),
-        dict(s="İlk iki oyuncu Adaylar Turnuvası'na, yani şampiyonluk yoluna gidiyor.", hi=["Adaylar"], card="odul"),
+        dict(s="İlk iki oyuncu Adaylar Turnuvası'na gidiyor, yani şampiyonluk yoluna.", hi=["Adaylar"], card="turnuva"),
         dict(s="Gukesh ise zaten dünya şampiyonu.", hi=["dünya", "şampiyonu."], card="gukesh", drop="b"),
         dict(s="Unvanı Aralık 2024'te Singapur'da, Ding Liren'i yenerek kazanıyor.",
              tts="Unvanı Aralık iki bin yirmi dörtte Singapur'da, Ding Liren'i yenerek kazanıyor.", hi=["Ding", "Liren'i"], card="gukesh"),
@@ -81,24 +85,23 @@ CHAPTERS = [
         dict(s="Bu turnuvaya girmek zorunda değil, ama oynamayı seçiyor.", hi=["zorunda", "değil,"], card="gukesh"),
         dict(s="Beşinci turda on altı yaşındaki Abhimanyu Mishra'ya yeniliyor.", hi=["Abhimanyu", "Mishra'ya"], card="seri"),
         dict(s="Mishra, klasik oyunda dünya şampiyonu yenen en genç oyuncu oluyor.", hi=["en", "genç"], card="seri"),
-        dict(s="Altıncı turda Yunan büyükusta Nikolas Theodorou'ya kaybediyor.", hi=["Theodorou'ya"], card="seri"),
+        dict(s="Altıncı turda Yunan büyükusta Nikolas Theodorou'ya da kaybediyor.", hi=["Theodorou'ya"], card="seri"),
         dict(s="Yedinci turda karşısına yine on altı yaşında biri çıkıyor.", hi=["yine"], card="seri"),
         dict(s="Türk büyükusta Ediz Gürel. Beyaz taşlar onda.", hi=["Ediz", "Gürel."], card="ediz", drop="w"),
         dict(s="Ediz Bursa'da doğuyor ve satranca yedi yaşında başlıyor.", hi=["yedi"], card="ediz"),
-        dict(s="2024'te, on beş yaşında büyükusta oluyor.", tts="İki bin yirmi dörtte, on beş yaşında büyükusta oluyor.",
-             hi=["on", "beş"], card="ediz"),
-        dict(s="O gün Türkiye'nin en genç büyükustası. Bu rekoru sonra Yağız Kaan Erdoğmuş kırıyor.",
-             hi=["Yağız", "Kaan"], card="ediz"),
+        dict(s="2024'te, on beş yaşında büyükusta oluyor: o gün Türkiye'nin en genci.",
+             tts="İki bin yirmi dörtte, on beş yaşında büyükusta oluyor: o gün Türkiye'nin en genci.", hi=["on", "beş"], card="ediz"),
         dict(s="Aradaki fark 136 puan. Kâğıt üzerinde favori Gukesh.", tts="Aradaki fark yüz otuz altı puan. Kâğıt üzerinde favori Gukeş.",
              hi=["136"], card="ediz"),
         dict(s="Süre uzun: ilk kırk hamle için yüz dakika veriliyor.", hi=["kırk", "hamle"], card="sure"),
         dict(s="Kırkıncı hamle bitince saate elli dakika daha ekleniyor.", hi=["elli", "dakika"], card="sure"),
         dict(s="Süre kırk hamleden önce biterse oyuncu saatte kaybediyor.", hi=["saatte"], card="sure"),
-        dict(s="Bu oyunda kırkıncı hamle çok önemli olacak.", hi=["kırkıncı"], card="sure"),
-        dict(s="Şimdi ilk hamleye geçelim. Gukesh Caro-Kann savunmasını seçiyor.", hi=["Caro-Kann"]),
+        dict(s="Bu yüzden bu oyunda kırkıncı hamle her şeyi değiştirecek.", hi=["kırkıncı"], card="sure"),
+        dict(s="Gukesh siyah taşlarla Caro-Kann savunmasını seçiyor.", hi=["Caro-Kann"]),
     ]),
     # ------------------------------------------------------------------ 2  AÇILIŞ
     dict(id="piyon", no=2, title="ZEHİRLİ PİYON", sub="Hamle 1–17 · Caro-Kann, Tal varyantı", theme="A", lines=[
+        dict(s="Bu açılışta Gukesh cesur bir karar veriyor: zehirli piyonu alıyor.", hi=["zehirli", "piyonu"]),
         dict(s="Ediz e4 ile açıyor, Gukesh c6 ile karşılık veriyor.", p=[1, 2], hi=["e4", "c6"]),
         dict(s="Caro-Kann'da siyah önce c6, sonra d5 oynayıp merkeze karşı çıkıyor.", hi=["d5"]),
         dict(s="Ediz piyonunu e5'e sürüp alan kazanıyor.", p=[3, 6], hi=["e5'e"]),
@@ -148,7 +151,7 @@ CHAPTERS = [
         dict(s="Ediz'in fili h6'ya çıkıyor.", p=[51, 51], hi=["h6'ya"]),
         dict(s="Siyahın f6 ve h5 piyonlarının yanında onları koruyacak piyon yok.", hi=["f6", "h5"], hl=["f6", "h5"]),
         dict(s="Gukesh kalesini e4'e sürüp d4'teki piyona saldırıyor.", p=[52, 52], hi=["d4'teki"], ar=[("e4", "d4", "red")]),
-        dict(s="Stockfish'e göre bu bir hata. Değer artı bire çıkıyor.", hi=["artı", "bire"]),
+        dict(s="Stockfish'e göre bu bir hata. Değer artı bire çıkıyor.", hi=["artı", "bire"], fx="abone"),
         dict(s="Ediz artık önde. Doğru hamle, b3'teki kaleyi c3'e çekmek.", hi=["c3'e"], ar=[("b3", "c3", "gold")]),
         dict(s="Ama Ediz başka bir hamle seçiyor.", hi=["başka"]),
     ]),
@@ -175,6 +178,7 @@ CHAPTERS = [
     ]),
     # ------------------------------------------------------------------ 5  SAATLE YARIŞ
     dict(id="saat", no=5, title="SON DAKİKA", sub="Hamle 35–41", theme="A", clocks=True, lines=[
+        dict(s="Şimdi saatlere bak: oyunun en gergin bölümü başlıyor.", hi=["saatlere"]),
         dict(s="Ediz f6'daki piyonu alıyor.", p=[69, 69], hi=["f6'daki"]),
         dict(s="Gukesh c5 hamlesi için yine on bir dakikadan fazla düşünüyor.", p=[70, 70], hi=["on", "bir"], think=70),
         dict(s="Gukesh'in saatinde altı dakika kalıyor.", hi=["altı", "dakika"]),
@@ -201,6 +205,7 @@ CHAPTERS = [
     ]),
     # ------------------------------------------------------------------ 6  FİNAL
     dict(id="final", no=6, title="FİL HATASI", sub="Hamle 41–52", theme="A", lines=[
+        dict(s="Girişte söz ettiğim fil hamlesi bu bölümde geliyor.", hi=["fil", "hamlesi"]),
         dict(s="Gukesh filini d8'e getiriyor.", p=[82, 82], hi=["d8'e"]),
         dict(s="Ediz kalesini f5'e çekiyor. Stockfish'e göre avantajın bir kısmı gidiyor.", p=[83, 83], hi=["bir", "kısmı"]),
         dict(s="Siyah c piyonu c3'e, beyaz h piyonu h6'ya ilerliyor.", p=[84, 85], hi=["h6'ya"]),
@@ -241,11 +246,8 @@ CARDS = {
     "turnuva": dict(head="FIDE GRAND SWISS 2025", flag="uz", items=[
         dict(k="title", text="SEMERKANT", sub="ÖZBEKİSTAN · 4–15 EYLÜL 2025", icon="pin", at=0),
         dict(k="dots", n=11, label="11 TUR · KLASİK SATRANÇ", hl=[7], at=1),
-        dict(k="pair", label="HER TUR: PUANI YAKIN RAKİP", pairs=["4 puan", "3½ puan", "3 puan"], at=2)]),
-    "odul": dict(head="NEDEN ÖNEMLİ", items=[
-        dict(k="row", icon="trophy", text="1. sıra", tag="ADAYLAR", at=0),
-        dict(k="row", icon="trophy", text="2. sıra", tag="ADAYLAR", at=0, d=0.5),
-        dict(k="row", icon="crown", text="Adaylar birincisi", tag="ŞAMPİYONLUK MAÇI", at=0, d=1.1)]),
+        dict(k="row", icon="trophy", text="1. ve 2. sıra", tag="ADAYLAR TURNUVASI", at=2),
+        dict(k="row", icon="crown", text="Adaylar birincisi", tag="ŞAMPİYONLUK MAÇI", at=2, d=0.9)]),
     "gukesh": dict(head="SİYAH · GUKESH D.", flag="in", items=[
         dict(k="big", v="2767", unit="ELO · HİNDİSTAN", at=0),
         dict(k="row", icon="crown", text="Dünya şampiyonu", at=0, d=0.5),
@@ -260,10 +262,9 @@ CARDS = {
         dict(k="big", v="2631", unit="ELO · 16 YAŞ", at=0),
         dict(k="row", icon="pin", text="Bursa · 5 Aralık 2008", at=1),
         dict(k="row", icon="age", text="Satranca 7 yaşında başladı", at=1, d=0.8),
-        dict(k="row", icon="star", text="Büyükusta: 2024, 15 yaşında", at=2),
-        dict(k="row", icon="trophy", text="O gün Türkiye'nin en genci", at=3),
+        dict(k="row", icon="star", text="Büyükusta: 2024, 15 yaşında", tag="TÜRKİYE'NİN EN GENCİ", at=2),
         dict(k="elo", label="ELO FARKI", bars=[["Gukesh", 2767, "in"], ["Ediz", 2631, "tr"]], lo=2500, hi=2800,
-             diff="FARK: 136 PUAN", at=4)]),
+             diff="FARK: 136 PUAN", at=3)]),
     "sure": dict(head="SÜRE KONTROLÜ", items=[
         dict(k="tc", at=0, at2=1, at4=3),
         dict(k="row", icon="clock", text="Her hamlede +30 saniye", at=1, d=0.6),

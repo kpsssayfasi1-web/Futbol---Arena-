@@ -123,3 +123,13 @@ function gfThink(ctx,W,H,t,L,a){const p=GFV.plies[L.think-1];if(!p||p.clk===unde
   const x=GF_COLX+(p.c==='w'?0:348),y=H-150-70;ctx.save();ctx.globalAlpha=a;ctx.translate(x+165,y+22);ctx.scale(Math.max(0.01,q),Math.max(0.01,q));
   const txt='DÜŞÜNDÜ  '+gfFmt(spent*eout(qn));ctx.font=`900 26px ${FONT}`;const tw=ctx.measureText(txt).width+64;ctx.fillStyle=GC.gold;rr(ctx,-tw/2,-24,tw,48,24);ctx.fill();
   gcIcon(ctx,'clock',-tw/2+30,0,28,GC.ink);ctx.fillStyle=GC.ink;ctx.textBaseline='middle';ctx.fillText(txt,-tw/2+50,2);ctx.restore();}
+
+// ---------- YouTube kurgu öğeleri (19 Aralık 2026) ----------
+// fx 'abone': videonun ~%40-50'sinde sağ altta 4,5 sn sessiz "CHESSLAB · ABONE OL" etiketi (seslendirmede çağrı yok).
+function gfExtraFx(ctx,W,H,t){if(GF.short)return;
+  for(const L of GFV.lines){if(L.fx==='abone')gfSubPill(ctx,W,H,t,L.t0+0.2);}}
+function gfSubPill(ctx,W,H,t,t0){const t1=t0+4.5;const a=win(t,t0,t1,.35,.4);if(a<=0)return;const q=eback(clamp((t-t0)/0.5,0,1));
+  ctx.save();ctx.globalAlpha=a;ctx.font=`900 30px ${FONT}`;const txt='CHESSLAB  ·  ABONE OL';const w=ctx.measureText(txt).width+120,h=68;
+  const x=W-w-60+(1-q)*(w+80),y=H-140;gfPanel(ctx,x,y,w,h,'rgba(246,196,69,0.6)');
+  ctx.fillStyle=GC.gold;ctx.beginPath();ctx.arc(x+40,y+h/2,20,0,7);ctx.fill();ctx.fillStyle=GC.ink;ctx.font=`900 24px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('♞',x+40,y+h/2+1);
+  ctx.textAlign='left';ctx.font=`900 30px ${FONT}`;ctx.fillStyle=GC.txt;ctx.fillText(txt,x+76,y+h/2+2);ctx.restore();}

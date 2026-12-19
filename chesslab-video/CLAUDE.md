@@ -107,6 +107,9 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 - **18 Aralık 2026 – Müzik:** kanal sahibi arka plan müziği istedi. Uzun videolarda (GPT videosu hariç) özgün,
   kodla bestelenmiş, telifsiz müzik çalar (`audio/music.py`): bölüm havası senaryodaki `MUSIC` sözlüğünden gelir,
   konuşmanın ~21 dB altında durur ve konuşurken kısılır (`tools/finish_gf.py`, `--no-music` ile kapanır). Shorts müziksiz.
+- **19 Aralık 2026 – Rekabetçi müzik, bitiş:** `audio/music_rekabet.py` (`duello`, `saat`, `arena`, `saat_arena`);
+  senaryoda `MUSIC_STYLE` varsa `finish_gf.py` onu `MUSIC` havalarından gelen yoğunluk eğrisiyle çalar. Bitiş ekranı
+  **yok** (kanal sahibi istemedi). Ortada bir kez sessiz abone etiketi: satıra `fx="abone"` (`src/gfcards.js`).
 - **18 Aralık 2026 – Seslendirme metni:** tek parça verilir, kesme işaretsiz Türkçe okunuşla (`tools/tts_tr.py`:
   d3'e -> de üçe, Ediz'e -> Edize). Ses tek dosya (ya da sırayla `parca1.mp3`, `parca2.mp3` ...) gelir; `align_gf.py` böler.
 - **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),

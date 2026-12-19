@@ -169,7 +169,7 @@ function gfRender(t,R,ctx,W,H){gfInit();const V=H>W;const ci=gfChapterAt(t);cons
     rows.push({t:land,n:p.c==='w'?p.n+'.':'',m:(p.c==='b'?'... ':'')+p.san,c:p.c,mate:p.mate?1:0,badge:p.badge});}
   pieceBadges(ctx,VP,W,H,t,badges.filter(b=>t>=b.t0-0.1&&t<=b.t1+0.1));
   const vis=rows.filter(r=>t>=r.t).slice(V?-5:-6);if(vis.length)moveList3(ctx,t,vis);
-  gfInfoCard(ctx,W,H,t);if(t<GFV.T1+1)gfIntroFx(ctx,W,H,t);
+  gfInfoCard(ctx,W,H,t);if(t<GFV.T1+1)gfIntroFx(ctx,W,H,t);if(typeof gfExtraFx==='function')gfExtraFx(ctx,W,H,t);
   narrate(ctx,W,t,GFV.lines.map(L=>({t0:L.t0,t1:L.t1,s:L.s,hi:L.hi,mood:L.mood,sp:L.sp})));
   if(ci>0)gfChapterCard(ctx,W,H,t,C);
   if(V){ctx.save();ctx.translate(W/2,GF_V.banner);ctx.scale(0.84,0.84);ctx.translate(-(W/2-70),-H*0.19);}

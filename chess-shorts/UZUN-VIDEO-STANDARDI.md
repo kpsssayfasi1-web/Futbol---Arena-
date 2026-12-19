@@ -50,6 +50,11 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
   Müzik kodla bestelenir (`chesslab-video/audio/music.py`), bu yüzden telifsizdir ve kredi harcamaz. Havası bölüme
   göre değişir (senaryoda `MUSIC`: sakin, gergin, yükselen, karanlık, saat, final). Konuşmanın ~21 dB altında durur
   ve konuşma sırasında biraz daha kısılır. Shorts'ta müzik yoktur.
+* **Rekabetçi müzik ve bitiş (19 Aralık 2026, kanal sahibinin kararı):** satranç da bir mücadele olduğu için uzun
+  videolarda rekabeti öne çıkaran müzik de seçilebilir (`chesslab-video/audio/music_rekabet.py`: `duello`, `saat`,
+  `arena`, `saat_arena`). Senaryoda `MUSIC_STYLE` yazılırsa o tarz çalar; bölüm havası (`MUSIC`) yalnız yoğunluğu
+  belirler. Videoda **bitiş ekranı çizilmez**; video son cümle ve sonuç bandıyla biter. Videonun ortasında bir kez
+  sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir (`fx="abone"`), sesli çağrı yoktur.
 * **Seslendirme metni (18 Aralık 2026, kanal sahibinin kararı):** kanal sahibine **tek parça** verilir. Metinde kesme
   işareti olmaz: kare adları okunuşuyla yazılır ("de üçe", "fe beşteki"), özel adlar ekleriyle bitişik yazılır
   ("Edize"). Böylece ses ekte duraksamaz. Bunu `chesslab-video/tools/tts_tr.py` otomatik yapar.
