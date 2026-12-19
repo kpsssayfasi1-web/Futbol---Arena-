@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — reti-etudu
 
-Video: `output/reti-etudu.mp4` (52 sn) · Kapak: `output/reti-etudu_kapak.jpg`
+Video: `output/reti-etudu.mp4` (50 sn) · Kapak: `output/reti-etudu_kapak.jpg`
 
 ## Başlık önerileri
 
@@ -44,6 +44,7 @@ chess lab, chesslab, satranç, satranç shorts, réti etüdü, reti etüdü, ret
 ```
 Satranç tahtasında çapraz yol düz yol kadar kısa. Réti'nin şahı bu yüzden iki işi aynı anda yapabiliyor. ♟️
 ```
+
 ## Kapak promptları (KAPAK-STILI.md şablonu; ChatGPT'ye branding/kapak-referans.jpg ve branding/kapak-logo.png ile birlikte)
 
 Kapak yazısı A: **UZAKTAKİ ŞAH YETİŞTİ** (vurgu "YETİŞTİ", altın-sarı) · B: **ÇAPRAZ vs DÜZ** (vurgu "ÇAPRAZ", yeşil)
