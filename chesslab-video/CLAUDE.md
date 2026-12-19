@@ -126,3 +126,6 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
   son 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı. Örnek: `senaryo/gf_short.py`
   (`python3 tools/build_gf.py --short --audio`, `node render/run_gf.js --vertical --data gfs_data.js --name gfs --range a,b`,
   `python3 tools/finish_gf.py --short`). Kesitte yeni seslendirme yok: cümleler ve ses uzun videodan alınır.
+  Her uzun videonun kesiti kendi modülündedir: uzun senaryoda `SHORT = "<modül>"` (ör. `gurel_gukesh_short.py`, META,
+  OVERRIDE ve BOOK_PLIES uzun videodan alınır); dosyalar `<ID>s_*` (`ggs_data.js`, `timing_ggs.json`, `out/ggs.mp4`):
+  `GF_SENARYO=gurel_gukesh python3 tools/build_gf.py --short --audio` ... `GF_SENARYO=gurel_gukesh python3 tools/finish_gf.py --short`.

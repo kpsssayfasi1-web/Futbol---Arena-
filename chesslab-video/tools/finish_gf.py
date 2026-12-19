@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Parçaları birleştirir, tok sesleri ve seslendirmeyi karıştırır -> out/gf.mp4
 
-Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice] [--no-music]     (--short: Shorts kesiti -> out/gfs.mp4)
+Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice] [--no-music]     (--short: Shorts kesiti -> out/<önek>s.mp4, ilk videoda gfs.mp4)
            GF_SENARYO=gurel_gukesh python3 tools/finish_gf.py      (başka uzun video -> out/<ID>.mp4)
 Önce:     node render/run_gf.js --range a,b  (parçalar out/gf_part_*.mp4, aralıklar boşluksuz)
 Ses:      her taş inişinde tek tok ses (audio/sfx.py, kilitli). Seslendirme cümle cümle, balonun başladığı anda.
@@ -17,7 +17,7 @@ SR = 48000
 SHORT = "--short" in sys.argv          # Shorts: dikey, gfs_* dosyaları
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import senaryo as P  # noqa: E402
-PFX = "gfs" if SHORT else P.PFX
+PFX = P.SPFX if SHORT else P.PFX
 sys.path.insert(0, os.path.join(ROOT, "audio"))
 MUSIC_UNDER = -21.0    # müzik, konuşmanın ortalama düzeyinin bu kadar dB altında (cümle aralarında)
 MUSIC_DUCK = 0.5       # konuşma sırasında müzik bu orana iner (~-6 dB daha)
@@ -67,7 +67,7 @@ def main():
     mix[:len(sfx)] += sfx[:n] * 0.5
     # 2) seslendirme
     if "--no-voice" not in sys.argv:
-        tm = json.load(open(os.path.join(ROOT, "senaryo", "timing_short.json") if SHORT else P.TIMING, encoding="utf-8"))
+        tm = json.load(open(P.STIMING if SHORT else P.TIMING, encoding="utf-8"))
         if not D.get("audio"):
             sys.exit(PFX + "_data.js tahmini zamanlamayla üretilmiş: önce python3 tools/build_gf.py --audio")
         voice = np.zeros((n, 2), np.float32)

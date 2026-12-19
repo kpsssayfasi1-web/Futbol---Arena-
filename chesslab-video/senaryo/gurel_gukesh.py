@@ -23,6 +23,7 @@ BOOK_PLIES = 8                # 1.e4 c6 2.d4 d5 3.e5 Ff5 4.h4 h5: Caro-Kann, ile
 OVERRIDE = {24: "best", 52: "inacc", 53: "blunder", 55: "inacc", 70: "inacc", 80: "blunder", 81: "best", 83: "inacc",
             89: "inacc", 92: "blunder", 93: "best", 97: "mistake", 98: "blunder", 102: "inacc"}
 
+SHORT = "gurel_gukesh_short"     # Shorts kesiti (tools/build_gf.py --short)
 META = dict(
     brand="EDİZ GÜREL  ·  GUKESH D.  ·  GRAND SWISS 2025",
     white=dict(top="BEYAZ · TÜRKİYE · 16 YAŞ", name="Ediz Gürel", elo="2631"),

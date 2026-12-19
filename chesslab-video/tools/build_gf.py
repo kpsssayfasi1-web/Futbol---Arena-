@@ -19,14 +19,15 @@ SHORT = "--short" in sys.argv
 import senaryo as P
 from tts_tr import speak  # noqa: E402
 if SHORT:
-    import gf_short as SC  # noqa: E402
+    import importlib
+    SC = importlib.import_module(P.SHORT_MOD)
 else:
     SC = P.SC
 
 PGN = P.PGN
 EVAL = P.EVAL
 TIMING = P.TIMING
-DATA_OUT = os.path.join(ROOT, "src", "gfs_data.js") if SHORT else P.DATA
+DATA_OUT = P.SDATA if SHORT else P.DATA
 HOOK_PLY = getattr(SC, "HOOK_PLY", 120)
 MAX_WORDS = 14
 LONG_MIN = 8 * 60        # uzun video en az 8 dakika (kanal sahibinin kararı, 18 Aralık 2026)
@@ -262,13 +263,13 @@ def main():
     if "--audio" in sys.argv:
         tm = json.load(open(TIMING, encoding="utf-8"))
         if SHORT:  # uzun videonun zamanlamasından seçilen cümleler
-            one = dict(file=None, seg=[], dur=[], match=[], cuts=[], words=[])
+            one = dict(file=None, seg=[], dur=[], match=[], cuts=[], words=[], speech=[])
             for cid, no in SC.SRC:
                 for key in ("seg", "dur", "match", "cuts", "words", "speech"):
                     one[key].append(tm[cid][key][no - 1])
                 one["file"] = tm[cid]["file"]
             tm = {"short": one}
-            json.dump(tm, open(os.path.join(ROOT, "senaryo", "timing_short.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump(tm, open(P.STIMING, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         durs = {k: v["dur"] for k, v in tm.items()}
         WORDS.update({k: v.get("words") for k, v in tm.items()})
         SPEECH.update({k: v.get("speech") for k, v in tm.items()})
@@ -284,7 +285,7 @@ def main():
                 initial=position_list(chess.Board()), hook=hook_pos, audio=("--audio" in sys.argv), hookPly=HOOK_PLY)
     if SHORT:
         pr = plies[HOOK_PLY - 1]
-        data.update(short=True, startCam=SC.START_CAM, hookEval=[pr["v"], pr["l"]])
+        data.update(short=True, startCam=SC.START_CAM, hookEval=[pr["v"], pr["l"]], meta=getattr(SC, "META", None))
     elif hasattr(SC, "META"):   # GPT videosundan sonraki uzun videolar: adlar, giriş kamerası, bölüm sayısı
         pr = plies[HOOK_PLY - 1]
         data.update(meta=SC.META, hookCam=getattr(SC, "START_CAM", None), hookEval=[pr["v"], pr["l"]],
@@ -322,7 +323,7 @@ def main():
     for C in chapters:
         rep.append(f"  {C['no']:02d} {C['id']:8s} {C['T']:7.1f} → {C['end']:7.1f} sn  ({C['end']-C['T']:.0f} sn)")
     rep += ["HATA: " + e for e in errors] or ["Hata yok"]
-    open(os.path.join(ROOT, "senaryo", "kontrol_short.txt") if SHORT else P.KONTROL, "w", encoding="utf-8").write("\n".join(rep) + "\n")
+    open(P.SKONTROL if SHORT else P.KONTROL, "w", encoding="utf-8").write("\n".join(rep) + "\n")
     print("\n".join(rep))
     sys.exit(1 if errors else 0)
 

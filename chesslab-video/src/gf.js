@@ -93,8 +93,9 @@ function gfCamKeys(){const K=[];const push=(t,k)=>{K.push(Object.assign(JSON.par
   // kartlı bölümler (giriş ve 1. bölüm): tahta sağa kayar; 2. bölümün tarama geçişinde yerine döner
   const c2=GFV.ch[2];K.forEach(k=>{if(window.VH>window.VW||GF.short||(c2&&k.t>c2.T+0.01)){k.pan=0;return;}
     if(k.dist>=12){k.pan=GF_PAN;k.dist*=1.14;}else{k.pan=GF_PAN*((GFM&&GFM.clock&&k.t<GFV.T1)?0.8:0.42);k.dist*=(GFM&&GFM.clock&&k.t<GFV.T1)?1.12:1.08;}});
-  // dikey (Shorts): yatay görüş dar olduğu için geniş açı ve biraz daha uzak; tahta ekranın ortasında
-  if(window.VH>window.VW)K.forEach(k=>{k.fov=GF_V.fov;k.dist*=GF_V.dist;k.tgt=[k.tgt[0]*0.8,k.tgt[1]+GF_V.dy,k.tgt[2]];});
+  // dikey (Shorts): yatay görüş dar olduğu için geniş açı ve biraz daha uzak; tahta ekranın ortasında.
+  // Yakın çekim dikeyde en az 13,4 uzaklıkta ve en az 0,6 yükseklik açısıyla (uzak sıraya odakta öndeki taşlar kadrajı kapatmasın), iki uç kareyi gösteren çekim (ok, iki kanat) 18,6'ya kadar: kenar kareler kesilmez
+  if(window.VH>window.VW)K.forEach(k=>{k.fov=GF_V.fov;k.dist=k.dist<13.3?lerp(13.4,18.6,clamp((k.dist-9.8)/3.4,0,1)):k.dist*GF_V.dist;k.el=Math.max(k.el,0.6);k.tgt=[k.tgt[0]*0.8,k.tgt[1]+GF_V.dy,k.tgt[2]*0.6];});
   return K;}
 const GF_V={fov:44,dist:1.22,dy:-0.6,card:1480,banner:1610};
 
@@ -201,11 +202,12 @@ function gfLineWin(L,extra=0.45){return [L.t0,L.t1+L.hold+extra];}
 function gfVs(ctx,W,H,t,L){const [a,b]=gfLineWin(L,0.9);const al=win(t,a,b,.3,.4);if(al<=0)return;ctx.save();ctx.globalAlpha=al;
   const q1=eout(clamp((t-a)/0.6,0,1)),q2=eout(clamp((t-a-0.25)/0.6,0,1)),qv=eback(clamp((t-a-0.5)/0.45,0,1));const V=H>W;if(!V){ctx.restore();return gfVsCol(ctx,t,a,b,al);}const y=GF_V.card,w=440,h=150,cx=W/2;
   ctx.save();ctx.translate(-(1-q1)*260,0);gfPanel(ctx,cx-60-w,y,w,h);gfPieceIcon(ctx,cx-60-w+75,y+h/2,40,true);
-  ctx.textBaseline='middle';ctx.font=`800 22px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText('BEYAZ · OpenAI',cx-60-w+135,y+48);
-  ctx.font=`900 ${V?36:46}px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText('GPT-6.3 Astra',cx-60-w+135,y+98);ctx.restore();
+  const w_=GFM?GFM.white:{top:'BEYAZ · OpenAI',name:'GPT-6.3 Astra'},b_=GFM?GFM.black:{top:'SİYAH · Anthropic',name:'Claude Fable 5.2'};
+  ctx.textBaseline='middle';ctx.font=`800 ${GFM?19:22}px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText(w_.top,cx-60-w+135,y+48);
+  ctx.font=`900 ${V?36:46}px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText(w_.name,cx-60-w+135,y+98);ctx.restore();
   ctx.save();ctx.translate((1-q2)*260,0);gfPanel(ctx,cx+60,y,w,h);gfPieceIcon(ctx,cx+60+75,y+h/2,40,false);
-  ctx.textBaseline='middle';ctx.font=`800 22px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText('SİYAH · Anthropic',cx+60+135,y+48);
-  ctx.font=`900 ${V?36:46}px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText('Claude Fable 5.2',cx+60+135,y+98);ctx.restore();
+  ctx.textBaseline='middle';ctx.font=`800 ${GFM?19:22}px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fillText(b_.top,cx+60+135,y+48);
+  ctx.font=`900 ${V?36:46}px ${FONT}`;ctx.fillStyle='#fff';ctx.fillText(b_.name,cx+60+135,y+98);ctx.restore();
   ctx.save();ctx.translate(cx,y+h/2);ctx.scale(Math.max(0.01,qv),Math.max(0.01,qv));ctx.beginPath();ctx.arc(0,0,58,0,7);ctx.fillStyle='#f2b63c';ctx.fill();
   ctx.fillStyle='#0d1428';ctx.font=`900 44px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('VS',0,3);ctx.restore();ctx.restore();}
 function gfVsCol(ctx,t,a,b,al){ctx.save();ctx.globalAlpha=al;const x=GF_COLX,w=560,h=130,y1=320,y2=y1+h+70;
@@ -259,10 +261,14 @@ function gfSaat(ctx,W,H,t){const K=GFM.clock,L0=GFV.ch[0].lines[0];const mv=GFV.
   const q=clamp((t-L0.t0)/Math.max(0.1,land-L0.t0),0,1);let bs=lerp(K.b_from,K.b_to,q);
   const bon=clamp((t-land-0.9)/0.9,0,1);if(bon>0)bs=K.b_to+K.bonus*eout(bon);
   const W_=GFM.white,B_=GFM.black;const qi=eout(clamp((t-L0.t0+0.1)/0.5,0,1));
-  ctx.save();ctx.translate(-(1-qi)*60,0);
-  gfClockPlate(ctx,x,y,w,h,B_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(bs),false,q<1&&bon<=0,1);
-  gfClockPlate(ctx,x,y+h+gap,w,h,W_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(K.w),true,false,1);
-  if(bon>0){const s=eback(clamp((t-land-0.9)/0.45,0,1));ctx.save();ctx.translate(x+w-96,y+h/2);ctx.scale(Math.max(0.01,s),Math.max(0.01,s));
+  // dikey (Shorts): iki saat tahtanın altında yan yana; VS levhaları gelince bir sıra aşağı iner
+  const V=H>W,vw=440,vh=lerp(150,126,dn),vy=GF_V.card+dn*172,vx=W/2-vw-12;
+  ctx.save();if(V)ctx.translate(0,(1-qi)*50);else ctx.translate(-(1-qi)*60,0);
+  if(V){gfClockPlate(ctx,vx,vy,vw,vh,B_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(bs),false,q<1&&bon<=0,1);
+    gfClockPlate(ctx,W/2+12,vy,vw,vh,W_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(K.w),true,false,1);}
+  else{gfClockPlate(ctx,x,y,w,h,B_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(bs),false,q<1&&bon<=0,1);
+    gfClockPlate(ctx,x,y+h+gap,w,h,W_.name.toLocaleUpperCase('tr-TR')+' · SAAT',gfFmt(K.w),true,false,1);}
+  if(bon>0){const s=eback(clamp((t-land-0.9)/0.45,0,1));ctx.save();if(V)ctx.translate(vx+vw-96,vy+vh/2);else ctx.translate(x+w-96,y+h/2);ctx.scale(Math.max(0.01,s),Math.max(0.01,s));
     ctx.fillStyle='#f2b63c';rr(ctx,-74,-30,148,60,30);ctx.fill();ctx.fillStyle='#0d1428';ctx.font=`900 32px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+50:00',0,2);ctx.restore();}
   ctx.restore();}
 // Saatli bölüm: sol altta iki küçük saat; değerler kayıttaki [%clk], her hamlenin inişinde güncellenir.
