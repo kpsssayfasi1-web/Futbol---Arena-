@@ -18,9 +18,9 @@ Dünya şampiyonu Gukesh'in saatinde iki dakikadan az zaman var ve karşısında
 
 Bu videoda:
 • Caro-Kann, Tal varyantı ve 12... Vxb2 zehirli piyon
-• 26... Ke4? ile Ediz öne geçiyor, 27. Vd1? ile avantaj gidiyor
+• 26... Ke4?! ile Ediz öne geçiyor, 27. Vd1?? ile avantaj gidiyor
 • Saatte 1:50 kala 40... Kd3?? ve elli dakikalık ek süre
-• 46... Fxa3? fil hatası, 52. Kb1 ve Gukesh pes ediyor
+• 46... Fxa3?? fil hatası, 52. Kb1 ve Gukesh pes ediyor
 
 Oyunun her hamlesi kurallara uygun; değerlendirmeler Stockfish ile yapıldı. Kayıt: FIDE Grand Swiss 2025, 7. tur, 11 Eylül 2025, Semerkant. Saat bilgileri resmi oyun kaydındaki sürelerden alındı.
 
@@ -51,7 +51,7 @@ chess lab, chesslab, satranç, ediz gürel, gukesh, ediz gürel gukesh, gukesh e
 ## Sabitlenecek yorum
 
 ```
-Oyunun kırılma anları: 12... Vxb2 zehirli piyon, 26... Ke4? Ediz öne geçiyor, 27. Vd1? avantaj gidiyor, 40... Kd3?? saatte 1:50 kala, 46... Fxa3? fil hatası, 52. Kb1 ve Gukesh pes ediyor. Her hamle Stockfish ile kontrol edildi. ♟️
+Oyunun kırılma anları: 12... Vxb2 zehirli piyon, 26... Ke4?! Ediz öne geçiyor, 27. Vd1?? avantaj gidiyor, 40... Kd3?? saatte 1:50 kala, 46... Fxa3?? fil hatası, 52. Kb1 ve Gukesh pes ediyor. Her hamle Stockfish ile kontrol edildi. ♟️
 ```
 
 ## Kapak prompt'ları
