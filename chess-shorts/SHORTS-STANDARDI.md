@@ -11,6 +11,9 @@ dosya geçerlidir.
 
 ## 1. Video görünümü
 
+* **Motor three.js (19 Aralık 2026, kanal sahibinin kararı):** bütün Shorts three.js ile çizilir. Masa görünümlü Shorts
+  `renderer3d/` (three.js) ile; uzun videodan kesilen Shorts `chesslab-video/` three.js motoruyla (`src/engine3.js`,
+  uzun videonun stiliyle, örnek `senaryo/gurel_gukesh_short.py`). Eski 2B ve WebGL2 motorları yeni videoda kullanılmaz.
 * 3B "lab" masa görünümü (FORMATLAR.md ev kuralı 16), dikey 1080x1920.
 * **Tahta `adacayi`, taşlar `klasik`** (Staunton, fildişi–siyah). Bu kombinasyon Shorts'un standardıdır. `ahsap` sette şah
   ile vezir birbirine çok benzedi; klasik sette şahın haçı onu vezirden açıkça ayırır. Başka bir kombinasyon yalnızca

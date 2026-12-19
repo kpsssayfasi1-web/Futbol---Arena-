@@ -46,6 +46,10 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
 
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
+- **Motor: three.js (19 Aralık 2026, kanal sahibinin kararı, kesin kural):** Shorts ve uzun videoların hepsi three.js ile
+  çizilir. Masa görünümlü Shorts `chess-shorts/renderer3d/` (three.js); uzun videolar ve uzun videodan kesilen Shorts
+  `chesslab-video/` three.js motoru (`src/engine3.js`, varsayılan; eski WebGL2 motoru yalnızca `--engine old` ile eski bir
+  videoyu yeniden üretmek için). Yeni videoda 2B ya da eski WebGL2 motoru kullanılmaz.
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap; toplu üretimde her
   video farklı formattan olur.
 - **Tekrar yok:** konu seçmeden önce `GECMIS.md`'deki konulara ve başlıklara bak; aynı konu, mat deseni ya da ana fikir

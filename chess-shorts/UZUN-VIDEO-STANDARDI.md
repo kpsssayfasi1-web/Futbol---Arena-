@@ -16,7 +16,8 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
 
 **Referanslar**
 
-* **Motor:** `chesslab-video/`, 3B WebGL motoru. Kilitli kuralları `chesslab-video/CLAUDE.md`'dedir ve kanal sahibi
+* **Motor:** `chesslab-video/`, 3B motor, **three.js** (`src/engine3.js`; 19 Aralık 2026, kanal sahibinin kararı: bütün
+  uzun videolar three.js ile çizilir, `--engine old` yalnızca eski bir videoyu birebir yeniden üretmek içindir). Kilitli kuralları `chesslab-video/CLAUDE.md`'dedir ve kanal sahibi
   istemedikçe değişmez.
 * **Referans senaryo:** `chesslab-video/senaryo/gpt63_fable52.py`. Yeni uzun video yazarken yapısı şablon olarak
   kullanılır.

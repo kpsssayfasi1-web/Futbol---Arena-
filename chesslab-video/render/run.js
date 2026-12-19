@@ -2,6 +2,7 @@
 // Kullanım:
 //   node render/run.js <klip>                 -> out/<klip>.mp4 (görüntü + ses)
 //   node render/run.js <klip> --stills 2,5.5  -> out/still_<klip>_<t>.jpg (kontrol kareleri)
+//   --engine old                              -> eski WebGL2 motoru (varsayılan three.js)
 // Klip adları src/clips.js içindeki CLIPS anahtarlarıdır (dam, lolli, ...).
 const path=require('path'),fs=require('fs'),{spawn,spawnSync}=require('child_process');
 let chromium;try{({chromium}=require('playwright'));}catch(e){({chromium}=require('/opt/npm-tools/node_modules/playwright'));}
@@ -12,7 +13,7 @@ const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'out');fs.mkdirSync(O
  const opt={args};if(process.env.CHROME_PATH)opt.executablePath=process.env.CHROME_PATH;
  const b=await chromium.launch(opt);const p=await b.newPage({viewport:{width:1920,height:1080}});
  p.on('pageerror',e=>console.log('HATA:',e.message));
- await p.goto('file://'+path.join(ROOT,'render','page.html'));
+ await p.goto('file://'+path.join(ROOT,'render','page.html')+(process.argv.includes('--engine')&&process.argv[process.argv.indexOf('--engine')+1]==='old'?'?engine=old':''));
  const dur=await p.evaluate(n=>setup(n),clipName);
  if(flag==='--stills'){for(const t of arg.split(',').map(Number)){const d=await p.evaluate(t=>frame(t),t);const f=path.join(OUT,`still_${clipName}_${t}.jpg`);fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log('kare',f);}await b.close();return;}
  const fps=30,n=Math.round(dur*fps),vid=path.join(OUT,`${clipName}.video.tmp.mp4`);

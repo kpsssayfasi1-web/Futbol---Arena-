@@ -4,7 +4,7 @@
 //   node render/run_gf.js --range 0,120 [--fps 30]  -> out/gf_part_0000-0120.mp4
 //   node render/run_gf.js --sfx                     -> out/gf.sfx.json
 // Shorts (dikey 1080x1920): --vertical --data gfs_data.js --name gfs
-// three.js motoru: --engine three (src/engine3.js)
+// Motor: varsayılan three.js (src/engine3.js); eski WebGL2 motoru için --engine old (src/engine.js)
 const path=require('path'),fs=require('fs'),{spawn}=require('child_process');
 let chromium;try{({chromium}=require('playwright'));}catch(e){({chromium}=require('/opt/npm-tools/node_modules/playwright'));}
 const ROOT=path.resolve(__dirname,'..'),OUT=path.join(ROOT,'out');fs.mkdirSync(OUT,{recursive:true});

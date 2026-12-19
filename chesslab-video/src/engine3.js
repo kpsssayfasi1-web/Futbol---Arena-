@@ -3,7 +3,7 @@
 // Aynı taş geometrisi (engine.js: pawnG ... kingG), aynı sahne durumu (scene.js / fx.js), aynı tema renkleri.
 // Farkı: fiziksel tabanlı malzeme (cila katmanı, ortam yansıması), yumuşak gölge, ekran uzayı tahta yansıması.
 // Parlama yok (kilitli kural 2): ışık izi, bloom, flaş eklenmez; işaretler tahta dokusuna mat boyanır.
-// Sayfada THREE global olmalı (render/page.html ?engine=three ile three.module.js yükler).
+// Sayfada THREE global olmalı (render/page.html varsayılan olarak three.module.js yükler; ?engine=old eski motor).
 
 const E3 = 4.62;          // tahta üst yüzeyinin yarı genişliği (engine.js ile aynı)
 const TEX3 = 2048;        // tahta dokusu çözünürlüğü
