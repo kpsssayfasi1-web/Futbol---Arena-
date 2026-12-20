@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — piyonla-mat
 
-Video: `output/piyonla-mat.mp4` (66 sn) · Kapak: `output/piyonla-mat_kapak.jpg`
+Video: `output/piyonla-mat.mp4` (61 sn) · Kapak: `output/piyonla-mat_kapak.jpg`
 
 ## Başlık önerileri
 
