@@ -1,0 +1,451 @@
+{
+  "id": "piyonla-mat",
+  "title": "PİYONLA BEŞ MAT",
+  "subtitle": "Seri Matlar",
+  "fen": "3rr1k1/5pP1/5P1P/8/3q4/8/6K1/7R w - - 0 1",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "piyon"
+  ],
+  "verify": {
+    "unique": true
+  },
+  "source": "Beş özgün pozisyon, bu video için kurgulandı. Her birinde 1 hamlede tek mat piyon hamlesidir (chess.js ile bütün yasal hamleler denendi, Stockfish derinlik 24 ile doğrulandı): 1) g7# (şah f7 kaçış karesini tutuyor), 2) fxg4# (piyon atı alarak şah çekiyor; g5'i şah, h4'ü fil tutuyor), 3) exf7# (şahı kendi taşları kapatıyor, f7'deki piyonu c4'teki fil koruyor), 4) e6# (piyon şah çekmiyor, c3'teki filin çaprazını açıyor; g8'i g1'deki kale tutuyor), 5) h7# (g7'deki piyon f8 ve h8'i, f6'daki piyon g7'yi, h1'deki kale h7'yi tutuyor; rakibin d4'te veziri, d8 ve e8'de iki kalesi var).",
+  "scenes": [
+    {
+      "say": "Rakibin veziri ve iki kalesi var. Oyunu yine de bir piyon bitiriyor.",
+      "tag": "Piyonla mat",
+      "rings": [
+        [
+          "d4",
+          "red"
+        ],
+        [
+          "d8",
+          "red"
+        ],
+        [
+          "e8",
+          "red"
+        ],
+        [
+          "h6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.6,
+        1.0,
+        1.3,
+        3.2
+      ],
+      "focus": {
+        "squares": [
+          "d8",
+          "h6"
+        ],
+        "at": -0.2,
+        "hold": 4.2,
+        "zoom": 1.2
+      }
+    },
+    {
+      "fen": "7k/5K1p/6P1/8/8/8/8/r7 w - - 0 1",
+      "dive": "g6",
+      "tag": "Bir adım",
+      "say": "Beş pozisyon, beş mat. Hepsinde son hamleyi en küçük taş yapıyor.",
+      "rings": [
+        [
+          "h8",
+          "red"
+        ],
+        [
+          "g6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.6,
+        3.4
+      ],
+      "focus": {
+        "squares": [
+          "f7",
+          "h8",
+          "g6"
+        ],
+        "at": 0.9,
+        "hold": 3.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "İlkinde senin şahın kaçış karesini tutuyor. Piyon bir adım ilerliyor. Mat.",
+      "rings": [
+        [
+          "g8",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        0.8
+      ],
+      "move": "g7#",
+      "movesAt": [
+        2.8
+      ],
+      "banner": false,
+      "label": {
+        "text": "1. mat",
+        "square": "g7",
+        "at": 4.0
+      }
+    },
+    {
+      "fen": "2r5/8/6pp/7k/5Kn1/P4P2/7P/4B3 w - - 0 1",
+      "dive": "f3",
+      "tag": "Çapraz alma",
+      "say": "İkincide piyon düz gitmiyor, çapraz alıyor. Hedef, şahın yanındaki at.",
+      "rings": [
+        [
+          "g4",
+          "red"
+        ],
+        [
+          "h5",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.6,
+        3.4
+      ],
+      "focus": {
+        "squares": [
+          "f3",
+          "h5",
+          "g4",
+          "e1"
+        ],
+        "at": 0.9,
+        "hold": 3.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Atı alıp şah çekiyor. Kaçış karelerini senin filin ve şahın tutuyor.",
+      "move": "fxg4#",
+      "movesAt": [
+        0.4
+      ],
+      "rings": [
+        [
+          "h4",
+          "green"
+        ],
+        [
+          "g5",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        2.4,
+        3.0
+      ],
+      "banner": false,
+      "label": {
+        "text": "2. mat",
+        "square": "g4",
+        "at": 3.8
+      }
+    },
+    {
+      "fen": "r2qkb2/pp1pnp2/4P3/8/2B5/8/5PPP/6K1 w - - 0 1",
+      "dive": "e6",
+      "tag": "Kendi duvarı",
+      "say": "Üçüncüde rakibin şahı kendi taşlarından bir duvarın içinde.",
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ],
+        [
+          "d7",
+          "yellow"
+        ],
+        [
+          "e7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.6,
+        1.9,
+        2.2,
+        2.5
+      ],
+      "focus": {
+        "squares": [
+          "d8",
+          "f8",
+          "e6",
+          "c4"
+        ],
+        "at": 0.9,
+        "hold": 3.0,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Piyon yanındaki piyonu alıp şah çekiyor. Filin onu koruyor. Mat.",
+      "move": "exf7#",
+      "movesAt": [
+        0.4
+      ],
+      "lanes": [
+        [
+          "c4",
+          "f7",
+          "green"
+        ]
+      ],
+      "lanesAt": [
+        2.4
+      ],
+      "banner": false,
+      "label": {
+        "text": "3. mat",
+        "square": "f7",
+        "at": 3.6
+      },
+      "pause": 0.5
+    },
+    {
+      "fen": "r6k/ppp4p/8/4P3/8/2B5/PP3P1P/6RK w - - 0 1",
+      "dive": "e5",
+      "tag": "Açılan çapraz",
+      "say": "Ama dördüncüde piyon şah bile çekmiyor.",
+      "rings": [
+        [
+          "e5",
+          "yellow"
+        ],
+        [
+          "c3",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        0.6,
+        1.6
+      ],
+      "lanes": [
+        [
+          "c3",
+          "h8",
+          "yellow"
+        ]
+      ],
+      "lanesAt": [
+        2.2
+      ],
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "c3",
+          "h8"
+        ],
+        "at": 0.9,
+        "hold": 2.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Sadece filin önünden çekiliyor. Fil şah çekiyor, kale kaçış karesini tutuyor.",
+      "move": "e6#",
+      "movesAt": [
+        0.5
+      ],
+      "beams": [
+        [
+          "c3",
+          "h8",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        1.6
+      ],
+      "rings": [
+        [
+          "g8",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        3.4
+      ],
+      "banner": false,
+      "label": {
+        "text": "4. mat",
+        "square": "e6",
+        "at": 4.4
+      }
+    },
+    {
+      "fen": "3rr1k1/5pP1/5P1P/8/3q4/8/6K1/7R w - - 0 1",
+      "dive": "h6",
+      "tag": "Son piyon",
+      "say": "Beşincide rakibin ağır taşları duruyor. Hiçbiri kendi şahının yanında değil.",
+      "rings": [
+        [
+          "d4",
+          "red"
+        ],
+        [
+          "d8",
+          "red"
+        ],
+        [
+          "e8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        1.4,
+        1.7,
+        2.0
+      ],
+      "focus": {
+        "squares": [
+          "d8",
+          "h6"
+        ],
+        "at": 0.9,
+        "hold": 3.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Şahın dibindeki piyonun iki kaçış karesini tutuyor. Arkadaki piyon onu koruyor.",
+      "rings": [
+        [
+          "f8",
+          "green"
+        ],
+        [
+          "h8",
+          "green"
+        ],
+        [
+          "f6",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.4,
+        1.8,
+        3.4
+      ],
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "f8",
+          "h8",
+          "f6",
+          "g7"
+        ],
+        "at": 0.2,
+        "hold": 4.0,
+        "zoom": 1.5
+      }
+    },
+    {
+      "say": "Son piyon bir kare ilerliyor. Arkasındaki kale onu koruyor. Şah mat.",
+      "move": "h7#",
+      "movesAt": [
+        0.9
+      ],
+      "lanes": [
+        [
+          "h1",
+          "h7",
+          "green"
+        ]
+      ],
+      "lanesAt": [
+        2.4
+      ],
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "spotlight": [
+        "f7",
+        "f8",
+        "g7",
+        "g8",
+        "h7",
+        "h8"
+      ],
+      "pause": 1.0
+    }
+  ],
+  "cover": {
+    "scene": 12,
+    "lines": [
+      "PİYONLA",
+      "*BEŞ MAT*"
+    ],
+    "chip": "Seri Matlar",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Beş pozisyon, beş mat: hepsini piyon yapıyor ♟️",
+      "Satrancın en küçük taşıyla 5 şah mat | ChessLab",
+      "Piyonla mat nasıl yapılır? 5 farklı yol | Satranç"
+    ],
+    "description": "Beş ayrı pozisyon, beş şah mat. Hepsinde son hamleyi tahtanın en küçük taşı, piyon yapıyor: ileri adımla, çapraz almayla, şahı kendi taşlarının arasında yakalayarak ve bir kez de şah çekmeden, filin önünden çekilerek.\n\nVideoda:\n• g7#: şahın kaçış karesini tutuyor, piyon bir adım ilerliyor\n• fxg4#: piyon atı alarak şah çekiyor\n• exf7#: rakibin şahı kendi taşlarının arasında\n• e6#: piyon yoldan çekiliyor, fil mat ediyor\n• h7#: rakibin veziri ve iki kalesi var, mat piyondan geliyor\n\nPozisyonların hepsi özgün; Stockfish'e göre her birinde tek mat hamlesi piyonun.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#şahmat",
+      "#piyon",
+      "#1hamledemat",
+      "#satrançtaktikleri",
+      "#serimatlar"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "piyonla mat",
+      "piyon mat",
+      "1 hamlede mat",
+      "mat desenleri",
+      "şah mat",
+      "satranç taktikleri",
+      "piyon",
+      "chess",
+      "chess shorts",
+      "pawn checkmate",
+      "checkmate with a pawn"
+    ],
+    "pinnedComment": "Beş matın dördünde piyon şahı kendisi çekiyor. Birinde yalnızca yoldan çekiliyor ve mat filden geliyor. ♟️",
+    "relatedVideo": "Damiano'dan Kırlangıç Kuyruğuna: 7 Mat Deseni Daha"
+  }
+}
