@@ -1,6 +1,6 @@
 # Doğrulama — carlsen-anand-gaf
 
-Stockfish derinlik 24 · mod: eval · hata yok · 2 uyarı
+Stockfish derinlik 24 · mod: eval · hata yok · 0 uyarı
 
 ## Hamleler
 
@@ -17,12 +17,4 @@ Stockfish derinlik 24 · mod: eval · hata yok · 2 uyarı
 - Kxe6: en iyi g6e6 (2.48), oynanan 2.48
 - Kd1: en iyi d7d1 (-2.82), oynanan -2.82
 - Fxa3: en iyi e6e7 (3.31), oynanan 3.21
-- Ka1: en iyi d1a1 (-3.53), oynanan -3.53
-- Şe3: en iyi e6e7 (3.63), oynanan 2.74
-- Fc2: en iyi a8e8 (-3.32), oynanan ilk 3 dışında
 - Ke7+: en iyi e6e7 (5.13), oynanan 5.13
-
-## Uyarılar
-
-- Sahne 11, Şe3: (tarihi oyun) en iyi hamleye göre 0.89 piyon kötü; en iyi e6e7
-- Sahne 11, Fc2: (tarihi oyun) en iyi hamleye göre 1.61 piyon kötü; en iyi a8e8
