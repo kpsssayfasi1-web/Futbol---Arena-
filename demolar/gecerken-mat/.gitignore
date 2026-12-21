@@ -1,0 +1,9 @@
+B/tex/
+*/f/
+*/s/
+*/t/
+*.wav
+*.mp4
+*.npy
+*/l.txt
+__pycache__/
