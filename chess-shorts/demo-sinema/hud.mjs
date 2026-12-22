@@ -68,7 +68,7 @@ export function drawHud(x, t, s, project) {
   { const p = project(0.5, 0, 0.5); p[1] += 190; count(x, p, '1. PİYON', io(t, T.land1, T.land1 + 0.95, 0.12), seg(T.land1, T.land1 + 0.95, t)); }
   count(x, project(-1.5, 1.55, 0.5), '2. PİYON', io(t, T.land2, T.land2 + 0.85, 0.12), seg(T.land2, T.land2 + 0.85, t));
   // geri sarma işareti
-  const r = io(t, T.rewind0 + 0.02, T.rewind1 + 0.12, 0.12); if (r > 0) { x.save(); x.globalAlpha = r * (0.65 + 0.35 * Math.sin(t * 30)); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 20; for (const o of [0, 74]) { x.beginPath(); x.moveTo(470 + o, 262); x.lineTo(540 + o, 218); x.lineTo(540 + o, 306); x.closePath(); x.fill(); } x.restore(); }
+  const r = io(t, T.rewind0 + 0.2, T.rewind1 + 0.12, 0.12); if (r > 0) { x.save(); x.globalAlpha = r * (0.65 + 0.35 * Math.sin(t * 30)); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 20; for (const o of [0, 74]) { x.beginPath(); x.moveTo(470 + o, 262); x.lineTo(540 + o, 218); x.lineTo(540 + o, 306); x.closePath(); x.fill(); } x.restore(); }
   tag(x, 262, 'OYUNDA', io(t, 14.6, 17.4, 0.25), '#ffffff', 50, 10);
   blunder(x, project(-3.5, 1.35, 0.5), io(t, T.pawn1 - 0.02, 18.15, 0.08), seg(T.pawn1 - 0.02, T.pawn1 + 0.22, t));
   captions(x, t);

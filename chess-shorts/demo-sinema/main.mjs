@@ -305,7 +305,7 @@ function apply(t) {
   if (s.boom) { K.position.y = 4.9 * s.tau - 3.4 * s.tau * s.tau; K.position.x += 0.12 * s.tau; K.rotation.set(0.16 * s.tau * 2, s.tau * 1.2, -0.42 * s.tau); n.position.x += -0.5 * s.tau; n.position.z += -0.7 * s.tau; }
   mine.visible = !s.boom;
   const L = s.mine; ledMat.color.setRGB(3.2 * L + 0.12, 0.16 * L, 0.05 * L); hornTip.color.setRGB(1.5 * L + 0.08, 0.06 * L, 0.02 * L); mineL.intensity = 1.25 * L;
-  const bl = s.boom ? s.tau : 0; fireL.position.set(D2[0], 0.35 + bl * 1.2, D2[1]); fireL.intensity = s.boom ? 52 * Math.exp(-bl * 9) + 15 : 0;
+  const bl = s.boom ? s.tau : 0; fireL.position.set(D2[0], 0.35 + bl * 1.2, D2[1]); fireL.intensity = s.boom ? (t > T.rewind0 ? 10 : 52) * Math.exp(-bl * 9) + 15 : 0;
   { const C = camera(t); const a1 = past ? 0 : ss(T.boom + 0.22, T.boom + 0.42, t) * (1 - ss(T.rewind0, T.rewind0 + 0.2, t)); placeSign(sgMiss, C, [D2[0], 4.05, D2[1]], 1.2, a1, 0);
     const a2 = ss(19.15, 19.6, t); placeSign(sgWin, C, [0.48, 1.45, 2.5], 1.6, a2, 0.82 + 0.25 * (1 - a2)); }
   // kıvılcımlar
@@ -335,8 +335,8 @@ const fsScene = new THREE.Scene(), fsCam = new THREE.OrthographicCamera(-1, 1, 1
 const pass = (m, rt) => { fsq.material = m; R.setRenderTarget(rt); R.render(fsScene, fsCam); };
 const FV = 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const mk = (uni, frag, o = {}) => new THREE.ShaderMaterial({ uniforms: uni, vertexShader: FV, fragmentShader: 'varying vec2 vUv;' + frag, depthTest: false, depthWrite: false, ...o });
-const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, tN: { value: n3 }, uIP: { value: new THREE.Matrix4() }, uIV: { value: new THREE.Matrix4() }, uCP: { value: new THREE.Vector3() }, uWt: { value: 1 }, uJ: { value: 0 }, uFoc: { value: 5 }, uCoc: { value: 0 }, uAsp: { value: new THREE.Vector2(H / W, 1) }, uTau: { value: 0 }, uBoom: { value: 0 }, uMineI: { value: 0 }, uSpk: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector3(D2[0], 0, D2[1]) }, uShock: { value: new THREE.Vector4() } }, `
-  uniform sampler2D tC,tD;uniform highp sampler3D tN;uniform mat4 uIP,uIV;uniform vec3 uCP,uB;uniform float uWt,uJ,uFoc,uCoc,uTau,uBoom,uMineI;uniform vec2 uAsp;uniform vec4 uSpk,uShock;
+const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, tN: { value: n3 }, uIP: { value: new THREE.Matrix4() }, uIV: { value: new THREE.Matrix4() }, uCP: { value: new THREE.Vector3() }, uWt: { value: 1 }, uJ: { value: 0 }, uFoc: { value: 5 }, uCoc: { value: 0 }, uAsp: { value: new THREE.Vector2(H / W, 1) }, uFl: { value: 1 }, uTau: { value: 0 }, uBoom: { value: 0 }, uMineI: { value: 0 }, uSpk: { value: new THREE.Vector4() }, uB: { value: new THREE.Vector3(D2[0], 0, D2[1]) }, uShock: { value: new THREE.Vector4() } }, `
+  uniform sampler2D tC,tD;uniform highp sampler3D tN;uniform mat4 uIP,uIV;uniform vec3 uCP,uB;uniform float uWt,uJ,uFoc,uCoc,uTau,uBoom,uMineI,uFl;uniform vec2 uAsp;uniform vec4 uSpk,uShock;
   float ins(vec3 ro,vec3 rd,float tm,vec3 L){vec3 q=ro-L;float b=dot(rd,q);float s=1./sqrt(max(dot(q,q)-b*b,.0025));return s*(atan((tm+b)*s)-atan(b*s));}
   float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   float dens(vec3 p,out float heat){ vec3 q=p-uB; float R=.40+1.20*(1.-exp(-uTau*7.)); vec3 fl=vec3(0.,-uTau*.9,0.);
@@ -359,7 +359,7 @@ const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, 
     c+=vec3(1.,.05,.02)*uMineI*.007*ins(uCP,rd,tm,uB+vec3(0.,.03,0.));
     if(uSpk.w>0.)c+=vec3(1.,.42,.12)*uSpk.w*.013*ins(uCP,rd,tm,uSpk.xyz);
     if(uBoom>0.){
-      c+=vec3(1.,.42,.13)*(.055+.6*exp(-uTau*16.))*ins(uCP,rd,tm,uB+vec3(0.,.45,0.));
+      c+=vec3(1.,.42,.13)*(.055+.6*uFl*exp(-uTau*16.))*ins(uCP,rd,tm,uB+vec3(0.,.45,0.));
       vec3 ce=uB+vec3(0.,.55,0.);float Rb=2.35;vec3 oc=uCP-ce;float b=dot(oc,rd),h=b*b-dot(oc,oc)+Rb*Rb;
       if(h>0.){h=sqrt(h);float t0=max(-b-h,0.),t1=min(-b+h,tm);if(t1>t0){const int ST=20;float dt=(t1-t0)/float(ST);float t=t0+dt*fract(h21(gl_FragCoord.xy)+uJ);vec3 acc=vec3(0.);float tr=1.;
         for(int i=0;i<ST;i++){vec3 p=uCP+rd*t;float ht;float d=dens(p,ht);if(d>0.){float al=1.-exp(-d*dt*6.);
@@ -367,7 +367,7 @@ const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, 
           fire+=vec3(.12,.05,.02)*exp(-length(p-uB)*1.2);
           acc+=tr*al*fire;tr*=1.-al;if(tr<.02)break;}t+=dt;}
         c=c*tr+acc;}}
-      c+=vec3(1.,.75,.5)*1.7*exp(-uTau*38.);
+      c+=vec3(1.,.75,.5)*1.7*uFl*exp(-uTau*38.);
     }
     gl_FragColor=vec4(c*uWt,uWt);}`, { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquation: THREE.AddEquation, transparent: true });
 const downM = mk({ t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } }, `uniform sampler2D t;uniform vec2 px;uniform float first;vec3 s(float x,float y){vec3 c=texture2D(t,vUv+px*vec2(x,y)).rgb;if(first>.5){float l=max(c.r,max(c.g,c.b));c*=max(l-.85,0.)/max(l,1e-4);c=min(c,vec3(12.));}return c;}
@@ -410,7 +410,7 @@ export function render(t, ns = Math.round(clamp(NS * (0.6 + camSpeed(t) / 11), N
     const fd = setCam(cam, C, lx, ly, J[0] - 0.5, J[1] - 0.5, false); sky.position.copy(cam.position);
     R.setRenderTarget(rtS); R.render(scene, cam);
     const u = compM.uniforms; u.uIP.value.copy(cam.projectionMatrixInverse); u.uIV.value.copy(cam.matrixWorld); u.uCP.value.copy(cam.position); u.uWt.value = 1 / ns; u.uJ.value = (k * 0.61803) % 1; u.uFoc.value = fd; u.uCoc.value = C.ap / Math.tan(C.fov * Math.PI / 360) * 0.5;
-    u.uTau.value = s.tau; u.uBoom.value = s.boom ? 1 : 0; u.uMineI.value = s.mine; const sp = sparkL.position; u.uSpk.value.set(sp.x, sp.y, sp.z, fz.visible ? 1 : 0);
+    u.uTau.value = s.tau; u.uFl.value = t > T.rewind0 ? 0.12 : 1; u.uBoom.value = s.boom ? 1 : 0; u.uMineI.value = s.mine; const sp = sparkL.position; u.uSpk.value.set(sp.x, sp.y, sp.z, fz.visible ? 1 : 0);
     const sk = s.tau; u.uShock.value.set(0.4 + sk * 9, 0.16 + sk * 0.4, 0, s.boom ? 0.075 * Math.exp(-sk * 5.5) : 0);
     R.autoClear = false; pass(compM, rtA); R.autoClear = true;
   }
