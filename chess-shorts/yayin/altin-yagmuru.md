@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — altin-yagmuru
 
-Video: `output/altin-yagmuru.mp4` (60 sn) · Kapak: `output/altin-yagmuru_kapak.jpg`
+Video: `output/altin-yagmuru.mp4` (59 sn) · Kapak: `output/altin-yagmuru_kapak.jpg`
 
 ## Başlık önerileri
 

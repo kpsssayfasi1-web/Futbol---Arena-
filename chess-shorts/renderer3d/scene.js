@@ -576,7 +576,8 @@ function placeLabels(state, t) {
   const items = [];
   const mate = mateInfo(t);
   const mated = mate && mate.t >= st.t0 - 0.01; // matta amblem 2B katmanda (overlay.js drawMateBanner)
-  if (mated) { /* etiket yok */ } else if (st.label) {
+  // ara matta ("banner": false) amblem yok, onun yerine etiket çıkar (SHORTS-STANDARDI.md bölüm 1)
+  if (mated && st.banner !== false) { /* etiket yok */ } else if (st.label) {
     const L = typeof st.label === 'string' ? { text: st.label } : st.label;
     items.push({ text: L.text, at: st.t0 + (L.at ?? (lastMove ? landing(lastMove) - st.t0 + 0.15 : 0.4)), square: L.square || (lastMove && lastMove.to) || 'd4' });
   } else if (st.banner && lastMove) items.push({ text: st.banner.text, at: landing(lastMove) + 0.15, square: lastMove.to });
