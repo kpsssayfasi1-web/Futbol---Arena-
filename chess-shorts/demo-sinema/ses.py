@@ -59,7 +59,7 @@ for x in b:
 # şah kayıyor ve basıyor
 d=T['kt']-T['kf']; q=tt(d)/d; put(fx,bp(noise(d),500,2300)*np.sin(np.pi*q)**1.5,T['kf'],.10,-.2)
 put(fx,tap(.8),T['kt']-.03,.55); put(fx,thump(58,.8,6),T['kt']-.02,.7); put(fx,beep(990,.3),T['kt']+.03,.3)
-put(fx,whoosh(1.25,220,2600,.45),2.75,.34,.2); put(fx,thump(48,.7,7),3.95,.35)
+put(fx,whoosh(1.55,220,2600,.45),2.72,.34,.2); put(fx,thump(48,.7,7),4.3,.35)
 # kaçan yol açılıyor
 put(fx,whoosh(.8,900,7000,.9),T['vis']-.72,.3)
 x=tt(2.6); sh=sum(np.sin(2*np.pi*f*x*(1+.0015*np.sin(2*np.pi*4*x)))*a for f,a in [(587.3,.5),(880,.4),(1174.7,.3),(1760,.16),(2349,.1)])*np.exp(-x*1.7)*np.minimum(1,x*30); put(fx,sh,T['vis'],.15); put(fx,thump(44,1.2,4),T['vis'],.7)
@@ -83,6 +83,17 @@ put(fx,lp(noise(1.9),420)*np.exp(-x*2.6)*2.4,B,.8); put(fx,shatter(190,1.0,11),B
 x=tt(1.75); put(fx,(np.sin(2*np.pi*3150*x)*.05+np.sin(2*np.pi*4720*x)*.022)*np.minimum(1,x*4)*np.exp(-x*1.0),B+.18,.7)
 put(fx,lp(noise(1.75),170)*3*np.sin(np.pi*x/1.75),B+.1,.6)
 for h in (12.35,13.0): put(fx,thump(48,.5,8),h,.85); put(fx,thump(43,.5,9),h+.22,.55)
+# hata işareti (??): iki kısa pes nota · alınan piyon: yükselen iki çan
+def sting(): x=tt(.5); return sum(np.where(x>=o,np.tanh(2.2*np.sin(2*np.pi*f*(x-o)))*np.exp(-np.maximum(x-o,0)*13),0) for f,o in [(233.1,0),(174.6,.11)])
+for h in (T['kt']+.05,T['p1']): put(fx,lp(sting(),1600),h,.26)
+def bell(f): x=tt(.9); return sum(np.sin(2*np.pi*f*m*x)*np.exp(-x*k)*a for m,k,a in [(1,5,.5),(2.01,8,.25),(3.02,13,.14)])*np.minimum(1,x*300)
+for h,n in ((T['l1']+.03,(880,)),(T['l2']+.03,(880,1174.7))):
+    for i,f in enumerate(n): put(fx,bell(f),h+i*.09,.20,.1)
+# kaçan yolda büyüyen nabız: fitile kadar sıklaşan alçak bas
+notes=[73.4,73.4,110,73.4,87.3,73.4,110,130.8]; h=5.52; i=0
+while h<T['f1']-.1:
+    x=tt(.24); u=(h-5.52)/6.2; q=np.sin(2*np.pi*notes[i%8]*x)+.5*np.sin(4*np.pi*notes[i%8]*x)+.3*u*np.sin(6*np.pi*notes[i%8]*x)
+    put(amb,np.tanh(1.6*q)*np.minimum(1,x*250)*np.exp(-x*(17-7*u)),h,.10+.13*u,.25*(-1)**i); h+=.23; i+=1
 fx=rev(fx,2.0,.26); amb=rev(amb,2.4,.2)
 # geri sarma: patlamadan önceki gerçek ses ters çevrilip hızlandırılır
 seg=fx[int(6.6*SR):int(12.9*SR)][::-1]; d=T['rw1']-T['rw0']; idx=np.linspace(0,1,int(d*SR))**1.25*(len(seg)-2); r2=np.stack([np.interp(idx,np.arange(len(seg)),seg[:,c]) for c in (0,1)],1)
@@ -91,7 +102,7 @@ i=int(T['rw0']*SR); ew=np.linspace(.35,1,len(r2))[:,None]; fx[i:i+len(r2)]+=np.s
 put(fx,tap(.7),T['rw1'],.5); put(fx,thump(52,.7,7),T['rw1'],.8)
 # oyunda: piyon, şah çekiliyor, mayın sönüyor
 d=.7; q=tt(d)/d; put(fx,bp(noise(d),600,2600)*np.sin(np.pi*q)**1.5,T['p0'],.09,-.3); put(fx,tap(1.15),T['p1']-.05,.5,-.2); put(fx,thump(70,.4,11),T['p1']-.04,.4)
-put(fx,whoosh(.95,200,2200,.5),17.75,.28); d=.8; q=tt(d)/d; put(fx,bp(noise(d),500,2300)*np.sin(np.pi*q)**1.5,T['v0'],.1); put(fx,tap(.8),T['v1']-.04,.55); put(fx,thump(60,.6,8),T['v1']-.03,.6)
+put(fx,whoosh(1.45,200,2200,.45),17.85,.30); d=.8; q=tt(d)/d; put(fx,bp(noise(d),500,2300)*np.sin(np.pi*q)**1.5,T['v0'],.1); put(fx,tap(.8),T['v1']-.04,.55); put(fx,thump(60,.6,8),T['v1']-.03,.6)
 x=tt(.5); put(fx,np.sin(2*np.pi*np.cumsum(1480*np.exp(-x*3.2))/SR)*np.exp(-x*6),T['v1']-.2,.16)
 # kapanış: sıcak akor
 x=tt(2.0); ch=sum(np.sin(2*np.pi*f*x+i*.7)*a for i,(f,a) in enumerate([(73.4,.6),(146.8,.4),(220,.36),(293.7,.3),(370,.3),(440,.2),(587.3,.12)]))*np.minimum(1,x*5)*np.exp(-x*1.0); put(fx,ch,19.05,.26)

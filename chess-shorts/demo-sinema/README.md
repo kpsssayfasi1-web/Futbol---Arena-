@@ -9,10 +9,19 @@ onaylanana kadar Shorts standardı değildir (`SHORTS-STANDARDI.md` geçerli).
   **`hud.mjs`** altyazı, etiket, logo · **`ses.py`** seslendirme kesitleri (`vo/carlsen-anand-gaf`) ve sentezlenmiş efektler.
 * Hamleler gerçek kayıttan; kaçan yol 26...Axe5 27.Kxg8 Axc4+ (sonunda siyah iki piyon önde). Test: `test/demo-sinema.test.js`.
 
+## İkinci sürüm (22 Aralık 2026, kanal sahibi "daha iyi hale getir" dedi)
+
+* **Kamera:** mayına yakın planla açılır; "Rakibi bunu görmüyor" ve "Ama Anand mayını görmüyor" aynı kadrajdır (Anand'ın omzunun
+  arkasından mayına bakış). Kaçan yol yukarıdan izlenir, kaleler hamleyi kapatmaz. Dönüş hızı 140°/sn altında kalır (test eder).
+* **Yazılar:** cümlecik baştan ortalı durur, söylenen kelime yanar. Yeni: `??` hata işareti, "1. PİYON / 2. PİYON" sayacı,
+  "KALELER DEĞİŞİYOR" etiketi. "2 PİYON" ve "1–0" yazılarını artık taş kapatmaz.
+* **Görüntü:** gök ve cilalı zemin aynı pişmiş dokuyu okur (ufukta çizgi yok), ayrıntılı ateş ve duman, hızlı kamerada fazladan alt kare.
+* **Ses:** hata notası, piyon çanı, fitile doğru büyüyen alçak nabız. Seslendirme aynı kayıttır.
+
 ```bash
 cd chess-shorts && npm install && pip install numpy scipy
 node demo-sinema/onizle.js 2.7,7.0,12.6 /tmp/kareler.png          # kontrol kareleri
-node demo-sinema/kareler.js /tmp/fin 0.75 14 4                    # bütün kareler (~40 dk, 4 çekirdek)
+node demo-sinema/kareler.js /tmp/fin 0.85 12 4                    # bütün kareler (4 çekirdekte uzun sürer, kaldığı yerden devam eder)
 python3 demo-sinema/ses.py vo/carlsen-anand-gaf /tmp/mix.wav 2.6
 ffmpeg -framerate 30 -i /tmp/fin/%04d.jpg -i /tmp/mix.wav -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k -shortest output/demo-sinema.mp4
 ```

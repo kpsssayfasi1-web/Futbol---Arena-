@@ -23,3 +23,8 @@ test('kamera hiçbir taşın içinden geçmez', () => {
   const H = { p: .88, r: .97, n: 1.06, b: 1.23, k: 1.67 }, L = []; FEN.split(' ')[0].split('/').forEach((row, r) => { let f = 0; for (const c of row) { if (/\d/.test(c)) { f += +c; continue; } L.push([c.toLowerCase(), 'abcdefgh'[f] + (8 - r)]); f++; } });
   const bad = []; for (let t = 0; t < DUR; t += 1 / 60) { if (t > T.boom && t < T.rewind1) continue; const p = camera(t).pos; for (const [k, s] of L) { const [x, z] = sq(s); if (p[1] < H[k] + 0.08 && Math.hypot(p[0] - x, p[2] - z) < 0.42) bad.push([t.toFixed(2), s]); } } assert.deepEqual(bad, []);
 });
+test('kamera patlama anı dışında saniyede 140 dereceden hızlı dönmez', () => {
+  const dir = (t) => { const c = camera(t), d = c.tgt.map((v, i) => v - c.pos[i]), l = Math.hypot(...d); return d.map((v) => v / l); };
+  let worst = 0; for (let t = 0; t < DUR - 0.1; t += 0.05) { if (t > T.boom - 0.1 && t < T.boom + 0.3) continue; const a = dir(t), b = dir(t + 0.05); worst = Math.max(worst, Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) * 180 / Math.PI / 0.05); }
+  assert.ok(worst < 140, `en hızlı dönüş ${worst.toFixed(0)}°/sn`);
+});

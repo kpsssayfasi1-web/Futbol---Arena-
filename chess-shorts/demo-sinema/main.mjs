@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { clamp, lerp, ss, seg, rng, halton, sq } from './util.mjs';
-import { state, camera, T, fusePoint, FUSE, DUR } from './story.mjs';
+import { state, camera, camSpeed, T, fusePoint, FUSE, DUR } from './story.mjs';
 import { shatterPatch, shatterDepth, shellFromGeometry, tileShards } from './shards.mjs';
 import { drawHud, loadHud } from './hud.mjs';
 
@@ -26,24 +26,34 @@ const D2 = sq('d2');
   box('#ffc98a', 5, 1.0, 9, [6, 3, 10]); box('#dfe9ff', 2.2, 9, 2, [1, 11, -8]); box('#33506e', 1.2, 30, 4, [0, 1.5, -16]); box('#4a3520', 1.0, 30, 4, [0, 1.5, 16]);
   const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(e, 0.012).texture;
 }
-// --- arka plan: koyu degrade ve yumuşak bokeh lambalar
-const bgU = { uDim: { value: 1 }, uCool: { value: 0 } };
+// --- arka plan: karanlık salon. Bir kez dokuya pişirilir; gök ve cilalı zemin aynı dokuyu okur, ufukta çizgi kalmaz.
+const bgU = { uDim: { value: 1 }, uCool: { value: 0 }, tSky: { value: null }, uWarm: { value: 0 } };
+{
+  const rt = new THREE.WebGLRenderTarget(4096, 1024, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+  const m = new THREE.ShaderMaterial({ depthTest: false, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  void main(){float a=vUv.x*6.28318,el=vUv.y*1.5708;
+   vec3 c=vec3(.0045,.0065,.0115); c+=vec3(.020,.030,.052)*exp(-el*2.3);
+   // duvardaki geniş, yumuşak ışık huzmeleri
+   for(int i=0;i<7;i++){float ca=float(i)*.8976+.35+.25*h(vec2(float(i),2.));float d=abs(mod(a-ca+3.14159,6.28318)-3.14159);float w=.10+.16*el;float k=exp(-d*d/(w*w))*exp(-el*1.25);
+     c+=mix(vec3(.060,.034,.014),vec3(.012,.030,.062),step(.5,h(vec2(float(i),7.))))*k*.9;}
+   for(int L=0;L<3;L++){float s=L==0?5.5:L==1?9.5:17.;float n=floor(s*6.28318);vec2 g=vec2(a/6.28318*n,el*s+float(L)*.37);vec2 id=floor(g);
+     for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 q0=id+vec2(i,j);vec2 nn=vec2(mod(q0.x+n,n),q0.y);float r=h(nn+float(L)*31.);if(r<.70)continue;
+       vec2 o=.2+.6*vec2(h(nn+1.7+float(L)),h(nn+5.3));float rad=.10+.17*h(nn+9.1);float q=length(g-q0-o);
+       float disc=smoothstep(rad,rad*.90,q)*(.45+.55*smoothstep(rad*.45,rad*.97,q));
+       vec3 col=mix(vec3(1.,.56,.22),vec3(.30,.58,1.),step(.66,h(nn+2.2)));float y=(q0.y+o.y-float(L)*.37)/s;
+       c+=col*disc*.11*(.25+h(nn+4.))*exp(-pow((y-.20)*3.4,2.))*(L==0?.55:1.);}}
+   gl_FragColor=vec4(c,1.);}` });
+  const sc = new THREE.Scene(), msh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); msh.frustumCulled = false; sc.add(msh); R.setRenderTarget(rt); R.render(sc, new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1)); R.setRenderTarget(null); bgU.tSky.value = rt.texture;
+}
+const SKYF = `uniform sampler2D tSky;uniform float uDim,uCool,uWarm;
+  vec3 skyc(vec3 d,float lod){float el=abs(asin(clamp(d.y,-1.,1.)));vec2 u=vec2(atan(d.z,d.x)/6.28318+.5,clamp(el/1.5708,.002,.998));vec3 c;
+    if(lod>0.){c=vec3(0.);for(int i=0;i<9;i++)c+=textureLod(tSky,u+vec2(.0035,.055)*lod*vec2(float(i%3)-1.,float(i/3)-1.)+vec2(0.,.01),0.).rgb;c/=9.;}else c=textureLod(tSky,u,0.).rgb;
+    c=mix(c,c*vec3(.30,.80,1.5)+vec3(0.,.002,.006),uCool);c+=vec3(.055,.030,.012)*uWarm*exp(-el*2.6);return c*uDim;}`;
 const sky = new THREE.Mesh(new THREE.SphereGeometry(40, 48, 32), new THREE.ShaderMaterial({ side: 2, depthWrite: false, uniforms: bgU,
   vertexShader: 'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `varying vec3 vD;uniform float uDim,uCool;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
-  void main(){vec3 d=normalize(vD);float y=d.y;vec3 c=mix(vec3(.010,.015,.024),vec3(.030,.046,.070),exp(-pow((y-.12)*4.,2.)));
-   c+=vec3(.05,.028,.012)*exp(-pow((y-.03)*7.,2.));
-   float a=atan(d.z,d.x);
-   for(int L=0;L<2;L++){float s=L==0?9.:15.;vec2 g=vec2(a*s/3.14159*2.,(y+.02)*s*1.25+float(L)*7.);vec2 id=floor(g);
-     for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 n=id+vec2(i,j);vec2 nn=vec2(mod(n.x+400.,s*4.),n.y);float r=h(nn+float(L)*3.);
-       if(r<.66)continue;vec2 o=vec2(h(nn+1.7),h(nn+5.3));float rad=.16+.30*h(nn+9.1);float q=length(g-n-o);
-       float disc=smoothstep(rad,rad*.86,q)*(.55+.45*smoothstep(rad*.5,rad,q));
-       vec3 col=mix(vec3(1.,.62,.28),vec3(.35,.62,1.),step(.62,h(nn+2.2)));
-       c+=col*disc*.085*(.35+h(nn+4.))*exp(-pow((y-.16)*3.6,2.))*(L==0?1.:.7);}}
-   c=mix(c,c*vec3(.35,.8,1.25),uCool);
-   gl_FragColor=vec4(c*uDim,1.);}` }));
-scene.add(sky);
+  fragmentShader: `varying vec3 vD;${SKYF} void main(){gl_FragColor=vec4(skyc(normalize(vD),0.),1.);}` }));
+sky.renderOrder = 3; scene.add(sky); // opaklardan sonra: kapalı pikseller hiç hesaplanmaz
 
 // --- ortak shader değişkenleri
 const U = {
@@ -67,7 +77,7 @@ function patchPiece(m, dark) {
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor=mix(metalnessFactor,1.,band);')
       .replace('#include <opaque_fragment>', `
         float vm=vmask(vW); float fr=pow(1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.),2.7);
-        vec3 holo=mix(vec3(.34,.74,1.)*(fr*1.6+.05),vec3(.03,.30,1.)*(fr*1.5+.004),DK)+vec3(.1,.6,1.)*.10*smoothstep(.93,1.,sin(vW.y*46.-uTime*5.));
+        vec3 holo=mix(vec3(.34,.74,1.)*(fr*1.6+.05),vec3(.05,.34,.95)*(fr*fr*1.5+.002),DK)+vec3(.1,.6,1.)*.10*smoothstep(.93,1.,sin(vW.y*46.-uTime*5.));
         vec3 hero=vec3(1.,.42,.08)*(fr*1.9);
         outgoingLight=mix(outgoingLight,outgoingLight*mix(vec3(.10,.19,.32),vec3(.9),uHero)+mix(holo,hero,uHero),vm*.92);
         outgoingLight+=vec3(.25,.75,1.)*vfront(vW)*uVision*1.6*step(uWave,30.);
@@ -114,7 +124,7 @@ function patchBoard(m, shard) {
       .replace('#include <opaque_fragment>', `
         float top=smoothstep(.6,.95,abs(vNW.y));
         vec3 V=normalize(cameraPosition-vW); float NV=clamp(dot(V,vec3(0.,1.,0.)),0.,1.); float F=.035+.80*pow(1.-NV,4.2);
-        ${shard ? `diffuseColor.a=mix(.46,.40,vDk)+.30*(1.-top); outgoingLight*=mix(vec3(.30,.38,.44),vec3(.8),vDk); outgoingLight+=vec3(1.,.38,.09)*(1.-top)*.28+vec3(1.,.55,.2)*pow(1.-abs(dot(V,vNW)),3.)*1.2;` : `vec4 rp=uRefM*vec4(vW,1.); vec2 ruv=rp.xy/rp.w; float dst=length(cameraPosition-vW);
+        ${shard ? `diffuseColor.a=mix(.46,.40,vDk)+.30*(1.-top); outgoingLight*=mix(vec3(.30,.38,.44),vec3(.8),vDk); outgoingLight*=vec3(.55,.62,.68);outgoingLight+=vec3(.55,.80,.95)*(1.-top)*.16+vec3(1.,.66,.34)*pow(1.-abs(dot(V,vNW)),4.)*1.5;` : `vec4 rp=uRefM*vec4(vW,1.); vec2 ruv=rp.xy/rp.w; float dst=length(cameraPosition-vW);
         vec3 rf=texture2D(tRefl,ruv+uRefJ*mix(1.6,.55,vDk)).rgb; rf=min(rf,vec3(6.));
         outgoingLight+=rf*F*top*uRefOn*mix(.75,1.,vDk); diffuseColor.a=min(1.,diffuseColor.a+F*.8*top);`}
         outgoingLight=min(outgoingLight,vec3(mix(${shard ? '3.' : '.55'},${shard ? '3.' : '1.9'},smoothstep(.985,.999,abs(vNW.y))))); // piksel altı pah parlaması tırtık yapmasın
@@ -179,7 +189,9 @@ glass.frustumCulled = false; glass.castShadow = true; glass.customDepthMaterial 
   const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 4.65) / 9.3, 1 - (p.getZ(i) + 4.65) / 9.3);
   const f = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: tx, roughness: 0.28, clearcoat: 0.8, clearcoatRoughness: 0.1, envMapIntensity: 0.7 })); f.receiveShadow = true; scene.add(f);
 }
-const floorM = new THREE.MeshLambertMaterial({ color: 0x0b0d12 }); const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), floorM); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.82; scene.add(floor);
+const floorM = new THREE.ShaderMaterial({ uniforms: bgU, vertexShader: 'varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}',
+  fragmentShader: `varying vec3 vW;${SKYF} void main(){vec3 d=normalize(vW-cameraPosition);float r=length(vW.xz);float far=smoothstep(7.,34.,r);float F=.22+.6*pow(1.-abs(d.y),3.);
+    vec3 c=skyc(vec3(d.x,-d.y,d.z),1.)*mix(F,1.,far);float e=max(max(abs(vW.x),abs(vW.z))-4.65,0.);c*=mix(1.,.25,exp(-e*1.4));c+=vec3(.020,.013,.007)*exp(-e*.55)*(1.-exp(-e*2.))*uDim;gl_FragColor=vec4(c,1.);}` }); const floor = new THREE.Mesh(new THREE.PlaneGeometry(90, 90), floorM); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.82; scene.add(floor);
 // karoların arasındaki pirinç ızgara ve camın altındaki karanlık bölme
 {
   const parts = []; for (let i = -4; i <= 4; i++) { const a = new THREE.BoxGeometry(0.03, 0.08, 8); a.translate(i, -0.055, 0); const b = new THREE.BoxGeometry(8, 0.08, 0.03); b.translate(0, -0.055, i); parts.push(a, b); }
@@ -244,10 +256,11 @@ function sign(lines, w, bright) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 800 / 1400), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, color: new THREE.Color().setScalar(bright) })); m.renderOrder = 1; m.visible = false; scene.add(m); return m;
 }
 const sgMiss = sign([['KAÇAN FIRSAT', 104, 150, '#ffd9a0', 14], ['2 PİYON', 330, 440, '#ffffff', -4]], 3.15, 1.4);
-const sgWin = sign([['CARLSEN', 150, 130, '#ffcf87', 34], ['1–0', 470, 470, '#ffffff', -8]], 2.35, 0.95);
+const sgWin = sign([['CARLSEN', 150, 130, '#ffcf87', 34], ['1–0', 470, 470, '#ffffff', -8]], 1.75, 1.15);
+const sgCam = cam.clone();
 function placeSign(m, C, anchor, back, a, rise) {
   m.visible = a > 0.004; if (!m.visible) return; const p = new THREE.Vector3(...C.pos), f = new THREE.Vector3(...C.tgt).sub(p).normalize();
-  m.position.set(...anchor).addScaledVector(f, back); m.position.y += rise; m.lookAt(p); m.rotateZ(-C.roll); m.material.opacity = a;
+  m.position.set(...anchor).addScaledVector(f, back); m.position.y += rise; setCam(sgCam, C, 0, 0, 0, 0, false); m.quaternion.copy(sgCam.quaternion); m.material.opacity = a;
 }
 // --- kıvılcımlar (çizgi parçacık)
 const NSPK = 520, spk = [];
@@ -289,12 +302,12 @@ function apply(t) {
     const [hx, hz] = o.userData.home, dx = hx - D2[0], dz = hz - D2[1], d = Math.hypot(dx, dz); o.position.set(hx, 0, hz); o.rotation.set(0, o.userData.r0, 0);
     if (s.boom && d < 2.3) { const f = Math.pow(Math.max(0, 2.3 - d) / 2.3, 1.1), T1 = Math.max(0, s.tau - d * 0.02); o.position.x += dx / d * 3.0 * f * T1; o.position.z += dz / d * 3.0 * f * T1; o.position.y = Math.max(0, 5.2 * f * T1 - 3 * T1 * T1); const w = f * T1 * 3.4; o.rotateOnWorldAxis(_v.set(dz / d, 0, -dx / d), w); }
   }
-  if (s.boom) { K.position.y = 6.4 * s.tau - 4.6 * s.tau * s.tau; K.position.x += 0.12 * s.tau; K.rotation.set(0.16 * s.tau * 2, s.tau * 1.2, -0.42 * s.tau); n.position.x += -0.5 * s.tau; n.position.z += -0.7 * s.tau; }
+  if (s.boom) { K.position.y = 4.9 * s.tau - 3.4 * s.tau * s.tau; K.position.x += 0.12 * s.tau; K.rotation.set(0.16 * s.tau * 2, s.tau * 1.2, -0.42 * s.tau); n.position.x += -0.5 * s.tau; n.position.z += -0.7 * s.tau; }
   mine.visible = !s.boom;
   const L = s.mine; ledMat.color.setRGB(3.2 * L + 0.12, 0.16 * L, 0.05 * L); hornTip.color.setRGB(1.5 * L + 0.08, 0.06 * L, 0.02 * L); mineL.intensity = 1.25 * L;
   const bl = s.boom ? s.tau : 0; fireL.position.set(D2[0], 0.35 + bl * 1.2, D2[1]); fireL.intensity = s.boom ? 52 * Math.exp(-bl * 9) + 15 : 0;
-  { const C = camera(t); const a1 = past ? 0 : ss(T.boom + 0.22, T.boom + 0.42, t) * (1 - ss(T.rewind0, T.rewind0 + 0.2, t)); placeSign(sgMiss, C, [D2[0], 3.4, D2[1]], 1.9, a1, 0);
-    const a2 = ss(19.05, 19.55, t); placeSign(sgWin, C, [0.5, 1.25, 2.5], 3.2, a2 * 0.95, 1.28 + 0.25 * (1 - a2)); }
+  { const C = camera(t); const a1 = past ? 0 : ss(T.boom + 0.22, T.boom + 0.42, t) * (1 - ss(T.rewind0, T.rewind0 + 0.2, t)); placeSign(sgMiss, C, [D2[0], 4.05, D2[1]], 1.2, a1, 0);
+    const a2 = ss(19.15, 19.6, t); placeSign(sgWin, C, [0.48, 1.45, 2.5], 1.6, a2, 0.82 + 0.25 * (1 - a2)); }
   // kıvılcımlar
   sparks.visible = s.boom;
   const camP = s.boom ? new THREE.Vector3(...camera(t).pos) : null;
@@ -305,8 +318,7 @@ function apply(t) {
   if (fz.visible) fspk.forEach((p, i) => { const a = ((e * (3 + p[3] * 3) + p[0]) % 1), th = p[1] * 6.283 + Math.floor(e * (3 + p[3] * 3) + p[0]) * 2.4, sp = 0.25 + p[2] * 0.6; const vx = Math.cos(th) * sp, vz = Math.sin(th) * sp, vy = 0.9 + p[2]; _v.set(fp[0] + vx * a * 0.6, 0.02 + vy * a * 0.45 - 0.75 * a * a, fp[1] + vz * a * 0.6); _s.set(vx * 0.6, vy * 0.45 - 1.5 * a, vz * 0.6); _q.setFromUnitVectors(_X, _s.clone().normalize()); _m.compose(_v, _q, new THREE.Vector3(0.045 * (1 - a) + 0.008, 0.006, 0.006)); fz.setMatrixAt(i, _m); _c.setRGB(8, 3.2, 0.7).multiplyScalar(1 - a); fz.setColorAt(i, _c); });
   fz.instanceMatrix.needsUpdate = true; fz.instanceColor.needsUpdate = true;
   dustP.forEach((p, i) => { _m.makeScale(p[4], p[4], p[4]); _m.setPosition(p[0] + 0.12 * Math.sin(e * 0.5 + p[3]), p[1] + 0.08 * Math.sin(e * 0.4 + p[3] * 2), p[2]); dust.setMatrixAt(i, _m); }); dust.instanceMatrix.needsUpdate = true;
-  bgU.uCool.value = s.vision; bgU.uDim.value = 1 - 0.35 * s.vision;
-  floorM.color.setRGB(lerp(0.0033, 0.0004, s.vision), lerp(0.004, 0.002, s.vision), lerp(0.006, 0.005, s.vision));
+  bgU.uCool.value = s.vision; bgU.uDim.value = (1 - 0.2 * s.vision) * (s.boom ? 0.45 : 1); bgU.uWarm.value = (s.boom ? 1.6 * Math.exp(-s.tau * 1.5) : 0) + s.gold * 0.9;
   key.intensity = lerp(2.6, 0.75, s.vision) + s.gold * 0.5; dome.intensity = lerp(1.15, 0.8, s.vision); rim.intensity = lerp(1.7, 1.3, s.vision); scene.environmentIntensity = lerp(1, 0.55, s.vision);
   return s;
 }
@@ -327,10 +339,12 @@ const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, 
   uniform sampler2D tC,tD;uniform highp sampler3D tN;uniform mat4 uIP,uIV;uniform vec3 uCP,uB;uniform float uWt,uJ,uFoc,uCoc,uTau,uBoom,uMineI;uniform vec2 uAsp;uniform vec4 uSpk,uShock;
   float ins(vec3 ro,vec3 rd,float tm,vec3 L){vec3 q=ro-L;float b=dot(rd,q);float s=1./sqrt(max(dot(q,q)-b*b,.0025));return s*(atan((tm+b)*s)-atan(b*s));}
   float h21(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-  float dens(vec3 p,out float heat){ vec3 q=p-uB; float R=.42+1.25*(1.-exp(-uTau*7.)); 
-    vec3 e=q; e.y=(q.y-.30*R)/.72; float d=length(e);
-    float n=texture(tN,q*vec3(.42,.36,.42)+vec3(0.,-uTau*.9,0.)).r*.62+texture(tN,q*1.15-vec3(0.,uTau*1.1,0.)).r*.30+texture(tN,q*2.7).r*.14;
-    float sh=(R*(.40+1.02*n)-d)/R; heat=clamp(sh*1.7+.18-uTau*.5+(1.-d/R)*.35,0.,1.); return clamp(sh*5.,0.,1.)*step(-.05,p.y+.15); }
+  float dens(vec3 p,out float heat){ vec3 q=p-uB; float R=.40+1.20*(1.-exp(-uTau*7.)); vec3 fl=vec3(0.,-uTau*.9,0.);
+    vec3 wp=vec3(texture(tN,q*.55+fl+.13).r,texture(tN,q*.55+fl+.47).r,texture(tN,q*.55+fl+.81).r)-.5; vec3 k=q+wp*R*.95;
+    vec3 e=k; e.y=(k.y-.42*R)/.95; float d=length(e); float th=length(vec2(length(q.xz)-R*1.25,(q.y-.10)*2.6));
+    float n=texture(tN,k*.62+fl).r*.52+texture(tN,k*1.5+fl*1.3).r*.28+texture(tN,k*3.4).r*.14+texture(tN,k*7.1).r*.08; n=(n-.5)*1.9+.5;
+    float sh=(R*(.42+.86*n)-d)/R; float ring=(.34*n+.04-th)/R; heat=clamp(sh*1.55+.10-uTau*.55+(n-.5)*.55+(1.-d/R)*.22,0.,1.);
+    float body=clamp(sh*4.2,0.,1.),low=clamp(ring*3.,0.,1.)*.40; heat=mix(.30*n,heat,step(low,body)); return max(body,low)*smoothstep(-.12,.02,p.y); }
   void main(){
     vec2 uv=vUv; vec4 nd=vec4(uv*2.-1.,.5,1.); vec4 vp=uIP*nd; vec3 rd=normalize((uIV*vec4(normalize(vp.xyz/vp.w),0.)).xyz);
     if(uShock.w>0.){vec3 oc=uB+vec3(0.,.2,0.)-uCP;float tc=dot(oc,rd);float b=sqrt(max(dot(oc,oc)-tc*tc,0.));float x=(b-uShock.x)/uShock.y;float k=exp(-x*x)*uShock.w;vec3 c2=oc;vec4 pj=inverse(uIP)*inverse(uIV)*vec4(uB+vec3(0.,.2,0.),1.);vec2 cu=pj.xy/pj.w*.5+.5;uv+=normalize(uv-cu)*k*x*-1.*step(0.,tc);}
@@ -345,11 +359,11 @@ const compM = mk({ tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, 
     c+=vec3(1.,.05,.02)*uMineI*.007*ins(uCP,rd,tm,uB+vec3(0.,.03,0.));
     if(uSpk.w>0.)c+=vec3(1.,.42,.12)*uSpk.w*.013*ins(uCP,rd,tm,uSpk.xyz);
     if(uBoom>0.){
-      c+=vec3(1.,.42,.13)*(.085+.6*exp(-uTau*16.))*ins(uCP,rd,tm,uB+vec3(0.,.45,0.));
-      vec3 ce=uB+vec3(0.,.55,0.);float Rb=1.9;vec3 oc=uCP-ce;float b=dot(oc,rd),h=b*b-dot(oc,oc)+Rb*Rb;
-      if(h>0.){h=sqrt(h);float t0=max(-b-h,0.),t1=min(-b+h,tm);if(t1>t0){const int ST=13;float dt=(t1-t0)/float(ST);float t=t0+dt*fract(h21(gl_FragCoord.xy)+uJ);vec3 acc=vec3(0.);float tr=1.;
-        for(int i=0;i<ST;i++){vec3 p=uCP+rd*t;float ht;float d=dens(p,ht);if(d>0.){float al=1.-exp(-d*dt*7.5);
-          vec3 fire=mix(vec3(.018,.014,.013),vec3(1.5,.20,.02),smoothstep(.22,.55,ht));fire=mix(fire,vec3(4.2,1.35,.18),smoothstep(.5,.8,ht));fire=mix(fire,vec3(7.,4.6,1.7),smoothstep(.8,1.,ht));
+      c+=vec3(1.,.42,.13)*(.055+.6*exp(-uTau*16.))*ins(uCP,rd,tm,uB+vec3(0.,.45,0.));
+      vec3 ce=uB+vec3(0.,.55,0.);float Rb=2.35;vec3 oc=uCP-ce;float b=dot(oc,rd),h=b*b-dot(oc,oc)+Rb*Rb;
+      if(h>0.){h=sqrt(h);float t0=max(-b-h,0.),t1=min(-b+h,tm);if(t1>t0){const int ST=20;float dt=(t1-t0)/float(ST);float t=t0+dt*fract(h21(gl_FragCoord.xy)+uJ);vec3 acc=vec3(0.);float tr=1.;
+        for(int i=0;i<ST;i++){vec3 p=uCP+rd*t;float ht;float d=dens(p,ht);if(d>0.){float al=1.-exp(-d*dt*6.);
+          vec3 fire=mix(vec3(.020,.015,.013),vec3(1.1,.11,.012),smoothstep(.24,.50,ht));fire=mix(fire,vec3(3.4,.78,.07),smoothstep(.46,.68,ht));fire=mix(fire,vec3(6.5,3.0,.70),smoothstep(.66,.90,ht));fire=mix(fire,vec3(7.8,5.3,2.5),smoothstep(.92,1.,ht));
           fire+=vec3(.12,.05,.02)*exp(-length(p-uB)*1.2);
           acc+=tr*al*fire;tr*=1.-al;if(tr<.02)break;}t+=dt;}
         c=c*tr+acc;}}
@@ -381,7 +395,7 @@ function setCam(c, C, lx, ly, jx, jy, mir) {
   if (!mir) { c.projectionMatrix.elements[8] += jx * 2 / W; c.projectionMatrix.elements[9] += jy * 2 / H; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); }
   c.updateMatrixWorld(true); return fd;
 }
-export function render(t, ns = NS) {
+export function render(t, ns = Math.round(clamp(NS * (0.6 + camSpeed(t) / 11), NS, NS * 2.4))) {
   R.setRenderTarget(rtA); R.setClearColor(0, 0); R.clear();
   let s;
   for (let k = 0; k < ns; k++) {

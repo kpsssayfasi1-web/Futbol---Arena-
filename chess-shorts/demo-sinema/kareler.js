@@ -1,4 +1,4 @@
-// node par.js <klasör> <k> <n> <işçi> [t0] [t1] : kareleri paralel çizer, var olanı atlar
+// node kareler.js <klasör> <k> <n> <işçi> [t0] [t1] : kareleri paralel çizer, var olanı atlar
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const MT = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html' };
 const srv = http.createServer((q, r) => { const f = path.join(__dirname, '..', decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
