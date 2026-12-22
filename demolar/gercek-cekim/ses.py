@@ -32,7 +32,7 @@ for t0, d in E['rew']:
 f0 = rng.uniform(2300, 4700, 200); last = {}
 for t, v, both, i, x in E['coins']:
     if t - last.get(i, -1) < .045: continue
-    last[i] = t; put(coin, ping(f0[i] * rng.uniform(.985, 1.015), v, both), t, .030 * min(1.3, (v / 6) ** 1.2), float(np.clip(x / 6, -.7, .7)))
+    last[i] = t; put(coin, ping(f0[i] * rng.uniform(.985, 1.015), v, both), t, .019 * min(1.3, (v / 6) ** 1.2), float(np.clip(x / 6, -.7, .7)))
 for k, (f, t, _) in E['VO'].items():
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(D / f'assets/vo/{f}.mp3'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; x = np.frombuffer(r, np.float32).astype(float); x = x[:int(E['VO'][k][2] * SR)]; x[:240] *= np.linspace(0, 1, 240); x[-960:] *= np.linspace(1, 0, 960); put(vo, x, t)
 met = pyln.Meter(SR); vo *= 10 ** ((-15.5 - met.integrated_loudness(vo)) / 20)
