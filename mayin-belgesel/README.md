@@ -19,6 +19,7 @@ apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
 python timeline.py                                   # hamle ve zaman denetimi
 python render.py kare 1080 1920 4 0 0/1              # 4 çekirdekte yaklaşık 5 saat
 python sound.py ses
+python esitle.py <kareler> <duz>      # her 6. karenin ton farkını giderir; post.py bundan sonra <duz> klasörünü okur
 for k in 0 1 2 3; do python post.py kare parca $k/4 & done; wait
 printf "file '%s'\n" parca_{0..3}.mkv > liste.txt
 ffmpeg -f concat -safe 0 -i liste.txt -i ses/ses.wav -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -c:a aac -b:a 320k -movflags +faststart film.mp4
