@@ -79,7 +79,7 @@ CHAPTERS = [
         dict(s="Siyah fili çekmiyor. Onun yerine h piyonunu h5'e sürüyor.", mv="h5", hi=["çekmiyor."]),
         dict(s="Fil bedava duruyor, sen de onu alıyorsun.", mv="hxg4", hi=["bedava"]),
         dict(s="Siyah piyon g4'te geri alıyor ve asıl plan ortaya çıkıyor.", mv="hxg4", hi=["asıl", "plan"]),
-        dict(s="h dosyası açıldı: h8'deki kale şahının yanına kadar iniyor.", tts="Ha dosyası artık açık: h8'deki kale şahının yanına kadar iniyor.",
+        dict(s="h dosyası açıldı: h8'deki kale şahının yanına kadar iniyor.", tts="He dosyası artık açık: h8'deki kale şahının yanına kadar iniyor.",
              hi=["h8'deki", "kale"], ar=[("h8", "h1", "red")]),
         dict(s="g4'teki piyon da f3'teki atına saldırıyor.", hi=["atına"], ar=[("g4", "f3", "red")]),
         dict(s="Atını kurtarmak için e1'e çekiyorsun ve siyah vezir h4'e geliyor.", mv="Ne1 Qh4", hi=["h4'e"]),

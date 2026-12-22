@@ -1,11 +1,10 @@
-Toplam süre: 11.3 dk (676 sn), kelime: 1229, zamanlama: tahmin
-Sesle tahmini süre: 9.1 dk (9:07)
-  00 giris        0.4 →    43.5 sn  (43 sn)
-  01 vezir       43.8 →   134.6 sn  (91 sn)
-  02 kapi       134.9 →   229.6 sn  (95 sn)
-  03 bakma      229.9 →   321.2 sn  (91 sn)
-  04 sah        321.5 →   413.8 sn  (92 sn)
-  05 bagli      414.1 →   500.7 sn  (87 sn)
-  06 degisim    501.0 →   593.1 sn  (92 sn)
-  07 kale       593.4 →   674.1 sn  (81 sn)
+Toplam süre: 9.9 dk (593 sn), kelime: 1229, zamanlama: ses
+  00 giris        0.4 →    41.7 sn  (41 sn)
+  01 vezir       42.0 →   119.2 sn  (77 sn)
+  02 kapi       119.5 →   200.3 sn  (81 sn)
+  03 bakma      200.6 →   281.8 sn  (81 sn)
+  04 sah        282.1 →   364.6 sn  (83 sn)
+  05 bagli      364.9 →   442.0 sn  (77 sn)
+  06 degisim    442.3 →   523.4 sn  (81 sn)
+  07 kale       523.7 →   590.3 sn  (67 sn)
 Hata yok
