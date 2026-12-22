@@ -83,7 +83,9 @@ def frame(n):
         if D=='A': bl*=np.array([.55,.82,1.12],np.float32)
         bl=cv2.resize(bl,(W,H),interpolation=cv2.INTER_LINEAR); f=255-(255-f)*(255-np.clip(bl,0,255))/255
     f*=VG
-    if D=='A': f+=GR[n%6]; f=(f-3)*1.03
+    if D=='A':                                                    # sıcak tonları doyur, gölgeyi telefona göre aç
+        lm=f@np.array([.11,.59,.30],np.float32); wr=np.clip((f[...,2]-f[...,0]-25)/110,0,1); f=lm[...,None]*(1-.10*wr[...,None])+(f-lm[...,None])*(1+.75*wr[...,None])
+        f=255*(np.clip(f,0,255)/255)**.84; f+=GR[n%6]; f=(f-3)*1.03
     if D=='B': f+=GR[i%6]*.6
     # altyazı
     tc=(i/SRC if D=='B' else t)
