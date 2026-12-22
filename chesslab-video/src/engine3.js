@@ -80,7 +80,8 @@ class Renderer3 {
     this.top = new T.Mesh(new T.PlaneGeometry(2 * E3, 2 * E3), this.boardMat); this.top.rotation.x = -Math.PI / 2; this.top.receiveShadow = true; this.scene.add(this.top);
     // oklar ve tozlar (engine.js FX/PT gölgelendiricileri, ton eşlemesiz: aynı renk)
     this.fxGeo = new T.BufferGeometry();
-    this.fxMesh = new T.Mesh(this.fxGeo, new T.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { uT: { value: 0 } },
+    // DoubleSide: ok gövdesinin üçgen yönü uçtakinin tersidir, tek yüzde gövde çizilmez
+    this.fxMesh = new T.Mesh(this.fxGeo, new T.ShaderMaterial({ side: T.DoubleSide, transparent: true, depthWrite: false, toneMapped: false, uniforms: { uT: { value: 0 } },
       vertexShader: 'attribute vec4 aC;attribute vec2 aU;varying vec4 vC;varying vec2 vU;void main(){vC=aC;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
       fragmentShader: `uniform float uT;varying vec4 vC;varying vec2 vU;void main(){float ax=abs(vU.x);float e=1.-smoothstep(.8,1.,ax);vec3 c=vC.rgb;float al=vC.a*e;
         if(vU.y>=0.){float f=fract((vU.y-uT*1.4)*2.2);float band=smoothstep(.0,.06,f)*(1.-smoothstep(.42,.5,f));c*=1.-band*.28;al*=mix(.35,1.,smoothstep(.28,.75,vU.y));}
