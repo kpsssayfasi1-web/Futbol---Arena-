@@ -1,4 +1,4 @@
-// 2B katman: tek satır kelime kelime altyazı, ince etiketler, logo. Zamanlar seslendirmenin gerçek kelime zamanlarıdır.
+// 2B katman: sunucu maskot, tek satırlık konuşma balonu, etiketler, logo. Zamanlar seslendirmenin gerçek kelime zamanlarıdır.
 import { clamp, ss, seg, outBack, outCubic } from './util.mjs';
 import { T } from './story.mjs';
 const G = '#ffc75a', Wt = '#ffffff', RED = '#ff7a62';
@@ -14,22 +14,39 @@ export const CH = [
   at(V8, [['Ama', 0, .36], ['Anand', .36, .8]]), at(V8, [['mayını', .8, 1.32, RED], ['görmüyor.', 1.32, 1.9]]), at(V8, [['Piyonunu', 2.0, 2.46], ['bir', 2.46, 2.68], ['kare', 2.68, 2.88]]), at(V8, [['ileri', 2.88, 3.18], ['sürüyor.', 3.18, 3.6]]),
   at(V11, [['Hatayı', 3.14, 3.48], ['yapan', 3.48, 3.9]]), at(V11, [['şampiyon', 3.9, 4.5], ['kazanıyor.', 4.5, 5.1]]),
 ];
-let logo;
-export async function loadHud() { logo = new Image(); logo.src = '/branding/kapak-logo.png'; await logo.decode(); await Promise.all(['900 40px Pop', '800 40px Pop', '600 40px Pop'].map((f) => document.fonts.load(f, 'İŞĞı'))); }
-const CY = 1462, FS = 92;
-function captions(x, t) {
-  let i = -1; CH.forEach((c, k) => { if (t >= c[0].s - 0.1) i = k; }); if (i < 0) return;
-  const c = CH[i], nx = CH[i + 1], end = Math.min(c[c.length - 1].e + 0.3, nx ? nx[0].s - 0.1 : 99); const a = ss(c[0].s - 0.1, c[0].s, t) * (1 - ss(end - 0.08, end, t)); if (a <= 0) return;
-  x.save(); let fs = FS; x.font = `900 ${fs}px Pop`; const sum = () => c.reduce((q, w) => q + x.measureText(w.w).width, 0) + fs * 0.26 * (c.length - 1); let tot = sum();
-  if (tot > 900) { fs *= 900 / tot; x.font = `900 ${fs}px Pop`; tot = sum(); }
-  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; let px = 540 - tot / 2;
-  // cümlecik baştan ortalı durur; söylenmeyen kelime soluk, söylenen kelime yanar (yazı sola kaymış görünmez)
-  for (const w of c) {
-    const wd = x.measureText(w.w).width, k = seg(w.s - 0.04, w.s + 0.12, t), on = k > 0 && t < w.e + 0.02, sc = 1 + 0.07 * Math.sin(Math.PI * seg(w.s - 0.04, w.s + 0.22, t));
-    x.save(); x.globalAlpha = a * (0.42 + 0.58 * k); x.translate(px + wd / 2, CY); x.scale(sc, sc);
-    x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 24; x.shadowOffsetY = 5; x.strokeStyle = 'rgba(6,8,14,.9)'; x.lineWidth = 15; x.strokeText(w.w, -wd / 2, 0);
-    x.shadowColor = 'transparent'; x.fillStyle = k > 0 ? w.c || (on ? G : Wt) : Wt; x.fillText(w.w, -wd / 2, 0); x.restore(); px += wd + fs * 0.26;
-  }
+// sessiz kapanış yazısı (kural: video doruk anında biter, ardından en fazla 1,5 sn yazı)
+const LINES = [...CH, [{ w: 'CHESSLAB', s: 20.55, e: 20.55, c: '#f5c04a', mute: 1 }, { w: '·', s: 20.55, e: 20.55, mute: 1 }, { w: 'ABONE OL', s: 20.55, e: 20.55, mute: 1 }]];
+let logo, env = null;
+export async function loadHud() {
+  logo = new Image(); logo.src = '/branding/kapak-logo.png'; await logo.decode(); await Promise.all(['900 40px Pop', '800 40px Pop', '600 40px Pop', '700 40px Poppins', '800 40px Poppins'].map((f) => document.fonts.load(f, 'İŞĞı')));
+  const r = await fetch('/demo-sinema/zarf.json'); if (r.ok) env = await r.json(); // seslendirmenin yükseklik eğrisi: dudaklar bununla oynar
+}
+// --- sunucu maskot (renderer/mascot.js): [zaman, ruh hâli, zıplama, tahtaya bakış]
+const CARD = { x: 842, y: 118, s: 206 };
+export const MOODS = [[-1, 'worried', 0, 1], [T.kingTo, 'shock', 1, 1], [3.45, 'smug', 0, 1], [4.8, 'think', 0, 0], [5.9, 'smile', 0, 1], [T.land1, 'excited', 1, 1], [T.rook1, 'smile', 0, 1], [T.land2, 'excited', 1, 1],
+  [T.fuse0, 'worried', 0, 1], [T.boom, 'shock', 1, 0], [T.rewind0, 'neutral', 0, 0], [14.45, 'think', 0, 1], [15.3, 'worried', 0, 1], [T.pawn1, 'shock', 1, 1], [T.leave0, 'smile', 0, 1], [19.0, 'excited', 1, 0]];
+function host(x, t) {
+  const CS = window.CS; let i = 0; MOODS.forEach((m, k) => { if (m[0] <= t) i = k; }); const c = MOODS[i], pr = MOODS[Math.max(0, i - 1)], age = t - c[0]; const e = env ? env.v[Math.min(env.v.length - 1, Math.floor(t * env.fps))] : 0;
+  const speaking = CH.some((g) => g.some((w) => w.e > w.s && !w.mute && t >= w.s - 0.03 && t <= w.e + 0.05)); x.save(); x.translate(CARD.x, CARD.y); x.scale(CARD.s / 252, CARD.s / 252); CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 };
+  CS.drawMascot(x, { t, mood: c[1], prevMood: pr[1], moodP: seg(c[0], c[0] + 0.22, t), speaking, envelope: clamp(e * 1.5), look: c[3] ? [-5, 6] : null, pop: c[2] && age < 0.5 ? Math.sin(age / 0.5 * Math.PI) : 0 }, 'CHESSLAB', GOLD); x.restore();
+}
+// --- konuşma balonu: maskota yaslanır, tek satır; söylenen kelime altın olur ve altı çizilir
+const GOLD = '#f5c04a', FS = 66, RIGHT = 806, CY = 221, BH = 126;
+export const MAXW = 716;
+function shape(x, x0, w) { const y0 = CY - BH / 2, r = x0 + w; x.beginPath(); x.roundRect(x0, y0, w, BH, 34); x.moveTo(r - 4, CY - 19); x.lineTo(r + 29, CY + 3); x.lineTo(r - 4, CY + 22); x.closePath(); }
+function outline(x, x0, w) { const y0 = CY - BH / 2, r = x0 + w, q = 33; x.beginPath(); x.moveTo(r, CY - 19); x.lineTo(r, y0 + q); x.arcTo(r, y0, r - q, y0, q); x.lineTo(x0 + q, y0); x.arcTo(x0, y0, x0, y0 + q, q); x.lineTo(x0, y0 + BH - q); x.arcTo(x0, y0 + BH, x0 + q, y0 + BH, q); x.lineTo(r - q, y0 + BH); x.arcTo(r, y0 + BH, r, y0 + BH - q, q); x.lineTo(r, CY + 21); x.lineTo(r + 29, CY + 3); x.closePath(); }
+function bubble(x, t) {
+  let i = -1; LINES.forEach((c, k) => { if (t >= c[0].s - 0.1) i = k; }); if (i < 0) i = 0; const c = LINES[i], nx = LINES[i + 1], last = c[c.length - 1];
+  const end = nx ? Math.min(last.e + 0.45, nx[0].s - 0.1) : 99, gap = nx && nx[0].s - 0.1 - end > 0.02; const a = (i ? ss(c[0].s - 0.1, c[0].s - 0.02, t) : 1) * (gap ? 1 - ss(end - 0.1, end, t) : 1); if (a <= 0) return;
+  x.save(); x.font = `800 ${FS}px Pop`; const sp = FS * 0.36, ws = c.map((w) => x.measureText(w.w).width); let tot = ws.reduce((q, v) => q + v, 0) + sp * (c.length - 1); const f = Math.min(1, (MAXW - 72) / tot); const w = tot * f + 72, x0 = RIGHT - w, y0 = CY - BH / 2;
+  x.globalAlpha = a; const k0 = i ? outBack(seg(c[0].s - 0.1, c[0].s + 0.14, t), 1.8) : 1, sc = 0.93 + 0.07 * k0; x.translate(RIGHT, CY); x.scale(sc, sc); x.translate(-RIGHT, -CY);
+  x.save(); x.shadowColor = 'rgba(0,0,0,.62)'; x.shadowBlur = 34; x.shadowOffsetY = 10; x.fillStyle = '#10182c'; shape(x, x0, w); x.fill(); x.restore();
+  x.save(); shape(x, x0, w); x.clip(); x.filter = 'blur(18px)'; x.drawImage(x.canvas, x0 - 40, y0 - 40, w + 110, BH + 80, x0 - 40, y0 - 40, w + 110, BH + 80); x.filter = 'none';
+  let g = x.createLinearGradient(0, y0, 0, y0 + BH); g.addColorStop(0, 'rgba(32,45,78,.80)'); g.addColorStop(1, 'rgba(12,18,34,.92)'); x.fillStyle = g; x.fillRect(x0 - 2, y0, w + 40, BH); g = x.createLinearGradient(0, y0, 0, y0 + BH * 0.5); g.addColorStop(0, 'rgba(255,255,255,.17)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(x0 - 2, y0, w + 40, BH * 0.5); x.restore();
+  x.strokeStyle = 'rgba(245,192,74,.62)'; x.lineWidth = 2.6; x.lineJoin = 'round'; outline(x, x0 + 1, w - 2); x.stroke();
+  x.translate(x0 + 36, CY + 3); x.scale(f, f); x.textAlign = 'center'; x.textBaseline = 'middle'; let px = 0;
+  c.forEach((q, k) => { const said = q.mute || t >= q.s - 0.03, on = !q.mute && said && t < q.e + 0.03, z = 1 + 0.06 * Math.sin(Math.PI * seg(q.s - 0.04, q.s + 0.2, t)); x.save(); x.translate(px + ws[k] / 2, 0); x.scale(z, z); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowOffsetY = 3; x.fillStyle = on ? GOLD : said ? q.c || Wt : '#93a0bb'; x.fillText(q.w, 0, 0); x.restore();
+    const u = on ? outCubic(seg(q.s - 0.03, q.s + 0.12, t)) : 0; if (u > 0) { x.fillStyle = GOLD; x.beginPath(); x.roundRect(px + ws[k] * (1 - u) / 2, FS * 0.57, ws[k] * u, 7, 3.5); x.fill(); } px += ws[k] + sp; });
   x.restore();
 }
 // hata işareti: taşın yanında "??"
@@ -43,34 +60,33 @@ function count(x, p, text, a, k) {
   if (a <= 0 || !p[2]) return; x.save(); x.globalAlpha = clamp(a); x.font = '900 74px Pop'; const w = x.measureText(text).width; x.translate(clamp(p[0], w / 2 + 60, 1020 - w / 2), clamp(p[1], 420, 1250) - 40 * outCubic(clamp(k))); const sc = 0.5 + 0.5 * outBack(clamp(k * 2.2), 2.4); x.scale(sc, sc);
   x.textAlign = 'center'; x.lineJoin = 'round'; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 24; x.strokeStyle = 'rgba(6,8,14,.9)'; x.lineWidth = 14; x.strokeText(text, 0, 0); x.shadowColor = 'transparent'; x.fillStyle = G; x.fillText(text, 0, 0); x.restore();
 }
-// taşı gösteren ince etiket: nokta, çizgi, isim
-function plate(x, p, text, sub, a, side = 1, len = 70) {
-  if (a <= 0 || !p[2]) return; const k = outCubic(clamp(a)); x.save(); x.globalAlpha = clamp(a * 1.4); const [X, Y] = p, x2 = X + side * len * k, y2 = Y - 70 * k;
-  x.strokeStyle = G; x.lineWidth = 3; x.beginPath(); x.moveTo(X, Y); x.lineTo(x2, y2); x.lineTo(x2 + side * 210 * k, y2); x.stroke(); x.fillStyle = G; x.beginPath(); x.arc(X, Y, 7, 0, 7); x.fill();
-  x.beginPath(); x.rect(Math.min(x2, x2 + side * 330 * k), y2 - 90, 330 * k, 150); x.clip(); x.textAlign = side > 0 ? 'left' : 'right'; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 16;
-  x.fillStyle = '#fff'; x.font = '900 50px Pop'; x.fillText(text, x2 + side * 6, y2 - 16); x.fillStyle = '#d5dbe4'; x.font = '800 32px Pop'; x.fillText(sub, x2 + side * 6, y2 + 42); x.restore();
+// taşı gösteren etiket: koyu cam kart, altın çizgi, isim
+function plate(x, p, text, sub, a, side = 1, len = 70, rise = 60) {
+  if (a <= 0 || !p[2]) return; const k = outCubic(clamp(a)); x.save(); x.globalAlpha = clamp(a * 1.4); x.font = '900 58px Pop'; const w1 = x.measureText(text).width; x.font = '600 33px Pop'; const w = Math.max(w1, x.measureText(sub).width) + 56, h = 142;
+  const [X, Y] = p, x2 = X + side * len * k, y2 = Y - rise * k, bx = clamp(side > 0 ? x2 : x2 - w, 40, 1040 - w), by = y2 - h / 2; x.strokeStyle = G; x.lineWidth = 4; x.beginPath(); x.moveTo(X, Y); x.lineTo(side > 0 ? bx : bx + w, y2); x.stroke(); x.fillStyle = G; x.beginPath(); x.arc(X, Y, 9, 0, 7); x.fill();
+  x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 28; x.shadowOffsetY = 8; x.fillStyle = 'rgba(11,16,30,.90)'; x.beginPath(); x.roundRect(bx, by, w, h, 26); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = G; x.beginPath(); x.roundRect(side > 0 ? bx : bx + w - 8, by + 22, 8, h - 44, 4); x.fill();
+  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '900 58px Pop'; x.fillText(text, bx + 28, by + 70); x.fillStyle = '#c9d2e2'; x.font = '600 33px Pop'; x.fillText(sub, bx + 28, by + 114); x.restore();
 }
 function tag(x, y, text, a, col = '#fff', px = 34, ls = 8) {
-  if (a <= 0) return; x.save(); x.globalAlpha = a; x.font = `800 ${px}px Pop`; x.letterSpacing = ls + 'px'; x.textAlign = 'center'; x.fillStyle = col; x.shadowColor = 'rgba(0,0,0,.8)'; x.shadowBlur = 18; x.fillText(text, 540 + ls / 2, y);
-  const w = x.measureText(text).width; x.shadowBlur = 0; x.strokeStyle = col; x.lineWidth = 2.5; const l = 60 * a; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(540 + s * (w / 2 + 22), y - px * 0.34); x.lineTo(540 + s * (w / 2 + 22 + l), y - px * 0.34); x.stroke(); } x.restore();
+  if (a <= 0) return; x.save(); x.globalAlpha = a; x.font = `900 ${px}px Pop`; x.letterSpacing = ls + 'px'; x.textAlign = 'center'; x.textBaseline = 'middle'; const w = x.measureText(text).width + 70, h = px * 1.75, dy = 14 * (1 - a);
+  x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 24; x.shadowOffsetY = 6; x.fillStyle = 'rgba(9,14,27,.82)'; x.beginPath(); x.roundRect(540 - w / 2, y - h / 2 + dy, w, h, h / 2); x.fill(); x.shadowColor = 'transparent'; x.strokeStyle = col; x.globalAlpha = a * 0.6; x.lineWidth = 2.5; x.stroke(); x.globalAlpha = a; x.fillStyle = col; x.fillText(text, 540 + ls / 2, y + 3 + dy); x.restore();
 }
+const TAGY = 408;
 const io = (t, a, b, f = 0.25) => ss(a, a + f, t) * (1 - ss(b - f, b, t));
 export function drawHud(x, t, s, project) {
-  // küçük saydam at logosu
-  const wm = ss(3.1, 3.5, t) * (1 - ss(T.logo - 0.2, T.logo + 0.1, t)); if (wm > 0) { x.save(); x.globalAlpha = 0.5 * wm; x.drawImage(logo, 20, 20, 285, 400, 54, 110, 68, 95); x.restore(); }
-  tag(x, 262, 'SOÇİ, 2014', io(t + 0.3, 0.0, 1.75, 0.2), '#ffffff', 46, 10);
+  x.save(); x.globalAlpha = 0.55; x.drawImage(logo, 20, 20, 285, 400, 34, 40, 46, 64); x.restore();
+  tag(x, TAGY, 'SOÇİ, 2014', io(t + 0.3, 0.0, 1.55, 0.2), '#ffffff', 42, 7);
   const K = (dx, y) => project(s.king[0] + dx, y + s.king[1], s.king[2]);
   plate(x, K(0.12, 1.2), 'CARLSEN', 'Dünya şampiyonu', io(t, 1.6, 2.95, 0.25), 1, 110);
   blunder(x, K(-0.46, 1.5), io(t, T.kingTo + 0.03, 3.3, 0.08), seg(T.kingTo + 0.03, T.kingTo + 0.26, t));
-  plate(x, project(-2.5, 1.45, -2.5), 'ANAND', 'Eski şampiyon', io(t, 4.12, 5.0, 0.2), 1, 60);
-  tag(x, 262, 'KAÇAN FIRSAT', io(t, 5.0, 6.75, 0.25), '#8fdcff', 50, 10);
-  tag(x, 262, 'KALELER DEĞİŞİYOR', io(t, T.rook0 - 0.05, 8.95, 0.2), '#8fdcff', 46, 7);
-  { const p = project(0.5, 0, 0.5); p[1] += 190; count(x, p, '1. PİYON', io(t, T.land1, T.land1 + 0.95, 0.12), seg(T.land1, T.land1 + 0.95, t)); }
+  plate(x, project(-2.5, 1.66, -2.5), 'ANAND', 'Eski şampiyon', io(t, 4.12, 5.0, 0.2), 1, 90, 250);
+  tag(x, TAGY, 'KAÇAN FIRSAT', io(t, 5.0, 6.75, 0.25), '#8fdcff', 46, 7);
+  tag(x, TAGY, 'KALELER DEĞİŞİYOR', io(t, T.rook0 - 0.05, 8.95, 0.2), '#8fdcff', 44, 5);
+  { const p = project(0.5, 0, 0.5); p[1] += 190; count(x, p, '1. PİYON', io(t, T.land1, T.land1 + 0.62, 0.12), seg(T.land1, T.land1 + 0.62, t)); }
   count(x, project(-1.5, 1.55, 0.5), '2. PİYON', io(t, T.land2, T.land2 + 0.85, 0.12), seg(T.land2, T.land2 + 0.85, t));
   // geri sarma işareti
-  const r = io(t, T.rewind0 + 0.2, T.rewind1 + 0.12, 0.12); if (r > 0) { x.save(); x.globalAlpha = r * (0.65 + 0.35 * Math.sin(t * 30)); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 20; for (const o of [0, 74]) { x.beginPath(); x.moveTo(470 + o, 262); x.lineTo(540 + o, 218); x.lineTo(540 + o, 306); x.closePath(); x.fill(); } x.restore(); }
-  tag(x, 262, 'OYUNDA', io(t, 14.6, 17.4, 0.25), '#ffffff', 50, 10);
+  const r = io(t, T.rewind0 + 0.2, T.rewind1 + 0.12, 0.12); if (r > 0) { x.save(); x.globalAlpha = r * (0.65 + 0.35 * Math.sin(t * 30)); x.fillStyle = '#fff'; x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 20; for (const o of [0, 74]) { x.beginPath(); x.moveTo(470 + o, 408); x.lineTo(540 + o, 364); x.lineTo(540 + o, 452); x.closePath(); x.fill(); } x.restore(); }
+  tag(x, TAGY, 'GERÇEK OYUN', io(t, 14.6, 17.4, 0.25), '#ffffff', 44, 7);
   blunder(x, project(-3.5, 1.35, 0.5), io(t, T.pawn1 - 0.02, 18.15, 0.08), seg(T.pawn1 - 0.02, T.pawn1 + 0.22, t));
-  captions(x, t);
-  const L = ss(T.logo, T.logo + 0.45, t); if (L > 0) { x.save(); x.globalAlpha = L; const w = 500 * (0.94 + 0.06 * outCubic(L)); x.drawImage(logo, 540 - w / 2, 118, w, w * logo.height / logo.width); x.restore(); }
+  bubble(x, t); host(x, t);
 }

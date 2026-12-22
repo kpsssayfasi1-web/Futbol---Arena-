@@ -1,5 +1,6 @@
 # Ses: kayıtlı seslendirmeden kesitler + tamamen sentezlenmiş efekt ve atmosfer. Çıktı: mix.wav
-import numpy as np, subprocess, sys
+import json, os, numpy as np, subprocess, sys
+os.environ['SURE']='21.8'
 from sesler import SR, DUR, N, rs, bp, lp, hp, tt, noise, bus, put, rev, sweep, whoosh, thump, tap, shatter, beep
 VO=sys.argv[1]; OUT=sys.argv[2]
 T=dict(kf=.35,kt=2.55,vis=4.75,j1=6.72,l1=7.4,r0=7.66,r1=8.3,j2=9.0,l2=9.7,f0=10.2,f1=11.76,boom=11.88,rw0=13.6,rw1=14.42,p0=16.9,p1=17.6,v0=18.2,v1=19.0,logo=19.6)
@@ -10,7 +11,7 @@ dr=np.zeros(N)
 for f,a in [(36.7,.6),(55,.34),(73.4,.4),(110.2,.13),(146.6,.07)]: dr+=a*np.sin(2*np.pi*f*t+1.3*np.sin(2*np.pi*.07*t+f))*(.8+.2*np.sin(2*np.pi*(.11+f/900)*t))
 air=bp(rs.standard_normal(N),180,900)*.05
 def ramp(pts): return np.interp(t,[p[0] for p in pts],[p[1] for p in pts])
-e=ramp([(0,.35),(.5,.8),(4.7,.8),(5,.5),(10.2,.7),(11.7,1.25),(11.8,0),(13.5,0),(14.5,.55),(17.8,.8),(18.3,.4),(20,.15),(20.8,0)])
+e=ramp([(0,.35),(.5,.8),(4.7,.8),(5,.5),(10.2,.7),(11.7,1.25),(11.8,0),(13.5,0),(14.5,.55),(17.8,.8),(18.3,.4),(20.4,.15),(21.8,0)])
 amb[:,0]+=(dr+air)*e*.16; amb[:,1]+=(np.roll(dr,int(.011*SR))+np.roll(air,900))*e*.16
 # kalp atışı: gerilim
 for h in list(np.arange(.2,4.6,.92))+list(np.arange(14.7,18.0,.92)):
@@ -75,6 +76,8 @@ x=tt(.5); put(fx,np.sin(2*np.pi*np.cumsum(1480*np.exp(-x*3.2))/SR)*np.exp(-x*6),
 # kapanış: sıcak akor
 x=tt(2.0); ch=sum(np.sin(2*np.pi*f*x+i*.7)*a for i,(f,a) in enumerate([(73.4,.6),(146.8,.4),(220,.36),(293.7,.3),(370,.3),(440,.2),(587.3,.12)]))*np.minimum(1,x*5)*np.exp(-x*1.0); put(fx,ch,19.05,.26)
 put(fx,thump(50,1.1,4),T['logo'],.8); x=tt(1.2); put(fx,sum(np.sin(2*np.pi*f*x)*np.exp(-x*k)*a for f,k,a in [(1174.7,3.5,.4),(1760,4.5,.25),(2349,6,.15)]),T['logo'],.13)
+# kapanış yazısı: yumuşak iki nota
+for i,f in enumerate((587.3,880)): put(fx,bell(f),20.42+i*.13,.16)
 # --- seslendirme
 def load(n):
     r=subprocess.run(['ffmpeg','-v','error','-i',f'{VO}/{n}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout; return np.frombuffer(r,np.float32).astype(float)
@@ -91,5 +94,8 @@ for a,z in [(.2,3.3),(3.6,4.6),(4.85,7.6),(8.5,11.0),(11.2,11.8),(11.9,12.4),(12
     A,Z=int(a*SR),int(z*SR); print(a,z,round(db(vo[A:Z])-db(bg[A:Z]),1),'konusma bandi:',round(db(bp(vo[A:Z],300,4000))-db(bp(bg[A:Z,0],300,4000)),1))
 GAIN=float(sys.argv[3]) if len(sys.argv)>3 else 3
 f=int(.25*SR); mix[-f:]*=np.linspace(1,0,f)[:,None]
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={GAIN}dB,alimiter=limit=0.78:attack=3:release=80:level=0','-ar',str(SR),OUT],input=mix.astype(np.float32).tobytes(),check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af',f'volume={GAIN}dB,alimiter=limit=0.68:attack=3:release=80:level=0','-ar',str(SR),OUT],input=mix.astype(np.float32).tobytes(),check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-',OUT.replace('.wav','_vo.wav')],input=vo.astype(np.float32).tobytes(),check=True)
+# dudak hareketi için yükseklik eğrisi (hud.mjs okur)
+h=SR//30; ev=np.array([np.sqrt((vo[i:i+h]**2).mean()) for i in range(0,N-h,h)]); ev=np.clip(ev/np.percentile(ev[ev>.01],90),0,1)
+json.dump(dict(fps=30,v=[round(float(x),2) for x in ev]),open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'zarf.json'),'w'))

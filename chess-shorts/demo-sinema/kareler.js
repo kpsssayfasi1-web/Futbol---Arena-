@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const http = require('http'), fs = r
 const MT = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html' };
 const srv = http.createServer((q, r) => { const f = path.join(__dirname, '..', decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MT[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); });
 (async () => {
-  const [dir, k, n, w, a = '0', z = '20.8'] = process.argv.slice(2); fs.mkdirSync(dir, { recursive: true }); await new Promise((r) => srv.listen(0, r));
+  const [dir, k, n, w, a = '0', z = String((await import(`../${process.env.DEMO || 'demo-sinema'}/story.mjs`)).DUR)] = process.argv.slice(2); fs.mkdirSync(dir, { recursive: true }); await new Promise((r) => srv.listen(0, r));
   const F = []; for (let i = Math.round(+a * 30); i < Math.round(+z * 30); i++) { const f = path.join(dir, String(i).padStart(4, '0') + '.jpg'); if (!fs.existsSync(f)) F.push([i, f]); }
   const t0 = Date.now(); let done = 0;
   await Promise.all(Array.from({ length: +w }, async () => {

@@ -1,7 +1,7 @@
 # Demoların ortak ses araçları: süzgeç, yankı, vınlama, darbe, taş sesi, kırılma, bip. Hepsi sentez.
-import numpy as np
+import os, numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
-SR=48000; DUR=20.8; N=int(SR*DUR); rs=np.random.default_rng(7)
+SR=48000; DUR=float(os.environ.get('SURE','20.8')); N=int(SR*DUR); rs=np.random.default_rng(7)
 def bp(x,lo,hi,o=2):
     return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
 def lp(x,f,o=2): return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)

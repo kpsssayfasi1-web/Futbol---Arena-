@@ -2,7 +2,13 @@
 @font-face{font-family:Pop;font-weight:900;src:url(/assets/fonts/Poppins-Black.ttf)}
 @font-face{font-family:Pop;font-weight:800;src:url(/assets/fonts/Poppins-ExtraBold.ttf)}
 @font-face{font-family:Pop;font-weight:600;src:url(/assets/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(/assets/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;src:url(/assets/fonts/Poppins-ExtraBold.ttf)}
 body{margin:0;background:#000}</style>
 <canvas id="gl"></canvas><canvas id="out"></canvas>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<!-- sunucu maskot: kanalın 2B maskot çizimi -->
+<script src="/renderer/util.js"></script>
+<script>window.CS.hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };</script>
+<script src="/renderer/mascot.js"></script>
 <script type="module" src="main.mjs"></script>

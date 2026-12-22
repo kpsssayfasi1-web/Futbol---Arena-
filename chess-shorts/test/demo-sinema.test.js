@@ -28,3 +28,13 @@ test('kamera patlama anı dışında saniyede 140 dereceden hızlı dönmez', ()
   let worst = 0; for (let t = 0; t < DUR - 0.1; t += 0.05) { if (t > T.boom - 0.1 && t < T.boom + 0.3) continue; const a = dir(t), b = dir(t + 0.05); worst = Math.max(worst, Math.acos(Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])) * 180 / Math.PI / 0.05); }
   assert.ok(worst < 140, `en hızlı dönüş ${worst.toFixed(0)}°/sn`);
 });
+test('balon ve maskot: sözler sırayla akar, sessiz kapanış 1,5 saniyeyi geçmez', async () => {
+  const { CH, MOODS } = await import('../demo-sinema/hud.mjs'); const w = CH.flat();
+  w.forEach((q, i) => { assert.ok(q.e > q.s, q.w); if (i) assert.ok(q.s >= w[i - 1].e - 0.02, `${q.w} öncekiyle çakışıyor`); });
+  MOODS.forEach((m, i) => i && assert.ok(m[0] > MOODS[i - 1][0], `ruh hâli sırası: ${m[1]}`));
+  const last = w[w.length - 1].e; assert.ok(DUR > last && DUR - last <= 1.65, `kapanış ${(DUR - last).toFixed(2)} sn`);
+});
+test('dudak hareketi eğrisi bütün videoyu kapsar ve söz sırasında açılır', async () => {
+  const { CH } = await import('../demo-sinema/hud.mjs'); const z = JSON.parse(fs.readFileSync(path.join(__dirname, '../demo-sinema/zarf.json'), 'utf8'));
+  assert.ok(z.v.length / z.fps > DUR - 0.1); const at = (a, b) => z.v.slice(Math.floor(a * z.fps), Math.ceil(b * z.fps)); CH.forEach((c) => { const v = at(c[0].s, c[c.length - 1].e); assert.ok(Math.max(...v) > 0.3, c[0].w); });
+});
