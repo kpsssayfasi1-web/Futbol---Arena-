@@ -23,7 +23,7 @@ const D2 = sq('d2');
 {
   const e = new THREE.Scene(); e.background = new THREE.Color(0x05070b);
   const box = (c, i, w, h, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); e.add(m); };
-  box('#ffe2b8', 9, 7, 3.2, [-7, 9, 5]); box('#7fb4ff', 10, 1.4, 11, [10, 4, -3]); box('#8fd0ff', 7, 1.2, 10, [-9, 3.5, -7]);
+  box('#ffe2b8', 9, 7, 3.2, [-7, 9, 5]); box('#9fbcf0', 4, 1.4, 11, [10, 4, -3]); box('#a5c4f0', 4, 1.2, 10, [-9, 3.5, -7]);
   box('#ffc98a', 5, 1.0, 9, [6, 3, 10]); box('#dfe9ff', 2.2, 9, 2, [1, 11, -8]); box('#33506e', 1.2, 30, 4, [0, 1.5, -16]); box('#4a3520', 1.0, 30, 4, [0, 1.5, 16]);
   const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(e, 0.012).texture;
 }
@@ -253,9 +253,9 @@ function sign(lines, w, bright) {
   const c = document.createElement('canvas'); c.width = 1400; c.height = 800; const x = c.getContext('2d'); x.textAlign = 'center'; x.textBaseline = 'middle';
   for (const [txt, px, y, col, ls] of lines) { x.font = `900 ${px}px Pop`; x.letterSpacing = (ls || 0) + 'px'; x.fillStyle = col; x.fillText(txt, 700 + (ls || 0) / 2, y); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 800 / 1400), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, color: new THREE.Color().setScalar(bright) })); m.renderOrder = 1; m.visible = false; scene.add(m); return m;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 800 / 1400), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, color: new THREE.Color().setScalar(bright) })); m.renderOrder = 8; m.visible = false; scene.add(m); return m;
 }
-const sgMiss = sign([['KAÇAN FIRSAT', 104, 150, '#ffd9a0', 14], ['2 PİYON', 330, 440, '#ffffff', -4]], 3.7, 1.6);
+const sgMiss = sign([['KAÇAN FIRSAT', 104, 150, '#ffd9a0', 14], ['2 PİYON', 330, 440, '#ffffff', -4]], 3.15, 1.6);
 const sgWin = sign([['CARLSEN', 150, 130, '#ffcf87', 34], ['1–0', 470, 470, '#ffffff', -8]], 1.62, 1.1);
 const sgCam = cam.clone();
 function placeSign(m, C, anchor, back, a, rise) {
@@ -306,7 +306,7 @@ function apply(t) {
   mine.visible = mine.userData.pit.visible = !s.boom;
   const L = s.mine; ledMat.color.setRGB(4.2 * L + 0.05, 0.30 * L + 0.01, 0.10 * L + 0.01); hornTip.color.setRGB(2.4 * L + 0.05, 0.12 * L + 0.01, 0.04 * L + 0.01); stripM.color.setRGB(1.9 * L + 0.02, 0.07 * L + 0.01, 0.03 * L + 0.01); mineL.intensity = 1.25 * L; pitL.intensity = 0.95 * (1 - s.gold) + 0.75 * s.gold;
   const bl = s.boom ? s.tau : 0; fireL.position.set(D2[0], 0.35 + bl * 1.2, D2[1]); fireL.intensity = s.boom ? (t > T.rewind0 ? 10 : 52) * Math.exp(-bl * 9) + 15 : 0;
-  { const C = camera(t); const a1 = past ? 0 : ss(T.boom + 0.22, T.boom + 0.42, t) * (1 - ss(T.rewind0, T.rewind0 + 0.2, t)); placeSign(sgMiss, C, [D2[0], 4.75, D2[1]], 1.2, a1, 0);
+  { const C = camera(t); const a1 = past ? 0 : ss(T.boom + 0.22, T.boom + 0.42, t) * (1 - ss(T.rewind0, T.rewind0 + 0.2, t)); placeSign(sgMiss, C, [D2[0], 4.5, D2[1]], 1.2, a1, 0);
     const a2 = ss(19.15, 19.6, t); placeSign(sgWin, C, [-0.72, 1.72, 2.6], 0.6, a2, 0.12 * (1 - a2)); }
   // kıvılcımlar
   sparks.visible = s.boom;
