@@ -9,6 +9,7 @@ import geo, chain
 STYLE, OUT, W, H, SPP = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:6])
 MIX = STYLE == "D"                       # D: A'nın şehri + C'nin yanan taşı, alacakaranlıkta
 if MIX: STYLE = "A"
+FILM = os.environ.get("FILM") == "1"             # film.py sahneyi buradan alır: zincir, kıvılcım ve render hariç
 REACH = float(os.environ.get("REACH", .47))        # ateşin taşta yayıldığı yarıçap / boy
 REF, FIRST_N, LAST_N, FALLING = 20, 12, 29, 25
 FALL_ANGLE = math.radians(float(os.environ.get("ANG", 19)))
@@ -102,19 +103,22 @@ def burning(name, h, contact, reach, cold, hot, level, spill):
             if isinstance(v, (int, float)): n.inputs[k].default_value = v
             else: L.new(v, n.inputs[k])
         return n.outputs[0]
+    rv = N.new("ShaderNodeValue"); rv.name = "reach"; rv.outputs[0].default_value = reach; at = lambda o: math_("ADD", rv.outputs[0], o)
     def ramp_(v, a, b, lo=0.0, hi=1.0):
         n = N.new("ShaderNodeMapRange"); n.interpolation_type = "SMOOTHSTEP"; L.new(v, n.inputs["Value"])
-        for k, q in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, lo, hi)): n.inputs[k].default_value = q
+        for k, q in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, lo, hi)):
+            if isinstance(q, (int, float)): n.inputs[k].default_value = q
+            else: L.new(q, n.inputs[k])
         return n.outputs[0]
     tc = N.new("ShaderNodeTexCoord"); sc_ = N.new("ShaderNodeVectorMath"); sc_.operation = "SCALE"; sc_.inputs["Scale"].default_value = 1/h; L.new(tc.outputs["Object"], sc_.inputs[0]); P = sc_.outputs[0]
     df = N.new("ShaderNodeVectorMath"); df.operation = "DISTANCE"; L.new(P, df.inputs[0]); df.inputs[1].default_value = [c/h for c in contact]
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 5.5; nz.inputs["Detail"].default_value = 9; nz.inputs["Roughness"].default_value = .62; L.new(P, nz.inputs["Vector"])
     big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 2.1; big.inputs["Detail"].default_value = 3; L.new(P, big.inputs["Vector"])
     d = math_("ADD", df.outputs["Value"], math_("MULTIPLY", math_("SUBTRACT", nz.outputs[0], .5), .34))
-    mask = ramp_(d, reach+.012, reach-.012); front = math_("MULTIPLY", ramp_(d, reach-.085, reach-.004), mask)
+    mask = ramp_(d, at(.012), at(-.012)); front = math_("MULTIPLY", ramp_(d, at(-.085), at(-.004)), mask)
     vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 11; wv = N.new("ShaderNodeVectorMath"); wv.operation = "ADD"; sn_ = N.new("ShaderNodeVectorMath"); sn_.operation = "SCALE"; sn_.inputs["Scale"].default_value = .16
     L.new(nz.outputs[1], sn_.inputs[0]); L.new(P, wv.inputs[0]); L.new(sn_.outputs[0], wv.inputs[1]); L.new(wv.outputs[0], vo.inputs["Vector"])
-    crack = math_("MULTIPLY", ramp_(vo.outputs["Distance"], .030, .004), math_("MULTIPLY", ramp_(d, reach+.26, reach), math_("SUBTRACT", 1.0, mask)))
+    crack = math_("MULTIPLY", ramp_(vo.outputs["Distance"], .030, .004), math_("MULTIPLY", ramp_(d, at(.26), at(0.0)), math_("SUBTRACT", 1.0, mask)))
     ge = N.new("ShaderNodeNewGeometry"); dt = N.new("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"; dt.inputs[1].default_value = (-.92, .10, .38); L.new(ge.outputs["Normal"], dt.inputs[0])
     face = ramp_(dt.outputs["Value"], -.35, 1.0, .42, 1.25); mott = ramp_(big.outputs[0], .30, .72, .66, 1.22)
     body = math_("MULTIPLY", math_("MULTIPLY", face, mott), level)
@@ -153,7 +157,7 @@ if MIX:
         mr.inputs["To Min"].default_value = lo; mr.inputs["To Max"].default_value = hi; L.new(nz.outputs[0], mr.inputs["Value"]); L.new(mr.outputs[0], p.inputs["Roughness"])
 # ---------- domino zinciri ----------
 ang = chain.angles(FIRST_N, LAST_N, FALLING, FALL_ANGLE)
-for n in range(FIRST_N, LAST_N+1):
+for n in range(FIRST_N, LAST_N+1) if not FILM else ():
     lit_now = n <= FALLING
     me = geo.domino(f"domino{n}", chain.height(n), n % 6+1, (n*5+2) % 6+1, hero if lit_now else dark_hero, pip if lit_now else dark_pip, .022 if STYLE == "B" else .011)
     add(me, (chain.front_x(n, REF), 0, .14), ry=ang[n])
@@ -254,7 +258,7 @@ if STYLE == "A":
         o = add(b.mesh("beam", [beam]), hx+Vector((0, 0, -1.8)), scale=dv.length); o.rotation_euler = dv.to_track_quat("Z", "Y").to_euler(); o.visible_shadow = False; o.visible_glossy = False
         sl_ = lamp_("SPOT", 2.6e6, (.80,.88,1), dv, hx+dv.normalized()*3, math.radians(14)); sl_.data.shadow_soft_size = .3; sl_.data.spot_blend = .25
         ember = material("ember", (1,.3,.05), emit=(1,.24,.035), strength=6)
-        for i in range(330):
+        for i in range(330 if not FILM else 0):
             t_ = rng.random(); h_ = rng.uniform(1, 82)*t_**.6; b = geo.Builder(); q = rng.uniform(.12, .42); b.box(0, 0, 0, q, q, q*rng.uniform(1, 3.2), 0)
             o = add(b.mesh("e", [ember]), (58+h_*.42+rng.gauss(0, 17), rng.uniform(-46, 24), h_+rng.uniform(0, 24)), rz=rng.uniform(0, 3), ry=rng.gauss(.5, .5)); o.visible_diffuse = False; o.visible_shadow = False
     else: lamp_("SUN", 6.2, (1, .66, .38), (.90, .27, -.30), size=.012)
@@ -272,7 +276,7 @@ else:
     bg.inputs[0].default_value = (.10,.14,.24,1); bg.inputs[1].default_value = .012
     lamp_("SPOT", 3.4e7, (.86,.92,1), (.10, .28, -1), (165, -130, 640), math.radians(50)); lamp_("AREA", 1.7e6, (.45,.60,1), (-.75, -.45, -.3), (900, 420, 420), 260)
 
-if STYLE == "A":                                       # devrilen taşın dibinde toz, havada kaçan kuşlar
+if STYLE == "A" and not FILM:                          # devrilen taşın dibinde toz, havada kaçan kuşlar
     dust = bpy.data.materials.new("dust"); dust.use_nodes = True; N, L = dust.node_tree.nodes, dust.node_tree.links; N.clear()
     o_, v_, tc_, ln, nz_, mr_, mu_ = [N.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeVolumePrincipled", "ShaderNodeTexCoord", "ShaderNodeVectorMath", "ShaderNodeTexNoise", "ShaderNodeMapRange", "ShaderNodeMath")]
     ln.operation = "LENGTH"; L.new(tc_.outputs["Object"], ln.inputs[0]); L.new(tc_.outputs["Object"], nz_.inputs["Vector"]); nz_.inputs["Scale"].default_value = 3.2; nz_.inputs["Detail"].default_value = 7
@@ -298,9 +302,11 @@ cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36; cam.angle_y = math.radians(
 if STYLE == "B": cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((105, -20, 45))-co.location).length; cam.dof.aperture_fstop = cam.lens/1000/7.0; cam.dof.aperture_blades = 7
 
 # ---------- render ----------
-sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02
-cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 4; cy.sample_clamp_indirect = 6
-sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
-sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "OPEN_EXR"; sc.render.image_settings.color_depth = "16"
-if os.environ.get("THREADS"): sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ["THREADS"])
-sc.render.filepath = os.path.abspath(OUT); print("bina", n_b, "nesne", len(col.objects)); bpy.ops.render.render(write_still=True)
+if not FILM:
+    sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = SPP; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02
+    cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"; cy.max_bounces = 6; cy.diffuse_bounces = 3; cy.glossy_bounces = 4; cy.sample_clamp_indirect = 6
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
+    sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "OPEN_EXR"; sc.render.image_settings.color_depth = "16"
+    if os.environ.get("THREADS"): sc.render.threads_mode = "FIXED"; sc.render.threads = int(os.environ["THREADS"])
+    sc.render.filepath = os.path.abspath(OUT); print("bina", n_b, "nesne", len(col.objects)); bpy.ops.render.render(write_still=True)
+
