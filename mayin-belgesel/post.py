@@ -115,19 +115,19 @@ def slam(f, t, a, b, s, size, y, col, fn='Anton', track=0):
     if 0 < q < 1.3: xx = np.arange(W)[None] / W; yy_ = np.linspace(0, 1, bh)[:, None]; band = np.exp(-((xx - q + yy_ * .15) / .05) ** 2).astype(np.float32); blend(f, big * band, 0, y0, (255, 255, 255), .8 * out)
 def overlays(f, t):
     # kanca başlığı
-    title(f, t, 3.80, 5.42, 'İKİ ŞAMPİYON,', 'Anton', 116, 320, WHITE, stag=.02, rise=.35); title(f, t, 3.98, 5.42, 'İKİ HATA', 'Anton', 168, 500, RED, stag=.03, rise=.35)
+    title(f, t, 3.80, 5.42, 'İKİ ŞAMPİYON,', 'Anton', 116, 300, WHITE, stag=.02, rise=.35); title(f, t, 3.98, 5.42, 'İKİ HATA', 'Anton', 168, 512, RED, stag=.03, rise=.35)
     title(f, t, 5.75, 8.85, 'Soçi', 'PlayfairI', 120, 270, GOLD, stag=.05); rule(f, t, 5.95, 8.85, 306, 150); title(f, t, 6.05, 8.85, 'DÜNYA ŞAMPİYONLUĞU MAÇI', 'Barlow700', 44, 372, WHITE, track=5, stag=.012); title(f, t, 6.35, 8.85, '6. OYUN', 'Barlow600', 38, 424, DIM, track=8, stag=.02)
     title(f, t, 9.05, 10.68, 'Magnus', 'PlayfairI', 92, 270, GOLD, stag=.035); title(f, t, 9.3, 10.68, 'DÜNYA ŞAMPİYONU · BEYAZ', 'Barlow700', 40, 336, WHITE, track=5, stag=.010)
     title(f, t, 10.85, 13.0, 'Viswanathan', 'PlayfairI', 92, 270, GOLD, stag=.03); title(f, t, 11.1, 13.0, 'ESKİ DÜNYA ŞAMPİYONU · SİYAH', 'Barlow700', 40, 336, WHITE, track=4, stag=.010)
-    title(f, t, 27.75, 29.9, 'KAÇAN', 'Anton', 190, 360, WHITE, stag=.045, track=6); title(f, t, 27.95, 29.9, 'FIRSAT', 'Anton', 190, 556, ICE, stag=.045, track=6)
+    title(f, t, 27.75, 29.9, 'KAÇAN', 'Anton', 176, 340, WHITE, stag=.045, track=6); title(f, t, 27.95, 29.9, 'FIRSAT', 'Anton', 176, 560, ICE, stag=.045, track=6)
     slam(f, t, 44.05, 46.42, '+2 PİYON', 210, 420, WHITE); title(f, t, 44.45, 46.42, 'SİYAH İKİ PİYON ÖNDE', 'Barlow700', 46, 510, ICE, track=6, stag=.012)
     if 46.45 <= t < 47.8:
         k = min(1, (t - 46.45) / .08) * (1 - prog(t, 47.6, 47.8)); im = Image.new('L', (150, 96), 0); d = ImageDraw.Draw(im); o = int(10 * math.sin(t * 22))
         for x in (76 + o, 12 + o): d.polygon([(x, 48), (x + 56, 10), (x + 56, 86)], fill=255)
         blend(f, np.asarray(im, np.float32) / 255, W // 2 - 75, 250, WHITE, k); title(f, t, 46.5, 47.8, 'BU HİÇ OYNANMADI', 'Barlow700', 52, 420, WHITE, track=6, stag=.008, rise=.25)
     slam(f, t, 65.28, 66.18, 'ANAND TERK ETTİ', fit('ANAND TERK ETTİ', 'Anton', 170, 860), 440, WHITE)
-    title(f, t, 69.4, 71.6, 'CARLSEN', 'Barlow700', 44, 250, WHITE, align='l', x=215, track=5, stag=.02, tout=.1); title(f, t, 69.5, 71.6, 'ANAND', 'Barlow700', 44, 250, DIM, align='l', x=W - 215 - width('ANAND', 'Barlow700', 44, 5), track=5, stag=.02, tout=.1)
-    title(f, t, 69.5, 71.6, '6,5 – 4,5', 'Anton', 190, 460, [GOLD] * 3 + [DIM] * 6, stag=.03, tout=.1); title(f, t, 69.9, 71.6, 'Carlsen unvanını korudu', 'PlayfairI', 62, 560, GOLD, stag=.012, tout=.1)
+    title(f, t, 69.4, 71.6, 'CARLSEN', 'Barlow700', 44, 310, WHITE, align='l', x=215, track=5, stag=.02, tout=.1); title(f, t, 69.5, 71.6, 'ANAND', 'Barlow700', 44, 310, DIM, align='l', x=W - 215 - width('ANAND', 'Barlow700', 44, 5), track=5, stag=.02, tout=.1)
+    title(f, t, 69.5, 71.6, '6,5 – 4,5', 'Anton', 190, 520, [GOLD] * 3 + [DIM] * 6, stag=.03, tout=.1); title(f, t, 69.9, 71.6, 'Carlsen unvanını korudu', 'PlayfairI', 62, 620, GOLD, stag=.012, tout=.1)
     plate(f, t); lapse(f, t); caption(f, t)
 wm = Image.open(BR + 'brand/watermark.png').convert('RGBA'); wm = wm.crop(wm.getbbox()); A = np.asarray(wm.getchannel('A'), np.float32); A /= A.max()
 def knight(h): return cv2.resize(A, (int(A.shape[1] * h / A.shape[0]), h), interpolation=cv2.INTER_AREA)
