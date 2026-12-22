@@ -63,7 +63,8 @@ function gfmTag(ctx,t){for(const r of gfmRuns('fiyat')){r.t0+=GFM_LAG;const a=wi
   ctx.beginPath();ctx.arc(46,h/2,17,0,7);ctx.fillStyle='#0d1428';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=GC.gold;ctx.stroke();
   ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='rgba(26,32,54,0.7)';ctx.font=`800 25px ${FONT}`;ctx.fillText(`${p.rank}. SIRA  ·  STOCKFISH FİYATI`,92,48);
   const qn=eout(clamp((t-r.t0-0.15)/1.0,0,1)),txt=qn>=1?p.txt:(p.p*qn).toFixed(1).replace('.',',');
-  ctx.fillStyle=GFM_REDC;ctx.font=`900 150px ${FONT}`;ctx.fillText(txt,86,150);const nw=ctx.measureText(p.txt).width;ctx.fillStyle=GFM_INK;ctx.font=`900 42px ${FONT}`;ctx.fillText('PİYON',86+nw+22,182);
+  ctx.fillStyle=GFM_REDC;ctx.font=`900 150px ${FONT}`;ctx.fillText(txt,86,150);const nw=ctx.measureText('8,8').width;   // en geniş sayı: sayarken PİYON yazısına binmez
+  ctx.fillStyle=GFM_INK;ctx.font=`900 42px ${FONT}`;ctx.fillText('PİYON',86+nw+22,182);
   ctx.strokeStyle='rgba(26,32,54,0.35)';ctx.lineWidth=3;ctx.setLineDash([9,8]);ctx.beginPath();ctx.moveTo(92,240);ctx.lineTo(w-34,240);ctx.stroke();ctx.setLineDash([]);
   const s=(l,v,xx)=>{ctx.font=`800 24px ${FONT}`;ctx.fillStyle='rgba(26,32,54,0.65)';ctx.fillText(l,xx,284);const lw=ctx.measureText(l).width;ctx.font=`900 36px ${FONT}`;ctx.fillStyle=GFM_INK;ctx.fillText(v,xx+lw+12,283);};
   s('ÖNCE',p.a_txt,92);s('SONRA',p.z_txt,330);ctx.restore();}}
@@ -129,7 +130,8 @@ function gfmRender(t,R,ctx,W,H){gfmInit();const T=GMV.T,ci=gfChapterAt(t),C=GF.c
   gfInfoCard(ctx,W,H,t);gfmTag(ctx,t);gfmBill(ctx,t);gfExtraFx(ctx,W,H,t);
   narrate(ctx,W,t,GFV.lines.map(L=>({t0:L.t0,t1:L.t1,s:L.s,hi:L.hi,mood:L.mood,sp:L.sp})));
   if(ci>0)gfmChapterCard(ctx,W,H,t,C);
-  if(GFV.lines.some(L=>L.banner)){const b0=GMV.mateT+1.15;matBanner(ctx,W,H,t,b0,b0+3.7,GF.meta.banner.title,GF.meta.banner.sub);}
+  if(GFV.lines.some(L=>L.banner)){const b0=GMV.mateT+1.15,nx=GFV.lines.find(L=>L.t0>b0);   // bant sonraki cümlenin balonuyla çakışmaz
+    matBanner(ctx,W,H,t,b0,Math.min(b0+3.7,nx?nx.t0-0.5:1e9),GF.meta.banner.title,GF.meta.banner.sub);}
   const o=clamp((t-(GF.total-0.5))/0.5,0,1);if(o>0){ctx.fillStyle=`rgba(0,0,0,${o})`;ctx.fillRect(0,0,W,H);}}
 
 function gfmSfx(){gfmInit();const ev=[];GMV.segs.forEach(g=>g.ids.forEach(i=>{const p=GF.plies[i-1],m=GMV.T[i],land=+(m.t+m.d).toFixed(3),[x]=SQ(p.to);
