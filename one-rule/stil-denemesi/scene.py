@@ -9,6 +9,7 @@ import geo, chain
 STYLE, OUT, W, H, SPP = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:6])
 MIX = STYLE == "D"                       # D: A'nın şehri + C'nin yanan taşı, alacakaranlıkta
 if MIX: STYLE = "A"
+REACH = float(os.environ.get("REACH", .47))        # ateşin taşta yayıldığı yarıçap / boy
 REF, FIRST_N, LAST_N, FALLING = 20, 12, 29, 25
 FALL_ANGLE = math.radians(float(os.environ.get("ANG", 19)))
 rng = random.Random(7)
@@ -17,7 +18,7 @@ sc = bpy.context.scene; col = sc.collection
 
 # ---------- malzemeler ----------
 HAZE = {"A": ((1.0, .60, .36), .62, 1250.0), "B": None, "C": None}[STYLE]
-if MIX: HAZE = ((.40, .185, .135), 1.0, 1900.0)
+if MIX: HAZE = ((.46, .195, .125), 1.0, 2300.0)
 
 def material(name, color, rough=.6, metal=0.0, coat=0.0, emit=None, strength=0.0, vary=0.0, bump=0.0, bscale=1.0, trans=0.0, translucent=0.0, spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
@@ -44,7 +45,7 @@ def material(name, color, rough=.6, metal=0.0, coat=0.0, emit=None, strength=0.0
         mx.inputs[0].default_value = translucent; L.new(sh, mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2]); sh = mx.outputs[0]
     if HAZE:                                            # hava perspektifi: uzaklıkla ufuk rengine karışır
         c, s, dist = HAZE; lp, cd = N.new("ShaderNodeLightPath"), N.new("ShaderNodeCameraData")
-        ex = N.new("ShaderNodeMath"); ex.operation = "MULTIPLY"; ex.inputs[1].default_value = -1/dist; near = N.new("ShaderNodeMath"); near.operation = "SUBTRACT"; near.inputs[1].default_value = 340 if MIX else 260; L.new(cd.outputs["View Distance"], near.inputs[0])
+        ex = N.new("ShaderNodeMath"); ex.operation = "MULTIPLY"; ex.inputs[1].default_value = -1/dist; near = N.new("ShaderNodeMath"); near.operation = "SUBTRACT"; near.inputs[1].default_value = 420 if MIX else 260; L.new(cd.outputs["View Distance"], near.inputs[0])
         pos = N.new("ShaderNodeMath"); pos.operation = "MAXIMUM"; pos.inputs[1].default_value = 0; L.new(near.outputs[0], pos.inputs[0]); L.new(pos.outputs[0], ex.inputs[0])
         e2 = N.new("ShaderNodeMath"); e2.operation = "EXPONENT"; L.new(ex.outputs[0], e2.inputs[0])
         s1 = N.new("ShaderNodeMath"); s1.operation = "SUBTRACT"; s1.inputs[0].default_value = 1; L.new(e2.outputs[0], s1.inputs[1])
@@ -90,13 +91,38 @@ if MIX:
     sn.operation = "SNAP"; sn.inputs[1].default_value = (3.1, 3.1, 3.4); L.new(g_.outputs["Position"], sn.inputs[0]); L.new(sn.outputs[0], wn_.inputs["Vector"]); L.new(wn_.outputs["Value"], mr_.inputs["Value"])
     mr_.inputs["To Min"].default_value = .10; mr_.inputs["To Max"].default_value = 1.35; L.new(mr_.outputs[0], p.inputs["Emission Strength"])
     cr_.color_ramp.elements[0].color = (1,.36,.10,1); cr_.color_ramp.elements[1].color = (1,.72,.42,1); L.new(wn_.outputs["Value"], cr_.inputs[0]); L.new(cr_.outputs[0], p.inputs["Emission Color"])
-    for m_ in (hero, pip):                             # taş, göründüğünden daha güçlü aydınlatsın
-        N, L = m_.node_tree.nodes, m_.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED"); base = p.inputs["Emission Strength"].default_value
-        g_, d_, r_, lp_, k_, q_ = [N.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeVectorMath", "ShaderNodeMapRange", "ShaderNodeLightPath", "ShaderNodeMath", "ShaderNodeMath")]
-        d_.operation = "DOT_PRODUCT"; d_.inputs[1].default_value = (-.92, .10, .38); L.new(g_.outputs["Normal"], d_.inputs[0]); L.new(d_.outputs["Value"], r_.inputs["Value"])
-        r_.inputs["From Min"].default_value = -.2; r_.inputs["To Min"].default_value = base*(.36 if m_ is hero else .8); r_.inputs["To Max"].default_value = base*1.3
-        k_.operation = "MULTIPLY_ADD"; k_.inputs[1].default_value = 3.0; k_.inputs[2].default_value = 1.0; L.new(lp_.outputs["Is Diffuse Ray"], k_.inputs[0])
-        q_.operation = "MULTIPLY"; L.new(r_.outputs[0], q_.inputs[0]); L.new(k_.outputs[0], q_.inputs[1]); L.new(q_.outputs[0], p.inputs["Emission Strength"])
+
+def burning(name, h, contact, reach, cold, hot, level, spill):
+    """contact noktasından yayılan ateş; reach: h cinsinden yarıçap (büyükse taş tamamen yanar)."""
+    m = material(name, cold, .16, coat=1); N, L = m.node_tree.nodes, m.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED")
+    def math_(op, a, b=None, c=None):
+        n = N.new("ShaderNodeMath"); n.operation = op
+        for k, v in enumerate((a, b, c)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n.inputs[k].default_value = v
+            else: L.new(v, n.inputs[k])
+        return n.outputs[0]
+    def ramp_(v, a, b, lo=0.0, hi=1.0):
+        n = N.new("ShaderNodeMapRange"); n.interpolation_type = "SMOOTHSTEP"; L.new(v, n.inputs["Value"])
+        for k, q in zip(("From Min", "From Max", "To Min", "To Max"), (a, b, lo, hi)): n.inputs[k].default_value = q
+        return n.outputs[0]
+    tc = N.new("ShaderNodeTexCoord"); sc_ = N.new("ShaderNodeVectorMath"); sc_.operation = "SCALE"; sc_.inputs["Scale"].default_value = 1/h; L.new(tc.outputs["Object"], sc_.inputs[0]); P = sc_.outputs[0]
+    df = N.new("ShaderNodeVectorMath"); df.operation = "DISTANCE"; L.new(P, df.inputs[0]); df.inputs[1].default_value = [c/h for c in contact]
+    nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 5.5; nz.inputs["Detail"].default_value = 9; nz.inputs["Roughness"].default_value = .62; L.new(P, nz.inputs["Vector"])
+    big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 2.1; big.inputs["Detail"].default_value = 3; L.new(P, big.inputs["Vector"])
+    d = math_("ADD", df.outputs["Value"], math_("MULTIPLY", math_("SUBTRACT", nz.outputs[0], .5), .34))
+    mask = ramp_(d, reach+.012, reach-.012); front = math_("MULTIPLY", ramp_(d, reach-.085, reach-.004), mask)
+    vo = N.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 11; wv = N.new("ShaderNodeVectorMath"); wv.operation = "ADD"; sn_ = N.new("ShaderNodeVectorMath"); sn_.operation = "SCALE"; sn_.inputs["Scale"].default_value = .16
+    L.new(nz.outputs[1], sn_.inputs[0]); L.new(P, wv.inputs[0]); L.new(sn_.outputs[0], wv.inputs[1]); L.new(wv.outputs[0], vo.inputs["Vector"])
+    crack = math_("MULTIPLY", ramp_(vo.outputs["Distance"], .030, .004), math_("MULTIPLY", ramp_(d, reach+.26, reach), math_("SUBTRACT", 1.0, mask)))
+    ge = N.new("ShaderNodeNewGeometry"); dt = N.new("ShaderNodeVectorMath"); dt.operation = "DOT_PRODUCT"; dt.inputs[1].default_value = (-.92, .10, .38); L.new(ge.outputs["Normal"], dt.inputs[0])
+    face = ramp_(dt.outputs["Value"], -.35, 1.0, .42, 1.25); mott = ramp_(big.outputs[0], .30, .72, .66, 1.22)
+    body = math_("MULTIPLY", math_("MULTIPLY", face, mott), level)
+    glow = math_("ADD", math_("MULTIPLY", mask, math_("ADD", body, math_("MULTIPLY", front, 2.6))), math_("MULTIPLY", crack, 2.2))
+    lp = N.new("ShaderNodeLightPath"); L.new(math_("MULTIPLY", glow, math_("MULTIPLY_ADD", lp.outputs["Is Diffuse Ray"], spill, 1.0)), p.inputs["Emission Strength"])
+    mc = N.new("ShaderNodeMixRGB"); L.new(math_("MAXIMUM", front, math_("MULTIPLY", crack, .6)), mc.inputs[0]); mc.inputs[1].default_value = (*hot, 1); mc.inputs[2].default_value = (1, .40, .075, 1); L.new(mc.outputs[0], p.inputs["Emission Color"])
+    return m
+
 dark_hero = material("dark_hero", (.030,.030,.034), .16, coat=1) if STYLE == "C" else material("dark_hero", (.050,.017,.016), .13, coat=1) if MIX else hero
 dark_pip = material("dark_pip", (.72,.66,.60) if MIX else (.42,.38,.35), .4) if STYLE == "C" or MIX else pip
 
@@ -119,12 +145,28 @@ b = geo.Builder()
 for x in range(-300, 720, 9): b.box(x, -52, 0, 4, .22, .03, 0)
 add(b.mesh("lines", [line]))
 
+if MIX:
+    beacon = material("beacon", (1,.05,.03), emit=(1,.035,.02), strength=22)
+    for m_, lo, hi in ((pave, .05, .50), (ground, .07, .60)):   # ıslak zemin
+        N, L = m_.node_tree.nodes, m_.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED"); ge = N.new("ShaderNodeNewGeometry"); nz = N.new("ShaderNodeTexNoise"); mr = N.new("ShaderNodeMapRange")
+        nz.inputs["Scale"].default_value = .085; nz.inputs["Detail"].default_value = 7; L.new(ge.outputs["Position"], nz.inputs["Vector"]); mr.inputs["From Min"].default_value = .42; mr.inputs["From Max"].default_value = .62
+        mr.inputs["To Min"].default_value = lo; mr.inputs["To Max"].default_value = hi; L.new(nz.outputs[0], mr.inputs["Value"]); L.new(mr.outputs[0], p.inputs["Roughness"])
 # ---------- domino zinciri ----------
 ang = chain.angles(FIRST_N, LAST_N, FALLING, FALL_ANGLE)
 for n in range(FIRST_N, LAST_N+1):
     lit_now = n <= FALLING
     me = geo.domino(f"domino{n}", chain.height(n), n % 6+1, (n*5+2) % 6+1, hero if lit_now else dark_hero, pip if lit_now else dark_pip, .022 if STYLE == "B" else .011)
     add(me, (chain.front_x(n, REF), 0, .14), ry=ang[n])
+    if MIX and lit_now:
+        h_, cz = chain.height(n), .62*chain.height(n)
+        if n > FIRST_N:                                # bir önceki taşın ön üst kenarının bu taştaki yeri
+            hp, ap = chain.height(n-1), ang[n-1]; dx = chain.front_x(n-1, REF)+hp*math.sin(ap)-chain.front_x(n, REF); cz = dx*math.sin(ang[n])+hp*math.cos(ap)*math.cos(ang[n])
+        c_ = (-chain.THICK*h_, 0, cz); reach = REACH if n == FALLING else 9
+        me.materials[0] = burning(f"fire{n}", h_, c_, reach, (.050,.017,.016), (1,.10,.012), 1.05, 3.0); me.materials[1] = burning(f"firepip{n}", h_, c_, reach, (.72,.66,.60), (1,.60,.33), 2.3, 2.0)
+    if MIX and n > FALLING:                            # dev taşların tepesinde uçak uyarı ışıkları
+        h_ = chain.height(n); r_ = .55+h_*.0035; b = geo.Builder()
+        for yy in (-.235, .235): b.box(-chain.THICK*h_*.5, yy*h_, h_, r_*2, r_*2, r_*2, 0)
+        add(b.mesh("beacon", [beacon]), (chain.front_x(n, REF), 0, .14))
 
 # ---------- şehir ----------
 def corridor(x): return max(20, .25*(x+15)/1.41+(15 if x < 420 else 30))
@@ -135,6 +177,8 @@ for i in range(20):
     k = kinds[i % 4]; fl = [6, 7, 10, 14, 8, 5, 13, 19, 11, 8, 16, 26, 9, 6, 12, 22, 7, 9, 15, 30][i]
     w, d = rng.uniform(20, 30), rng.uniform(18, 26)
     variants.append((geo.building(f"b{i}", [walls[(i*3+i//4) % 5], trim, glass, lit, roof], w, d, fl, k, i, prob), w, d, fl))
+if MIX:
+    for i, (r, fl) in enumerate(((13, 25), (15, 29), (12, 21))): variants.append((geo.round_tower(f"r{i}", [walls[4], trim, glass, lit, roof], r, fl, 50+i, prob*1.3), r*2+2, r*2+2, fl))
 n_b = 0; xmax = 2600 if STYLE != "B" else 740; ymax = 1500 if STYLE != "B" else 310
 x = -260.0 if STYLE != "B" else -190
 while x < xmax:
@@ -142,7 +186,7 @@ while x < xmax:
     while y < ymax:
         near = [v for v in variants if v[3] <= 11] if depth == 0 else variants
         me, w, d, fl = rng.choice(near)
-        if depth > 2 and fl < 12 and rng.random() < .5: me, w, d, fl = rng.choice(variants[7::4]+variants[10::4])
+        if depth > 2 and fl < 12 and rng.random() < .5: me, w, d, fl = rng.choice(variants[7::4]+variants[10::4]+(variants[20:]*3))
         if y+d < ymax: add(me, (x+w/2, y+d/2, 0), rz=rng.choice((0, math.pi)), scale=(1, 1, rng.uniform(.88, 1.15))); n_b += 1
         y += d+(1.5 if depth % 2 == 0 else 13); depth += 1
     x += 31 if int(x/31) % 4 else 46
@@ -169,8 +213,8 @@ for _ in range(190):
 for _ in range(60):
     x = rng.uniform(105, 175); add(rng.choice(people), (x, rng.uniform(-44, -34), .14), rz=rng.gauss(-1.2, .4))
 hull = material("hull", (.82,.80,.75) if STYLE != "C" else (.02,.02,.024), .3, coat=.6); deck = material("deck", (.34,.19,.09) if STYLE != "C" else (.02,.02,.02), .5)
-bt = geo.boat("boat", hull, deck, cg)
-for x, y, r in ((62, -108, .1), (128, -104, .25), (205, -118, 3.0), (92, -138, 2.9), (150, -160, .4), (30, -125, -.2)): add(bt, (x, y, -2.1), rz=r, scale=1.05)
+bt = geo.boat("boat", hull, deck, cg) if not MIX else geo.yacht("yacht", hull, deck, material("cabin", (1,.8,.5), .3, emit=(1,.56,.24), strength=1.7), material("rail", (.10,.11,.13), .3, metal=.6))
+for x, y, r in ((62, -108, .1), (128, -104, .25), (205, -118, 3.0), (92, -138, 2.9), (150, -160, .4), (30, -125, -.2)): add(bt, (x, y, -2.1), rz=r, scale=1.05 if not MIX else .82)
 
 # ---------- ışık ve gökyüzü ----------
 world = bpy.data.worlds.new("w"); sc.world = world; world.use_nodes = True; wn, wl = world.node_tree.nodes, world.node_tree.links
@@ -194,11 +238,21 @@ if STYLE == "A":
     cr.color_ramp.elements[0].position = .47; cr.color_ramp.elements[1].position = .78; cr.color_ramp.elements[1].color = (.75,.75,.75,1); wl.new(nz.outputs[0], cr.inputs[0])
     wl.new(cr.outputs[0], mix.inputs[0]); wl.new(ramp.outputs[0], mix.inputs[1]); mix.inputs[2].default_value = (1.05,.62,.42,1); wl.new(mix.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
     if MIX:
-        for el, c_ in zip(sorted(ramp.color_ramp.elements, key=lambda q: q.position), ((.52,.235,.150), (.37,.170,.150), (.135,.105,.165), (.042,.062,.135), (.014,.026,.070))): el.color = (*c_, 1)
+        for el, c_ in zip(sorted(ramp.color_ramp.elements, key=lambda q: q.position), ((.70,.285,.125), (.47,.190,.135), (.150,.105,.165), (.038,.058,.135), (.010,.021,.062))): el.color = (*c_, 1)
         mix.inputs[2].default_value = (.36,.15,.145,1); cr.color_ramp.elements[1].color = (.6,.6,.6,1)
-        lamp_("SUN", 1.5, (1, .46, .30), (-.78, -.10, -.14), size=.45); lamp_("SUN", .22, (.50, .62, 1), (.55, .75, -.55), size=1.2)
+        lamp_("SUN", 2.6, (1, .44, .26), (-.80, -.16, -.15), size=.35); lamp_("SUN", .22, (.50, .62, 1), (.55, .75, -.55), size=1.2)
         bulb = material("bulb", (1,1,1), emit=(1,.66,.34), strength=60); pole = material("pole", (.03,.03,.03), .5); b = geo.Builder(); b.box(0, 0, 0, .16, .16, 7.6, 0); b.box(0, .7, 7.5, .14, 1.6, .12, 0); b.box(0, 1.3, 7.3, .7, .7, .22, 1); sl = b.mesh("street", [pole, bulb])
         for x in range(-230, 330, 19): add(sl, (x, -62.5, .1)); add(sl, (x+9, -43, .1), rz=math.pi) if x < 300 else None
+        hx = Vector([float(q) for q in os.environ.get("HELI", "148,-14,171").split(",")]); target = Vector((chain.front_x(27, REF)-chain.THICK*chain.height(27), 12, 138))
+        add(geo.helicopter("heli", material("helib", (.03,.035,.045), .3, coat=1), cg, beacon), hx, rz=.35, ry=.10, scale=1.25)
+        beam = bpy.data.materials.new("beam"); beam.use_nodes = True; N, L = beam.node_tree.nodes, beam.node_tree.links; N.clear()
+        o_, a_, t_, e_, tc_, sp_, mr_ = [N.new(k) for k in ("ShaderNodeOutputMaterial", "ShaderNodeAddShader", "ShaderNodeBsdfTransparent", "ShaderNodeEmission", "ShaderNodeTexCoord", "ShaderNodeSeparateXYZ", "ShaderNodeMapRange")]
+        L.new(tc_.outputs["Object"], sp_.inputs[0]); L.new(sp_.outputs["Z"], mr_.inputs["Value"]); mr_.inputs["To Min"].default_value = .10; mr_.inputs["To Max"].default_value = .012; e_.inputs[0].default_value = (.75,.85,1,1); lw = N.new("ShaderNodeLayerWeight"); iv = N.new("ShaderNodeMath"); iv.operation = "SUBTRACT"; iv.inputs[0].default_value = 1; L.new(lw.outputs["Facing"], iv.inputs[1]); pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 1.6; L.new(iv.outputs[0], pw.inputs[0]); ml = N.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; L.new(pw.outputs[0], ml.inputs[0]); L.new(mr_.outputs[0], ml.inputs[1]); L.new(ml.outputs[0], e_.inputs[1]); L.new(t_.outputs[0], a_.inputs[0]); L.new(e_.outputs[0], a_.inputs[1]); L.new(a_.outputs[0], o_.inputs["Surface"])
+        dv = target-hx; b = geo.Builder(); n_ = 48
+        for k in range(n_):
+            a0, a1 = 2*math.pi*k/n_, 2*math.pi*(k+1)/n_; b.quad((.006*math.cos(a0), .006*math.sin(a0), 0), (.006*math.cos(a1), .006*math.sin(a1), 0), (.12*math.cos(a1), .12*math.sin(a1), 1), (.12*math.cos(a0), .12*math.sin(a0), 1), 0)
+        o = add(b.mesh("beam", [beam]), hx+Vector((0, 0, -1.8)), scale=dv.length); o.rotation_euler = dv.to_track_quat("Z", "Y").to_euler(); o.visible_shadow = False; o.visible_glossy = False
+        sl_ = lamp_("SPOT", 2.6e6, (.80,.88,1), dv, hx+dv.normalized()*3, math.radians(14)); sl_.data.shadow_soft_size = .3; sl_.data.spot_blend = .25
         ember = material("ember", (1,.3,.05), emit=(1,.24,.035), strength=6)
         for i in range(330):
             t_ = rng.random(); h_ = rng.uniform(1, 82)*t_**.6; b = geo.Builder(); q = rng.uniform(.12, .42); b.box(0, 0, 0, q, q, q*rng.uniform(1, 3.2), 0)
@@ -227,20 +281,20 @@ if STYLE == "A":                                       # devrilen taşın dibind
     mu_.operation = "MULTIPLY"; L.new(mr_.outputs[0], mu_.inputs[0]); L.new(s_.outputs[0], mu_.inputs[1]); L.new(mu_.outputs[0], v_.inputs["Density"]); v_.inputs["Color"].default_value = (.80,.66,.52,1); L.new(v_.outputs[0], o_.inputs["Volume"])
     import bmesh
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1); puff = bpy.data.meshes.new("puff"); bm.to_mesh(puff); bm.free(); puff.materials.append(dust)
-    for x, y, sx, sy, sz in ((66, -2, 48, 42, 17), (100, -8, 30, 36, 10), (22, -3, 34, 28, 11)): add(puff, (x, y, 1), rz=x, scale=(sx, sy, sz))
+    for x, y, sx, sy, sz in ((66, -2, 48, 42, 17), (100, -8, 30, 36, 10), (22, -3, 34, 28, 11), *([(50, 40, 62, 26, 46)] if MIX else [])): add(puff, (x, y, 1), rz=x, scale=(sx, sy, sz))
 if STYLE == "A":
     ink = material("ink", (.05,.045,.045), .8)
     for i in range(46):
         a_ = rng.uniform(.25, 1); b = geo.Builder(); f_ = rng.uniform(-.5, .7)
         for s_ in (-1, 1): b.quad((.25,0,0), (-.25,0,0), (-.35,s_*1.0,f_), (.05,s_*1.1,f_), 0)
         b.quad((.7,0,0), (0,.14,0), (-.8,0,0), (0,-.14,0), 0)
-        add(b.mesh("bird", [ink]), (rng.gauss(84, 24), rng.uniform(-80, -20), min(rng.gauss(92, 11), 108)), rz=rng.gauss(2.2, .5), scale=1.7*a_+.8)
+        add(b.mesh("bird", [ink]), (rng.gauss(84, 24), rng.uniform(-80, -20), min(rng.gauss(92, 11), 108)) if not MIX else (rng.gauss(16, 17), rng.uniform(10, 70), rng.gauss(121, 8)), rz=rng.gauss(2.2, .5), scale=1.7*a_+.8)
 
 # ---------- kamera ----------
 cam = bpy.data.cameras.new("cam"); co = bpy.data.objects.new("cam", cam); col.objects.link(co); sc.camera = co
 E = lambda k, d: [float(s) for s in os.environ.get(k, d).split(",")]
 co.location = E("CAM", "26,-268,70" if STYLE != "B" else "14,-330,118"); aim = Vector(E("AIM", "172,0,72" if STYLE != "B" else "168,0,52")); co.rotation_euler = (aim-co.location).to_track_quat("-Z", "Y").to_euler()
-cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36; cam.angle_y = math.radians(E("FOV", "72" if STYLE != "B" else "66")[0]); cam.clip_end = 20000
+cam.sensor_fit = "VERTICAL"; cam.sensor_height = 36; cam.angle_y = math.radians(E("FOV", ("74" if MIX else "72") if STYLE != "B" else "66")[0]); cam.clip_end = 20000
 if STYLE == "B": cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((105, -20, 45))-co.location).length; cam.dof.aperture_fstop = cam.lens/1000/7.0; cam.dof.aperture_blades = 7
 
 # ---------- render ----------

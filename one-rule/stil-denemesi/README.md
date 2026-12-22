@@ -11,3 +11,6 @@ pip install bpy pillow numpy opencv-python-headless     # Python 3.13, Inter yaz
 python chain.py
 python scene.py A A.exr 1080 1920 72 && python post.py A.exr stil-A.png A
 ```
+
+`gorseller/stil-D2.jpg` D stilinin ikinci sürümüdür ve `scene.py D` artık bunu üretir: ateş taşa çarpma noktasından yayılır (`burning`, `REACH`),
+ıslak zemin, ışıklı tekneler, yuvarlak kuleler, uyarı ışıkları ve projektörlü helikopter eklendi. `stil-D.jpg` ilk sürümdür.

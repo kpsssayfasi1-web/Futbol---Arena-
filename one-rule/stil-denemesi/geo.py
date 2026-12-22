@@ -47,7 +47,7 @@ def building(name, mats, w, d, floors, kind, seed, lit):
     tiers = [(w, d, floors)]
     if floors > 16: k = int(floors*.62); tiers = [(w, d, k), (w*.76, d*.76, floors-k)]
     z = 0
-    b.box(0, 0, 0, w*.985, d*.985, 4.6, GLASS); b.box(0, 0, 4.2, w+.9, d+.9, .5, TRIM); z = 4.7
+    b.box(0, 0, 0, w*.985, d*.985, 4.6, GLASS if lit < .15 else LIT); b.box(0, 0, 4.2, w+.9, d+.9, .5, TRIM); z = 4.7
     for (tw, td, fl) in tiers:
         for o, u, n, L in (((-tw/2,-td/2),(1,0),(0,-1),tw), ((tw/2,-td/2),(0,1),(1,0),td), ((tw/2,td/2),(-1,0),(0,1),tw), ((-tw/2,td/2),(0,-1),(-1,0),td)):
             _facade(b, o, u, n, L, z, fl, fh, *P, lit, rng)
@@ -147,3 +147,44 @@ def boat(name, hull, deck, glass):
     x, w, z = rows[0]; b.quad((x,-w*.7,-.4), (x,w*.7,-.4), (x,w,z), (x,-w,z), 0)
     b.box(-.6, 0, 1.1, 3.6, 2, 1.5, 2); b.box(-.6, 0, 2.6, 4, 2.3, .15, 0)
     return b.mesh(name, [hull, deck, glass])
+
+def round_tower(name, mats, r, floors, seed, lit):
+    """Yuvarlak kule: 20 kenarlı cephe, ışıklı taç, anten."""
+    rng = random.Random(seed); b = Builder(); n, fh = 20, 3.9; z = 4.7; H = floors*fh
+    P = [(r*cos(2*pi*k/n), r*sin(2*pi*k/n)) for k in range(n)]
+    for k in range(n):
+        p, q = P[k], P[(k+1) % n]; L = ((q[0]-p[0])**2+(q[1]-p[1])**2)**.5; u = ((q[0]-p[0])/L, (q[1]-p[1])/L); m = (u[1], -u[0])
+        b.quad((*p, 0), (*q, 0), (*q, z), (*p, z), LIT); _facade(b, p, u, m, L, z, floors, fh, 2.6, .84, .78, .15, lit, rng)
+        for rr, z0, z1, mt in ((1.03, z+H, z+H+1.4, TRIM), (.86, z+H+1.4, z+H+4.2, LIT), (.9, z+H+4.2, z+H+5, TRIM)):
+            b.quad((p[0]*rr, p[1]*rr, z0), (q[0]*rr, q[1]*rr, z0), (q[0]*rr, q[1]*rr, z1), (p[0]*rr, p[1]*rr, z1), mt)
+            b.quad((0, 0, z1), (p[0]*rr, p[1]*rr, z1), (q[0]*rr, q[1]*rr, z1), (0, 0, z1), ROOF)
+    b.box(0, 0, z+H+5, .5, .5, 15, TRIM); return b.mesh(name, mats)
+
+def yacht(name, hull, deck, glow, trim):
+    """Işıklı kamaralı, korkuluklu gezi teknesi (~17 m)."""
+    b = Builder(); L, W, n = 17, 4.4, 18; rows = []
+    for i in range(n+1):
+        s = i/n; w = W/2*(1-max(0, (s-.5)/.5)**2.4)*(.9+.1*min(1, s*6)); rows.append(((s-.5)*L, max(w, .04), 1.25+.75*s**2.2))
+    for (x0,w0,z0), (x1,w1,z1) in zip(rows, rows[1:]):
+        for s in (-1, 1):
+            b.quad((x0,s*w0*.72,-.5), (x1,s*w1*.6,-.5), (x1,s*w1,z1-.28), (x0,s*w0,z0-.28), 0); b.quad((x0,s*w0*1.02,z0-.28), (x1,s*w1*1.02,z1-.28), (x1,s*w1*1.02,z1), (x0,s*w0*1.02,z0), 3)
+            b.quad((x0,s*w0*.93,z0+.85), (x1,s*w1*.93,z1+.85), (x1,s*w1*.93,z1+.93), (x0,s*w0*.93,z0+.93), 3); b.box(x0, s*w0*.93, z0, .06, .06, .9, 3)
+        b.quad((x0,-w0,z0-.06), (x1,-w1,z1-.06), (x1,w1,z1-.06), (x0,w0,z0-.06), 1)
+    x, w, z = rows[0]; b.quad((x,-w*.72,-.5), (x,w*.72,-.5), (x,w,z), (x,-w,z), 0)
+    b.box(-1.6, 0, 1.2, 8.2, 3.1, .55, 0); b.box(-1.6, 0, 1.75, 8.0, 2.95, 1.05, 2); b.box(-1.7, 0, 2.8, 9, 3.5, .18, 0)
+    for k in range(6): b.box(-5.5+k*1.58, 0, 1.75, .16, 3.02, 1.05, 0)
+    b.box(-.6, 0, 2.98, 3.2, 2.3, .4, 0); b.box(-.6, 0, 3.38, 3.0, 2.1, .7, 2); b.box(-.7, 0, 4.08, 3.8, 2.6, .14, 0); b.box(-1.6, 0, 4.2, .1, .1, 2.4, 3)
+    return b.mesh(name, [hull, deck, glow, trim])
+
+def helicopter(name, body, glass, red):
+    bm = bmesh.new()
+    def ell(c, s, m):
+        g = bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=1)
+        for v in g["verts"]: v.co = (v.co.x*s[0]+c[0], v.co.y*s[1]+c[1], v.co.z*s[2]+c[2])
+        for f in {f for v in g["verts"] for f in v.link_faces}: f.material_index = m; f.smooth = True
+    ell((0,0,0), (2.6,1.15,1.25), 0); ell((1.25,0,.12), (1.55,1.0,1.0), 1); ell((-4.6,0,.45), (3.6,.26,.3), 0); ell((-7.9,0,1.3), (.5,.08,1.2), 0); ell((0,0,1.6), (.3,.3,.5), 0)
+    ell((0,0,2.05), (6.2,.17,.035), 0); ell((0,0,2.05), (.17,6.2,.035), 0); ell((-8,.25,1.4), (.9,.03,.12), 0); ell((-8,0,2.6), (.2,.2,.2), 2); ell((0,0,-1.35), (.2,.2,.2), 2)
+    for s in (-1, 1): ell((.2,s*1.0,-1.8), (2.2,.08,.08), 0)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for m in (body, glass, red): me.materials.append(m)
+    return me
