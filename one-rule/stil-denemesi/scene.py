@@ -7,6 +7,8 @@ from mathutils import Vector
 import geo, chain
 
 STYLE, OUT, W, H, SPP = sys.argv[1], sys.argv[2], *map(int, sys.argv[3:6])
+MIX = STYLE == "D"                       # D: A'nın şehri + C'nin yanan taşı, alacakaranlıkta
+if MIX: STYLE = "A"
 REF, FIRST_N, LAST_N, FALLING = 20, 12, 29, 25
 FALL_ANGLE = math.radians(float(os.environ.get("ANG", 19)))
 rng = random.Random(7)
@@ -15,6 +17,7 @@ sc = bpy.context.scene; col = sc.collection
 
 # ---------- malzemeler ----------
 HAZE = {"A": ((1.0, .60, .36), .62, 1250.0), "B": None, "C": None}[STYLE]
+if MIX: HAZE = ((.40, .185, .135), 1.0, 1900.0)
 
 def material(name, color, rough=.6, metal=0.0, coat=0.0, emit=None, strength=0.0, vary=0.0, bump=0.0, bscale=1.0, trans=0.0, translucent=0.0, spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links
@@ -41,7 +44,7 @@ def material(name, color, rough=.6, metal=0.0, coat=0.0, emit=None, strength=0.0
         mx.inputs[0].default_value = translucent; L.new(sh, mx.inputs[1]); L.new(tr.outputs[0], mx.inputs[2]); sh = mx.outputs[0]
     if HAZE:                                            # hava perspektifi: uzaklıkla ufuk rengine karışır
         c, s, dist = HAZE; lp, cd = N.new("ShaderNodeLightPath"), N.new("ShaderNodeCameraData")
-        ex = N.new("ShaderNodeMath"); ex.operation = "MULTIPLY"; ex.inputs[1].default_value = -1/dist; near = N.new("ShaderNodeMath"); near.operation = "SUBTRACT"; near.inputs[1].default_value = 260; L.new(cd.outputs["View Distance"], near.inputs[0])
+        ex = N.new("ShaderNodeMath"); ex.operation = "MULTIPLY"; ex.inputs[1].default_value = -1/dist; near = N.new("ShaderNodeMath"); near.operation = "SUBTRACT"; near.inputs[1].default_value = 340 if MIX else 260; L.new(cd.outputs["View Distance"], near.inputs[0])
         pos = N.new("ShaderNodeMath"); pos.operation = "MAXIMUM"; pos.inputs[1].default_value = 0; L.new(near.outputs[0], pos.inputs[0]); L.new(pos.outputs[0], ex.inputs[0])
         e2 = N.new("ShaderNodeMath"); e2.operation = "EXPONENT"; L.new(ex.outputs[0], e2.inputs[0])
         s1 = N.new("ShaderNodeMath"); s1.operation = "SUBTRACT"; s1.inputs[0].default_value = 1; L.new(e2.outputs[0], s1.inputs[1])
@@ -79,8 +82,23 @@ if STYLE == "C":                                       # parlayan taşın yüzle
     N, L = hero.node_tree.nodes, hero.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED")
     g_, d_, r_ = N.new("ShaderNodeNewGeometry"), N.new("ShaderNodeVectorMath"), N.new("ShaderNodeMapRange"); d_.operation = "DOT_PRODUCT"; d_.inputs[1].default_value = (-.92, .10, .38)
     L.new(g_.outputs["Normal"], d_.inputs[0]); L.new(d_.outputs["Value"], r_.inputs["Value"]); r_.inputs["From Min"].default_value = -.2; r_.inputs["To Min"].default_value = .38; r_.inputs["To Max"].default_value = 1.5; L.new(r_.outputs[0], p.inputs["Emission Strength"])
-dark_hero = material("dark_hero", (.030,.030,.034), .16, coat=1) if STYLE == "C" else hero
-dark_pip = material("dark_pip", (.35,.33,.31), .4) if STYLE == "C" else pip
+if MIX:
+    hero = material("hero", (.9,.07,.01), .25, emit=(1,.10,.012), strength=1.15); pip = material("pip", (1,.8,.6), .3, emit=(1,.62,.35), strength=2.4)
+    lit = material("lit", (.1,.08,.05), .2, emit=(1,.58,.25), strength=1.25)
+    N, L = lit.node_tree.nodes, lit.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED")   # her pencere farklı parlasın
+    g_, sn, wn_, mr_, cr_ = [N.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeVectorMath", "ShaderNodeTexWhiteNoise", "ShaderNodeMapRange", "ShaderNodeValToRGB")]
+    sn.operation = "SNAP"; sn.inputs[1].default_value = (3.1, 3.1, 3.4); L.new(g_.outputs["Position"], sn.inputs[0]); L.new(sn.outputs[0], wn_.inputs["Vector"]); L.new(wn_.outputs["Value"], mr_.inputs["Value"])
+    mr_.inputs["To Min"].default_value = .10; mr_.inputs["To Max"].default_value = 1.35; L.new(mr_.outputs[0], p.inputs["Emission Strength"])
+    cr_.color_ramp.elements[0].color = (1,.36,.10,1); cr_.color_ramp.elements[1].color = (1,.72,.42,1); L.new(wn_.outputs["Value"], cr_.inputs[0]); L.new(cr_.outputs[0], p.inputs["Emission Color"])
+    for m_ in (hero, pip):                             # taş, göründüğünden daha güçlü aydınlatsın
+        N, L = m_.node_tree.nodes, m_.node_tree.links; p = next(n for n in N if n.type == "BSDF_PRINCIPLED"); base = p.inputs["Emission Strength"].default_value
+        g_, d_, r_, lp_, k_, q_ = [N.new(k) for k in ("ShaderNodeNewGeometry", "ShaderNodeVectorMath", "ShaderNodeMapRange", "ShaderNodeLightPath", "ShaderNodeMath", "ShaderNodeMath")]
+        d_.operation = "DOT_PRODUCT"; d_.inputs[1].default_value = (-.92, .10, .38); L.new(g_.outputs["Normal"], d_.inputs[0]); L.new(d_.outputs["Value"], r_.inputs["Value"])
+        r_.inputs["From Min"].default_value = -.2; r_.inputs["To Min"].default_value = base*(.36 if m_ is hero else .8); r_.inputs["To Max"].default_value = base*1.3
+        k_.operation = "MULTIPLY_ADD"; k_.inputs[1].default_value = 3.0; k_.inputs[2].default_value = 1.0; L.new(lp_.outputs["Is Diffuse Ray"], k_.inputs[0])
+        q_.operation = "MULTIPLY"; L.new(r_.outputs[0], q_.inputs[0]); L.new(k_.outputs[0], q_.inputs[1]); L.new(q_.outputs[0], p.inputs["Emission Strength"])
+dark_hero = material("dark_hero", (.030,.030,.034), .16, coat=1) if STYLE == "C" else material("dark_hero", (.050,.017,.016), .13, coat=1) if MIX else hero
+dark_pip = material("dark_pip", (.72,.66,.60) if MIX else (.42,.38,.35), .4) if STYLE == "C" or MIX else pip
 
 def add(mesh, loc=(0,0,0), rz=0.0, scale=1.0, ry=0.0):
     o = bpy.data.objects.new(mesh.name, mesh); o.location = loc; o.rotation_euler = (0, ry, rz); o.scale = (scale,)*3 if not isinstance(scale, tuple) else scale
@@ -112,6 +130,7 @@ for n in range(FIRST_N, LAST_N+1):
 def corridor(x): return max(20, .25*(x+15)/1.41+(15 if x < 420 else 30))
 kinds = ["flat", "old", "strip", "office"]; variants = []
 prob = {"A": .045, "B": .04, "C": .06}[STYLE]
+if MIX: prob = .20
 for i in range(20):
     k = kinds[i % 4]; fl = [6, 7, 10, 14, 8, 5, 13, 19, 11, 8, 16, 26, 9, 6, 12, 22, 7, 9, 15, 30][i]
     w, d = rng.uniform(20, 30), rng.uniform(18, 26)
@@ -174,7 +193,17 @@ if STYLE == "A":
     mp.inputs["Scale"].default_value = (1.6, 1.6, 7); wl.new(tc.outputs["Generated"], mp.inputs[0]); wl.new(mp.outputs[0], nz.inputs["Vector"]); nz.inputs["Scale"].default_value = 1.7; nz.inputs["Detail"].default_value = 10; nz.inputs["Roughness"].default_value = .58
     cr.color_ramp.elements[0].position = .47; cr.color_ramp.elements[1].position = .78; cr.color_ramp.elements[1].color = (.75,.75,.75,1); wl.new(nz.outputs[0], cr.inputs[0])
     wl.new(cr.outputs[0], mix.inputs[0]); wl.new(ramp.outputs[0], mix.inputs[1]); mix.inputs[2].default_value = (1.05,.62,.42,1); wl.new(mix.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 1.0
-    lamp_("SUN", 6.2, (1, .66, .38), (.90, .27, -.30), size=.012)
+    if MIX:
+        for el, c_ in zip(sorted(ramp.color_ramp.elements, key=lambda q: q.position), ((.52,.235,.150), (.37,.170,.150), (.135,.105,.165), (.042,.062,.135), (.014,.026,.070))): el.color = (*c_, 1)
+        mix.inputs[2].default_value = (.36,.15,.145,1); cr.color_ramp.elements[1].color = (.6,.6,.6,1)
+        lamp_("SUN", 1.5, (1, .46, .30), (-.78, -.10, -.14), size=.45); lamp_("SUN", .22, (.50, .62, 1), (.55, .75, -.55), size=1.2)
+        bulb = material("bulb", (1,1,1), emit=(1,.66,.34), strength=60); pole = material("pole", (.03,.03,.03), .5); b = geo.Builder(); b.box(0, 0, 0, .16, .16, 7.6, 0); b.box(0, .7, 7.5, .14, 1.6, .12, 0); b.box(0, 1.3, 7.3, .7, .7, .22, 1); sl = b.mesh("street", [pole, bulb])
+        for x in range(-230, 330, 19): add(sl, (x, -62.5, .1)); add(sl, (x+9, -43, .1), rz=math.pi) if x < 300 else None
+        ember = material("ember", (1,.3,.05), emit=(1,.24,.035), strength=6)
+        for i in range(330):
+            t_ = rng.random(); h_ = rng.uniform(1, 82)*t_**.6; b = geo.Builder(); q = rng.uniform(.12, .42); b.box(0, 0, 0, q, q, q*rng.uniform(1, 3.2), 0)
+            o = add(b.mesh("e", [ember]), (58+h_*.42+rng.gauss(0, 17), rng.uniform(-46, 24), h_+rng.uniform(0, 24)), rz=rng.uniform(0, 3), ry=rng.gauss(.5, .5)); o.visible_diffuse = False; o.visible_shadow = False
+    else: lamp_("SUN", 6.2, (1, .66, .38), (.90, .27, -.30), size=.012)
 elif STYLE == "B":
     bg.inputs[0].default_value = (.60,.62,.66,1); bg.inputs[1].default_value = .30
     lamp_("SUN", 2.3, (1, .88, .72), (.80, .36, -.62), size=.10); lamp_("AREA", 1.1e6, (1,.93,.84), (.1,.2,-1), (60, -260, 620), 420)
