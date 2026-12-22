@@ -1,8 +1,8 @@
 # YouTube yükleme bilgileri: yedi-hata
 
-Video: `chesslab-video/out/yh.mp4` (yatay 1920x1080) · Yayın: 22 Aralık 2026 Salı · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `chesslab-video/out/yh.mp4` (9:53, yatay 1920x1080) · Yayın: 22 Aralık 2026 Salı · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
 
-**Durum:** senaryo ve görüntü hazır, seslendirme bekleniyor (`chesslab-video/senaryo/seslendirme_yh.md`). Bölüm süreleri ses gelince yazılır.
+**Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya); "ha" okunan 13 H karesi "he" yapıldı, kare adındaki "de"den önce kısa boşluk eklendi.
 
 Müzik kodla bestelendi (`audio/music_rekabet.py`, `saat_arena_sakin`), telifsizdir. Videoda bitiş ekranı yok; ortada bir kez sessiz
 "CHESSLAB · ABONE OL" etiketi var.
@@ -21,14 +21,14 @@ Kazanan taraf sensin ve rakibin kalesi bedava duruyor. Onu atınla alıyorsun ve
 Fiyat nasıl ölçüldü: hatadan önceki en iyi değer ile hatadan sonraki değer arasındaki fark, piyon cinsinden. Stockfish 16, derinlik 24 (oyunsonu 30). Rakamlar bu örnek pozisyonlara aittir ve ölçüm derinliğine göre biraz oynayabilir. Hataları biz seçtik, fiyatı Stockfish verdi.
 
 Bölümler:
-<ses gelince: 0:00 Bedava kale ve şah mat>
-<7. Erken çıkan vezir>
-<6. Şahın kapısını açmak>
-<5. Tehdide bakmamak>
-<4. Gereksiz şah çekmek>
-<3. Bağlı taşa güvenmek>
-<2. Ezbere taş değişmek>
-<1. Kazanırken acele etmek>
+0:00 Bedava kale ve şah mat
+0:41 7. Erken çıkan vezir
+1:59 6. Şahın kapısını açmak
+3:20 5. Tehdide bakmamak
+4:42 4. Gereksiz şah çekmek
+6:04 3. Bağlı taşa güvenmek
+7:22 2. Ezbere taş değişmek
+8:43 1. Kazanırken acele etmek
 
 #satranç #chess #chesslab #satrançöğren #stockfish
 ```
