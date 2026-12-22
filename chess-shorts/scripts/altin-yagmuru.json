@@ -1,0 +1,457 @@
+{
+  "id": "altin-yagmuru",
+  "title": "ALTIN YAĞDIRAN HAMLE",
+  "subtitle": "Satranç Hikâyesi",
+  "fen": "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "anlatim": "ucuncu",
+  "keywords": [
+    "altın"
+  ],
+  "verify": {
+    "historical": true
+  },
+  "source": "Levitsky – Marshall, DSB Kongresi ustalar turnuvası, Breslau (bugün Wrocław), 20 Temmuz 1912, 0-1. Kayıt: pgn/levitsky-marshall-1912.pgn (Wikipedia, 'Levitsky versus Marshall'). Stockfish derinlik 24: 23...Vg3 en iyi hamle (-5,4). 24.hxg3 Ae2#; 24.fxg3 Ae2+ 25.Şh1 Kxf1#; 24.Vxg3 Ae2+ 25.Şh1 Axg3+ 26.Şg1 ile siyah bir at önde; tehdit 24...Vxh2#. Oyunda Levitsky 23...Vg3 sonrası terk etti. Altın hikâyesi tartışmalı: Marshall seyircilerin tahtaya altın attığını yazdı; I. Horowitz'in aktardığına göre eşi Caroline bunu yalanladı; E. Schiller'e göre başkaları paraların bahis borcu olduğunu söylüyor.",
+  "scenes": [
+    {
+      "say": "Anlatılana göre bu hamleden sonra tahtaya altın yağıyor.",
+      "move": "Qg3",
+      "glyph": "!!",
+      "movesAt": [
+        0.0
+      ],
+      "coins": {
+        "at": -0.5
+      },
+      "mark": "hamle",
+      "rings": [
+        [
+          "g3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.4
+      ],
+      "focus": {
+        "squares": [
+          "c3",
+          "g3",
+          "h3",
+          "g1"
+        ],
+        "at": -0.2,
+        "hold": 3.4,
+        "zoom": 1.2
+      }
+    },
+    {
+      "goto": "hamle",
+      "say": "Yıl 1912, yer Breslau. Siyahta Amerikalı Marshall, beyazda Rus usta Levitsky.",
+      "tts": "Yıl bin dokuz yüz on iki, yer Breslau. Siyahta Amerikalı Marşal, beyazda Rus usta Levitski.",
+      "tag": "Breslau, 1912",
+      "rings": [
+        [
+          "g3",
+          "blue"
+        ],
+        [
+          "g1",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.3,
+        4.9
+      ],
+      "focus": {
+        "squares": [
+          "d5",
+          "h3",
+          "g1",
+          "g8"
+        ],
+        "at": 2.6,
+        "hold": 3.0,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Marshall vezirini üç taşın önüne koyuyor. Üçü de onu alabiliyor.",
+      "tts": "Marşal vezirini üç taşın önüne koyuyor. Üçü de onu alabiliyor.",
+      "arrows": [
+        [
+          "f2",
+          "g3",
+          "yellow"
+        ],
+        [
+          "h2",
+          "g3",
+          "yellow"
+        ],
+        [
+          "g5",
+          "g3",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        1.2,
+        1.7,
+        2.2
+      ],
+      "rings": [
+        [
+          "g3",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.2
+      ],
+      "focus": {
+        "squares": [
+          "f2",
+          "h2",
+          "g5",
+          "g3"
+        ],
+        "at": 0.3,
+        "hold": 4.0,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Kenardaki piyon alıyor. At tek hamlede mat ediyor.",
+      "alt": true,
+      "moves": [
+        "hxg3",
+        "Ne2#"
+      ],
+      "movesAt": [
+        0.6,
+        2.2
+      ],
+      "banner": false,
+      "label": {
+        "text": "1. yol: mat",
+        "square": "e2",
+        "at": 3.1
+      },
+      "focus": {
+        "squares": [
+          "e2",
+          "g3",
+          "h3",
+          "g1"
+        ],
+        "at": 0.2,
+        "hold": 3.4,
+        "zoom": 1.25
+      }
+    },
+    {
+      "goto": "hamle",
+      "alt": true,
+      "say": "Öteki piyon alıyor. Bu kez at şahı köşeye sürüyor, kale mat ediyor.",
+      "moves": [
+        "fxg3",
+        "Ne2+",
+        "Kh1",
+        "Rxf1#"
+      ],
+      "movesAt": [
+        0.0,
+        1.3,
+        2.3,
+        3.3
+      ],
+      "banner": false,
+      "label": {
+        "text": "2. yol: mat",
+        "square": "f1",
+        "at": 5.0
+      },
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "e2",
+          "h1",
+          "f1",
+          "h3"
+        ],
+        "at": 0.9,
+        "hold": 4.2,
+        "zoom": 1.25
+      }
+    },
+    {
+      "goto": "hamle",
+      "alt": true,
+      "tag": "Üçüncü yol",
+      "say": "Ama üçüncü yolda mat yok. Beyaz, veziri vezirle alıyor.",
+      "move": "Qxg3",
+      "movesAt": [
+        1.9
+      ],
+      "arrows": [
+        [
+          "g5",
+          "g3",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        1.2
+      ]
+    },
+    {
+      "alt": true,
+      "say": "At önce şah çekiyor, sonra veziri geri alıyor. Siyah bir at önde.",
+      "moves": [
+        "Ne2+",
+        "Kh1",
+        "Nxg3+",
+        "Kg1"
+      ],
+      "movesAt": [
+        0.3,
+        1.3,
+        2.3,
+        3.4
+      ],
+      "label": {
+        "text": "+1 at",
+        "square": "g3",
+        "at": 4.0
+      }
+    },
+    {
+      "goto": "hamle",
+      "say": "Peki beyaz vezire hiç dokunmazsa? O zaman vezir h2'ye giriyor, yine mat.",
+      "beams": [
+        [
+          "g3",
+          "h2",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        2.9
+      ],
+      "rings": [
+        [
+          "h2",
+          "red"
+        ],
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.3,
+        4.2
+      ],
+      "lanes": [
+        [
+          "h3",
+          "h2",
+          "green"
+        ]
+      ],
+      "lanesAt": [
+        3.8
+      ],
+      "focus": {
+        "squares": [
+          "g3",
+          "h2",
+          "g1",
+          "h3"
+        ],
+        "at": 1.0,
+        "hold": 3.4,
+        "zoom": 1.3
+      },
+      "pause": 0.5
+    },
+    {
+      "say": "Levitsky hamle yapmıyor. Oyunu bırakıyor.",
+      "tts": "Levitski hamle yapmıyor. Oyunu bırakıyor.",
+      "label": {
+        "text": "Terk etti",
+        "square": "g1",
+        "at": 1.6
+      },
+      "rings": [
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        1.5
+      ],
+      "focus": {
+        "squares": [
+          "e3",
+          "g3",
+          "h3",
+          "g1"
+        ],
+        "at": 0.2,
+        "hold": 3.0,
+        "zoom": 1.25
+      }
+    },
+    {
+      "say": "Marshall, seyircilerin tahtaya altın para attığını yazıyor.",
+      "tts": "Marşal, seyircilerin tahtaya altın para attığını yazıyor.",
+      "coins": {
+        "at": 1.6
+      },
+      "rings": [
+        [
+          "g3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.2
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "g3",
+          "h3",
+          "e5"
+        ],
+        "at": 0.2,
+        "hold": 4.0,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Eşi ise tek bir kuruş bile yağmadığını söylüyor.",
+      "coinsOff": 1.6,
+      "rings": [
+        [
+          "g3",
+          "blue"
+        ]
+      ],
+      "ringsAt": [
+        2.2
+      ],
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "d4",
+          "g3",
+          "h3",
+          "e5"
+        ],
+        "at": 0.1,
+        "hold": 3.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Altınlar tartışmalı. Ama vezir, hâlâ üç taşın önünde duruyor.",
+      "arrows": [
+        [
+          "f2",
+          "g3",
+          "yellow"
+        ],
+        [
+          "h2",
+          "g3",
+          "yellow"
+        ],
+        [
+          "g5",
+          "g3",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        1.6,
+        2.0,
+        2.4
+      ],
+      "spotlight": [
+        "g3",
+        "f2",
+        "h2",
+        "g5"
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "g3",
+          "h3",
+          "g1"
+        ],
+        "at": 0.4,
+        "hold": 4.0,
+        "zoom": 1.3
+      },
+      "pause": 0.8
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "ALTIN",
+      "*YAĞDIRAN HAMLE*"
+    ],
+    "chip": "Satranç Hikâyesi",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Bu hamleden sonra tahtaya altın yağdığı anlatılıyor ♟️",
+      "Marshall vezirini üç taşın önüne bıraktı: 1912 | ChessLab",
+      "Levitsky – Marshall ve altın para hikâyesi | Satranç"
+    ],
+    "description": "Breslau, 20 Temmuz 1912. Amerikalı Frank Marshall, vezirini aynı anda üç taşın alabileceği bir kareye koyuyor. Rakibi Levitsky hiçbirini almıyor ve oyunu bırakıyor. Marshall sonradan seyircilerin tahtaya altın para attığını yazıyor; eşinin ise bunu yalanladığı aktarılıyor.\n\nVideoda:\n• 23...Vg3!!: vezir üç taşın önünde\n• 24.hxg3 Ae2#: at tek hamlede mat ediyor\n• 24.fxg3 Ae2+ 25.Şh1 Kxf1#: arka yatayda mat\n• 24.Vxg3 Ae2+ 25.Şh1 Axg3+: siyah bir at önde\n• Beyaz vezire dokunmazsa tehdit: 24...Vxh2#\n\nOyun: Stepan Levitsky – Frank Marshall, Breslau 1912, 0-1. Hamleler gerçek oyun kaydından; yan yollar Stockfish ile doğrulandı. Altın hikâyesi kesin değil: bazı anlatımlara göre paralar, kaybedilen bahislerin ödemesiydi.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#marshall",
+      "#vezirfedası",
+      "#satrançtarihi",
+      "#satrançhikayesi"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "frank marshall",
+      "levitsky marshall",
+      "altın para hamlesi",
+      "vezir fedası",
+      "satranç tarihi",
+      "satranç hikayesi",
+      "breslau 1912",
+      "gold coins game",
+      "queen sacrifice",
+      "chess",
+      "chess shorts"
+    ],
+    "pinnedComment": "Vezir g3'te üç taşın önünde duruyor. İki piyondan hangisi alırsa mat, vezir alırsa siyah bir at önde kalıyor. ♟️",
+    "relatedVideo": "Morphy vezirini verdi: Opera Oyunu (1858)"
+  }
+}

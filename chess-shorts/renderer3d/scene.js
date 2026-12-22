@@ -15,6 +15,7 @@ import { W, H, setCanvasSize, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, cla
 import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, fuseLine, heatSquare, shockwave, dotPath, burst, ringSpec, drawLights } from './marks.js';
 import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
 import { drawHost, hostMoods, HOST } from './host.js';
+import { setupCoins, placeCoins } from './coins.js';
 import { LESSON, chapterSpans, drawLessonPanel, drawChapterCard, drawRewind, drawProgressBar } from './lesson.js';
 
 
@@ -629,6 +630,7 @@ function renderFrame(t) {
   placePieces(state, t);
   placeLabels(state, t);
   placeIcons(state, t);
+  placeCoins(t);
   renderer.render(scene, camera);
   ctx.clearRect(0, 0, W, H);
   ctx.drawImage(glCanvas, 0, 0);
@@ -679,6 +681,7 @@ async function init(tl) {
   YOU = (tl.meta.orientation || 'white') === 'white' ? 'w' : 'b';
   buildLook(tl.meta.board, tl.meta.pieces3d);
   await buildPieces();
+  setupCoins(scene, tl.coins);
   HOST_EVENTS = hostMoods(TL, landing, YOU);
   setSubtitleArea(!!TL.meta.host, LESSON_ON ? { cx: LESSON.boardCx, cy: 984, maxW: 1200 } : null);
   pathPose = makeCameraPath({ TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur: MOVE_DUR });

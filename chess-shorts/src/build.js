@@ -9,6 +9,7 @@ const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { styleOf, wordTimings, chunkWords } = require('./narration');
 const { classifyMove, isStart } = require('./icons');
+const { planCoins } = require('./coins');
 
 const ROOT = path.join(__dirname, '..');
 const CACHE_FILE = path.join(ROOT, '.cache', 'evals.json');
@@ -288,6 +289,9 @@ async function build(scriptPath, opts = {}) {
       dim: !!scene.dim,
       rings: scene.rings || [],
       ringsAt: scene.ringsAt || null,
+      // altın sikke yağmuru (src/coins.js)
+      coins: scene.coins || null,
+      coinsOff: scene.coinsOff ?? null,
     };
     if (rich) {
       const words = wordTimings(scene.say || '', voFile, speech)
@@ -315,6 +319,7 @@ async function build(scriptPath, opts = {}) {
   const contentEnd = t;
   return {
     id,
+    coins: planCoins(steps, script.orientation || 'white'),
     chapters,
     meta: {
       title: script.title,

@@ -8,6 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { COIN } = require('./coins');
 
 const ROOT = path.join(__dirname, '..');
 const RULES_SINCE = '2026-12-14';
@@ -145,6 +146,11 @@ function visualEvents(step) {
     if (Array.isArray(ta)) ta.forEach((v) => ev.push(step.t0 + v));
     else ev.push(step.t0 + (ta ?? 0));
   }
+  if (step.coins) { // yağmur boyunca ekran hareketli: ilk sikkenin bırakılışı, ortası ve son iniş
+    const at0 = step.t0 + (step.coins.at || 0);
+    ev.push(at0, at0 + COIN.spread / 2, at0 + COIN.spread + COIN.fall);
+  }
+  if (step.coinsOff != null) ev.push(step.t0 + step.coinsOff);
   if (step.banner || step.fx.length) ev.push(step.t0 + 0.3);
   return ev;
 }

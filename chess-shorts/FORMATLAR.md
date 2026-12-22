@@ -959,6 +959,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      (şimşir–gül ağacı), `modern` (sade geometrik). Taşlar hem birbirinden hem tahtadan ayrışmalı: `ahsap` taş
      `ceviz` tahtada kullanılmaz (`verify.js` hata verir). Seçimi Claude formata ve havaya göre yapar. `cburnett`,
      `merida`, `mpchess` 2B setlerin 3B denemesidir: kanal sahibi onaylamadan kullanılmaz (3B'de karton gibi duruyor).
+   * **Altın sikke yağmuru** (`src/coins.js`, `renderer3d/coins.js`): sahneye `"coins": { "at": sn }` yazılınca sikkeler tahtanın boş
+     yerlerine düşer ve kalır, `"coinsOff": sn` ile kaybolur. Yalnızca konusu altın olan videoda (`altin-yagmuru`).
    * 2B görünüm eski videolar ve `"renderer": "2d"` yazılan senaryolar içindir.
 
 ## Komutlar

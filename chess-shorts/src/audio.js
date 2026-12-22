@@ -2,6 +2,7 @@
 // soundtrack is royalty-free. Voice-over files (vo/<id>/NN.mp3) are mixed in.
 const fs = require('fs');
 const { execFileSync } = require('child_process');
+const { coinSounds } = require('./coins');
 
 const SR = 48000;
 
@@ -105,6 +106,8 @@ function woodClick(gain = 1, pitch = 1, seed = 1, sharp = 1) {
   return b;
 }
 
+const coinClink = (p) => concat([tone([3150 * p, 4730 * p, 7210 * p], 0.35, 14, 0.09), 0], [tone([3390 * p, 5160 * p], 0.2, 22, 0.05), 0.09]);
+
 const SFX = {
   move: () => woodClick(0.85, 1, 3),
   capture: () => concat([woodClick(1, 1.18, 5, 1.3), 0], [woodClick(0.6, 0.92, 9), 0.032]),
@@ -129,6 +132,10 @@ const SFX = {
     }
     return b;
   },
+  // altın sikke şıngırtısı: uyumsuz yüksek kısmi sesler, kısa sönüm
+  coin1: () => coinClink(1),
+  coin2: () => coinClink(1.12),
+  coin3: () => coinClink(0.91),
   pop: () => sweep(400, 900, 0.12, 0.35),
   cheer: () => concat(...[523, 659, 784, 1047].map((f, i) => [tone([f, f * 2, f * 3], 0.7, 5, 0.12), i * 0.08])),
 };
@@ -184,6 +191,7 @@ function soundEvents(timeline, glyphs, moveDur) {
     if (s.fx.includes('confetti')) ev.push({ t: fxT + 0.05, name: 'cheer', gain: 0.7 });
     if (s.cta) ev.push({ t: s.t0 + 1.5, name: 'pop' }, { t: s.t0 + 1.55, name: 'good' });
   });
+  ev.push(...coinSounds(timeline.coins || []));
   return ev;
 }
 
