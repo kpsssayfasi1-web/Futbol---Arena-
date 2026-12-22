@@ -20,6 +20,8 @@ sc = bpy.context.scene; col = sc.collection
 # ---------- malzemeler ----------
 HAZE = {"A": ((1.0, .60, .36), .62, 1250.0), "B": None, "C": None}[STYLE]
 if MIX: HAZE = ((.46, .195, .125), 1.0, 2300.0)
+import looks
+if looks.LOOK: HAZE = looks.HAZES[looks.LOOK]
 
 def material(name, color, rough=.6, metal=0.0, coat=0.0, emit=None, strength=0.0, vary=0.0, bump=0.0, bscale=1.0, trans=0.0, translucent=0.0, spec=.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links

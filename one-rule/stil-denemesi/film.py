@@ -5,7 +5,7 @@ sys.argv = ["scene.py", "D", "-", str(W), str(H), str(SPP)]; os.environ["FILM"] 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
-import scene as S, geo, chain, story
+import scene as S, geo, chain, story, looks
 sc, add, material = S.sc, S.add, S.material; rng = random.Random(11); Z0 = .15
 X0 = chain.front_x(20, 1)
 for o in list(S.col.objects): o.location.x += X0                      # şehir, zincirin gerçek yerine kayar
@@ -16,8 +16,9 @@ for n in range(1, 30):
     h = chain.height(n); c = (-chain.THICK*h, 0, h if n == 1 else .595*h)
     a = S.burning(f"fire{n}", h, c, -.4, (.050,.017,.016), (1,.10,.012), 1.05, 3.0) if n <= 27 else S.dark_hero
     b = S.burning(f"firepip{n}", h, c, -.4, (.72,.66,.60), (1,.60,.33), 2.3, 2.0) if n <= 27 else S.dark_pip
+    if looks.LOOK: a, b = looks.stone(S, f"fire{n}", n, h, c, False), looks.stone(S, f"firepip{n}", n, h, c, True)
     o = add(geo.domino(f"domino{n}", h, n % 6+1, (n*5+2) % 6+1, a, b, .02 if n < 14 else .011), (chain.front_x(n, 1), 0, Z0))
-    stones[n] = (o, [m.node_tree.nodes["reach"].outputs[0] for m in (a, b)] if n <= 27 else [])
+    stones[n] = (o, [m.node_tree.nodes["reach"].outputs[0] for m in (a, b)] if n <= 27 or looks.LOOK else [])
     if n > 25:
         r_ = .55+h*.0035; q = geo.Builder()
         for yy in (-.235, .235): q.box(-chain.THICK*h*.5, yy*h, h, r_*2, r_*2, r_*2, 0)
@@ -81,6 +82,8 @@ for n in range(1, 27):
         o = add(sp); o.visible_diffuse = o.visible_shadow = False; h = chain.height(n); a = rng.uniform(0, 6.28)
         sparks.append((o, story.TS[n]+rng.uniform(0, .22), rng.uniform(.45, 1.0), (chain.front_x(n, 1)-chain.THICK*h, rng.uniform(-.2, .2)*h, Z0+.6*h), (rng.uniform(-.9, .5)*h, math.sin(a)*.8*h, rng.uniform(.5, 1.7)*h), rng.uniform(.007, .020)*h))
 seed = add(sp); seed.visible_shadow = False                              # ilk taşı deviren kor
+
+if looks.LOOK: looks.apply(S, bpy)
 
 def place(t):
     ang = story.angles(t)
