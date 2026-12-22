@@ -40,7 +40,7 @@ const io = (t, a, b, f = 0.2) => ss(a, a + f, t) * (1 - ss(b - f, b, t));
 export function drawHud(x, t, s, project) {
   const wm = ss(3.0, 3.4, t) * (1 - ss(T.logo - 0.3, T.logo, t)); if (wm > 0) { x.save(); x.globalAlpha = 0.75 * wm; x.shadowColor = 'rgba(10,20,50,.5)'; x.shadowBlur = 14; x.drawImage(logo, 20, 20, 285, 400, 54, 110, 68, 95); x.restore(); }
   const K = (dx, y) => project(s.king[0] + dx, y + s.king[1], s.king[2]), top = 250;
-  pill(x, 540, top, 'SOÇİ, 2014', io(t + 0.4, 0, 1.75), { px: 54 });
+  pill(x, 540, top, 'SOÇİ, 2014', io(t + 0.4, 0, 1.36), { px: 54 });
   name(x, K(0.1, 1.3), 'CARLSEN', 'Dünya şampiyonu', io(t, 0.95, 2.95, 0.22), 300, -60);
   blunder(x, K(-0.5, 1.62), io(t, T.kingTo + 0.03, 3.3, 0.08), seg(T.kingTo + 0.03, T.kingTo + 0.28, t));
   name(x, project(-2.5, 1.5, -2.5), 'ANAND', 'Eski şampiyon', io(t, 4.42, 5.12, 0.14), 70, -170);
