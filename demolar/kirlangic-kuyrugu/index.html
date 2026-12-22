@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:800;src:url(assets/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Pop;font-weight:700;src:url(assets/Poppins-Bold.ttf)}
+@font-face{font-family:Pop;font-weight:600;src:url(assets/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800;src:url(assets/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Playfair;font-weight:700;src:url(assets/playfair-display-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2013-2026}
+@font-face{font-family:Playfair;font-weight:700;src:url(assets/playfair-display-latin-ext-700-normal.woff2);unicode-range:U+0100-0130,U+0132-024F}
+@font-face{font-family:Playfair;font-style:italic;font-weight:600;src:url(assets/playfair-display-latin-600-italic.woff2);unicode-range:U+0000-00FF,U+0131,U+2013-2026}
+@font-face{font-family:Playfair;font-style:italic;font-weight:600;src:url(assets/playfair-display-latin-ext-600-italic.woff2);unicode-range:U+0100-0130,U+0132-024F}
+body{margin:0;background:#000}</style>
+<canvas id="gl"></canvas><canvas id="out"></canvas>
+<script src="util.js"></script>
+<script>window.CS.hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };</script>
+<script src="mascot.js"></script>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module" src="main.mjs"></script>
