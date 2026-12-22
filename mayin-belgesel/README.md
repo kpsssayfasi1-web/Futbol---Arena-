@@ -9,6 +9,7 @@ kayıttır; hamleler gerçek oyundan gelir ve `timeline.py` içinde python-chess
 | `shots.py` | Kamera senaryosu |
 | `scene.py` | Blender sahnesi: tahta, mayın, kırılma, izler, ışık |
 | `render.py` | Cycles kareleri (kaldığı yerden devam eder) |
+| `esitle.py` | Kareler arası ton farkını giderir |
 | `sound.py` | Özgün müzik, efektler, miks |
 | `post.py` | Işıma, renk, altyazı, hamle künyesi, kapanış |
 
@@ -19,8 +20,9 @@ apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm
 python timeline.py                                   # hamle ve zaman denetimi
 python render.py kare 1080 1920 4 0 0/1              # 4 çekirdekte yaklaşık 5 saat
 python sound.py ses
-python esitle.py <kareler> <duz>      # her 6. karenin ton farkını giderir; post.py bundan sonra <duz> klasörünü okur
-for k in 0 1 2 3; do python post.py kare parca $k/4 & done; wait
+python esitle.py kare duz                            # her 6. karenin ton farkını giderir
+for k in 0 1 2 3; do python post.py duz parca $k/4 & done; wait
 printf "file '%s'\n" parca_{0..3}.mkv > liste.txt
-ffmpeg -f concat -safe 0 -i liste.txt -i ses/ses.wav -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -c:a aac -b:a 320k -movflags +faststart film.mp4
+ffmpeg -f concat -safe 0 -i liste.txt -i ses/ses.wav -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p \
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -movflags +faststart film.mp4
 ```

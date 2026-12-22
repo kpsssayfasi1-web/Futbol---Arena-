@@ -18,10 +18,14 @@ if '/' in sel: frames.sort(key=lambda f: (0 if f % 30 == 0 else 1 if f % 6 == 0 
 for kv in os.environ.get('CY', '').split():
     k_, v_ = kv.split('='); setattr(c, k_, type(getattr(c, k_))(eval(v_)) if not isinstance(getattr(c, k_), str) else v_)
 cuts = {math.ceil(s[1] * T.FPS - 1e-6) for s in __import__('shots').SHOTS}
-KEYS = ('location', 'scale', 'rotation')
+yon = {}
 def key(f):
     for o in movers:
         if o.hide_render: continue
+        if o.rotation_mode == 'QUATERNION':                         # q ile -q aynı dönüş; işaret atlarsa ara değer savrulur, kare puslanır
+            q = o.rotation_quaternion.copy()
+            if o.name in yon and q.dot(yon[o.name]) < 0: q.negate(); o.rotation_quaternion = q
+            yon[o.name] = q
         o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f); o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=f)
 for f in frames:
     p = f'{out}/{f:05d}.png'

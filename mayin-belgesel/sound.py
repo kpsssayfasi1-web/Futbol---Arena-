@@ -148,12 +148,21 @@ def duck(x, low, mid): lo = filt(x, 260); return lo * (1 - low * act)[:, None] +
 mu = reverb(render_music(), 2.8, .34); mu = filt(mu, 28, 'high'); lvl = np.interp(np.arange(N) / SR, [0, 5.3, 5.5, 13, 27.3, 27.6, 30, 42, 43.35, 43.4, 43.6, 43.62, 46.4, 46.6, 47.8, 57, 57.7, 62.7, 66, 71, 73.4, 74], [.9, .9, 1.05, .8, .85, .8, .85, 1.05, .8, .02, .02, 1.25, 1.1, .3, .9, .9, 1, 1.05, 1.05, 1.15, .9, 0])
 mu *= .085 / np.sqrt((mu ** 2).mean()); mu = duck(mu * lvl[:, None], .45, .80)
 f = duck(reverb(fx.b * .30, 2.2, .26, 6000), .15, .60)
+# konuşma bandında (300-4000 Hz) sesin müzik+efekte üstünlüğü; HEDEF altındaki cümlede fark, yatağın orta bandı kısılıp ses az açılarak kapatılır
+HEDEF = 9.5; sb = lambda x: filt(x, [300, 4000], 'band')
+def oran():
+    V_, M_ = sb(vo), sb((mu + f).mean(1))
+    for num, a, b, at, s in T.VOICE: q = slice(int(at * SR), int((at + b - a) * SR)); yield at, b - a, s, 20 * np.log10(np.sqrt((V_[q] ** 2).mean()) / (np.sqrt((M_[q] ** 2).mean()) + 1e-9))
+kis, ac = np.zeros(N), np.zeros(N)
+for at, d, s, r in oran():
+    if r < HEDEF: g = HEDEF - r; q = slice(int((at - .06) * SR), int((at + d + .05) * SR)); ac[q] = min(2, g * .4); kis[q] = g - min(2, g * .4)
+kis, ac = (np.clip(filt(x, 8), 0, None) for x in (kis, ac)); vo = vo * 10 ** (ac / 20)
+def orta(x): lo = filt(x, 260); return lo + (x - lo) * (10 ** (-kis / 20))[:, None]
+mu, f = orta(mu), orta(f)
 m = mu + f + np.stack([vo, vo], 1) * 1.15; m = np.tanh(m * 1.15) / 1.05
 wavfile.write(OUT + '/miks.wav', SR, (np.clip(m, -1, 1) * 32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT + '/miks.wav', '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', str(SR), OUT + '/ses.wav'], check=True)
 db = lambda x, a, b: round(20 * np.log10(np.sqrt((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-9), 1)
 for a, b in ((0, 5.4), (5.5, 13), (13, 18), (19, 23), (30, 37), (37, 43), (43.6, 46.4), (48, 52), (57.6, 62.6), (66.2, 71)): print(f'{a}-{b}: ses {db(vo, a, b)} müzik {db(mu, a, b)} efekt {db(f, a, b)}')
-# konuşma bandında (300-4000 Hz) sesin müzik+efekte üstünlüğü: 8 dB altı anlaşılırlığı bozar
-sb = lambda x: filt(x, [300, 4000], 'band'); V_, M_ = sb(vo), sb((mu + f).mean(1))
-for (num, a, b, at, s) in T.VOICE: q = slice(int(at * SR), int((at + b - a) * SR)); r = 20 * np.log10(np.sqrt((V_[q] ** 2).mean()) / (np.sqrt((M_[q] ** 2).mean()) + 1e-9)); print(f'{at:6.2f} {r:5.1f} dB', '  <-- düşük' if r < 8 else '', s)
+for at, d, s, r in oran(): print(f'{at:6.2f} {r:5.1f} dB', '  <-- düşük' if r < 8 else '', s)
 wavfile.write(OUT + '/vo.wav', SR, (np.clip(vo, -1, 1) * 32767).astype(np.int16))
