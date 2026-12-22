@@ -372,6 +372,7 @@ def build(preview=False):
         spb.data.energy = (150 if 10.7 < t < 13.1 else 90 if t < 27 or t > 47.7 else 45) * (1 - dead)
         if 62.8 < t < 66.2: key.data.energy *= 1 - .7 * dead; top.data.energy *= 1 - .8 * dead
         for o, a, b_ in TX: o.hide_render = not a <= t < b_
+        TX[3][0].location.z = 2.75 - 7 * prog(t, 68.55, 69.3) ** 2      # skor yazısı sahnenin arkasına iner
         txl.data.energy = 700 if 5.3 < t < 13.2 else 0; txl2.data.energy = 600 if (8.9 < t < 10.8 or t > 66.2) else 0; txl.data.color = txl2.data.color = (1, .8, .55)
         nt = floor.node_tree; fogn = nt.nodes['fog']
         fogc = mix((.040, .026, .018), (.007, .022, .050), c); fogc = tuple(v * (.6 if t < 5.45 else 1) for v in fogc); wcol.default_value = (*fogc, 1); fogn.inputs[0].default_value = (*fogc, 1)

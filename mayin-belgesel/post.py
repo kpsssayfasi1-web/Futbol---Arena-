@@ -55,10 +55,10 @@ def groups():
         if len(g) == 1 and out and out[-1][-1] in line and len(out[-1]) > 2 and out[-1][-1][0][-1] not in ',.': g = [out[-1].pop()] + g
         out.append(g)
     return out
-G = groups()
+G = groups(); CUTS = [s[1] for s in __import__('shots').SHOTS[1:]]
 def caption(f, t):
     for i, g in enumerate(G):
-        a = g[0][1] - .08; nx = G[i + 1][0][1] - .08 if i + 1 < len(G) else 99; e = min(nx, g[-1][2] + .32)
+        a = g[0][1] - .08; nx = G[i + 1][0][1] - .08 if i + 1 < len(G) else 99; e = min([nx, g[-1][2] + .32] + [c for c in CUTS if g[-1][2] - .12 <= c])
         if not a <= t < e: continue
         k = min(1, (t - a) / .10) * (min(1, (e - t) / .10) if nx - e > .05 else 1); s = ' '.join(w[0] for w in g); x = (W - width(s, CAPF, CAPS)) / 2; dy = int(12 * (1 - eout(prog(t, a, a + .2))))
         for bl, gr, q in ((22, 8, .85), (6, 3, .8)): m, P, asc = line_mask(s, CAPF, CAPS, 0, bl, gr); blend(f, m, int(x) - P, CAPY - asc - P + dy, (0, 0, 0), q * k)
@@ -69,9 +69,9 @@ def caption(f, t):
             blend(f, m, int(round(x)) - P, CAPY - asc - P + dy, c, k * (1 if said else .42)); x += width(w + ' ', CAPF, CAPS)
         return
 # ---------------------------------------------------------------- hamle künyesi
-HEAD = [(2.75, 3.68, 'OYNANAN OYUN', GOLD), (18.45, 23.1, "ŞAH c1'DE KALSAYDI", GOLD), (30.2, 46.4, 'KAÇAN FIRSAT', ICE), (51.65, 57.4, 'OYNANAN OYUN', GOLD), (63.6, 65.15, 'OYNANAN OYUN', GOLD)]
+HEAD = [(2.75, 3.68, 'OYNANAN OYUN', GOLD), (18.45, 23.1, "ŞAH c1'DE KALSAYDI", GOLD), (30.2, 43.95, 'KAÇAN FIRSAT', ICE), (51.65, 57.4, 'OYNANAN OYUN', GOLD), (63.6, 65.15, 'OYNANAN OYUN', GOLD)]
 MOVE = [(2.75, 3.68, '26.', 'Şd2', '??'), (20.35, 21.18, '26…', 'Axe5', ''), (21.18, 21.76, '27.', 'Kxg8', ''), (21.76, 22.5, '27…', 'Kxg8', ''), (22.5, 23.1, '28.', 'Kxe5', '+'),
-        (31.0, 33.8, '26…', 'Axe5', '!'), (33.8, 35.9, '27.', 'Kxg8', ''), (35.9, 38.15, '27…', 'Axc4+', '!'), (38.15, 39.6, '28.', 'Şd3', ''), (39.6, 40.8, '28…', 'Ab2+', '!'), (40.8, 42.4, '29.', 'Şd2', ''), (42.4, 43.6, '29…', 'Kxg8', ''),
+        (31.0, 33.8, '26…', 'Axe5', '!'), (33.8, 35.9, '27.', 'Kxg8', ''), (35.9, 38.15, '27…', 'Axc4+', '!'), (38.15, 39.6, '28.', 'Şd3', ''), (39.6, 40.8, '28…', 'Ab2+', '!'), (40.8, 42.4, '29.', 'Şd2', ''), (42.4, 43.95, '29…', 'Kxg8', ''),
         (51.65, 55.4, '26…', 'a4', '??'), (55.4, 57.4, '27.', 'Şe2', ''), (63.6, 65.15, '38.', 'Ke7+', '')]
 def plate(f, t):
     for a, b, s, c in HEAD:
@@ -98,9 +98,9 @@ def lapse(f, t):
     k = prog(t, a, a + .25) * (1 - prog(t, b - .2, b)); done = sum(t >= m['t0'] for m in LAPSE); no = 27 + done // 2
     title(f, t, a, b, 'HAMLE', 'Barlow700', 34, 236, GOLD, align='l', x=LEFT + 26, track=5, stag=.02); blend(f, np.ones((150, 5), np.float32), LEFT, 206, GOLD, k)
     m, P, asc = line_mask(str(no), 'Anton', 118, 0); s, *_ = line_mask(str(no), 'Anton', 118, 0, 20, 4); blend(f, s, LEFT + 22 - P, 360 - asc - P, (0, 0, 0), .6 * k); blend(f, m, LEFT + 22 - P, 360 - asc - P, WHITE, k)
-    title(f, t, a + .1, b, 'SİYAHIN PİYONLARI', 'Barlow700', 34, 236, DIM, align='l', x=560, track=3, stag=.012)
+    title(f, t, a + .1, b, 'SİYAHIN PİYONLARI', 'Barlow700', 34, 236, DIM, align='l', x=434, track=3, stag=.012)
     for i in range(6):
-        x = 556 + i * 70; j = i - 3; dead = 0
+        x = 430 + i * 68; j = i - 3; dead = 0
         if j >= 0: tc = PCAP[2 - j]; dead = prog(t, tc, tc + .35); hot = math.exp(-max(0, t - tc) * 5) if t >= tc else 0
         else: hot = 0
         dy = int(26 * ease(dead)); blend(f, PM, x, 262 + dy, tuple(int(WHITE[q] * (1 - hot) + RED[q] * hot) for q in range(3)), k * (1 - .84 * dead) * prog(t, a + .1 + i * .04, a + .3 + i * .04))
@@ -125,8 +125,8 @@ def overlays(f, t):
         k = min(1, (t - 46.45) / .08) * (1 - prog(t, 47.6, 47.8)); im = Image.new('L', (150, 96), 0); d = ImageDraw.Draw(im); o = int(10 * math.sin(t * 22))
         for x in (76 + o, 12 + o): d.polygon([(x, 48), (x + 56, 10), (x + 56, 86)], fill=255)
         blend(f, np.asarray(im, np.float32) / 255, W // 2 - 75, 250, WHITE, k); title(f, t, 46.5, 47.8, 'BU HİÇ OYNANMADI', 'Barlow700', 52, 420, WHITE, track=6, stag=.008, rise=.25)
-    slam(f, t, 65.28, 66.18, 'ANAND TERK ETTİ', fit('ANAND TERK ETTİ', 'Anton', 170, 900), 400, WHITE)
-    title(f, t, 69.4, 71.6, 'CARLSEN', 'Barlow700', 44, 250, WHITE, align='l', x=150, track=5, stag=.02, tout=.1); title(f, t, 69.5, 71.6, 'ANAND', 'Barlow700', 44, 250, DIM, align='l', x=W - 150 - width('ANAND', 'Barlow700', 44, 5), track=5, stag=.02, tout=.1)
+    slam(f, t, 65.28, 66.18, 'ANAND TERK ETTİ', fit('ANAND TERK ETTİ', 'Anton', 170, 860), 440, WHITE)
+    title(f, t, 69.4, 71.6, 'CARLSEN', 'Barlow700', 44, 250, WHITE, align='l', x=215, track=5, stag=.02, tout=.1); title(f, t, 69.5, 71.6, 'ANAND', 'Barlow700', 44, 250, DIM, align='l', x=W - 215 - width('ANAND', 'Barlow700', 44, 5), track=5, stag=.02, tout=.1)
     title(f, t, 69.5, 71.6, '6,5 – 4,5', 'Anton', 190, 460, [GOLD] * 3 + [DIM] * 6, stag=.03, tout=.1); title(f, t, 69.9, 71.6, 'Carlsen unvanını korudu', 'PlayfairI', 62, 560, GOLD, stag=.012, tout=.1)
     plate(f, t); lapse(f, t); caption(f, t)
 wm = Image.open(BR + 'brand/watermark.png').convert('RGBA'); wm = wm.crop(wm.getbbox()); A = np.asarray(wm.getchannel('A'), np.float32); A /= A.max()
