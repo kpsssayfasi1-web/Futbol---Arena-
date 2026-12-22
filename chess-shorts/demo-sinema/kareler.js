@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { const f = path.join(__dirname, '..', d
   const t0 = Date.now(); let done = 0;
   await Promise.all(Array.from({ length: +w }, async () => {
     const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage(); p.on('pageerror', (e) => console.log('[e]', e.message)); p.setDefaultTimeout(600000);
-    await p.goto(`http://localhost:${srv.address().port}/demo-sinema/index.html?k=${k}&n=${n}`); await p.waitForFunction('window.READY');
+    await p.goto(`http://localhost:${srv.address().port}/${process.env.DEMO || 'demo-sinema'}/index.html?k=${k}&n=${n}`); await p.waitForFunction('window.READY');
     while (F.length) { const [i, f] = F.shift(); const d = await p.evaluate((t) => renderFrame(t), i / 30); fs.writeFileSync(f + '.tmp', Buffer.from(d, 'base64')); fs.renameSync(f + '.tmp', f); done++; if (done % 20 === 0) console.log(done, 'kare', ((Date.now() - t0) / 1000 / done).toFixed(2), 's/kare'); }
     await b.close();
   })); srv.close(); console.log('bitti', (Date.now() - t0) / 1000);
