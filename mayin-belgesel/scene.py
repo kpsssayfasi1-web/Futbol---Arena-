@@ -201,8 +201,8 @@ def build(preview=False):
     # --- büyük yazılar
     tm = principled('yazi', Base_Color=(.95, .62, .28), Metallic=1., Roughness=.24)[0]
     TX = [(text3d('2014', anton, tm, 5.6, (3.5, 11.5, 2.4), '-y', .18, bevel=.03), 5.44, 8.98),
-          (text3d('CARLSEN', anton, tm, 1.34, (2.62, -4.2, 2.42), '+y', .10, bevel=.015), 8.96, 10.73),
-          (text3d('ANAND', anton, tm, 1.62, (1.32, 10.6, 2.25), '-y', .10, bevel=.015), 10.71, 13.11),
+          (text3d('CARLSEN', anton, tm, 1.34, (2.62, -4.2, 2.42), '+y', .10, bevel=.015), 8.97, 10.72),
+          (text3d('ANAND', anton, tm, 1.62, (1.32, 10.6, 2.25), '-y', .10, bevel=.015), 10.72, 13.1),
           (text3d('1–0', anton, tm, 2.7, (5.5, -4.6, 2.75), '+y', .14, bevel=.02), 66.19, 72)]
     # --- taşlar
     import chess
@@ -323,7 +323,7 @@ def build(preview=False):
         return st
 
     def apply(t):
-        sink, light = mine_level(t); c = cold(t); st = pieces(t); u = T.seg(t)[1]; dn = T.seg(t)[0]
+        sink, light = mine_level(t); c = cold(t); st = pieces(t); nm = shot_at(t)[0]; u = T.seg(t)[1]; dn = T.seg(t)[0]
         for (x, y), o in tiles.items():
             o.location.z = wave(t, x, y) - (.075 * sink if (x, y) == (3, 1) else 0); g = (wave(t, x + .5, y) - wave(t, x - .5, y)) if o.location.z and dn == 'kacan' and u > T.BOOM else 0
             o.rotation_euler = (0, -g * .5, 0); s = 1 - .055 * min(1, max(sink, min(1, light))) if (x, y) == (3, 1) else 1; o.scale = (s, s, 1)
@@ -336,7 +336,7 @@ def build(preview=False):
                 if sc <= .02: ob.hide_render = True; continue
                 pos = base + Quaternion((0, 0, 1), p['rz']) @ co + (rad * vr + D * vd * 1.6) * a * 1.3 + V((0, 0, vz * a * (.35 + co.z) - 2.6 * a * a)); pos.z = max(.03, pos.z)
                 ob.location = pos; ob.scale = (sc, sc, sc); ob.rotation_quaternion = Quaternion(ax, spin * a) @ Quaternion((0, 0, 1), p['rz'])
-        mm.inputs[1].default_value = 4.2 * light; core.hide_render = light < .01; ml.data.energy = (70 if 47.7 < t < 50.4 else 30) * min(light, 2.); core.location.z = -.205
+        mm.inputs[1].default_value = 4.2 * light; core.hide_render = light < .01; ml.data.energy = (lerp(70, 30, ease(prog(t, 50.0, 50.9))) if nm == 'anandhata' else 30) * min(light, 2.); core.location.z = -.205
         ex = (u - T.BOOM) if dn == 'kacan' and u >= T.BOOM else None
         bl.data.energy = 0 if ex is None else 520 * math.exp(-ex * 5) + 60 * math.exp(-ex * 1.3)
         shock.hide_render = ex is None or ex > 1.9
@@ -362,18 +362,18 @@ def build(preview=False):
         warm, icy = (1, .50, .20), (.10, .36, 1); fc = mix(warm, icy, c)
         for o, st_, ph in fins: o.color = (*fc, st_ * (.9 + .1 * math.sin(t * .8 + ph * 6)) * (.55 if t < 5.45 else 1))
         for o, p, ph in motes: o.location = p + V((.2 * math.sin(t * .35 + ph), .2 * math.cos(t * .3 + ph), .15 * math.sin(t * .42 + 2 * ph))); o.color = (*mix((1, .7, .42), (.5, .75, 1), c), 1)
-        lapse = T.OYUN[3][0] <= t < T.LAPSE_END; hook = 1 - ease(prog(t, 5.3, 5.5)); sw = prog(t, 57.6, 62.7)
+        lapse = T.OYUN[3][0] <= t < T.LAPSE_END; hook = nm in ('kanca', 'gormuyor'); sw = prog(t, 57.6, 62.7)
         dead = ease(prog(t, 65.0, 65.9)); aft = 0 if ex is None else ease(prog(ex, 0, .4)) * (1 - ease(prog(t, 46.3, 47)))
         dim = lerp(1, .74, hook) * (1 - .35 * aft)
-        kx = -3.5 + (13 * ease(sw) if 57.6 < t < 62.8 else 0); key.location = (kx, -1.0, 8.5); key.rotation_euler = (V((3.5, 3.5, 0)) - key.location).to_track_quat('-Z', 'Y').to_euler()
+        kx = -3.5 + (13 * ease(sw) if nm == 'zaman' else 0); key.location = (kx, -1.0, 8.5); key.rotation_euler = (V((3.5, 3.5, 0)) - key.location).to_track_quat('-Z', 'Y').to_euler()
         key.data.energy = 1050 * dim * lerp(1, .85, c); key.data.color = mix((1, .86, .68), (.50, .72, 1), c)
         rim.data.energy = 900 * lerp(1, .8, hook); rim.data.color = mix((.62, .76, 1), (.35, .62, 1), c); rim2.data.energy = 330 * dim; rim2.data.color = mix((1, .70, .42), (.45, .65, 1), c)
         top.data.energy = 330 * dim; top.data.color = mix((1, .93, .85), (.72, .86, 1), c); back.data.energy = 300 * dim; back.data.color = mix((1, .82, .62), (.55, .75, 1), c)
-        spb.data.energy = (150 if 10.7 < t < 13.1 else 90 if t < 27 or t > 47.7 else 45) * (1 - dead)
-        if 62.8 < t < 66.2: key.data.energy *= 1 - .7 * dead; top.data.energy *= 1 - .8 * dead
+        spb.data.energy = (150 if nm == 'anand' else 90 if t < T.COLD[0] or t >= 47.75 else 45) * (1 - dead)
+        if nm == 'final': key.data.energy *= 1 - .7 * dead; top.data.energy *= 1 - .8 * dead
         for o, a, b_ in TX: o.hide_render = not a <= t < b_
         TX[3][0].location.z = 2.75 - 7 * prog(t, 68.55, 69.3) ** 2      # skor yazısı sahnenin arkasına iner
-        txl.data.energy = 700 if 5.3 < t < 13.2 else 0; txl2.data.energy = 600 if (8.9 < t < 10.8 or t > 66.2) else 0; txl.data.color = txl2.data.color = (1, .8, .55)
+        txl.data.energy = 700 if nm in ('soci', 'carlsen', 'anand') else 0; txl2.data.energy = 600 if nm in ('carlsen', 'kazanan') else 0; txl.data.color = txl2.data.color = (1, .8, .55)
         nt = floor.node_tree; fogn = nt.nodes['fog']
         fogc = mix((.040, .026, .018), (.007, .022, .050), c); fogc = tuple(v * (.6 if t < 5.45 else 1) for v in fogc); wcol.default_value = (*fogc, 1); fogn.inputs[0].default_value = (*fogc, 1)
         pos, tgt, fov, fs, roll, foc = camera_at(t, st)

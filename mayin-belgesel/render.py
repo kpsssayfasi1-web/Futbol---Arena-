@@ -1,5 +1,5 @@
 """python render.py <çıktı> <en> <boy> <örnek> <iş parçacığı> <k/n | zaman,zaman...> [--preview]"""
-import sys, os, time, bpy
+import sys, os, math, time, bpy
 import timeline as T, scene
 out, w, h, spp, th, sel = sys.argv[1:7]; prev = '--preview' in sys.argv
 S, apply, movers, _ = scene.build(prev); os.makedirs(out, exist_ok=True)
@@ -17,7 +17,7 @@ else: frames = [int(round(float(x) * T.FPS)) for x in sel.split(',')]
 if '/' in sel: frames.sort(key=lambda f: (0 if f % 30 == 0 else 1 if f % 6 == 0 else 2, f))
 for kv in os.environ.get('CY', '').split():
     k_, v_ = kv.split('='); setattr(c, k_, type(getattr(c, k_))(eval(v_)) if not isinstance(getattr(c, k_), str) else v_)
-cuts = {round(s[1] * T.FPS) for s in __import__('shots').SHOTS}
+cuts = {math.ceil(s[1] * T.FPS - 1e-6) for s in __import__('shots').SHOTS}
 KEYS = ('location', 'scale', 'rotation')
 def key(f):
     for o in movers:
