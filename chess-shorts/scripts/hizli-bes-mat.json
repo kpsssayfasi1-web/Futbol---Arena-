@@ -28,7 +28,7 @@
         ]
       ],
       "ringsAt": [
-        2.2
+        2.5
       ],
       "focus": {
         "squares": [
@@ -58,15 +58,15 @@
         ]
       ],
       "lanesAt": [
-        3.6
+        3.45
       ],
       "focus": {
         "squares": [
           "e2",
           "e8"
         ],
-        "at": 2.5,
-        "hold": 2.4,
+        "at": 2.7,
+        "hold": 2.6,
         "zoom": 1.2
       }
     },
@@ -74,7 +74,7 @@
       "say": "Rakip tehdidi görmüyor, atını çıkarıyor.",
       "move": "Ngf6",
       "movesAt": [
-        1.0
+        1.6
       ],
       "glyph": "??",
       "pause": 0.5
@@ -107,9 +107,10 @@
       ],
       "label": {
         "text": "6 hamlede mat",
-        "square": "d6",
-        "at": 4.6
-      }
+        "square": "c5",
+        "at": 4.2
+      },
+      "pause": 0.4
     },
     {
       "fen": "r1bqkb1r/pppnpppp/3p1n2/8/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
@@ -119,7 +120,7 @@
       "icon": false,
       "move": "Ng5",
       "movesAt": [
-        0.8
+        0.3
       ],
       "arrows": [
         [
@@ -134,8 +135,8 @@
         ]
       ],
       "arrowsAt": [
-        2.4,
-        2.9
+        2.95,
+        2.45
       ]
     },
     {
@@ -152,7 +153,7 @@
         ]
       ],
       "ringsAt": [
-        1.9
+        1.7
       ],
       "pause": 0.4
     },
@@ -171,13 +172,14 @@
         ]
       ],
       "arrowsAt": [
-        1.8
+        1.55
       ],
       "label": {
         "text": "5 hamlede mat",
-        "square": "f7",
-        "at": 3.0
-      }
+        "square": "d5",
+        "at": 2.65
+      },
+      "pause": 0.4
     },
     {
       "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3",
@@ -186,7 +188,7 @@
       "say": "Dört hamle. Çoban matı: vezirin ve filin aynı piyona bakıyor.",
       "move": "Qh5",
       "movesAt": [
-        1.0
+        0.4
       ],
       "arrows": [
         [
@@ -201,15 +203,15 @@
         ]
       ],
       "arrowsAt": [
-        2.6,
-        3.2
+        2.05,
+        2.6
       ]
     },
     {
       "say": "Rakibin atı vezirine saldırıyor.",
       "move": "Nf6",
       "movesAt": [
-        0.4
+        0.3
       ],
       "glyph": "??",
       "arrows": [
@@ -220,7 +222,7 @@
         ]
       ],
       "arrowsAt": [
-        1.3
+        1.0
       ],
       "pause": 0.3
     },
@@ -228,14 +230,15 @@
       "say": "Vezirin kaçmıyor, piyonu alıyor. Mat.",
       "move": "Qxf7#",
       "movesAt": [
-        1.0
+        1.3
       ],
       "banner": false,
       "label": {
         "text": "4 hamlede mat",
-        "square": "f7",
-        "at": 2.5
-      }
+        "square": "d3",
+        "at": 2.35
+      },
+      "pause": 0.4
     },
     {
       "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
@@ -249,10 +252,10 @@
         "g5"
       ],
       "movesAt": [
-        0.4,
-        1.4,
-        2.4,
-        3.4
+        0.0,
+        0.95,
+        1.9,
+        2.85
       ],
       "glyph": "??",
       "lanes": [
@@ -263,7 +266,7 @@
         ]
       ],
       "lanesAt": [
-        4.6
+        4.4
       ],
       "pause": 0.4
     },
@@ -285,13 +288,13 @@
         ]
       ],
       "ringsAt": [
-        2.6,
-        3.0
+        2.45,
+        2.85
       ],
       "label": {
         "text": "3 hamlede mat",
-        "square": "h5",
-        "at": 4.2
+        "square": "d5",
+        "at": 3.85
       }
     },
     {
@@ -308,8 +311,8 @@
         ]
       ],
       "ringsAt": [
-        0.8,
-        3.0
+        0.7,
+        3.55
       ],
       "focus": {
         "squares": [
@@ -318,7 +321,7 @@
           "e8"
         ],
         "at": 0.2,
-        "hold": 3.6,
+        "hold": 3.4,
         "zoom": 1.2
       },
       "pause": 0.4
@@ -334,9 +337,9 @@
         "g4"
       ],
       "movesAt": [
-        0.6,
-        1.7,
-        2.8
+        0.0,
+        0.95,
+        1.9
       ],
       "glyph": "??",
       "lanes": [
@@ -347,7 +350,7 @@
         ]
       ],
       "lanesAt": [
-        4.0
+        3.4
       ],
       "pause": 0.5
     },
@@ -355,7 +358,7 @@
       "say": "Rakibin veziri o yoldan iniyor. Şah mat.",
       "move": "Qh4#",
       "movesAt": [
-        0.5
+        1.5
       ],
       "beams": [
         [
@@ -365,7 +368,7 @@
         ]
       ],
       "beamsAt": [
-        1.8
+        2.15
       ],
       "banner": {
         "text": "Şah mat",

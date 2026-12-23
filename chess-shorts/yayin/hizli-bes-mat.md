@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — hizli-bes-mat
 
-Video: `output/hizli-bes-mat.mp4` (71 sn) · Kapak: `output/hizli-bes-mat_kapak.jpg`
+Video: `output/hizli-bes-mat.mp4` (65 sn) · Kapak: `output/hizli-bes-mat_kapak.jpg`
 
 ## Başlık önerileri
 
