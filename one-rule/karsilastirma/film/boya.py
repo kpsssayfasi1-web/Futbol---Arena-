@@ -4,6 +4,7 @@ from math import exp
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import zaman as Z
+GROUND = .285                                          # zeminin kadrajdaki yüksekliği
 F_ = "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf"; cv2.setNumThreads(1)
 def font(s): return ImageFont.truetype(F_, max(6, int(s)))
 def glow(x, s):
@@ -25,6 +26,7 @@ def one(a):
     long_ = len(unit) > 3; big = font((150 if long_ else 180)*S*pop)
     it = [((X, Y), num, big, WH, "ls", 1)]; it.append(((X+4*S, Y+82*S), unit, font(66*S), WH, "ls", 1) if long_ else ((X+big.getlength(num)+14*S, Y), unit, font(84*S), WH, "ls", 1))
     for t, u, v, al in j["labels"]:
+        al *= Z.clamp((v-GROUND-.075)/.03)                # nesne küçülünce etiketi çekilir, dominoya binmez
         if al <= 0: continue
         n, h = t.split("|"); f1, f2 = font(48*S), font(58*S); hw = max(f1.getlength(n), f2.getlength(h))/2; cx = min(max(u*W, hw+48*S), W-hw-48*S); cy = max((1-v)*H-26*S, Y+300*S); it += [((cx, cy-62*S), n, f1, WH, "ms", al), ((cx, cy), h, f2, (255, 214, 92), "ms", al)]
     text(img, it); d = ImageDraw.Draw(img); t = font(56*S); w = t.getlength("×2"); y0 = Y+(112 if long_ else 36)*S; d.rounded_rectangle((X+4*S, y0, X+44*S+w, y0+78*S), radius=20*S, fill=(245, 166, 20)); d.text((X+24*S, y0+39*S), "×2", font=t, fill=(35, 20, 4), anchor="lm")

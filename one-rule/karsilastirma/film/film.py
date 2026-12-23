@@ -130,7 +130,7 @@ def pose(t):
     for l, e in studio: l.energy = e*(1-S)
     for l, e in deep: l.energy = e*S
     for grp, lo, hi, rate in ((dust, 26, 80, .16), (gals, 76, 99, .16)):
-        f = Z.clamp((lv-lo)/2)*Z.clamp((hi-lv)/3)*S
+        f = Z.clamp((lv-lo)/2)*Z.clamp((hi-lv)/3)*S*(1-Z.clamp((t-Z.T_LOOP)/.12))
         for o, ang, y, ph_, size in grp:
             u = (ph_-lv*rate/5) % 1; rr = 9*2**(-5*(1-u)); o.hide_render = f <= 0; o.location = (rr*math.cos(ang), y, .8+rr*math.sin(ang)); g = size*f*min(1, u*5)*min(1, (1-u)*8)*(.35+.65*u); o.scale = (g,)*3
     bpy.context.view_layer.update(); n_ = n if t < Z.T_LOOP else 0

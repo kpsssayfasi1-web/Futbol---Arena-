@@ -50,7 +50,7 @@ def view(t):
     else: t2 = t
     return 2**_smooth(f, t2), _smooth(g, t2)
 def space(t): return ease((t-T[22])/(T[27]-T[22])) * (1-ease((t-T_LOOP)/.6))
-def floor_drop(t): u = clamp((t-T[22])/(T[27]-T[22])); d = u*u*u; v = clamp((t-T_LOOP)/.72); return d*(1-back(v, .6))
+def floor_drop(t): u = clamp((t-T[22])/(T[27]-T[22])); d = u*u*u; v = clamp((t-T_LOOP)/.72); return d*(1-v)**3
 def entry(kind, name, t):
     """(görünür mü, x kayması, z kayması) normalleştirilmiş birimde."""
     a = ARR[name]
