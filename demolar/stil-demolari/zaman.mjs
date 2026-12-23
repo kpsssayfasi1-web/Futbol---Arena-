@@ -23,6 +23,11 @@ const BOLUM = {
     cekim: [[0, [-72, 13, 18.5, 1.7, 1.2, 1.7], [-66, 17, 15.5, 2.3, .85, 1.7]], [1.3, [-24, 30, 31, .9, .6, .5], [-13, 25, 24.5, 1.8, .7, 1.0]]],
     yazi: [['ALTIN', 2.72, 3.86, 'a']],
     soz: [[['Anlatılana', 0, .68], ['göre', .68, 1.06]], [['bu', 1.3, 1.38], ['hamleden', 1.38, 1.88], ['sonra', 1.88, 2.24]], [['tahtaya', 2.24, 2.76], ['altın', 2.76, 3.24, 'a'], ['yağıyor.', 3.24, 3.5]]] },
+  // selam: [siyah mı, dalganın başı, şahın zıpladığı an] -> adı geçen tarafın taşları sırayla zıplar
+  tanisma: { f: '02', d: 6.86, ara: .24, bas: {}, fon: 6, moves: [], selam: [[true, 3.34, 4.34], [false, 5.14, 6.30]],
+    cekim: [[0, [-150, 34, 34, 0, .4, .4], [-96, 27, 28, .2, .5, .3]], [3.24, [-24, 13, 19, 1.7, .95, -2.7], [-14, 12, 16, 2.0, 1.0, -3.0]], [5.06, [34, 15, 17.5, 2.6, .9, 2.0], [25, 13, 15, 2.5, .95, 2.5]]],
+    yazi: [['1912', .50, 3.18, 'b'], ['MARSHALL', 4.30, 5.04, 'b'], ['LEVITSKY', 6.26, 7.06, 'b']],
+    soz: [[['Yıl', 0, .46], ['1912,', .46, 1.72, 'a']], [['yer', 2.0, 2.32], ['Breslau.', 2.32, 3.2]], [['Siyahta', 3.36, 3.88], ['Amerikalı', 3.88, 4.32]], [['Marshall,', 4.32, 4.96]], [['beyazda', 5.16, 5.7], ['Rus', 5.7, 6.0], ['usta', 6.0, 6.32]], [['Levitsky.', 6.32, 6.84]]] },
   uctas: { f: '03', d: 3.81, ara: .28, bas: {}, fon: 0, moves: [['qc3', 'g3', .42, 1.02, 'cak']], tehdit: [['h2', 2.74], ['f2', 3.02], ['g5', 3.30]],
     cekim: [[0, [-34, 25, 25, 1.0, .6, 1.3], [-24, 21, 20, 2.1, .7, 1.6]], [2.62, [28, 13, 12.5, 3.0, .75, 1.9], [26, 13, 12, 3.0, .75, 1.9]], [2.96, [-44, 13, 12.5, 2.0, .75, 1.9], [-42, 13, 12, 2.0, .75, 1.9]], [3.27, [-14, 15, 17, 2.5, 1.0, .5], [-10, 14, 15, 2.5, 1.0, .5]]],
     yazi: [['1', 2.70, 2.96, 'a'], ['2', 2.98, 3.26, 'a'], ['3', 3.28, 4.05, 'a']],
@@ -55,12 +60,17 @@ const BOLUM = {
     cekim: [[0, [-10, 7, 17, 2.4, 1.7, 1.2], [-14, 9, 18, 2.3, 1.7, 1.2]], [1.72, [-26, 27, 24, 1.5, .7, .9], [-18, 31, 28.5, 1.2, .6, .7]]],
     yazi: [['ALTIN', 1.94, 3.6, 'a']],
     soz: [[['Marshall,', 0, .5], ['seyircilerin', .82, 1.44]], [['tahtaya', 1.44, 1.96], ['altın', 1.96, 2.4, 'a'], ['para', 2.4, 2.56, 'a']], [['attığını', 2.56, 2.94], ['yazıyor.', 2.94, 3.34]]] },
+  // altın geri göğe çekilir: "tek bir kuruş bile yağmadı"
+  esi: { f: '11', d: 2.82, ara: .38, bas: Q3, fon: 5, moves: [], altin: 'B-',
+    cekim: [[0, [-34, 24, 26, 1.4, .8, .8], [-44, 17, 21, 1.9, .9, 1.2]]],
+    yazi: [['0 ALTIN', 1.80, 3.16, 'b']],
+    soz: [[['Eşi', 0, .48], ['ise', .48, .8]], [['tek', .8, 1.14, 'a'], ['bir', 1.14, 1.36, 'a'], ['kuruş', 1.36, 1.56, 'a'], ['bile', 1.56, 1.8]], [['yağmadığını', 1.8, 2.34], ['söylüyor.', 2.34, 2.78]]] },
   son: { f: '12', d: 4.21, ara: .95, bas: Q3, fon: 0, moves: [], altin: 'B+', tehdit: [['h2', 2.92], ['f2', 3.14], ['g5', 3.40]], donus: 4.36,
     cekim: [[0, [38, 20, 17, 2.4, .5, 1.6], [30, 17, 15.5, 2.5, .6, 1.6]], [1.70, [-58, 22, 20, 2.2, .8, 1.6], [-72, 13, 18.5, 1.7, 1.2, 1.7]]],
     yazi: [['VEZİR', 1.76, 2.86, 'b']],
     soz: [[['Altınlar', 0, .64], ['tartışmalı.', .64, 1.42]], [['Ama', 1.42, 1.76], ['vezir', 1.76, 2.42], ['hâlâ', 2.42, 2.92]], [['üç', 2.92, 3.12, 'a'], ['taşın', 3.12, 3.44, 'a'], ['önünde', 3.44, 3.82]], [['duruyor.', 3.82, 4.14]], [['CHESSLAB', 4.42, 4.66, 'a'], ['·', 4.6, 4.66], ['ABONE', 4.66, 4.84], ['OL', 4.84, 5.0]]] },
 };
-const TAM = ['kanca', 'uctas', 'yol1', 'yol2', 'yol3', 'geri', 'dokunma', 'terk', 'altin', 'son'], KISA = ['kanca', 'uctas', 'yol1', 'yol2', 'terk', 'altin', 'son'];
+const TAM = ['kanca', 'tanisma', 'uctas', 'yol1', 'yol2', 'yol3', 'geri', 'dokunma', 'terk', 'altin', 'esi', 'son'], KISA = ['kanca', 'uctas', 'yol1', 'yol2', 'terk', 'altin', 'son'];
 // tahtanın yanında tek kare kimliği: "Kh1" hamlesindeki şah Kg1 taşıdır
 const kim = (id) => id === 'Kh1' ? 'Kg1' : id;
 
@@ -100,6 +110,7 @@ export function kur(tam) {
       const w = lt - a + .06; if (w < 0) continue; const p = L.find((q) => sq(at).every((v, i) => Math.abs(v - q.xz[i]) < .01)); const dx = g3[0] - p.xz[0], dz = g3[1] - p.xz[1], l = Math.hypot(dx, dz), u = clamp(w / .28), k = .20 * yay(w - .14) * (1 - ss(s.donus ? s.donus - .3 : 9, s.donus || 9.1, lt));
       p.y += .55 * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + .10 * Math.sin(Math.PI * u) : 1 - .18 * Math.exp(-(w - .28) * 10) * Math.cos((w - .28) * 27); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k];
       const h = w - .2; if (h > 0 && h < .5) V.lean = [V.lean[0] + .085 * Math.exp(-h * 6) * Math.sin(h * 50), V.lean[1]]; }
+    for (const [siyah, a, sah] of s.selam || []) for (const p of L) { if (p.dark !== siyah) continue; const K = by[siyah ? 'kg8' : 'Kg1']; for (const [b, h, sure] of [[a + (p === K ? 9 : .07 * Math.hypot(p.xz[0] - K.xz[0], p.xz[1] - K.xz[1])), .38, .30], ...(p === K ? [[sah, .80, .38]] : [])]) { const w = lt - b; if (w <= 0) continue; const u = clamp(w / sure); p.y += h * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + .08 * Math.sin(Math.PI * u) : 1 - .15 * Math.exp(-(w - sure) * 11) * Math.cos((w - sure) * 27); } }
     if (s.mat) { const [a, at, by_] = s.mat, w = lt - a, K = by.Kg1; if (w > 0) { K.lean = [K.lean[0] + .10 * Math.exp(-w * 3.2) * Math.sin(w * 46), K.lean[1]]; K.sy *= 1 - .10 * ss(.05, .3, w); const p = by[by_], Z = sq(at), dx = Z[0] - p.xz[0], dz = Z[1] - p.xz[1], l = Math.hypot(dx, dz), k = .15 * yay(w - .18); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k]; K.mat = w; } }
     if (s.bayrak) { const g = ss(.7, 1.7, lt), K = by.Kg1; K.sy *= 1 - .17 * g; K.lean = [-.05 * g, .14 * g]; }
     if (s.donus && lt > s.donus) { // döngü: vezir videonun ilk karesindeki yerine geri sarılır
@@ -107,8 +118,10 @@ export function kur(tam) {
     return L;
   }
   // altın benzetimi: [küme, benzetim saati]. A: girişte az sayıda, B: sonda tahtayı gömen yığın (ilk 90 sikke A ile aynıdır, böylece döngü kapanır)
-  const A0 = .42, BS = S.find((s) => s.altin === 'B'), B0 = BS.t0 + .72;
-  function altinSaat(t) { const s = bolum(t); if (s.altin === 'A') return ['A', A0 + .92 * t]; if (!s.altin) return null; const c = Math.max(0, t - B0) * .98; const z = SON.t0 + SON.donus; return ['B', t > z ? lerp((z - B0) * .98, A0, Math.pow(smoother(seg(z, DUR, t)), .7)) : c]; }
+  const A0 = .42, BS = S.find((s) => s.altin === 'B'), B0 = BS.t0 + .72, ESI = S.find((s) => s.altin === 'B-');
+  function altinSaat(t) { const s = bolum(t); if (s.altin === 'A') return ['A', A0 + .92 * t]; if (!s.altin) return null; 
+    if (ESI && s === ESI) return ['B', lerp((ESI.t0 - B0) * .98, 0, smoother(seg(ESI.t0 + .30, ESI.t0 + 2.0, t)))];
+    const saat = (t) => ESI && t >= SON.t0 ? .5 + (t - SON.t0) * 1.5 : Math.max(0, t - B0) * .98, c = saat(t), z = SON.t0 + SON.donus; return ['B', t > z ? lerp(saat(z), A0, Math.pow(smoother(seg(z, DUR, t)), .7)) : c]; }
   const bayrak = (t) => { const s = bolum(t); return s.bayrak ? Math.max(0, yay(t - s.t0 - s.bayrak)) : 0; };
   // kamera
   function cekim(t) { const s = bolum(t), lt = t - s.t0; let i = 0; s.cekim.forEach((c, k) => { if (c[0] <= lt) i = k; }); return { s, i, c: s.cekim[i], a: s.cekim[i][0], z: s.cekim[i + 1]?.[0] ?? s.t1 - s.t0, lt }; }
@@ -121,5 +134,5 @@ export function kur(tam) {
     for (const h of vurus) { const w = t - h.t; if (w > 0 && w < .5 && t < h.t1) { const k = (h.g > .5 ? .085 : .018) * Math.exp(-w * 9); sx += k * Math.sin(w * 71); sy += k * Math.cos(w * 83); } }
     return { ...C, kes: s.t0 + a, sars: [sx, sy] };
   }
-  return { S, DUR, bolum, taslar, altinSaat, bayrak, kamera, pozcam, vurus, alinan, mat, tehdit, yazi, soz, bayrakT: S.filter((s) => s.bayrak).map((s) => s.t0 + s.bayrak), A0, B0 };
+  return { S, DUR, bolum, taslar, altinSaat, bayrak, kamera, pozcam, vurus, alinan, mat, tehdit, yazi, soz, selam: S.flatMap((s) => (s.selam || []).flatMap(([, a, k]) => [0, .14, .28].map((x) => s.t0 + a + .3 + x).concat(s.t0 + k + .38))), esi: ESI ? [ESI.t0 + .30, ESI.t0 + 2.0] : null, bayrakT: S.filter((s) => s.bayrak).map((s) => s.t0 + s.bayrak), A0, B0 };
 }

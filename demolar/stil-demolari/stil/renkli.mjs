@@ -1,6 +1,6 @@
-// Renkli Stüdyo, 4. sürüm: canlı düz fon, tombul oyuncak taşlar, taşların arkasında dev yazı. Tahta sabittir.
+// Renkli Stüdyo, 5. sürüm: canlı düz fon, tombul oyuncak taşlar, taşların arkasında dev yazı. Tahta sabittir.
 import { seg, ss, lerp, outBack, smoother } from '../util.mjs';
-const FON = ['#6a4df4', '#0fb39f', '#ff5b7f', '#1f8fff', '#f0851a', '#2f2a78'];
+const FON = ['#6a4df4', '#0fb39f', '#ff5b7f', '#1f8fff', '#f0851a', '#2f2a78', '#e79a10'];
 export default {
   ad: 'Renkli Stüdyo', tam: true, tas: 'oyuncak', alma: 'pop', yaziIsik: .86,
   renk: { beyaz: ['#fffaf2', '#fffaf2', '#241757'], siyah: ['#2a1b66', '#2a1b66', '#ffffff'] },
