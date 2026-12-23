@@ -27,11 +27,22 @@ def kirik(n, f0, f1, s): # kırılma: art arda küçük tınılar
     x = np.zeros(int((s + .5) * SR))
     for _ in range(n): c = cam(R.uniform(f0, f1), R.uniform(.02, .07)); i = int(R.uniform(0, s) ** 1.0 * SR); c = c[:len(x) - i]; x[i:i + len(c)] += c * R.uniform(.3, 1)
     h = suz(R.standard_normal(len(x)), 2500, 9000) * np.exp(-np.arange(len(x)) / SR / .04); return x / np.abs(x).max() * .8 + h * .7
+def tas(k=1.):  # ağır tahta taşın taşa konması: gövde + kısa ahşap tınısı + keçe
+    t = zaman(.5); x = sum(a * np.sin(2 * np.pi * f * k * t + p) * np.exp(-t / d) for f, a, d, p in ((92, .9, .060, .4), (211, .75, .038, 0), (487, .42, .022, 1), (913, .20, .012, 2))); x += suz(R.standard_normal(len(t)), 900, 4200) * np.exp(-t / .004) * .55 + suz(R.standard_normal(len(t)), 120, 700) * np.exp(-t / .05) * .16; return yumusak(x / np.abs(x).max(), 16)
+def derin(f=36, d=2.2):  # sinema vuruşu
+    t = zaman(d); p = 2 * np.pi * (f * t + 22 * .06 * (1 - np.exp(-t / .06))); return yumusak(np.tanh(1.6 * np.sin(p)) * np.exp(-t / (d * .26)) + suz(R.standard_normal(len(t)), 40, 260) * np.exp(-t / .16) * .5, 30)
+def kul(d=.9):  # taşın ince toza dönüşmesi
+    t = zaman(d); x = suz(R.standard_normal(len(t)), 1800, 7500) * (t / .05).clip(0, 1) * np.exp(-t / (d * .28)); cat = np.zeros(len(t)); cat[(R.uniform(0, 1, 70) ** 1.6 * (len(t) - 1)).astype(int)] = R.uniform(.3, 1, 70); return yumusak(x * .5 + suz(np.convolve(cat, np.exp(-np.arange(200) / 25), 'same'), 1200, 8000) * .9, 60)
+def yanki(b, sn=1.5, g=.16):  # salon yankısı
+    from scipy.signal import fftconvolve
+    n = int(sn * SR); h = R.standard_normal((n, 2)) * np.exp(-np.arange(n) / SR / (sn * .22))[:, None]; h[:int(.018 * SR)] = 0; h = np.stack([suz(h[:, i], 160, 3200) for i in (0, 1)], 1); h /= np.sqrt((h ** 2).sum(0)); return b + g * np.stack([fftconvolve(b[:, i], h[:, i])[:N] for i in (0, 1)], 1)
 fx, altin, vo = (np.zeros((N, 2)) for _ in range(3)); P = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.7, 1318.5]
 def hamleler():
     for i, m in enumerate(E['hamle']):
         d = m['t'] - m['a']; g = 1 if m['tur'] != 'zipla' else .55
-        if STIL == 'renkli':
+        if STIL == 'usta':
+            koy(fx, tas(R.uniform(.92, 1.08)), m['t'] - .015, .95 * g); g > .9 and koy(fx, gum(46, .4), m['t'], .38); koy(fx, fis(d, 160, 900, .6), m['a'], .07)
+        elif STIL == 'renkli':
             koy(fx, tok(R.uniform(.9, 1.1)), m['t'], .60 * g); koy(fx, ton(P[[4, 4, 2, 5, 2, 3, 1, 5][i % 8]] / 2, .11), m['t'], .20); koy(fx, fis(d), m['a'], .12); g > .9 and koy(fx, gum(58, .3), m['t'], .45)
         elif STIL == 'canli':
             koy(fx, ezik(), m['t'], .85 * g); koy(fx, tok(.7), m['t'], .30 * g); koy(fx, kay(240, 520, min(.3, d * .5)), m['a'], .10); g > .9 and koy(fx, kay(900, 260, d * .32), m['t'] - d * .32, .10)
@@ -50,6 +61,7 @@ def hamleler():
             koy(fx, gum(44 if g > .9 else 70, .7 if g > .9 else .25), m['t'], .85 * g); koy(fx, tok(.9), m['t'], .45 * g); koy(fx, fis(d, 200, 1200, .8), m['a'], .10)
 def olaylar():
     for t in E['alinan']:
+        if STIL == 'usta': koy(fx, kul(), t, .34)
         if STIL in ('renkli', 'canli'): koy(fx, pop(), t, .40)
         if STIL == 'canli': koy(fx, kay(700, 1500, .42, .10), t + .03, .13)
         if STIL == 'cizgi': koy(fx, kay(500, 2400, .40), t + .02, .09); koy(fx, gum(60, .2), t, .5)
@@ -60,7 +72,8 @@ def olaylar():
         if STIL == 'film': koy(fx, ton(620, .05, ((1, 1, 1), (2.7, .6, .6), (5.1, .4, .4))), t, .22)
     for i, t in enumerate(E['tehdit']):
         n = i % 3
-        if STIL == 'canli': koy(fx, kay([330, 392, 494][n], [500, 590, 740][n], .20), t, .16)
+        if STIL == 'usta': koy(fx, gum([49, 55, 65][n], .45), t, .55)
+        elif STIL == 'canli': koy(fx, kay([330, 392, 494][n], [500, 590, 740][n], .20), t, .16)
         elif STIL == 'cizgi': koy(fx, fis(.18, 800, 5000, .7), t - .1, .30); koy(fx, tok(.7 + .2 * n), t + .05, .55)
         elif STIL == 'film': koy(fx, gum([58, 65, 73][n], .4), t, .65)
         elif STIL == 'blok': koy(fx, kare(P[[0, 2, 4][n]] / 2, .12), t, .13); koy(fx, tok(1.1), t, .25)
@@ -68,20 +81,24 @@ def olaylar():
         elif STIL in ('buz', 'cini'): koy(fx, cam(P[[0, 2, 4][n]] * (2 if STIL == 'buz' else 1.5), .11), t, .20); koy(fx, tok(1.6), t, .16)
         else: koy(fx, ton(P[[0, 2, 4][n]], .13), t, .26); koy(fx, tok(1.6), t, .16)
     for t in E['mat']:
-        if STIL == 'film': koy(fx, fis(.9, 900, 9000, .02), t, .50); koy(fx, gum(38, 1.1), t, .9); koy(fx, ton(130.8, .9, ((1, 1, 1), (1.19, .7, 1), (2, .4, .7))), t, .12)
+        if STIL == 'usta': koy(fx, derin(), t, .85); koy(fx, ton(98, 1.1, ((1, 1, 1), (1.5, .5, .8), (2.01, .35, .7), (3, .12, .4))), t + .02, .10)
+        elif STIL == 'film': koy(fx, fis(.9, 900, 9000, .02), t, .50); koy(fx, gum(38, 1.1), t, .9); koy(fx, ton(130.8, .9, ((1, 1, 1), (1.19, .7, 1), (2, .4, .7))), t, .12)
         elif STIL == 'cizgi': koy(fx, gum(42, .8), t, .9); [koy(fx, ton(f, .16, ((1, 1, 1), (2, .5, .7), (3, .33, .5))), t + .02, .10) for f in (392, 494, 587)]
         elif STIL == 'blok': [koy(fx, kare(P[k] / 2, .16), t + .03 + j * .07, .12) for j, k in enumerate((0, 2, 3, 5, 7))]; koy(fx, gum(48, .5), t, .6)
         elif STIL == 'neon': koy(fx, gum(40, .9), t, .85); [koy(fx, lazer(f * 1.02, f, .9), t + .02, .055, p) for f, p in ((196, -.4), (246.9, .4), (293.7, 0), (392, 0))]
         elif STIL in ('buz', 'cini'): koy(fx, gum(46, .6), t, .55); [koy(fx, cam(P[k] * 2, .30), t + .04 + j * .06, .11, .3 * (-1) ** j) for j, k in enumerate((0, 2, 4, 5))]
         else: [koy(fx, ton(P[k], .30), t + .05 + j * .055, .15) for j, k in enumerate((0, 2, 5))]; [koy(fx, tok(R.uniform(2.6, 4)), t + R.uniform(0, .6), .035, R.uniform(-.6, .6)) for _ in range(14)]
         if STIL == 'canli': [koy(fx, kay(f, f * .62, .34, .06), t + .12 + j * .05, .055, p) for j, (f, p) in enumerate(((620, -.4), (740, .4), (880, 0)))]
-    for t, r in E['yazi']: koy(fx, tok(2.2) if STIL in ('film', 'cizgi') else pop()[:int(.05 * SR)], t, .16 if STIL == 'cizgi' else .10)
+    for t, r in [] if STIL == 'usta' else E['yazi']: koy(fx, tok(2.2) if STIL in ('film', 'cizgi') else pop()[:int(.05 * SR)], t, .16 if STIL == 'cizgi' else .10)
     for t in E['kesme']: koy(fx, fis(.26, 700, 5200, .6), t - .15, .16)
-    for t in E['bayrak']: koy(fx, ton(392, .16), t, .16); koy(fx, ton(311.1, .24), t + .16, .16)
+    for t in [] if STIL == 'usta' else E['bayrak']: koy(fx, ton(392, .16), t, .16); koy(fx, ton(311.1, .24), t + .16, .16)
     for t in E['selam']: koy(fx, tok(R.uniform(1.0, 1.5)), t, .28); koy(fx, ton(P[int(R.integers(0, 5))], .08), t, .07)
     if E['esi']: a, z = E['esi']; koy(fx, fis(z - a, 500, 5200, .8), a, .40); koy(fx, kay(240, 1100, z - a), a, .06); koy(fx, pop(500, 120), z + .02, .30)
     a, z = E['geri']; koy(fx, fis(z - a, 500, 4200, .85), a, .34); koy(fx, kay(260, 980, z - a), a, .05)
 def ortam():
+    if STIL == 'usta':  # salonun sessizliği
+        s = np.arange(N) / SR; koy(fx, suz(R.standard_normal(N), 45, 240), 0, .022); koy(fx, suz(R.standard_normal(N), 250, 800) * (1 + .5 * np.sin(2 * np.pi * 4 * s / E['DUR'])), 0, .010)
+        for a, z in E['terk']: koy(fx, derin(41, 2.6), a + .7, .40)
     if STIL == 'buz':  # hafif rüzgâr
         s = np.arange(N) / SR; koy(fx, suz(R.standard_normal(N), 220, 700) * (1 + .6 * np.sin(2 * np.pi * 3 * s / E['DUR'])), 0, .045)
     if STIL != 'film': return
@@ -100,6 +117,7 @@ def seslendirme():
     for f, t, d in E['vo']:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(D / f'assets/vo/{f}.mp3'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; koy(vo, yumusak(np.frombuffer(r, np.float32).astype(float)[:int(d * SR)], 480), t)
 hamleler(); olaylar(); ortam(); sikkeler(); seslendirme()
+if STIL == 'usta': fx, altin = yanki(fx), yanki(altin, 1.2, .12)
 olc = pyln.Meter(SR); vo *= 10 ** ((-15.5 - olc.integrated_loudness(vo)) / 20); zarf = sosfiltfilt(butter(2, 9, fs=SR, output='sos'), np.abs(vo).max(1)); kis = 1 - .45 * np.clip(zarf / .10, 0, 1)
 fps = 30; e = np.sqrt(np.add.reduceat((vo ** 2).max(1), np.arange(0, N, SR // fps)) / (SR // fps)); (D / f'uretim/zarf-{SURUM}.json').write_text(json.dumps({'fps': fps, 'v': [round(float(v), 3) for v in np.clip(e / np.percentile(e, 95), 0, 1)]}))
 mix = vo + (fx * {'film': .50, 'cizgi': .58}.get(STIL, .8) + altin) * kis[:, None]; mix *= 10 ** ((-14.5 - olc.integrated_loudness(mix)) / 20); mix = np.where(np.abs(mix) > .6, np.sign(mix) * (.6 + .22 * np.tanh((np.abs(mix) - .6) / .22)), mix); wavfile.write(D / f'uretim/{STIL}.wav', SR, (mix * 32767).astype(np.int16))

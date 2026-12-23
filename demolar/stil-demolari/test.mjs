@@ -1,8 +1,8 @@
 // Satranç doğruluğu, taşların yeri, matlar, ses çakışması, yazı sırası ve döngü denetimi (tam ve kısa sürüm)
 import assert from 'node:assert'; import { Chess } from 'chess.js'; import { kur, FEN, sq, BASE } from './zaman.mjs';
 const yer = (K, t, c, ad) => { const L = K.taslar(t).filter((p) => p.s > .5 && !p.alindi), B = c.board().flat().filter(Boolean); assert.equal(L.length, B.length, `${ad}: taş sayısı`); for (const b of B) { const [x, z] = sq(b.square); assert(L.some((p) => p.type === b.type && p.dark === (b.color === 'b') && Math.hypot(p.xz[0] - x, p.xz[1] - z) < .02 && p.y < .02), `${ad}: ${b.color}${b.type} ${b.square}`); } };
-for (const tam of [true, false]) {
-  const K = kur(tam), ad = tam ? 'tam' : 'kısa'; let hamle = 0, onceki = null;
+for (const [tam, agir] of [[true, false], [false, false], [true, true], [false, true]]) {
+  const K = kur(tam, agir), ad = (tam ? 'tam' : 'kısa') + (agir ? ' ağır' : ''); let hamle = 0, onceki = null;
   for (const s of K.S) {
     let c = new Chess(FEN + ' b - - 1 23'); if (s.bas.qc3) c.move({ from: 'c3', to: 'g3' }); if (s.ad === 'uctas') assert.equal(c.moves({ verbose: true }).some((m) => m.from === 'c3' && m.to === 'g3'), true);
     if (s.ad === 'geri') c = onceki; if (s.ad === 'dokunma') c = new Chess(c.fen().replace(' w ', ' b ')); // beyaz vezire dokunmazsa: siyahın tehdidi

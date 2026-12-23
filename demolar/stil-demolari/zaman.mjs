@@ -74,7 +74,9 @@ const TAM = ['kanca', 'tanisma', 'uctas', 'yol1', 'yol2', 'yol3', 'geri', 'dokun
 // tahtanın yanında tek kare kimliği: "Kh1" hamlesindeki şah Kg1 taşıdır
 const kim = (id) => id === 'Kh1' ? 'Kg1' : id;
 
-export function kur(tam) {
+// agir: taşlar esnemez, zıplamaz, titremez; elle konur gibi yavaşça yerleşir. Alınan taş, yerine gelen taş inmeden erimeye başlar.
+export function kur(tam, agir = false) {
+  const ERIME = agir ? .22 : .93, CARP = agir ? .24 : .86;
   let t = 0; const S = (tam ? TAM : KISA).map((k) => { const b = BOLUM[k], o = { ...b, ad: k, t0: t, t1: t + b.d + b.ara, moves: b.moves.map((m) => [kim(m[0]), ...m.slice(1)]) }; t = o.t1; return o; });
   const DUR = Math.round(t * FPS) / FPS; S.at(-1).t1 = DUR;
   const bolum = (t) => S.find((s) => t < s.t1) || S.at(-1);
@@ -82,18 +84,19 @@ export function kur(tam) {
   const ILK = S[0].moves[0], SON = S.at(-1);
   // çarpma anları: [t, kare, güç, tür]
   const vurus = S.flatMap((s) => s.moves.filter((m) => m[2] + m[3] > 0).map((m) => ({ t: abs(s, m[2] + m[3]), at: m[1], g: m[4] === 'zipla' ? .35 : 1, tur: m[4], cap: m[5], dark: BASE.find((p) => p.id === m[0]).dark, t1: s.t1 })));
-  const alinan = S.flatMap((s) => s.moves.filter((m) => m[5]).map((m) => ({ t: abs(s, m[2] + m[3] * (m[4] === 'hucum' ? .86 : .93)), at: m[1], dark: BASE.find((p) => p.id === m[5]).dark, t1: s.t1 })));
+  const alinan = S.flatMap((s) => s.moves.filter((m) => m[5]).map((m) => ({ t: abs(s, m[2] + m[3] * (m[4] === 'hucum' ? CARP : ERIME)), at: m[1], dark: BASE.find((p) => p.id === m[5]).dark, t1: s.t1 })));
   const mat = S.filter((s) => s.mat).map((s) => ({ t: abs(s, s.mat[0]), at: s.mat[1], by: s.mat[2], t1: s.t1 }));
   const tehdit = S.flatMap((s) => (s.tehdit || []).map(([a, x]) => ({ at: a, t: abs(s, x), t1: s.t1 })));
   const yazi = S.flatMap((s) => s.yazi.map(([m, a, z, r]) => ({ m, a: abs(s, a), z: Math.min(abs(s, z), s.t1 - .02), r })));
   const soz = S.flatMap((s) => s.soz.map((k) => k.map(([w, a, z, v]) => ({ w, s: abs(s, a), e: abs(s, z), v }))));
 
   const yay = (u) => u <= 0 ? 0 : 1 - Math.exp(-u * 9) * Math.cos(u * 21);
-  const YOL = { // u: 0-1 ilerleme -> [yatay, yükseklik]
+  const YOL = agir ? { zipla: (u) => [smoother(u), .62 * Math.pow(Math.sin(Math.PI * smoother(u)), .9)], cak: (u) => [smoother(clamp(u * 1.12)), 1.25 * Math.pow(Math.sin(Math.PI * smoother(u)), .85)], hucum: (u) => [smoother(u), .05 * Math.sin(Math.PI * u)] } : { // u: 0-1 ilerleme -> [yatay, yükseklik]
     zipla: (u) => [smoother(u), .95 * 4 * u * (1 - u)],
     cak: (u) => [smoother(clamp(u / .70)), 2.15 * (u < .48 ? outCubic(u / .48) : u < .72 ? 1 + .04 * Math.sin((u - .48) / .24 * Math.PI) : 1 - Math.pow((u - .72) / .28, 2.2))],
     hucum: (u) => [u < .86 ? Math.pow(u / .86, 2.2) * .985 : .985 + .015 * seg(.86, 1, u), 0] };
-  function taslar(t) {
+  const taslar = agir ? (t) => hamTaslar(t).map((p) => ({ ...p, sy: 1, lean: p.lean.map((k) => k * (p.ucus ? .35 : 0)) })) : (t) => hamTaslar(t);
+  function hamTaslar(t) {
     const s = bolum(t), lt = t - s.t0;
     const L = BASE.map((p) => ({ ...p, xz: sq(s.bas[p.id] || p.at), y: 0, sy: 1, lean: [0, 0], s: s.yok?.includes(p.id) ? 0 : 1 })), by = Object.fromEntries(L.map((p) => [p.id, p]));
     for (const [id, to, a, d, stil, cap] of s.moves) {
@@ -103,18 +106,18 @@ export function kur(tam) {
       p.xz = [lerp(A[0], Z[0], e), lerp(A[1], Z[1], e)]; p.y = h; p.ucus = r < 1;
       if (r < 1) { const v = stil === 'hucum' ? -.26 * seg(0, .4, u) * (1 - ss(.8, 1, u)) : .20 * Math.cos(Math.PI * Math.min(1, u / .7)) * (1 - ss(.7, .8, u)); p.lean = [yon[0] * v, yon[1] * v]; p.sy = stil === 'cak' && u > .72 ? 1.13 : lerp(.87, 1.09, Math.min(1, u * 6)); }
       else { const w = lt - a - d, g = stil === 'cak' ? .26 : .19; p.sy = 1 - g * Math.exp(-w * 9) * Math.cos(w * 27); if (stil === 'hucum') p.lean = yon.map((k) => k * .17 * Math.exp(-w * 8) * Math.cos(w * 24)); }
-      if (cap) { const c = by[cap], w = lt - (a + d * (stil === 'hucum' ? .86 : .93)); if (w > 0) { c.alindi = w; c.yon = yon; } }
+      if (cap) { const c = by[cap], w = lt - (a + d * (stil === 'hucum' ? CARP : ERIME)); if (w > 0) { c.alindi = w; c.yon = yon; } }
     }
     const g3 = sq('g3'), V = by.qc3;
     for (const [at, a] of s.tehdit || []) { // sırası gelen taş zıplar, vezire eğilir; vezir titrer
-      const w = lt - a + .06; if (w < 0) continue; const p = L.find((q) => sq(at).every((v, i) => Math.abs(v - q.xz[i]) < .01)); const dx = g3[0] - p.xz[0], dz = g3[1] - p.xz[1], l = Math.hypot(dx, dz), u = clamp(w / .28), k = .20 * yay(w - .14) * (1 - ss(s.donus ? s.donus - .3 : 9, s.donus || 9.1, lt));
+      const w = lt - a + .06; if (w < 0 || agir) continue; const p = L.find((q) => sq(at).every((v, i) => Math.abs(v - q.xz[i]) < .01)); const dx = g3[0] - p.xz[0], dz = g3[1] - p.xz[1], l = Math.hypot(dx, dz), u = clamp(w / .28), k = .20 * yay(w - .14) * (1 - ss(s.donus ? s.donus - .3 : 9, s.donus || 9.1, lt));
       p.y += .55 * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + .10 * Math.sin(Math.PI * u) : 1 - .18 * Math.exp(-(w - .28) * 10) * Math.cos((w - .28) * 27); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k];
       const h = w - .2; if (h > 0 && h < .5) V.lean = [V.lean[0] + .085 * Math.exp(-h * 6) * Math.sin(h * 50), V.lean[1]]; }
-    for (const [siyah, a, sah] of s.selam || []) for (const p of L) { if (p.dark !== siyah) continue; const K = by[siyah ? 'kg8' : 'Kg1']; for (const [b, h, sure] of [[a + (p === K ? 9 : .07 * Math.hypot(p.xz[0] - K.xz[0], p.xz[1] - K.xz[1])), .38, .30], ...(p === K ? [[sah, .80, .38]] : [])]) { const w = lt - b; if (w <= 0) continue; const u = clamp(w / sure); p.y += h * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + .08 * Math.sin(Math.PI * u) : 1 - .15 * Math.exp(-(w - sure) * 11) * Math.cos((w - sure) * 27); } }
+    for (const [siyah, a, sah] of s.selam || []) for (const p of L) { if (p.dark !== siyah) continue; const K = by[siyah ? 'kg8' : 'Kg1']; for (const [b, h, sure] of agir ? [] : [[a + (p === K ? 9 : .07 * Math.hypot(p.xz[0] - K.xz[0], p.xz[1] - K.xz[1])), .38, .30], ...(p === K ? [[sah, .80, .38]] : [])]) { const w = lt - b; if (w <= 0) continue; const u = clamp(w / sure); p.y += h * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + .08 * Math.sin(Math.PI * u) : 1 - .15 * Math.exp(-(w - sure) * 11) * Math.cos((w - sure) * 27); } }
     if (s.mat) { const [a, at, by_] = s.mat, w = lt - a, K = by.Kg1; if (w > 0) { K.lean = [K.lean[0] + .10 * Math.exp(-w * 3.2) * Math.sin(w * 46), K.lean[1]]; K.sy *= 1 - .10 * ss(.05, .3, w); const p = by[by_], Z = sq(at), dx = Z[0] - p.xz[0], dz = Z[1] - p.xz[1], l = Math.hypot(dx, dz), k = .15 * yay(w - .18); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k]; K.mat = w; } }
     if (s.bayrak) { const g = ss(.7, 1.7, lt), K = by.Kg1; K.sy *= 1 - .17 * g; K.lean = [-.05 * g, .14 * g]; }
     if (s.donus && lt > s.donus) { // döngü: vezir videonun ilk karesindeki yerine geri sarılır
-      const u = smoother(seg(s.donus, s.t1 - s.t0, lt)), r0 = -ILK[2] / ILK[3], [e, h] = YOL.cak(lerp(1, r0, u)), A = sq('c3'), Z = sq('g3'), p0 = taslar(0).find((p) => p.id === 'qc3'); V.xz = [lerp(A[0], Z[0], e), lerp(A[1], Z[1], e)]; V.y = h; V.sy = lerp(1, p0.sy, u); V.lean = p0.lean.map((k) => k * u); V.ucus = true; }
+      const u = smoother(seg(s.donus, s.t1 - s.t0, lt)), r0 = -ILK[2] / ILK[3], [e, h] = YOL.cak(lerp(1, r0, u)), A = sq('c3'), Z = sq('g3'), p0 = hamTaslar(0).find((p) => p.id === 'qc3'); V.xz = [lerp(A[0], Z[0], e), lerp(A[1], Z[1], e)]; V.y = h; V.sy = lerp(1, p0.sy, u); V.lean = p0.lean.map((k) => k * u); V.ucus = true; }
     return L;
   }
   // altın benzetimi: [küme, benzetim saati]. A: girişte az sayıda, B: sonda tahtayı gömen yığın (ilk 90 sikke A ile aynıdır, böylece döngü kapanır)
@@ -122,7 +125,7 @@ export function kur(tam) {
   function altinSaat(t) { const s = bolum(t); if (s.altin === 'A') return ['A', A0 + .92 * t]; if (!s.altin) return null; 
     if (ESI && s === ESI) return ['B', lerp((ESI.t0 - B0) * .98, 0, smoother(seg(ESI.t0 + .30, ESI.t0 + 2.0, t)))];
     const saat = (t) => ESI && t >= SON.t0 ? .5 + (t - SON.t0) * 1.5 : Math.max(0, t - B0) * .98, c = saat(t), z = SON.t0 + SON.donus; return ['B', t > z ? lerp(saat(z), A0, Math.pow(smoother(seg(z, DUR, t)), .7)) : c]; }
-  const bayrak = (t) => { const s = bolum(t); return s.bayrak ? Math.max(0, yay(t - s.t0 - s.bayrak)) : 0; };
+  const bayrak = (t) => { const s = bolum(t); return s.bayrak && !agir ? Math.max(0, yay(t - s.t0 - s.bayrak)) : 0; };
   // kamera
   function cekim(t) { const s = bolum(t), lt = t - s.t0; let i = 0; s.cekim.forEach((c, k) => { if (c[0] <= lt) i = k; }); return { s, i, c: s.cekim[i], a: s.cekim[i][0], z: s.cekim[i + 1]?.[0] ?? s.t1 - s.t0, lt }; }
   const pozcam = (v, fov = 22) => { const A = v[0] * Math.PI / 180, B = v[1] * Math.PI / 180, look = v.slice(3); return { look, dist: v[2], fov, pos: [look[0] + v[2] * Math.cos(B) * Math.sin(A), look[1] + v[2] * Math.sin(B), look[2] + v[2] * Math.cos(B) * Math.cos(A)] }; };
@@ -131,7 +134,7 @@ export function kur(tam) {
     if (s === SON && i === s.cekim.length - 1) { const u1 = smoother(seg(a, s.donus, lt)) , K0 = S[0].cekim[0][1]; P = c[1].map((v, k) => lerp(v, c[2][k], u1)); const g = smoother(seg(s.donus - .15, z, lt)); P = P.map((v, k) => lerp(v, K0[k], g)); }
     else { u = lerp(u, outCubic(u), .55); P = c[1].map((v, k) => lerp(v, c[2][k], u)); }
     const C = pozcam(P); let sx = 0, sy = 0; // çakılmalarda kısa sarsıntı
-    for (const h of vurus) { const w = t - h.t; if (w > 0 && w < .5 && t < h.t1) { const k = (h.g > .5 ? .085 : .018) * Math.exp(-w * 9); sx += k * Math.sin(w * 71); sy += k * Math.cos(w * 83); } }
+    for (const h of vurus) { const w = t - h.t; if (w > 0 && w < .5 && t < h.t1) { const k = (agir ? .012 : h.g > .5 ? .085 : .018) * Math.exp(-w * 9); sx += k * Math.sin(w * 71); sy += k * Math.cos(w * 83); } }
     return { ...C, kes: s.t0 + a, sars: [sx, sy] };
   }
   return { S, DUR, bolum, taslar, altinSaat, bayrak, kamera, pozcam, vurus, alinan, mat, tehdit, yazi, soz, selam: S.flatMap((s) => (s.selam || []).flatMap(([, a, k]) => [0, .14, .28].map((x) => s.t0 + a + .3 + x).concat(s.t0 + k + .38))), esi: ESI ? [ESI.t0 + .30, ESI.t0 + 2.0] : null, bayrakT: S.filter((s) => s.bayrak).map((s) => s.t0 + s.bayrak), A0, B0 };
