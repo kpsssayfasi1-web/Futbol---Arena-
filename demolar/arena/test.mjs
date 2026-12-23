@@ -1,0 +1,13 @@
+// Satranç doğruluğu, taş yerleri, altyazı ve ses sırası, planların zaman çizelgesi
+import assert from 'node:assert'; import { Chess } from '../gercek-cekim/node_modules/chess.js/dist/esm/chess.js';
+import { TAKES, SHOTS, BREAKS, pieces, sq, VO, DUR, T, FEN, camera, TITLES } from './story.mjs'; import { CHUNKS } from './hud.mjs';
+const g = () => { const c = new Chess(FEN + ' b - - 1 23'); c.move('Qg3'); return c; };
+const board = (t, c, ad) => { const L = pieces(t).filter((p) => !p.gone), B = c.board().flat().filter(Boolean); assert.equal(L.length, B.length, ad + ': taş sayısı'); for (const b of B) { const [x, z] = sq(b.square); assert(L.some((p) => p.type === b.type && p.dark === (b.color === 'b') && Math.hypot(p.xz[0] - x, p.xz[1] - z) < .02 && Math.abs(p.y) < .01), `${ad}: ${b.color}${b.type} ${b.square}`); } };
+let c = new Chess(FEN + ' b - - 1 23'); board(4.0, c, 'başlangıç'); c = g(); board(3.4, c, 'açılış'); board(8.0, c, 'Vg3'); assert.equal(c.moves().filter((m) => /xg3/.test(m)).length, 3, 'veziri tam üç taş alabilir'); assert.equal(TAKES[1].moves.length, 3);
+c.move('hxg3'); board(T.hx + .1, c, 'hxg3'); c.move('Ne2#'); assert(c.isCheckmate()); board(T.n1 + .1, c, '1. yol');
+c = g(); board(12.5, c, '2. yol başı'); c.move('fxg3'); board(T.fx + .1, c, 'fxg3'); c.move('Ne2+'); board(T.n2 + .1, c, 'Ae2'); assert.deepEqual(c.moves(), ['Kh1']); c.move('Kh1'); board(T.kh + .05 < 15.52 ? T.kh + .05 : T.kh, (() => c)(), 'Şh1'); c.move('Rxf1#'); assert(c.isCheckmate()); board(T.rf + .4, c, '2. yol'); c = g(); board(20, c, 'terk'); board(29, c, 'son');
+for (let t = 17.3; t < DUR; t += .05) { const k = pieces(t).find((p) => p.id === 'Kg1'); assert(Math.hypot(...k.lean) < .2 && k.y === 0, 'şah devrilmez'); }
+SHOTS.forEach((s, i) => assert.equal(s.a, i ? SHOTS[i - 1].b : 0, 'plan ' + i)); assert.equal(SHOTS.at(-1).b, DUR); TAKES.forEach((k, i) => i && assert.equal(k.t0, TAKES[i - 1].t1)); for (const k of TAKES) if (k.t0 > 0) assert(SHOTS.some((s) => s.a === k.t0), 'perde kesmede başlar'); assert.equal(BREAKS.length, 3); TITLES.forEach((q, i) => i && assert(q[1] >= TITLES[i - 1][2]));
+CHUNKS.forEach((k, i) => { k.forEach((w) => assert(w.e > w.s)); if (i) assert(k[0].s >= CHUNKS[i - 1].at(-1).e - .12, 'balon sırası ' + i); }); const V = Object.values(VO); V.forEach((v, i) => i && assert(v[1] >= V[i - 1][1] + V[i - 1][2], 'ses çakışması'));
+for (let t = 0; t < DUR; t += 1 / 30) { const q = camera(t); assert(q.pos[1] > .12, 'kamera zeminde'); for (const p of pieces(t)) if (!p.gone && q.pos[1] < p.y + 1.1 && q.pos[1] > p.y) assert(Math.hypot(p.xz[0] - q.pos[0], p.xz[1] - q.pos[2]) > .42, `kamera taşa girdi ${t.toFixed(2)} ${p.id}`); }
+console.log('hepsi doğru');
