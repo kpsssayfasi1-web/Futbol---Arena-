@@ -73,7 +73,7 @@ export function camera(t) {
   const a = shake(t); pos[0] += a * 0.045 * Math.sin(t * 71); pos[1] += a * 0.060 * Math.sin(t * 83 + 1); look[0] += a * 0.05 * Math.sin(t * 67 + 2); look[1] += a * 0.06 * Math.sin(t * 91); // elde tutulan kameranın hafif nefesi
   pos[0] += 0.010 * Math.sin(t * 1.7); pos[1] += 0.008 * Math.sin(t * 2.3 + 1);
   let f = s.focus; if (typeof f === 'string') { const p = P.find((q) => q.id === f); f = [p.xz[0], p.y + 0.75, p.xz[1]]; }
-  return { pos, look, fov: lerp(s.f0, s.f1, e), focus: f, ap: s.ap, cut: s.a };
+  return { pos, look, fov: lerp(s.f0, s.f1, e), focus: f, ap: Math.min(s.ap, 0.012), bg: s.ap, cut: s.a };
 }
 // seyirci coşkusu 0..1, ışığın kısılması, geri sarma
 export const cheer = (t) => Math.max(ss(1.4, 2.2, t) * (1 - ss(3.6, 3.9, t)), 0.8 * ss(T.n1, T.n1 + 0.2, t) * (1 - ss(11.7, 11.95, t)), 0.9 * ss(T.rf, T.rf + 0.2, t) * (1 - ss(17.0, 17.3, t)), ss(20.2, 20.9, t) * (1 - 0.35 * ss(24.2, 24.6, t)));
