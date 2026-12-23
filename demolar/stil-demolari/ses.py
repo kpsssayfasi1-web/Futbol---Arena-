@@ -1,0 +1,77 @@
+"""Stile özel ses: python3 ses.py <stil> <tam|kisa>. Efektlerin hepsi burada üretilir; seslendirme kanalın mevcut kaydıdır, müzik yoktur."""
+import json, subprocess, sys
+from pathlib import Path
+import numpy as np, pyloudnorm as pyln
+from scipy.io import wavfile
+from scipy.signal import butter, sosfilt, sosfiltfilt
+STIL, SURUM = sys.argv[1], sys.argv[2]
+D = Path(__file__).parent; E = json.loads((D / f'uretim/olay-{SURUM}.json').read_text()); SR = 48000; N = int(E['DUR'] * SR); R = np.random.default_rng(5)
+def suz(x, a, b): return sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
+def zaman(d): return np.arange(int(d * SR)) / SR
+def koy(b, x, t, g=1., pan=0.):
+    i = int(t * SR)
+    if i < 0: x, i = x[-i:], 0
+    x = x[:max(0, N - i)]; b[i:i + len(x), 0] += x * g * np.sqrt(1 - pan); b[i:i + len(x), 1] += x * g * np.sqrt(1 + pan)
+def yumusak(x, n=40): x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
+def ton(f, d, parca=((1, 1, 1), (3.93, .30, .35), (9.2, .10, .15))): t = zaman(d * 5); return yumusak(sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / (d * k)) for r, a, k in parca))
+def tok(k=1.): t = zaman(.22); x = np.sin(2 * np.pi * (150 * k * t + .5)) * np.exp(-t / .045) + suz(R.standard_normal(len(t)), 700, 3800) * np.exp(-t / .007) * .8; return yumusak(x / np.abs(x).max(), 20)
+def gum(f=52, d=.5): t = zaman(d * 2); return yumusak(np.sin(2 * np.pi * (f * t + 34 * .03 * (1 - np.exp(-t / .03)))) * np.exp(-t / (d * .35)) + suz(R.standard_normal(len(t)), 60, 900) * np.exp(-t / .035) * .7)
+def fis(d, a=500, b=3200, tepe=.5): k = np.linspace(0, 1, int(d * SR)); return suz(R.standard_normal(len(k)), a, b) * np.where(k < tepe, k / tepe, (1 - k) / (1 - tepe)) ** 2
+def pop(f0=280, f1=1180): t = zaman(.16); f = f0 + (f1 - f0) * np.minimum(1, t / .035); return yumusak(np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / .028), 20)
+def kay(f0, f1, d, titre=0): t = zaman(d); f = f0 * (f1 / f0) ** (t / d) * (1 + titre * np.sin(2 * np.pi * 11 * t)); p = 2 * np.pi * np.cumsum(f) / SR; return yumusak((np.sin(p) + .35 * np.sin(2 * p) + .12 * np.sin(3 * p)) * np.sin(np.pi * np.minimum(1, t / d * 1.02)) ** .6, 200)
+def ezik(): t = zaman(.20); return yumusak(suz(R.standard_normal(len(t)), 180, 1300) * np.exp(-t / .05) * (1 + .6 * np.sin(2 * np.pi * (38 - 60 * t) * t)))
+fx, altin, vo = (np.zeros((N, 2)) for _ in range(3)); P = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.7, 1318.5]
+def hamleler():
+    for i, m in enumerate(E['hamle']):
+        d = m['t'] - m['a']; g = 1 if m['tur'] != 'zipla' else .55
+        if STIL == 'renkli':
+            koy(fx, tok(R.uniform(.9, 1.1)), m['t'], .60 * g); koy(fx, ton(P[[4, 4, 2, 5, 2, 3, 1, 5][i % 8]] / 2, .11), m['t'], .20); koy(fx, fis(d), m['a'], .12); g > .9 and koy(fx, gum(58, .3), m['t'], .45)
+        elif STIL == 'canli':
+            koy(fx, ezik(), m['t'], .85 * g); koy(fx, tok(.7), m['t'], .30 * g); koy(fx, kay(240, 520, min(.3, d * .5)), m['a'], .10); g > .9 and koy(fx, kay(900, 260, d * .32), m['t'] - d * .32, .10)
+        elif STIL == 'cizgi':
+            koy(fx, tok(.8), m['t'], .60 * g); koy(fx, fis(d, 900, 6000, .8), m['a'], .20 * g)
+            if g > .9: koy(fx, gum(48, .45), m['t'], .80); koy(fx, suz(R.standard_normal(int(.12 * SR)), 1500, 7000) * np.exp(-zaman(.12) / .02), m['t'], .5)
+        else:
+            koy(fx, gum(44 if g > .9 else 70, .7 if g > .9 else .25), m['t'], .85 * g); koy(fx, tok(.9), m['t'], .45 * g); koy(fx, fis(d, 200, 1200, .8), m['a'], .10)
+def olaylar():
+    for t in E['alinan']:
+        if STIL in ('renkli', 'canli'): koy(fx, pop(), t, .40)
+        if STIL == 'canli': koy(fx, kay(700, 1500, .42, .10), t + .03, .13)
+        if STIL == 'cizgi': koy(fx, kay(500, 2400, .40), t + .02, .09); koy(fx, gum(60, .2), t, .5)
+        if STIL == 'film': koy(fx, ton(620, .05, ((1, 1, 1), (2.7, .6, .6), (5.1, .4, .4))), t, .22)
+    for i, t in enumerate(E['tehdit']):
+        n = i % 3
+        if STIL == 'canli': koy(fx, kay([330, 392, 494][n], [500, 590, 740][n], .20), t, .16)
+        elif STIL == 'cizgi': koy(fx, fis(.18, 800, 5000, .7), t - .1, .30); koy(fx, tok(.7 + .2 * n), t + .05, .55)
+        elif STIL == 'film': koy(fx, gum([58, 65, 73][n], .4), t, .65)
+        else: koy(fx, ton(P[[0, 2, 4][n]], .13), t, .26); koy(fx, tok(1.6), t, .16)
+    for t in E['mat']:
+        if STIL == 'film': koy(fx, fis(.9, 900, 9000, .02), t, .50); koy(fx, gum(38, 1.1), t, .9); koy(fx, ton(130.8, .9, ((1, 1, 1), (1.19, .7, 1), (2, .4, .7))), t, .12)
+        elif STIL == 'cizgi': koy(fx, gum(42, .8), t, .9); [koy(fx, ton(f, .16, ((1, 1, 1), (2, .5, .7), (3, .33, .5))), t + .02, .10) for f in (392, 494, 587)]
+        else: [koy(fx, ton(P[k], .30), t + .05 + j * .055, .15) for j, k in enumerate((0, 2, 5))]; [koy(fx, tok(R.uniform(2.6, 4)), t + R.uniform(0, .6), .035, R.uniform(-.6, .6)) for _ in range(14)]
+        if STIL == 'canli': [koy(fx, kay(f, f * .62, .34, .06), t + .12 + j * .05, .055, p) for j, (f, p) in enumerate(((620, -.4), (740, .4), (880, 0)))]
+    for t, r in E['yazi']: koy(fx, tok(2.2) if STIL in ('film', 'cizgi') else pop()[:int(.05 * SR)], t, .16 if STIL == 'cizgi' else .10)
+    for t in E['kesme']: koy(fx, fis(.26, 700, 5200, .6), t - .15, .16)
+    for t in E['bayrak']: koy(fx, ton(392, .16), t, .16); koy(fx, ton(311.1, .24), t + .16, .16)
+    a, z = E['geri']; koy(fx, fis(z - a, 500, 4200, .85), a, .34); koy(fx, kay(260, 980, z - a), a, .05)
+def ortam():
+    if STIL != 'film': return
+    n = suz(R.standard_normal(N), 90, 3000); koy(fx, n, 0, .010)  # film gürültüsü
+    for t in np.arange(0, E['DUR'], 1 / 12): koy(fx, suz(R.standard_normal(int(.012 * SR)), 1800, 5200), t, .030, -.1)  # makara tıkırtısı
+    for a, z in E['terk']: [koy(fx, gum(50, .16), t, .55) or koy(fx, gum(46, .16), t + .20, .38) for t in np.arange(a + .1, z, .82)]  # kalp atışı
+    ug = suz(R.standard_normal(N), 260, 900) * (1 + .5 * np.interp(np.arange(N) / SR, np.arange(0, E['DUR'] + 1, .25), R.uniform(0, 1, int(E['DUR'] * 4) + 5)[:len(np.arange(0, E['DUR'] + 1, .25))])); s = np.arange(N) / SR; g = np.zeros(N)
+    for t in E['mat']: g += np.where(s > t, np.exp(-(s - t) / .5) * (1 - np.exp(-(s - t) / .08)), 0)
+    t0 = E['geri'][0] - 6.4; g += np.clip((s - t0) / 1.2, 0, 1) * np.clip((E['geri'][0] - s) / 1.5, 0, 1) * .8; koy(fx, ug * g, 0, .16)  # salonun uğultusu
+def sikkeler():
+    f0 = R.uniform(1900, 3600, 430); son = {}
+    for t, v, i, x in E['altin']:
+        if t - son.get(i, -1) < .07: continue
+        son[i] = t; g = min(1.2, (v / 7) ** 1.3); koy(altin, ton(f0[i], .05 + .07 * min(1, v / 9), ((1, 1, 1), (1.5, .5, .8), (2.76, .35, .5), (5.4, .12, .3))), t, .015 * g, float(np.clip(x / 6, -.7, .7)))
+def seslendirme():
+    for f, t, d in E['vo']:
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(D / f'assets/vo/{f}.mp3'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; koy(vo, yumusak(np.frombuffer(r, np.float32).astype(float)[:int(d * SR)], 480), t)
+hamleler(); olaylar(); ortam(); sikkeler(); seslendirme()
+olc = pyln.Meter(SR); vo *= 10 ** ((-15.5 - olc.integrated_loudness(vo)) / 20); zarf = sosfiltfilt(butter(2, 9, fs=SR, output='sos'), np.abs(vo).max(1)); kis = 1 - .45 * np.clip(zarf / .10, 0, 1)
+fps = 30; e = np.sqrt(np.add.reduceat((vo ** 2).max(1), np.arange(0, N, SR // fps)) / (SR // fps)); (D / f'uretim/zarf-{SURUM}.json').write_text(json.dumps({'fps': fps, 'v': [round(float(v), 3) for v in np.clip(e / np.percentile(e, 95), 0, 1)]}))
+mix = vo + (fx * {'film': .50, 'cizgi': .58}.get(STIL, .8) + altin) * kis[:, None]; mix *= 10 ** ((-14.5 - olc.integrated_loudness(mix)) / 20); mix = np.where(np.abs(mix) > .6, np.sign(mix) * (.6 + .22 * np.tanh((np.abs(mix) - .6) / .22)), mix); wavfile.write(D / f'uretim/{STIL}.wav', SR, (mix * 32767).astype(np.int16))
+rms = lambda b: float(np.sqrt((b ** 2).mean())); print(STIL, 'LUFS', round(olc.integrated_loudness(mix), 1), 'tepe', round(float(np.abs(mix).max()), 2), 'efekt/ses', round(rms(fx * .8 * kis[:, None]) / rms(vo), 2), 'altın/ses', round(rms(altin * kis[:, None]) / rms(vo), 2))

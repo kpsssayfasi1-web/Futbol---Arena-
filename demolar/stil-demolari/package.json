@@ -1,0 +1,7 @@
+{
+  "name": "stil-demolari",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@dimforge/rapier3d-compat": "0.21.0", "chess.js": "1.4.0", "three": "0.187.0" },
+  "scripts": { "test": "node test.mjs" }
+}

@@ -1,0 +1,6 @@
+// Ses için olay listesi: node olaylar.mjs -> uretim/olay-tam.json, uretim/olay-kisa.json
+import fs from 'fs'; import { kur } from './zaman.mjs'; const H = Object.fromEntries(['A', 'B'].map((k) => [k, JSON.parse(fs.readFileSync(`uretim/altin${k}.json`)).hits]));
+for (const tam of [true, false]) {
+  const K = kur(tam), altin = []; for (const s of K.S.filter((s) => s.altin && s.altin !== 'B+')) { const [t0, t1] = s.altin === 'A' ? [0, s.t1] : [s.t0, K.S.at(-1).t0 + K.S.at(-1).donus]; let i = 0; const h = H[s.altin].filter((x) => x[0] >= K.altinSaat(t0)[1]); for (let t = t0; t < t1; t += 1 / 480) { const c = K.altinSaat(Math.min(t, t1 - 1e-6))[1]; while (i < h.length && h[i][0] <= c) altin.push([+t.toFixed(4), ...h[i++].slice(1)]); } }
+  const son = K.S.at(-1); fs.writeFileSync(`uretim/olay-${tam ? 'tam' : 'kisa'}.json`, JSON.stringify({ DUR: K.DUR, vo: K.S.map((s) => [s.f, s.t0, s.d]), hamle: K.S.flatMap((s) => s.moves.map((m) => ({ a: s.t0 + m[2], t: s.t0 + m[2] + m[3], tur: m[4], cap: !!m[5] }))), alinan: K.alinan.map((o) => o.t), mat: K.mat.map((m) => m.t), tehdit: K.tehdit.map((o) => o.t), yazi: K.yazi.map((y) => [y.a, y.r]), kesme: K.S.slice(1).map((s) => s.t0), bayrak: K.bayrakT, terk: K.S.filter((s) => s.ad === 'terk').map((s) => [s.t0, s.t1]), geri: [son.t0 + son.donus, K.DUR], altin }));
+}

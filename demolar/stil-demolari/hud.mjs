@@ -1,0 +1,27 @@
+// Maskot kartı ve tek satır konuşma balonu. Renkler ve kenarlık stilden gelir (stil.hud).
+import { clamp, lerp, seg, ss, outCubic, outBack } from './util.mjs';
+let env = null, face, logo;
+export async function loadHud(stil) {
+  await Promise.all(['700 40px Pop', '800 40px Pop', '800 40px Poppins'].map((f) => document.fonts.load(f, 'İŞĞığşâ·'))); try { env = await (await fetch('uretim/zarf-' + (stil.tam ? 'tam' : 'kisa') + '.json')).json(); } catch { env = null; }
+  face = document.createElement('canvas'); face.width = face.height = 504; const f = face.getContext('2d'), g0 = f.createLinearGradient.bind(f), MAP = { '#26335e': stil.hud.kart[0], '#111a33': stil.hud.kart[1] }; f.createLinearGradient = (...a) => { const g = g0(...a), add = g.addColorStop.bind(g); g.addColorStop = (o, c) => add(o, MAP[c] || c); return g; };
+  const im = new Image(); im.src = 'assets/kapak-logo.png'; await im.decode(); logo = document.createElement('canvas'); logo.width = 285; logo.height = 400; const l = logo.getContext('2d'); l.drawImage(im, 20, 20, 285, 400, 0, 0, 285, 400); l.globalCompositeOperation = 'source-atop'; l.fillStyle = stil.hud.logo || 'rgba(255,255,255,.75)'; l.fillRect(0, 0, 285, 400);
+}
+function kart(x, X, Y, w, h, r, T, dolgu) { x.fillStyle = T.golge; x.beginPath(); x.roundRect(X + (T.kaymaX || 0), Y + (T.kaymaY ?? h * .075 + 3), w, h, r); x.fill(); x.fillStyle = dolgu; x.beginPath(); x.roundRect(X, Y, w, h, r); x.fill(); if (T.cizgi) { x.strokeStyle = T.murekkep; x.lineWidth = T.cizgi; x.stroke(); } }
+function duygu(t, K) { const s = K.bolum(t), m = K.mat.find((m) => t >= m.t && t < m.t1); if (m) return ['excited', m.t]; if (s.ad === 'altin' && t > K.B0 + .5) return ['shock', K.B0 + .5]; if (s.ad === 'kanca') return t > 1.6 ? ['shock', 1.6] : ['excited', -1]; return [{ uctas: 'shock', yol3: 'think', geri: 'smug', dokunma: 'think', terk: 'neutral', son: 'smile' }[s.ad] || 'think', s.t0]; }
+let onceki = 'excited', simdi = 'excited';
+function maskot(x, t, X, Y, S, stil, K) {
+  const CS = window.CS, T = stil.hud, f = face.getContext('2d'); f.clearRect(0, 0, 504, 504); const [m, b] = duygu(t, K), [m0] = duygu(Math.max(0, b - .02), K); onceki = m0; simdi = m; const age = t - b, konus = K.soz.some((g) => g.some((w) => t >= w.s - .02 && t <= w.e + .04)), e = env ? env.v[clamp(Math.floor(t * env.fps), 0, env.v.length - 1)] : .5;
+  f.save(); f.scale(2, 2); CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 }; CS.drawMascot(f, { t, mood: simdi, prevMood: onceki, moodP: seg(b, b + .25, t), speaking: konus, envelope: clamp(e * 1.4), look: null, pop: age > 0 && age < .5 ? Math.sin(age / .5 * Math.PI) * .6 : 0 }, '', T.vurgu); f.restore();
+  const r = S * (T.kose ?? .30); kart(x, X, Y, S, S, r, T, T.cerceve); const p = S * .045; x.save(); x.beginPath(); x.roundRect(X + p, Y + p, S - 2 * p, S - 2 * p, r * .86); x.clip(); x.fillStyle = T.kart[0]; x.fillRect(X, Y, S, S); const k = S / 205; if (T.siyahBeyaz) x.filter = 'grayscale(1) contrast(1.12)'; x.drawImage(face, 30, 30, 444, 474, X + S / 2 - 111 * k, Y + S / 2 - 104 * k, 222 * k, 237 * k); x.restore();
+  const pw = S * .82, ph = S * .19; x.fillStyle = T.etiket[0]; x.beginPath(); x.roundRect(X + (S - pw) / 2, Y + S - ph * .5, pw, ph, ph * (T.kose ?? .5)); x.fill(); x.fillStyle = T.etiket[1]; x.font = `800 ${ph * .64}px Pop`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('CHESSLAB', X + S / 2, Y + S - ph * .5 + ph * .54);
+}
+function balon(x, t, sag, cy, max, FS, BH, T, K) {
+  const C = K.soz; let i = 0; C.forEach((k, n) => { if (t >= k[0].s - .1) i = n; }); const k = C[i], nx = C[i + 1], end = nx ? Math.min(k.at(-1).e + .6, nx[0].s - .1) : K.DUR - .12, a = nx && end >= nx[0].s - .11 ? 1 : 1 - ss(end - .16, end, t); if (a <= 0) return;
+  x.font = `800 ${FS}px Pop`; const sp = FS * .30, ws = k.map((w) => x.measureText(w.w).width), tot = ws.reduce((p, v) => p + v, 0) + sp * (k.length - 1), pop = i ? outBack(seg(k[0].s - .12, k[0].s + .12, t), 1.6) : 1, pad = FS * .60, w0 = Math.min(max, tot + pad * 2), f = Math.min(1, (max - pad * 2) / tot);
+  x.save(); x.globalAlpha = a; x.translate(sag, cy); const z = lerp(.93, 1, pop); x.scale(z, z); kart(x, -w0, -BH / 2, w0, BH, BH * (T.balonKose ?? .40), T, T.balon);
+  x.fillStyle = T.balon; x.beginPath(); x.moveTo(-8, -18); x.lineTo(20, 2); x.lineTo(-8, 18); if (T.cizgi) { x.fill(); x.strokeStyle = T.murekkep; x.lineWidth = T.cizgi; x.lineJoin = 'round'; x.beginPath(); x.moveTo(0, -18); x.lineTo(21, 2); x.lineTo(0, 18); x.stroke(); } else x.fill();
+  x.translate(-w0 / 2 - tot * f / 2, FS * .06); x.scale(f, f); x.textAlign = 'left'; x.textBaseline = 'middle'; let px = 0;
+  k.forEach((w, n) => { const dendi = t >= w.s - .03, u = outCubic(seg(w.s - .04, w.s + .10, t)) * (1 - ss(w.e, w.e + .10, t)); if (u > 0 && T.isaret) { x.save(); x.globalAlpha = a * Math.min(1, u * 1.5); x.fillStyle = w.v === 'm' ? T.isaretM : T.isaret; x.beginPath(); x.roundRect(px - FS * .13, -FS * .60, (ws[n] + FS * .26) * u, FS * 1.10, FS * .26); x.fill(); x.restore(); }
+    x.fillStyle = dendi && w.v === 'm' ? T.tehlike : dendi && w.v === 'a' && T.altin ? T.altin : T.yazi; x.globalAlpha = a * (dendi ? 1 : .36); x.fillText(w.w, px, 0); px += ws[n] + sp; }); x.restore();
+}
+export function drawHud(x, t, stil, K) { const T = stil.hud; x.save(); x.globalAlpha = .8; x.drawImage(logo, 46, 96, 44, 62); x.restore(); const Y = 158, S = 190, X = 1080 - 44 - S; maskot(x, t, X, Y, S, stil, K); balon(x, t, X - 30, Y + 95, 770, 58, 122, T, K); }
