@@ -20,6 +20,8 @@ export function configureCamera(landscape) {
 }
 // hamle çekiminin uzaklığı: dikeyde görünen genişlik, yatayda görünen yükseklik "width" kare olur
 const shotDist = (width) => (LAND ? (width + 1.4) / V_K : width / FRAME_K);
+const EDGE_FILE_X = 3; // kare: a ve h sütunlarının merkezi ±3,5
+const EDGE_SHIFT = 0.75; // kare
 const KEYS = Object.keys(BASE);
 // hamle çekimlerinin açı sırası: art arda iki çekim aynı yerden bakmaz
 const ANGLES = [-6, 5, -3, 7, -7, 4, -5, 6];
@@ -99,7 +101,10 @@ export function makeCameraPath(ctx) {
     if (mate) {
       const s = t - mate.t;
       const k = mate.king ? sqXZ(mate.king) : { x: 0, z: 0 };
-      pose = { tx: k.x * 0.25, tz: BASE.tz + k.z * 0.2, dist: BASE.dist * 1.04, azim: -2 - 5 * (1 - Math.exp(-s / 1.6)), elev: BASE.elev + 8 };
+      // mat eden taş a ya da h sütunundaysa dikey kadraj ona kayar, taş ve simgesi kenarda kesilmez
+      const by = sqXZ(mate.move.to).x;
+      const edge = !LAND && Math.abs(by) > EDGE_FILE_X ? Math.sign(by) * EDGE_SHIFT : 0;
+      pose = { tx: k.x * 0.25 + edge, tz: BASE.tz + k.z * 0.2, dist: BASE.dist * 1.04, azim: -2 - 5 * (1 - Math.exp(-s / 1.6)), elev: BASE.elev + 8 };
     }
     return pose;
   }

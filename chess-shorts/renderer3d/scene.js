@@ -569,6 +569,17 @@ function placePieces(state, t) {
 
 // --- etiketler ve simgeler: kameraya dönük, taşın üstünde -------------------------------------------------------
 const pieceTop = (map, sq) => (map[sq] ? REAL_SIZE[map[sq].type].height : 0);
+// bölüm etiketi uzak kenarda durur; kamera yakınken konuşma balonuna binmesin diye balonun altına kadar öne kayar
+const TAG_MIN_Y = 405; // px (1920 yükseklikte): balonun alt kenarı (~260) + etiketin boyu (konumu alt kenarı) + boşluk
+const TAG_STEP = 0.1; // kare
+const _tag = new THREE.Vector3();
+function placeTag(mesh, pos) {
+  let z = pos.z;
+  camera.updateMatrixWorld(); // project() bu karenin kamerasını kullansın
+  const screenY = () => (0.5 - _tag.set(pos.x, pos.y, z).project(camera).y * 0.5) * H;
+  while (!LESSON_ON && z < 0 && screenY() < TAG_MIN_Y) z += TAG_STEP;
+  mesh.position.set(pos.x, pos.y, z);
+}
 function placeLabels(state, t) {
   Object.values(labelCache).forEach((m) => { m.visible = false; });
   const { st, map } = state;
@@ -591,7 +602,7 @@ function placeLabels(state, t) {
     mesh.scale.set(p, p, p);
     mesh.quaternion.copy(camera.quaternion);
     if (it.big) mesh.position.set(0, 0.2, 2.6);
-    else if (it.pos) mesh.position.set(it.pos.x, it.pos.y, it.pos.z);
+    else if (it.pos) placeTag(mesh, it.pos);
     else {
       const c = sqXZ(it.square);
       // simge de aynı taşın üstündeyse kart simgenin üstüne çıkar
