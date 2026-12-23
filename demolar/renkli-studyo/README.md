@@ -3,13 +3,13 @@
 Kanal sahibi "Gerçek Çekim" stilini beğenmedi ve başka bir stil istedi. Bu demo aynı hikâyeyi (`altin-yagmuru`, 28,6 sn, dikey,
 kesintisiz döngü) aydınlık ve renkli bir oyuncak dünyasında anlatır. Onaylanana kadar standart değildir.
 
-- Düz, canlı fon; bölüm değişince rengi döner (mor, turkuaz, lacivert).
-- Tombul oyuncak taşlar, ayrı ayrı oynayan 64 karo: inişte dalgalanır, saldıran taşın karesi sarı olup yükselir, matta kızarır.
-- Alınan taş toplara ayrılıp patlar; varyantlar arasında tahtadan dalga geçer ve taşlar yerine zıplar.
-- Dev yazılar taşların arkasında durur. Beyaz balonda söylenen kelimenin arkası sarı olur. Maskot sarı kartta.
-- 2. sürüm (23 Aralık, kullanıcı stili beğendi ve geliştirilmesini istedi): iki renkli taşlar (turuncu / pembe vurgu) ve oyuncak at,
-  taşların üstünden geçen kavisli oklar, matta kırmızı ok ve şahın kaçamadığı karelerin pembeleşmesi, "!!" rozeti, iniş halkası,
-  konfeti, fonda ışın demeti, kalın dev yazılar, temiz döngü. Efektler `efekt.mjs` içindedir.
+- Düz, canlı fon; bölüm değişince rengi döner (mor, turkuaz, lacivert). Önemli anlarda fonda ışın demeti parlar.
+- Tombul, tek renk oyuncak taşlar. Hamlede zıplar, inişte esner; alınan taş toplara ayrılıp patlar.
+- Tehdidi taşlar anlatır: sırası gelen zıplayıp vezire eğilir, vezir titrer. Matta şah titrer (devrilmez), konfeti patlar.
+- Kalın dev yazılar taşların arkasında durur. Beyaz balonda söylenen kelimenin arkası sarı olur. Maskot sarı kartta.
+- "!!" rozeti ve temiz döngü. Efektler `efekt.mjs` içindedir.
+- **İstenmeyenler (kullanıcı, 23 Aralık):** hamle okları, taşlarda renkli halkalar, hamlede oynayan ya da dalgalanan kareler,
+  karelerin renk değiştirmesi. 3. sürümde hepsi kaldırıldı; tahta tamamen sabittir.
 - Müzik yok; seslendirme mevcut kayıttır.
 
 `../gercek-cekim/` klasöründeki seslendirme, yazı tipleri, maskot, hamle ve zaman listesi, sikke dokusu ve npm paketleri kullanılır:

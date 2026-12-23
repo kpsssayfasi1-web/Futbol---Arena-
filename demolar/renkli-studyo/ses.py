@@ -24,10 +24,10 @@ for i, m in enumerate(E['moves']):
 for t in E['pops']: put(fx, pop(), t, .42); [put(fx, tok(rng.uniform(2.2, 3.4)), t + .16 + rng.uniform(0, .3), .07, rng.uniform(-.5, .5)) for _ in range(6)]
 for i, t in enumerate(E['nudge']): put(fx, tone(P[[0, 2, 4][i % 3]], .13), t, .24); put(fx, tok(1.6), t, .16)
 for t in E['mats']: [put(fx, tone(P[k] , .30), t + .05 + j * .055, .15) for j, k in enumerate((0, 2, 5))]
-for t0, d in E['rew']: [put(fx, tone(P[k], .07), t0 + k / 8 * d * .62 + .06, .11, -.5 + k / 7) for k in range(8)]
+for t0, d in E['rew']: put(fx, whoosh(d), t0, .16)
 for t, k in E['words']: put(fx, pop()[: int(.05 * SR)], t, .10)
 for t in E['badge']: put(fx, tone(1568, .16), t, .16); put(fx, tone(2093, .2), t + .07, .14)
-for t in E['arcs']: put(fx, whoosh(.26), t, .22); [put(fx, tok(rng.uniform(2.6, 4)), t + rng.uniform(0, .55), .035, rng.uniform(-.6, .6)) for _ in range(14)]
+for t in E['arcs']: [put(fx, tok(rng.uniform(2.6, 4)), t + rng.uniform(0, .55), .035, rng.uniform(-.6, .6)) for _ in range(14)]
 put(fx, tone(392, .16), E['flag'], .16); put(fx, tone(311.1, .22), E['flag'] + .16, .16)
 f0 = rng.uniform(1900, 3600, 200); last = {}
 for t, v, both, i, x in E['coins']:

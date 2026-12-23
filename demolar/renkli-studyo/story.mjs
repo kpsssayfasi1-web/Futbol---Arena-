@@ -4,25 +4,12 @@ import { VO, TAKES, T, ATT, ATT2, BASE, sq, clock, coinTime as oldCoin, FPS, DUR
 export { VO, TAKES, T, ATT, ATT2, BASE, sq, FPS, DUR };
 export const TOP = 0.0, HOP = { slide: 0.75, jump: 1.75, take: 0.95, rush: 0.0 };
 const startPos = (k) => Object.fromEntries(BASE.map((p) => [p.id, sq(TAKES[k].pre && p.id === 'qc3' ? TAKES[k].pre : p.at)]));
-export const LANDS = TAKES.flatMap((k, i) => k.moves.map((m) => ({ t: m[2] + m[3], xz: sq(m[1]), a: m[4] === 'jump' ? 0.17 : m[4] === 'rush' ? 0.10 : 0.12, end: k.t1 + k.rw })));
 export const RESETS = TAKES.map((k) => [k.t1, k.rw]);
 const wave = (t, x) => { for (const [a, d] of RESETS) if (t >= a - 0.02 && t < a + d + 0.35) { const s = a + (x + 4) / 8 * d * 0.62; return { u: seg(s, s + d * 0.38 + 0.06, t), a }; } return null; };
-// karolar: iniş dalgası, sıfırlama dalgası, saldıranların karesi yükselir
-export function tileY(x, z, t) {
-  let y = 0; for (const l of LANDS) { const d = Math.hypot(x - l.xz[0], z - l.xz[1]), w = t - l.t - d * 0.055; if (w > 0 && w < 0.9) y -= l.a * Math.exp(-w * 7.5) * Math.sin(w * 17) * Math.exp(-d * 0.62); }
-  const w = wave(t, x); if (w && w.u > 0 && w.u < 1) y += 0.34 * Math.sin(Math.PI * w.u);
-  for (const [s, a] of [...ATT, ...ATT2]) { const q = sq(s); if (q[0] === x && q[1] === z) y += 0.24 * rise(t, a, a > 20 ? 27.9 : VO.C[1] + 0.5); }
-  return y;
-}
 const spring = (u) => u <= 0 ? 0 : 1 - Math.exp(-u * 9) * Math.cos(u * 21), rise = (t, a, z) => spring(t - a + 0.05) * (1 - ss(z - 0.2, z, t));
-export const tint = (t) => { const L = {}; const put = (s, c, a) => { if (a > 0.001) L[s] = [c, Math.min(1, a)]; };
-  for (const [s, a] of ATT) put(s, 'sun', outCubic(seg(a - 0.05, a + 0.15, t)) * (1 - ss(VO.C[1] + 0.3, VO.C[1] + 0.5, t))); for (const [s, a] of ATT2) put(s, 'sun', outCubic(seg(a - 0.05, a + 0.15, t)) * (1 - ss(27.7, 27.95, t)));
-  put('g1', 'red', pulse(t, T.n1, 11.42, 0.14, 0.15)); put('g1', 'red', pulse(t, T.n2, T.kh - 0.2, 0.12, 0.2)); put('h1', 'red', pulse(t, T.rf - 0.04, 16.35, 0.14, 0.15));
-  for (const m of MATES) for (const s of m.esc) put(s, 'esc', 0.92 * pulse(t, m.t + 0.30, m.end, 0.16, 0.15)); return L; };
-// kavisli oklar: [kimden, kime]; mat okları kırmızı. esc: şahın kaçamadığı boş kareler (test.mjs denetler)
-const attArc = (L, end) => L.map(([s, a]) => ({ from: s, to: 'g3', col: 'sun', t: a, end, y0: s === 'g5' ? 1.5 : 0.98, y1: s === 'g5' ? 1.66 : 1.62, top: s === 'g5' ? 2.7 : 2.75, gap: 0.27, mid: s === 'g5' ? 0.62 : 0.80 }));
-export const ARCS = [...attArc(ATT, VO.C[1] + 0.45), ...attArc(ATT2, 27.9), { from: 'e2', to: 'g1', col: 'red', t: T.n1 + 0.10, end: 11.3, y0: 1.25, y1: 1.22, top: 2.35, gap: 0.58 }, { from: 'f1', to: 'h1', col: 'red', t: T.rf + 0.08, end: 16.2, y0: 1.0, y1: 1.12, top: 1.95, gap: 0.58 }];
-export const MATES = [{ t: T.n1, end: 11.3, at: 'g1', esc: ['h1', 'h2'] }, { t: T.rf, end: 16.25, at: 'h1', esc: ['g1'] }];
+// Tahta sabittir: kareler oynamaz ve renk değiştirmez, ok yoktur (kullanıcı 23 Aralık'ta istemedi). Tehdidi taşların kendi hareketi anlatır.
+// esc: şahın kaçamadığı boş kareler, yalnızca test.mjs denetler
+export const MATES = [{ t: T.n1, end: 11.2, by: 'nd4', at: 'g1', esc: ['h1', 'h2'] }, { t: T.rf, end: 16.0, by: 'rf8', at: 'h1', esc: ['g1'] }];
 export const BADGES = [{ at: 'g3', t: T.q2 + 0.02, end: ATT[0][1] - 0.02 }];
 // fondaki ışın demeti ve halka: önemli anlarda parlar
 export const HITS = [T.q1, T.q2, T.n1, T.rf, T.pour + 0.4];
@@ -44,9 +31,12 @@ export const POPS = TAKES.flatMap((k) => k.moves.filter((m) => m[5]).map((m) => 
 export function pieces(t) {
   const c = clock(t), i = c.i; let L = run(i, Math.min(c.lt, TAKES[i].t1)); if (t >= TAKES[i].t1) { // sıfırlama: dalga geçince her taş yerine zıplar
     const A = run(i, TAKES[i].t1), nx = (i + 1) % TAKES.length, B = run(nx, nx ? TAKES[nx].t0 : 0); L = A.map((a, n) => { const b = B[n], far = Math.hypot(a.xz[0] - b.xz[0], a.xz[1] - b.xz[1]), w = wave(t, a.s < 0.5 ? b.xz[0] : a.xz[0]), u = w ? w.u : 1, e = smoother(u); if (a.s < 0.5) return { ...b, s: spring(u * 0.5) * (u > 0 ? 1 : 0) }; return { ...a, xz: [lerp(a.xz[0], b.xz[0], e), lerp(a.xz[1], b.xz[1], e)], y: lerp(a.y, b.y, e) + (far > 0.1 ? 1.1 : 0) * Math.sin(Math.PI * u), sy: lerp(a.sy, b.sy, e), lean: [lerp(a.lean[0], b.lean[0], e), lerp(a.lean[1], b.lean[1], e)] }; }); }
-  for (const p of L) p.y += tileY(Math.round(p.xz[0] - 0.5) + 0.5, Math.round(p.xz[1] - 0.5) + 0.5, t) * (1 - clamp(p.y * 2));
-  for (const [A, end] of [[ATT, VO.C[1] + 0.45], [ATT2, 27.9]]) for (const [s, a] of A) { if (t < a - 0.05 || t > end) continue; const p = L.find((q) => q.at === s), g = sq('g3'), dx = g[0] - p.xz[0], dz = g[1] - p.xz[1], l = Math.hypot(dx, dz) || 1, k = 0.13 * rise(t, a, end); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k]; } // sırası gelen, vezire doğru eğilir
+  const g3 = sq('g3'), Q = L.find((p) => p.id === 'qc3');
+  for (const [A, end] of [[ATT, VO.C[1] + 0.45], [ATT2, 27.9]]) { if (t > end) continue;
+    for (const [s, a] of A) { const w = t - a + 0.06; if (w < 0) continue; const p = L.find((q) => q.at === s), dx = g3[0] - p.xz[0], dz = g3[1] - p.xz[1], l = Math.hypot(dx, dz) || 1, u = clamp(w / 0.30), k = 0.17 * rise(t, a + 0.1, end); p.y += 0.62 * 4 * u * (1 - u); p.sy *= u < 1 ? 1 + 0.10 * Math.sin(Math.PI * u) : 1 - 0.18 * Math.exp(-(w - 0.30) * 10) * Math.cos((w - 0.30) * 27); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k]; // sırası gelen zıplar ve vezire doğru eğilir
+      const h = w - 0.30; if (h > 0 && h < 0.5) Q.lean = [Q.lean[0] + 0.075 * Math.exp(-h * 6) * Math.sin(h * 50), Q.lean[1]]; } } // her tehditte vezir titrer
   for (const m of MATES) { const w = t - m.t - 0.05; if (w > 0 && w < 0.7) { const k = L.find((p) => p.id === 'Kg1'); k.lean = [k.lean[0] + 0.07 * Math.exp(-w * 5) * Math.sin(w * 48), k.lean[1]]; } } // mat olan şah titrer, devrilmez
+  for (const m of MATES) { const p = L.find((q) => q.id === m.by), z = sq(m.at), dx = z[0] - p.xz[0], dz = z[1] - p.xz[1], l = Math.hypot(dx, dz) || 1, k = 0.15 * rise(t, m.t + 0.22, m.end); p.lean = [p.lean[0] + dx / l * k, p.lean[1] + dz / l * k]; } // mat eden, şaha doğru eğilir
   const sg = ss(VO.E[1] + 0.9, VO.E[1] + 1.9, t) * (1 - ss(T.pour - 0.2, T.pour + 0.1, t)), K = L.find((p) => p.id === 'Kg1'); K.sy *= 1 - 0.17 * sg; K.lean = [K.lean[0] - 0.05 * sg, K.lean[1] + 0.13 * sg];
   return L;
 }

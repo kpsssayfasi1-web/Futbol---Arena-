@@ -1,4 +1,4 @@
-// Tombul oyuncak taşlar, iki renkli: gövde + vurgu (yaka, taç topları, haç, yele). Renkler köşe rengiyle taşınır, malzeme tektir.
+// Tombul oyuncak taşlar, tek renk: vurgu (yaka, taç topları, haç, yele) gövdeyle aynı renktedir, yalnızca atın gözü ayrıdır. Renkler köşe rengiyle taşınır, malzeme tektir.
 import * as THREE from 'three'; import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js'; import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const lathe = (pts, seg = 56) => { const c = new THREE.SplineCurve(pts.map(([a, b]) => new THREE.Vector2(a, b))); const p = c.getPoints(pts.length * 7).map((v) => new THREE.Vector2(Math.max(0, v.x), v.y)); return new THREE.LatheGeometry(p, seg); };
 const ball = (r, x, y, z, k = 1) => { const g = new THREE.SphereGeometry(r, 32, 22); g.scale(1, k, 1); g.translate(x, y, z); return g; };
