@@ -21,9 +21,11 @@ def clamp(u): return max(0.0, min(1.0, u))
 def ease(u): u = clamp(u); return u*u*(3-2*u)
 def back(u, s=1.9): u = clamp(u)-1; return u*u*((s+1)*u+s)+1
 def bounce(u):
+    """1'e düşer (u=.36'da değer), sonra iki minik sekme."""
     u = clamp(u)
-    for a, b, c in ((0, .3636, 0), (.5455, .7273, .75), (.8182, .9091, .9375), (.9545, 1.01, .984375)):
-        if u <= b: v = u-a; return 7.5625*v*v+c
+    if u < .36: return (u/.36)**2
+    for a, b, h in ((.36, .72, .030), (.72, 1.0, .007)):
+        if u <= b: v = (u-a)/(b-a); return 1-4*h*v*(1-v)
     return 1.0
 def level(t):
     """Dominonun o anki kesirli adımı (her katlanmada hafif taşma ile)."""
@@ -36,12 +38,12 @@ GAPS, X = {}, {}; run = 0.0
 for n, name, _, H, w, _, _ in ITEMS: run += .13*FIRST*2**n; GAPS[name] = run; X[name] = -(run+w*H/2); run += w*H
 DW = _OLC["domino"]                                                                  # hafif dönük dominonun eni / boyu
 def _need(t):
-    h = height(t); left = max([GAPS[i[1]]+i[3]*i[4] for i in ITEMS if ARR[i[1]] <= t+.22] or [0]); return h, left
+    h = height(t); left = max([GAPS[i[1]]+i[3]*i[4] for i in ITEMS if ARR[i[1]] <= t+(.13 if i[6] == "d" else .24)] or [0]); return h, left
 def _smooth(f, t, w=.30):
-    ks = [-1+k/8 for k in range(17)]; q = [exp(-4*k*k) for k in ks]; return sum(f(max(0, t+k*w))*z for k, z in zip(ks, q))/sum(q)
+    ks = [-1+k/8 for k in range(12)]; q = [exp(-4*k*k) for k in ks]; return sum(f(max(0, t+k*w))*z for k, z in zip(ks, q))/sum(q)
 def view(t):
     """(ölçek, merkez x / ölçek): ikili her zaman kadraja sığar."""
-    top = lambda s: max([i[3] for i in ITEMS if ARR[i[1]] <= s+.22] or [0])
+    top = lambda s: max([i[3] for i in ITEMS if ARR[i[1]] <= s+(.13 if i[6] == "d" else .24)] or [0])
     f = lambda s: log2(max(max(_need(s)[0], top(s))/1.5, (_need(s)[1]+DW*_need(s)[0])/2.02))
     g = lambda s: (DW*_need(s)[0]-_need(s)[1])/2/2**f(s)
     if t > T_LOOP-.3: t2 = min(t, T_LOOP-.3)
@@ -70,9 +72,13 @@ def number(n):
     if y < 1000: return three(y), "light-years"
     if y < 1e6: return f"{y:,.0f}", "light-years"
     return (three(y/1e6), "million light-years") if y < 1e9 else (three(y/1e9), "billion light-years")
+def edges(t):
+    """O anki en soldaki inmiş nesne ile dominonun kadrajdaki kenarları (görünür yarı genişlik ~1.2)."""
+    V, c = view(t); return min([(X[i[1]]-i[3]*i[4]/2)/V-c for i in ITEMS if ARR[i[1]] <= t] or [0]), DW*height(t)/V-c
 if __name__ == "__main__":
     print("süre", round(DUR, 2), "kare", round(DUR*FPS)); a, b = view(0), view(DUR)
     assert abs(log2(a[0]/FIRST)-log2(b[0]/(FIRST*2**96))) < .02 and abs(a[1]-b[1]) < .02, (a, b)       # döngü: ilk ve son kadraj aynı
     vs = [view(k/FPS)[0] for k in range(int(DUR*FPS))]; assert all(q >= p*.985 for p, q in zip(vs, vs[1:]))
     for n, name, *_ in ITEMS:
         V, c = view(T[n]+HOLD[n]*.7); i = next(i for i in ITEMS if i[1] == name); L = (X[name]-i[3]*i[4]/2)/V-c; R = DW*height(T[n]+.4)/V-c; print(f"{T[n]:6.2f} {name:9} {' '.join(number(n)):28} sol {L:5.2f} sağ {R:5.2f} domino {FIRST*2**n/V:.2f}"); assert L > -1.12 and R < 1.12
+    E = [(k/FPS, *edges(k/FPS)) for k in range(int(T_LOOP*FPS))]; a, b = min(E, key=lambda e: e[1]), max(E, key=lambda e: e[2]); print("en sol", a, "en sağ", b, "taşan kare", sum(e[1] < -1.18 or e[2] > 1.18 for e in E))
