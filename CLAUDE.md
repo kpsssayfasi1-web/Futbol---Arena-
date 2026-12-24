@@ -60,6 +60,11 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
+- **Senaryonun son kontrolü Dopamin (24 Aralık 2026, kanal sahibinin kararı):** Shorts ve uzun video senaryosu doğrulamadan
+  geçince, seslendirmeden hemen önce `dopamin` skill'iyle (`.claude/skills/dopamin`) taranır: izleyicinin sıkılıp
+  kaydırabileceği yerler zaman koduyla bulunur ve düzeltilir. **Çelişen yerde kanal kuralları geçerlidir:** izleyiciye soru,
+  abartı kelimesi, "görsel şok", dolgu cümle ve süreyi uzatmak için ekleme yapılmaz. Metin ya da hamle değiştiyse `verify`
+  yeniden çalıştırılır. Adımlar: `SHORTS-STANDARDI.md` bölüm 3, `UZUN-VIDEO-STANDARDI.md` bölüm 4.
 - Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - **Anlatım dili ve Shorts kuralları (2026-12-14'ten beri, FORMATLAR.md'de 12 madde):** şimdiki zaman, en fazla 14
   kelimelik cümle, sesli hamle listesi yok (Short'ta en fazla 3 kare adı), taşın rengi söylenir, hamlenin amacı söylenir,

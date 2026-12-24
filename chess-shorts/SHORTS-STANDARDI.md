@@ -43,15 +43,25 @@ dosya geçerlidir.
 ## 3. Seslendirme ve zamanlama (sırasıyla)
 
 1. Senaryo yazılır, `node src/verify.js scripts/<id>.json` hatasız geçer.
-2. Ses: `node src/tts.js scripts/<id>.json --generate`. API 402 verirse kanal sahibine **tek blok hâlinde, satır satır
+2. **Dopamin kontrolü (24 Aralık 2026'dan beri, senaryonun son kontrolü):** `dopamin` skill'iyle senaryo baştan sona taranır.
+   * Bakılan yerler: ilk 3 saniye merak uyandırıyor mu, 8 saniyeden uzun süre yeni bir merak ya da gelişme olmadan geçiyor
+     mu, kıvrım (~%60) yerinde mi, tekdüze ya da gereksiz cümle var mı.
+   * Bulunan her zayıf yer zaman koduyla yazılır ve düzeltilir: cümle sıkılaştırılır, sırası değişir, çıkarılır ya da
+     ekrandaki olay öne alınır.
+   * Kanal kuralları skill'den önce gelir: "Büyük Soru" ve "Re-Hook" soruyla değil düz cümleyle kurulur (hemen cevaplanan
+     tek itiraz sorusu dışında), abartı kelimesi ve "görsel şok" yok, süre için ekleme yok, doğru olmayan iddia yok.
+     Skill'in kamera ve müzik önerileri bölüm 1 ve 2'ye uyuyorsa alınır.
+   * Bir şey değiştiyse 1. adım yeniden çalıştırılır; hatasız geçmeden sese geçilmez.
+   * Sonuç kanal sahibine teslimde 1–3 satırla söylenir (ne bulundu, ne düzeltildi; sorun yoksa "sorun yok").
+3. Ses: `node src/tts.js scripts/<id>.json --generate`. API 402 verirse kanal sahibine **tek blok hâlinde, satır satır
    metin** verilir (ses Batuhan Altınova – Warm, `eleven_v4`); gelen dosya `node src/splitvo.js scripts/<id>.json <ses>.mp3`
    ile sahnelere bölünür.
-3. `node src/align.js scripts/<id>.json` ile her sahnenin kelime zamanları çıkarılır (`vo/<id>/NN.words.json`).
-4. **Hamleler, halkalar, oklar ve etiketler anlatıldıkları kelimeye oturtulur** (`movesAt`, `ringsAt`, `arrowsAt`,
+4. `node src/align.js scripts/<id>.json` ile her sahnenin kelime zamanları çıkarılır (`vo/<id>/NN.words.json`).
+5. **Hamleler, halkalar, oklar ve etiketler anlatıldıkları kelimeye oturtulur** (`movesAt`, `ringsAt`, `arrowsAt`,
    `lanesAt`, `label.at`; sahne başından saniye). Hamleler arası en az ~0,95 sn.
-5. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
+6. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
    Halka, ok ve etiket zamanları kaydırılmaz.
-6. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
+7. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
    o yer görünüyorsa ses yeniden üretilmez.
 
 ## 4. Kontrol (teslimden önce)

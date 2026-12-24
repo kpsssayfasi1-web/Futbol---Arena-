@@ -112,17 +112,21 @@ Motorun kodla yapılan geçişi şöyle işler:
    * giriş grafiği (`fx`)
    
    Hamleler ve pozisyonlar python-chess ile, değerlendirmeler Stockfish ile doğrulanır.
-2. Seslendirme metni kanal sahibine verilir. Ses Batuhan Altınova – Warm, model `eleven_v4`. Kanal sahibi sesi tek
+2. **Dopamin kontrolü (24 Aralık 2026'dan beri, senaryonun son kontrolü):** metin kanal sahibine verilmeden önce `dopamin`
+   skill'iyle taranır. Yöntem ve sınırlar `SHORTS-STANDARDI.md` bölüm 3, 2. adımdaki gibidir. Uzun videoda ayrıca ilk 30 saniye ve
+   her bölümün başı ile köprü cümlesi tek tek bakılır. Değişiklikten sonra hamleler yeniden doğrulanır ve taslak süre
+   8 dakikanın altına düşmemelidir.
+3. Seslendirme metni kanal sahibine verilir. Ses Batuhan Altınova – Warm, model `eleven_v4`. Kanal sahibi sesi tek
    dosya olarak gönderir: `senaryo/ses/tum.mp3`.
-3. `python3 tools/align_gf.py` sesi cümlelere böler. Bölme şu kurallarla yapılır:
+4. `python3 tools/align_gf.py` sesi cümlelere böler. Bölme şu kurallarla yapılır:
    * **Kesimler sesteki gerçek sessizlikten yapılır.** Kelimenin içinden kesilmez; bir cümlenin sesi komşu cümleye taşmaz.
    * Kelime içindeki istenmeyen duraksamalar (örnekte "Aralık'ta") `CUT_RULES` ile kesilir.
    * Her cümlenin konuşma aralığı kaydedilir ve balon bu aralığa göre ilerler.
-4. `python3 tools/build_gf.py --audio` zaman çizelgesini kurar.
+5. `python3 tools/build_gf.py --audio` zaman çizelgesini kurar.
    * Cümleler arasına yapay boşluk konmaz.
    * Bölüm başında tarama geçişi için ~3,4 sn bırakılır.
    * Hamlelerin süresi cümleden uzunsa sahne bekler.
-5. Çıktı: `node render/run_gf.js --range a,b`. Dört parça paralel çizilir; 8 dakikalık bir video yaklaşık 1 saat sürer.
+6. Çıktı: `node render/run_gf.js --range a,b`. Dört parça paralel çizilir; 8 dakikalık bir video yaklaşık 1 saat sürer.
    Ardından `python3 tools/finish_gf.py` çalıştırılır.
 
 ## 5. Kontrol (teslimden önce)
