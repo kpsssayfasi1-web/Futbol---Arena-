@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — on-hamlede-pat
 
-Video: `output/on-hamlede-pat.mp4` (68 sn) · Kapak: `output/on-hamlede-pat_kapak.jpg`
+Video: `output/on-hamlede-pat.mp4` (61 sn) · Kapak: `output/on-hamlede-pat_kapak.jpg`
 
 ## Başlık önerileri
 
