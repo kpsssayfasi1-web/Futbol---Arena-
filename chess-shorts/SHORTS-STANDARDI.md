@@ -75,7 +75,7 @@ dosya geçerlidir.
 ## 5. Teslim
 
 * Video `output/<id>.mp4` ve `yayin/<id>.md` kanal sahibine dosya olarak gönderilir.
-* `yayin/<id>.md`: 3 başlık, açıklama ("Videoda" listesinde yalnızca gösterilenler), hashtag'ler, etiketler, sabit yorum
-  (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve **iki kapak promptu
+* `yayin/<id>.md`: 3 başlık, açıklama ("Videoda" listesinde yalnızca gösterilenler), hashtag'ler (`#short`/`#shorts` yok), etiketler
+  ("satranç nasıl oynanır" her zaman var), açıklamada piyon emojisi ve font satırı yok, sabit yorum (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve **iki kapak promptu
   (A ve B), `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla**.
 * `GECMIS.md`'ye satır, commit, `main`.

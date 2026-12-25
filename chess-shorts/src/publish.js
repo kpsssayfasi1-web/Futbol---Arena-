@@ -2,6 +2,7 @@
 // tags, checked against YouTube's limits so it can be pasted as-is.
 const fs = require('fs');
 const path = require('path');
+const { legacyIds } = require('./narration');
 
 const LIMITS = { title: 100, description: 5000, tags: 500 };
 // Credit line for the piece set used (assets/pieces/KAYNAK.md).
@@ -12,10 +13,43 @@ const PIECE_CREDITS = {
   mpchess: 'Maxime Chupin (mpchess), GPLv3+',
   celtic: 'Maurizio Monge (celtic), MIT',
 };
-// 3B taşlar kanalın kendi modelleri (renderer3d/pieces.js): yalnızca font kredisi gerekir
+// 3B taşlar kanalın kendi modelleri (renderer3d/pieces.js), atıf gerekmez. Font satırı yazılmaz: Poppins'in lisansı
+// (SIL OFL) fontla yapılan videoda atıf istemez. Atıf yalnızca eski 2B taş setlerinde kalır.
 const credits = (set, renderer) => (renderer === '3d' || renderer === 'long'
-  ? 'Font: Poppins (SIL OFL)'
-  : `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett} · Font: Poppins (SIL OFL)`);
+  ? null
+  : `Satranç taşları: ${PIECE_CREDITS[set] || PIECE_CREDITS.cburnett}`);
+
+// Kanal sahibinin kuralları (25 Aralık 2026, FORMATLAR.md ev kuralı 8): Shorts ve uzun videoların hepsinde geçerli.
+// GECMIS.md'de bu tarihten önce yer alan videolar olduğu gibi kalır.
+const YT_RULES_SINCE = '2026-12-26';
+const REQUIRED_TAG = 'satranç nasıl oynanır';
+const SHORTS_HASHTAG = /#shorts?(?![\p{L}\p{N}_])/iu;
+const PAWN_EMOJI = /[♙♟]/u;
+const FONT_LINE = /^\s*(font|yazı tipi)\s*:/imu;
+
+function channelRuleProblems({ description = '', hashtags = [], tags = [] }) {
+  const problems = [];
+  if (SHORTS_HASHTAG.test([description, ...hashtags].join(' '))) problems.push('#short / #shorts hashtag\'i kullanılmaz');
+  if (PAWN_EMOJI.test(description)) problems.push('açıklamada piyon emojisi (♟) kullanılmaz');
+  if (FONT_LINE.test(description)) problems.push('açıklamaya font satırı yazılmaz');
+  if (!tags.includes(REQUIRED_TAG)) problems.push(`etiketlerde "${REQUIRED_TAG}" olmalı (her videoda)`);
+  return problems;
+}
+
+const isPublishedBefore = (id) => legacyIds(YT_RULES_SINCE).has(id);
+
+// yayin/<id>.md içindeki açıklama, hashtag ve etiketler (uzun videoların bilgileri elle yazılır)
+function parseSheet(text) {
+  const section = (name) => {
+    const m = text.match(new RegExp(`^## ${name}[^\\n]*\\n([\\s\\S]*?)(?=^## |$(?![\\s\\S]))`, 'm'));
+    return m ? m[1].replace(/^```.*$/gm, '').trim() : '';
+  };
+  return {
+    description: section('Açıklama'),
+    hashtags: section('Hashtag').split(/\s+/).filter(Boolean),
+    tags: section('Etiket').split(',').map((t) => t.trim()).filter(Boolean),
+  };
+}
 
 function tagsLength(tags) {
   // YouTube counts the commas, and tags containing spaces are wrapped in quotes.
@@ -48,7 +82,8 @@ function buildDescription(yt, channel, timeline) {
   const chapters = chapterLines(timeline, yt.chapterIntro);
   if (chapters.length) parts.push(['Bölümler:', ...chapters].join('\n'));
   if (channel && channel.handle) parts.push(`Yeni satranç dersleri için abone ol: ${channel.handle}`);
-  parts.push(credits(timeline && timeline.meta && timeline.meta.pieceSet, timeline && timeline.meta && timeline.meta.renderer));
+  const credit = credits(timeline && timeline.meta && timeline.meta.pieceSet, timeline && timeline.meta && timeline.meta.renderer);
+  if (credit) parts.push(credit);
   parts.push(yt.hashtags.join(' '));
   return parts.join('\n\n');
 }
@@ -119,4 +154,4 @@ function coverPromptSection(file) {
   return at >= 0 ? old.slice(at).trimEnd() + '\n' : null;
 }
 
-module.exports = { writePublishSheet, validate, tagsLength, buildDescription, chapterLines };
+module.exports = { channelRuleProblems, isPublishedBefore, parseSheet, REQUIRED_TAG, writePublishSheet, validate, tagsLength, buildDescription, chapterLines };

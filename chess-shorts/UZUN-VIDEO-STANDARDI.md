@@ -149,9 +149,9 @@ Motorun kodla yapılan geçişi şöyle işler:
 * Video `chesslab-video/out/<ad>.mp4` dosyasıdır ve depoya girmez; kanal sahibine dosya olarak gönderilir.
 * `chess-shorts/yayin/<id>.md` dosyasına şunlar yazılır:
   * 3 başlık
-  * açıklama ve içinde bölüm saatleri (bitmiş videodan alınır)
-  * hashtag'ler
-  * etiketler
+  * açıklama ve içinde bölüm saatleri (bitmiş videodan alınır); piyon emojisi ve font satırı yok
+  * hashtag'ler (`#short`/`#shorts` yok)
+  * etiketler ("satranç nasıl oynanır" her videoda var)
   * sabit yorum (düz cümle, soru değil)
   * `KAPAK-STILI.md` şablonuyla iki ChatGPT kapak promptu (A/B)
 * `GECMIS.md`'ye satır eklenir; değişiklikler commit edilip `main`'e gönderilir.

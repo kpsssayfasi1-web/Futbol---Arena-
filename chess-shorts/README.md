@@ -147,17 +147,17 @@ bölüm listesi ve 1280x720 kapakla), `title`, `subtitle`, `fen`, `orientation` 
 "youtube": {
   "titles": ["...", "...", "..."],
   "description": "...",
-  "hashtags": ["#satranç", "#shorts"],
-  "tags": ["satranç", "satranç bulmacası"],
+  "hashtags": ["#satranç", "#chesslab"],
+  "tags": ["chesslab", "chess lab", "satranç", "satranç nasıl oynanır"],
   "pinnedComment": "..."
 }
 ```
 
-Açıklamanın sonuna kanal satırı, lisans atfı ve hashtag'ler otomatik eklenir.
+Açıklamanın sonuna kanal satırı ve hashtag'ler otomatik eklenir (eski 2B taş setlerinde taş atfı da).
 
 ## Lisanslar
 
 * Taşlar: cburnett ve merida (GPLv2+), chessnut (Apache 2.0) — Lichess deposundan. Video açıklamasına
   "Satranç taşları: Colin M.L. Burnett (cburnett), GPLv2+" gibi bir atıf eklemen önerilir.
-* Font: Poppins (SIL OFL) — `assets/fonts/OFL-Poppins.txt`.
+* Font: Poppins (SIL OFL) — `assets/fonts/OFL-Poppins.txt`. Video açıklamasında atıf gerekmez.
 * Ses efektleri ve fon: bu projede kodla üretilir, telif yok.

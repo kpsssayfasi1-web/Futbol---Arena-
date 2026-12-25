@@ -122,6 +122,9 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
   başlık, açıklama ve sabit yorumda hep **Chesslab** yazılır ve söylenir ("Chess Lab" ve "ChessLab" değil). Ekranda, logoda,
   banner'da ve filigranda büyük harfle **CHESSLAB** ("CHESS LAB" değil). Yayınlanmış videoların kayıtları (`yayin/`, `scripts/`,
   `GECMIS.md`) yayınlandığı günkü hâliyle kalır.
+- **YouTube bilgileri (25 Aralık 2026, kanal sahibinin kararı; Shorts ve uzun videoların hepsinde):** hashtag'lerde `#short` ve
+  `#shorts` olmaz; etiketlerde her zaman "satranç nasıl oynanır" bulunur; açıklamada piyon emojisi (♟️) ve font satırı olmaz.
+  `verify.js` ve `npm test` denetler (FORMATLAR.md, ev kuralı 8).
 - Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,
   kitap diyagramı, mercan karo, arduvaz, lacivert-altın, zümrüt, okyanus; taşlar: cburnett, merida, mpchess, celtic).
   Son hamle rengi tahtaya göre otomatik değişir; önemli tehditlerde `"threat"` ile taş kısa titrer (FORMATLAR.md, ev kuralı 12).

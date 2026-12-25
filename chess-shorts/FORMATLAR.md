@@ -102,7 +102,7 @@ Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir. Videod
 * **Ders** formatlarında anlatım eğitici ve adım adım. Sesli kapanış cümlesi yok (Shorts kuralı 12).
 * **Normal** formatlarda anlatım bir hikâye gibi akar: merak uyandıran kanca, gerilim, sonuç. Kural öğretme,
   "bu derste" ya da "ders" sözü yoktur. Cümleler yine kısa ve nettir, dolgu yoktur, duygu minimaldir.
-  Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "♟️ Chesslab: satrancın en ilginç anları. Abone ol!"
+  Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "Chesslab: satrancın en ilginç anları. Abone ol!"
   Açıklamada "Bu derste öğrenecekler" listesi yerine kısa bir "Videoda" listesi olur.
 * Doğrulama, mat görünümü, marka ve kapak kuralları iki türde de aynıdır.
 Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
@@ -201,7 +201,7 @@ YouTube'un normal (yatay) videoları için 1920x1080 ders; süre ve giriş kural
 * `yayin/<id>.md` açıklamasına YouTube bölümleri ("0:00 Giriş", "0:17 1. Merdiven matı"…) kendiliğinden eklenir.
 * Kapak 1280x720 YouTube küçük resmi olarak çıkar.
 * Render: `--fps 30` yeterli; 6 dakikalık video 4 çekirdekte yaklaşık 6 dakika sürer.
-* `#shorts` hashtag'i kullanılmaz.
+* `#shorts` hashtag'i kullanılmaz (hiçbir videoda, ev kuralı 8).
 * Uzun video oturumunda seçilir; ders formatıdır (%20 kuralına girer).
 
 > Chesslab için uzun video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
@@ -831,12 +831,16 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
 7. **Kapak:** YouTube'a yüklenen kapak `KAPAK-STILI.md` stilindedir (ChatGPT, İngilizce prompt). Otomatik kapak `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
-   * açıklama, sonunda: ders formatlarında "♟️ Chesslab: satrancı adım adım öğren. Yeni dersler için abone ol!",
-     normal formatlarda "♟️ Chesslab: satrancın en ilginç anları. Abone ol!"
-   * en fazla 15 hashtag; `#chesslab` her zaman olur
-   * etiketler, ilk etiket her zaman "chesslab", ikincisi "chess lab" (eski yazımla arayanlar için)
+   * açıklama, sonunda: ders formatlarında "Chesslab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+     normal formatlarda "Chesslab: satrancın en ilginç anları. Abone ol!"
+   * en fazla 15 hashtag; `#chesslab` her zaman olur, **`#short` ve `#shorts` hiçbir videoda olmaz**
+   * etiketler, ilk etiket her zaman "chesslab", ikincisi "chess lab" (eski yazımla arayanlar için);
+     **"satranç nasıl oynanır" etiketi her videoda bulunur** (Shorts ve uzun video)
+   * **açıklamada piyon emojisi (♟️) ve font satırı ("Font: Poppins…") olmaz** (font lisansı atıf istemiyor)
    * sabit yorum
-   * `node src/publish.js` sınırları kontrol eder.
+   * Kalın yazılı kurallar 25 Aralık 2026'da kanal sahibinin kararıyla geldi ve sonraki bütün videolarda geçerlidir;
+     önceki videoların kayıtları olduğu gibi kalır. `verify.js` (Shorts) ve `npm test` (`yayin/` dosyaları, uzun
+     videolar dahil) kurala uymayan yeni videoyu hata sayar. `src/publish.js` YouTube sınırlarını kontrol eder.
 9. **Doğrulama (2026-12-06'dan beri, her videoda zorunlu; hata payı yok):** `node src/verify.js scripts/<id>.json`
    senaryoyu hamle hamle denetler ve `dogrulama/<id>.md` raporunu yazar. `render.js` önce bunu çalıştırır;
    tek hata bile varsa video üretilmez. Denetlenenler:

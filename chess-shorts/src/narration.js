@@ -30,12 +30,12 @@ const COMMENT_BAIT = /(^|[^\p{L}])(yorum(lara|a|da|larda|unu|unuzu)?\s*(yaz|bır
 // sen dili: anlatıcı izleyiciye "sen" diye seslenir; "Beyaz/Siyah ..." ile başlayan özne cümlesi yerine "senin/rakibin"
 const COLOR_SUBJECT = /^(beyaz|siyah)(\s|,|$)/iu;
 
-function legacyIds() {
+function legacyIds(since = RULES_SINCE) {
   try {
     const md = fs.readFileSync(path.join(ROOT, 'GECMIS.md'), 'utf8');
     const ids = new Set();
     for (const m of md.matchAll(/^\|\s*\d+\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|\s*`([^`]+)`/gm)) {
-      if (m[1] < RULES_SINCE) ids.add(m[2]);
+      if (m[1] < since) ids.add(m[2]);
     }
     return ids;
   } catch {
@@ -295,4 +295,4 @@ function chunkWords(words, maxChars = 30, maxLines = 2) {
   return chunks;
 }
 
-module.exports = { VIEWER, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
+module.exports = { legacyIds, VIEWER, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
