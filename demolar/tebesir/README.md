@@ -23,7 +23,9 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 - `anlatim.py`: geçici yerel ses ve kelime zamanları. **Ses modeli (piper tr_TR-dfki, CC BY-NC-SA) yalnız taslak içindir, yayında kullanılamaz**
 - `ders2.py`: tahta planı, kelimeye bağlı zamanlar ve kamera; `video.py`: kareler; `ses.py`: ses karışımı
 
-- `kalem.py`, `ders3.py`: ikinci stil adayı, **beyaz tahta ve renkli tahta kalemi**. Aynı ders, ses, zaman ve kamera; yalnız malzeme değişir. Üretmek için `DERS=ders3 ./uret.sh cikti/kalem.mp4`. Tebeşir mi kalem mi, henüz karar verilmedi
+- `kalem.py`, `ders3.py`: ikinci stil adayı, **beyaz tahta ve renkli tahta kalemi**. Aynı ders, ses, zaman ve kamera; yalnız malzeme değişir. Üretmek için `DERS=ders3 ./uret.sh cikti/kalem.mp4`. Tebeşir mi kalem mi, ikisi `temiz.py` içinde birleştirildi
+
+- `temiz.py`, `ders4.py`: **güncel stil, temiz tebeşir**. Kontür çevresinde ince siyah boşluk, toz yerine ışığa göre kalınlaşan tarama, daha canlı renk ve sakin tahta. Son kadrajda alt %18 Shorts yazıları için boş. Üretmek için `DERS=ders4 ./uret.sh cikti/video.mp4`
 
 ```bash
 cd ders && mkdir -p cikti/ses-model

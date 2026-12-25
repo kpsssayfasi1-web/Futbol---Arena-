@@ -36,7 +36,7 @@ def cubuk(renk, R=40, L=560, aci=52):
 
 
 class Sahne:
-    def __init__(s): s.T = zemin(); s.L = takvim(plan()); s.i = 0; s.CB = {}; s.uclar = [s.uc(f / FPS) for f in range(int(SURE * FPS) + 1)]
+    def __init__(s, tahta=True): s.T = zemin() if tahta else None; s.L = takvim(plan()); s.i = 0; s.CB = {}; s.uclar = [s.uc(f / FPS) for f in range(int(SURE * FPS) + 1)]
     def uc(s, t):
         """Çubuğun ucu: çizerken hamlenin ucunda, aralarda havada kalkık."""
         son = None
@@ -86,7 +86,7 @@ class Sahne:
 
 
 if __name__ == '__main__':
-    t0 = time.time(); S = Sahne(); k = sys.argv[1]
+    t0 = time.time(); k = sys.argv[1]; S = Sahne(k != 'olay')
     if k == 'kare':
         for t in map(float, sys.argv[2].split(',')): cv2.imwrite(f'cikti/k-{t:05.2f}.jpg', S.kare(int(t * FPS)), [1, 90])
     elif k == 'parca':

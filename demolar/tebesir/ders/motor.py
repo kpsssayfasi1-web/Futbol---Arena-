@@ -87,7 +87,7 @@ def _sur(A, C, T, D, SS, UU, x0, y0, w0, w1, bas, top, renk, seed, kati, cizgili
 
 class Hamle:
     """Tek tebeşir hamlesi. pts: N x 2, w: kalınlık, p: basınç (sayı ya da dizi), uc: uç açısı (derece)"""
-    __slots__ = ('x', 'y', 's', 'top', 'w', 'w0', 'p', 'renk', 'seed', 'kati', 'cizgili', 'ad', 'net')
+    __slots__ = ('x', 'y', 's', 'top', 'w', 'w0', 'p', 'renk', 'seed', 'kati', 'cizgili', 'ad', 'net', 'kume')
 
     def __init__(self, pts, w, p=0.8, renk='beyaz', seed=0, uc=-38, yass=0.42, kati=0.93, cizgili=0.2, adim=3.0, uclar=True, ad='', net=0.0):
         pts = np.asarray(pts, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; top = max(d[-1], 1e-3)
@@ -99,7 +99,7 @@ class Hamle:
         a = np.convolve(np.pad(a, g, 'edge'), np.ones(2 * g + 1) / (2 * g + 1), 'valid')
         w0 = w * (1 - yass + yass * np.abs(np.sin(a - np.radians(uc))))
         self.s = np.r_[0, np.cumsum(np.hypot(np.diff(self.x), np.diff(self.y)))]; self.top = max(self.s[-1], 1e-3)
-        self.net = net; self.w, self.w0, self.p, self.seed, self.kati, self.cizgili, self.ad = w, w0, np.clip(p, 0, 1.15), int(seed) & 0xFFFFFF, kati, cizgili, ad
+        self.net, self.kume = net, 1.0; self.w, self.w0, self.p, self.seed, self.kati, self.cizgili, self.ad = w, w0, np.clip(p, 0, 1.15), int(seed) & 0xFFFFFF, kati, cizgili, ad
         self.renk = RENK[renk] if isinstance(renk, str) else np.asarray(renk, np.float32)
 
     def uc_yeri(self, o): s = o * self.top; return np.interp(s, self.s, self.x), np.interp(s, self.s, self.y)
