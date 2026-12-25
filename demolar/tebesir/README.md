@@ -1,10 +1,12 @@
 # Tebeşir tahtası denemesi (25 Aralık 2026)
 
+> Yeni oturumda önce `DEVAM.md` okunur. Seçilen iki stilin örnek kareleri `stil-ornekleri/` içinde.
+
 Renkli tebeşirle anlatım fikrinin ilk görsel denemesi. Her şey kodla üretilir (three.js), hazır görsel ya da ücretli araç yok.
 
 ## Stil kararları (kullanıcı, 25 Aralık 2026)
 
-- Siyah tahta ve renkli tebeşir
+- Son seçim: krem tahta ve renkli tahta kalemi. Güçlü aday: siyah tahta ve parlak tahta kalemi. Aşağıdaki maddelerde "tebeşir" geçen yerler kalem için de geçerlidir
 - Ders anlatan öğretmen tahtası gibi görünür (görsel stil; anlatım dili ayrıca seçilecek). Çizgi film gibi hareket yok
 - Yazı ve başlık gerçek tebeşir hissi verir; gölgeli başlık yok
 - Maskot ya da sabit karakter yok. Konu gerektirirse kişi çizilir, ama iyi çizilir

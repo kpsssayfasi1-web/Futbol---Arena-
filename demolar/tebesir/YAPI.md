@@ -1,6 +1,8 @@
 # Videonun yapısı
 
-İlk video: **Sergey Krikalev, ülkesi dağılırken uzayda kalan adam** (`senaryo/krikalev.py`). Yıldız yarışı (`senaryo/yildiz_yarisi.py`) konusu beğenilmediği için bırakıldı.
+> 25 Aralık 2026: Krikalev konusu ileriye bırakıldı, ilk videonun konusu yeniden açık (`DEVAM.md`).
+
+Bu yapının yazıldığı video: **Sergey Krikalev, ülkesi dağılırken uzayda kalan adam** (`senaryo/krikalev.py`). Yıldız yarışı (`senaryo/yildiz_yarisi.py`) konusu beğenilmediği için bırakıldı.
 
 ## Araştırmada ne buldum?
 
