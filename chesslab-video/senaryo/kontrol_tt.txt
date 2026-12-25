@@ -1,11 +1,10 @@
-Toplam süre: 10.4 dk (626 sn), kelime: 1130, zamanlama: tahmin
-Sesle tahmini süre: 8.5 dk (8:27)
-  00 giris        0.4 →    44.2 sn  (44 sn)
-  01 biri        44.5 →   132.2 sn  (88 sn)
-  02 iki        132.5 →   212.7 sn  (80 sn)
-  03 uc         213.0 →   296.1 sn  (83 sn)
-  04 vezirsiz   296.4 →   376.7 sn  (80 sn)
-  05 kirilma    377.0 →   461.7 sn  (85 sn)
-  06 dip        462.0 →   529.4 sn  (67 sn)
-  07 tek        529.7 →   623.9 sn  (94 sn)
+Toplam süre: 8.5 dk (510 sn), kelime: 1130, zamanlama: ses
+  00 giris        0.4 →    36.2 sn  (36 sn)
+  01 biri        36.5 →   107.6 sn  (71 sn)
+  02 iki        107.9 →   172.6 sn  (65 sn)
+  03 uc         172.9 →   242.2 sn  (69 sn)
+  04 vezirsiz   242.5 →   306.6 sn  (64 sn)
+  05 kirilma    306.9 →   377.6 sn  (71 sn)
+  06 dip        377.9 →   431.4 sn  (53 sn)
+  07 tek        431.6 →   507.6 sn  (76 sn)
 Hata yok

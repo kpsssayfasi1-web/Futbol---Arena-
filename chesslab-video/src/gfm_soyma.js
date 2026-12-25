@@ -36,12 +36,13 @@ function gfmDash(ctx,x0,x1,y){ctx.strokeStyle='rgba(26,32,54,0.35)';ctx.lineWidt
 // On maç: yeşil 1, altın yarım, kırmızı 0; altta toplam puan
 function gfmSkorCard(ctx,t){const runs=[];let c=null;GFV.lines.forEach(L=>{if(!L.skor){c=null;return;}if(c&&c.v===L.skor[0]&&gfChapterAt(L.t0)===c.ci)c.t1=L.t1+L.hold;else{c={v:L.skor[0],t0:L.t0,t1:L.t1+L.hold,ci:gfChapterAt(L.t0)};runs.push(c);}});
   for(const r of runs){const t0=r.t0+GFM_LAG,a=win(t,t0-0.05,r.t1+0.25,.25,.35);if(a<=0)continue;const s=GF.ladder.find(x=>x.step===r.v);
-    const w=606,h=400,q=eout(clamp((t-t0+0.05)/0.5,0,1));ctx.save();ctx.globalAlpha=a;ctx.translate(GFM_PX,300-(1-q)*50);gfmSheet(ctx,w,h);
+    const w=606,h=400,q=eout(clamp((t-t0+0.05)/0.5,0,1)),k=clamp((r.t1-t0-0.75)/2.15,0.3,1),u=(t-t0)/k; // k: kısa cümlede kart hızlanır, puan cümle bitmeden okunur
+    ctx.save();ctx.globalAlpha=a;ctx.translate(GFM_PX,300-(1-q)*50);gfmSheet(ctx,w,h);
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle=GFM_INK;ctx.font=`900 36px ${FONT}`;ctx.fillText(s.name,34,50);
     ctx.textAlign='right';ctx.font=`800 22px ${FONT}`;ctx.fillStyle='rgba(26,32,54,0.6)';ctx.fillText('10 MAÇ',w-34,52);gfmDash(ctx,34,w-34,92);
-    s.res.forEach((v,i)=>{const qi=eback(clamp((t-t0-0.25-i*0.13)/0.35,0,1));if(qi<=0)return;const x=78+(i%5)*112,y=148+Math.floor(i/5)*86;ctx.save();ctx.translate(x,y);ctx.scale(qi,qi);
+    s.res.forEach((v,i)=>{const qi=eback(clamp((u-0.25-i*0.13)/0.35,0,1));if(qi<=0)return;const x=78+(i%5)*112,y=148+Math.floor(i/5)*86;ctx.save();ctx.translate(x,y);ctx.scale(qi,qi);
       ctx.beginPath();ctx.arc(0,0,34,0,7);ctx.fillStyle=v===1?GFM_WIN:v===0.5?GFM_DRAW:GFM_REDC;ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font=`900 32px ${FONT}`;ctx.fillText(v===0.5?'½':String(v),0,2);ctx.restore();});
-    gfmDash(ctx,34,w-34,290);const qs=eback(clamp((t-t0-1.75)/0.4,0,1));if(qs>0){ctx.textAlign='left';ctx.font=`800 28px ${FONT}`;ctx.fillStyle='rgba(26,32,54,0.65)';ctx.fillText('STOCKFISH',36,346);
+    gfmDash(ctx,34,w-34,290);const qs=eback(clamp((u-1.75)/0.4,0,1));if(qs>0){ctx.textAlign='left';ctx.font=`800 28px ${FONT}`;ctx.fillStyle='rgba(26,32,54,0.65)';ctx.fillText('STOCKFISH',36,346);
       ctx.save();ctx.translate(w-36,346);ctx.scale(qs,qs);ctx.textAlign='right';ctx.font=`900 40px ${FONT}`;ctx.fillStyle='rgba(26,32,54,0.55)';ctx.fillText('/ 10',0,6);const tw=ctx.measureText('/ 10').width;ctx.font=`900 82px ${FONT}`;ctx.fillStyle=GFM_INK;ctx.fillText(s.txt,-tw-14,0);ctx.restore();}
     ctx.restore();}}
 // Puan tablosu: eksik taş sayısı, sonuç çubuğu, puan; bilinmeyen basamak "?"
