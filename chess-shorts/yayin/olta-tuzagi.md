@@ -5,7 +5,7 @@ Video: `output/olta-tuzagi.mp4` (69 sn) · Kapak: `output/olta-tuzagi_kapak.jpg`
 ## Başlık önerileri
 
 1. Rok yaptı, bedava atı aldı, mat oldu ♟️  _(39 karakter)_
-2. Hiç oynamayan kale mat ettiriyor: olta tuzağı | ChessLab  _(56 karakter)_
+2. Hiç oynamayan kale mat ettiriyor: olta tuzağı | Chesslab  _(56 karakter)_
 3. İspanyol açılışında olta tuzağı: 10 hamlede mat | Satranç  _(57 karakter)_
 
 ## Açıklama
@@ -23,7 +23,7 @@ Videoda:
 
 Not: Ag4 objektif olarak zayıf bir hamle. Rakip atı almazsa (örneğin 6.c3) avantaj beyazda kalıyor; tuzak yalnızca yem alınırsa işliyor. İngilizce adı Fishing Pole Trap. Bütün hamleler Stockfish ile doğrulandı.
 
-♟️ ChessLab: satrancın en ilginç anları. Abone ol!
+♟️ Chesslab: satrancın en ilginç anları. Abone ol!
 
 Font: Poppins (SIL OFL)
 
