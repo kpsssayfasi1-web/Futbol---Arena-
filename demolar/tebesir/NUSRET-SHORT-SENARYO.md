@@ -1,21 +1,38 @@
-# Short 1: Nusret'in yan duran mayınları
+# Short 1: Nusret'in dönüş yoluna kurduğu tuzak
 
-Durum: **kanal sahibinin onayını bekliyor.** Onaydan önce ses ve çizim yapılmaz.
+Durum: **ikinci metin, kanal sahibinin onayını bekliyor.** Onaydan önce ses ve çizim yapılmaz.
+İlk metin "YouTube'a göre yeniden yaz" denerek geri çevrildi (25 Aralık 2026); git geçmişinde duruyor.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
 ## Metin
 
-| Sahne | Anlatım | Tahtada ne çiziliyor |
-|---|---|---|
-| 1 | Bu mayınlar Boğaz'ı kapatmıyordu. Ama üç zırhlıyı batırdı. Nasıl? | Boğaz'ın iki kıyısı, kıyıya paralel kırmızı noktalar, üç gemi |
-| 2 | Mart 1915. İngiliz ve Fransız zırhlıları Çanakkale'yi geçmek istiyor. Önlerinde on mayın hattı var, hepsi yolu kesiyor. | Boğaz'ı enine kesen çizgiler |
-| 3 | Ama Türkler bir şey fark ediyor: Gemiler çekilirken şu koya dönüyor. | Gemilerin dönüş yolu, koyun daire içine alınması |
-| 4 | 8 Mart, sabaha karşı. Küçük mayın gemisi Nusret gizlice geliyor. 26 mayını kıyıya paralel bırakıyor. | Nusret ilerledikçe arkasında noktalar beliriyor |
-| 5 | Düşman bu hattı on gün bulamıyor. 18 Mart sabahı rapor geliyor: Yol temiz. | "Yol temiz" yazısı, altında duran kırmızı noktalar |
-| 6 | Zırhlılar giriyor, kıyıdaki toplar ateş açıyor. Fransız Bouvet geri dönüyor ve mayına çarpıyor! Birkaç dakikada batıyor. Ardından iki İngiliz zırhlısı daha. | Bouvet'nin dönüşü, patlama, üç geminin üstünün çizilmesi |
-| 7 | Akşam donanma çekiliyor. On hat ilerleyeni bekliyordu. Nusret'in hattı ise döneni. | Enine çizgiler, sonra tek boyuna çizgi: baştaki resme bağlanır |
+| Sahne | Saniye | Anlatım | Tahtada ne çiziliyor | İzleyiciyi ne tutuyor |
+|---|---|---|---|---|
+| 1 | 0-5 | Bu zırhlı geri dönüyor. Birkaç dakika sonra batacak! Çünkü dönüş yolunda bir tuzak var. | İlk karede zırhlı çizilmeye başlamış. Önünde kırmızı bir nokta beliriyor | **Risk:** gemi batacak |
+| 2 | 5-8 | Kuran gemi ise yalnızca 42 metre! | Dev zırhlının yanında minicik Nusret | **Büyük soru:** bu nasıl olur? |
+| 3 | 8-15 | On gün geriye git. Nusret'in güvertesindesin. Karşında İngiliz ve Fransız donanması. Hedefleri İstanbul. | Çanakkale haritası, gelen gemiler, İstanbul oku | İzleyici olayın içine giriyor |
+| 4 | 15-24 | On mayın hattı Boğaz'ı kesiyor. Ama düşman mayınları arayıp topluyor. Elinde 26 mayın var. Sen olsan nereye koyarsın? | Enine on çizgi, bazıları siliniyor. Elde 26 kırmızı nokta | **Yeniden kanca:** soru izleyiciye |
+| 5 | 24-31 | Türkler açığı görüyor: Zırhlılar çekilirken şu koya dönüyor. O hâlde yolu kesme. Dönüşü bekle! | Gemilerin dönüş yolu, koy daire içine alınıyor | **Ters köşe:** yol değil, dönüş |
+| 6 | 31-37 | Sabaha karşı gizlice giriyorsun. 26 mayını kıyı boyunca bırakıyorsun. | Nusret ilerledikçe kıyı boyunca noktalar beliriyor | Tuzak kuruluyor |
+| 7 | 37-45 | Peki ya bulurlarsa? Üstünden uçaklar geçiyor. Mayın gemileri arıyor. 18 Mart sabahı rapor geliyor: Yol temiz! | Uçak geçiyor, "YOL TEMİZ" yazılıyor, noktalar hâlâ orada | **Yeniden kanca:** yakalanma tehlikesi |
+| 8 | 45-51 | Zırhlılar giriyor. Saatlerce top ateşi. Sonra Fransız Bouvet dönüyor. Tam o koya. | Baştaki zırhlı aynı yerde: ilk sahneye geri geldik | Beklenen an. Son kelimeden sonra **yarım saniye sessizlik** |
+| 9 | 51-60 | Patlama! Birkaç dakikada batıyor. İlk anda top mermisi sanıyorlar. Ve iki İngiliz zırhlısı daha aynı tuzağa giriyor. | Patlama, geminin üstü çiziliyor, sonra iki gemi daha | **Ters köşe:** hâlâ anlamıyorlar |
+| 10 | 60-66 | Akşam donanma çekiliyor. On hat, ilerleyeni bekliyordu. Nusret'in hattı ise döneni. | Tek kalan çizgi: kıyı boyunca kırmızı noktalar | Son cümle ilk cümleye bağlanır, video başa döner |
 
-Bouvet "Buve" diye okunur. Tahmini süre: demodaki konuşma hızıyla 49 saniye.
+Bouvet "Buve" diye okunur. Süre, demodaki konuşma hızıyla hesaplandı: yaklaşık 66 saniye.
+
+## Rakip Shorts'lar (otomatik altyazılarından okundu, 25 Aralık 2026)
+
+| Kanal | İzlenme | Süre | Nasıl açılıyor |
+|---|---|---|---|
+| TarihKare | 431 bin, yaklaşık 2 ay | 123 sn | 18 Mart'ta donanma giriyor, gün sonunda üçü denizin dibinde |
+| Olaya Gel | 354 bin, yaklaşık 1 ay | 86 sn | "Nusret mayın gemisindesin" |
+| Yavuziccy | 144 bin | 68 sn | Şakalı canlandırma |
+| Bir Zamanlar Tarih | 114 bin, yaklaşık 1 ay | 64 sn | "Sadece 26 mayın..." |
+| Umut Işığı Belgesel | 71 bin, yaklaşık 5 gün | 179 sn | "40 metrelik tek bir gemi..." |
+
+Kıyıya paralel hat bilgisi bu beş videonun dördünde var, bize özel değil. Bizim farkımız: batacak zırhlıyla açılmak,
+"sen olsan nereye koyarsın?" sorusu ve tahtadaki harita. İzlenmede kanal büyüklüğünün payı ayrılmadı.
 
 ## Bilgilerin kaynağı
 
@@ -26,6 +43,9 @@ Bouvet "Buve" diye okunur. Tahmini süre: demodaki konuşma hızıyla 49 saniye.
 | On mayın hattı | Nurdan Baş, Çanakkale Araştırmaları Türk Yıllığı 18, 2015 |
 | Diğer hatlar yolu dik kesiyor, 18 Mart sabahı "mayınsız" raporu | Enis Şahin, Kronolojik Çanakkale Savaşları Tarihi (DergiPark 994288) |
 | Üç zırhlının da mayına çarpması | Yaşar Semiz, 18 Mart 1915 Çanakkale Deniz Savaşı (DergiPark 258192) |
+| Batış ilk anda top mermisi sanıldı; Nusret 42 metre | Yaşar Semiz (258192) |
+| Uçaklar hattın üzerinden defalarca geçti, bulamadı | Osman Yalçın, Çanakkale Araştırmaları Türk Yıllığı 18, 2015; Emin Kurt, aynı yıllık 32, 2022 |
+| Düşman eldeki hatları biliyor ve mayınları topluyordu | Osman Yalçın; Enis Şahin |
 
 ## Kaynakların ayrıştığı yerler
 
