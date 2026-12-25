@@ -18,7 +18,7 @@ from kontrol_ortak import ingilizce_sayilar, kaynak_metni, sade, senaryo_oku, tu
 EN_COK_SOZCUK = 24
 AYNI_BASLANGIC = 3
 KODLAR = {"YORUM", "HESAP"}
-IKILEME = {"bile", "kendi"}  # bile bile, kendi kendine
+IKILEME = {"bile", "kendi", "adım"}  # bile bile, kendi kendine, adım adım
 
 
 def sozcukler(metin: str) -> list[str]:

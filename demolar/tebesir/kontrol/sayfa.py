@@ -33,15 +33,30 @@ def dayanak_html(dayanaklar: list, kaynaklar: dict) -> str:
     return f"<details><summary>Kaynak: {escape(adlar)}</summary>{ic}</details>"
 
 
+def dokum(satirlar: list[dict], kaynaklar: dict) -> str:
+    """Her cümle, altında dayandığı kaynakla."""
+    return "".join(f'<div class="c">{escape(r["metin"])}{dayanak_html(r["dayanak"], kaynaklar)}</div>' for r in satirlar)
+
+
+def bolum_html(cizim: str, adimlar: list | None, satirlar: list[dict], kaynaklar: dict) -> str:
+    """Adımları olan senaryo akıcı paragraflarla, eskiler cümle cümle gösterilir."""
+    if not adimlar:
+        return f'<div class="tahta"><b>Tahtada:</b> {escape(cizim)}</div>{dokum(satirlar, kaynaklar)}'
+    sira = iter(satirlar)
+    paragraflar = "".join(f'<div class="tahta"><b>Tahtada:</b> {escape(gorunen)}</div><p>{" ".join(escape(next(sira)["metin"]) for _ in cumleler)}</p>'
+                          for gorunen, cumleler in adimlar)
+    return f'{paragraflar}<details><summary>Bu bölümün kaynakları</summary>{dokum(satirlar, kaynaklar)}</details>'
+
+
 def sayfa(senaryo, rapor: list[dict], sureler: list[float]) -> str:
     baslar, sira = [0.0, *accumulate(sureler)], iter(rapor)
     iskelet = "".join(f'<tr><td class="z">{zaman(b)}</td><td><b><a href="#b{i}">{escape(ad)}</a></b><br>{escape(gorev)}</td></tr>'
                       for i, (b, (ad, gorev, *_)) in enumerate(zip(baslar, senaryo.BOLUMLER)))
     metin = ""
+    adimlar = [a for *_, a in getattr(senaryo, "ADIMLAR", [])]
     for i, (ad, _, cizim, cumleler) in enumerate(senaryo.BOLUMLER):
-        satirlar = "".join(f'<div class="c">{escape(r["metin"])}{dayanak_html(r["dayanak"], senaryo.KAYNAKLAR)}</div>'
-                           for r in (next(sira) for _ in cumleler))
-        metin += f'<h2 id="b{i}"><span class="z">{zaman(baslar[i])}</span> {escape(ad)}</h2><div class="tahta"><b>Tahtada:</b> {escape(cizim)}</div>{satirlar}'
+        govde = bolum_html(cizim, adimlar[i] if adimlar else None, [next(sira) for _ in cumleler], senaryo.KAYNAKLAR)
+        metin += f'<h2 id="b{i}"><span class="z">{zaman(baslar[i])}</span> {escape(ad)}</h2>{govde}'
     kaynak = "".join(f'<li><a href="{escape(v[1])}">{escape(v[0])}</a></li>' for v in senaryo.KAYNAKLAR.values())
     arastirma = YAPI.parent / getattr(senaryo, "ARASTIRMA", YAPI.name)
     adaylar = "".join(f"<li>{escape(a)}</li>" for a in senaryo.BASLIK_ADAYLARI)
@@ -49,9 +64,10 @@ def sayfa(senaryo, rapor: list[dict], sureler: list[float]) -> str:
     return (f'<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(senaryo.BASLIK)}</title><style>{BICIM}</style><main><h1>{escape(senaryo.BASLIK)}</h1>'
             f'<p>Süre: yaklaşık {round(baslar[-1] / 60)} dakika. Metni bilgisayara okutup ölçtüm, çizim beklemeleri buna eklenecek.</p>'
-            f'<nav><a href="#iskelet">İskelet</a><a href="#senaryo">Senaryo</a><a href="#arastirma">Araştırma</a><a href="#kaynaklar">Kaynaklar</a></nav>'
-            f'<h2 id="iskelet">İskelet</h2><table>{iskelet}</table><h2 id="senaryo">Senaryo</h2>'
-            f'<p>Altında kaynak yazan cümlelerde kaynağa dokunursan, dayandığı özgün cümle açılır. Altı boş cümleler anlatım, bilgi iddiası taşımıyor.</p>{metin}'
+            f'<nav><a href="#senaryo">Senaryo</a><a href="#iskelet">Bölümler</a><a href="#arastirma">Araştırma</a><a href="#kaynaklar">Kaynaklar</a></nav>'
+            f'<h2 id="senaryo">Senaryo</h2>'
+            f'<p>Kaynak satırına dokununca cümlelerin dayandığı özgün metin açılır. Kaynağı olmayan cümleler anlatımdır, bilgi iddiası taşımaz.</p>{metin}'
+            f'<h2 id="iskelet">Bölümler ne işe yarıyor?</h2><table>{iskelet}</table>'
             f'<h2>Diğer başlık önerileri</h2><ul>{adaylar}</ul><div id="arastirma">{yapi}</div>'
             f'<h2 id="kaynaklar">Videonun bilgi kaynakları</h2><ul>{kaynak}</ul></main></html>')
 

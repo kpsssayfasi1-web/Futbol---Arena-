@@ -43,7 +43,7 @@ def turkce_sayilar(metin: str) -> set[float]:
 
 YAZIYLA = {ad: str(i) for i, ad in enumerate("one two three four five six seven eight nine ten".split(), 1)}
 # Osmanlıca ve Macarca alıntılarda yazıyla geçen sayılar ("on iki" önce gelmeli, "iki" ile karışmasın).
-YAZIYLA |= {"kırk iki": "42", "on iki": "12", "kırk": "40", "altı": "6", "Altı": "6", "két": "2", "hatodik": "6"}
+YAZIYLA |= {"kırk iki": "42", "on iki": "12", "kırk": "40", "altı": "6", "Altı": "6", "két": "2", "hatodik": "6", "száz": "100"}
 
 
 def ingilizce_sayilar(metin: str) -> set[float]:

@@ -6,6 +6,8 @@ KALE = datetime(1566, 9, 7, 12, 0)    # öğle vakti
 YOLA_CIKIS = date(1566, 10, 21)       # Selânikî, Thúry çevirisi
 BELGRAD = date(1566, 10, 25)          # Önal 2025
 ISTANBUL = date(1566, 12, 6)          # Önal 2025
+SON_HUCUMLAR = date(1566, 9, 4)       # borazan ve sahte mektup dış kalenin düştüğü 5 Eylül dolayında (Selânikî)
+DIVAN = date(1566, 9, 29)             # Selânikî
 TOPRAKTA = 42                         # gün, Feridun Bey
 HAFTA = 7
 
@@ -19,7 +21,9 @@ KONTROL = [
     ("Ölümden kalenin düşmesine (saat)", (KALE - OLUM).total_seconds() / 3600, 11, .03),
     ("Sırrın süresi, Belgrad'a kadar (hafta)", gun(OLUM.date(), BELGRAD) / HAFTA, 7, .03),
     ("Belgrad'dan İstanbul'a (hafta)", gun(BELGRAD, ISTANBUL) / HAFTA, 6, 0),
-    ("Türbenin sökülmesinden bulunmasına (yıl)", 2015 - 1692, 300, .08),
+    ("Ölümden yola çıkışa (hafta)", gun(OLUM.date(), YOLA_CIKIS) / HAFTA, 6, .05),
+    ("Yola çıkıştan geriye, kuşatmanın son günlerine (hafta)", gun(SON_HUCUMLAR, YOLA_CIKIS) / HAFTA, 7, .05),
+    ("Ölümden ilk resmî açıklamaya (hafta)", gun(OLUM.date(), DIVAN) / HAFTA, 3, .06),
 ]
 # Beden topraktan yola çıkıştan önce alınmış olmalı.
 assert OLUM.date() + timedelta(days=TOPRAKTA) <= YOLA_CIKIS
