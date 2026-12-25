@@ -3,7 +3,7 @@ altındaki çizgileri açar, boyama da kontürün üstüne taşmaz: açık zemin
 import numpy as np
 from motor import _uzaklik
 from kalem import BeyazTahta, _surk, cevir as _cevir
-from temiz import _bosluk, ACAN
+from temiz import _bosluk, ACAN, USTTE
 
 TONLAR = {k: np.array(v, np.float32) / 255 for k, v in dict(kirik=(246, 243, 236), krem=(241, 231, 209), kum=(226, 211, 184), gri=(214, 212, 206)).items()}
 
@@ -18,7 +18,7 @@ class KremTahta(BeyazTahta):
     def eski_ders(self, hamleler, guc=.022): super().eski_ders(hamleler, guc); self.S[:] = 0; self.K[:] = 0
 
     def sur(self, h, oran=1.0):
-        dolgu = h.ad_dolgu; acan = h.ad in ACAN; b = 9.0 if acan else 1.0; R = h.w0.max() * .6 + b + 4
+        dolgu = h.ad_dolgu; acan = h.ad in ACAN or h.ad == 'dalga'; b = 1.0 if not acan else 9.0 if h.ad in USTTE else 3.0 if h.ad != 'top' or h.renk.sum() < .6 else .5; R = h.w0.max() * .6 + b + 4
         x0, y0, x1, y1 = max(0, int(h.x.min() - R)), max(0, int(h.y.min() - R)), min(self.W, int(h.x.max() + R) + 1), min(self.H, int(h.y.max() + R) + 1)
         if x1 <= x0 or y1 <= y0: return None
         p = np.s_[y0:y1, x0:x1]; kat = (self.Y, self.S, self.K)
@@ -39,6 +39,7 @@ class KremTahta(BeyazTahta):
 def cevir(h, bolum='', kume=1):
     dolgu = h.kati < .9; kucuk = h.ad in ('ok',)
     if bolum == 'halka': h.ad = 'halka'
+    if bolum in ('deniz', 'dolan') and not dolgu and h.w > 30: h.ad = 'dalga'  # su çizgisi turuncuyla karışıp yeşile dönmesin
     h = _cevir(h, bolum); h.ad_dolgu, h.kume = dolgu, float(kume)
     if kucuk: h.w0 = h.w0 * 1.2; h.w = float(h.w0.max())  # oklar yazıyla aynı ağırlıkta
     return h

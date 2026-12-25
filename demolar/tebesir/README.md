@@ -28,12 +28,12 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 
 - `temiz.py`, `ders4.py`: temiz tebeşir. Kontür çevresinde ince siyah boşluk, toz yerine ışığa göre kalınlaşan tarama, daha canlı renk ve sakin tahta. Son kadrajda alt %18 Shorts yazıları için boş. Üretmek için `DERS=ders4 ./uret.sh cikti/video.mp4`
 
-- `parlak.py`, `ders5.py`: **SEÇİLEN STİL: siyah tahtada parlak tahta kalemi**. Tane ve toz yok, çizgi pürüzsüz ve opak. Üretmek için `DERS=ders5 ./uret.sh cikti/video.mp4`. Kullanıcının son kararı budur
+- `parlak.py`, `ders5.py`: siyah tahtada parlak tahta kalemi, yedek stil. Tane ve toz yok, çizgi pürüzsüz ve opak. Üretmek için `DERS=ders5 ./uret.sh cikti/video.mp4`
 
 - `net.py`, `ders6.py`: **net tebeşir**. Çizginin biçimi ve kenarı kalemle aynı, tebeşir hissi yalnız içindeki ince taneden gelir (`DERS=ders6`).
 - `ders7.py`: koyu gri tahtada parlak kalem (`DERS=ders7`, tahta ve renkler `parlak.py` içinde)
 
-- `krem.py`, `ders8.py`: **kremden kuma açık tahta ve renkli tahta kalemi**, yedek stil. `DERS=ders8 TON=krem ./uret.sh cikti/video.mp4` (ton: kirik, krem, kum, gri). `python3 tonlar.py` dört tonu yan yana koyar
+- `krem.py`, `ders8.py`: **SEÇİLEN STİL: krem tahta ve renkli tahta kalemi**. `DERS=ders8 TON=krem ./uret.sh cikti/video.mp4` (ton: kirik, krem, kum, gri). `python3 tonlar.py` dört tonu yan yana koyar
 
 ```bash
 cd ders && mkdir -p cikti/ses-model

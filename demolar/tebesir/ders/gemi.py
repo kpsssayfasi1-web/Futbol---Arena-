@@ -109,11 +109,11 @@ def gemi(kam, kalin=46):
     M = ust + (alt - ust) * t[..., None]; M[..., 2] += .11 * np.sin(np.pi * t) * np.sin(np.pi * s ** .8); Y['mizana'] = M
     for ad, G in Y.items(): c.ag(ad, G)
     kapak = []  # top lumbozları: iki sıra
-    for vv, us in ((.30, np.linspace(.14, .83, 9)), (.60, np.linspace(.18, .80, 8))):
+    for vv, us in ((.27, np.linspace(.15, .82, 7)), (.62, np.linspace(.205, .765, 6))):
         for uu in us: kapak.append((uu, vv * hat(-1 + uu * 1.92) / kupeste(-1 + uu * 1.92)))
     c.hazir()
     for uu, vv in kapak:
-        S = c.k(bordaP(np.array([uu - .0165, uu + .0165, uu + .0165, uu - .0165]), np.array([vv - .09, vv - .09, vv + .09, vv + .09]) * (.285 / kupeste(-1 + uu * 1.92))))[:, :2]; cv2.fillPoly(c.bos, [S.astype(np.int32)], 1)
+        S = c.k(bordaP(np.array([uu - .021, uu + .021, uu + .021, uu - .021]), vv + np.array([-.105, -.105, .105, .105]) * (.285 / kupeste(-1 + uu * 1.92))))[:, :2]; cv2.fillPoly(c.bos, [S.astype(np.int32)], 1)
     su = c.k([0, .012, .25])[1]; c.bos[int(su):] = 1; lumboz = c.bos.copy(); dol = dict(kati=.8, cizgili=.34, yass=.10, uclar=False)
     dal = {}
     # 1) taslak: çok hafif yerleştirme çizgileri
@@ -142,7 +142,7 @@ def gemi(kam, kalin=46):
     # lumbozlar: karanlık delik, kenarı ve yukarı açılmış kırmızı kapağı
     c.bos[:] = 0; c.bos[int(su):] = 1
     for u0, v0 in kapak:
-        g = .0165; h = .09 * (.285 / kupeste(-1 + u0 * 1.92)); a = bordaP(u0 - g, v0 + h); b = bordaP(u0 + g, v0 + h); disa = np.array([0, .035, .05])
+        g = .021; h = .105 * (.285 / kupeste(-1 + u0 * 1.92)); a = bordaP(u0 - g, v0 + h); b = bordaP(u0 + g, v0 + h); disa = np.array([0, .035, .05])
         for f in (.25, .75): c.cizgi([a + disa * f, b + disa * f], 15, .85, 'kirmizi', 'lumboz', pay=.08)
         c.cizgi(bordaP(np.array([u0 - g, u0 - g, u0 + g, u0 + g]), np.array([v0 + h, v0 - h, v0 - h, v0 + h])), K * .30, .9, 'beyaz', 'lumboz', pay=.05)
     dal['lumboz'] = (basla, len(c.h)); basla = len(c.h)
