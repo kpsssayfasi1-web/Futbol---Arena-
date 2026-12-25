@@ -1,9 +1,50 @@
-"""Senaryo dosyasını yükler."""
+"""Senaryo dosyasını, kaynak metinlerini ve sayıları okuyan ortak yardımcılar."""
+import html
 import importlib.util
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ARAC = Path(os.environ.get("KONTROL_ARAC", Path.home() / ".cache" / "tebesir-kontrol"))
 
 
 def senaryo_oku(yol: str):
+    sys.path.insert(0, str(Path(yol).parent))
     tanim = importlib.util.spec_from_file_location("senaryo", yol)
     modul = importlib.util.module_from_spec(tanim)
     tanim.loader.exec_module(modul)
     return modul
+
+
+def sade(metin: str) -> str:
+    return re.sub(r"\s+", " ", metin).strip()
+
+
+def kaynak_metni(kod: str, sayfa: str, indir: str | None) -> str:
+    """Kaynağı bir kez indirir, düz metnini döndürür (PDF için pdftotext gerekir)."""
+    klasor = ARAC / "kaynak"
+    klasor.mkdir(parents=True, exist_ok=True)
+    dosya = klasor / f"{kod}{'.pdf' if indir else '.html'}"
+    if not dosya.exists():
+        subprocess.run(["curl", "-fsSL", "-m", "90", "-o", str(dosya), indir or sayfa], check=True)
+    if indir:
+        ham = subprocess.run(["pdftotext", str(dosya), "-"], capture_output=True, text=True, check=True).stdout
+        return sade(re.sub(r"-\s*\n\s*", "", ham))
+    ham = re.sub(r"(?s)<(script|style).*?</\1>", " ", dosya.read_text(errors="replace"))
+    return sade(html.unescape(re.sub(r"<[^>]+>", " ", ham)))
+
+
+def turkce_sayilar(metin: str) -> set[float]:
+    metin = metin.replace("Voyager 1", "Voyager")
+    return {float(s.rstrip(".,").replace(".", "").replace(",", ".")) for s in re.findall(r"\d[\d.,]*", metin)}
+
+
+YAZIYLA = {"eight": "8", "three": "3"}
+
+
+def ingilizce_sayilar(metin: str) -> set[float]:
+    metin = re.sub("|".join(YAZIYLA), lambda m: YAZIYLA[m[0]], metin)
+    metin = re.sub(r"(?<=\d) (?=000\b)", "", metin)
+    return {float(s.rstrip(".,").replace(",", "")) for s in re.findall(r"\d[\d.,]*", metin)}
