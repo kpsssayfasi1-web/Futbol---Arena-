@@ -1,11 +1,11 @@
-# Chess Lab: YouTube satranç kanalı
+# Chesslab: YouTube satranç kanalı
 
-Bu depo "Chess Lab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
+Bu depo "Chesslab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
 klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
 
 ## Güncel plan (14 Aralık 2026 – 10 Ocak 2027)
 
-Bu depo yalnızca Chess Lab içindir; başka kanal yok. Geçerli strateji, format dağılımı (deney %40, ders %35,
+Bu depo yalnızca Chesslab içindir; başka kanal yok. Geçerli strateji, format dağılımı (deney %40, ders %35,
 Türk satranç hikâyeleri %25), tempo, kapak kuralları ve 4 haftalık takvim `chess-shorts/DEVIR-NOTU.md` dosyasında.
 Her oturumda önce onu, sonra `chess-shorts/YAYIN-PLANI.md`'yi oku (13 Aralık'ta güncellenen takvim, saatler, yeni
 başlıklar). Aşağıdaki eski kurallarla çelişen yerde (yayın günleri, günde en fazla 1 Short, izleyiciye soru) bu iki
@@ -14,7 +14,7 @@ kayıtlar Lichess yayınlarından (`https://lichess.org/api/broadcast/<id>.pgn`)
 
 ## Oturum başlangıcı
 
-Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
+Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
 
 0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (17 Aralık 2026, kanal sahibinin kararı):** her yeni Short
    `vezir-sekiz-piyon` kalitesinde ve görünümünde üretilir (3B lab, tahta `adacayi` + taşlar `klasik`, tek satır balon,
@@ -32,7 +32,7 @@ Kullanıcı **"Chess Lab için shorts videosu yapalım."** (ya da benzeri) yazı
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
 
-Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca önce `chess-shorts/UZUN-VIDEO-STANDARDI.md`'yi oku
+Kullanıcı **"Chesslab için uzun video yapalım."** yazınca önce `chess-shorts/UZUN-VIDEO-STANDARDI.md`'yi oku
 (17 Aralık 2026, kanal sahibinin kararı: bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stiliyle,
 `chesslab-video/` 3B motoruyla yapılır; farklı pozisyon/taktiklere geçişte temalı tahta geçişi). Sonra aynı şekilde başla, ama uzun video formatlarından
 (6, 29–42) seç ve FORMATLAR.md'deki "Uzun videolar" kurallarına uy: ilk 30 saniyede en çarpıcı an ve vaat,
@@ -118,7 +118,10 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
 - Mat anında şah devrilmez/dönmez (2B ve 3B). 3B'de şahın karesi kırmızı, kamera tahtanın tamamını gösterir ve
   kurdeleli altın çerçeveli "ŞAH MAT" amblemi ekrana çarparak girer. 2B'de: şah yerinde griye döner, karesi kırmızılaşır. Kamera (uzaksa önce mat eden taşa) şaha
   yakınlaşır; "ŞAH MAT" tahtanın altındaki sonuç çubuğunda animasyonla çıkar, tahtanın ortasına yazı gelmez.
-- Kanal adı ekranda, logoda, banner'da ve filigranda her zaman birleşik yazılır: **CHESSLAB** ("CHESS LAB" değil).
+- **Kanal adı Chesslab (25 Aralık 2026, kanal sahibinin kararı):** kanalın YouTube adı artık "Chesslab". Sohbette, anlatımda,
+  başlık, açıklama ve sabit yorumda hep **Chesslab** yazılır ve söylenir ("Chess Lab" ve "ChessLab" değil). Ekranda, logoda,
+  banner'da ve filigranda büyük harfle **CHESSLAB** ("CHESS LAB" değil). Yayınlanmış videoların kayıtları (`yayin/`, `scripts/`,
+  `GECMIS.md`) yayınlandığı günkü hâliyle kalır.
 - Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,
   kitap diyagramı, mercan karo, arduvaz, lacivert-altın, zümrüt, okyanus; taşlar: cburnett, merida, mpchess, celtic).
   Son hamle rengi tahtaya göre otomatik değişir; önemli tehditlerde `"threat"` ile taş kısa titrer (FORMATLAR.md, ev kuralı 12).

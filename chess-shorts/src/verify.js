@@ -18,7 +18,7 @@
 //     other videos: every unmarked move is within the tolerance of the engine's best move
 //       (default 50 centipawns, 90 in "fast" scenes); "?" and "??" moves must lose at least
 //       a pawn; "!" and "!!" moves must be the best move.
-//   house style (warnings): questions to the viewer, "Chess Lab" written apart.
+//   house style (warnings): questions to the viewer, old spellings of the channel name.
 //   narration rules (src/narration.js, since 2026-12-14): sentence length, hype words, spoken squares,
 //     spoken subscribe call, one answered objection question. Errors for new videos, warnings for old ones.
 //   no repeats (src/repeats.js): the starting position, the on-screen title and the YouTube titles
@@ -360,7 +360,8 @@ function staticChecks(script, scenes, out) {
     if (sq) out.errors.push(`${where} "${text}" kare adı içeriyor (${sq[2]}); büyük harfe çevrilince yanlış yazılır`);
   });
   const yt = JSON.stringify(script.youtube || {});
-  if (/Chess Lab/.test(yt)) out.warnings.push('YouTube bilgilerinde "Chess Lab" ayrı yazılmış; kanal adı ChessLab');
+  const oldName = yt.match(/Chess Lab|ChessLab/);
+  if (oldName) out.warnings.push(`YouTube bilgilerinde eski kanal adı "${oldName[0]}" geçiyor; kanal adı Chesslab`);
   if (/\?/.test((script.youtube && script.youtube.pinnedComment) || '')) out.warnings.push('sabit yorum soru içeriyor');
 }
 

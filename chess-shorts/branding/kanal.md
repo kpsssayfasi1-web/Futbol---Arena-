@@ -1,4 +1,4 @@
-# Chess Lab — kanal kimliği
+# Chesslab — kanal kimliği
 
 ## Kullanılacak dosyalar (son hâli)
 
@@ -43,7 +43,7 @@ Banner'daki logo, yazı ve slogan, tüm cihazlarda görünen güvenli alanın (1
 ## Kanal açıklaması
 
 ```
-Chess Lab'e hoş geldin! ♟️🧪
+Chesslab'e hoş geldin! ♟️🧪
 
 Burası satrancın laboratuvarı. Her videoda bir pozisyonu masaya yatırıyor, hamle hamle inceliyor ve mata kadar götürüyoruz.
 
@@ -65,12 +65,12 @@ Görmek istediğin pozisyonları ve sorularını yorumlara yaz. 👇
 YouTube Studio → Ayarlar → Kanal → Temel bilgiler → Anahtar kelimeler alanına olduğu gibi yapıştır:
 
 ```
-"chess lab" satranç "satranç dersi" "satranç öğren" "satranç taktikleri" "mat desenleri" "satranç bulmaca" "satranç shorts" "satranç açılışları" "açılış tuzakları" "mat kombinasyonu" "vezir fedası" "yeni başlayanlar için satranç" "satranç nasıl oynanır" "satranç stratejisi" chess "chess shorts" "chess tactics" "chess puzzles" "checkmate patterns" "learn chess"
+"chesslab" "chess lab" satranç "satranç dersi" "satranç öğren" "satranç taktikleri" "mat desenleri" "satranç bulmaca" "satranç shorts" "satranç açılışları" "açılış tuzakları" "mat kombinasyonu" "vezir fedası" "yeni başlayanlar için satranç" "satranç nasıl oynanır" "satranç stratejisi" chess "chess shorts" "chess tactics" "chess puzzles" "checkmate patterns" "learn chess"
 ```
 
 Virgüllü liste:
 
-chess lab, satranç, satranç dersi, satranç öğren, satranç taktikleri, mat desenleri, satranç bulmaca, satranç shorts, satranç açılışları, açılış tuzakları, mat kombinasyonu, vezir fedası, yeni başlayanlar için satranç, satranç nasıl oynanır, satranç stratejisi, chess, chess shorts, chess tactics, chess puzzles, checkmate patterns, learn chess
+chesslab, chess lab, satranç, satranç dersi, satranç öğren, satranç taktikleri, mat desenleri, satranç bulmaca, satranç shorts, satranç açılışları, açılış tuzakları, mat kombinasyonu, vezir fedası, yeni başlayanlar için satranç, satranç nasıl oynanır, satranç stratejisi, chess, chess shorts, chess tactics, chess puzzles, checkmate patterns, learn chess
 
 ## Kısa slogan
 

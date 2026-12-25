@@ -1,4 +1,4 @@
-# Chess Lab: yayın planı
+# Chesslab: yayın planı
 
 *13 Aralık 2026'da devir notuna (`DEVIR-NOTU.md`) göre baştan yazıldı. Saatler Türkiye saati (UTC+3).*
 *Bu dönem: 14 Aralık 2026 – 10 Ocak 2027. 4 hafta sonunda verilere göre yeniden ayarlanır (3 aylık taahhüt).*

@@ -1,4 +1,4 @@
-# ChessLab kapak stili (15 Aralık 2026'dan beri)
+# Chesslab kapak stili (15 Aralık 2026'dan beri)
 
 Bütün uzun video ve Shorts kapakları bu stille yapılır. Kanal sahibi kapakları ChatGPT'de üretir; Claude her
 videoda bu dosyadaki şablonla bir İngilizce prompt yazar (kapaktaki yazı Türkçe). Her videoda 2 kapak
@@ -18,7 +18,7 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 * Biçim: soldan sağa **beyaz at simgesi · ince dikey beyaz çizgi · "CHESSLAB"**; yazının altında ortada küçük bir
   taç, tacın iki yanında ince yatay çizgiler. Hepsi beyaz, ince koyu lacivert konturlu ve hafif gölgeli.
 * Boyut: logonun genişliği kapak genişliğinin **%20–23'ü** (1280x720'de yaklaşık 270 px).
-* Kanal adı tek kelime, büyük harf: **CHESSLAB**. "CHESS LAB", "Chess Lab", "ChessLab" logoda yazılmaz.
+* Kanal adı tek kelime, büyük harf: **CHESSLAB**. "CHESS LAB", "Chess Lab", "ChessLab", "Chesslab" logoda yazılmaz.
 * Logo renklendirilmez, eğilmez, 3B yapılmaz, parlatılmaz; arkasına kutu konmaz. Sahnenin (tahta, ışık) üstünde durur.
 * ChatGPT logoyu bozarsa (harf eksik, at farklı, taç yok) kapak kullanılmaz ya da logo yeri boş üretilip
   `branding/kapak-logo.png` üstüne yapıştırılır. Logonun doğruluğu her kapakta gözle kontrol edilir.
