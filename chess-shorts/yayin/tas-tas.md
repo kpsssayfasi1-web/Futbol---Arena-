@@ -1,8 +1,8 @@
 # YouTube yükleme bilgileri: tas-tas
 
-Video: `chesslab-video/out/tt.mp4` (yatay 1920x1080, tahmini 8:30–9:00) · Yayın: 25 Aralık 2026 Cuma 18:00 · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `chesslab-video/out/tt.mp4` (8:30, yatay 1920x1080) · Yayın: 25 Aralık 2026 Cuma 18:00 · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
 
-**Durum:** senaryo, deney ve grafikler hazır; seslendirme bekleniyor (`chesslab-video/senaryo/seslendirme_tt.md`). Bölüm zamanları ses gelince kesinleşir.
+**Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya); dört kare adında "de"den önce kısa boşluk eklendi.
 
 Müzik kodla bestelenir (`audio/music_rekabet.py`, `saat_arena_sakin`), telifsizdir. Bitiş ekranı yok; ortada bir kez sessiz
 "CHESSLAB · ABONE OL" etiketi var.
@@ -33,7 +33,14 @@ Yalnız vezir eksik: 8,5
 Üç taş ve iki piyon eksik: 3
 
 Bölümler:
-(ses gelince eklenecek)
+0:00 Dört taş eksik ve vezir fedası
+0:36 −1: Bir at eksik
+1:47 −2: İki at eksik
+2:52 −3: Üç taş eksik
+4:02 Yalnız vezir eksik
+5:06 −4: Kırılma noktası
+6:17 −5, −6, −7: Merdivenin dibi
+7:11 Dört taş eksikken gelen tek galibiyet
 
 #satranç #chess #chesslab #stockfish #satrançmotoru
 ```
