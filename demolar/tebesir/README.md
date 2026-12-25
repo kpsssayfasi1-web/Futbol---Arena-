@@ -27,6 +27,8 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 
 - `temiz.py`, `ders4.py`: **güncel stil, temiz tebeşir**. Kontür çevresinde ince siyah boşluk, toz yerine ışığa göre kalınlaşan tarama, daha canlı renk ve sakin tahta. Son kadrajda alt %18 Shorts yazıları için boş. Üretmek için `DERS=ders4 ./uret.sh cikti/video.mp4`
 
+- `parlak.py`, `ders5.py`: diğer aday, **siyah cam tahtada parlak tahta kalemi**. Tane ve toz yok, çizgi pürüzsüz ve opak. Üretmek için `DERS=ders5 ./uret.sh cikti/video.mp4`. Temiz tebeşir mi parlak kalem mi, henüz karar verilmedi
+
 ```bash
 cd ders && mkdir -p cikti/ses-model
 U=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx

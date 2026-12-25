@@ -25,6 +25,10 @@ def _bosluk(A, S, K, D, SS, x0, y0, w0, top, b, ustte, kume):
 
 
 class TemizTahta(Tahta):
+    KUT = 1.7  # çizgi ucunun kütlüğü
+
+    def _iz(self, h, D, S, U, x0, y0): _sur(self.A, self.C, self.T, D, S, U, x0, y0, h.w0, h.w0, h.p, h.top, h.renk, h.seed, h.kati, h.cizgili, h.net)
+
     def __init__(self, W, H, seed=3, sakin=.50):
         super().__init__(W, H, seed); o = self.Z.mean((0, 1)); self.Z = (o * .80 + (self.Z - o) * sakin).astype(np.float32)
         self.S = np.zeros((H, W), np.float32); self.K = np.zeros((H, W), np.float32); self.yansit(0, 0, W, H)
@@ -39,16 +43,16 @@ class TemizTahta(Tahta):
         if self._kopya and self._kopya[0] is h:
             for a, q in zip(kat, self._kopya[1]): a[p] = q
         elif oran < 1: self._kopya = (h, [a[p].copy() for a in kat])
-        n1 = max(1, int(round(oran * (len(h.x) - 1)))); D = np.empty((y1 - y0, x1 - x0), np.float32); S = np.zeros_like(D); U = np.zeros_like(D); _uzaklik(h.x, h.y, h.s, x0, y0, *D.shape, R, D, S, U, 0, n1, 1.7)
+        n1 = max(1, int(round(oran * (len(h.x) - 1)))); D = np.empty((y1 - y0, x1 - x0), np.float32); S = np.zeros_like(D); U = np.zeros_like(D); _uzaklik(h.x, h.y, h.s, x0, y0, *D.shape, R, D, S, U, 0, n1, self.KUT)
         if dolgu: a0, c0 = self.A[p].copy(), self.C[p].copy()
         else: _bosluk(self.A, self.S, self.K, D, S, x0, y0, h.w0, h.top, b, h.ad in ACAN, h.kume)
-        _sur(self.A, self.C, self.T, D, S, U, x0, y0, h.w0, h.w0, h.p, h.top, h.renk, h.seed, h.kati, h.cizgili, h.net)
+        self._iz(h, D, S, U, x0, y0)
         if dolgu: s = self.S[p]; self.A[p] = a0 * s + self.A[p] * (1 - s); self.C[p] = c0 * s[..., None] + self.C[p] * (1 - s[..., None])  # boyama çizgiye taşmaz
         if oran >= 1: self._kopya = None
         return x0, y0, x1, y1
 
 
-def cevir(h, bolum='', kume=1):
+def cevir(h, bolum='', kume=1, palet=CANLI):
     h.kume = float(kume)
     ad = next((k for k, v in RENK.items() if np.allclose(v, h.renk)), 'beyaz'); p = h.p
     if bolum == 'halka': h.ad = 'halka'
@@ -61,4 +65,4 @@ def cevir(h, bolum='', kume=1):
         yeni = ad; h.w0 = h.w0 * (1 if h.ad in USTTE else 1.15 if h.w < 16 else .70 if h.ad in KUCUK else .86)
         h.p = np.clip(p * 1.04, .86, 1.08); h.net = 1.0 if h.ad in USTTE else .85; h.cizgili = min(h.cizgili, .12)
         if h.ad.startswith('yelken') and h.w < 16: yeni = 'bez'
-    h.renk = CANLI[yeni]; h.w = float(max(h.w0.max(), 1)); return h
+    h.renk = palet[yeni]; h.w = float(max(h.w0.max(), 1)); return h
