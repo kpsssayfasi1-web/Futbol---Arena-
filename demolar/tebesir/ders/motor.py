@@ -55,7 +55,7 @@ def _uzaklik(px, py, S, x0, y0, H, W, R, D, SS, UU, n0, n1):
 
 
 @nb.njit(cache=True, fastmath=True, parallel=True)
-def _sur(A, C, T, D, SS, UU, x0, y0, w0, w1, bas, top, renk, seed, kati, cizgili):
+def _sur(A, C, T, D, SS, UU, x0, y0, w0, w1, bas, top, renk, seed, kati, cizgili, net):
     H, W = D.shape; n = len(bas)
     for y in nb.prange(H):
         for x in range(W):
@@ -64,18 +64,19 @@ def _sur(A, C, T, D, SS, UU, x0, y0, w0, w1, bas, top, renk, seed, kati, cizgili
             s = SS[y, x]; k = s / top * (n - 1); i = min(int(k), n - 2); f = k - i
             p = bas[i] * (1 - f) + bas[i + 1] * f; w = (w0[i] * (1 - f) + w0[i + 1] * f) * 0.5
             u = UU[y, x]; yan = 1 if u > 0 else 2
-            w *= 1 + 0.07 * _g1(s / (w * 1.7), seed + yan) + 0.05 * _g1(s / (w * 0.35 + 3), seed + 10 + yan)
+            w *= 1 + (1 - 0.72 * net) * (0.07 * _g1(s / (w * 1.7), seed + yan) + 0.05 * _g1(s / (w * 0.35 + 3), seed + 10 + yan))
             q = d / w
             if q > 1.9: continue
             gx = x + x0; gy = y + y0; t = T[gy, gx]
             if q > 1.0:  # kenara savrulan toz
-                e = 1.0 - (q - 1.0) / 0.9; a = 0.10 * p * e * e if t > 0.72 else 0.018 * p * e
+                e = 1.0 - (q - 1.0) / 0.9; a = (0.10 * p * e * e if t > 0.72 else 0.018 * p * e) * (1 - 0.6 * net)
             else:
-                kenar = 1.0 if q < 0.72 else max(0.0, 1 - (q - 0.72) / 0.28) ** 0.6
+                k0 = 0.72 + 0.17 * net; kenar = 1.0 if q < k0 else max(0.0, 1 - (q - k0) / (1 - k0)) ** 0.6
                 iz = _g2(s / (90 + w * 2), u / (2.2 + w * 0.05), seed + 31) * cizgili  # uçtaki çentiklerin bıraktığı şerit
                 dal = _g1(s / (w * 3 + 40), seed + 77) * 0.07
                 b = p * (0.62 + 0.38 * kenar) * (0.35 + 0.65 * kenar) + (iz + dal) * p
-                c = (b - (1 - t)) / 0.30; c = 0.0 if c < 0 else (1.0 if c > 1 else c)
+                c = (b + 0.10 * net * kenar - (1 - t) * (1 - 0.04 * net)) / 0.30
+                c = 0.0 if c < 0 else (1.0 if c > 1 else c)
                 a = c * kati + 0.20 * p * p * kenar * (0.55 + 0.45 * t)
             if a <= 0: continue
             a = min(a, 1.0); ao = A[gy, gx]; an = ao + (1 - ao) * a; m = a / max(an, 1e-5) if ao < 0.02 else a * 0.85
@@ -86,9 +87,9 @@ def _sur(A, C, T, D, SS, UU, x0, y0, w0, w1, bas, top, renk, seed, kati, cizgili
 
 class Hamle:
     """Tek tebeşir hamlesi. pts: N x 2, w: kalınlık, p: basınç (sayı ya da dizi), uc: uç açısı (derece)"""
-    __slots__ = ('x', 'y', 's', 'top', 'w', 'w0', 'p', 'renk', 'seed', 'kati', 'cizgili', 'ad')
+    __slots__ = ('x', 'y', 's', 'top', 'w', 'w0', 'p', 'renk', 'seed', 'kati', 'cizgili', 'ad', 'net')
 
-    def __init__(self, pts, w, p=0.8, renk='beyaz', seed=0, uc=-38, yass=0.42, kati=0.93, cizgili=0.2, adim=3.0, uclar=True, ad=''):
+    def __init__(self, pts, w, p=0.8, renk='beyaz', seed=0, uc=-38, yass=0.42, kati=0.93, cizgili=0.2, adim=3.0, uclar=True, ad='', net=0.0):
         pts = np.asarray(pts, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; top = max(d[-1], 1e-3)
         n = max(3, int(top / max(adim, w * 0.12)) + 1); q = np.linspace(0, top, n)
         self.x = np.interp(q, d, pts[:, 0]); self.y = np.interp(q, d, pts[:, 1])
@@ -98,7 +99,7 @@ class Hamle:
         a = np.convolve(np.pad(a, g, 'edge'), np.ones(2 * g + 1) / (2 * g + 1), 'valid')
         w0 = w * (1 - yass + yass * np.abs(np.sin(a - np.radians(uc))))
         self.s = np.r_[0, np.cumsum(np.hypot(np.diff(self.x), np.diff(self.y)))]; self.top = max(self.s[-1], 1e-3)
-        self.w, self.w0, self.p, self.seed, self.kati, self.cizgili, self.ad = w, w0, np.clip(p, 0, 1.15), int(seed) & 0xFFFFFF, kati, cizgili, ad
+        self.net = net; self.w, self.w0, self.p, self.seed, self.kati, self.cizgili, self.ad = w, w0, np.clip(p, 0, 1.15), int(seed) & 0xFFFFFF, kati, cizgili, ad
         self.renk = RENK[renk] if isinstance(renk, str) else np.asarray(renk, np.float32)
 
     def uc_yeri(self, o): s = o * self.top; return np.interp(s, self.s, self.x), np.interp(s, self.s, self.y)
@@ -129,7 +130,7 @@ class Tahta:
         """Silinmiş eski yazıların hayaleti: çiz, bezle dağıt, zemine kat."""
         for h in hamleler: self.sur(h)
         k = 2; a = cv2.resize(self.A, None, fx=1 / k, fy=1 / k, interpolation=cv2.INTER_AREA); a = cv2.GaussianBlur(a, (0, 0), 26, sigmaY=5) * 0.75 + cv2.GaussianBlur(a, (0, 0), 3) * 0.25
-        self.Z = np.clip(self.Z + cv2.resize(a, (self.W, self.H))[..., None] * guc, 0, 1); self.A[:] = 0; self.C[:] = 0
+        self.Z = np.clip(self.Z + cv2.resize(a, (self.W, self.H))[..., None] * guc, 0, 1); self.A[:] = 0; self.C[:] = 0; self.yansit(0, 0, self.W, self.H)
 
     def _pencere(self, h):
         R = h.w0.max() * 1.05 + 3; return max(0, int(h.x.min() - R)), max(0, int(h.y.min() - R)), min(self.W, int(h.x.max() + R) + 1), min(self.H, int(h.y.max() + R) + 1)
@@ -142,7 +143,7 @@ class Tahta:
         elif oran < 1: self._kopya = (h, self.A[y0:y1, x0:x1].copy(), self.C[y0:y1, x0:x1].copy())
         n1 = max(1, int(round(oran * (len(h.x) - 1)))); D = np.empty((y1 - y0, x1 - x0), np.float32); S = np.zeros_like(D); U = np.zeros_like(D)
         _uzaklik(h.x, h.y, h.s, x0, y0, *D.shape, h.w0.max() * 1.0 + 2, D, S, U, 0, n1)
-        _sur(self.A, self.C, self.T, D, S, U, x0, y0, h.w0, h.w0, h.p, h.top, h.renk, h.seed, h.kati, h.cizgili)
+        _sur(self.A, self.C, self.T, D, S, U, x0, y0, h.w0, h.w0, h.p, h.top, h.renk, h.seed, h.kati, h.cizgili, h.net)
         if oran >= 1: self._kopya = None
         return x0, y0, x1, y1
 

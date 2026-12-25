@@ -22,5 +22,8 @@ x = (ince * yum(zi) * .16 + orta * yum(zo) * .15) * tane + tok * yum(zt) * .07 +
 n = int(.7 * SR); ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR / .13); ir = np.convolve(ir, np.ones(5) / 5, 'same'); ir /= np.sqrt((ir ** 2).sum()); M = N + n
 x = x + .20 * np.fft.irfft(np.fft.rfft(x, M) * np.fft.rfft(ir, M), M)[:N] + bant(N, 60, 300) * .0025
 x *= np.clip(np.arange(N) / SR / .03, 0, 1) * np.clip((N - np.arange(N)) / SR / .4, 0, 1); x = np.tanh(x / np.percentile(np.abs(x), 99.8) * .9) * .75
+import os
+if os.path.exists('cikti/anlatim.wav') and d.get('anlatim'):  # anlatım önde, tebeşir arkada
+    v = wave.open('cikti/anlatim.wav'); y = np.frombuffer(v.readframes(v.getnframes()), '<i2') / 32768; q = np.arange(N) / SR * v.getframerate(); y = np.interp(q, np.arange(len(y)), y, right=0); k = np.convolve(np.abs(y), np.ones(4800) / 4800, 'same'); x = x * (.34 - .16 * np.clip(k / .08, 0, 1)) + y * .80
 w = wave.open('cikti/ses.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype('<i2').tobytes()); w.close()
 print(' '.join(f'{20 * np.log10(np.sqrt((x[k * SR:(k + 1) * SR] ** 2).mean()) + 1e-9):.0f}' for k in range(int(S))))

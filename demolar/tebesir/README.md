@@ -10,17 +10,25 @@ Renkli tebeşirle anlatım fikrinin ilk görsel denemesi. Her şey kodla üretil
 - Maskot ya da sabit karakter yok. Konu gerektirirse kişi çizilir, ama iyi çizilir
 - Kalın kontür, çok iyi çizim, elle çiziliyor hissi
 - 3B çıkış yok
+- Tebeşir çubuğu görünmez (ancak gerçekçi bir el tutuyorsa olurdu; açık lisanslı el modeli yetersiz kaldı)
+- Yazı kalın ve net
+- Çizim hızlı: her çizim anlatımdaki kelimesiyle gelir, cümleden cümleye geçilir
 
-## Geçerli sürüm: `ders/` (Python: numpy, numba, opencv-python-headless)
+## Geçerli sürüm: `ders/`
+
+Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg.
 
 - `motor.py`: tebeşir izi ve tahta; `harf.py`: el yazısı alfabemiz (`buyuk.json` büyük harfler)
 - `gemi.py`: gerçek oranlı 3B modelden tebeşir çizimi; `kesit.py`: enine kesit
-- `ders1.py`: tahta planı, zaman ve kamera; `video.py`: kareler; `ses.py`: ses
+- `anlatim.py`: geçici yerel ses ve kelime zamanları. **Ses modeli (piper tr_TR-dfki, CC BY-NC-SA) yalnız taslak içindir, yayında kullanılamaz**
+- `ders2.py`: tahta planı, kelimeye bağlı zamanlar ve kamera; `video.py`: kareler; `ses.py`: ses karışımı
 
 ```bash
-cd ders && mkdir -p cikti && python3 bak.py          # bütün tahta, tek görsel
-python3 video.py olay && python3 ses.py
-python3 video.py parca 0 230                         # kare aralığı; 4 parça yan yana ~1 dk
+cd ders && mkdir -p cikti/ses-model
+U=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx
+curl -L -o cikti/ses-model/dfki.onnx $U; curl -L -o cikti/ses-model/dfki.onnx.json $U.json
+python3 anlatim.py && python3 bak.py     # ses + bütün tahta tek görselde
+./uret.sh cikti/video.mp4                # bütün video, ~1 dk
 ```
 
 ## Eski denemeler (bırakıldı)

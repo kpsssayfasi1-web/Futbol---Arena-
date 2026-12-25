@@ -11,7 +11,7 @@ def kesit(cx, su, b, genis=1.0, kat=2, tas=.30, yat=0.0, kalin=44, tohum=2, deli
     """cx, su: ortası ve su çizgisi (piksel); b: birim; kat: top güvertesi sayısı; tas: dipteki taşların üst seviyesi; yat: yatma açısı"""
     r = np.random.default_rng(tohum); a = np.radians(yat); don = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]]); ust = -.52 - .36 * kat; H = []
     def G(P): P = np.asarray(P, float) * [genis, 1]; return P @ don.T * b + [cx, su]
-    def h(P, w, p=.92, renk='beyaz', ad='kesit', **o): H.append(Hamle(G(P), w, p, renk, r.integers(1 << 24), ad=ad, **o))
+    def h(P, w, p=.92, renk='beyaz', ad='kesit', **o): H.append(Hamle(G(P), w, p, renk, r.integers(1 << 24), ad=ad, **{'net': .55 if o.get('kati', 1) > .9 else 0, **o}))
     yan = np.array([(.50, ust), (.53, ust + .25), (.63, -.32), (.68, .04), (.60, .40), (.36, .64), (.09, .75)]); dis = egri(*yan, n=90); ic = egri(*(yan * [.875, 1] + np.linspace(0, -.075, 7)[:, None] * [0, 1]), n=90)
     tar = dict(kati=.8, cizgili=.34, yass=.1, uclar=False)
     kats = [-.16 - .36 * i for i in range(kat)]
@@ -44,6 +44,7 @@ def kesit(cx, su, b, genis=1.0, kat=2, tas=.30, yat=0.0, kalin=44, tohum=2, deli
             X = -g + (i + .5) * 2 * g / n + r.normal(0, .008); R = .052 * r.uniform(.9, 1.15); t = np.linspace(.4, 6.5, 26); q = np.stack([X + R * np.cos(t) * r.uniform(1, 1.15), y + r.normal(0, .006) + R * .84 * np.sin(t)], 1)
             h([(X - R * .6, y - R * .28), (X + R * .35, y - R * .34)], 24, .62, 'beyaz', 'tas', **tar); h(q, kalin * .34, .92, ad='tas')
         y -= .098
+    kesit.ic = G(np.vstack([ic, (ic * [-1, 1])[::-1]]))  # iç boşluğun çevresi (su doldurmak için)
     return H, G
 
 

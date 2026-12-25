@@ -1,7 +1,7 @@
 """python3 video.py kare 1.2,5 | python3 video.py parca 0 120 | python3 video.py olay
 Tahta sırayla çizilir; kamera, tebeşir çubuğu ve dökülen toz her karede üstüne biner."""
-import sys, json, time, cv2, numpy as np
-from ders1 import W, H, SURE, ZAMAN, KAMERA, plan, zemin
+import sys, os, json, time, importlib, cv2, numpy as np
+_D = importlib.import_module(os.environ.get('DERS', 'ders2')); W, H, SURE, ZAMAN, KAMERA, plan, zemin = (getattr(_D, k) for k in 'W H SURE ZAMAN KAMERA plan zemin'.split()); CUBUK = getattr(_D, 'CUBUK', False)
 from motor import RENK
 EN, BOY, FPS = 1080, 1920, 30
 
@@ -63,7 +63,7 @@ class Sahne:
         if z < .95: K = cv2.GaussianBlur(K, (0, 0), .42 / z)
         I = cv2.warpAffine(K, np.float32([[z, 0, (X - x0) * z], [0, z, (Y - y0) * z]]), (EN, BOY), flags=cv2.INTER_CUBIC if z > .95 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255
         s.toz(I, f, x0, y0, z); u = s.uclar[f]
-        if u:
+        if u and CUBUK:
             ad = tuple(np.round(u[2], 3)); 
             if ad not in s.CB: s.CB[ad] = cubuk(next(k for k, v in RENK.items() if np.allclose(v, u[2])))
             C, A, G, (ux, uy) = s.CB[ad]; m = z * 1.0 * (1 + .10 * u[3]); x = (u[0] - x0) * z - 10 * u[3] * z; y = (u[1] - y0) * z - 34 * u[3] * z; sall = .05 * np.sin(f * .55); ca, sa = np.cos(sall) * m, np.sin(sall) * m; M = np.float32([[ca, -sa, x - ca * ux + sa * uy], [sa, ca, y - sa * ux - ca * uy]]); Mg = M.copy(); Mg[:, 2] += [30 * u[3] * z, 62 * u[3] * z]
@@ -78,7 +78,7 @@ class Sahne:
             u = s.uclar[g]
             if not u or u[4] is None: continue
             r = np.random.default_rng(g * 7 + 1)
-            for _ in range(5):
+            for _ in range(5 if CUBUK else 3):
                 e = (f - g) / FPS; vx, vy = r.normal(0, 60), r.uniform(-30, 90); omur = r.uniform(.3, .85); px = (u[0] + r.normal(0, 14) + vx * e - x0) * z; py = (u[1] + 8 + vy * e + 520 * e * e - y0) * z; R = max(.7, r.uniform(1.0, 3.0) * z)
                 if e > omur or not (2 < px < EN - 3 and 2 < py < BOY - 3): continue
                 cv2.circle(I, (int(px * 16), int(py * 16)), int(R * 16), tuple(float(v) for v in u[2][::-1] * (.80 * (1 - e / omur) + .12)), -1, cv2.LINE_AA, 4)
@@ -93,5 +93,5 @@ if __name__ == '__main__':
         for f in range(a, b): p.stdin.write(S.kare(f).tobytes())
         p.stdin.close(); assert p.wait() == 0
     elif k == 'olay':
-        H_ = [[a, b, h.w, h.top, float(h.p.mean()), ad, int(h.kati < .9), float(kamera((a + b) / 2)[2])] for a, b, h, ad in S.L]; json.dump(dict(sure=SURE, olay=H_), open('cikti/olay.json', 'w'))
+        H_ = [[a, b, h.w, h.top, float(h.p.mean()), ad, int(h.kati < .9), float(kamera((a + b) / 2)[2])] for a, b, h, ad in S.L]; json.dump(dict(sure=SURE, anlatim=getattr(_D, 'ANLATIM', False), olay=H_), open('cikti/olay.json', 'w'))
     print(k, sys.argv[2:], round(time.time() - t0, 1), 'sn')
