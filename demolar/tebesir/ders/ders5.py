@@ -1,4 +1,4 @@
-"""Aynı ders; siyah cam tahta üstünde parlak tahta kalemi."""
+"""Aynı ders; yepyeni siyah tahta üstünde parlak tahta kalemi. Kullanıcının son kararı."""
 import ders4 as _d
 from ders4 import W, H, SURE, ZAMAN, KAMERA, ANLATIM, CUBUK
 from parlak import SiyahCam, cevir

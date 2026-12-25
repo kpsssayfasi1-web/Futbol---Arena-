@@ -26,14 +26,14 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 
 - `kalem.py`, `ders3.py`: ikinci stil adayı, **beyaz tahta ve renkli tahta kalemi**. Aynı ders, ses, zaman ve kamera; yalnız malzeme değişir. Üretmek için `DERS=ders3 ./uret.sh cikti/kalem.mp4`. Tebeşir mi kalem mi, ikisi `temiz.py` içinde birleştirildi
 
-- `temiz.py`, `ders4.py`: **güncel stil, temiz tebeşir**. Kontür çevresinde ince siyah boşluk, toz yerine ışığa göre kalınlaşan tarama, daha canlı renk ve sakin tahta. Son kadrajda alt %18 Shorts yazıları için boş. Üretmek için `DERS=ders4 ./uret.sh cikti/video.mp4`
+- `temiz.py`, `ders4.py`: temiz tebeşir. Kontür çevresinde ince siyah boşluk, toz yerine ışığa göre kalınlaşan tarama, daha canlı renk ve sakin tahta. Son kadrajda alt %18 Shorts yazıları için boş. Üretmek için `DERS=ders4 ./uret.sh cikti/video.mp4`
 
-- `parlak.py`, `ders5.py`: diğer aday, **siyah cam tahtada parlak tahta kalemi**. Tane ve toz yok, çizgi pürüzsüz ve opak. Üretmek için `DERS=ders5 ./uret.sh cikti/video.mp4`. Temiz tebeşir mi parlak kalem mi, henüz karar verilmedi
+- `parlak.py`, `ders5.py`: **SEÇİLEN STİL: siyah tahtada parlak tahta kalemi**. Tane ve toz yok, çizgi pürüzsüz ve opak. Üretmek için `DERS=ders5 ./uret.sh cikti/video.mp4`. Kullanıcının son kararı budur
 
-- `net.py`, `ders6.py`: **net tebeşir**. Çizginin biçimi ve kenarı kalemle aynı, tebeşir hissi yalnız içindeki ince taneden gelir (`DERS=ders6`). Kullanıcı bu netlik sağlanırsa tebeşirle devam etmek istiyor
+- `net.py`, `ders6.py`: **net tebeşir**. Çizginin biçimi ve kenarı kalemle aynı, tebeşir hissi yalnız içindeki ince taneden gelir (`DERS=ders6`).
 - `ders7.py`: koyu gri tahtada parlak kalem (`DERS=ders7`, tahta ve renkler `parlak.py` içinde)
 
-- `krem.py`, `ders8.py`: **kremden kuma açık tahta ve renkli tahta kalemi**, kullanıcının son yöneldiği stil. `DERS=ders8 TON=krem ./uret.sh cikti/video.mp4` (ton: kirik, krem, kum, gri). `python3 tonlar.py` dört tonu yan yana koyar
+- `krem.py`, `ders8.py`: **kremden kuma açık tahta ve renkli tahta kalemi**, yedek stil. `DERS=ders8 TON=krem ./uret.sh cikti/video.mp4` (ton: kirik, krem, kum, gri). `python3 tonlar.py` dört tonu yan yana koyar
 
 ```bash
 cd ders && mkdir -p cikti/ses-model

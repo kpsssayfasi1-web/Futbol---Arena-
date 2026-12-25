@@ -19,7 +19,7 @@ def _murekkep(A, C, D, SS, UU, x0, y0, w0, bas, top, renk, seed, dolgu):
             if w < 1.2 or p < .05: continue
             u = UU[y, x]; w *= 1 + .020 * _g1(s / (w * 2.2 + 8), seed + (1 if u > 0 else 2)); a = (w - d) / 2.4 + .5
             if a <= 0: continue
-            q = d / w; lif = _g2(s / 280, u / 3.2, seed + 31); m = .935 + .045 * lif + .020 * _g2(s / 70, u / 1.8, seed + 63) + .02 * _g1(s / (w * 5 + 60), seed + 7)
+            q = d / w; lif = _g2(s / 280, u / 3.2, seed + 31); m = .955 + .035 * lif + .016 * _g2(s / 70, u / 1.8, seed + 63) + .02 * _g1(s / (w * 5 + 60), seed + 7)
             if q > .72: m += .05 * min(1.0, (q - .72) / .2)
             m += .05 * np.exp(-min(s, top - s) / (w * .7 + 1))
             if dolgu: m -= .05
@@ -29,12 +29,12 @@ def _murekkep(A, C, D, SS, UU, x0, y0, w0, bas, top, renk, seed, dolgu):
 
 
 class SiyahCam(TemizTahta):
-    KUT = 1.2; TABAN, KARARTI, TON = .094, .040, (.90, 1.0, 1.14)
+    KUT = 1.2; TABAN, KARARTI, TON, YANSIMA = .078, .014, (.92, 1.0, 1.03), 0.0
 
     def __init__(self, W, H, seed=3):
         r = np.random.default_rng(seed); self.W, self.H = W, H; k = 4; h, w = H // k, W // k; self.A, self.S, self.K = (np.zeros((H, W), np.float32) for _ in range(3)); self.C = np.zeros((H, W, 3), np.float32)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); X = xx / w + (yy / h) * .62; z = self.TABAN - self.KARARTI * np.hypot((xx / w - .42) * .9, yy / h - .36) ** 1.3
-        z += .024 * np.exp(-((X - .52) / .13) ** 2) + .015 * np.exp(-((X - .80) / .05) ** 2)  # camdaki yumuşak yansıma
+        z += self.YANSIMA * (.024 * np.exp(-((X - .52) / .13) ** 2) + .015 * np.exp(-((X - .80) / .05) ** 2))  # camdaki yumuşak yansıma
         z = cv2.resize(z , (W, H), interpolation=cv2.INTER_CUBIC) + .0012 * gurultu(H, W, 1.1, r)
         self.Z = np.clip(z[..., None] * np.array(self.TON, np.float32), 0, 1).astype(np.float32); self.kare = np.zeros((H, W, 3), np.uint8); self._kopya = None; self.yansit(0, 0, W, H)
 
@@ -45,7 +45,7 @@ class SiyahCam(TemizTahta):
         p = np.s_[y0:y1, x0:x1]; a = self.A[p][..., None]; self.kare[p] = np.clip((self.Z[p] * (1 - a) + self.C[p] * a) * 255, 0, 255)[..., ::-1]
 
 
-class GriTahta(SiyahCam): TABAN, KARARTI, TON = .252, .075, (.95, 1.0, 1.07)  # antrasit gri
+class GriTahta(SiyahCam): TABAN, KARARTI, TON, YANSIMA = .252, .075, (.95, 1.0, 1.07), 1.0  # antrasit gri
 
 
 GRI = {**PARLAK, **{k: np.array(v, np.float32) / 255 for k, v in dict(sari=(255, 220, 60), mavi=(112, 208, 255), kirmizi=(255, 92, 88), turuncu=(255, 164, 66), kahve=(176, 98, 46), bez=(190, 199, 212), derin=(44, 132, 232), ahsap=(226, 138, 62)).items()}}
