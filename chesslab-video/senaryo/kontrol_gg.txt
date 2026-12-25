@@ -1,0 +1,9 @@
+Toplam süre: 9.1 dk (544 sn), kelime: 1251, zamanlama: ses
+  00 giris        0.4 →    44.0 sn  (44 sn)
+  01 arka        44.3 →   122.0 sn  (78 sn)
+  02 piyon      122.3 →   227.3 sn  (105 sn)
+  03 ediz       227.6 →   292.6 sn  (65 sn)
+  04 hata       292.9 →   351.5 sn  (59 sn)
+  05 saat       351.8 →   430.9 sn  (79 sn)
+  06 final      431.2 →   539.1 sn  (108 sn)
+Hata yok

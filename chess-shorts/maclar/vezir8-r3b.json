@@ -1,0 +1,30 @@
+{
+ "name": "vezir8-r3b",
+ "playedAt": "2026-12-17T17:20:53.681Z",
+ "startFen": "4k3/8/8/8/8/pppppppp/8/3QK3 b - - 0 1",
+ "settings": {
+  "both": "Stockfish 16+, derinlik 18, tam güç"
+ },
+ "moves": [
+  "f2+",
+  "Kf1",
+  "g2#"
+ ],
+ "evals": [
+  {
+   "cp": null,
+   "mate": -1
+  },
+  {
+   "cp": null,
+   "mate": -1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "0-1",
+ "reason": "mat",
+ "finalFen": "4k3/8/8/8/8/ppppp2p/5pp1/3Q1K2 w - - 0 3"
+}

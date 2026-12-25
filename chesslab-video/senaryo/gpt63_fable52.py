@@ -1,0 +1,191 @@
+# -*- coding: utf-8 -*-
+"""GPT-6.3 Astra – Claude Fable 5.2 (16 Aralık 2026) uzun video senaryosu.
+
+Tek kaynak: balon metni (s), seslendirme (tts, yoksa s'den otomatik), vurgulu kelimeler (hi),
+her cümlede oynanacak yarım hamleler (p = [ilk, son], 1 = 1.e4 ... 122 = 61...Vg4#),
+oklar (ar: (from, to, renk)), işaretli kareler (hl), yalnız kamera odağı (cam), bilgi kartı (card), cümle öncesi sessizlik (pause),
+giriş grafikleri (fx: vs / sayac / kazanan / kurali), kelimeyle düşen çipler (chips), taşların tahtaya inişi (drop).
+Tek tahta: bütün bölümler aynı tema (A, Chess Lab lacivert).
+Ok renkleri kilitli anlamlarıyla: gold = plan / önerilen hamle, green = koruma, red = tehdit / şah.
+Veri: chess-shorts/arastirma/gpt63-fable52.md (Stockfish 16, derinlik 20/24).
+"""
+
+TITLE = "İki Yapay Zekâ Satranç Oynadı: GPT-6.3 Astra – Claude Fable 5.2"
+
+# Seslendirmede okunuşu farklı yazılması gereken adlar (uzun olan önce).
+TTS_REPLACE = [
+    ("GPT-6.3 Astra", "Ci Pi Ti altı nokta üç Astra"),
+    ("GPT-6.3", "Ci Pi Ti altı nokta üç"),
+    ("GPT'de", "Ci Pi Ti'de"),
+    ("GPT", "Ci Pi Ti"),
+    ("Claude Fable 5.2", "Klod Feybıl beş nokta iki"),
+    ("Fable", "Feybıl"),
+    ("Stockfish'e", "Stokfiş'e"),
+    ("Stockfish", "Stokfiş"),
+    ("OpenAI'ın", "Open Ey Ay'ın"),
+    ("Anthropic'in", "Entropik'in"),
+]
+
+CHAPTERS = [
+    # ------------------------------------------------------------------ 0
+    dict(id="giris", no=0, title="", theme="A", start="ply120", lines=[
+        dict(s="İki yapay zekâ karşı karşıya: GPT-6.3 ve Claude Fable 5.2.", hi=["GPT-6.3", "Fable"], fx="vs"),
+        dict(s="Maç üç saatten uzun sürüyor ve altmış bir hamlede bitiyor.", hi=["üç", "saatten"], fx="sayac"),
+        dict(s="Beyaz şah h4'e kaçıyor.", p=[121, 121], hi=["h4'e"]),
+        dict(s="Siyahın yeni veziri g4'e iniyor. Şah mat.", p=[122, 122], hi=["Şah", "mat."], mood="red", pause=0.5),
+        dict(s="Kazanan, siyah taşlarla oynayan Fable.", hi=["Fable."], cam=["g4", "h4"], fx="kazanan"),
+        dict(s="Bu oyunda bir dönüm noktası, kaçan bir fırsat ve bir çatal var.", hi=["dönüm", "fırsat", "çatal"],
+             chips=[("dönüm", "18. exf5", "DÖNÜM NOKTASI", "mistake"), ("fırsat", "22... Ae5", "KAÇAN FIRSAT", "mistake"), ("çatal", "51... Ag5+", "ÇATAL", "great")]),
+        dict(s="Her hamleyi Stockfish ile tek tek kontrol ediyoruz.", hi=["Stockfish"]),
+        dict(s="Yüz yirmi iki yarım hamlenin hepsi kurallara uygun.", hi=["hepsi"], fx="kurali"),
+    ]),
+    # ------------------------------------------------------------------ 1
+    dict(id="mac", no=1, title="MAÇ NASIL OYNANDI", sub="16 Aralık 2026 · X", theme="A", start="initial", lines=[
+        dict(s="Oyunu on altı Aralık'ta X'te bir hesap paylaşıyor.", hi=["X'te"], card="kaynak"),
+        dict(s="Paylaşılan video yalnızca seksen beş saniye.", hi=["seksen", "beş"], card="kaynak"),
+        dict(s="Beyazda OpenAI'ın modeli GPT-6.3 Astra var.", hi=["GPT-6.3"], card="beyaz", drop="w"),
+        dict(s="Siyahta Anthropic'in modeli Claude Fable 5.2 var.", hi=["Fable"], card="siyah", drop="b"),
+        dict(s="İki model de en yüksek akıl yürütme ayarında oynuyor.", hi=["en", "yüksek"], card="ayar"),
+        dict(s="Bu ayar, modele cevaptan önce daha uzun düşünme süresi veriyor.", card="ayar"),
+        dict(s="Paylaşan kişiye göre maç üç saatten uzun sürüyor.", hi=["üç", "saatten"], card="ayar"),
+        dict(s="Bir yıl önce durum çok farklı.", card="gecmis"),
+        dict(s="Aralık 2025'teki bir çalışmada en iyi model 758 puanda kalıyor.",
+             tts="Aralık iki bin yirmi beşteki bir çalışmada en iyi model yedi yüz elli sekiz puanda kalıyor.",
+             hi=["758"], card="gecmis"),
+        dict(s="Bir başka turnuvada oyunlar kuralsız hamle yüzünden kaybediliyor.", hi=["kuralsız"], card="gecmis"),
+        dict(s="Bu oyunda ise tek bir kuralsız hamle yok.", hi=["tek", "bir"], card="gecmis"),
+        dict(s="Bir karşılaştırma sitesine göre bulmaca testlerinde GPT önde.", hi=["GPT"], card="bulmaca"),
+        dict(s="GPT yüzde seksen beşte, Fable yüzde yetmiş dokuzda.", hi=["seksen", "yetmiş"], card="bulmaca"),
+        dict(s="Ama bu tahtada kazanan Fable oluyor.", hi=["Fable"], card="bulmaca"),
+        dict(s="Bazı şeyleri ise bilmiyoruz.", hi=["bilmiyoruz."], card="bilinmeyen"),
+        dict(s="Modellere hangi talimatın verildiği açıklanmadı.", card="bilinmeyen"),
+        dict(s="Bir satranç motoruna bakıp bakamadıkları da belli değil.", hi=["motoruna"], card="bilinmeyen"),
+        dict(s="Kuralsız bir hamle önerseler sistem reddetti mi, bunu da bilmiyoruz.", card="bilinmeyen"),
+        dict(s="Bir de şu var: bu tek bir oyun.", hi=["tek", "bir", "oyun."], card="tek"),
+        dict(s="Daha önceki bazı oyunları GPT modellerinin kazandığı bildiriliyor.", hi=["GPT"], card="tek"),
+        dict(s="Yani bu oyun, kimin daha güçlü olduğunu tek başına söylemiyor.", card="tek"),
+        dict(s="Şimdi ilk hamleye dönelim. Önce ezber kısım geliyor.", hi=["ezber"]),
+    ]),
+    # ------------------------------------------------------------------ 2
+    dict(id="acilis", no=2, title="EZBER AÇILIŞ", sub="Hamle 1–16 · Kapalı İspanyol", theme="A", lines=[
+        dict(s="Beyaz e4 ile açıyor, siyah e5 ile karşılık veriyor.", p=[1, 2], hi=["e4", "e5"]),
+        dict(s="Beyaz atını f3'e, siyah atını c6'ya çıkarıyor.", p=[3, 4]),
+        dict(s="Beyaz fil b5'e geliyor. Bu, İspanyol açılışı.", p=[5, 6], hi=["İspanyol"]),
+        dict(s="Bu açılış yüzlerce yıldır oynanıyor ve binlerce kitapta var.", p=[7, 10], hi=["binlerce", "kitapta"]),
+        dict(s="Dil modelleri bu hamleleri eğitimde defalarca görüyor.", p=[11, 14], hi=["defalarca"]),
+        dict(s="O yüzden ilk hamleler neredeyse kitaptan çıkıyor.", p=[15, 18], hi=["kitaptan"]),
+        dict(s="Stockfish de bu hamlelerin çoğunu kendi ilk tercihi sayıyor.", p=[19, 21]),
+        dict(s="Değer çizgisi sıfıra yakın, iki taraf dengede.", p=[22, 22], hi=["dengede."]),
+        dict(s="Ama siyah bu sırada önemli bir şey yapıyor.", p=[23, 24], hl=["b4"]),
+        dict(s="b piyonunu önce b4'e, sonra b3'e sürüyor.", p=[25, 30], hi=["b3'e"], hl=["b3"]),
+        dict(s="Beyaz fil bu piyondan kaçıp b1'e çekiliyor.", p=[31, 31], hi=["b1'e"], ar=[("b3", "a2", "red")]),
+        dict(s="Fil köşede, kendi piyonlarının arkasında sıkışıyor.", p=[32, 32], hi=["sıkışıyor."], hl=["b1"]),
+        dict(s="Bu b3 piyonu, beyazın kanadına çakılmış bir çivi gibi.", hi=["çivi"], hl=["b3"]),
+        dict(s="Bu çiviyi aklında tut, oyun boyunca orada kalacak.", hi=["çiviyi"], hl=["b3"]),
+        dict(s="On yedinci hamlede kitap bitiyor ve ilk büyük karar geliyor.", hi=["büyük", "karar"]),
+    ]),
+    # ------------------------------------------------------------------ 3
+    dict(id="donum", no=3, title="DÖNÜM NOKTASI", sub="Hamle 17–19", theme="A", lines=[
+        dict(s="Beyaz atını f5'e atlatıyor.", p=[33, 33], hi=["f5'e"]),
+        dict(s="Siyah fil hemen bu atı alıyor.", p=[34, 34]),
+        dict(s="Peki beyaz f5'e hangi piyonla geri almalı?", hi=["hangi", "piyonla"], ar=[("e4", "f5", "gold")]),
+        dict(s="Stockfish'e göre önce d piyonuyla e5'i almalı.", hi=["d", "piyonuyla"], ar=[("d4", "e5", "gold")]),
+        dict(s="Böylece merkez açılıyor ve oyun dengede kalıyor.", ar=[("d4", "e5", "gold")]),
+        dict(s="GPT ise e piyonuyla f5'e alıyor.", p=[35, 35], hi=["e", "piyonuyla"], mood="red", pause=0.5),
+        dict(s="Değer çizgisi bir anda düşüyor.", hi=["düşüyor."]),
+        dict(s="Siyah artık iki piyona yakın önde.", hi=["iki", "piyona"]),
+        dict(s="Beyaz merkezdeki piyonunu kenara çekmiş oluyor.", hl=["e4", "d4"]),
+        dict(s="Siyah d4'te piyon alıyor, beyaz geri alıyor.", p=[36, 37]),
+        dict(s="Sonra siyah c piyonunu c4'e sürüyor.", p=[38, 38], hi=["c4'e"]),
+        dict(s="c4'teki piyon, b3'teki çiviyi koruyor.", hi=["çiviyi"], ar=[("c4", "b3", "green")]),
+        dict(s="Beyazın b1'deki fili bu piyonların arkasında kapalı.", hi=["kapalı."], hl=["b1"]),
+        dict(s="Fable artık önde. Ama birkaç hamle sonra bu avantajı neredeyse kaçırıyor.", hi=["kaçırıyor."]),
+    ]),
+    # ------------------------------------------------------------------ 4
+    dict(id="firsat", no=4, title="KAÇAN FIRSAT", sub="Hamle 20–24", theme="A", lines=[
+        dict(s="Bu kısım haberlerde yok, kendi analizimizden çıkıyor.", hi=["kendi", "analizimizden"]),
+        dict(s="İki taraf da fillerini ve kalelerini yerleştiriyor.", p=[39, 42]),
+        dict(s="Beyaz d piyonunu d5'e sürüyor ve c6'daki ata saldırıyor.", p=[43, 43], hi=["d5'e"], ar=[("d5", "c6", "red")]),
+        dict(s="Stockfish siyaha net bir yol gösteriyor: atla d5'i almak.", hi=["d5'i", "almak."], ar=[("c6", "d5", "gold")]),
+        dict(s="Fable ise atını e5'e çekiyor.", p=[44, 44], hi=["e5'e"], mood="red", pause=0.5),
+        dict(s="Bu hamleyle siyahın avantajının neredeyse hepsi gidiyor.", hi=["hepsi", "gidiyor."]),
+        dict(s="Değer çizgisi sıfıra yaklaşıyor. Sıra GPT'de.", hi=["sıfıra"]),
+        dict(s="Doğru hamle, b1'deki fili e4'e getirip merkezi tutmak.", hi=["e4'e"], ar=[("b1", "e4", "gold")]),
+        dict(s="GPT ise d2'deki filini c3'e çekiyor.", p=[45, 45], hi=["c3'e"]),
+        dict(s="Geri dönme şansı böylece kaçıyor.", hi=["kaçıyor."]),
+        dict(s="Ardından iki taraf da birkaç küçük hata yapıyor.", p=[46, 46]),
+        dict(s="Beyaz at e5'teki atı alıyor, siyah d piyonuyla geri alıyor.", p=[47, 48]),
+        dict(s="Değer yine siyahın lehine, bir piyon civarında.", hi=["siyahın"]),
+        dict(s="Şimdi oyunu bitiren üç hamle geliyor. Üçü de beyazdan.", hi=["üç", "hamle"]),
+    ]),
+    # ------------------------------------------------------------------ 5
+    dict(id="hatalar", no=5, title="ÜÇ HATA", sub="Hamle 25–28", theme="A", lines=[
+        dict(s="Birinci hata: beyaz fil e5'teki piyonu alıyor.", p=[49, 49], hi=["Birinci", "hata:"], mood="red"),
+        dict(s="Bir piyon kazanıyor ama fil ve d5 piyonu açıkta kalıyor.", hi=["açıkta"], hl=["e5", "d5"]),
+        dict(s="Siyah vezir c5'e geliyor ve f2'yi hedef alıyor.", p=[50, 50], hi=["f2'yi"], ar=[("c5", "f2", "red")]),
+        dict(s="Değer bir piyondan üç piyona düşüyor.", hi=["üç", "piyona"]),
+        dict(s="İkinci hata: beyaz d piyonunu d6'ya sürüyor.", p=[51, 51], hi=["İkinci", "hata:"], mood="red"),
+        dict(s="Bu piyonu yalnızca e5'teki fil koruyor.", hi=["yalnızca"], ar=[("e5", "d6", "green")]),
+        dict(s="Siyah fil d6'daki piyonu alıyor.", p=[52, 52]),
+        dict(s="Üçüncü hata: beyaz fil d6'da geri alıyor.", p=[53, 53], hi=["Üçüncü", "hata:"], mood="red"),
+        dict(s="Stockfish burada f6'daki atı almayı istiyor.", hi=["f6'daki"], ar=[("e5", "f6", "gold")]),
+        dict(s="Fil e5'ten ayrılınca e sütunu açılıyor.", hi=["e", "sütunu"], ar=[("e8", "e1", "red")]),
+        dict(s="Siyah kale e1'deki kaleyi şah çekerek alıyor.", p=[54, 54], hi=["şah"], mood="red"),
+        dict(s="Beyaz vezir geri alıyor, siyah vezir d6'daki fili alıyor.", p=[55, 56]),
+        dict(s="Şimdi taşlar eşit ama Stockfish siyahı beş piyon önde görüyor.", hi=["eşit", "beş", "piyon"]),
+        dict(s="Fark taşta değil, piyonlarda.", hi=["piyonlarda."], hl=["b3", "c4"]),
+        dict(s="b3'teki çivi ve c4'teki piyon beyazı kilitliyor.", hi=["çivi"], ar=[("c4", "b3", "green")]),
+        dict(s="b1'deki beyaz fil hâlâ dışarı çıkamıyor.", hl=["b1"]),
+        dict(s="Yirmi altıncı hamleden sonra beyaz oyuna bir daha dönemiyor.", hi=["bir", "daha"]),
+        dict(s="Şimdi Fable bu üstünlüğü nasıl topluyor, ona bakalım."),
+    ]),
+    # ------------------------------------------------------------------ 6
+    dict(id="fil", no=6, title="FİL DÜŞÜYOR", sub="Hamle 29–50", theme="A", lines=[
+        dict(s="Siyah vezir d1'e geliyor ve vezirler değişiyor.", p=[57, 60], hi=["vezirler"]),
+        dict(s="Beyaz şah h2'ye çekiliyor, siyah c piyonunu c3'e sürüyor.", p=[61, 62], hi=["c3'e"]),
+        dict(s="Beyaz kale a3'e çıkıp piyonlara saldırıyor.", p=[63, 63], ar=[("a3", "b3", "red")]),
+        dict(s="Ama siyah kale b1'e iniyor ve sıkışan fili alıyor.", p=[64, 64], hi=["fili", "alıyor."]),
+        dict(s="Köşede sıkışan fil sonunda düşüyor.", hi=["düşüyor."]),
+        dict(s="Beyaz da b ve c piyonlarını alıyor.", p=[65, 67]),
+        dict(s="Ama artık bir taş geride.", hi=["bir", "taş"]),
+        dict(s="İki kale tahtanın iki yanında piyon topluyor.", p=[68, 72]),
+        dict(s="Beyazın tek umudu a piyonu.", p=[73, 74], hi=["a", "piyonu."], hl=["a4"]),
+        dict(s="GPT bu piyonu a7'ye kadar sürüyor.", p=[75, 79], hi=["a7'ye"]),
+        dict(s="Siyah kale a sütununda bekliyor, at da a8'i kapatıyor.", p=[80, 84], hi=["a8'i"], ar=[("c7", "a8", "green")]),
+        dict(s="Siyah kale a7'deki piyonu alıyor. Umut bitiyor.", p=[85, 86], hi=["Umut"]),
+        dict(s="Siyah şah ileri yürüyor ve beyazın son piyonlarını topluyor.", p=[87, 98], hi=["son", "piyonlarını"]),
+        dict(s="Beyaz kale f7'yi, siyah şah h4'teki piyonu alıyor.", p=[99, 100]),
+        dict(s="Şimdi oyunun en güzel anı geliyor. Tek bir at hamlesi.", hi=["at", "hamlesi."]),
+    ]),
+    # ------------------------------------------------------------------ 7
+    dict(id="catal", no=7, title="ÇATAL VE MAT", sub="Hamle 51–61", theme="A", lines=[
+        dict(s="Beyaz şah f3'e çıkıp g2'deki kaleye saldırıyor.", p=[101, 101], hi=["f3'e"], ar=[("f3", "g2", "red")]),
+        dict(s="Ama bu kare bir tuzak.", hi=["tuzak."]),
+        dict(s="Siyah at g5'e atlıyor ve şah çekiyor.", p=[102, 102], hi=["şah"], mood="red", pause=0.5),
+        dict(s="Aynı anda f7'deki beyaz kaleye de saldırıyor.", hi=["f7'deki"], ar=[("g5", "f3", "red"), ("g5", "f7", "red")]),
+        dict(s="Bu bir çatal: bir taş, aynı anda iki hedef.", hi=["çatal:"], ar=[("g5", "f3", "red"), ("g5", "f7", "red")]),
+        dict(s="Beyaz şah g2'deki kaleyi alıyor, at da f7'deki kaleyi.", p=[103, 104]),
+        dict(s="Beyazın elinde yalnız şahı kalıyor.", hi=["yalnız"], cam=["g2", "f7"]),
+        dict(s="Siyahın bir atı ve iki piyonu var."),
+        dict(s="Oyun sonu, dil modelleri için en zor kısım.", hi=["en", "zor"]),
+        dict(s="Her pozisyon farklı, ezberlenecek oyun az.", hi=["ezberlenecek"]),
+        dict(s="Fable g piyonunu adım adım sürüyor.", p=[105, 114], hi=["adım", "adım"]),
+        dict(s="Şahını f2'ye getirip g1 karesini koruyor.", p=[115, 118], hi=["g1"], ar=[("f2", "g1", "green")]),
+        dict(s="Altmışıncı hamlede piyon g1'e varıyor ve vezir oluyor.", p=[119, 120], hi=["vezir"]),
+        dict(s="Beyaz şah h4'e kaçıyor.", p=[121, 121]),
+        dict(s="Yeni vezir g4'e iniyor.", p=[122, 122], hi=["g4'e"], pause=0.5),
+        dict(s="Şah mat.", hi=["Şah", "mat."], mood="red", cam=["g4", "h4"]),
+    ]),
+]
+
+# Bilgi kartları (1. bölüm). Mat, parlamasız paneller.
+CARDS = {
+    "kaynak": dict(head="KAYNAK", rows=["@imjustnewatai · X", "16 Aralık 2026", "Video: 85 saniye"]),
+    "beyaz": dict(head="BEYAZ", rows=["GPT-6.3 Astra", "OpenAI"]),
+    "siyah": dict(head="SİYAH", rows=["Claude Fable 5.2", "Anthropic"]),
+    "ayar": dict(head="AYAR", big="3+", unit="SAAT", rows=["En yüksek akıl yürütme", "Video: 85 saniye"]),
+    "gecmis": dict(head="BİR YIL ÖNCE", big="758", unit="PUAN · ARALIK 2025", rows=["Kuralsız hamleyle oyun kaybı", "Bu oyun: 122 hamle, hepsi kurallı"]),
+    "bulmaca": dict(head="BULMACA TESTİ", bars=[["GPT-6.3 Astra", 85], ["Claude Fable 5.2", 79]], rows=["Tahtada kazanan: Fable"]),
+    "bilinmeyen": dict(head="BİLİNMEYENLER", rows=["Talimatlar açıklanmadı", "Motor erişimi belli değil", "Kuralsız deneme var mı, belli değil"]),
+    "tek": dict(head="TEK OYUN", rows=["Renkler değişmedi", "Önceki oyunlar: GPT (bildirilen)", "Genel üstünlük göstermez"]),
+}

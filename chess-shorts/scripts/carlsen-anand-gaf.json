@@ -1,0 +1,328 @@
+{
+  "id": "carlsen-anand-gaf",
+  "title": "İKİ ŞAMPİYON, İKİ HATA",
+  "subtitle": "Şampiyonların Gafları",
+  "fen": "6rr/1k3p2/1pb1p1np/p1p1P2R/2P3R1/2P1B3/P1B2PP1/2K5 w - - 4 26",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "anlatim": "ucuncu",
+  "keywords": [
+    "mayın"
+  ],
+  "verify": {
+    "historical": true
+  },
+  "source": "Carlsen – Anand, Dünya Şampiyonluğu Maçı, 6. oyun, Soçi, 15 Kasım 2014, 1-0. Kayıt: pgn/carlsen-anand-2014-g6.pgn (Lichess ustalar veritabanı, oyun Gf1tgtQw). Stockfish derinlik 24-26: 26.Şd2?? (26.Fd1 ile +0,26) sonrası 26...Axe5! ile siyah +2,35: 27.Kxg8 Axc4+ 28.Şd3 Ab2+ 29.Şd2 Kxg8, siyah iki piyon önde. Şah c1'de olsaydı 26...Axe5 27.Kxg8 Kxg8 28.Kxe5 ile beyaz atı kazanırdı (+3,26). Oyunda 26...a4?? (-0,44) 27.Şe2 oynandı; 38.Ke7+ sonrası Anand terk etti (Stockfish: beyaz +4,8). Carlsen maçı 6,5-4,5 kazandı.",
+  "scenes": [
+    {
+      "say": "Dünya şampiyonu, şahını bir mayının üstüne koyuyor. Rakibi bunu görmüyor.",
+      "move": "Kd2",
+      "glyph": "??",
+      "movesAt": [
+        2.0
+      ],
+      "mark": "hata",
+      "rings": [
+        [
+          "d2",
+          "red"
+        ],
+        [
+          "b7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.9,
+        3.5
+      ],
+      "focus": {
+        "squares": [
+          "c1",
+          "d2",
+          "e3"
+        ],
+        "at": -0.2,
+        "hold": 2.6,
+        "zoom": 1.25
+      }
+    },
+    {
+      "say": "Yıl 2014, dünya şampiyonluğu maçı. Beyazda Carlsen, siyahta eski şampiyon Anand.",
+      "tts": "Yıl iki bin on dört, dünya şampiyonluğu maçı. Beyazda Carlsen, siyahta eski şampiyon Anand.",
+      "rings": [
+        [
+          "d2",
+          "blue"
+        ],
+        [
+          "b7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.2,
+        4.3
+      ],
+      "tag": "Soçi, 2014"
+    },
+    {
+      "say": "Siyahın atı e5'teki piyonu almak istiyor. Ama yandaki kale piyonu koruyor.",
+      "arrows": [
+        [
+          "g6",
+          "e5",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.9
+      ],
+      "lanes": [
+        [
+          "h5",
+          "e5",
+          "green"
+        ]
+      ],
+      "lanesAt": [
+        3.0
+      ],
+      "rings": [
+        [
+          "e5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.8
+      ]
+    },
+    {
+      "say": "Normalde at piyonu alırsa, kale atı yiyor. Ama şah d2'ye gelince hesap değişiyor.",
+      "rings": [
+        [
+          "e5",
+          "red"
+        ],
+        [
+          "d2",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        1.2,
+        3.2
+      ],
+      "arrows": [
+        [
+          "e5",
+          "c4",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        4.7
+      ],
+      "pause": 0.5
+    },
+    {
+      "say": "Anand'ın görmediği yol şu. At piyonu alıyor ve kaleye saldırıyor.",
+      "tag": "Kaçan fırsat",
+      "alt": true,
+      "move": "Nxe5",
+      "movesAt": [
+        2.0
+      ],
+      "arrows": [
+        [
+          "e5",
+          "g4",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.6
+      ]
+    },
+    {
+      "say": "Carlsen kaleleri değişiyor. At hemen c4'teki piyonu da şah çekerek alıyor.",
+      "alt": true,
+      "moves": [
+        "Rxg8",
+        "Nxc4+"
+      ],
+      "movesAt": [
+        0.6,
+        2.3
+      ],
+      "beams": [
+        [
+          "c4",
+          "d2",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        3.6
+      ]
+    },
+    {
+      "say": "Şah kaçıyor, at yine şah çekiyor. Sonra siyahın kalesi geri alıyor. Mayın patlıyor.",
+      "alt": true,
+      "moves": [
+        "Kd3",
+        "Nb2+",
+        "Kd2",
+        "Rxg8"
+      ],
+      "movesAt": [
+        0.1,
+        1.5,
+        2.5,
+        3.5
+      ],
+      "label": {
+        "text": "+2 piyon",
+        "square": "g8",
+        "at": 5.0
+      },
+      "pause": 0.5
+    },
+    {
+      "goto": "hata",
+      "say": "Ama Anand mayını görmüyor. Piyonunu bir kare ileri sürüyor.",
+      "move": "a4",
+      "glyph": "??",
+      "movesAt": [
+        2.0
+      ],
+      "rings": [
+        [
+          "g6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.1
+      ]
+    },
+    {
+      "say": "Carlsen bir sonraki hamlede şahını mayının üstünden çekiyor. Fırsat bir daha gelmiyor.",
+      "move": "Ke2",
+      "movesAt": [
+        2.3
+      ],
+      "rings": [
+        [
+          "e2",
+          "green"
+        ],
+        [
+          "e5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.0,
+        3.7
+      ]
+    },
+    {
+      "fen": "r7/1k1r4/1p2p1Rp/2p1P2R/b1P5/p1P2P2/P3K1P1/2B5 w - - 1 35",
+      "dive": "g6",
+      "tag": "Son",
+      "say": "Birkaç hamle sonra siyahın piyonları tek tek düşüyor.",
+      "moves": [
+        "Rxe6",
+        "Rd1",
+        "Bxa3"
+      ],
+      "movesAt": [
+        0.0,
+        0.95,
+        1.9
+      ]
+    },
+    {
+      "fen": "r7/1k6/1p2R2p/2p1P2R/2P5/B1P1KP2/P1b3P1/r7 w - - 3 38",
+      "dive": "e6",
+      "say": "Kale şah çekiyor ve Anand oyunu bırakıyor. Hatayı yapan şampiyon kazanıyor.",
+      "move": "Re7+",
+      "movesAt": [
+        0.0
+      ],
+      "label": {
+        "text": "Anand terk etti",
+        "square": "e5",
+        "at": 2.3
+      },
+      "rings": [
+        [
+          "b7",
+          "red"
+        ],
+        [
+          "e7",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        3.3,
+        3.9
+      ],
+      "pause": 1.0
+    }
+  ],
+  "cover": {
+    "scene": 6,
+    "lines": [
+      "İKİ ŞAMPİYON",
+      "*İKİ HATA*"
+    ],
+    "chip": "Şampiyonların Gafları",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Dünya şampiyonu hata yaptı, rakibi görmedi ♟️",
+      "Carlsen – Anand 2014: iki şampiyonun kaçan anı | ChessLab",
+      "Carlsen'in Şd2 hatası ve Anand'ın kaçırdığı at | Satranç"
+    ],
+    "description": "2014 Dünya Şampiyonluğu Maçı, 6. oyun. Carlsen şahını d2'ye çekiyor ve farkında olmadan bir mayının üstüne basıyor: siyahın atı artık e5'teki piyonu alıp c4'te şah çekerek kaçabiliyor. Eski dünya şampiyonu Anand bunu görmüyor, Carlsen bir hamle sonra şahını geri çekiyor ve oyunu kazanıyor.\n\nVideoda:\n• 26.Şd2??: şah atın şah çekebileceği kareye geliyor\n• Kaçan yol: 26...Axe5! 27.Kxg8 Axc4+ 28.Şd3 Ab2+ 29.Şd2 Kxg8, siyah iki piyon önde\n• Oyunda: 26...a4?? 27.Şe2\n• Son: 35.Kxe6 … 38.Ke7+, Anand terk ediyor\n\nOyun: Magnus Carlsen – Viswanathan Anand, Soçi, 15 Kasım 2014, 1-0. Hamleler gerçek oyun kaydından; değerlendirmeler Stockfish ile. Carlsen maçı 6,5-4,5 kazanarak unvanını korudu.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#carlsen",
+      "#anand",
+      "#dünyaşampiyonluğu",
+      "#satrançhataları"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "carlsen anand",
+      "magnus carlsen",
+      "viswanathan anand",
+      "dünya şampiyonluğu maçı",
+      "2014 dünya şampiyonası",
+      "satranç hatası",
+      "şampiyonların gafları",
+      "chess",
+      "chess shorts",
+      "carlsen anand 2014 game 6",
+      "chess blunder"
+    ],
+    "pinnedComment": "Şah c1'de kalsaydı at piyonu alamazdı, çünkü h5'teki kale onu yerdi. Şd2 sonrası at c4'te şah çekerek kurtuluyor. ♟️",
+    "relatedVideo": "Semerkant'ta Tarih: Ediz Gürel, Dünya Şampiyonu Gukesh'e Karşı"
+  }
+}
