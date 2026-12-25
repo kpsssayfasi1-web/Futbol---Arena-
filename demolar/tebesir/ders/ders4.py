@@ -9,7 +9,7 @@ for i, x, w in ((-6, 2510, 1.0), (-5, 2510, 1.0), (-4, 1690, 1.17), (-3, 1690, 1
 KAMERA[-2:] = [(t, W / 2, 50 + UST + 6933 / 2, w) for (t, *_), w in zip(KAMERA[-2:], (W - 2, W - 2))]
 
 
-def plan(cevir=cevir, vasa_kat=2):
+def plan(cevir=cevir, vasa_kat=2, borda=False):
     B = _d.plan(); yeni = dict(vasa=yaz('Vasa', 2660, 1190, 300, kal=70, orta=True, tohum=9, kat=vasa_kat), az=yaz('az taş', 880, 5215, 200, 'sari', kal=48, orta=True, tohum=11) + ok([(385, 5150), (420, 4950), (650, 4822)], 44, 'sari', 85, 34),
         su=yaz('su', 3090, 4850, 210, 'mavi', kal=50, orta=True, tohum=16),
         giren=ok([(3250, 4190), (3090, 4180), (2895, 4318)], 48, 'mavi', 90, 35))
@@ -17,7 +17,7 @@ def plan(cevir=cevir, vasa_kat=2):
         for h in L: h.y = h.y + UST
         B[ad] = L
     for h in sum(B.values(), []): h.x = h.x + YAN
-    return {ad: [cevir(h, ad, i) for h in L if h.ad != 'dolgu'] for i, (ad, L) in enumerate(B.items(), 1)}  # borda içi tarama küçük ölçekte leke olur
+    return {ad: [cevir(h, ad, i) for h in L if borda or h.ad != 'dolgu'] for i, (ad, L) in enumerate(B.items(), 1)}  # borda içi tarama küçük ölçekte leke olur
 
 
 def zemin():

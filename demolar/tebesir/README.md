@@ -32,6 +32,8 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 - `net.py`, `ders6.py`: **net tebeşir**. Çizginin biçimi ve kenarı kalemle aynı, tebeşir hissi yalnız içindeki ince taneden gelir (`DERS=ders6`). Kullanıcı bu netlik sağlanırsa tebeşirle devam etmek istiyor
 - `ders7.py`: koyu gri tahtada parlak kalem (`DERS=ders7`, tahta ve renkler `parlak.py` içinde)
 
+- `krem.py`, `ders8.py`: **kremden kuma açık tahta ve renkli tahta kalemi**, kullanıcının son yöneldiği stil. `DERS=ders8 TON=krem ./uret.sh cikti/video.mp4` (ton: kirik, krem, kum, gri). `python3 tonlar.py` dört tonu yan yana koyar
+
 ```bash
 cd ders && mkdir -p cikti/ses-model
 U=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx
