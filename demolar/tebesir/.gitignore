@@ -1,2 +1,5 @@
 node_modules/
 cikti/
+
+ders/cikti/
+__pycache__/

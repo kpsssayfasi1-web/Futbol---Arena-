@@ -2,14 +2,28 @@
 
 Renkli tebeşirle anlatım fikrinin ilk görsel denemesi. Her şey kodla üretilir (three.js), hazır görsel ya da ücretli araç yok.
 
-## Stil kararları (kullanıcı onayı, 25 Aralık 2026)
+## Stil kararları (kullanıcı, 25 Aralık 2026)
 
-- Siyah tahta ve renkli tebeşir: evet
-- Çizimin tahtadan 3B çıkması: hayır. Çizimler tahtada düz kalır, hareket düz çizimle verilir
-- Çizimler kalın kontürlü
-- Yazı kanala özgü olacak: `harf.js` (hazır font değil). Başlık seçeneği (1/2/3) henüz onaylanmadı
+- Siyah tahta ve renkli tebeşir
+- Ders anlatan öğretmen tahtası gibi görünür (görsel stil; anlatım dili ayrıca seçilecek). Çizgi film gibi hareket yok
+- Yazı ve başlık gerçek tebeşir hissi verir; gölgeli başlık yok
+- Maskot ya da sabit karakter yok. Konu gerektirirse kişi çizilir, ama iyi çizilir
+- Kalın kontür, çok iyi çizim, elle çiziliyor hissi
+- 3B çıkış yok
 
-## Dosyalar
+## Geçerli sürüm: `ders/` (Python: numpy, numba, opencv-python-headless)
+
+- `motor.py`: tebeşir izi ve tahta; `harf.py`: el yazısı alfabemiz (`buyuk.json` büyük harfler)
+- `gemi.py`: gerçek oranlı 3B modelden tebeşir çizimi; `kesit.py`: enine kesit
+- `ders1.py`: tahta planı, zaman ve kamera; `video.py`: kareler; `ses.py`: ses
+
+```bash
+cd ders && mkdir -p cikti && python3 bak.py          # bütün tahta, tek görsel
+python3 video.py olay && python3 ses.py
+python3 video.py parca 0 230                         # kare aralığı; 4 parça yan yana ~1 dk
+```
+
+## Eski denemeler (bırakıldı)
 
 - `harf.js`: kendi alfabemiz; `duz`, `golge`, `kontur` başlıkları
 - `gemi2.js`: kalın kontürlü gemi, deniz ve karakter
