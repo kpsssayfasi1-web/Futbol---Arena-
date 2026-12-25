@@ -18,6 +18,19 @@ Son güncelleme: 25 Aralık 2026. Bu kanal Chesslab'den ayrıdır, adı henüz k
 2. **Görsel stil.** Son seçim krem tahta ve renkli tahta kalemi. Kanal sahibi sonradan "zaten iki stilden birini seçeceğim" dedi; diğer güçlü aday siyah tahta ve parlak tahta kalemi. Örnek kareler: `stil-ornekleri/`.
 3. Seslendirmeyi kimin yapacağı (öneri: kanal sahibinin kendi sesi) ve kanalın adı.
 
+## Konu adayları (25 Aralık 2026, ikinci oturum; karar kanal sahibinde)
+
+Araştırma `yt-viral` ile yapıldı. "Kat", videonun kendi kanalının son videolarının ortancasına oranıdır; eski videolarda yaklaşıktır.
+
+1. **Luca Parmitano (öneri):** 16 Temmuz 2013, uzay yürüyüşünde kaskına 1-1,5 litre su doldu. Kaynak: [NASA kaza raporu](https://www.nasa.gov/sites/default/files/files/Suit_Water_Intrusion_Mishap_Investigation_Report.pdf) (dakika dakika çizelge, bölüm 3), [NASA tarih yazısı](https://www.nasa.gov/history/10-years-ago-eva-23-how-a-high-visibility-close-call-cut-short-a-spacewalk/), [ESA](https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Volare/Astronaut_in_a_fishbowl). Parmitano [Artemis III pilotu](https://www.nasa.gov/news-release/nasa-marches-toward-artemis-iii-mission-in-2027-names-crew-members/) (2027). Türkçe uzun video bulunamadı. Uyarı: Newsthink'in aynı konudaki videosu 52 bin izlendi (0,4 kat).
+2. **Aleksey Leonov, ilk uzay yürüyüşü (1965):** Curious Droid 1,9 milyon (9,4 kat). Kaynaklar iniş yeri gibi ayrıntılarda çelişiyor.
+3. **Neil Armstrong, Gemini 8 (1966):** NASA kaynağı güçlü, Türkçe rakip bulunamadı; olay kısa, 12 dakika için geçmiş gerekir.
+4. **Hayabusa (Japon asteroit aracı):** rakip az, kahraman insan değil, izlenme kanıtı zayıf.
+
+Türkçede talep işareti: Evrim Ağacı "NASA 14 Astronotu Nasıl Öldürdü?" 2,4 milyon (3,6 kat), Faruk Yılmaz "Uzayda Kaybolan Kadın Kozmonota Ne Oldu?" 1,6 milyon (17,6 kat, 2019).
+
+Parmitano'nun ESA günlüğü (`blogs.esa.int`) bu ortamın ağ ayarında kapalı; senaryodan önce açılmalı.
+
 ## Konu geçmişi
 
 | Konu | Durum |
