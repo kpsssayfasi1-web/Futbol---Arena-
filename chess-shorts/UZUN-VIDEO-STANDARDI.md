@@ -1,4 +1,4 @@
-# ChessLab uzun video görsel standardı (17 Aralık 2026'dan beri)
+# Chesslab uzun video görsel standardı (17 Aralık 2026'dan beri)
 
 Kanal sahibi, bundan sonraki bütün uzun videoların **GPT-6.3 – Claude Fable 5.2 videosundaki görsel stille**
 yapılmasını istedi ("İki Yapay Zekâ Satranç Oynadı", 7:24, `chesslab-video/`). Bu dosya o videoda uygulanan görünümü,
@@ -25,7 +25,7 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
 
 ## 1. Video görünümü
 
-* Yatay 1920x1080, 30 fps, 3B tahta. Taşlar fildişi ve abanozdur. Tema `THEMES.A`'dır (Chess Lab lacivert).
+* Yatay 1920x1080, 30 fps, 3B tahta. Taşlar fildişi ve abanozdur. Tema `THEMES.A`'dır (Chesslab lacivert).
   Diğer temalar yalnızca tahta geçişinde kullanılır (bölüm 3).
 * **Sol üst:** "CHESSLAB" marka yazısı (tek kelime). Altında küçük harfle bölüm satırı yer alır ("03 / 07 · DÖNÜM NOKTASI").
 * **Sağ üst:** yüksek çözünürlüklü maskot kartı (210 px, `assets/mascot_hd.png`). Kartın alt kenarında altın zeminli

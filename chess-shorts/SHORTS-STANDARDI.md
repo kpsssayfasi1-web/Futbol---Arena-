@@ -1,4 +1,4 @@
-# ChessLab Shorts kalite standardı (17 Aralık 2026'dan beri)
+# Chesslab Shorts kalite standardı (17 Aralık 2026'dan beri)
 
 Kanal sahibi `vezir-sekiz-piyon` Short'unu ("Tek Vezir, Sekiz Piyon") onayladı ve bundan sonraki bütün Shorts'un
 **bu kalitede ve bu görünümde** üretilmesini istedi. Bu dosya o videoda uygulanan her şeyi toplar. FORMATLAR.md'deki

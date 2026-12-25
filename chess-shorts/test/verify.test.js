@@ -45,10 +45,19 @@ test('"çifte şah" needs a real double check', async () => {
   assert.match(res.errors.join('\n'), /çifte şah/);
 });
 
-test('questions to the viewer and "Chess Lab" written apart are warned', async () => {
-  const res = await check(base([{ say: 'Sence en iyi hamle ne?' }], { youtube: { titles: ['Chess Lab dersi'] } }));
+test('questions to the viewer are warned', async () => {
+  const res = await check(base([{ say: 'Sence en iyi hamle ne?' }]));
   assert.ok(res.warnings.some((w) => /soru/.test(w)));
-  assert.ok(res.warnings.some((w) => /ChessLab/.test(w)));
+});
+
+test('old spellings of the channel name are warned, "Chesslab" is not', async () => {
+  const warned = async (title) => {
+    const res = await check(base([], { youtube: { titles: [title] } }));
+    return res.warnings.some((w) => /kanal adı Chesslab/.test(w));
+  };
+  assert.strictEqual(await warned('Chess Lab dersi'), true);
+  assert.strictEqual(await warned('ChessLab dersi'), true);
+  assert.strictEqual(await warned('Chesslab dersi'), false);
 });
 
 const hasStockfish = ['/usr/games/stockfish', '/usr/bin/stockfish'].some((p) => fs.existsSync(p));

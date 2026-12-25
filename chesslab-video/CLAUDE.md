@@ -1,6 +1,6 @@
-# CLAUDE.md — Chess Lab video projesi
+# CLAUDE.md — Chesslab video projesi
 
-Bu depo, Türkçe satranç kanalı **Chess Lab**'in 3D satranç videolarını kodla üretir.
+Bu depo, Türkçe satranç kanalı **Chesslab**'in 3D satranç videolarını kodla üretir.
 Görsel dil, kullanıcıyla tek tek demo yapılarak **onaylandı ve kilitlendi**. Aşağıdaki kurallar
 değiştirilmeden uygulanmalı. Kullanıcı açıkça istemedikçe bu kuralların dışına çıkma.
 
@@ -42,7 +42,7 @@ değiştirilmeden uygulanmalı. Kullanıcı açıkça istemedikçe bu kuralları
 11. **Oklar** (`beam7`, mat): Ok tahtaya çiziliyormuş gibi uzar, ucu hafifçe esneyerek oturur.
     Gövdesinde yön gösteren şeritler akar, kaybolurken hedefe doğru geri çekilir.
     Renk anlamları: **altın = plan**, **yeşil = koruma**, **kırmızı = tehdit veya şah**.
-12. **Tahta temaları:** `THEMES.A` Chess Lab lacivert, `B` klasik ceviz, `C` turnuva yeşili,
+12. **Tahta temaları:** `THEMES.A` Chesslab lacivert, `B` klasik ceviz, `C` turnuva yeşili,
     `D` mermer & altın. Her bölüm farklı temayla açılabilir. Taşlar her temada aynı fildişi/abanozdur.
 13. **Bölüm geçişi (onaylı, değiştirme):**
     - Tarama çizgisi tahtayı uzak taraftan yakına doğru geçer. Geçtiği yerde eski taşlar tahtaya gömülür,
