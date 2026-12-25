@@ -42,7 +42,7 @@ dosya geçerlidir.
 
 ## 3. Seslendirme ve zamanlama (sırasıyla)
 
-1. Senaryo yazılır, `node src/verify.js scripts/<id>.json` hatasız geçer.
+1. Senaryo `yt-script` becerisiyle yazılır (`CLAUDE.md`, "YouTube becerileri"), `node src/verify.js scripts/<id>.json` hatasız geçer.
 2. **Dopamin kontrolü (24 Aralık 2026'dan beri, senaryonun son kontrolü):** `dopamin` skill'iyle senaryo baştan sona taranır.
    * Bakılan yerler: ilk 3 saniye merak uyandırıyor mu, 8 saniyeden uzun süre yeni bir merak ya da gelişme olmadan geçiyor
      mu, kıvrım (~%60) yerinde mi, tekdüze ya da gereksiz cümle var mı.

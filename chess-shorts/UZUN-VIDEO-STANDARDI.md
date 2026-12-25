@@ -101,7 +101,7 @@ Motorun kodla yapılan geçişi şöyle işler:
 
 ## 4. Seslendirme ve zamanlama
 
-1. Senaryo `senaryo/<id>.py` dosyasında yazılır. Her cümle için şunlar tanımlanır:
+1. Senaryo `yt-script` becerisiyle (`CLAUDE.md`, "YouTube becerileri") `senaryo/<id>.py` dosyasında yazılır. Her cümle için şunlar tanımlanır:
    * balon metni (`s`)
    * okunuş (`tts`)
    * vurgulu kelimeler (`hi`)

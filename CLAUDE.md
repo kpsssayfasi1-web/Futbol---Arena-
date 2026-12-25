@@ -3,9 +3,43 @@
 Bu depo "Chesslab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
 klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
 
+## YouTube becerileri: kesin kural (25 Aralık 2026, kanal sahibinin kararı)
+
+**YouTube ile ilgili her işte `yt-*` becerileri kendiliğinden kullanılır; kanal sahibinin hatırlatması beklenmez.** Chesslab,
+tahta kanalı ve bundan sonra kurulacak bütün kanallar için geçerlidir: kanal kurma, konu, senaryo, başlık, kapak, açıklama,
+Short, kurgu ve yayın sonrası. İşin adımına uyan beceri, o adıma başlamadan **önce** Skill aracıyla açılır:
+
+| Adım | Beceri |
+|---|---|
+| Niş, konu ve rakip araştırması | `yt-viral` |
+| Haftalık ya da aylık plan | `yt-plan` |
+| Senaryo, açılış cümlesi | `yt-script` (Chesslab'de ardından `dopamin`) |
+| Başlık ve kapak | `yt-package` |
+| Açıklama, etiketler | `yt-seo` |
+| Uzun videonun bölümleri | `yt-chapters` |
+| Uzun videodan Short çıkarma | `yt-shorts` |
+| Kanal sahibinin kendi ses ya da görüntü kaydı | `yt-edit` |
+| Yayın sonrası: izlenme eğrisi, yorumlar, kanalın geneli | `yt-retention`, `yt-comment`, `yt-audit` |
+
+Teslimde hangi becerilerin kullanıldığı tek satırda söylenir. Bir beceri açılamazsa bu da söylenir.
+
+**Çelişkide sıra:** kanal sahibinin o anki isteği, kanalın kendi kuralları (bu dosya ve kanalın kural dosyaları), en son `yt-*`.
+- **Ses dosyası:** beceriler `~/.claude/youtube/voice.md` ister; onun yerine `kanal-sesi/<kanal>.md` okunur, kullanıcıdan üç video
+  istenmez. Yeni kanal kurulurken önce aynı başlıklarla `kanal-sesi/<kanal>.md` yazılır.
+- **Puanlar İngilizceye göre:** `hookscore.py` ve `title.py` Türkçe kelimeleri tanımaz. Açılış cümlesi, İngilizce çevirisiyle ve
+  yalnızca seçenekleri karşılaştırmak için puanlanır; puan için cümle bozulmaz. `title.py`'nin uzunluk uyarısı Türkçede de geçerlidir.
+  `yt-edit` ve `yt-chapters` Türkçe dolgu sözlerini ve konu değişimini kaçırabilir, çıktısı elle gözden geçirilir.
+- **Süre:** becerideki dakikada 150 kelime İngilizce içindir; süre kanalın kendi ölçümüyle bulunur.
+- **Soru ve çağrı:** becerilerin istediği kapanış çağrısı Chesslab'de yazılmaz. "Ship it, or change it?" sorusu Türkçe sorulur;
+  kanal kuralının onay beklemeden ilerlemeyi söylediği yerde sorulmaz.
+- Hiçbir beceri yayın yapmaz ve kanala bir şey göndermez.
+
+Kaynak ve sürüm: `.claude/skills/yt-script/kaynak/KAYNAK.md`.
+
 ## Güncel plan (14 Aralık 2026 – 10 Ocak 2027)
 
-Bu depo yalnızca Chesslab içindir; başka kanal yok. Geçerli strateji, format dağılımı (deney %40, ders %35,
+Yayındaki tek kanal Chesslab'dir; tahtaya çizimle anlatılan ikinci kanal deneme aşamasındadır (`kanal-sesi/tahta-kanali.md`).
+Chesslab için geçerli strateji, format dağılımı (deney %40, ders %35,
 Türk satranç hikâyeleri %25), tempo, kapak kuralları ve 4 haftalık takvim `chess-shorts/DEVIR-NOTU.md` dosyasında.
 Her oturumda önce onu, sonra `chess-shorts/YAYIN-PLANI.md`'yi oku (13 Aralık'ta güncellenen takvim, saatler, yeni
 başlıklar). Aşağıdaki eski kurallarla çelişen yerde (yayın günleri, günde en fazla 1 Short, izleyiciye soru) bu iki
