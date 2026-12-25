@@ -11,6 +11,8 @@ import re
 
 import chess
 
+import soyma
+
 TR = str.maketrans({"K": "Ş", "Q": "V", "R": "K", "B": "F", "N": "A"})
 MARKS = [("??", "blunder"), ("?!", "inacc"), ("!!", "brilliant"), ("?", "mistake"), ("!", "great"), ("*", "best")]
 CP_CAP = 1000
@@ -25,32 +27,74 @@ def split_mark(tok):
 
 
 def start_board(ch):
+    if ch.get("oyun"):                                   # deney kaydındaki konum: (basamak, maç, yarım hamle)
+        return soyma.board(ch["oyun"])
     return chess.Board(ch["fen"]) if ch.get("fen") else chess.Board()
 
 
+def after_path(base, path):
+    b = base.copy()
+    for m in path:
+        b.push(m)
+    return b
+
+
 def walk(sc):
-    """Bütün bölümleri oynar: (bölüm no, satır no, önceki tahta, hamle, rozet, yol) üretir; yol hamle dahil UCI listesi."""
+    """Bütün bölümleri oynar: (bölüm no, satır no, önceki tahta, hamle, rozet, yol, taban) üretir.
+
+    Yol, taban konumdan sonraki UCI listesidir (hamle dahil). `back` yolu kısaltır, `ileri` tabanı değiştirir;
+    ikisinde de tahta ve hamle None gelir. Kayıtlı oyunda hamleler kayıttakiyle aynı olmalıdır (yan yol: `yan`).
+    """
     for ci, ch in enumerate(sc.CHAPTERS):
-        path = []
+        base, ref, path, aside = start_board(ch), ch.get("oyun"), [], False
         for k, L in enumerate(ch["lines"]):
+            where = f"{ch['id']} {k+1}"
+            if ("back" in L or "ileri" in L) and L.get("mv"):
+                raise ValueError(f"{where}: geri ya da ileri sarma satırında hamle olmaz")
             if "back" in L:
-                if L.get("mv"):
-                    raise ValueError(f"{ch['id']} {k+1}: geri sarma satırında hamle olmaz")
-                path = path[:L["back"]]
-                yield ci, k, None, None, None, list(path)
+                path, aside = path[:L["back"]], False
+                yield ci, k, None, None, None, list(path), base
+            if "ileri" in L:
+                ref, path, aside = L["ileri"], [], False
+                base = soyma.board(ref)
+                yield ci, k, None, None, None, [], base
+            aside = aside or bool(L.get("yan"))
             for tok in L.get("mv", "").split():
                 san, badge = split_mark(tok)
-                b = start_board(ch)
-                for m in path:
-                    b.push(m)
+                b = after_path(base, path)
                 try:
                     mv = b.parse_san(san)
                 except ValueError as e:
-                    raise ValueError(f"{ch['id']} {k+1}: geçersiz hamle {san}: {e}") from e
+                    raise ValueError(f"{where}: geçersiz hamle {san}: {e}") from e
                 if b.san(mv) != san:
-                    raise ValueError(f"{ch['id']} {k+1}: {san} yazılmış, doğrusu {b.san(mv)}")
+                    raise ValueError(f"{where}: {san} yazılmış, doğrusu {b.san(mv)}")
+                if ref and not aside and soyma.next_san(ref, len(path)) != san:
+                    raise ValueError(f"{where}: {san} kayıtta yok, kayıttaki hamle {soyma.next_san(ref, len(path))}")
                 path = path + [mv]
-                yield ci, k, b, mv, badge, list(path)
+                yield ci, k, b, mv, badge, list(path), base
+
+
+def soy_lines(sc):
+    """Taş soyma satırları, sahne parçasına göre: {(bölüm, parçayı açan satır ya da -1): [(satır, kare), ...]}"""
+    out = {}
+    for ci, ch in enumerate(sc.CHAPTERS):
+        seg = -1
+        for k, L in enumerate(ch["lines"]):
+            if "back" in L or "ileri" in L:
+                seg = k
+            out.setdefault((ci, seg), []).extend((k, q) for q in L.get("soy", []))
+    return {k: v for k, v in out.items() if v}
+
+
+def dressed(board, soy):
+    """Soyulacak taşlar henüz yerindeyken tahta (kazanma barının soymadan önceki değeri için)."""
+    b, full = board.copy(stack=False), chess.Board()
+    for _, q in soy:
+        s = chess.parse_square(q)
+        if b.piece_at(s):
+            raise ValueError(f"{q}: soyulacak taş zaten tahtada, yani bu basamakta eksik değil")
+        b.set_piece_at(s, full.piece_at(s))
+    return b
 
 
 def fens(sc):
@@ -58,13 +102,20 @@ def fens(sc):
     need = {}
     for ch in sc.CHAPTERS:
         need[start_board(ch).epd()] = 0
-    for ci, _, b, mv, _, path in walk(sc):
+    soy = soy_lines(sc)
+    for (ci, seg), qs in soy.items():
+        if seg < 0:
+            need.setdefault(dressed(start_board(sc.CHAPTERS[ci]), qs).epd(), 0)
+    for ci, k, b, mv, _, path, base in walk(sc):
         if b is None:
+            need.setdefault(after_path(base, path).epd(), 0)
+            if (ci, k) in soy:
+                need.setdefault(dressed(base, soy[(ci, k)]).epd(), 0)
             continue
         n = b.copy()
         n.push(mv)
         ch = sc.CHAPTERS[ci]                             # hatadan hemen sonraki cevap da fiyatla aynı derinlikte ölçülür
-        d = ch.get("depth", 0) if len(path) <= ch.get("bad", 0) + 1 else 0
+        d = ch.get("depth", 0) if not ch.get("bad") or len(path) <= ch["bad"] + 1 else 0
         for e in (b.epd(), n.epd()):
             need[e] = max(need.get(e, 0), d)
     for ch in sc.CHAPTERS:
@@ -79,7 +130,7 @@ def fens(sc):
 def price_boards(sc, ch):
     """Bölümün hatalı hamlesinden önceki ve sonraki tahta."""
     ci = sc.CHAPTERS.index(ch)
-    for c, _, b, mv, _, path in walk(sc):
+    for c, _, b, mv, _, path, _ in walk(sc):
         if c == ci and b is not None and len(path) == ch["bad"] and ch.get("bad_san", b.san(mv)) == b.san(mv):
             after = b.copy()
             after.push(mv)
@@ -168,20 +219,35 @@ def build(sc, eval_path, errors):
     if miss:
         raise SystemExit(f"{len(miss)} konumun Stockfish değeri yok: önce tools/eval_multi.py çalıştır")
     plies, segs, ids_at, first = [], [], {}, {}
+    soy = soy_lines(sc)
+
+    def soyed(sg, board):                                # soyulan taşlar ve soymadan önceki değer
+        qs = soy.get((sg["ch"], sg["line"]))
+        if not qs:
+            return sg
+        full = chess.Board()
+        return dict(sg, ev0=list(label(ev, dressed(board, qs))),
+                    soy=[["w" + full.piece_at(chess.parse_square(q)).symbol().upper() + q, k] for k, q in qs])
+
+    pos = {}
     for ci, ch in enumerate(sc.CHAPTERS):
         b = start_board(ch)
-        segs.append(dict(ch=ci, line=-1, pos=position_list(b), pre=[], ids=[], ev=list(label(ev, b))))
+        pos[ci] = position_list(b)
+        segs.append(soyed(dict(ch=ci, line=-1, pos=pos[ci], pre=[], ids=[], ev=list(label(ev, b))), b))
         ids_at[ci] = []
     seg_of = {ci: segs[ci] for ci in range(len(sc.CHAPTERS))}
     order = {ci: [segs[ci]] for ci in range(len(sc.CHAPTERS))}
-    for ci, k, b, mv, badge, path in walk(sc):
+    for ci, k, b, mv, badge, path, base in walk(sc):
         ch = sc.CHAPTERS[ci]
-        if b is None:                                    # geri sarma: yeni sahne parçası, ortak hamleler aynı kalır
-            ids_at[ci] = ids_at[ci][:len(path)]
-            nb = start_board(ch)
-            for m in path:
-                nb.push(m)
-            sg = dict(ch=ci, line=k, pos=segs[ci]["pos"], pre=list(ids_at[ci]), ids=[], ev=list(label(ev, nb)))
+        if b is None:                                    # geri ya da ileri sarma: yeni sahne parçası
+            jump = "ileri" in ch["lines"][k]
+            ids_at[ci] = [] if jump else ids_at[ci][:len(path)]
+            nb = after_path(base, path)
+            if jump:
+                pos[ci] = position_list(nb)
+            sg = dict(ch=ci, line=k, pos=pos[ci], pre=list(ids_at[ci]), ids=[], ev=list(label(ev, nb)))
+            if jump:
+                sg = soyed(dict(sg, jump=True, hamle=(ch["lines"][k]["ileri"][2] + 1) // 2), nb)
             seg_of[ci] = sg
             order[ci].append(sg)
             continue
@@ -200,6 +266,7 @@ def build(sc, eval_path, errors):
         sc.CHAPTERS[ci]["lines"][k]["p"] = p             # build_gf.timeline'ın beklediği aralık
     prices = [price(sc, ev, ch) for ch in sc.CHAPTERS if ch.get("rank")]
     check_prices(sc, prices, errors)
+    check_scores(sc, errors)
     check_squares(sc, errors)
     return plies, [s for ci in sorted(order) for s in order[ci]], prices
 
@@ -215,16 +282,31 @@ def check_prices(sc, prices, errors):
                 errors.append(f"{ch['id']} {k+1}: söylenen fiyat {L['fiyat']}, ölçülen {by[ch['rank']]['p']}")
 
 
+def ladder(sc):
+    """Senaryodaki LADDER basamaklarının sonuçları: puan tablosu ve on maçlık sonuç kartı bunu çizer."""
+    return [dict(step=st, n=n, name=name, res=soyma.results(st), txt=soyma.tr(soyma.score(st))) for st, n, name in sc.LADDER]
+
+
+def check_scores(sc, errors):
+    """Satırda gösterilen puan kayıttaki puanla aynı mı, basamakta on maç var mı."""
+    for ch in sc.CHAPTERS:
+        for k, L in enumerate(ch["lines"]):
+            if "skor" not in L:
+                continue
+            step, said = L["skor"]
+            if len(soyma.results(step)) != 10:
+                errors.append(f"{ch['id']} {k+1}: {step} basamağında {len(soyma.results(step))} maç var, 10 olmalı")
+            if soyma.score(step) != said:
+                errors.append(f"{ch['id']} {k+1}: söylenen puan {said}, kayıttaki {soyma.score(step)}")
+
+
 def check_squares(sc, errors):
     """Ok başlangıçlarında taş var mı: hamleli satırda hamlelerden önce ya da sonra."""
     boards = {}
     cur = {ci: start_board(ch) for ci, ch in enumerate(sc.CHAPTERS)}
     ev = {}
-    for ci, k, b, mv, _, path in walk(sc):
-        n = start_board(sc.CHAPTERS[ci])
-        for m in path:
-            n.push(m)
-        ev[(ci, k)] = n
+    for ci, k, _, _, _, path, base in walk(sc):
+        ev[(ci, k)] = after_path(base, path)
     for ci, ch in enumerate(sc.CHAPTERS):
         for k, L in enumerate(ch["lines"]):
             before = cur[ci]

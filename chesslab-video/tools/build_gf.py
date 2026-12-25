@@ -211,7 +211,7 @@ def timeline(durs):
                  start=ch.get("start", ""), lines=[])
         if ch.get("clocks"):
             C["clocks"] = True
-        for key in ("rank", "sen", "cam"):       # çok pozisyonlu videolar (tools/multi.py)
+        for key in ("rank", "sen", "cam", "big", "etiket"):       # çok pozisyonlu videolar (tools/multi.py)
             if key in ch:
                 C[key] = ch[key]
         if ci > 0:
@@ -230,7 +230,8 @@ def timeline(durs):
             sp = speech_of(ch["id"], k)
             if sp:
                 M["sp"] = sp
-            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner", "clock", "think", "bonus", "back", "fiyat", "fis"):
+            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner", "clock", "think", "bonus", "back", "fiyat", "fis",
+                        "ileri", "soy", "skor", "merdiven"):
                 if key in L:
                     M[key] = L[key]
             if "chips" in L:
@@ -296,6 +297,8 @@ def main():
         data = dict(total=total, multi=True, plies=plies, chapters=chapters, moves={**moves.get("hook", {}), **moves.get("game", {})},
                     cards=SC.CARDS, segs=segs, prices=prices, audio=("--audio" in sys.argv), meta=SC.META,
                     totalCh=max(ch["no"] for ch in SC.CHAPTERS))
+        if hasattr(SC, "LADDER"):
+            data["ladder"] = multi.ladder(SC)
         write_out(data, chapters, total)
         return
     b = chess.Board()

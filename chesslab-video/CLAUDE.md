@@ -136,3 +136,7 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
   `../chess-shorts/.venv/bin/python` kullanılır.
 - **22 Aralık 2026 – Ok düzeltmesi:** `engine3.js`'te okların gövdesi çizilmiyordu (yalnız uç görünüyordu), düzeltildi. Bundan önce
   three.js ile çizilen videolarda (ör. Gürel–Gukesh kesiti) oklar eksiktir; yeniden çizilirse tam çıkar.
+- **25 Aralık 2026 – Deney videosu (taş soyma):** kayıtlı maçlardan kurulan çok pozisyonlu video (`senaryo/tas_tas.py`, ID `tt`). Konum ve hamleler
+  `chess-shorts/maclar/soyma/` kaydından okunur (`tools/soyma.py`), kayıtta olmayan hamle hatadır. Ek alanlar: bölümde `oyun`, `big`, `etiket`; satırda
+  `ileri` (kayıttaki başka ana geçiş), `soy` (taş tahtaya gömülür), `skor` (on maç kartı), `merdiven` (puan tablosu, `LADDER`). Çizim `src/gfm_soyma.js`,
+  deney `tools/soyma_deneyi.py`, test `../chess-shorts/.venv/bin/python tools/test_soyma.py`.

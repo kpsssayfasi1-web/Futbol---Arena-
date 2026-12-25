@@ -1,0 +1,460 @@
+{
+  "id": "shirov-fili",
+  "title": "BEDAVA FİL",
+  "subtitle": "Efsane Oyunlar ve Etütler",
+  "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 2 47",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "anlatim": "ucuncu",
+  "keywords": [
+    "yarış",
+    "yarışı"
+  ],
+  "verify": {
+    "historical": true
+  },
+  "source": "Topalov – Shirov, Linares, 4 Mart 1998, 10. tur, 0-1. Kayıt: pgn/topalov-shirov-1998.pgn (Lichess ustalar veritabanı, oyun jGpqLI0o). Stockfish 16, derinlik 31: 47...Fh3 siyah +5,4; en iyi ikinci hamle (47...Fe4) yalnızca +1,1. Yan yollar: 47...Fd3 48.Şf2 Şf5 49.Şe3 (+0,9, beyaz şah e4'ü tutuyor); 47...Fh3 48.Şf2 Şf5 49.Şe3 Fxg2 (+6,0). Oyunda 48.gxh3 Şf5 49.Şf2 Şe4 50.Fxf6 d4 51.Fe7 Şd3 52.Fc5 Şc4 53.Fe7 Şb3, beyaz terk etti (son konum siyah +7,4).",
+  "cover": {
+    "scene": 0,
+    "lines": [
+      "FİLİNİ VERDİ",
+      "*OYUNU ALDI*"
+    ],
+    "chip": "Efsane Oyunlar ve Etütler",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "scenes": [
+    {
+      "say": "Shirov son filini bedavaya bırakıyor. Bu hamle ona oyunu kazandırıyor.",
+      "tts": "Şirov son filini bedavaya bırakıyor. Bu hamle ona oyunu kazandırıyor.",
+      "mark": "hamle",
+      "move": "Bh3",
+      "glyph": "!!",
+      "movesAt": [
+        0.0
+      ],
+      "arrows": [
+        [
+          "g2",
+          "h3",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        1.7
+      ],
+      "rings": [
+        [
+          "h3",
+          "yellow"
+        ],
+        [
+          "e6",
+          "blue"
+        ]
+      ],
+      "ringsAt": [
+        1.2,
+        3.6
+      ],
+      "focus": {
+        "squares": [
+          "f5",
+          "h3",
+          "g2",
+          "g1"
+        ],
+        "at": -0.2,
+        "hold": 3.4,
+        "zoom": 1.2
+      }
+    },
+    {
+      "fen": "8/8/4kpp1/3p1b2/p6P/2B5/6P1/6K1 b - - 2 47",
+      "dive": "h3",
+      "mark": "bas",
+      "tag": "Linares, 1998",
+      "say": "Yıl 1998. Beyazda, sonradan dünya şampiyonu olacak Topalov var.",
+      "tts": "Yıl bin dokuz yüz doksan sekiz. Beyazda, sonradan dünya şampiyonu olacak Topalov var.",
+      "rings": [
+        [
+          "e6",
+          "blue"
+        ],
+        [
+          "g1",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.0,
+        3.4
+      ]
+    },
+    {
+      "say": "Siyah iki piyon önde. Ama filler ayrı renk karelerde, bu da beraberliğe yarıyor.",
+      "rings": [
+        [
+          "d5",
+          "blue"
+        ],
+        [
+          "a4",
+          "blue"
+        ],
+        [
+          "c3",
+          "yellow"
+        ],
+        [
+          "f5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.5,
+        0.9,
+        2.4,
+        2.8
+      ],
+      "focus": {
+        "squares": [
+          "a4",
+          "d5",
+          "c3",
+          "f5"
+        ],
+        "at": 0.0,
+        "hold": 4.6,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Kazanmak için siyah şahın ortadaki e4 karesine girmesi gerekiyor.",
+      "tag": "Yarış",
+      "rings": [
+        [
+          "e4",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        2.4
+      ],
+      "arrows": [
+        [
+          "e6",
+          "f5",
+          "blue"
+        ],
+        [
+          "f5",
+          "e4",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        1.0,
+        1.7
+      ]
+    },
+    {
+      "say": "Beyaz şah da oraya koşuyor. Üstelik siyahın yolunu kendi fili kapatıyor.",
+      "arrows": [
+        [
+          "g1",
+          "f2",
+          "blue"
+        ],
+        [
+          "f2",
+          "e3",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        0.4,
+        0.9
+      ],
+      "rings": [
+        [
+          "f5",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.4
+      ]
+    },
+    {
+      "say": "Fil sıradan bir kareye çekilirse kazanç kaçıyor.",
+      "alt": true,
+      "tag": "Sıradan hamle",
+      "move": "Bd3",
+      "glyph": "?",
+      "movesAt": [
+        1.0
+      ],
+      "icon": false
+    },
+    {
+      "say": "Çünkü yarışı beyaz şah kazanıyor ve kapıyı kapatıyor.",
+      "alt": true,
+      "moves": [
+        "Kf2",
+        "Kf5",
+        "Ke3"
+      ],
+      "movesAt": [
+        0.1,
+        1.1,
+        2.1
+      ],
+      "label": {
+        "text": "Yol kapalı",
+        "square": "e2",
+        "at": 3.0
+      },
+      "rings": [
+        [
+          "e4",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.1
+      ],
+      "pause": 0.5,
+      "icon": false
+    },
+    {
+      "goto": "bas",
+      "tag": "Shirov'un hamlesi",
+      "say": "Shirov ise filini piyonun ağzına koyuyor.",
+      "tts": "Şirov ise filini piyonun ağzına koyuyor.",
+      "move": "Bh3",
+      "glyph": "!!",
+      "movesAt": [
+        1.6
+      ],
+      "rings": [
+        [
+          "h3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.8
+      ],
+      "focus": {
+        "squares": [
+          "f5",
+          "h3",
+          "g2",
+          "g1"
+        ],
+        "at": 1.0,
+        "hold": 2.4,
+        "zoom": 1.25
+      }
+    },
+    {
+      "say": "Topalov fili alıyor. Ama bu hamleyi şahıyla değil, piyonuyla yapıyor.",
+      "move": "gxh3",
+      "movesAt": [
+        0.4
+      ],
+      "rings": [
+        [
+          "g1",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.6
+      ]
+    },
+    {
+      "say": "Beyaz şah bir hamle geride kalıyor. Siyah şah açılan yoldan e4'e giriyor.",
+      "moves": [
+        "Kf5",
+        "Kf2",
+        "Ke4"
+      ],
+      "movesAt": [
+        0.4,
+        1.6,
+        3.2
+      ],
+      "rings": [
+        [
+          "e4",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        4.4
+      ],
+      "pause": 0.3
+    },
+    {
+      "goto": "hamle",
+      "alt": true,
+      "tag": "Almazsa",
+      "say": "Peki beyaz fili almazsa? Bu kez fil piyonu yiyor, siyah üç piyon öne geçiyor.",
+      "moves": [
+        "Kf2",
+        "Kf5",
+        "Ke3",
+        "Bxg2"
+      ],
+      "movesAt": [
+        0.8,
+        1.8,
+        2.8,
+        3.8
+      ],
+      "label": {
+        "text": "+3 piyon",
+        "square": "e2",
+        "at": 4.6
+      },
+      "pause": 0.5,
+      "icon": false
+    },
+    {
+      "fen": "8/8/5pp1/3p4/p3k2P/2B4P/5K2/8 w - - 2 50",
+      "dive": "e4",
+      "tag": "Son",
+      "say": "Oyunda beyaz fil bir piyon alıyor. Ama siyahın vezir olmaya koşan iki piyonu var.",
+      "moves": [
+        "Bxf6",
+        "d4",
+        "Be7",
+        "Kd3"
+      ],
+      "movesAt": [
+        0.2,
+        1.6,
+        2.8,
+        3.9
+      ],
+      "rings": [
+        [
+          "d4",
+          "green"
+        ],
+        [
+          "a4",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        5.0,
+        5.4
+      ],
+      "focus": {
+        "squares": [
+          "a4",
+          "d4",
+          "e4",
+          "c3"
+        ],
+        "at": 3.4,
+        "hold": 3.0,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Tek fil iki ayrı piyonu durduramıyor. Topalov oyunu bırakıyor.",
+      "moves": [
+        "Bc5",
+        "Kc4",
+        "Be7",
+        "Kb3"
+      ],
+      "movesAt": [
+        0.1,
+        1.1,
+        2.1,
+        3.1
+      ],
+      "arrows": [
+        [
+          "d4",
+          "d1",
+          "blue"
+        ],
+        [
+          "a4",
+          "a1",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        4.0,
+        4.4
+      ],
+      "label": {
+        "text": "Topalov terk etti",
+        "square": "c6",
+        "at": 4.8
+      },
+      "pause": 1.0,
+      "focus": {
+        "squares": [
+          "a4",
+          "d4",
+          "b3",
+          "c4"
+        ],
+        "at": 2.6,
+        "hold": 4.0,
+        "zoom": 1.2
+      }
+    }
+  ],
+  "youtube": {
+    "titles": [
+      "Filini bedavaya verdi ve oyunu kazandı ♟️ Shirov, 1998",
+      "Topalov – Shirov 1998: 47...Fh3 hamlesinin sırrı | Chesslab",
+      "Bir fil, bir hamle, bir zafer: Linares 1998 | Satranç"
+    ],
+    "description": "Linares, 4 Mart 1998. Alexei Shirov, Veselin Topalov'a karşı son filini bir piyonun önüne bırakıyor. Fil bedava görünüyor, ama asıl kazandığı şey bir hamle: siyah şah, beyaz şahtan önce e4 karesine ulaşıyor.\n\nVideoda:\n• 47...Fh3!!: fil, piyonun önünde\n• Fil sıradan bir kareye giderse beyaz şah yolu kapatıyor\n• 48.gxh3 Şf5 49.Şf2 Şe4: siyah şah yarışı kazanıyor\n• Beyaz fili almazsa: 48.Şf2 Şf5 49.Şe3 Fxg2, siyah üç piyon önde\n• Son: bir fil, d ve a piyonlarını birlikte durduramıyor\n\nOyun: Veselin Topalov – Alexei Shirov, Linares 1998, 10. tur, 0-1. Hamleler gerçek oyun kaydından; yan yollar Stockfish ile doğrulandı.\n\n♟️ Chesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#shirov",
+      "#topalov",
+      "#oyunsonu",
+      "#filfedası"
+    ],
+    "tags": [
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "shirov",
+      "topalov",
+      "topalov shirov 1998",
+      "linares 1998",
+      "fil fedası",
+      "Bh3",
+      "oyunsonu",
+      "ayrı renk filler",
+      "satranç tarihi",
+      "bishop sacrifice",
+      "chess endgame",
+      "chess",
+      "chess shorts"
+    ],
+    "pinnedComment": "Fil gitti ama yol açıldı: siyah şah e4'e bir hamle önce vardı. Stockfish de kazancı yalnızca 47...Fh3 ile görüyor. ♟️",
+    "relatedVideo": "Morphy vezirini verdi: Opera Oyunu (1858)"
+  }
+}
