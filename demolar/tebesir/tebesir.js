@@ -65,6 +65,9 @@ export function yazi(metin, x, y, boyut, o = {}) {
   return { tur: 'yazi', metin, x, y, boyut, boy: metin.length * boyut * 0.9, renk: RENK.beyaz, basinc: 0.8, font: 'Patrick Hand', hiza: 'left', ...o };
 }
 
+let kayna = 0; // kare kare animasyonda çizginin canlı titremesi
+export const kaynat = (n) => { kayna = n; };
+
 // tek bir izi "oran" (0..1) kadar çizer; tebeşir ucunun yerini döndürür
 function izCiz(ctx, iz, oran) {
   if (oran <= 0) return null;
@@ -76,7 +79,21 @@ function izCiz(ctx, iz, oran) {
     ctx.fillText(iz.metin, x0, iz.y); ctx.restore();
     const f = oran * 40; return [x0 + g * oran, iz.y - iz.boyut * (0.32 + 0.3 * Math.sin(f))];
   }
-  const son = Math.max(1, Math.floor((iz.n.length - 1) * oran)); const r = rastgele(iz.tohum);
+  const cek = (n, w) => { ctx.lineWidth = w; ctx.beginPath(); n.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); };
+  ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = iz.renk;
+  if (iz.tur === 'hale') { ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; iz.hamle.forEach((h) => cek(h.n, iz.w)); ctx.globalCompositeOperation = 'source-over'; return null; }
+  if (iz.tur === 'blok') { // içi boş kalın harf: dış hat, içini sil, renkle tara
+    let kalan = iz.boy * oran; const acik = []; let uc = null;
+    for (const h of iz.hamle) { if (kalan <= 0) break; const s = Math.max(2, Math.ceil(h.n.length * Math.min(1, kalan / h.boy))); acik.push(h.n.slice(0, s)); uc = h.n[Math.min(s, h.n.length) - 1]; kalan -= h.boy; }
+    acik.forEach((n) => cek(n, iz.w)); ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = 1; acik.forEach((n) => cek(n, iz.ic)); ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = iz.dolgu; ctx.globalAlpha = 0.6; acik.forEach((n) => cek(n, iz.ic * 0.62)); return uc;
+  }
+  const son = Math.max(1, Math.floor((iz.n.length - 1) * oran));
+  if (iz.yuvarlak) { // kalın kontür: yuvarlak uç ve köşe, el titremesiyle iki geçiş
+    const q = rastgele(iz.tohum + kayna * 7919); const f = q() * 9; const g = q() * 9; const n = iz.n.slice(0, son + 1);
+    const tit = (a, b) => n.map(([x, y], i) => [x + Math.sin(i * 0.19 + f + b) * a, y + Math.sin(i * 0.23 + g + b) * a]);
+    ctx.globalAlpha = iz.basinc * 0.8; cek(tit(iz.w * 0.05, 0), iz.w * 0.92); ctx.globalAlpha = iz.basinc * 0.6; cek(tit(iz.w * 0.1, 2), iz.w * 0.74); return iz.n[son];
+  } const r = rastgele(iz.tohum);
   const f1 = r() * 9; const f2 = r() * 9; const sol = []; const sag = [];
   for (let i = 0; i <= son; i++) {
     const p = iz.n[i]; const a = iz.n[Math.max(0, i - 1)]; const b = iz.n[Math.min(iz.n.length - 1, i + 1)];

@@ -1,7 +1,7 @@
 // 3B okul tahtası sahnesi. window.kur(ayar) sahneyi kurar, window.kare(durum) bir kare çizer.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { ciz, rastgele, RENK } from './tebesir.js';
+import { ciz, kaynat, rastgele, RENK } from './tebesir.js';
 import { PARCALAR } from './gemi.js';
 
 const PPU = 200; // tahta birimi başına piksel
@@ -128,6 +128,14 @@ function silgiKur(x, y, z, don) {
   [u, k].forEach((m) => { m.castShadow = m.receiveShadow = true; g.add(m); }); g.position.set(x, y, z); g.rotation.y = don; return g;
 }
 
+// silgi: tahtadakini siler, ardında toz bırakır
+function sil2({ yol: sy, oran, w }) {
+  const n = Math.max(2, Math.ceil(sy.length * oran)); const cek = (cx, k, stil, kal, al) => { cx.save(); cx.setTransform(k, 0, 0, k, 0, 0); cx.globalCompositeOperation = stil; cx.globalAlpha = al; cx.lineWidth = kal; cx.lineJoin = cx.lineCap = 'round'; cx.strokeStyle = '#fff'; cx.beginPath(); sy.slice(0, n).forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.stroke(); cx.restore(); };
+  cek(S.tahta.cx, PPU, 'destination-out', w, 1);
+  if (!S.toz0) { S.toz0 = tuval(S.toz.width, S.toz.height); S.toz0.getContext('2d').drawImage(S.toz, 0, 0); }
+  const tx = S.toz.getContext('2d'); tx.filter = 'none'; tx.clearRect(0, 0, S.toz.width, S.toz.height); tx.drawImage(S.toz0, 0, 0); tx.filter = 'blur(5px)'; cek(tx, 60, 'source-over', w * 0.9, 0.24); S.tozDoku.needsUpdate = true;
+}
+
 window.kur = async (ayar) => {
   const { W, H, en, boy, tema: ad, gemi, yazilar } = ayar; const tema = TEMA[ad];
   await Promise.all(['Patrick Hand', 'Caveat Brush'].map((f) => document.fonts.load(`60px "${f}"`, 'Aşığİçö'))); 
@@ -143,7 +151,7 @@ window.kur = async (ayar) => {
   const duvar = new THREE.Mesh(new THREE.PlaneGeometry(70, 50), new THREE.MeshStandardMaterial({ color: tema.duvar, roughness: 1 })); duvar.position.z = -0.14; duvar.receiveShadow = true; sahne.add(duvar);
   // gemi parçaları
   S.grup = new THREE.Group(); S.gemi = new THREE.Group(); S.su = new THREE.Group(); S.grup.add(S.gemi, S.su); sahne.add(S.grup); S.parcalar = [];
-  for (const parca of PARCALAR) {
+  for (const parca of gemi ? PARCALAR : []) {
     const p = parcaKur(parca, gemi.olcek); const { kutu } = p; p.doku = doku(p.c); const md = doku(p.m, false);
     p.x = (kutu.x + kutu.w / 2 - 540) * gemi.olcek; p.y = -(kutu.y + kutu.h / 2 - 420) * gemi.olcek;
     const w = kutu.w * gemi.olcek; const h = kutu.h * gemi.olcek; p.geo = kabarikGeometri(parca, kutu, gemi.olcek);
@@ -152,7 +160,7 @@ window.kur = async (ayar) => {
     if (parca.gemi) { S.kes = S.kes || new THREE.Plane(new THREE.Vector3(0, 1, 0), 1e3); p.mesh.material.clippingPlanes = [S.kes]; p.mesh.material.clipShadows = true; }
     (parca.gemi ? S.gemi : S.su).add(p.mesh); S.parcalar.push(p);
   }
-  S.grup.position.set(gemi.x, gemi.y, 0);
+  if (gemi) S.grup.position.set(gemi.x, gemi.y, 0);
   // ışık
   const [guc, renk] = tema.gunes; const g = tema.pencere ? new THREE.DirectionalLight(renk, guc) : new THREE.SpotLight(renk, guc * 190, 60, 0.62, 0.85, 1.9);
   g.position.set(tema.pencere ? -9 : -6.5, 9.5, 12); g.castShadow = true; g.shadow.mapSize.set(4096, 4096); g.shadow.bias = -0.0006; g.shadow.normalBias = 0.02; g.shadow.radius = 5;
@@ -176,11 +184,19 @@ const kis = (x) => Math.max(0, Math.min(1, x)); const yum = (x) => { const t = k
 
 // durum: { zaman, cizim, kalkis, yat, bat, izler:[{iz, oran}], tahtaYazi, kamera:{p,h}, silgi, golge }
 window.kare = (d) => {
-  const { tahta, rnd, sahne, kamera, grup, gemi, su, ayar } = S; const o = ayar.gemi.olcek;
+  const { tahta, rnd, sahne, kamera, grup, gemi, su, ayar } = S; const o = ayar.gemi?.olcek;
   // tahtaya düz çizilenler (yazılar, oklar)
   tahta.cx.setTransform(1, 0, 0, 1, 0, 0); tahta.cx.clearRect(0, 0, tahta.c.width, tahta.c.height); let uc = null;
-  for (const { izler, oran } of d.tahta || []) { const u = ciz(tahta.cx, izler, oran); if (u && oran < 1) uc = { x: u.p[0] / PPU - ayar.W / 2, y: ayar.H / 2 - u.p[1] / PPU, renk: u.renk }; }
+  const liste = [...(d.tahta || []), ...(d.silme ? [{ silgi: true, oran: 1 }] : []), ...(d.sonra || [])];
+  for (const { izler, oran, alan, mat = [1, 0, 0, 1, 0, 0], kirp, canli, silgi } of liste) {
+    if (silgi) { sil2(d.silme); continue; } kaynat(canli ? d.adim || 0 : 0);
+    if (oran <= 0) continue; const cx = tahta.cx; cx.save(); if (kirp) { cx.beginPath(); cx.rect(...kirp); cx.clip(); } cx.setTransform(...mat);
+    if (alan && oran > 0) { cx.globalCompositeOperation = 'destination-out'; cx.globalAlpha = Math.min(1, oran * 3); cx.beginPath(); alan.forEach(([x, y], i) => (i ? cx.lineTo(x, y) : cx.moveTo(x, y))); cx.closePath(); cx.fill(); cx.globalCompositeOperation = 'source-over'; }
+    const u = ciz(cx, izler, oran); cx.restore(); if (u) u.p = [mat[0] * u.p[0] + mat[2] * u.p[1] + mat[4], mat[1] * u.p[0] + mat[3] * u.p[1] + mat[5]];
+    if (u && oran < 1) uc = { x: u.p[0] / PPU - ayar.W / 2, y: ayar.H / 2 - u.p[1] / PPU, renk: u.renk };
+  }
   tahta.doku.needsUpdate = true; const ucYazi = uc; uc = null;
+  if (ayar.gemi) {
   // gemi parçaları: çizim sırası, sonra tahtadan kalkış
   const sira = d.cizimSirasi || ['govde', 'direk', 'mizzen', 'ana', 'anaUst', 'on', 'onUst', 'dalgaArka', 'dalgaOrta', 'dalgaOn']; const boy = (p) => p.parca.iz.reduce((s, i) => s + i.boy, 0) ** 0.75;
   const T = S.parcalar.reduce((s, p) => s + boy(p), 0); let kalan = d.cizim * T;
@@ -201,6 +217,7 @@ window.kare = (d) => {
     for (const p of S.parcalar) if (p.parca.dalga) { parcaCiz(p, 1); const sol = p.x - p.kutu.w * o / 2 + ayar.gemi.x + ayar.W / 2; const ust = ayar.H / 2 - (p.y + p.kutu.h * o / 2 + ayar.gemi.y); cek(p.cx, PPU, -sol * PPU, -ust * PPU, 'destination-out', w, 0.9); p.doku.needsUpdate = true; p.mesh.visible = oran < 1; }
     if (!S.toz0) { S.toz0 = tuval(S.toz.width, S.toz.height); S.toz0.getContext('2d').drawImage(S.toz, 0, 0); }
     const tx = S.toz.getContext('2d'); tx.filter = 'none'; tx.clearRect(0, 0, S.toz.width, S.toz.height); tx.drawImage(S.toz0, 0, 0); tx.filter = 'blur(5px)'; cek(tx, 60, 0, 0, 'source-over', w * 0.9, 0.3); S.tozDoku.needsUpdate = true;
+  }
   }
   // tebeşir çubuğu
   S.cubuk.visible = !!uc && !d.cubukYok; if (uc) { S.cubuk.position.set(uc.x + 0.24, uc.y + 0.28, 0.42); S.cubuk.material.color.set(uc.renk); }
