@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — olta-tuzagi
 
-Video: `output/olta-tuzagi.mp4` (77 sn) · Kapak: `output/olta-tuzagi_kapak.jpg`
+Video: `output/olta-tuzagi.mp4` (69 sn) · Kapak: `output/olta-tuzagi_kapak.jpg`
 
 ## Başlık önerileri
 

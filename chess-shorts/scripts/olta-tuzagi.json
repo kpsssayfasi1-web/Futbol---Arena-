@@ -34,8 +34,8 @@
         ]
       ],
       "ringsAt": [
-        2.9,
-        5
+        2.76,
+        4.35
       ],
       "focus": {
         "squares": [
@@ -49,23 +49,19 @@
       }
     },
     {
-      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
       "dive": "e2",
       "tag": "İspanyol açılışı",
       "say": "Yemi dördüncü hamlede atıyorsun. Önce iki taraf da taşlarını çıkarıyor.",
       "moves": [
-        "e4",
-        "e5",
         "Nf3",
         "Nc6",
         "Bb5"
       ],
       "movesAt": [
-        0,
-        0.95,
-        1.9,
-        2.85,
-        3.8
+        0.45,
+        1.6,
+        2.65
       ]
     },
     {
@@ -75,8 +71,8 @@
         "O-O"
       ],
       "movesAt": [
-        0.3,
-        2.1
+        0.5,
+        1.9
       ],
       "rings": [
         [
@@ -85,14 +81,14 @@
         ]
       ],
       "ringsAt": [
-        3.6
+        3
       ]
     },
     {
       "say": "Atın öne atlıyor. Bu, oltanın ucundaki yem.",
       "move": "Ng4",
       "movesAt": [
-        0.3
+        0.4
       ],
       "tag": "Olta",
       "rings": [
@@ -102,14 +98,14 @@
         ]
       ],
       "ringsAt": [
-        2.4
+        2.6
       ]
     },
     {
       "say": "Rakip piyonuyla atını kovalıyor.",
       "move": "h3",
       "movesAt": [
-        0.4
+        0.5
       ],
       "arrows": [
         [
@@ -119,14 +115,14 @@
         ]
       ],
       "arrowsAt": [
-        1.5
+        1.3
       ]
     },
     {
       "say": "Atın kaçmıyor. Kenar piyonun ilerleyip onu koruyor.",
       "move": "h5",
       "movesAt": [
-        1.3
+        1.45
       ],
       "arrows": [
         [
@@ -136,14 +132,14 @@
         ]
       ],
       "arrowsAt": [
-        2.5
+        2.55
       ]
     },
     {
       "say": "Rakip yemi yutuyor. Oysa o atı orada bırakması gerekiyordu.",
       "move": "hxg4",
       "movesAt": [
-        0.4
+        0.55
       ],
       "glyph": "??",
       "pause": 0.3,
@@ -154,14 +150,14 @@
         ]
       ],
       "ringsAt": [
-        2.6
+        1.95
       ]
     },
     {
       "say": "Piyonunla geri alıyorsun ve kalenin önü bir anda açılıyor.",
       "move": "hxg4",
       "movesAt": [
-        0.3
+        0.6
       ],
       "lanes": [
         [
@@ -171,14 +167,14 @@
         ]
       ],
       "lanesAt": [
-        2.2
+        2.1
       ]
     },
     {
       "say": "Şimdi rakibin atı tehlikede. Geri çekiliyor ve ikinci hatasını yapıyor.",
       "move": "Ne1",
       "movesAt": [
-        2
+        2.05
       ],
       "glyph": "??",
       "arrows": [
@@ -189,14 +185,14 @@
         ]
       ],
       "arrowsAt": [
-        0.5
+        0.9
       ]
     },
     {
       "say": "Vezirin açılan hatta iniyor. Tek hamlede mat tehdidi var.",
       "move": "Qh4",
       "movesAt": [
-        0.4
+        0.7
       ],
       "tag": "Mat tehdidi",
       "arrows": [
@@ -207,14 +203,14 @@
         ]
       ],
       "arrowsAt": [
-        2.2
+        2.55
       ]
     },
     {
       "say": "Ama rakip piyonunu sürüyor ve şahına bir kaçış karesi açıyor.",
       "move": "f4",
       "movesAt": [
-        0.7
+        0.75
       ],
       "pause": 0.5,
       "rings": [
@@ -224,7 +220,7 @@
         ]
       ],
       "ringsAt": [
-        3
+        2.55
       ],
       "focus": {
         "squares": [
@@ -232,7 +228,7 @@
           "f2",
           "h1"
         ],
-        "at": 2.4,
+        "at": 2.2,
         "hold": 2.2,
         "zoom": 1.25
       }
@@ -241,7 +237,7 @@
       "say": "Şah çekmek için acele etmiyorsun. Önce küçük piyonun o kareyi kapatıyor.",
       "move": "g3",
       "movesAt": [
-        2.6
+        2.7
       ],
       "rings": [
         [
@@ -254,15 +250,25 @@
         ]
       ],
       "ringsAt": [
-        3.9,
-        4.2
+        3.65,
+        3.9
+      ],
+      "arrows": [
+        [
+          "h4",
+          "h1",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        0.3
       ]
     },
     {
       "say": "Rakip son çare olarak vezirini hattın ortasına atıyor.",
       "move": "Qh5",
       "movesAt": [
-        1.6
+        1.5
       ],
       "tag": "Son çare",
       "rings": [
@@ -272,14 +278,14 @@
         ]
       ],
       "ringsAt": [
-        2.7
+        2.4
       ]
     },
     {
       "say": "Vezirin onu alıyor. Hat yeniden açık.",
       "move": "Qxh5",
       "movesAt": [
-        0.3
+        0.5
       ],
       "lanes": [
         [
@@ -289,14 +295,14 @@
         ]
       ],
       "lanesAt": [
-        1.9
+        1.6
       ]
     },
     {
       "say": "Rakip bir atını daha alıyor. Artık çok geç.",
       "move": "Bxc6",
       "movesAt": [
-        0.3
+        0.5
       ],
       "pause": 0.5,
       "arrows": [
@@ -307,14 +313,24 @@
         ]
       ],
       "arrowsAt": [
-        2.3
-      ]
+        2.15
+      ],
+      "focus": {
+        "squares": [
+          "h5",
+          "h1",
+          "g1"
+        ],
+        "at": 1.5,
+        "hold": 2.6,
+        "zoom": 1.2
+      }
     },
     {
       "say": "Vezirin köşeye iniyor. Arkasında o hiç oynamayan kale var. Şah mat.",
       "move": "Qh1#",
       "movesAt": [
-        0.4
+        0.45
       ],
       "lanes": [
         [
@@ -324,13 +340,22 @@
         ]
       ],
       "lanesAt": [
-        2.2
+        1.6
       ],
       "banner": {
         "text": "Şah mat",
         "color": "red"
       },
-      "pause": 1
+      "pause": 1,
+      "rings": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.2
+      ]
     }
   ],
   "cover": {

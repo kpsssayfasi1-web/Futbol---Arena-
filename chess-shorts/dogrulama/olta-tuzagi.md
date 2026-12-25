@@ -5,8 +5,6 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 ## Hamleler
 
 - Vh1#: en iyi h5h1 (M1), oynanan M1
-- e4: en iyi g1f3 (0.34), oynanan 0.28
-- e5: en iyi e7e5 (-0.25), oynanan -0.25
 - Af3: en iyi g1f3 (0.26), oynanan 0.26
 - Ac6: en iyi b8c6 (-0.35), oynanan -0.35
 - Fb5: en iyi f1b5 (0.27), oynanan 0.27
