@@ -1,9 +1,9 @@
-# Chess Lab – Devir Notu (13 Aralık 2026)
+# Chesslab – Devir Notu (13 Aralık 2026)
 
-Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir. Kanal sahibinin TEK ve ANA kanalı Chess Lab'dir. Başka kanal projesi yok.
+Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir. Kanal sahibinin TEK ve ANA kanalı Chesslab'dir. Başka kanal projesi yok.
 
 ## Kanal
-- Türkçe satranç kanalı "Chess Lab", 5 Aralık 2026'da açıldı. Instagram: chesslab_tr.
+- Türkçe satranç kanalı "Chesslab", 5 Aralık 2026'da açıldı. Instagram: chesslab_tr.
 - Hedef: YouTube Partner Programı (sadece reklam geliri). 1 Şubat 2027'den itibaren yeni başvurularda şart: 1.000 abone + son 12 ayda 8.000 saat uzun video izlenmesi (ya da 90 günde 20 milyon Shorts izlenmesi, bu bizim için gerçekçi değil). Bu yüzden asıl motor UZUN VİDEOLAR.
 - Üretim: videoları Claude Code üretiyor, seslendirme ElevenLabs, 8-9 tahta tasarımı ve 3-4 taş stili karışık kullanılıyor.
 - Kanal sahibi telefondan çalışıyor, Python bilmiyor. Her adım basit anlatılmalı.
@@ -18,7 +18,7 @@ Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir
 - Uzun video tıklama oranı %5,4 ve yükseliyor.
 
 ## Format kararı (üç sütun)
-1. Laboratuvar deneyleri, ~%40: Stockfish ile kurulan, sonucu başka yerde olmayan deneyler. Kanalın adı (Chess Lab) bunun sözü.
+1. Laboratuvar deneyleri, ~%40: Stockfish ile kurulan, sonucu başka yerde olmayan deneyler. Kanalın adı (Chesslab) bunun sözü.
 2. "Bilmen gereken" dersler, ~%35: geniş kitle, aramadan izleyici getirir. Her birine bir deney/Stockfish dokunuşu eklenir (genel tekrar içerik özgünlük riski taşır).
 3. Türk satranç hikâyeleri, ~%25: Ediz Gürel, Yağız Kaan Erdoğmuş oyunları; tarihi oyunlar. Gerçek fotoğraf kullanılmaz, kapakta maskot + tahta.
 

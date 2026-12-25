@@ -1,10 +1,10 @@
-# Chess Lab: format havuzu ve üretim rehberi
+# Chesslab: format havuzu ve üretim rehberi
 
 Kanalın videoları 42 formatlık tek bir **format havuzundan** çıkar. Claude bu dosyadaki kurallara göre formatı ve konuyu
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
-## Yeni oturum: "Chess Lab için shorts videosu yapalım."
+## Yeni oturum: "Chesslab için shorts videosu yapalım."
 
 > **Shorts kalite standardı (17 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki görünüm, kurgu, zamanlama ve
 > kapak promptu standardıyla üretilir (referans: `scripts/vezir-sekiz-piyon.json`). Çelişen yerde o dosya geçerlidir.
@@ -19,7 +19,7 @@ Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru 
 Kullanıcı formatı ya da konuyu kendisi söylerse onu kullanır:
 
 ```
-Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
+Chesslab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 ```
 
 ### Seçim kuralları
@@ -33,7 +33,7 @@ Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 * İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
 * Otomatik seçim havuzu: **1, 2, 4, 5, 7–28**. Format 5 sayaçsız yapılır.
 * **3 (Bulmaca)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
-* **Uzun video formatları (6, 29–42)** Shorts oturumunda seçilmez; "Chess Lab için uzun video yapalım." denince
+* **Uzun video formatları (6, 29–42)** Shorts oturumunda seçilmez; "Chesslab için uzun video yapalım." denince
   bunlardan seçilir (aşağıda "Uzun videolar").
 * Son 3 videoda kullanılan formatlar seçilmez. Hiç üretilmemiş formatlar önce gelir.
 * İşlenmiş bir konu tekrarlanmaz (`GECMIS.md` ve `scripts/`).
@@ -102,7 +102,7 @@ Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir. Videod
 * **Ders** formatlarında anlatım eğitici ve adım adım. Sesli kapanış cümlesi yok (Shorts kuralı 12).
 * **Normal** formatlarda anlatım bir hikâye gibi akar: merak uyandıran kanca, gerilim, sonuç. Kural öğretme,
   "bu derste" ya da "ders" sözü yoktur. Cümleler yine kısa ve nettir, dolgu yoktur, duygu minimaldir.
-  Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
+  Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "♟️ Chesslab: satrancın en ilginç anları. Abone ol!"
   Açıklamada "Bu derste öğrenecekler" listesi yerine kısa bir "Videoda" listesi olur.
 * Doğrulama, mat görünümü, marka ve kapak kuralları iki türde de aynıdır.
 Pozisyonlar özgün kurgulanır (5, 10 ve 15 hariç) ve Stockfish ile (derinlik ≥ 24) doğrulanır.
@@ -122,7 +122,7 @@ Her formatın akışı ve kuralları aşağıda.
   6. kapanış
 * Yasak: malzeme sayımı cümlesi, "bu pozisyonu ben kurdum" cümlesi, mat sonrası özet ya da ders sahnesi.
 
-> Chess Lab için shorts videosu yapalım. Format: Laboratuvar Dersi. Konu: sen seç (ya da: "vezir fedası ile mat",
+> Chesslab için shorts videosu yapalım. Format: Laboratuvar Dersi. Konu: sen seç (ya da: "vezir fedası ile mat",
 > "piyon terfisiyle kazanç"). chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 2. Mat Deseni Dersi
@@ -136,7 +136,7 @@ Adı konmuş bir deseni öğretir.
   4. gerekirse `goto` ile yan varyant
 * Sayaç yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Mat Deseni Dersi. Konu: koridor matı. chess-shorts/FORMATLAR.md'deki kurallara uy.
+> Chesslab için shorts videosu yapalım. Format: Mat Deseni Dersi. Konu: koridor matı. chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 3. Bulmaca: Sen Bul
 
@@ -152,7 +152,7 @@ Kısa ve etkileşimli bir format.
 * Numara sırayla artar: `bulmaca-03`, `bulmaca-04`…
 * Otomatik seçilmez; yalnızca kullanıcı isterse yapılır. Soru videoda sorulur ve hemen videoda cevaplanır.
 
-> Chess Lab için shorts videosu yapalım. Format: Bulmaca, numara 3, zorluk orta. chess-shorts/FORMATLAR.md'deki kurallara uy.
+> Chesslab için shorts videosu yapalım. Format: Bulmaca, numara 3, zorluk orta. chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 4. Açılış Tuzağı
 
@@ -166,7 +166,7 @@ Bir açılıştaki yaygın tuzak: rakibin doğal görünen hatası ve cezası.
   5. "bu tuzağa düşmemek için…" tek cümle
 * Sayaç yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Açılış Tuzağı. Konu: sen seç (ya da: Fried Liver, Elephant Gambiti).
+> Chesslab için shorts videosu yapalım. Format: Açılış Tuzağı. Konu: sen seç (ya da: Fried Liver, Elephant Gambiti).
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 5. Efsane Oyunlar ve Etütler
@@ -181,7 +181,7 @@ Satranç tarihinden bir oyun ya da etüt.
 * Sayaç yok (eski `lasker` ve `saavedra` videolarında tek sayaç vardı).
 * Tarih, isim ve hamleler kaynağa göre doğrulanır.
 
-> Chess Lab için shorts videosu yapalım. Format: Efsane Oyunlar. Konu: Morphy'nin Opera Oyunu.
+> Chesslab için shorts videosu yapalım. Format: Efsane Oyunlar. Konu: Morphy'nin Opera Oyunu.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 6. Uzun Ders (yatay)
@@ -204,7 +204,7 @@ YouTube'un normal (yatay) videoları için 1920x1080 ders; süre ve giriş kural
 * `#shorts` hashtag'i kullanılmaz.
 * Uzun video oturumunda seçilir; ders formatıdır (%20 kuralına girer).
 
-> Chess Lab için uzun video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
+> Chesslab için uzun video yapalım. Format: Uzun Ders (yatay). Konu: sen seç (ya da: "8 taktik motifi",
 > "temel oyunsonu matları"). chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 7. Taktik Motif Dersi
@@ -218,7 +218,7 @@ Bir taktik motifini öğretir: çatal, şiş, açarak şah, saptırma, aşırı 
   4. kazanç: MAT ya da malzeme
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
+> Chesslab için shorts videosu yapalım. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 8. Oyunsonu Tekniği
@@ -232,7 +232,7 @@ Bilinmesi gereken bir oyunsonu tekniği: vezir + şah ile mat, kale + şah ile m
 * Her adım Stockfish'in en iyi hamlesiyle uyumlu olur; savunan taraf en uzun direnişi seçer (`node src/mateline.js`).
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Oyunsonu Tekniği. Konu: sen seç (ya da: "kale ve şahla mat").
+> Chesslab için shorts videosu yapalım. Format: Oyunsonu Tekniği. Konu: sen seç (ya da: "kale ve şahla mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 9. Taşın Gücü
@@ -245,7 +245,7 @@ Bir taşın en iyi işini gösterir: açık dosyadaki kale, merkezdeki at, fil �
   3. taşın etkisiyle kazanç
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Taşın Gücü. Konu: sen seç (ya da: "yedinci yataydaki kale").
+> Chesslab için shorts videosu yapalım. Format: Taşın Gücü. Konu: sen seç (ya da: "yedinci yataydaki kale").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 10. Hamle Hamle Bir Oyun
@@ -259,7 +259,7 @@ Stockfish'in kendine karşı oynadığı özgün bir oyun; ünlü bir oyun deği
 * Oyun `src/puzzlegen.js` ya da `src/mateline.js` ile üretilir; açılışın adı söylenebilir, oyuncu adı yoktur.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Hamle Hamle Bir Oyun. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Hamle Hamle Bir Oyun. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 11. Plan Dersi
@@ -273,7 +273,7 @@ Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu i
   4. kazanç
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Plan Dersi. Konu: sen seç (ya da: "zayıf kareye at").
+> Chesslab için shorts videosu yapalım. Format: Plan Dersi. Konu: sen seç (ya da: "zayıf kareye at").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 12. Savunma Dersi
@@ -289,7 +289,7 @@ Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle.
 * Stockfish'e göre tek kurtaran hamle olur; diğer savunmalar kaybeder.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç (ya da: "arka yatay matına karşı savunma").
+> Chesslab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç (ya da: "arka yatay matına karşı savunma").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 13. Kural ve İstisna
@@ -303,7 +303,7 @@ Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın 
   4. kuralı bozan hamleyle kazanç
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Kural ve İstisna. Konu: sen seç (ya da: "atı kenara koyma").
+> Chesslab için shorts videosu yapalım. Format: Kural ve İstisna. Konu: sen seç (ya da: "atı kenara koyma").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 14. Zayıf Kare
@@ -316,7 +316,7 @@ Tek bir karenin hikâyesi: f7, h7, arka yatay, zayıf renkli kareler.
   3. MAT ya da kazanç
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Zayıf Kare. Konu: sen seç (ya da: "f7 karesi").
+> Chesslab için shorts videosu yapalım. Format: Zayıf Kare. Konu: sen seç (ya da: "f7 karesi").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 15. Açılış Fikri
@@ -330,7 +330,7 @@ Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği 
 * Açılış hamleleri kaynağa göre doğrulanır; MAT şart değildir.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Açılış Fikri. Konu: sen seç (ya da: "İtalyan açılışı").
+> Chesslab için shorts videosu yapalım. Format: Açılış Fikri. Konu: sen seç (ya da: "İtalyan açılışı").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 16. Tek Hata
@@ -346,7 +346,7 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
 * Hata, Stockfish değerlendirmesinde açık bir düşüş yaratır.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Tek Hata. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Tek Hata. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 17. Ters Köşe
@@ -362,7 +362,7 @@ ya da kaybeden tarafın kurtuluşu.
 * Pozisyon özgündür; sürpriz Stockfish ile doğrulanır.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Ters Köşe. Konu: sen seç (ya da: "pat kurtarışı").
+> Chesslab için shorts videosu yapalım. Format: Ters Köşe. Konu: sen seç (ya da: "pat kurtarışı").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 18. Satranç Hikâyesi
@@ -378,7 +378,7 @@ tahtadaki kilit anı.
 * Tarih, isim, hamle ve olaylar kaynağa göre doğrulanır; `"verify": {"historical": true}`.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Satranç Hikâyesi. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
+> Chesslab için shorts videosu yapalım. Format: Satranç Hikâyesi. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 19. Motorun Hamlesi
@@ -394,7 +394,7 @@ geri çekilme, sessiz hamle, taş verme.
 * Pozisyon özgündür; hamle Stockfish'e göre tek çözümdür (`"verify": {"unique": true}` ya da `"only": true`).
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Motorun Hamlesi. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Motorun Hamlesi. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 20. Kıl Payı
@@ -409,7 +409,7 @@ Normal video. İki tarafın da mat tehdidi vardır; bir tempo kimin kazanacağı
 * Pozisyon özgündür; Stockfish ile doğrulanır (`node src/mateline.js`).
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Kıl Payı. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Kıl Payı. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 21. İlginç Bilgiler
@@ -425,7 +425,7 @@ terfiyle kazanılan oyunlar), tahtada gösterilerek.
   Başlık soru olmaz ("Biliyor muydun?" yerine "Satrançtaki en kısa mat").
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: İlginç Bilgiler. Konu: sen seç (ya da: "en kısa mat").
+> Chesslab için shorts videosu yapalım. Format: İlginç Bilgiler. Konu: sen seç (ya da: "en kısa mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 22. Ya Zafer Ya Felaket
@@ -440,7 +440,7 @@ Normal video. Bir taraf çılgın görünen bir feda oynar; video, fedanın sonu
 * Pozisyon özgündür; fedanın sonucu Stockfish ile doğrulanır. Kanca soru değil, düz cümledir.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Ya Zafer Ya Felaket. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Ya Zafer Ya Felaket. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 23. Acemi, Orta, Usta
@@ -458,7 +458,7 @@ Normal video. Aynı pozisyonda üç seviyenin hamlesi art arda gösterilir.
   beklemez ama kazancı (mat ya da +2) koruduğunu denetler.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Acemi, Orta, Usta. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Acemi, Orta, Usta. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 24. Şampiyonların Gafları
@@ -475,7 +475,7 @@ Deep Fritz karşısında 1 hamlelik matı görmemesi).
   edilmez, anlatım saygılıdır.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Şampiyonların Gafları. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Şampiyonların Gafları. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 25. Nadir Matlar
@@ -490,7 +490,7 @@ terfisiyle mat, piyonla mat.
 * Pozisyon özgündür, Stockfish ile doğrulanır; nadir hamle tek mat yolu olur (`"verify": {"unique": true}`).
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Nadir Matlar. Konu: sen seç (ya da: "rokla mat").
+> Chesslab için shorts videosu yapalım. Format: Nadir Matlar. Konu: sen seç (ya da: "rokla mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 26. İlk 5
@@ -504,7 +504,7 @@ Normal video. Bir konuda geri sayımlı sıralama: "en güzel 5 feda", "en hızl
 * Her pozisyon ayrı ayrı doğrulanır; tarihî oyunlarda kaynak, özgün pozisyonlarda Stockfish.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: İlk 5. Konu: sen seç (ya da: "en hızlı 5 mat").
+> Chesslab için shorts videosu yapalım. Format: İlk 5. Konu: sen seç (ya da: "en hızlı 5 mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 27. Seri Matlar
@@ -518,7 +518,7 @@ Normal video. Aynı fikirle (ör. arka yatay, vezir fedası, boğulmuş mat) art
 * Her pozisyon özgündür ve ayrı ayrı Stockfish ile doğrulanır; tempo hızlıdır, açıklama kısadır.
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Seri Matlar. Konu: sen seç (ya da: "arka yatay").
+> Chesslab için shorts videosu yapalım. Format: Seri Matlar. Konu: sen seç (ya da: "arka yatay").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ### 28. Yanlış Bilinenler
@@ -533,7 +533,7 @@ ve onun tutmadığı tek bir pozisyon.
 * Format 13 (Kural ve İstisna) ile aynı konu seçilmez. Ders formatı sayılır (%20 kuralına girer).
 * Sayaç yok, izleyiciye soru yok.
 
-> Chess Lab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
+> Chesslab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
 ## Uzun videolar (yatay, en az 8 dakika)
@@ -542,7 +542,7 @@ ve onun tutmadığı tek bir pozisyon.
 > (`chesslab-video/` 3B motoru, referans: GPT-6.3 – Fable 5.2 videosu) üretilir. Tek oyunda tek tahta teması; farklı
 > pozisyon ya da taktiklere geçişte temalı tahta geçişi. Format 6'daki eski 2B düzenin yerine geçer; çelişen yerde o dosya geçerlidir.
 
-Kullanıcı **"Chess Lab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–42)
+Kullanıcı **"Chesslab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–42)
 birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düzen format 6'daki gibidir
 (`"layout": "landscape"`, `chapter` + `fen` ile bölümler, 1280x720 kapak).
 
@@ -593,7 +593,7 @@ Normal. Tarihî bir maçın ya da rekabetin hikâyesi: Fischer–Spassky 1972, K
 * Bölümler: arka plan → gerilim → 2–4 kilit oyun (her biri ayrı bölüm) → sonuç ve olayın satrança etkisi.
 * Kişiler ve olaylar kaynağa göre doğrulanır; söylenmemiş söz ya da uydurma ayrıntı yoktur.
 
-> Chess Lab için uzun video yapalım. Format: Satranç Belgeseli. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
+> Chesslab için uzun video yapalım. Format: Satranç Belgeseli. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
 
 ### 30. Ölümsüz Oyun
 
@@ -602,7 +602,7 @@ Normal. Efsane tek bir oyun baştan sona, hikâye gibi: Ölümsüz Oyun (1851), 
 * Bölümler: oyunun öncesi → açılış (`fast`) → kırılma anları → final kombinasyonu.
 * Açılış sahnesinde final pozisyonu gösterilir, sonucu söylenmez.
 
-> Chess Lab için uzun video yapalım. Format: Ölümsüz Oyun. Konu: sen seç.
+> Chesslab için uzun video yapalım. Format: Ölümsüz Oyun. Konu: sen seç.
 
 ### 31. Dünya Şampiyonları
 
@@ -611,7 +611,7 @@ Normal. Bir dünya şampiyonunun hikâyesi ve tahtadaki 3–4 imza anı.
 * Bölümler: kim olduğu → yükselişi → imza anları (her biri bir bölüm) → mirası.
 * Hayat bilgileri kaynağa göre doğrulanır; kişi hakkında yorum değil, bilinen olgular anlatılır.
 
-> Chess Lab için uzun video yapalım. Format: Dünya Şampiyonları. Konu: sen seç (ya da: "Capablanca").
+> Chesslab için uzun video yapalım. Format: Dünya Şampiyonları. Konu: sen seç (ya da: "Capablanca").
 
 ### 32. En İyi 10
 
@@ -621,7 +621,7 @@ Normal. Geri sayımlı büyük sıralama: "en güzel 10 vezir fedası", "en büy
   söylenmeden gösterilir.
 * Her madde ayrı doğrulanır; sıralama ölçütü girişte tek cümleyle söylenir.
 
-> Chess Lab için uzun video yapalım. Format: En İyi 10. Konu: sen seç (ya da: "en güzel 10 vezir fedası").
+> Chesslab için uzun video yapalım. Format: En İyi 10. Konu: sen seç (ya da: "en güzel 10 vezir fedası").
 
 ### 33. Kolaydan İmkânsıza
 
@@ -631,7 +631,7 @@ Normal. Giderek zorlaşan 8–10 pozisyon; her biri gösterilir ve çözülür. 
 * Son pozisyon girişte gösterilir: "Sonuncusunu çok az oyuncu bulur."
 * Pozisyonlar özgündür ve tek çözümlüdür (`"verify": {"unique": true}`).
 
-> Chess Lab için uzun video yapalım. Format: Kolaydan İmkânsıza. Konu: sen seç (ya da: "vezir fedaları").
+> Chesslab için uzun video yapalım. Format: Kolaydan İmkânsıza. Konu: sen seç (ya da: "vezir fedaları").
 
 ### 34. Maç Anlatımı
 
@@ -640,7 +640,7 @@ Normal. Stockfish'in kendine karşı oynadığı özgün bir oyun, futbol spiker
 * Bölümler: açılış → orta oyun → kriz → final. Sakin bölümler `fast`, kritik anlar ayrı sahnede.
 * Oyuncu adı yoktur ("Beyaz", "Siyah"); oyun `src/mateline.js` ile üretilir ve doğrulanır.
 
-> Chess Lab için uzun video yapalım. Format: Maç Anlatımı. Konu: sen seç (ya da: "Sicilya'da çılgın bir oyun").
+> Chesslab için uzun video yapalım. Format: Maç Anlatımı. Konu: sen seç (ya da: "Sicilya'da çılgın bir oyun").
 
 ### 35. Tuzak Derlemesi
 
@@ -649,7 +649,7 @@ Normal. Bir açılışın ya da bir seviyenin en tehlikeli 5–8 tuzağı, her b
 * Her bölüm: tuzağa giden hamleler (`fast`) → tuzak (`??`) → ceza (MAT ya da büyük kazanç) → tuzaktan kaçış tek cümle.
 * Hamleler kaynağa ya da Stockfish'e göre doğrulanır.
 
-> Chess Lab için uzun video yapalım. Format: Tuzak Derlemesi. Konu: sen seç (ya da: "İtalyan oyununun tuzakları").
+> Chesslab için uzun video yapalım. Format: Tuzak Derlemesi. Konu: sen seç (ya da: "İtalyan oyununun tuzakları").
 
 ### 36. Açılış Rehberi
 
@@ -658,7 +658,7 @@ Ders. Bir açılışın fikri, tipik planları ve tuzakları; aramalarda sık ar
 * Bölümler: ilk hamleler ve fikir → beyazın planı → siyahın planı → en yaygın tuzak → tipik orta oyun.
 * Açılış hamleleri kaynağa göre doğrulanır; %20 ders kuralına girer.
 
-> Chess Lab için uzun video yapalım. Format: Açılış Rehberi. Konu: sen seç (ya da: "Londra sistemi").
+> Chesslab için uzun video yapalım. Format: Açılış Rehberi. Konu: sen seç (ya da: "Londra sistemi").
 
 ### 37. Satranç Gizemleri
 
@@ -668,7 +668,7 @@ Normal. Sırlarla ya da tartışmalarla dolu gerçek olaylar: 1770'te ortaya ç�
 * Bölümler: olay → iddialar → tahtadaki kilit an(lar) → ortaya çıkan gerçek ya da hâlâ açık kalan soru (anlatımda düz cümle).
 * Olaylar kaynağa göre doğrulanır; kanıtlanmamış iddia "iddia" diye söylenir, kesin bilgi gibi sunulmaz.
 
-> Chess Lab için uzun video yapalım. Format: Satranç Gizemleri. Konu: sen seç (ya da: "Mekanik Türk").
+> Chesslab için uzun video yapalım. Format: Satranç Gizemleri. Konu: sen seç (ya da: "Mekanik Türk").
 
 ### 38. Unutulan Dâhiler
 
@@ -678,7 +678,7 @@ dünya şampiyonlarını yenen Vera Menchik.
 * Bölümler: kim olduğu → yükselişi → tahtadaki 2–3 imza anı → neden unutulduğu, mirası.
 * Hayat bilgileri ve oyunlar kaynağa göre doğrulanır (`"verify": {"historical": true}`).
 
-> Chess Lab için uzun video yapalım. Format: Unutulan Dâhiler. Konu: sen seç (ya da: "Paul Morphy").
+> Chesslab için uzun video yapalım. Format: Unutulan Dâhiler. Konu: sen seç (ya da: "Paul Morphy").
 
 ### 39. Handikap Maçları
 
@@ -690,7 +690,7 @@ karşı"). Başlık soru değil, düz cümledir.
   `maclar/<ad>.json`'a yazılır, aynı adla ikinci kez oynatılamaz. Ayarlar (derinlik, beceri seviyesi) açıklamada yazılır.
   Sonuç ne çıkarsa o anlatılır, sonuç seçilmez. Senaryoda `"verify": {"historical": true}`: hamleler gerçek kayıttır.
 
-> Chess Lab için uzun video yapalım. Format: Handikap Maçları. Konu: sen seç (ya da: "vezirsiz Stockfish").
+> Chesslab için uzun video yapalım. Format: Handikap Maçları. Konu: sen seç (ya da: "vezirsiz Stockfish").
 
 ### 40. Açılış Turnuvası
 
@@ -700,7 +700,7 @@ sonunda bir şampiyon açılış çıkar.
 * Bölümler: kura → çeyrek final → yarı final → final. Girişte final pozisyonu sonucu söylenmeden gösterilir.
 * Maçlar gerçekten oynatılır, ayarlar her maçta aynıdır ve açıklamada yazılır; beraberlikte kural girişte söylenir.
 
-> Chess Lab için uzun video yapalım. Format: Açılış Turnuvası. Konu: sen seç (ya da: "8 popüler açılış").
+> Chesslab için uzun video yapalım. Format: Açılış Turnuvası. Konu: sen seç (ya da: "8 popüler açılış").
 
 ### 41. Ekrandaki Satranç
 
@@ -711,7 +711,7 @@ gerçek bir Spassky–Bronstein oyunu olması gibi.
 * Videoda filmden görüntü, ses ya da afiş kullanılmaz; yalnızca tahta ve anlatım. Film adları ve pozisyonlar
   kaynağa göre doğrulanır.
 
-> Chess Lab için uzun video yapalım. Format: Ekrandaki Satranç. Konu: sen seç.
+> Chesslab için uzun video yapalım. Format: Ekrandaki Satranç. Konu: sen seç.
 
 ### 42. Satranç Rekorları
 
@@ -721,7 +721,7 @@ oyunlar.
 * Her rekor bir bölümdür; en şaşırtıcısı sona saklanır ve girişte anılır.
 * Her sayı ve tarih kaynağa göre doğrulanır ve `source` alanına yazılır.
 
-> Chess Lab için uzun video yapalım. Format: Satranç Rekorları. Konu: sen seç.
+> Chesslab için uzun video yapalım. Format: Satranç Rekorları. Konu: sen seç.
 
 ## Anlatım dili (2026-12-14'ten beri, her videoda)
 
@@ -831,10 +831,10 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
 7. **Kapak:** YouTube'a yüklenen kapak `KAPAK-STILI.md` stilindedir (ChatGPT, İngilizce prompt). Otomatik kapak `cover` bölümü. İki satır başlık (ikinci satır `*vurgulu*`), çıkartma ve maskot tahtayı kapatmayacak şekilde konumlanır.
 8. **YouTube bilgileri:** `youtube` bölümünde şunlar olur:
    * 3 başlık
-   * açıklama, sonunda: ders formatlarında "♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
-     normal formatlarda "♟️ ChessLab: satrancın en ilginç anları. Abone ol!"
+   * açıklama, sonunda: ders formatlarında "♟️ Chesslab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+     normal formatlarda "♟️ Chesslab: satrancın en ilginç anları. Abone ol!"
    * en fazla 15 hashtag; `#chesslab` her zaman olur
-   * etiketler, ilk etiket her zaman "chess lab"
+   * etiketler, ilk etiket her zaman "chesslab", ikincisi "chess lab" (eski yazımla arayanlar için)
    * sabit yorum
    * `node src/publish.js` sınırları kontrol eder.
 9. **Doğrulama (2026-12-06'dan beri, her videoda zorunlu; hata payı yok):** `node src/verify.js scripts/<id>.json`
@@ -852,7 +852,7 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * Oyunsonlarında `"verify": {"mode": "result"}`: her hamle kazancı ya da beraberliği korur (mat mesafesi değil sonuç).
    * Başlık, alt başlık ve kapak yazısı büyük harfle çıktığı için kare adı içeremez ("g3" → "G3" yanlış olur);
      kare adları balon yazısında (`caption`) ve çıkartmada kullanılır.
-   * Uyarılar (soru işareti, ayrık "Chess Lab") rapora yazılır ve üretimden önce giderilir.
+   * Uyarılar (soru işareti, eski "Chess Lab" ya da "ChessLab" yazımı) rapora yazılır ve üretimden önce giderilir.
    * Ayrıca her videonun kontrol kareleri (`--stills`) açılıp gözle bakılır: taşlar, oklar, yazılar ve CHESSLAB etiketi.
 10. **Teslim:** üretilenler şunlardır:
    * `output/<id>.mp4` (yalnızca yerelde; `.gitignore`'da)
