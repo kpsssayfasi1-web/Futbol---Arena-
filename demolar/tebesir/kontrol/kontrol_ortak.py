@@ -37,14 +37,14 @@ def kaynak_metni(kod: str, sayfa: str, indir: str | None) -> str:
 
 
 def turkce_sayilar(metin: str) -> set[float]:
-    metin = metin.replace("Voyager 1", "Voyager")
+    metin = metin.replace("Voyager 1", "Voyager").replace("Salyut 7", "Salyut")
     return {float(s.rstrip(".,").replace(".", "").replace(",", ".")) for s in re.findall(r"\d[\d.,]*", metin)}
 
 
-YAZIYLA = {"eight": "8", "three": "3"}
+YAZIYLA = {ad: str(i) for i, ad in enumerate("one two three four five six seven eight nine ten".split(), 1)}
 
 
 def ingilizce_sayilar(metin: str) -> set[float]:
-    metin = re.sub("|".join(YAZIYLA), lambda m: YAZIYLA[m[0]], metin)
+    metin = re.sub(rf"\b({'|'.join(YAZIYLA)})\b", lambda m: YAZIYLA[m[0]], metin)
     metin = re.sub(r"(?<=\d) (?=000\b)", "", metin)
     return {float(s.rstrip(".,").replace(",", "")) for s in re.findall(r"\d[\d.,]*", metin)}

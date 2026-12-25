@@ -53,7 +53,6 @@ def anlatim_sorunlari(cumleler: list[str], i: int) -> list[str]:
 
 
 def denetle(senaryo) -> list[dict]:
-    from hesap_yildiz import SOYLENEN
     from modeller import cevir
     satirlar = [(bolum, c[0], c[1:]) for bolum, _, _, cumleler in senaryo.BOLUMLER for c in cumleler]
     metinler = [s[1] for s in satirlar]
@@ -63,7 +62,7 @@ def denetle(senaryo) -> list[dict]:
     bagimsiz = cevir(metinler)
     sonuc = []
     for i, (bolum, metin, dayanaklar) in enumerate(satirlar):
-        sorun = dayanak_sorunlari(metin, dayanaklar, kaynaklar, adlar, SOYLENEN) + anlatim_sorunlari(metinler, i)
+        sorun = dayanak_sorunlari(metin, dayanaklar, kaynaklar, adlar, senaryo.SOYLENEN) + anlatim_sorunlari(metinler, i)
         sorun += [f"YAZIM: {s} ({', '.join(yazim[s])})" for s in sozcukler(metin) if yazim.get(s)]
         sonuc.append({"bolum": bolum, "metin": metin, "dayanak": dayanaklar, "bagimsiz": bagimsiz[i], "sorun": sorun})
     return sonuc

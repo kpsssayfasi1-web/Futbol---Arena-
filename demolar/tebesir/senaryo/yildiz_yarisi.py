@@ -4,6 +4,8 @@ Her cümle: (metin, dayanak, ...). Dayanak YORUM (anlatım, bilgi iddiası deği
 (kaynak kodu, kaynakta aynen geçen cümle parçası). Denetim, alıntının kaynakta gerçekten geçtiğini sınar.
 """
 
+from hesap_yildiz import SOYLENEN  # noqa: F401  (denetim okur)
+
 BASLIK = "Yıldızlara Giden İlk Gemi Neden Son Varabilir?"
 BASLIK_ADAYLARI = ["En Yakın Yıldıza Gitmek İçin Neden Beklemeliyiz?", "En Yakın Yıldıza Ne Zaman Yola Çıkmalıyız?"]
 
