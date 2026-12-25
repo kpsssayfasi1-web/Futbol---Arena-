@@ -156,7 +156,7 @@ def gemi(kam, kalin=46):
     for x0, y, xs in ((-.09, 1.24, (-.30, -.245, -.19, -.135)), (.65, 1.14, (.42, .47, .52, .57)), (-.70, 1.02, (-.80, -.76, -.72))):
         for x in xs: uq = (x + 1) / 1.92; c.cizgi([bordaP(uq, .96), [x0, y, 0]], 11, .8, kim='halat', **ip)
         for f in (.14, .27, .40, .53): P = [bordaP((x + 1) / 1.92, .96) * (1 - f) + np.array([x0, y, 0]) * f for x in (xs[0], xs[-1])]; c.cizgi(P, 8, .7, kim='halat', **ip)
-    for a, b in (((-.10, 1.98, 0), (.655, 1.16, 0)), ((.66, 1.77, 0), (1.60, .80, 0)), ((.65, 1.12, 0), (1.28, .63, 0)), ((-.72, 1.40, 0), (-.09, .66, 0))): c.cizgi([a, b], 12, .85, kim='halat', **ip)
+    for a, b in (((-.10, 1.98, 0), (.655, 1.16, 0)), ((.66, 1.77, 0), (1.60, .80, 0)), ((-.72, 1.40, 0), (-.09, .66, 0))): c.cizgi([a, b], 12, .85, kim='halat', **ip)
     dal['direk'] = (basla, len(c.h)); basla = len(c.h)
     # 5) yelkenler: kumaşın kıvrımı boyunca dikey tarama + kalın dış çizgi
     for ad, G in Y.items():

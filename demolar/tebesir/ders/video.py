@@ -1,7 +1,7 @@
 """python3 video.py kare 1.2,5 | python3 video.py parca 0 120 | python3 video.py olay
 Tahta sırayla çizilir; kamera, tebeşir çubuğu ve dökülen toz her karede üstüne biner."""
 import sys, os, json, time, importlib, cv2, numpy as np
-_D = importlib.import_module(os.environ.get('DERS', 'ders2')); W, H, SURE, ZAMAN, KAMERA, plan, zemin = (getattr(_D, k) for k in 'W H SURE ZAMAN KAMERA plan zemin'.split()); CUBUK = getattr(_D, 'CUBUK', False)
+_D = importlib.import_module(os.environ.get('DERS', 'ders2')); W, H, SURE, ZAMAN, KAMERA, plan, zemin = (getattr(_D, k) for k in 'W H SURE ZAMAN KAMERA plan zemin'.split()); CUBUK = getattr(_D, 'CUBUK', False); KALEM = getattr(_D, 'KALEM', False)
 from motor import RENK
 EN, BOY, FPS = 1080, 1920, 30
 
@@ -62,7 +62,8 @@ class Sahne:
         X, Y = int(max(0, x0 - 6)), int(max(0, y0 - 6)); K = s.T.kare[Y:int(min(H, y0 + gh + 8)), X:int(min(W, x0 + gw + 8))]
         if z < .95: K = cv2.GaussianBlur(K, (0, 0), .42 / z)
         I = cv2.warpAffine(K, np.float32([[z, 0, (X - x0) * z], [0, z, (Y - y0) * z]]), (EN, BOY), flags=cv2.INTER_CUBIC if z > .95 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32) / 255
-        s.toz(I, f, x0, y0, z); u = s.uclar[f]
+        if not KALEM: s.toz(I, f, x0, y0, z)
+        u = s.uclar[f]
         if u and CUBUK:
             ad = tuple(np.round(u[2], 3)); 
             if ad not in s.CB: s.CB[ad] = cubuk(next(k for k, v in RENK.items() if np.allclose(v, u[2])))
@@ -70,7 +71,7 @@ class Sahne:
             w = lambda q, N: cv2.warpAffine(q, N, (EN, BOY), flags=cv2.INTER_AREA if m < .6 else cv2.INTER_LINEAR); a = w(A, M)[..., None]; I *= 1 - w(G, Mg)[..., None]; I = I * (1 - a) + w(C, M) * a
         return np.clip(I * 255 + s.serpme(f), 0, 255).astype(np.uint8)
 
-    def serpme(s, f): r = np.random.default_rng(f % 9); return cv2.resize(r.normal(0, 1.5, (BOY // 2, EN // 2)).astype(np.float32), (EN, BOY))[..., None]
+    def serpme(s, f): r = np.random.default_rng(f % 9); return cv2.resize(r.normal(0, .8 if KALEM else 1.5, (BOY // 2, EN // 2)).astype(np.float32), (EN, BOY))[..., None]
 
     def toz(s, I, f, x0, y0, z):
         """Uçtan dökülen tebeşir tozu: küçük taneler, yer çekimiyle süzülür."""
@@ -93,5 +94,5 @@ if __name__ == '__main__':
         for f in range(a, b): p.stdin.write(S.kare(f).tobytes())
         p.stdin.close(); assert p.wait() == 0
     elif k == 'olay':
-        H_ = [[a, b, h.w, h.top, float(h.p.mean()), ad, int(h.kati < .9), float(kamera((a + b) / 2)[2])] for a, b, h, ad in S.L]; json.dump(dict(sure=SURE, anlatim=getattr(_D, 'ANLATIM', False), olay=H_), open('cikti/olay.json', 'w'))
+        H_ = [[a, b, h.w, h.top, float(h.p.mean()), ad, int(h.kati < .9), float(kamera((a + b) / 2)[2])] for a, b, h, ad in S.L]; json.dump(dict(sure=SURE, kalem=KALEM, anlatim=getattr(_D, 'ANLATIM', False), olay=H_), open('cikti/olay.json', 'w'))
     print(k, sys.argv[2:], round(time.time() - t0, 1), 'sn')

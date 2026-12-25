@@ -23,6 +23,8 @@ Gerekenler: `pip install numpy numba opencv-python-headless piper-tts` ve ffmpeg
 - `anlatim.py`: geçici yerel ses ve kelime zamanları. **Ses modeli (piper tr_TR-dfki, CC BY-NC-SA) yalnız taslak içindir, yayında kullanılamaz**
 - `ders2.py`: tahta planı, kelimeye bağlı zamanlar ve kamera; `video.py`: kareler; `ses.py`: ses karışımı
 
+- `kalem.py`, `ders3.py`: ikinci stil adayı, **beyaz tahta ve renkli tahta kalemi**. Aynı ders, ses, zaman ve kamera; yalnız malzeme değişir. Üretmek için `DERS=ders3 ./uret.sh cikti/kalem.mp4`. Tebeşir mi kalem mi, henüz karar verilmedi
+
 ```bash
 cd ders && mkdir -p cikti/ses-model
 U=https://huggingface.co/rhasspy/piper-voices/resolve/main/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx

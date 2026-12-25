@@ -34,7 +34,7 @@ def _g2(x, y, seed):
 
 
 @nb.njit(cache=True, fastmath=True)
-def _uzaklik(px, py, S, x0, y0, H, W, R, D, SS, UU, n0, n1):
+def _uzaklik(px, py, S, x0, y0, H, W, R, D, SS, UU, n0, n1, kut):
     D[:] = 1e9
     for i in range(n0, n1):
         ax = px[i] - x0; ay = py[i] - y0; bx = px[i + 1] - x0; by = py[i + 1] - y0
@@ -48,7 +48,7 @@ def _uzaklik(px, py, S, x0, y0, H, W, R, D, SS, UU, n0, n1):
                 ex = x - ax - dx * tc; ey = y - ay - dy * tc
                 if (t < 0 and i == 0) or (t > 1 and i == len(px) - 2):  # uçlar yuvarlak değil, küt
                     boy = (t * L if t < 0 else (t - 1) * L); yan = ((x - ax) * dy - (y - ay) * dx) / L
-                    d = np.sqrt((boy * 2.4) ** 2 + yan * yan)
+                    d = np.sqrt((boy * kut) ** 2 + yan * yan)
                 else: d = np.sqrt(ex * ex + ey * ey)
                 if d < D[y, x]:
                     D[y, x] = d; SS[y, x] = S[i] + L * tc; UU[y, x] = d if ((x - ax) * dy - (y - ay) * dx) > 0 else -d
@@ -142,7 +142,7 @@ class Tahta:
         if self._kopya and self._kopya[0] is h: self.A[y0:y1, x0:x1] = self._kopya[1]; self.C[y0:y1, x0:x1] = self._kopya[2]
         elif oran < 1: self._kopya = (h, self.A[y0:y1, x0:x1].copy(), self.C[y0:y1, x0:x1].copy())
         n1 = max(1, int(round(oran * (len(h.x) - 1)))); D = np.empty((y1 - y0, x1 - x0), np.float32); S = np.zeros_like(D); U = np.zeros_like(D)
-        _uzaklik(h.x, h.y, h.s, x0, y0, *D.shape, h.w0.max() * 1.0 + 2, D, S, U, 0, n1)
+        _uzaklik(h.x, h.y, h.s, x0, y0, *D.shape, h.w0.max() * 1.0 + 2, D, S, U, 0, n1, 2.4)
         _sur(self.A, self.C, self.T, D, S, U, x0, y0, h.w0, h.w0, h.p, h.top, h.renk, h.seed, h.kati, h.cizgili, h.net)
         if oran >= 1: self._kopya = None
         return x0, y0, x1, y1
