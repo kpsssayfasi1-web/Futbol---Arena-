@@ -21,6 +21,12 @@ Short, kurgu ve yayın sonrası. İşin adımına uyan beceri, o adıma başlama
 | Kanal sahibinin kendi ses ya da görüntü kaydı | `yt-edit` |
 | Yayın sonrası: izlenme eğrisi, yorumlar, kanalın geneli | `yt-retention`, `yt-comment`, `yt-audit` |
 
+**Sıra (her becerinin açıldığı an):**
+1. Konu belli değilse `yt-viral`.
+2. Senaryodan önce `yt-script`. Senaryo işinde ilk açılan beceri budur.
+3. Senaryo **yazılıp bittikten sonra** `dopamin`. Ortada yazılmış senaryo yokken açılmaz.
+4. Senaryo onaylanınca `yt-package`, `yt-seo`, uzun videoda `yt-chapters`.
+
 Teslimde hangi becerilerin kullanıldığı tek satırda söylenir. Bir beceri açılamazsa bu da söylenir.
 
 **Çelişkide sıra:** kanal sahibinin o anki isteği, kanalın kendi kuralları (bu dosya ve kanalın kural dosyaları), en son `yt-*`.
