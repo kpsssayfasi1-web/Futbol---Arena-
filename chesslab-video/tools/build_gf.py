@@ -35,6 +35,7 @@ VOICE_RATIO = 0.81       # gerçek ses / tahmini süre (GPT – Fable videosu: 4
 BOOK_PLIES = getattr(SC, "BOOK_PLIES", 16)   # GPT videosu: 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
 OVERRIDE = getattr(SC, "OVERRIDE", {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
                                     64: "ok", 101: "blunder", 102: "great", 120: "best", 122: "best"})
+MULTI = getattr(SC, "MULTI", False)   # her bölümü ayrı pozisyon olan video (tools/multi.py, src/gfm.js)
 N_PLIES = 0              # oyun kaydındaki yarım hamle sayısı (build_plies doldurur)
 TR = str.maketrans({"K": "Ş", "Q": "V", "R": "K", "B": "F", "N": "A"})
 
@@ -138,10 +139,8 @@ def position_list(board):
     return sorted(pos)
 
 
-def check_lines():
-    hp = getattr(SC, "HOOK_PLIES", [HOOK_PLY + 1, N_PLIES])
-    expect = list(range(HOOK_PLY + 1, N_PLIES + 1)) if SHORT else list(range(hp[0], hp[1] + 1)) + list(range(1, N_PLIES + 1))
-    got = []
+def check_words():
+    """Her cümle: en fazla 14 kelime, vurgu kelimeleri cümlede var, yasak kelime yok."""
     for ch in SC.CHAPTERS:
         for k, L in enumerate(ch["lines"]):
             words = L["s"].split()
@@ -153,6 +152,15 @@ def check_lines():
             for bad in ["efsane", "şok", "inanılmaz", "abone", "yorum"]:
                 if bad in L["s"].lower():
                     errors.append(f"{ch['id']} {k+1}: yasak kelime: {bad}")
+
+
+def check_lines():
+    check_words()
+    hp = getattr(SC, "HOOK_PLIES", [HOOK_PLY + 1, N_PLIES])
+    expect = list(range(HOOK_PLY + 1, N_PLIES + 1)) if SHORT else list(range(hp[0], hp[1] + 1)) + list(range(1, N_PLIES + 1))
+    got = []
+    for ch in SC.CHAPTERS:
+        for k, L in enumerate(ch["lines"]):
             if "p" in L:
                 got += list(range(L["p"][0], L["p"][1] + 1))
     if got != expect:
@@ -203,6 +211,9 @@ def timeline(durs):
                  start=ch.get("start", ""), lines=[])
         if ch.get("clocks"):
             C["clocks"] = True
+        for key in ("rank", "sen", "cam"):       # çok pozisyonlu videolar (tools/multi.py)
+            if key in ch:
+                C[key] = ch[key]
         if ci > 0:
             t += 0.3
         C["T"] = round(t, 3)
@@ -219,7 +230,7 @@ def timeline(durs):
             sp = speech_of(ch["id"], k)
             if sp:
                 M["sp"] = sp
-            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner", "clock", "think", "bonus"):
+            for key in ("ar", "hl", "card", "cam", "fx", "drop", "banner", "clock", "think", "bonus", "back", "fiyat", "fis"):
                 if key in L:
                     M[key] = L[key]
             if "chips" in L:
@@ -258,8 +269,13 @@ def timeline(durs):
 
 
 def main():
-    plies = build_plies()
-    check_lines()
+    if MULTI:
+        import multi
+        plies, segs, prices = multi.build(SC, EVAL, errors)
+        check_words()
+    else:
+        plies = build_plies()
+        check_lines()
     if "--audio" in sys.argv:
         tm = json.load(open(TIMING, encoding="utf-8"))
         if SHORT:  # uzun videonun zamanlamasından seçilen cümleler
@@ -276,6 +292,12 @@ def main():
     else:
         durs = estimate_durations()
     chapters, moves, total = timeline(durs)
+    if MULTI:
+        data = dict(total=total, multi=True, plies=plies, chapters=chapters, moves={**moves.get("hook", {}), **moves.get("game", {})},
+                    cards=SC.CARDS, segs=segs, prices=prices, audio=("--audio" in sys.argv), meta=SC.META,
+                    totalCh=max(ch["no"] for ch in SC.CHAPTERS))
+        write_out(data, chapters, total)
+        return
     b = chess.Board()
     for mv in chess.pgn.read_game(open(PGN, encoding="utf-8")).mainline_moves():
         b.push(mv)
@@ -290,6 +312,11 @@ def main():
         pr = plies[HOOK_PLY - 1]
         data.update(meta=SC.META, hookCam=getattr(SC, "START_CAM", None), hookEval=[pr["v"], pr["l"]],
                     totalCh=max(ch["no"] for ch in SC.CHAPTERS))
+    write_out(data, chapters, total)
+
+
+def write_out(data, chapters, total):
+    """Motor verisini, seslendirme metnini ve kontrol raporunu yazar; hata varsa çıkış kodu 1."""
     with open(DATA_OUT, "w", encoding="utf-8") as f:
         f.write("// OTOMATİK ÜRETİLDİ: tools/build_gf.py (elle düzenleme)\nconst GF=" + json.dumps(data, ensure_ascii=False) + ";\n")
     # seslendirme metni

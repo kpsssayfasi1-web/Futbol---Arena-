@@ -129,3 +129,10 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
   Her uzun videonun kesiti kendi modülündedir: uzun senaryoda `SHORT = "<modül>"` (ör. `gurel_gukesh_short.py`, META,
   OVERRIDE ve BOOK_PLIES uzun videodan alınır); dosyalar `<ID>s_*` (`ggs_data.js`, `timing_ggs.json`, `out/ggs.mp4`):
   `GF_SENARYO=gurel_gukesh python3 tools/build_gf.py --short --audio` ... `GF_SENARYO=gurel_gukesh python3 tools/finish_gf.py --short`.
+- **22 Aralık 2026 – Çok pozisyonlu uzun video:** birkaç farklı pozisyon işleyen videoda senaryoya `MULTI = True` yazılır (örnek ve alanların
+  açıklaması: `senaryo/yedi_hata.py`). Hamleler SAN ile satırda durur (`mv`), `back` tahtayı geri sarar, `fiyat` fiyat etiketini, `fis` faturayı
+  gösterir. Sıra: `tools/eval_multi.py` (Stockfish değerleri) → `tools/build_gf.py` → `render/run_gf.js --data yh_data.js --name yh`. Oynatıcı
+  `src/gfm.js`, hamle ve fiyat denetimi `tools/multi.py`. `--short` bu modda henüz yok. python-chess gerektiği için
+  `../chess-shorts/.venv/bin/python` kullanılır.
+- **22 Aralık 2026 – Ok düzeltmesi:** `engine3.js`'te okların gövdesi çizilmiyordu (yalnız uç görünüyordu), düzeltildi. Bundan önce
+  three.js ile çizilen videolarda (ör. Gürel–Gukesh kesiti) oklar eksiktir; yeniden çizilirse tam çıkar.
