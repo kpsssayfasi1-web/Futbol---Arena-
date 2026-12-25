@@ -31,6 +31,8 @@ def _surk(Y, D, SS, UU, x0, y0, w0, bas, top, emme, seed, kati):
 
 
 class BeyazTahta:
+    SILGI = 1.0  # 0: hiç silinmemiş, yepyeni tahta
+
     def __init__(self, W, H, seed=3):
         r = np.random.default_rng(seed); self.W, self.H = W, H; k = 4; h, w = H // k, W // k; self.Y = np.zeros((H, W, 3), np.float32)
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); isik = .955 - .10 * np.hypot((xx / w - .40) * .9, (yy / h - .40) * 1.0) ** 1.4
@@ -39,7 +41,7 @@ class BeyazTahta:
         for _ in range(34):  # silgi izleri
             x, y = r.uniform(-.1, .9) * w, r.uniform(0, 1) * h; L = r.uniform(.2, .7) * w; t = np.linspace(0, 1, 40); e = r.uniform(-.35, .1) * L; q = np.zeros_like(bez)
             cv2.polylines(q, [np.stack([x + t * L, y + e * t + np.sin(t * 3 + r.uniform(0, 6)) * h * .008], 1).astype(np.int32)], False, 1.0, int(r.uniform(22, 52)), cv2.LINE_AA); q *= .7 + .3 * np.sin((yy - y) * .9 + (xx - x) * .3); bez += cv2.GaussianBlur(q, (0, 0), 2.2) * r.uniform(.2, .8)
-        z = isik + parlak - .013 * np.clip(bez, 0, 2.2) + .004 * gurultu(h, w, 70, r); z = cv2.resize(z, (W, H), interpolation=cv2.INTER_CUBIC) + .0028 * gurultu(H, W, 1.1, r)
+        z = isik + parlak - .013 * self.SILGI * np.clip(bez, 0, 2.2) + .004 * self.SILGI * gurultu(h, w, 70, r); z = cv2.resize(z, (W, H), interpolation=cv2.INTER_CUBIC) + .0028 * gurultu(H, W, 1.1, r)
         self.Z = np.clip(z[..., None] * np.array([.992, 1.0, 1.004], np.float32), 0, 1).astype(np.float32); self.kare = np.zeros((H, W, 3), np.uint8); self._kopya = None; self.yansit(0, 0, W, H)
 
     def eski_ders(self, hamleler, guc=.030):

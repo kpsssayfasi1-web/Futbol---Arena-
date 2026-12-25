@@ -9,6 +9,8 @@ TONLAR = {k: np.array(v, np.float32) / 255 for k, v in dict(kirik=(246, 243, 236
 
 
 class KremTahta(BeyazTahta):
+    SILGI = 0.0
+
     def __init__(self, W, H, seed=3, ton='krem'):
         self.S = np.zeros((H, W), np.float32); self.K = np.zeros((H, W), np.float32); super().__init__(W, H, seed); self.Z0 = self.Z / .955; self.tonla(ton)
 

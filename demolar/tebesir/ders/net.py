@@ -27,7 +27,9 @@ def _tebesir(A, C, T, D, SS, UU, x0, y0, w0, bas, top, renk, seed, dolgu, tane):
 class NetTahta(TemizTahta):
     KUT = 1.2; TANE = 1.0
 
-    def __init__(self, W, H, seed=3): super().__init__(W, H, seed); self.I = np.minimum(.62 + .40 * self.I, 1.04); self.yansit(0, 0, W, H)  # renkler tahtanın her yerinde canlı
+    def __init__(self, W, H, seed=3): 
+        super().__init__(W, H, seed); self.I = np.minimum(.62 + .40 * self.I, 1.04)  # renkler tahtanın her yerinde canlı
+        self.Z[:] = np.array([.070, .077, .078], np.float32) + (.010 * (self.T - .5))[..., None]; self.yansit(0, 0, W, H)  # yepyeni tahta: silgi izi, toz bulutu ve eski yazı yok
 
     def yansit(self, x0, y0, x1, y1):
         p = np.s_[y0:y1, x0:x1]; a = self.A[p][..., None]; ton = (.93 + .09 * self.T[p])[..., None]; self.kare[p] = np.clip((self.Z[p] * (1 - a) + self.C[p] * a * ton) * self.I[p][..., None] * 255, 0, 255)[..., ::-1]

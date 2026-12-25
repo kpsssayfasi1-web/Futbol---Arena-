@@ -12,6 +12,7 @@ Renkli tebeşirle anlatım fikrinin ilk görsel denemesi. Her şey kodla üretil
 - 3B çıkış yok
 - Tebeşir çubuğu görünmez (ancak gerçekçi bir el tutuyorsa olurdu; açık lisanslı el modeli yetersiz kaldı)
 - Yazı kalın ve net
+- Tahta yepyeni durur: silinmiş eski yazı, silgi izi ve toz bulutu yok
 - Çizim hızlı: her çizim anlatımdaki kelimesiyle gelir, cümleden cümleye geçilir
 
 ## Geçerli sürüm: `ders/`
