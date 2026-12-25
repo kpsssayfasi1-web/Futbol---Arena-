@@ -31,7 +31,7 @@ def kaynak_metni(kod: str, sayfa: str, indir: str | None) -> str:
         subprocess.run(["curl", "-fsSL", "-m", "90", "-o", str(dosya), indir or sayfa], check=True)
     if indir:
         ham = subprocess.run(["pdftotext", str(dosya), "-"], capture_output=True, text=True, check=True).stdout
-        return sade(re.sub(r"-\s*\n\s*", "", ham))
+        return sade(re.sub(r"[-\u00ad]\s*\n\s*", "", ham))
     ham = re.sub(r"(?s)<(script|style).*?</\1>", " ", dosya.read_text(errors="replace"))
     return sade(html.unescape(re.sub(r"<[^>]+>", " ", ham)))
 
@@ -42,6 +42,8 @@ def turkce_sayilar(metin: str) -> set[float]:
 
 
 YAZIYLA = {ad: str(i) for i, ad in enumerate("one two three four five six seven eight nine ten".split(), 1)}
+# Osmanlıca ve Macarca alıntılarda yazıyla geçen sayılar ("on iki" önce gelmeli, "iki" ile karışmasın).
+YAZIYLA |= {"kırk iki": "42", "on iki": "12", "kırk": "40", "altı": "6", "Altı": "6", "két": "2", "hatodik": "6"}
 
 
 def ingilizce_sayilar(metin: str) -> set[float]:

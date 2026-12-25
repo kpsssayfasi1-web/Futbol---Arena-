@@ -29,7 +29,7 @@ def dayanak_html(dayanaklar: list, kaynaklar: dict) -> str:
     if not alintilar:
         return f'<details><summary>{ETIKET["HESAP"]}</summary>Sayı, hesap dosyasında yeniden hesaplandı.</details>' if "HESAP" in dayanaklar else ""
     adlar = ", ".join(dict.fromkeys(kaynaklar[k][0] for k, _ in alintilar))
-    ic = "".join(f'<div><a href="{escape(kaynaklar[k][1])}">{escape(kaynaklar[k][0])}</a>: <q lang="en">{escape(a)}</q></div>' for k, a in alintilar)
+    ic = "".join(f'<div><a href="{escape(kaynaklar[k][1])}">{escape(kaynaklar[k][0])}</a>: <q>{escape(a)}</q></div>' for k, a in alintilar)
     return f"<details><summary>Kaynak: {escape(adlar)}</summary>{ic}</details>"
 
 
@@ -43,8 +43,9 @@ def sayfa(senaryo, rapor: list[dict], sureler: list[float]) -> str:
                            for r in (next(sira) for _ in cumleler))
         metin += f'<h2 id="b{i}"><span class="z">{zaman(baslar[i])}</span> {escape(ad)}</h2><div class="tahta"><b>Tahtada:</b> {escape(cizim)}</div>{satirlar}'
     kaynak = "".join(f'<li><a href="{escape(v[1])}">{escape(v[0])}</a></li>' for v in senaryo.KAYNAKLAR.values())
+    arastirma = YAPI.parent / getattr(senaryo, "ARASTIRMA", YAPI.name)
     adaylar = "".join(f"<li>{escape(a)}</li>" for a in senaryo.BASLIK_ADAYLARI)
-    yapi = markdown.markdown(YAPI.read_text().split("\n", 1)[1], extensions=["tables"]).replace("<table>", '<div class="kutu"><table>').replace("</table>", "</table></div>")
+    yapi = markdown.markdown(arastirma.read_text().split("\n", 1)[1], extensions=["tables"]).replace("<table>", '<div class="kutu"><table>').replace("</table>", "</table></div>")
     return (f'<!DOCTYPE html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(senaryo.BASLIK)}</title><style>{BICIM}</style><main><h1>{escape(senaryo.BASLIK)}</h1>'
             f'<p>Süre: yaklaşık {round(baslar[-1] / 60)} dakika. Metni bilgisayara okutup ölçtüm, çizim beklemeleri buna eklenecek.</p>'

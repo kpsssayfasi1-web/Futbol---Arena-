@@ -15,7 +15,7 @@ Son güncelleme: 25 Aralık 2026. Bu kanal Chesslab'den ayrıdır, adı henüz k
 ## Açık kararlar
 
 
-1. **İlk videonun iskeleti.** Konu onaylandı (25 Aralık 2026): Kanuni'nin ölümünün gizlenmesi, Zigetvar 1566. İskelet `senaryo/zigetvar_iskelet.md` dosyasında onay bekliyor; onaylanmadan senaryo yazılmaz.
+1. **İlk videonun senaryosu.** Konu ve iskelet onaylandı (25 Aralık 2026): Kanuni'nin ölümünün gizlenmesi, Zigetvar 1566. Senaryo yazıldı ve denetlendi (`senaryo/zigetvar.py`, okunabilir hâli `senaryo/zigetvar.html`, notlar `senaryo/zigetvar_iskelet.md`); kanal sahibinin onayını bekliyor. Onaydan sonra `yt-package`, `yt-seo`, `yt-chapters`.
 2. **Görsel stil.** Son seçim krem tahta ve renkli tahta kalemi. Kanal sahibi sonradan "zaten iki stilden birini seçeceğim" dedi; diğer güçlü aday siyah tahta ve parlak tahta kalemi. Örnek kareler: `stil-ornekleri/`.
 3. Seslendirmeyi kimin yapacağı (öneri: kanal sahibinin kendi sesi) ve kanalın adı.
 
