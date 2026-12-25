@@ -14,6 +14,8 @@ Son güncelleme: 25 Aralık 2026. Bu kanal Chesslab'den ayrıdır, adı henüz k
 
 ## Açık kararlar
 
+0. **Kanalın alanı yeniden açık** (25 Aralık 2026). Kanal sahibi bilimin şart olup olmadığını sordu. Öneri: gerçek olay hikâyeleri; ikinci seçenek haritalı tarih. Karşılaştırma: `ALAN-ANALIZI.md`.
+
 1. **İlk videonun konusu.** Sıradaki iş bu. Konu onaylanmadan senaryo yazılmaz.
 2. **Görsel stil.** Son seçim krem tahta ve renkli tahta kalemi. Kanal sahibi sonradan "zaten iki stilden birini seçeceğim" dedi; diğer güçlü aday siyah tahta ve parlak tahta kalemi. Örnek kareler: `stil-ornekleri/`.
 3. Seslendirmeyi kimin yapacağı (öneri: kanal sahibinin kendi sesi) ve kanalın adı.
