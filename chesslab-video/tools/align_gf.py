@@ -26,6 +26,8 @@ TIMING_OUT = sys.argv[2] if len(sys.argv) > 2 else P.TIMING
 LEAD, TAIL = 0.10, 0.22      # cümlenin önünde/arkasında bırakılan en fazla sessizlik (sn)
 SR = 16000
 # Kanal sahibinin istediği düzeltmeler: (bölüm, cümle no (1'den), kelime) -> o kelimenin içindeki duraksama kesilir
+# Duraksama sınırı (sn): dict(orta, virgul, son); senaryoda yoksa seslendirmenin kendi duraksamaları kalır
+PAUSE_MAX = getattr(SC, "PAUSE_MAX", None)
 CUT_RULES = getattr(SC, "CUT_RULES", [("mac", 1, "Aralık'ta")] if P.OLD else [])
 
 
@@ -89,7 +91,7 @@ def align(lines, words):
     return out
 
 
-def silences(a, s, e, min_len=0.09, thr_db=-38):
+def silences(a, s, e, min_len=0.09, thr_db=-38, below=30):
     """[s,e] aralığında min_len'den uzun sessiz bölümler (10 ms pencere RMS)."""
     x = a[int(s * SR):int(e * SR)]
     hop = int(0.01 * SR)
@@ -98,7 +100,7 @@ def silences(a, s, e, min_len=0.09, thr_db=-38):
     fr = x[:len(x) // hop * hop].reshape(-1, hop)
     db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9)
     ref = np.percentile(db, 95)
-    quiet = db < max(thr_db, ref - 30)
+    quiet = db < max(thr_db, ref - below)
     out, i = [], 0
     while i < len(quiet):
         if quiet[i]:
@@ -140,6 +142,31 @@ def longest_quiet(env, thr, lo, hi, min_len=0.03):
         else:
             i += 1
     return best
+
+
+def pause_kind(words, s, e, reach=0.3):
+    """[s,e] sessizliğinin türü: çevresindeki kelime sınırının noktalamasına göre 'son', 'virgul' ya da 'orta'."""
+    mid, near = (s + e) / 2, []
+    for w in words:
+        d = max(0.0, s - w["e"], w["e"] - e)
+        if d < reach and abs(w["e"] - mid) < reach + (e - s) / 2:
+            near.append((d, w["w"][-1:]))
+    marks = {m for _, m in near}
+    if marks & set(".!?:"):
+        return "son"
+    return "virgul" if "," in marks else "orta"
+
+
+def pause_cuts(a, words, on, off, limits):
+    """Cümle parçası içindeki uzun duraksamaların ortasından, sınırı aşan kısmı çıkaran kesikler."""
+    out = []
+    # eşik düşük (-55 dB): yumuşak ünsüzler ve kelime kuyrukları sessizlik sayılıp kesilmez
+    for s, e in silences(a, on, off, min_len=min(limits.values()), thr_db=-55, below=60):
+        extra = (e - s) - limits[pause_kind(words, s, e)]
+        if extra >= 0.04:
+            mid = (s + e) / 2
+            out.append([round(mid - extra / 2, 3), round(mid + extra / 2, 3)])
+    return out
 
 
 def speech_span(env, thr, s, e):
@@ -214,6 +241,9 @@ def main():
                             break
                     if not cuts:
                         warn.append(f"{ch['id']} {k+1}: '{word}' içinde kesilecek duraksama bulunamadı")
+
+            if PAUSE_MAX and not cuts:
+                cuts = pause_cuts(a, words[r["k0"]:r["k1"] + 1], on, off, PAUSE_MAX)
 
             def sh(x, s2=s2, cuts=cuts):  # kesikten sonraki zamanlar kesik kadar öne kayar
                 return x - s2 - sum(c[1] - c[0] for c in cuts if c[1] <= x)

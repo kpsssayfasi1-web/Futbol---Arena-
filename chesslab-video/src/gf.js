@@ -9,7 +9,7 @@ const GF_COL={gold:COL.gold,green:COL.green,red:COL.red};
 const GF_SW=2.3;            // tarama geçişinin süresi (sn)
 const GF_TOTAL_CH=(typeof GF!=='undefined'&&GF.totalCh)||7;
 const GFM=(typeof GF!=='undefined'&&GF.meta)||null;   // senaryodaki META (yoksa GPT – Fable yazıları)
-const GF_CARD_END=3.2;      // bölüm kartı bu sürede çekilmeye başlar (0,5 sn'de kaybolur)
+const GF_CARD_END=(typeof GF!=='undefined'&&GF.tempo&&GF.tempo.cardEnd)||3.2;      // bölüm kartı bu sürede çekilmeye başlar (0,5 sn'de kaybolur)
 const GF_PAN=2.7;           // kartlı bölümlerde (giriş, 1. bölüm) tahta sağa kayar, kartlar soldaki sütunda
 const GF_COLX=120;          // kart sütununun sol kenarı (değer çubuğunun sağında)
 

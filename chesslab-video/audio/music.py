@@ -179,12 +179,20 @@ def compose(sections, total, sr=48000):
     return (mix / pk * 0.9).astype(np.float32)
 
 
-def duck(music, voice, sr, depth=0.5, att=0.06, rel=0.45):
-    """Ses varken müziği kısar (yan zincir kısma). depth: konuşmada kalan oran."""
+def duck(music, voice, sr, depth=0.5, att=0.06, rel=0.45, hold=0.0):
+    """Ses varken müziği kısar (yan zincir kısma). depth: konuşmada kalan oran.
+    hold: konuşma bittikten sonra müziğin kısık kaldığı süre (sn); cümle aralarında müzik kabarıp inmez."""
     a = np.abs(voice).max(1)
     hop = int(0.01 * sr)
     fr = a[:len(a) // hop * hop].reshape(-1, hop).max(1)
     on = (fr > 0.02).astype(np.float32)
+    if hold:
+        n, last = int(hold / 0.01), -10 ** 9
+        for i in range(len(on)):
+            if on[i]:
+                last = i
+            elif i - last <= n:
+                on[i] = 1.0
     g = np.empty_like(on)
     cur = 0.0
     ka, kr = 1 - np.exp(-0.01 / att), 1 - np.exp(-0.01 / rel)

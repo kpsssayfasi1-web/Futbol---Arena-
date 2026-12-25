@@ -21,6 +21,10 @@ MULTI = True
 TITLE = "Stockfish'i Taş Taş Soyduk: 100 Maç"
 EVAL = "tas-tas-analiz.json"
 END_TAIL = 2.2
+# Konuşmasız aralar kısa (25 Aralık 2026, kanal sahibi seste duraksama duydu): bölüm geçişi ~2,4 sn, montaj hamlesi 0,8 sn
+TEMPO = dict(chGap=0.1, lead=2.0, cardEnd=2.4, slot=0.8, moveD=0.75)
+# Seslendirmedeki duraksamaların üst sınırı (sn): cümle ortası, virgül, cümle sonu
+PAUSE_MAX = dict(orta=0.20, virgul=0.28, son=0.42)
 META = dict(brand="100 MAÇLIK DENEY", banner=dict(title="ŞAH MAT", sub="21.hxg8=V#  ·  DÖRT TAŞ EKSİK"))
 
 MUSIC_STYLE = "saat_arena_sakin"
@@ -63,8 +67,8 @@ CHAPTERS = [
         dict(s="Şah e7'ye çıkıyor, d piyonu da onu yukarı çekiyor.", mv="Ke7 d6+ Ke6"),
         dict(s="Vezir f7'ye giriyor, siyah şah d6'daki piyonu alıyor.", mv="Qf7+ Kxd6"),
         dict(s="Kale d1'e geliyor ve siyah şah beyazın tarafına yürüyor.", mv="Rad1+ Kc5", hi=["beyazın", "tarafına"]),
-        dict(s="Stockfish taşları değiştiriyor ama şahı bırakmıyor.", mv="Rxd7 Nxd7 Nxd7+ Qxd7 Qxd7", hi=["bırakmıyor."]),
-        dict(s="Vezir tek başına şahı aşağı sürüyor.", mv="Kb6 Qd4+ c5 Qd6+ Kxb5", hi=["tek", "başına"]),
+        dict(s="Stockfish taşları değiştiriyor ama şahı bırakmıyor.", mv="Rxd7 Nxd7 Nxd7+ Qxd7 Qxd7", slot=0.68, hi=["bırakmıyor."]),
+        dict(s="Vezir tek başına şahı aşağı sürüyor.", mv="Kb6 Qd4+ c5 Qd6+ Kxb5", slot=0.65, hi=["tek", "başına"]),
         dict(s="b4, c3 ve sonunda d2: siyah şah beyazın evine giriyor.", mv="c4+ Kb4 Qb6+ Kc3 Rc1+ Kd2", hi=["evine"]),
         dict(s="Vezir b1'e, oradan c2'ye geliyor: mat.", mv="Qb1 Rac8 Qc2#", hi=["mat."], mood="red"),
         dict(s="Öbür dokuz maçı da kazanıyor. On maçta on puan.", hi=["on", "puan."], skor=("1-at", 10)),
@@ -87,7 +91,7 @@ CHAPTERS = [
         dict(s="Dokuz maç galibiyetle bitiyor. Üçüncü maç ise uzuyor.", ileri=("2-iki-at", 3, 180), hi=["uzuyor."]),
         dict(s="Doksanıncı hamlede siyah bir fil önde.", hi=["fil"], hl=["g4"]),
         dict(s="Ama Stockfish'in kalesi siyah şahı rahat bırakmıyor.", hi=["kalesi"], hl=["a5"]),
-        dict(s="Elli hamle boyunca ne taş alınıyor ne de piyon oynuyor.", hi=["Elli", "hamle"], mv="Ra8 Rd7 Ra3 Kb6 Rb3+"),
+        dict(s="Elli hamle boyunca ne taş alınıyor ne de piyon oynuyor.", hi=["Elli", "hamle"], mv="Ra8 Rd7 Ra3 Kb6 Rb3+", slot=0.68),
         dict(s="Kural gereği oyun berabere. On maçta dokuz buçuk puan.", hi=["dokuz", "buçuk"], skor=("2-iki-at", 9.5)),
         dict(s="İki eksik taş Stockfish'i hâlâ sarsmıyor. Üçüncüsü ise ilk yenilgiyi getiriyor.", hi=["ilk", "yenilgiyi"], merdiven=2),
     ]),
@@ -127,7 +131,7 @@ CHAPTERS = [
         dict(s="Bir önceki basamakta bu iki at oyunda yoktu.", hi=["iki", "at"], hl=["c7"]),
         dict(s="Kırk ikinci hamlede Stockfish'in a piyonu yolun sonunda.", ileri=("v-vezirsiz", 6, 84), hi=["a", "piyonu"]),
         dict(s="Piyon a8'de vezir oluyor: eksik taş geri geliyor.", mv="a8=Q+ Kb6", hi=["geri"], fx="abone"),
-        dict(s="Fil, kale ve yeni vezir birlikte mat ediyor.", mv="Be3+ Kb5 Rxf5+ Kb4 Qe4#", hi=["mat"], mood="red"),
+        dict(s="Fil, kale ve yeni vezir birlikte mat ediyor.", mv="Be3+ Kb5 Rxf5+ Kb4 Qe4#", slot=0.68, hi=["mat"], mood="red"),
         dict(s="Vezirsiz Stockfish sekiz buçuk puan topluyor.", hi=["sekiz", "buçuk"], skor=("v-vezirsiz", 8.5)),
         dict(s="Aynı dokuz piyon eksik, ama arada iki puan var.", hi=["iki", "puan"], card="kiyas"),
         dict(s="Bu rakibe karşı üç taşın yokluğu, vezirin yokluğundan ağır geliyor.", hi=["üç", "taşın", "ağır"], card="kiyas"),
@@ -152,7 +156,7 @@ CHAPTERS = [
         dict(s="Rakip hâlâ hata yapıyor, ama o hataları cezalandıracak taş kalmıyor.", hi=["cezalandıracak", "taş"], hl=["b1"], cam=["b3", "e4"]),
         dict(s="Kırk üçüncü hamlede beyaz şah b5'e kadar kovalanıyor.", ileri=("4-iki-fil", 4, 85), hi=["kovalanıyor."]),
         dict(s="Siyah ancak şimdi rok yapıyor ve kalesini de ava sokuyor.", mv="O-O Kb4 Rc8 Kb5 Rb8+", hi=["rok"]),
-        dict(s="Şah a6'ya sıkışıyor, vezir b6'da mat ediyor.", mv="Ka4 Qxe4+ Ka5 Qb4+ Ka6 Qb6#", hi=["mat"], mood="red"),
+        dict(s="Şah a6'ya sıkışıyor, vezir b6'da mat ediyor.", mv="Ka4 Qxe4+ Ka5 Qb4+ Ka6 Qb6#", slot=0.68, hi=["mat"], mood="red"),
         dict(s="Dört taş eksikken puan iki. On maçın yedisi yenilgi.", hi=["iki.", "yedisi"], skor=("4-iki-fil", 2)),
         dict(s="Kırılma noktası burası: altı buçuktan ikiye.", hi=["burası:"], merdiven=4),
         dict(s="İçindeki tek galibiyete döneceğiz. Önce merdivenin dibine iniyoruz.", hi=["tek", "galibiyete"], merdiven=4),
@@ -194,9 +198,9 @@ CHAPTERS = [
         dict(s="g7 kapalı, ama piyon h7'ye çıkınca asıl hedef görünüyor.", mv="h7", hi=["asıl", "hedef"], ar=[("h7", "g8", "red")]),
         dict(s="Atın bu tek hamlesi on puanlık farkı siliyor.", hi=["tek", "hamlesi"], hl=["e8"]),
         dict(s="Siyah vezir d6'ya geliyor. Hedef olan g8'e yetişemiyor.", mv="Qd6", hi=["yetişemiyor."], hl=["g8"]),
-        dict(s="Stockfish vezirini g8'e bırakıyor.", mv="Qg8+", hi=["vezirini"], pause=0.4),
+        dict(s="Stockfish vezirini g8'e bırakıyor.", mv="Qg8+", hi=["vezirini"], pause=0.2),
         dict(s="Kale almak zorunda. Piyon kaleyi alıyor: vezir ve mat.", mv="Rxg8 hxg8=Q#", hi=["mat."], mood="red", banner=True),
-        dict(s="Yeni veziri g3'teki kale koruyor, siyah şahın kaçacak karesi yok.", hi=["koruyor,"], ar=[("g3", "g8", "green")], pause=2.6),
+        dict(s="Yeni veziri g3'teki kale koruyor, siyah şahın kaçacak karesi yok.", hi=["koruyor,"], ar=[("g3", "g8", "green")], pause=1.2),
         dict(s="Üç taşa kadar Stockfish önde, dördüncüde kırılıyor. Bu oyun hariç.", hi=["dördüncüde", "kırılıyor."], merdiven=7),
     ]),
 ]

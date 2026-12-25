@@ -140,3 +140,5 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
   `chess-shorts/maclar/soyma/` kaydından okunur (`tools/soyma.py`), kayıtta olmayan hamle hatadır. Ek alanlar: bölümde `oyun`, `big`, `etiket`; satırda
   `ileri` (kayıttaki başka ana geçiş), `soy` (taş tahtaya gömülür), `skor` (on maç kartı), `merdiven` (puan tablosu, `LADDER`). Çizim `src/gfm_soyma.js`,
   deney `tools/soyma_deneyi.py`, test `../chess-shorts/.venv/bin/python tools/test_soyma.py`.
+  Ses akıcılığı: senaryodaki `TEMPO` ve `PAUSE_MAX` konuşmasız araları kısaltır (`UZUN-VIDEO-STANDARDI.md` bölüm 4),
+  test `../chess-shorts/.venv/bin/python tools/test_ses.py`.
