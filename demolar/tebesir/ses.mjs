@@ -1,0 +1,7 @@
+// Çizim olaylarını (hangi iz ne zaman çiziliyor) JSON'a döker; ses.py bunlardan tebeşir sesini kurar.
+import fs from 'fs'; import { PARCALAR } from './gemi.js'; import { ZAMAN as Z, durum } from './dikey-siyah.js';
+const sira = ['govde', 'direk', 'mizzen', 'ana', 'anaUst', 'on', 'onUst', 'dalgaArka', 'dalgaOrta', 'dalgaOn']; const boy = (p) => p.iz.reduce((s, i) => s + i.boy, 0) ** 0.75; const T = PARCALAR.reduce((s, p) => s + boy(p), 0); const olay = []; let u = 0;
+const t = (o) => Z.cizim[0] + o * (Z.cizim[1] - Z.cizim[0]);
+for (const ad of sira) { const p = PARCALAR.find((q) => q.ad === ad); const b = boy(p); const L = p.iz.reduce((s, i) => s + i.boy, 0); let v = 0; for (const i of p.iz) { olay.push([t((u + (v / L) * b) / T), t((u + ((v + i.boy) / L) * b) / T), i.w]); v += i.boy; } u += b; }
+for (const { izler } of durum(13.9).tahta) if (izler[0].tur === 'yazi' || izler[0].renk === '#7cc4f2') { const ad = izler[0].metin === 'VASA' ? 'baslik' : izler[0].metin?.startsWith('10') ? 'tarih' : izler[0].metin ? 'son' : 'ruzgar'; const [a, b] = Z[ad]; const L = izler.reduce((s, i) => s + i.boy, 0); let v = 0; for (const i of izler) { const n = i.metin ? i.metin.replace(/ /g, '').length * 2 : 1; for (let k = 0; k < n; k++) olay.push([a + ((v + (i.boy * k) / n) / L) * (b - a), a + ((v + (i.boy * (k + 0.8)) / n) / L) * (b - a), 12]); v += i.boy; } }
+fs.writeFileSync('cikti/olay.json', JSON.stringify({ olay, Z }));
