@@ -1,0 +1,386 @@
+{
+  "id": "olta-tuzagi",
+  "title": "OLTA TUZAĞI",
+  "subtitle": "Açılış Tuzağı",
+  "fen": "r1b1kb1r/pppp1pp1/2B5/4p2q/4PP2/6p1/PPPP2P1/RNB1NRK1 b kq - 0 10",
+  "orientation": "black",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "yem",
+    "olta",
+    "oltanın"
+  ],
+  "verify": {
+    "tolerance": 200
+  },
+  "source": "Tuzak: İspanyol açılışında (Berlin savunması) 4...Ag4 ve 5...h5, İngilizce adı Fishing Pole Trap. Hamleler: 1.e4 e5 2.Af3 Ac6 3.Fb5 Af6 4.O-O Ag4 5.h3 h5 6.hxg4?? hxg4 7.Ae1?? Vh4 8.f4 g3 9.Vh5 Vxh5 10.Fxc6 Vh1#. Stockfish derinlik 26: 4...Ag4 objektif olarak zayıf (beyaz +1,5; 5.h3 h5 sonrası en iyisi 6.c3, +1,9); 6.hxg4 hxg4 sonrası siyah +2,9; 7.Ae1 Vh4 sonrası zorunlu mat, 8.f4 ve 9.Vh5 en uzun direniş (8.f3 g3 bir hamle daha kısa). 8...Vh1+ hemen oynanırsa 9.Şf2 kaçıyor.",
+  "scenes": [
+    {
+      "say": "Rakip bedava bir at alıyor, onuncu hamlede mat oluyor. Sebebi, hiç oynamadığın bir kale.",
+      "move": "Qh1#",
+      "movesAt": [
+        0
+      ],
+      "banner": false,
+      "rings": [
+        [
+          "g1",
+          "red"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.9,
+        5
+      ],
+      "focus": {
+        "squares": [
+          "g1",
+          "h1",
+          "g3"
+        ],
+        "at": -0.2,
+        "hold": 3,
+        "zoom": 1.2
+      }
+    },
+    {
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "dive": "e2",
+      "tag": "İspanyol açılışı",
+      "say": "Yemi dördüncü hamlede atıyorsun. Önce iki taraf da taşlarını çıkarıyor.",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5"
+      ],
+      "movesAt": [
+        0,
+        0.95,
+        1.9,
+        2.85,
+        3.8
+      ]
+    },
+    {
+      "say": "İkinci atını çıkarıyorsun. Rakip rok yapıyor, şahı güvende görünüyor.",
+      "moves": [
+        "Nf6",
+        "O-O"
+      ],
+      "movesAt": [
+        0.3,
+        2.1
+      ],
+      "rings": [
+        [
+          "g1",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        3.6
+      ]
+    },
+    {
+      "say": "Atın öne atlıyor. Bu, oltanın ucundaki yem.",
+      "move": "Ng4",
+      "movesAt": [
+        0.3
+      ],
+      "tag": "Olta",
+      "rings": [
+        [
+          "g4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.4
+      ]
+    },
+    {
+      "say": "Rakip piyonuyla atını kovalıyor.",
+      "move": "h3",
+      "movesAt": [
+        0.4
+      ],
+      "arrows": [
+        [
+          "h3",
+          "g4",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.5
+      ]
+    },
+    {
+      "say": "Atın kaçmıyor. Kenar piyonun ilerleyip onu koruyor.",
+      "move": "h5",
+      "movesAt": [
+        1.3
+      ],
+      "arrows": [
+        [
+          "h5",
+          "g4",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        2.5
+      ]
+    },
+    {
+      "say": "Rakip yemi yutuyor. Oysa o atı orada bırakması gerekiyordu.",
+      "move": "hxg4",
+      "movesAt": [
+        0.4
+      ],
+      "glyph": "??",
+      "pause": 0.3,
+      "rings": [
+        [
+          "g4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.6
+      ]
+    },
+    {
+      "say": "Piyonunla geri alıyorsun ve kalenin önü bir anda açılıyor.",
+      "move": "hxg4",
+      "movesAt": [
+        0.3
+      ],
+      "lanes": [
+        [
+          "h8",
+          "h1",
+          "red"
+        ]
+      ],
+      "lanesAt": [
+        2.2
+      ]
+    },
+    {
+      "say": "Şimdi rakibin atı tehlikede. Geri çekiliyor ve ikinci hatasını yapıyor.",
+      "move": "Ne1",
+      "movesAt": [
+        2
+      ],
+      "glyph": "??",
+      "arrows": [
+        [
+          "g4",
+          "f3",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.5
+      ]
+    },
+    {
+      "say": "Vezirin açılan hatta iniyor. Tek hamlede mat tehdidi var.",
+      "move": "Qh4",
+      "movesAt": [
+        0.4
+      ],
+      "tag": "Mat tehdidi",
+      "arrows": [
+        [
+          "h4",
+          "h1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.2
+      ]
+    },
+    {
+      "say": "Ama rakip piyonunu sürüyor ve şahına bir kaçış karesi açıyor.",
+      "move": "f4",
+      "movesAt": [
+        0.7
+      ],
+      "pause": 0.5,
+      "rings": [
+        [
+          "f2",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3
+      ],
+      "focus": {
+        "squares": [
+          "g1",
+          "f2",
+          "h1"
+        ],
+        "at": 2.4,
+        "hold": 2.2,
+        "zoom": 1.25
+      }
+    },
+    {
+      "say": "Şah çekmek için acele etmiyorsun. Önce küçük piyonun o kareyi kapatıyor.",
+      "move": "g3",
+      "movesAt": [
+        2.6
+      ],
+      "rings": [
+        [
+          "f2",
+          "red"
+        ],
+        [
+          "h2",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.9,
+        4.2
+      ]
+    },
+    {
+      "say": "Rakip son çare olarak vezirini hattın ortasına atıyor.",
+      "move": "Qh5",
+      "movesAt": [
+        1.6
+      ],
+      "tag": "Son çare",
+      "rings": [
+        [
+          "h5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.7
+      ]
+    },
+    {
+      "say": "Vezirin onu alıyor. Hat yeniden açık.",
+      "move": "Qxh5",
+      "movesAt": [
+        0.3
+      ],
+      "lanes": [
+        [
+          "h5",
+          "h1",
+          "red"
+        ]
+      ],
+      "lanesAt": [
+        1.9
+      ]
+    },
+    {
+      "say": "Rakip bir atını daha alıyor. Artık çok geç.",
+      "move": "Bxc6",
+      "movesAt": [
+        0.3
+      ],
+      "pause": 0.5,
+      "arrows": [
+        [
+          "h5",
+          "h1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.3
+      ]
+    },
+    {
+      "say": "Vezirin köşeye iniyor. Arkasında o hiç oynamayan kale var. Şah mat.",
+      "move": "Qh1#",
+      "movesAt": [
+        0.4
+      ],
+      "lanes": [
+        [
+          "h8",
+          "h1",
+          "red"
+        ]
+      ],
+      "lanesAt": [
+        2.2
+      ],
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "pause": 1
+    }
+  ],
+  "cover": {
+    "scene": 16,
+    "lines": [
+      "ATI ALAN",
+      "*MAT OLDU*"
+    ],
+    "chip": "Açılış Tuzağı",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Rok yaptı, bedava atı aldı, mat oldu ♟️",
+      "Hiç oynamayan kale mat ettiriyor: olta tuzağı | ChessLab",
+      "İspanyol açılışında olta tuzağı: 10 hamlede mat | Satranç"
+    ],
+    "description": "Siyahla oynuyorsun ve atını rakibin piyonunun önünde bırakıyorsun. Rakip atı alırsa h sütunu açılıyor ve oyun onuncu hamlede mat ile bitiyor.\n\nVideoda:\n• 4...Ag4: oltanın ucundaki yem\n• 5.h3 h5: at kaçmıyor\n• 6.hxg4?? hxg4: kalenin önü açılıyor\n• 7.Ae1?? Vh4 ve 8.f4 g3: kaçış karesi kapanıyor\n• 9.Vh5 Vxh5: rakibin son çaresi\n• 10...Vh1#\n\nNot: Ag4 objektif olarak zayıf bir hamle. Rakip atı almazsa (örneğin 6.c3) avantaj beyazda kalıyor; tuzak yalnızca yem alınırsa işliyor. İngilizce adı Fishing Pole Trap. Bütün hamleler Stockfish ile doğrulandı.\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#satrançtuzağı",
+      "#ispanyolaçılışı",
+      "#açılış",
+      "#şahmat"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "satranç tuzağı",
+      "açılış tuzağı",
+      "satranç açılışları",
+      "ispanyol açılışı",
+      "olta tuzağı",
+      "berlin savunması",
+      "10 hamlede mat",
+      "hızlı mat",
+      "fishing pole trap",
+      "ruy lopez trap",
+      "chess trap"
+    ],
+    "pinnedComment": "Bu tuzağın panzehiri basit: g4'teki atı alma, merkezde oyna (6.c3). ♟️",
+    "relatedVideo": "Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası"
+  }
+}
