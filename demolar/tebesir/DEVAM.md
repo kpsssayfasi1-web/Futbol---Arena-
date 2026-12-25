@@ -6,21 +6,28 @@ Son güncelleme: 25 Aralık 2026. Bu kanal Chesslab'den ayrıdır, adı henüz k
 
 ## Kararlaştırılanlar
 
-- **Alan ve dil:** uzay ve fizik, Türkçe. Uzun videolar en az 11-12 dakika.
+- **Alan ve dil:** tarih, Türkçe (kanal sahibinin kararı, 25 Aralık 2026; önceki uzay ve fizik seçiminin yerine geçti, karşılaştırma `ALAN-ANALIZI.md`). Uzun videolar en az 11-12 dakika.
 - **Biçim:** ders anlatan öğretmen tahtası, renkli tahta kalemi, konuşmayla birlikte hızla ilerleyen çizim. Tahta yepyeni durur.
 - **İstenmeyenler:** 3B çıkış, gölgeli başlık, maskot ya da sabit karakter, çizgi film gibi hareket, silinmiş yazı izi, elsiz görünen tebeşir ya da kalem.
 - **Bilgi:** yalnızca resmî ya da ona yakın kaynak. Metin 2-3 kez denetlenmeden videoya geçilmez.
-- **Senaryo:** tek kahramanlı, sahne sahne ilerleyen hikâye. Bilgileri sıralayan rapor gibi metin onaylanmadı.
+- **Senaryo:** sahne sahne ilerleyen hikâye. Tek kahramanlı olması gerekmiyor (25 Aralık 2026). Bilgileri sıralayan rapor gibi metin onaylanmadı.
 
 ## Açık kararlar
 
-0. **Kanalın alanı yeniden açık** (25 Aralık 2026). Kanal sahibi bilimin şart olup olmadığını sordu. Öneri: gerçek olay hikâyeleri; ikinci seçenek haritalı tarih. Karşılaştırma: `ALAN-ANALIZI.md`.
 
 1. **İlk videonun konusu.** Sıradaki iş bu. Konu onaylanmadan senaryo yazılmaz.
 2. **Görsel stil.** Son seçim krem tahta ve renkli tahta kalemi. Kanal sahibi sonradan "zaten iki stilden birini seçeceğim" dedi; diğer güçlü aday siyah tahta ve parlak tahta kalemi. Örnek kareler: `stil-ornekleri/`.
 3. Seslendirmeyi kimin yapacağı (öneri: kanal sahibinin kendi sesi) ve kanalın adı.
 
-## Konu adayları (25 Aralık 2026, ikinci oturum; karar kanal sahibinde)
+## Tarih konusu adayları (25 Aralık 2026; karar kanal sahibinde)
+
+1. **Kanuni'nin ölümünün gizlenmesi, Zigetvar 1566 (öneri).** Beden otağda tahtın altına geçici olarak gömüldü. Kaynak: [Peker, Pap ve ark., Akdeniz Sanat](https://dergipark.org.tr/en/download/article-file/821258), [Pap ve Kitanics, türbe araştırması](https://dergipark.org.tr/en/download/article-file/1514674). Gizlenen süre kaynaklarda 42 ya da 48 gün; ölüm saati de tartışmalı (Fodor ve Varga), senaryodan önce çözülmeli. Doğrudan anlatan Türkçe belgesellerin en iyisi 22 bin; dizi klipleri 2,6-3,3 milyon; benzer konu "padişahın cesedini 12 gün saklayan kadın" 587 bin.
+2. **Surların altındaki savaş: lağımcılar, Kandiye 1667-1669.** Kaynak: [Göger, Osmanlı Araştırmaları](https://dergipark.org.tr/tr/download/article-file/829425) (üç derinlikte tünel), [lağımcılık makalesi](https://dergipark.org.tr/tr/download/article-file/854648). Doğrudan rakip en çok 23 bin; aynı türden "ordunun tuvalet sorunu" 1,1 milyon.
+3. **Kanije 1601: hilelerin hangisi gerçek?** Kaynak: [Ünlü 2016](https://dergipark.org.tr/en/download/article-file/206382) (olayın edebî metinlerde kurguya dönüşmesi). Talep kanıtlı (1,9 / 1,8 / 1,3 milyon), rakip çok.
+
+TDV İslâm Ansiklopedisi'nin sitesi otomatik erişimi reddediyor; DergiPark açık.
+
+## Eski konu adayları (alan bilimken; artık geçerli değil)
 
 Araştırma `yt-viral` ile yapıldı. "Kat", videonun kendi kanalının son videolarının ortancasına oranıdır; eski videolarda yaklaşıktır.
 
