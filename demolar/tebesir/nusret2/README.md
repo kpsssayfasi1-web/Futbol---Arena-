@@ -1,17 +1,21 @@
-# Nusret Short'u, ikinci kurgu
+# Nusret Short'u, üçüncü kurgu
 
-`nusret/` içindeki ilk sürümün, kanal sahibinin altı düzeltmesine göre baştan kurulan hâli. Metin ve ses kaydı aynı.
+`nusret/` içindeki ilk sürümün, kanal sahibinin altı düzeltmesine göre baştan kurulan hâli. Metin ve ses kaydı aynı. Üçüncü kurguda ses değişmedi; gemilerdeki çizim ayrıntısı videonun tamamına yayıldı.
 
 ## Kanal sahibinin kararları (sonraki videolar için de geçerli)
 - Görsel tarz aynı: düz krem tahta, kalemle çizim. **3B görünüş yok.**
 - Kalem sesi yok. Patlamadan önce eklenmiş sessizlik yok.
 - Yazı hiçbir çizginin ya da yazının üstüne binmez; aynı anda ekranda az şey olur.
+- Gemilerdeki çizim kalitesi her nesnede aynıdır: harita, deniz, mayın, rapor, takvim, patlama.
 - Müzik sahneye göre değişir. Efekt yalnız olayla ilgili ve gerçek kayıttır.
 
 ## Nasıl çalışır
 - `ders.py`: sahne planı. 22 ayrı temiz tahta; zamanlar doğrudan sesin saniyesidir.
 - `video.py`: kareler. Tahtalar yana kayarak değişir, harita gemileri rotada süzülür.
 - `modeller.py`, `cizgi.py`: gemilerin oranı için cetvel. Blender'da kurulan modelden yalnız düz yan görünüş çizgisi alınır (`cizgiler/`); videoya 3B hiçbir şey girmez.
+- `nesneler.py`: gemi dışındaki nesnelerin cetveli (sekreterlik, takvim, dürbün, iğne, ağırlık, kaya, tabya, duman, patlamanın 12 evresi).
+- `takim.py`: sahne takımı. Tepeli harita, dolu deniz, deniz dibi, harita gemileri, bayrak, güneş, ay, kare kare patlama.
+- `yukselti.py`, `yukselti.npz`: haritadaki tepeler gerçek yükseltiden gölgelenir.
 - `kalem3b.py`: bu çizgileri üç kalınlıkta kalem hamlesine çevirir.
 - `ses.py`, `muzik_plan.py`, `muzik/`, `efekt/`: ses kurgusu.
 - `denetim.py`: yazı çakışması, ekrandan taşma, geciken çizim. Sorun 0 olmadan video alınmaz.
@@ -20,6 +24,8 @@
 
 ## Bilinmesi gerekenler
 - Haritada mayınların aralığı ve gemilerin boyu şematiktir. Son sahnede iki gemi aynı ölçektedir.
+- Tepeler: NASA SRTM yükselti verisi (kamu malı), AWS Terrain Tiles üzerinden. Kıyı çizgisi: GSHHG.
+- Patlama 12 ayrı çizimden oluşur; hiçbir kare hazır görsel ya da video değildir.
 - Müzik yapay zekâ ile üretildi: ACE-Step 1.5 XL turbo (MIT lisansı), `muzik_uret.py`.
 - Efektlerin hepsi FSD50K / Freesound, CC0:
 

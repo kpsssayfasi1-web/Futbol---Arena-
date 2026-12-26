@@ -1,5 +1,5 @@
 """video.py kare 1.2,5 | parca 0 600 | olay.  Her çekim kendi tahtasında; tahtalar yana kayarak değişir."""
-import sys, json, time, subprocess
+import os, sys, json, time, subprocess
 import ders as D
 from kalem3b import *
 from krem import KremTahta, TONLAR
@@ -14,14 +14,31 @@ Z0, ISIK = _zemin(), _isik()
 
 
 class Tahta(KremTahta):
-    def __init__(s): s.W, s.H = EN, BOY; s.S = np.zeros((BOY, EN), np.float32); s.K = np.zeros((BOY, EN), np.float32); s.Y = np.zeros((BOY, EN, 3), np.float32); s.zemin = TONLAR['krem']; s.Z = Z0; s._kopya = None; s.kare = (Z0 * 255).astype(np.uint8)[..., ::-1].copy()
+    def sur(s, h, oran=1.0):
+        if h.ad == 'ak':
+            e = 2 + 3 * h.yum; x0, y0, x1, y1 = max(0, int(h.x.min()) - e), max(0, int(h.y.min()) - e), min(s.W, int(h.x.max()) + 1 + e), min(s.H, int(h.y.max()) + 1 + e)
+            if x1 <= x0 or y1 <= y0: return None
+            m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillPoly(m, [np.int32(np.round((q - (x0, y0)) * 16)) for q in (np.c_[h.x, h.y], *h.ic)], 255, cv2.LINE_AA, 4); p = np.s_[y0:y1, x0:x1]; m = cv2.GaussianBlur(m, (0, 0), h.yum) if h.yum else m
+            s.A[p] = np.maximum(s.A[p], m.astype(np.float32) / 255 * h.guc); return x0, y0, x1, y1
+        if h.ad == 'sil':
+            w = super().sur(h, oran); x0, y0, x1, y1 = w; m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillPoly(m, [np.int32(np.round(np.c_[h.x - x0, h.y - y0] * 16))], 255, cv2.LINE_AA, 4); s.A[y0:y1, x0:x1] *= 1 - m.astype(np.float32) / 255; return w
+        if h.ad == 'suboya':  # deniz boyası: kalem geçtikçe altı da açılır
+            R = int(h.w0.max() * .6 + 14); p = np.s_[max(0, int(h.y.min()) - R):int(h.y.max()) + R + 1, max(0, int(h.x.min()) - R):int(h.x.max()) + R + 1]; S0 = s.Y[p].sum(-1); w = super().sur(h, oran); s.A[p] = np.maximum(s.A[p], .8 * np.clip((s.Y[p].sum(-1) - S0) * 14, 0, 1)); return w
+        if h.ad != 'yazi': return super().sur(h, oran)
+        R = h.w0.max() * .6 + 14; p = np.s_[max(0, int(h.y.min() - R)):int(h.y.max() + R) + 1, max(0, int(h.x.min() - R)):int(h.x.max() + R) + 1]  # aynı harfin üst üste gelen hamleleri koyulaşmaz
+        if s._kopya and s._kopya[0] is h: Y0, S0, K0 = s._yazi
+        else: s._yazi = Y0, S0, K0 = s.Y[p].copy(), s.S[p].copy(), s.K[p].copy()
+        w = super().sur(h, oran); a = (np.clip(S0, 0, 1) * (K0 == h.kume))[..., None]; s.Y[p] = s.Y[p] * (1 - a) + np.maximum(Y0, s.Y[p] - Y0) * a; return w
+    def yogun(s, p=np.s_[:]): return s.Y[p] - s.A[p][..., None] * np.log(RENK['beyaz'] / s.zemin)  # mürekkep + beyaz kalem
+    def yansit(s, x0, y0, x1, y1): p = np.s_[y0:y1, x0:x1]; s.kare[p] = np.clip(s.Z[p] * np.exp(-s.yogun(p)) * 255, 0, 255)[..., ::-1]
+    def __init__(s): s._yazi = None; s.A = np.zeros((BOY, EN), np.float32); s.W, s.H = EN, BOY; s.S = np.zeros((BOY, EN), np.float32); s.K = np.zeros((BOY, EN), np.float32); s.Y = np.zeros((BOY, EN, 3), np.float32); s.zemin = TONLAR['krem']; s.Z = Z0; s._kopya = None; s.kare = (Z0 * 255).astype(np.uint8)[..., ::-1].copy()
 
 
 def takvim(p):
     L = []
     for ad, a, b, hs in p['b']:
         if not hs: continue
-        g = np.array([0. if h.ad == 'sil' else h.top ** .62 + 14 for h in hs]); k = np.r_[0, np.cumsum(g)] / max(g.sum(), 1e-6) * (b - a) + a; L += [(k[i], k[i] + (k[i + 1] - k[i]) * .92, h, ad) for i, h in enumerate(hs)]
+        g = np.array([0. if h.ad in ('sil', 'ak') else h.top ** .62 + 14 for h in hs]); k = np.r_[0, np.cumsum(g)] / max(g.sum(), 1e-6) * (b - a) + a; L += [(k[i], k[i] + (k[i + 1] - k[i]) * .92, h, ad) for i, h in enumerate(hs)]
     return sorted(L, key=lambda q: q[0])
 
 
@@ -29,9 +46,13 @@ class Leke:
     """Hareketli parça: saydam mürekkep + altını kapatan maske."""
     def __init__(s, q):
         hs = q['h']['h']; k = q['h']['k']; x0 = min(h.x.min() - h.w for h in hs); y0 = min(h.y.min() - h.w for h in hs); x1 = max(h.x.max() + h.w for h in hs); y1 = max(h.y.max() + h.w for h in hs); s.o = (-x0 + 6, -y0 + 6); w, h_ = int(x1 - x0) + 12, int(y1 - y0) + 12
-        T = Tahta.__new__(Tahta); T.W, T.H = w, h_; T.S = np.zeros((h_, w), np.float32); T.K = T.S.copy(); T.Y = np.zeros((h_, w, 3), np.float32); T.zemin = TONLAR['krem']; T._kopya = None
-        for h in hs: x, y = h.x, h.y; h.x, h.y = x + s.o[0], y + s.o[1]; T.sur(h); h.x, h.y = x, y
-        s.T = np.exp(-T.Y)[..., ::-1]; m = np.zeros((h_, w), np.uint8)
+        T = Tahta.__new__(Tahta); T._yazi = None; T.W, T.H = w, h_; T.S = np.zeros((h_, w), np.float32); T.K = T.S.copy(); T.A = T.S.copy(); T.Y = np.zeros((h_, w, 3), np.float32); T.zemin = TONLAR['krem']; T._kopya = None
+        for h in hs:
+            x, y, ic = h.x, h.y, getattr(h, 'ic', None); h.x, h.y = x + s.o[0], y + s.o[1]
+            if ic is not None: h.ic = [q + s.o for q in ic]
+            T.sur(h); h.x, h.y = x, y
+            if ic is not None: h.ic = ic
+        s.T = np.exp(-T.yogun())[..., ::-1]; m = np.zeros((h_, w), np.uint8)
         for p in getattr(k, 'geoms', [k]): cv2.fillPoly(m, [np.int32((np.array(p.exterior.coords) + s.o) * 16)], 255, cv2.LINE_AA, 4)
         s.m = m.astype(np.float32) / 255; s.q = q
 
@@ -45,8 +66,14 @@ class Leke:
         p = np.s_[y0:y1, x0:x1]; I[p] = np.clip((I[p] * (1 - m) + Z0[p][..., ::-1] * 255 * m) * T, 0, 255).astype(np.uint8)
 
 
+class Dizi:
+    """Kare kare çizilmiş hareket: her evre ayrı çizimdir."""
+    def __init__(s, q): s.q = q; s.L = [Leke({**q, 'h': h}) for h in q['dizi']]
+    def bas(s, I, t): i = int(np.clip((t - s.q['once']) / s.q['adim'], 0, len(s.L) - 1)) if not callable(s.q['adim']) else min(s.q['adim'](t - s.q['once']), len(s.L) - 1); s.L[i].bas(I, t)
+
+
 class Pano:
-    def __init__(s, ad): s.T = Tahta(); s.L = takvim(D.P[ad]); s.i = 0; s.s = [Leke(q) for q in D.P[ad]['s']]
+    def __init__(s, ad): s.T = Tahta(); s.L = takvim(D.P[ad]); s.i = 0; s.s = [Dizi(q) if q.get('dizi') else Leke(q) for q in D.P[ad]['s']]
     def ilerle(s, t):
         while s.i < len(s.L):
             a, b, h, _ = s.L[s.i]
@@ -90,7 +117,13 @@ class Sahne:
 
 if __name__ == '__main__':
     t0 = time.time(); k = sys.argv[1]; N = int(round(D.SURE * FPS)); cv2.setNumThreads(1)
-    if k == 'kare': S = Sahne(); [cv2.imwrite(f'cikti/k-{float(t):05.2f}.jpg', S.kare(int(round(float(t) * FPS))), [1, 92]) for t in sys.argv[2].split(',')]
+    if k == 'kare':  # sahneler bir kez kurulur, kareler dört süreçte çizilir
+        L = sorted(float(q) for q in sys.argv[2].split(',')); n = -(-len(L) // 4); C = []
+        for i in range(0, len(L), n):
+            p = os.fork()
+            if p: C.append(p); continue
+            S = Sahne(); [cv2.imwrite(f'cikti/k-{t:05.2f}.jpg', S.kare(int(round(t * FPS))), [1, 92]) for t in L[i:i + n]]; os._exit(0)
+        assert not any(os.waitpid(p, 0)[1] for p in C)
     elif k == 'parca':
         S = Sahne(); a, b = int(sys.argv[2]), min(int(sys.argv[3]), N); p = subprocess.Popen(f'ffmpeg -loglevel error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -vf scale=in_color_matrix=bt601:out_color_matrix=bt709 -c:v libx264 -crf 12 -preset veryfast -threads 2 -pix_fmt yuv420p cikti/p-{a:04d}.mp4'.split(), stdin=subprocess.PIPE)
         for f in range(a, b): p.stdin.write(S.kare(f).tobytes())

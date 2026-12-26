@@ -7,7 +7,7 @@ for ad, p in D.P.items():
     for b, g in T:
         kutu = box(*g.bounds).buffer(8)
         for c in p['b']:
-            d = [h for h in c[3] if h.ad not in ('yazi', 'sil') and box(h.x.min() - h.w, h.y.min() - h.w, h.x.max() + h.w, h.y.max() + h.w).intersects(kutu)]
+            d = [h for h in c[3] if h.ad not in ('yazi', 'sil', 'ak') and c[0][0] != '_' and box(h.x.min() - h.w, h.y.min() - h.w, h.x.max() + h.w, h.y.max() + h.w).intersects(kutu)]
             sil_ = [Polygon(np.c_[h.x, h.y]) for e in p['b'] if sira_[id(e)] >= sira_[id(c)] for h in e[3] if h.ad == 'sil']
             if d:
                 k = kat(d); k = k.difference(unary_union(sil_)) if sil_ else k
@@ -21,7 +21,7 @@ for ad, p in D.P.items():
                 x, y, w = V.kamera(s['k'], t); h = w * 16 / 9; e = .025 * w; q = g.bounds
                 if q[0] < x - w / 2 + e or q[2] > x + w / 2 - e or q[1] < y - h / 2 + .05 * h or q[3] > y + h / 2 - .16 * h: sorun += 1; print('TAŞAN', ad, b[0], round(t, 1), [round(v) for v in (q[0] - x + w / 2, x + w / 2 - q[2], q[1] - y + h / 2, y + h / 2 - q[3])]); break
             YAZI.append((ad, b[0], max(b[1], s['a']), s['b']))
-        for s in p['s']:
+        for s in (q for q in p['s'] if not q['ad'].startswith('yaprak')):
             for t in np.arange(b[1], max(c['b'] for c in D.SEKME if c['p'] == ad), .1):
                 if s['once'] <= t < s['sonra']:
                     x, y, a, o = s['yol'](t); m = affinity.translate(affinity.rotate(affinity.scale(s['h']['k'], o, o, origin=(0, 0)), a, origin=(0, 0)), x, y)
