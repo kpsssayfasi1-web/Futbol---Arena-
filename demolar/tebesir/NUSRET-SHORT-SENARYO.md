@@ -1,6 +1,6 @@
 # Short 1: Nusret, düşmanın döneceği yolu mayınladı
 
-Durum: **metin kilitlendi (26 Aralık 2026), iki bağımsız denetimden geçti.** Ses kanal sahibinden geldi ve metinle karşılaştırıldı: 155 kelimenin hepsi yerinde. Video hazır, onay bekliyor (`nusret/README.md`). Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez.
+Durum: **metin kilitlendi (26 Aralık 2026), iki bağımsız denetimden geçti.** Ses kanal sahibinden geldi ve metinle karşılaştırıldı: 155 kelimenin hepsi yerinde. İlk video beğenilmedi; ikinci kurgu hazır, onay bekliyor (`nusret2/README.md`). Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez.
 İlk metin "YouTube'a göre yeniden yaz", ikincisi "daha sade ama izleyiciyi ekranda daha çok tutsun" denerek, üçüncüsü "çok sade olmuş, daha iyisini istiyorum" denerek geri çevrildi; hepsi git geçmişinde. Dördüncü metin (teğmenin tanıklığı) üzerine kanal sahibi kendi metnini yazıp düzenlenmesini istedi.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
