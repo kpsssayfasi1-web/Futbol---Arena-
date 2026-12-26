@@ -275,7 +275,7 @@
     },
     {
       "goto": "bas",
-      "tag": "Shirov'un hamlesi",
+      "tag": "Asıl hamle",
       "say": "Shirov ise filini piyonun ağzına koyuyor.",
       "tts": "Şirov ise filini piyonun ağzına koyuyor.",
       "move": "Bh3",
