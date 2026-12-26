@@ -7,7 +7,7 @@ Video onaylandı (26 Aralık 2026). Becerilerin dosyaları main dalından okundu
 
 Yedekler:
 - Nusret Mayın Gemisi: “Yol Temiz” Denen Yerdeki 26 Mayın
-- Nusret'in 26 Mayınını 10 Gün Kimse Fark Etmedi
+- Nusret'in Kurduğu Tuzağı 10 Gün Kimse Fark Etmedi
 
 Rakip Shorts'ların çoğu "26 mayın", "kaderini değiştiren gemi" ya da "küçücük gemi" diyor. Bizim başlık raporla açılıyor; cevabı (mayınların nereye döküldüğünü) ele vermiyor.
 
@@ -47,7 +47,7 @@ Mayın sayısı ve tarihte kaynaklar ayrışıyor: Mayınları döken Nazmi Bey'
 - Kategori: Eğitim. Dil: Türkçe. Çocuklara özel: Hayır.
 - Altyazı: `nusret.srt`, Türkçe, zaman kodlu.
 - **Yapay zekâ bildirimi ("Değiştirilmiş içerik"): Evet.** Müzik (ve seslendirme) yapay zekâyla üretildiği için YouTube bildirim istiyor; erişimi ve geliri azaltmıyor (YouTube Yardım 14328491).
-- Kapak karesi YouTube telefon uygulamasından seçilir.
+- Kapak karesi YouTube telefon uygulamasından seçilir. Bu yüzden video telefondan "Liste dışı" yüklenir; altyazı ve kalan ayarlar bilgisayarda Studio'dan eklenir.
 
 ## Hedef aramalar
 "nusret mayın gemisi", "18 mart 1915 çanakkale deniz savaşı", "bouvet zırhlısı". Üçünün de kelimeleri başlıkta ve açıklamanın ilk iki satırında geçiyor. Kelimeler rakip başlıklarından seçildi; arama hacmi ölçülmedi.
