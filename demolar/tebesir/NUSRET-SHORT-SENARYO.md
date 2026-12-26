@@ -1,6 +1,6 @@
 # Short 1: Nusret, düşmanın döneceği yolu mayınladı
 
-Durum: **metin kilitlendi (26 Aralık 2026), iki bağımsız denetimden geçti.** Sesi kanal sahibi seçip gönderecek; okunacak metin `NUSRET-SHORT-SESLENDIRME.txt`. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez.
+Durum: **metin kilitlendi (26 Aralık 2026), iki bağımsız denetimden geçti.** Ses kanal sahibinden geldi ve metinle karşılaştırıldı: 155 kelimenin hepsi yerinde. Video hazır, onay bekliyor (`nusret/README.md`). Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez.
 İlk metin "YouTube'a göre yeniden yaz", ikincisi "daha sade ama izleyiciyi ekranda daha çok tutsun" denerek, üçüncüsü "çok sade olmuş, daha iyisini istiyorum" denerek geri çevrildi; hepsi git geçmişinde. Dördüncü metin (teğmenin tanıklığı) üzerine kanal sahibi kendi metnini yazıp düzenlenmesini istedi.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
@@ -67,4 +67,4 @@ açamadı (ağ kapalı); yalnız arama sonuçlarındaki alıntılara dayandı.
 - **Çizim uyarısı:** "Yol temiz" raporu mayın tarama gemilerinden gelir, uçaktan değil. Uçak çizilmez.
 - **Yorumlarda gelebilir:** İngiliz resmî tarihi 26 yerine 20 mayın der; bazı kaynaklar 17-18 Mart gecesini yazar.
 
-Ses üretildikten sonra yeniden yazıya çevrilip metinle karşılaştırılacak (KURALLAR.md).
+Ses, iki ayrı modelle yazıya çevrilip metinle karşılaştırıldı; bitmiş videonun sesi de yeniden denetlendi. Atlanan ya da değişen kelime bulunmadı. Tahtadaki yazılar tek tek kontrol edildi.
