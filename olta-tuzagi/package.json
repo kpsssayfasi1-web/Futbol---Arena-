@@ -1,0 +1,1 @@
+{"name":"olta-tuzagi","version":"1.0.0","private":true,"type":"module","description":"Olta Tuzağı: stüdyo filmi tarzında satranç Short'u (three.js, 1080x1920, 60 fps)","scripts":{"test":"node --test"},"dependencies":{"three":"^0.187.0"},"devDependencies":{"@fontsource/anton":"^6.0.0","chess.js":"1.0.0"}}

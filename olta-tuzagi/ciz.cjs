@@ -1,0 +1,20 @@
+// node ciz.cjs --kare 0.3,2.6 [--n 6] [--w 480] → cikti/kontrol.png (kontrol kareleri)
+// node ciz.cjs --video [--n 10]                 → cikti/olta-tuzagi.mp4 (önce: python3 ses.py; yarıda kalırsa kaldığı yerden sürer)
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), { chromium } = require('playwright');
+const KOK = __dirname, CIKTI = path.join(KOK, 'cikti'), FPS = 60, ISCI = 4; fs.mkdirSync(CIKTI, { recursive: true });
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; }, N = +arg('n', 10);
+const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json' };
+async function ac() {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); let hata = null; p.on('pageerror', (e) => { hata = e; console.error('HATA', e.message); }); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) console.error(m.text().slice(0, 900)); });
+  await p.route('http://yerel.test/**', (r) => { const f = path.join(KOK, decodeURIComponent(new URL(r.request().url()).pathname)); if (!f.startsWith(KOK) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: TUR[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
+  await p.goto('http://yerel.test/index.html'); await p.waitForFunction(() => window.OLTA, null, { timeout: 45000 }).catch((e) => { throw hata || e; }); return { b, p, T: await p.evaluate(() => window.OLTA.T) };
+}
+const kare = (p, t) => p.evaluate(([a, n]) => { window.OLTA.kare(a, n); return document.getElementById('c').toDataURL('image/jpeg', 0.97).split(',')[1]; }, [t, N]).then((d) => Buffer.from(d, 'base64'));
+const ff = (a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status) throw new Error('ffmpeg'); };
+(async () => {
+  const video = process.argv.includes('--video'), k0 = await ac(), dir = path.join(CIKTI, video ? 'kareler' : 'kontrol'); fs.mkdirSync(dir, { recursive: true });
+  const ts = video ? Array.from({ length: Math.round(k0.T * FPS) }, (_, i) => i / FPS) : arg('kare').split(',').map(Number), ad = (i) => path.join(dir, `${String(i).padStart(4, '0')}.jpg`), is = ts.map((_, i) => i).filter((i) => !video || !fs.existsSync(ad(i))); let s = 0; const t0 = Date.now();
+  await Promise.all(Array.from({ length: Math.min(ISCI, is.length) }, async (_, w) => { const { b, p } = w ? await ac() : k0; while (s < is.length) { const i = is[s++], f = ad(i); fs.writeFileSync(f + '.tmp', await kare(p, ts[i])); fs.renameSync(f + '.tmp', f); if (video && s % 40 === 0) console.log(s, '/', is.length, ((Date.now() - t0) / 1000 / s).toFixed(2), 'sn/kare'); } await b.close(); })); if (!is.length) await k0.b.close();
+  if (!video) { const n = ts.length, st = Math.min(n, +arg('sutun', 4)); ff([...ts.flatMap((_, i) => ['-i', ad(i)]), '-filter_complex', ts.map((_, i) => `[${i}]scale=${arg('w', 480)}:-2[s${i}]`).join(';') + ';' + ts.map((_, i) => `[s${i}]`).join('') + (n > 1 ? `xstack=inputs=${n}:fill=black:layout=${ts.map((_, i) => `${Array(i % st).fill('w0').join('+') || 0}_${Array(Math.floor(i / st)).fill('h0').join('+') || 0}`).join('|')}` : 'null'), path.join(CIKTI, 'kontrol.png')]); console.log(n, 'kare', ((Date.now() - t0) / 1000).toFixed(1), 'sn'); return; }
+  ff(['-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'), '-i', path.join(CIKTI, 'ses.wav'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '256k', '-t', String(k0.T), '-movflags', '+faststart', path.join(CIKTI, 'olta-tuzagi.mp4')]); console.log('Hazır: cikti/olta-tuzagi.mp4');
+})().catch((e) => { console.error(e.message); process.exit(1); });
