@@ -46,6 +46,8 @@ Mayın sayısı ve tarihte kaynaklar ayrışıyor: Mayınları döken Nazmi Bey'
 ## Yükleme ayarları
 - Kategori: Eğitim. Dil: Türkçe. Çocuklara özel: Hayır.
 - Altyazı: `nusret.srt`, Türkçe, zaman kodlu.
+- **Yapay zekâ bildirimi ("Değiştirilmiş içerik"): Evet.** Müzik yapay zekâyla üretildiği için YouTube bildirim istiyor; erişimi ve geliri azaltmıyor (YouTube Yardım 14328491).
+- Kapak karesi YouTube telefon uygulamasından seçilir.
 
 ## Hedef aramalar
 "nusret mayın gemisi", "18 mart 1915 çanakkale deniz savaşı", "bouvet zırhlısı". Üçünün de kelimeleri başlıkta ve açıklamanın ilk iki satırında geçiyor. Kelimeler rakip başlıklarından seçildi; arama hacmi ölçülmedi.
