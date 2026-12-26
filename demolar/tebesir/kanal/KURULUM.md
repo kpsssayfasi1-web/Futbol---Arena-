@@ -1,6 +1,6 @@
 # Kanal kurulumu
 
-Durum (26 Aralık 2026): kanal sahibi adı **Tarih Tahtası** olarak seçti; içerik tarih ve coğrafya karışımı. Logo ve banner'ı ChatGPT'de kendisi hazırlayacak (`PROMPTLAR.md`). Kanalı kanal sahibi açar; buradan YouTube'a bir şey gönderilmez.
+Durum (26 Aralık 2026): kanal sahibi adı **Tarih Tahtası** olarak seçti; içerik tarih ve coğrafya karışımı. Logo ve banner'ı ChatGPT'de kendisi hazırladı (`PROMPTLAR.md`), ölçüleri burada ayarlandı. Kanalı kanal sahibi açar; buradan YouTube'a bir şey gönderilmez.
 
 ## Adres
 
@@ -10,10 +10,12 @@ Durum (26 Aralık 2026): kanal sahibi adı **Tarih Tahtası** olarak seçti; iç
 
 | Dosya | Boyut | Nereye |
 |---|---|---|
-| `profil.png` | 800×800 | Yedek profil resmi ve ChatGPT için stil örneği |
-| `kapak-*.png` | 2560×1440 | Eski ad adaylarının banner'ları, kullanılmıyor. Yazılar 1544×422 güvenli alanın içinde |
+| `logo-800.png` | 800×800 | Profil resmi; yuvarlak kesimde hiçbir yeri gitmiyor |
+| `banner-2560x1440.png` | 2560×1440 | Banner; ad, slogan ve düğme 1544×422 güvenli alanın içinde |
+| `onizleme.png` | - | Bilgisayar, telefon ve yuvarlak profil görünümü |
+| `kaynak/` | - | Kanal sahibinin ChatGPT'de hazırladığı asıl görseller |
 
-Yeniden üretim: `python marka.py profil`, `python marka.py kapak "Ad" dosya.png` (nusret2 ile aynı Python ortamı).
+Yeniden üretim: `python gorsel.py` (nusret2 ile aynı Python ortamı). `marka.py` ve `profil.png` ilk denemedir, kullanılmıyor.
 
 ## Kanal açıklaması
 ```
@@ -31,9 +33,9 @@ tarih tahtası, tarih, coğrafya, savaş tarihi, osmanlı tarihi, türk tarihi, 
 
 ## Adımlar
 1. Bilgisayarda youtube.com/channel_switcher adresini aç, "Kanal oluştur" de. Aynı Google hesabında ayrı bir kanal açılır, Chesslab'e dokunulmaz.
-2. Adı ve adresi gir, ChatGPT'den çıkan logoyu yükle.
+2. Adı ve adresi gir, `logo-800.png` dosyasını yükle.
 3. Sağ üstte yeni kanalın seçili olduğuna bak.
-4. YouTube Studio → Özelleştirme: banner'ı yükle, açıklamayı yapıştır.
+4. YouTube Studio → Özelleştirme: `banner-2560x1440.png` dosyasını yükle, açıklamayı yapıştır.
 5. Studio → Ayarlar → Kanal: ülke Türkiye, anahtar kelimeler, "çocuklara özel değil".
 6. Studio → Ayarlar → Kanal → Özellik uygunluğu: telefonu doğrula. Bir numara yılda en çok iki kanala bağlanabilir.
 7. Videoyu önce "Liste dışı" yükle, telefonda izle, sonra "Herkese açık" yap.
