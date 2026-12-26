@@ -117,6 +117,7 @@ node src/puzzle2script.js 0 3 --theme walnut     # 0. adaydan scripts/bulmaca-03
 | `cta` | `true` ise kapanış kartı ("Takip et"; yatay videoda "Abone ol") |
 | `chapter` + `fen` | Yeni bölüm: tahta bu pozisyona geçer, "BÖLÜM N" kartı çıkar (uzun dersler) |
 | `chaptersDone` | `true`: bölümler bitti, liste hepsini ✓ gösterir (kapanış sahnesi) |
+| `kalite` (senaryonun üstünde) | `2`: 3B masada güçlendirilmiş ışık, malzeme, gölge ve hafif tahta yansıması (`renderer3d/quality.js`); yoksa eski çizim |
 | `tts` | Seslendirme komutunu elle yazmak için (isteğe bağlı) |
 | `threat` | Saldırı altındaki taşların kareleri: taş iki kez kısa titrer, karesi kırmızı parlar (`threatAt`: sahne başından saniye) |
 | `movesAt` | Çok hamleli sahnede her hamlenin başlama anı (sahne başından saniye), anlatımla eşlemek için |

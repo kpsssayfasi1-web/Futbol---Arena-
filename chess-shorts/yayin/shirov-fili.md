@@ -1,17 +1,17 @@
 # YouTube yükleme bilgileri — shirov-fili
 
-Video: `output/shirov-fili.mp4` (69 sn) · Kapak: `output/shirov-fili_kapak.jpg`
+Video: `output/shirov-fili.mp4` (65 sn) · Kapak: `output/shirov-fili_kapak.jpg`
 
 ## Başlık önerileri
 
-1. Filini bedavaya verdi ve oyunu kazandı ♟️ Shirov, 1998  _(54 karakter)_
+1. Filini bedavaya verdi ve oyunu kazandı: Shirov, 1998  _(52 karakter)_
 2. Topalov – Shirov 1998: 47...Fh3 hamlesinin sırrı | Chesslab  _(59 karakter)_
 3. Bir fil, bir hamle, bir zafer: Linares 1998 | Satranç  _(53 karakter)_
 
 ## Açıklama
 
 ```
-Linares, 4 Mart 1998. Alexei Shirov, Veselin Topalov'a karşı son filini bir piyonun önüne bırakıyor. Fil bedava görünüyor, ama asıl kazandığı şey bir hamle: siyah şah, beyaz şahtan önce e4 karesine ulaşıyor.
+Linares, 4 Mart 1998. Alexei Shirov, Veselin Topalov'a karşı son filini feda ediyor: filini bir piyonun önüne bırakıyor. Fil bedava görünüyor, ama Shirov'un kazandığı şey bir hamle: siyah şah, beyaz şahtan önce e4 karesine ulaşıyor.
 
 Videoda:
 • 47...Fh3!!: fil, piyonun önünde
@@ -22,29 +22,27 @@ Videoda:
 
 Oyun: Veselin Topalov – Alexei Shirov, Linares 1998, 10. tur, 0-1. Hamleler gerçek oyun kaydından; yan yollar Stockfish ile doğrulandı.
 
-♟️ Chesslab: satrancın en ilginç anları. Abone ol!
+Chesslab: satrancın en ilginç anları. Abone ol!
 
-Font: Poppins (SIL OFL)
-
-#satranç #shorts #chess #chesslab #shirov #topalov #oyunsonu #filfedası
+#satranç #chess #chesslab #shirov #topalov #oyunsonu #filfedası
 ```
 
 ## Hashtag'ler
 
 ```
-#satranç #shorts #chess #chesslab #shirov #topalov #oyunsonu #filfedası
+#satranç #chess #chesslab #shirov #topalov #oyunsonu #filfedası
 ```
 
-## Etiketler (203/500 karakter)
+## Etiketler (222/500 karakter)
 
 ```
-chesslab, satranç, satranç shorts, shirov, topalov, topalov shirov 1998, linares 1998, fil fedası, Bh3, oyunsonu, ayrı renk filler, satranç tarihi, bishop sacrifice, chess endgame, chess, chess shorts
+chesslab, chess lab, satranç nasıl oynanır, satranç, shirov, topalov, topalov shirov 1998, linares 1998, fil fedası, Bh3, oyunsonu, ayrı renk filler, satranç tarihi, bishop sacrifice, chess endgame, chess, chess shorts
 ```
 
 ## Sabitlenecek yorum
 
 ```
-Fil gitti ama yol açıldı: siyah şah e4'e bir hamle önce vardı. Stockfish de kazancı yalnızca 47...Fh3 ile görüyor. ♟️
+Fil gitti ama yol açıldı: siyah şah e4'e bir hamle önce vardı. Stockfish de kazancı yalnızca 47...Fh3 ile görüyor.
 ```
 
 ## İlgili video

@@ -126,7 +126,22 @@ function queen() {
   return merge(parts);
 }
 
-function king() {
+// "kalite": 2 haçı: kolları uca doğru açılan, pahlı; yüzü yukarı bakacak kadar arkaya yatık (eğik kamerada haç okunur)
+const CROSS_TILT = 0.5; // radyan
+function flaredCross() {
+  const s = new THREE.Shape();
+  const w = 0.026, e = 0.062, L = 0.125; // orta yarı genişlik, uç yarı genişlik, kol uzunluğu
+  const pts = [[-e, -L - 0.03], [e, -L - 0.03], [w, -w], [L, -e], [L, e], [w, w], [e, L], [-e, L], [-w, w], [-L, e], [-L, -e], [-w, -w]];
+  pts.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
+  s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 3 });
+  g.translate(0, L + 0.03, -0.02);
+  g.rotateX(-CROSS_TILT);
+  return at(g, 0, 1.19, 0);
+}
+export function finerKing(geos) { return { ...geos, k: king(true) }; }
+
+function king(fine = false) {
   const p = base(0.33);
   p.push([0.23, 0.15], [0.17, 0.24], [0.115, 0.55], [0.095, 0.8]);
   arc(p, 0.095, 0.825, 0.025, -90, 0, 3);
@@ -135,6 +150,7 @@ function king() {
   p.push([0.11, 0.875], [0.13, 0.94], [0.19, 1.05], [0.2, 1.09], [0.13, 1.09]);
   arc(p, 0, 1.08, 0.13, 5, 90, 10);
   const parts = [lathe(p)];
+  if (fine) return merge([...parts, flaredCross()]);
   // büyük haç: en uzun taş, tepesi herkesten yüksekte
   parts.push(at(new THREE.BoxGeometry(0.075, 0.3, 0.075), 0, 1.33, 0));
   parts.push(at(new THREE.BoxGeometry(0.24, 0.075, 0.075), 0, 1.38, 0));

@@ -248,7 +248,9 @@ function staticChecks(script, scenes, out) {
       if (!sqs.length) err(i, 'focus: en az bir kare gerekli ("squares")');
       sqs.forEach((sq) => { if (!SQ.test(sq)) err(i, `geçersiz kare "${sq}" (focus)`); });
       const z = scene.focus.zoom ?? 1.7;
-      if (typeof z !== 'number' || z < 1.2 || z > 2.4) err(i, 'focus.zoom 1,2 ile 2,4 arasında olmalı');
+      // "wide": true: yaklaşma değil geniş kadraj (dikey videoda kenardaki taşlar kesilmesin diye)
+      const min = scene.focus.wide === true ? 0.9 : 1.2;
+      if (typeof z !== 'number' || z < min || z > 2.4) err(i, `focus.zoom ${String(min).replace('.', ',')} ile 2,4 arasında olmalı`);
     }
     if (scene.dive) {
       if (!SQ.test(scene.dive)) err(i, `geçersiz kare "${scene.dive}" (dive)`);

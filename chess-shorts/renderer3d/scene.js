@@ -6,7 +6,7 @@
 // Zaman çizelgesi (src/build.js) 2B görünümle aynıdır; her kare t'nin saf bir fonksiyonudur (paralel çizim için).
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildPieceGeometries, REAL_SIZE } from './pieces.js';
+import { buildPieceGeometries, finerKing, REAL_SIZE } from './pieces.js';
 import { makeCameraPath, BASE, configureCamera } from './camera.js';
 import { buildSvgPieceGeometries } from './svgpieces.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -16,9 +16,13 @@ import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, f
 import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
 import { drawHost, hostMoods, HOST } from './host.js';
 import { setupCoins, placeCoins } from './coins.js';
+import { Q2, studioEnvironment, tableTexture, boardGeometry, drawInlay, contactShadow, placeContact, BoardReflection, drawVignette } from './quality.js';
 import { LESSON, chapterSpans, drawLessonPanel, drawChapterCard, drawRewind, drawProgressBar } from './lesson.js';
 
 
+let HQ = false; // "kalite": 2 (quality.js)
+let REFLECT = null;
+const contacts = [];
 let MOVE_DUR = 0.56; // build.js'teki meta.moveDur (init'te okunur): taş sesi bu sürenin sonunda
 const out = document.getElementById('c');
 const ctx = out.getContext('2d');
@@ -120,6 +124,14 @@ function buildLook(boardName, pieceName) {
   topMat.map = texOf(top);
   topMat.needsUpdate = true;
   frameMat.color = new THREE.Color(B.frame);
+  if (HQ) {
+    table.material.map = texOf(tableTexture(B.table));
+    table.geometry = new THREE.PlaneGeometry(40, 40);
+    table.position.z = 0;
+    boardMesh.geometry = boardGeometry(BOARD + 2 * FRAME, BOARD_H);
+    topMat.roughness = 0.42;
+    frameMat.roughness = 0.35;
+  }
 }
 function drawBoardTop(g, w, B) {
   const s = w / (BOARD + 2 * FRAME);
@@ -146,6 +158,7 @@ function drawBoardTop(g, w, B) {
     }
   }
   noise(g, w, w, 4, 5);
+  if (HQ) drawInlay(g, o, s);
   g.fillStyle = B.frameText;
   g.font = `700 ${Math.round(s * 0.3)}px Poppins`;
   g.textAlign = 'center';
@@ -183,7 +196,8 @@ marksMesh.renderOrder = 1;
 scene.add(marksMesh);
 
 // --- ışıklar -------------------------------------------------------------------------------------------------
-scene.add(new THREE.HemisphereLight('#ffffff', '#cfc8b8', 0.32));
+const hemi = new THREE.HemisphereLight('#ffffff', '#cfc8b8', 0.32);
+scene.add(hemi);
 const key = new THREE.DirectionalLight('#fff4e2', 2.9);
 key.position.set(-6, 14, 7);
 key.castShadow = true;
@@ -215,6 +229,7 @@ async function buildPieces() {
   const P = LOOK.pieces;
   // "svg": 2B taş setimizin 3B hâli (svgpieces.js); yoksa elle modellenmiş takım (pieces.js)
   GEO = P.svg ? await buildSvgPieceGeometries(P.svg) : buildPieceGeometries(P.shape);
+  if (HQ && P.shape === 'klasik') GEO = finerKing(GEO);
   ['w', 'b'].forEach((c) => {
     const spec = P[c];
     MAT[c] = new THREE.MeshPhysicalMaterial({
@@ -223,13 +238,14 @@ async function buildPieces() {
       roughness: spec.roughness ?? 0.35,
       metalness: spec.metalness ?? 0,
       clearcoat: spec.clearcoat ?? 0.5,
-      clearcoatRoughness: 0.25,
+      clearcoatRoughness: HQ ? 0.16 : 0.25,
     });
+    if (HQ) Object.assign(MAT[c], { side: THREE.DoubleSide, shadowSide: THREE.BackSide }); // filin yarığından arkası görünmesin
   });
   // tehdit altındaki taş kendi renginde kalır, yalnızca çevresinde nabız gibi atan ince kırmızı hale
   OUTLINE.hot = outlineMaterial(DANGER, 0.03);
   // ince kontur (ters yüz, normal boyunca şişirilmiş): açık renkli taşlar açık karelerde kaybolmasın
-  OUTLINE.w = outlineMaterial(P.w.outline || '#3b342b', P.w.outlineWidth ?? 0.014);
+  OUTLINE.w = outlineMaterial(P.w.outline || (HQ ? '#6b5a42' : '#3b342b'), P.w.outlineWidth ?? (HQ ? Q2.outlineW : 0.014));
   OUTLINE.b = P.b.outline ? outlineMaterial(P.b.outline, P.b.outlineWidth ?? 0.01) : null;
 }
 const OUTLINE = {};
@@ -242,6 +258,7 @@ function outlineMaterial(color, width) {
   };
   return m;
 }
+const CONTACT_R = { p: 0.27, r: 0.32, n: 0.31, b: 0.29, q: 0.32, k: 0.33 }; // taban yarıçapları (pieces.js)
 const SCALE = { p: 1, r: 1, n: 1, b: 1, q: 1, k: 1 }; // boyutlar pieces.js içinde gerçek ölçüde
 const pool = {};
 // kontur için pürüzsüz normaller: köşeli yüzeylerde (at başı, haç) kontur kesik kesik görünmesin
@@ -262,6 +279,7 @@ function meshFor(kind, i) {
     const m = new THREE.Mesh(GEO[kind[0]], MAT.w);
     m.castShadow = true;
     m.receiveShadow = true;
+    if (HQ) m.layers.enable(1); // yansımada yalnızca taşlar
     const ol = new THREE.Mesh(outlineGeo(kind[0]), OUTLINE.w);
     m.add(ol);
     m.userData.outline = ol;
@@ -482,6 +500,8 @@ function drawMarks(state, t) {
 // --- taşları yerleştir -----------------------------------------------------------------------------------------
 function placePieces(state, t) {
   Object.values(pool).forEach((list) => list.forEach((m) => { m.visible = false; }));
+  contacts.forEach((m) => { m.visible = false; });
+  let nContact = 0;
   const used = {};
   const mate = mateInfo(t);
   const { st, map, anim, last, tumbling } = state;
@@ -506,9 +526,13 @@ function placePieces(state, t) {
     ol.visible = isHot || !!OUTLINE[pc.color];
     const s = SCALE[pc.type] * (o.scale ?? 1);
     mesh.scale.set(s, s * (o.squash ?? 1), s);
-    mesh.position.set(pos.x, pos.y || 0, pos.z);
+    mesh.position.set(pos.x, (pos.y || 0) + (HQ ? Q2.seat : 0), pos.z);
+    if (HQ) {
+      if (!contacts[nContact]) { contacts[nContact] = contactShadow(); scene.add(contacts[nContact]); }
+      placeContact(contacts[nContact++], pos.x, pos.y || 0, pos.z, CONTACT_R[pc.type], o.scale ?? 1);
+    }
     // atlar yandan görünsün: beyazınki sola, siyahınki sağa bakar
-    const face = pc.type === 'n' ? (pc.color === 'w' ? 0.22 : Math.PI - 0.22) : (pc.color === 'w' ? 0 : Math.PI);
+    const face = pc.type === 'n' ? (pc.color === 'w' ? 0.22 : Math.PI - 0.22) : (pc.color === 'w' || (HQ && 'kb'.includes(pc.type)) ? 0 : Math.PI);
     mesh.rotation.set(o.tiltX || 0, (orient() === 'white' ? 0 : Math.PI) + face + (o.spin || 0), o.tiltZ || 0, 'XZY');
   };
   const skip = new Set();
@@ -643,9 +667,14 @@ function renderFrame(t) {
   placeLabels(state, t);
   placeIcons(state, t);
   placeCoins(t);
+  if (REFLECT) { camera.updateMatrixWorld(); REFLECT.render(renderer, scene, camera); }
   renderer.render(scene, camera);
   ctx.clearRect(0, 0, W, H);
-  ctx.drawImage(glCanvas, 0, 0);
+  if (HQ) {
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(glCanvas, 0, 0, W, H);
+    drawVignette(ctx, W, H);
+  } else ctx.drawImage(glCanvas, 0, 0);
   const st = stepAt(t);
   drawDim(ctx, st, t);
   drawWatermark(ctx, watermark);
@@ -683,8 +712,26 @@ function setupLandscape(tl) {
   LESSON_ON = true;
   SPANS = chapterSpans(tl);
 }
+function setupQuality() {
+  HQ = true;
+  glCanvas.width = W * Q2.ss; glCanvas.height = H * Q2.ss;
+  renderer.setSize(W * Q2.ss, H * Q2.ss, false);
+  renderer.toneMapping = THREE.NeutralToneMapping; // renk kimliği korunur (ACES açık renkleri griye çekiyordu)
+  renderer.toneMappingExposure = Q2.exposure;
+  camera.near = 6; camera.far = 90; camera.updateProjectionMatrix(); // taban kenarları tahtayla çakışmasın
+  scene.environment = studioEnvironment(renderer);
+  scene.environmentIntensity = Q2.env;
+  hemi.intensity = Q2.hemi; key.intensity = Q2.key; fill.intensity = Q2.fill; rim.intensity = Q2.rim;
+  key.color.set('#fff9f0');
+  key.position.set(-7, 12, 5);
+  key.shadow.mapSize.set(4096, 4096);
+  [hemi, key, fill, rim].forEach((l) => l.layers.enable(1));
+  REFLECT = new BoardReflection(BOARD, W * Q2.ss, H * Q2.ss);
+  scene.add(REFLECT.mesh);
+}
 async function init(tl) {
   TL = tl;
+  if (tl.meta.quality === 2) setupQuality();
   const landscape = tl.meta.layout === 'landscape';
   if (landscape) setupLandscape(tl);
   configureCamera(landscape);

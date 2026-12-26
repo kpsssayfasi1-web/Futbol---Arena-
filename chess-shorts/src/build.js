@@ -340,6 +340,8 @@ async function build(scriptPath, opts = {}) {
       look: longLook ? script.look || 'lab' : null,
       board: script.board || null,
       pieces3d: script.pieces || null,
+      // "kalite": 2: güçlendirilmiş ışık, malzeme ve gölge (renderer3d/quality.js); yoksa eski çizim
+      quality: script.kalite || 1,
       // sunucu maskot (3B): sağ üstte kart; "host": false kapatır
       moveDur: pace.dur,
       host: rich && (!script.renderer || script.renderer === '3d') && script.host !== false,

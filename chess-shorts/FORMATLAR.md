@@ -915,6 +915,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * `"focus": { "squares": ["b8", "b7"], "at": 0.4, "hold": 2.4, "zoom": 1.8 }`: anlatıcı önemli kareden söz ederken
      kamera 0,7 sn'de o karelere yaklaşır, `hold` kadar bekler, 0,6 sn'de geri çekilir. `zoom` 1,2–2,4 (varsayılan 1,7).
      Videoda 2–4 kez; her sahnede değil.
+     `"wide": true` ile `zoom` 0,9–1,2 olur: yaklaşma değil geniş kadraj; dikey videoda a ve h sütunundaki taşlar
+     kesilmesin, şah balonun ya da maskot kartının altında kalmasın diye (26 Aralık 2026).
    * `"dive": "d1"`: yeni pozisyonla (`"fen"`) açılan sahnede kullanılır. Önceki sahnenin son 0,45 sn'sinde kamera bu
      kareye dalar, yeni pozisyon aynı kareden açılır (bölüm kartı yerine). Dalınan kare yeni sahnenin asıl taşıdır.
    * `"tag": "Köprü hazırlığı"`: tahtanın üst kenarında bölüm etiketi (en fazla 22 harf, kare adı yok). Bir sonraki

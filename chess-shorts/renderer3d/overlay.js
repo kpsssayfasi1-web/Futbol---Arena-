@@ -80,7 +80,7 @@ export function drawSubtitle(ctx, st, t, backdrop) {
   // buzlu cam: arkadaki kare bulanık çizilir, üstüne lacivert örtü
   g.save();
   g.beginPath(); g.roundRect(x0, top, cardW, cardH, SUB.radius); g.clip();
-  if (backdrop) { g.filter = 'blur(18px)'; g.drawImage(backdrop, 0, 0); g.filter = 'none'; }
+  if (backdrop) { g.filter = 'blur(18px)'; g.drawImage(backdrop, 0, 0, W, H); g.filter = 'none'; }
   const tint = g.createLinearGradient(0, top, 0, top + cardH);
   tint.addColorStop(0, 'rgba(22,33,58,0.70)');
   tint.addColorStop(1, 'rgba(12,18,34,0.84)');

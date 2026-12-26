@@ -240,6 +240,13 @@ test('camera and labels: focus, dive, tag and keywords are checked', async () =>
   assert.match(square.errors.join('\n'), /tag kare adı içeremez/);
 });
 
+test('camera: a zoom below 1.2 needs an explicit "wide": true, and never goes below 0.9', async () => {
+  const scene = (focus) => base([{ move: 'Rd7', say: 'Kale d7.', focus: { squares: ['d7'], at: 0.4, ...focus } }]);
+  assert.match((await check(scene({ zoom: 1 }))).errors.join('\n'), /focus.zoom 1,2/);
+  assert.deepStrictEqual((await check(scene({ zoom: 1, wide: true }))).errors, []);
+  assert.match((await check(scene({ zoom: 0.5, wide: true }))).errors.join('\n'), /focus.zoom 0,9/);
+});
+
 test('3D look: board, piece set, label, dim and rings are checked', async () => {
   const good = await check(base([
     { move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', label: 'Hazırlık', rings: ['d7'], ringsAt: [0.5] },
