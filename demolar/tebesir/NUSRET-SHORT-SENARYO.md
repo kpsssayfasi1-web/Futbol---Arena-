@@ -1,6 +1,6 @@
 # Short 1: Nusret, düşmanın döneceği yolu mayınladı
 
-Durum: **metin onaylandı (26 Aralık 2026), iki bağımsız denetimden geçti.** Sırada seslendirme var. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez. Son sözün yeni hâli onay bekliyor.
+Durum: **metin kilitlendi (26 Aralık 2026), iki bağımsız denetimden geçti.** Sesi kanal sahibi seçip gönderecek; okunacak metin `NUSRET-SHORT-SESLENDIRME.txt`. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez.
 İlk metin "YouTube'a göre yeniden yaz", ikincisi "daha sade ama izleyiciyi ekranda daha çok tutsun" denerek, üçüncüsü "çok sade olmuş, daha iyisini istiyorum" denerek geri çevrildi; hepsi git geçmişinde. Dördüncü metin (teğmenin tanıklığı) üzerine kanal sahibi kendi metnini yazıp düzenlenmesini istedi.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
