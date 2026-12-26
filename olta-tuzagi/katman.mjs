@@ -18,7 +18,7 @@ function maskot(g, t, zarf) {
 // kim oynuyor: hap, o tarafın taş renginde
 function sira(g, t) {
   const w = SOZLER.find((q) => t >= q.at && t < q.son); if (!w || !w.kim) return; const sen = w.kim === 'sen', yazi = sen ? 'SEN OYNUYORSUN' : 'RAKİP OYNUYOR'; g.save(); g.font = '800 34px Poppins'; g.textBaseline = 'middle'; const en = g.measureText(yazi).width + 52;
-  g.fillStyle = sen ? '#0c0c0f' : '#f6efe2'; g.beginPath(); g.roundRect(48, 284, en, 60, 30); g.fill(); g.fillStyle = sen ? '#ffffff' : '#0c0c0f'; g.fillText(yazi, 74, 316); g.restore();
+  g.fillStyle = sen ? '#0c0c0f' : '#f6efe2'; g.beginPath(); g.roundRect(48, 276, en, 60, 30); g.fill(); g.fillStyle = sen ? '#ffffff' : '#0c0c0f'; g.fillText(yazi, 74, 308); g.restore();
 }
 export function katman(g, t, no, set, logo, zarf) {
   const x0 = 48, en = W - 96, b = 8, w = (en - b * 9) / 10; for (let i = 0; i < 10; i++) { g.fillStyle = i < no ? '#fff6e8' : 'rgba(255,246,232,0.28)'; g.beginPath(); g.roundRect(x0 + i * (w + b), 46, w, 8, 4); g.fill(); }

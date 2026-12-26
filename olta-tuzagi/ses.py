@@ -3,7 +3,7 @@ python3 ses.py → cikti/ses.wav (-14 LUFS, stereo) ve cikti/zarf.json (maskotun
 import json, os, re, subprocess, wave
 import numpy as np
 SR, KOK = 48000, os.path.dirname(os.path.abspath(__file__)); CIKTI = os.path.join(KOK, 'cikti'); os.makedirs(CIKTI, exist_ok=True)
-Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KESME:s.KESME,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HAT:s.HAT,SOZLER:s.SOZLER,TITRE:s.TITRE}))"], cwd=KOK))
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KESME:s.KESME,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HAT:s.HAT,SOZLER:s.SOZLER}))"], cwd=KOK))
 T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
 sn = lambda d: np.arange(int(d * SR)) / SR
 gurultu = lambda d: r.standard_normal(int(d * SR))
@@ -56,10 +56,8 @@ K, H, MV = Y['KESME'], Y['HAT'], [m for m in Y['MOVES'] if m['land'] < T]
 for m in MV:  # önce kare ışığı yanar, sonra taş iner
     hamle(m, m['land'], m['land'] - m['launch'] + 0.05); ekle(fx, yanki(salter(0.34), 0.15), m['launch'] - 0.26)
 hamle(Y['MOVES'][3], 11.4 - 11.07, 0.3); hamle(Y['MOVES'][-1], K['mat'] + (36.0 - 35.5) / 0.94, 0.45)
-for at in K.values(): ekle(fx, akis(0.22, 700, 6000, 0.34, 0.92), at - 0.2); ekle(fx, darbe(0.6, 110, 46, 0.4), at)
-ekle(fx, makara(0.6, 0.5), 5.5); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), 6.1); ekle(fx, tel(110, 1.0, 0.55), 11.42)
-for q in Y['TITRE']:  # ürperen taşın tıkırtısı
-    for at in np.arange(q['at'] + 0.08, min(q['son'], T) - 0.1, 0.1013): ekle(fx, tas(0.10, 2.3), at)
+for at in [c['at'] for c in Y['CEKIM'][1:]]: ekle(fx, akis(0.22, 700, 6000, 0.34, 0.92), at - 0.2); ekle(fx, darbe(0.6, 110, 46, 0.4), at)
+ekle(fx, makara(0.4, 0.5), 2.6); ekle(fx, makara(0.55, 0.5), 5.62); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), 6.1); ekle(fx, tel(110, 1.0, 0.55), 11.42)
 ekle(fx, yanki(salter(1.0), 0.3), H['kale']); ekle(fx, yanki(koro([146.8, 220, 293.7, 440], 1.9, 0.34), 0.3), H['git'] - 0.2)
 for i in range(8): ekle(fx, yanki(salter(0.28 + 0.03 * i), 0.15), H['git'] + (H['son'] - H['git']) * (i + 0.5) / 8)
 ekle(fx, darbe(1.2, 74, 30, 1.2), 19.3); ekle(fx, yanki(tini([(73.4, 0.6), (110, 0.5), (155.6, 0.3), (415.3, 0.1)], 0.7, 1.4, 0.4), 0.3), 19.3)

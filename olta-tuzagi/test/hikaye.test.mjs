@@ -23,12 +23,15 @@ test('anlaşılırlık: duvardaki ad ve taraf, oynanan hamleyle birebir aynı', 
 test('anlaşılırlık: hamleler tek tek; taş görülecek hızda, sonrasında durulacak zaman var', () => {
   OYUN.forEach((m, i) => { assert.ok(m.land - m.launch >= 0.42, `${m.san} çok hızlı`); const n = OYUN[i + 1]?.launch ?? Y.T; assert.ok(n - m.land >= 0.7, `${m.san} sonrası ${(n - m.land).toFixed(2)} sn`); });
 });
-test('anlaşılırlık: hikâye tek çekim; kamera hep siyahın arkasında ve yukarıda', () => { for (let t = Y.KESME.basa; t < Y.T; t += 0.05) { const k = Y.kamera(t); assert.equal(k.no, Y.CEKIM.length - 1); assert.ok(Math.abs(k.az) <= 5 && k.el >= 48 && k.el <= 56, `t=${t}`); } });
-test('kalkış ve varış kareleri, şah ve h8 kalesi hamle boyunca kadrajda; YouTube düğmelerinin ve yazının altında kalmaz', () => {
-  OYUN.forEach((m) => { for (let t = m.launch - 0.25; t < m.land + 0.4; t += 0.1) [m.from, m.to, 'g1', 'h8'].forEach((q) => { const [x, y] = izdusum(t, q, 0); assert.ok(x > 50 && x < 1030 && y > 600 && y < 1600, `${m.san} ${q} t=${t.toFixed(2)} x=${x | 0} y=${y | 0}`); }); });
-  for (let t = Y.KESME.basa; t < Y.T; t += 0.1) { const y = izdusum(t, 'g1', 1.69)[1]; assert.ok(y > 582, `şah yazıya giriyor t=${t.toFixed(1)} y=${y | 0}`); }
-  [[0.33, 'g4'], [2.6, 'h1'], [2.6, 'g1']].forEach(([t, q]) => { const [x, y] = izdusum(t, q, 0.5); assert.ok(x > 60 && x < 1020 && y > 300 && y < 1600, `kanca ${q}`); });
+test('anlaşılırlık: her hamle tek çekimde; kamera hep siyahın tarafında, tahtanın yönü değişmez', () => {
+  OYUN.forEach((m) => { const no = Y.cekimNo(m.launch), bit = Y.CEKIM[no + 1]?.at ?? Y.T; assert.ok(m.launch - Y.CEKIM[no].at >= 0.33, `${m.san} kesmeye çok yakın başlıyor`); assert.ok(bit - m.land >= 0.35, `${m.san} inince hemen kesiliyor`); });
+  for (let t = 0; t < Y.T; t += 0.05) assert.ok(Math.abs(Y.kamera(t).az) <= 32, `t=${t}`);
 });
+test('kalkış ve varış kareleri hamle boyunca kadrajda; yazının ve YouTube düğmelerinin altında kalmaz', () => {
+  OYUN.forEach((m) => { for (let t = m.launch - 0.25; t < m.land + 0.35; t += 0.05) [m.from, m.to].filter((q) => q === m.to || t <= m.land).forEach((q) => { const [x, y] = izdusum(t, q, 0); assert.ok(x > 70 && x < 1010 && y > 650 && y < 1560, `${m.san} ${q} t=${t.toFixed(2)} x=${x | 0} y=${y | 0}`); }); });
+  [[0.33, 'g4'], [2.6, 'h1'], [2.6, 'g1'], [6.5, 'g4'], [14, 'h8'], [15.5, 'h1'], [15.5, 'h8'], [19.8, 'h4'], [19.8, 'g1'], [19.8, 'h1']].forEach(([t, q]) => { const [x, y] = izdusum(t, q, 0.4); assert.ok(x > 40 && x < 1040 && y > 400 && y < 1650, `${q} t=${t} x=${x | 0} y=${y | 0}`); });
+});
+test('taş indiği an kıpırtısız durur', () => { const L = Y.buildPieces(Y.FEN); L.forEach((p) => { for (let s = 3.5; s < Y.T; s += 1 / 60) { const q = Y.pose(p, s); if (!q.air) assert.ok(q.y === 0 && q.lean === 0 && Number.isInteger(q.x - 0.5), `${p.type} ${p.home} s=${s}`); } }); });
 test('kareler ve kamera her an sonlu; çekim içinde sıçrama yok', () => {
   let once = null; for (let t = 0; t < Y.T; t += 1 / 60) { const s = Y.storyTime(t), k = Y.kamera(t); Object.values(Y.squares(s)).flat().forEach((v) => assert.ok(v >= 0 && v <= 1)); ['x', 'y', 'z', 'd', 'az', 'el'].forEach((q) => assert.ok(Number.isFinite(k[q]))); assert.ok(Y.hat(s).every(Number.isFinite)); if (once && once.no === k.no) assert.ok(Math.hypot(k.x - once.x, k.y - once.y, k.z - once.z, k.d - once.d) < 0.3 && Math.abs(k.az - once.az) < 0.5, `sıçrama t=${t}`); once = k; }
 });

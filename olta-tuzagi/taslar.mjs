@@ -1,4 +1,4 @@
-// Taşlar: siyah lake ve porselen, krom bilezik. Alınan taş ağır çekimde parçalanır; hamlenin izi donmuş görüntülerdir.
+// Taşlar: siyah lake ve porselen, krom bilezik. Alınan taş ağır çekimde parçalanır; hareket eden taş iz bırakmaz.
 import * as THREE from 'three';
 import * as Y from './hikaye.mjs';
 import { U, isikYamasi, zar } from './set.mjs';
@@ -21,7 +21,7 @@ function malzeme(renk, kirik) {
 }
 const AT_YONU = { f6: 3.35, b8: 3.35, g1: 0.2, b1: 0.2 }; // atlar yandan görünür: siluet uzaktan tanınır
 AT_YONU.f3 = AT_YONU.g1;
-const bakis = (p) => (p.type === 'n' ? AT_YONU[p.home] : p.type === 'b' ? (p.color === 'b' ? -0.7 : 2.4) : 0);
+const bakis = (p) => (p.type === 'n' ? AT_YONU[p.home] : p.type === 'b' ? (p.color === 'b' ? -0.7 : -2.4) : 0);
 // kameranın dibinde kalıp görüntüyü kapatan taşlar o çekimde setten alınır
 const YAKIN = 2.5, gizli = Y.CEKIM.map((c, no) => { const goz = [c.at, (Y.CEKIM[no + 1]?.at ?? Y.T) - 1e-3].map((t) => { const k = Y.kamera(t, no), az = k.az * Math.PI / 180, el = k.el * Math.PI / 180; return [k.x + k.d * Math.sin(az) * Math.cos(el), k.y + k.d * Math.sin(el), k.z + k.d * Math.cos(az) * Math.cos(el)]; }); return (p, s) => { const q = Y.pose(p, s); return !q.air && goz.some((g) => Math.hypot(g[0] - q.x, g[1] - 0.8, g[2] - q.z) < YAKIN); }; });
 const DT = 1 / 120, OMUR = 1.1;
@@ -36,15 +36,11 @@ export function taslarKur(sahne) {
   const aynaM = Object.fromEntries(['w', 'b'].map((c) => { const m = new THREE.MeshStandardMaterial({ ...GOVDE[c], roughness: 0.3 }); m.onBeforeCompile = (sh) => isikYamasi(sh, '1.0'); m.customProgramCacheKey = () => 'ayna'; return [c, m]; })), gruplar = [];
   for (const renk of 'wb') for (const tur of 'prnbqk') { const liste = taslar.filter((p) => p.type === tur && p.color === renk), lo = sekil(META[tur].lo), n = liste.length, ana = new THREE.InstancedMesh(sekil(META[tur]), malzeme(renk), n), golge = new THREE.InstancedMesh(lo, golgeM, n), ayna = new THREE.InstancedMesh(lo, aynaM[renk], n); ayna.instanceMatrix = golge.instanceMatrix; ayna.layers.set(1); ana.receiveShadow = golge.castShadow = true; golge.renderOrder = -4; [ana, golge, ayna].forEach((m) => { m.frustumCulled = false; sahne.add(m); }); gruplar.push({ liste, ana, golge }); }
   const r = zar(5), enkaz = taslar.filter((p) => p.gone && META[p.type].kirik).map((p) => { const mat = malzeme(p.color, true); return { m: p.gone, parca: META[p.type].kirik.map((k) => { const g = sekil(k, true), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = mesh.visible = false; sahne.add(mesh); return { mesh, ...yorunge(k, g, p, p.gone, r), sol: 0.62 + 0.25 * r() }; }) }; });
-  // hamle imgesi: yol boyunca donmuş görüntüler
-  const KOPYA = 7, imgeM = (renk) => new THREE.ShaderMaterial({ transparent: true, uniforms: { ...U, k: { value: 0 } }, vertexShader: 'varying vec3 n,v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); n=normalMatrix*normal; v=-p.xyz; gl_Position=projectionMatrix*p; }', fragmentShader: `varying vec3 n,v; uniform float k; void main(){ float f=1.0-abs(dot(normalize(n),normalize(v))); gl_FragColor=vec4(${renk === 'b' ? 'vec3(0.012)' : 'vec3(0.96,0.93,0.88)'},k*(${renk === 'b' ? '0.34+0.66' : '0.22+0.78'}*pow(f,1.6))); }` });
-  const imge = MOVES.filter((m) => m.style !== 'push').map((m) => { const p = taslar.find((q) => q.moves.includes(m)), g = sekil(META[p.type]), n = m.fast ? 4 : KOPYA; return { m, p, kopya: Array.from({ length: n }, (_, i) => { const q = new THREE.Mesh(g, imgeM(p.color)); q.frustumCulled = q.visible = false; q.renderOrder = 5 + i; sahne.add(q); return q; }) }; });
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), P2 = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), BIR = new THREE.Vector3(1, 1, 1), YOK = new THREE.Matrix4().makeScale(0, 0, 0), eks = new THREE.Vector3(), fr = new THREE.Frustum(), kure = new THREE.Sphere();
   const don = (p, q) => { Q.setFromAxisAngle(eks.set(0, 1, 0), p.yaw); if (q.lean) Q.premultiply(Q2.setFromAxisAngle(eks.set(q.dz, 0, -q.dx), q.lean)); return Q; };
   return { taslar, guncelle(s, cam, no) {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     gruplar.forEach(({ liste, ana, golge }) => { let n = 0; liste.forEach((p, k) => { if ((p.gone && s >= p.gone.land) || gizli[no](p, s)) { golge.setMatrixAt(k, YOK); return; } const q = Y.pose(p, s); M.compose(P.set(q.x, q.y, q.z), don(p, q), BIR); golge.setMatrixAt(k, M); kure.center.set(q.x, q.y + 0.6, q.z); kure.radius = 1.15; if (fr.intersectsSphere(kure)) ana.setMatrixAt(n++, M); }); ana.count = n; ana.instanceMatrix.needsUpdate = golge.instanceMatrix.needsUpdate = true; });
-    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, no < 2), var_ = a >= 0 && a < OMUR; e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
-    imge.forEach(({ m, p, kopya }) => { const n = kopya.length; kopya.forEach((q, i) => { const ts = lerp(m.launch, m.land, (i + 0.5) / (n + 0.4)), a = s - ts, k = a < 0.02 ? 0 : 0.62 * (0.45 + 0.55 * i / n) * (1 - smooth(s, m.land + 0.02 + 0.05 * i, m.land + 0.26 + 0.07 * i)); q.visible = k > 0.01 && s < m.land + 1; if (!q.visible) return; const o = Y.pose(p, ts); q.position.set(o.x, o.y, o.z); q.quaternion.copy(don(p, o)); q.material.uniforms.k.value = k; }); });
+    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, no < 2), var_ = a >= 0 && a < OMUR && (no < 2 || e.m.land >= Y.CEKIM[no].at); e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
   } };
 }

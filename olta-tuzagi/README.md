@@ -3,9 +3,10 @@
 20 saniyelik dikey satranç Short'u (1080x1920, 60 fps).
 
 Anlaşılırlık kuralları (`npm test` denetler):
-- 3,5 saniyelik kancadan sonra tek çekim: kamera hep siyahın arkasında, tahta bütün görünür.
-- Hamleler tek tek oynanır; her hamleden sonra en az 0,7 saniye durulur.
-- Kalkış ve varış kareleri altın rengidir. Duvarda oynayan taraf ve hamle yazar ("SEN OYNUYORSUN / AT g4").
+- Her hamle tek çekimde başlar ve biter; kamera hep siyahın tarafında durur, tahtanın yönü değişmez.
+- Kalkış ve varış kareleri renklenir ve adları karenin köşesinde yazar; ikisi de hamle boyunca kadrajdadır.
+- Duvarda oynayan taraf ve hamle yazar ("SEN OYNUYORSUN / AT g4").
+- Taşlar titremez, iz ya da silüet bırakmaz.
 - Fikir anlatılırken yalnızca ilgili kareler aydınlık kalır.
 
 - `hikaye.mjs`: hamleler, replik zamanları, duvardaki sözler, odak, kamera, renkler
