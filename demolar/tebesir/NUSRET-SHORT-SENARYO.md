@@ -1,6 +1,6 @@
 # Short 1: Nusret, düşmanın döneceği yolu mayınladı
 
-Durum: **metin onaylandı (26 Aralık 2026), iki bağımsız denetimden geçti.** Sırada seslendirme var. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; söz bize ait, kimseye atfedilmez.
+Durum: **metin onaylandı (26 Aralık 2026), iki bağımsız denetimden geçti.** Sırada seslendirme var. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; kanal sahibinin kendi örneğinden uyarlandı, kimseye atfedilmez. Son sözün yeni hâli onay bekliyor.
 İlk metin "YouTube'a göre yeniden yaz", ikincisi "daha sade ama izleyiciyi ekranda daha çok tutsun" denerek, üçüncüsü "çok sade olmuş, daha iyisini istiyorum" denerek geri çevrildi; hepsi git geçmişinde. Dördüncü metin (teğmenin tanıklığı) üzerine kanal sahibi kendi metnini yazıp düzenlenmesini istedi.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
@@ -17,9 +17,9 @@ Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutar
 | 7 | 43-55 | 18 Mart sabahı rapor geliyor: Yol temiz! Donanma Boğaz'a giriyor, bombardıman başlıyor. Saatler sonra Fransız zırhlısı Bouvet geri dönüyor. Tam o koya… | Baştaki zırhlı ve “TEMİZ” yazısı yeniden | Beklenen an. Ardından **bir saniye sessizlik** |
 | 8 | 55-65 | Patlama! Dev gemi dakikalar içinde sulara gömülüyor. Düşman bunu top mermisi sanıyor. Sonra iki İngiliz zırhlısı daha aynı hatta çarpıyor. | Üç geminin üstü sırayla çiziliyor. Tahtada adları: Bouvet, Irresistible, Ocean | **Ters köşe:** düşman hâlâ anlamıyor |
 | 9 | 65-72 | Akşam donanma geri çekiliyor. Çünkü Nusret, düşmanın geldiği yolu değil, döneceği yolu mayınlamıştı. | Kıyı boyunca tek kırmızı çizgi | **Cevap** veriliyor |
-| 10 | 72-75 | En tehlikeli yol, temiz sandığın yoldur. | Söz tahtaya elle yazılıyor, “TEMİZ” kelimesinin altı kırmızıyla çiziliyor | **Özlü söz:** baştaki “temiz”e bağlanır, video başa döner |
+| 10 | 72-79 | Bazen koca bir donanmayı dev gemiler değil… küçük bir geminin doğru yere bıraktığı tuzak durdurur. | Koca donanma ile minicik Nusret yan yana; kırmızı noktalar vurgulanıyor | **Kapanış sözü:** büyük ile küçüğün karşıtlığı; video baştaki zırhlıya döner |
 
-Bouvet "Buve" diye okunur. Irresistible ve Ocean yalnız tahtada yazar. Süre, demodaki konuşma hızıyla hesaplandı: yaklaşık 75 saniye.
+Bouvet "Buve" diye okunur. Irresistible ve Ocean yalnız tahtada yazar. Süre, demodaki konuşma hızıyla hesaplandı: yaklaşık 80 saniye.
 
 ## Rakip Shorts'lar (otomatik altyazılarından okundu, 25 Aralık 2026)
 
