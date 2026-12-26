@@ -19,7 +19,7 @@ export function esyaKur(sahne, fov) {
   const igne = new THREE.Group(), ekle = (g, x = 0, y = 0, rz = 0) => { const m = new THREE.Mesh(g, krom); m.position.set(x, y, 0); m.rotation.z = rz; m.castShadow = true; m.frustumCulled = false; igne.add(m); }, egri = new THREE.CatmullRomCurve3([[0, 0], [0, -0.3], [0, -0.62], [-0.03, -0.82], [-0.15, -0.97], [-0.32, -0.97], [-0.44, -0.83], [-0.46, -0.62], [-0.455, -0.52]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
   ekle(new THREE.TubeGeometry(egri, 90, 0.034, 18)); ekle(new THREE.TorusGeometry(0.066, 0.022, 14, 36), 0, 0.075); ekle(new THREE.ConeGeometry(0.034, 0.2, 18), -0.455, -0.42); ekle(new THREE.ConeGeometry(0.024, 0.15, 14), -0.405, -0.535, -2.55); ekle(new THREE.CylinderGeometry(0.0065, 0.0065, 12, 8).translate(0, 6, 0), 0, 0.13); sahne.add(igne);
   const INIS = [ // [çekim, kare, bakışa göre sağ, öne, yükseklik, iniş başı, iniş sonu, ölçek]
-    [3, 'g4', 0.10, 0.42, 1.30, 5.05, 5.75, 0.92], [5, 'g4', 0.10, 0.42, 1.30, 0, 0.01, 0.92], [13, 'g1', 0.16, 0.50, 1.92, 18.9, 19.3, 1.32]];
+    [3, 'g4', 0.10, 0.42, 1.30, 5.05, 5.75, 0.92], [5, 'g4', 0.10, 0.42, 1.30, 0, 0.01, 0.92], [13, 'g1', 0.13, 0.50, 1.60, 18.9, 19.3, 1.05]];
   return {
     guncelle(t, no, cam, goz, vpMerkez) {
       vp.value.copy(vpMerkez); sozler.forEach((w, i) => { if (!w) return; const k = w.hazir ? 1 : clamp((t - w.at) / 0.26); w.m.visible = i === no && k > 0; w.m.material.uniforms.a.value = 1 - (1 - k) ** 4; if (w.m.visible) yerlestir(w, cam); });
