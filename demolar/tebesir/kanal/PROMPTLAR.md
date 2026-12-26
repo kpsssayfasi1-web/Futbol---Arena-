@@ -36,20 +36,23 @@ DO NOT include: text, letters, numbers, flags, religious or political symbols, w
 ```
 Create a wide landscape YouTube channel banner, 16:9 if possible, otherwise 3:2, in the highest resolution available. The channel is about world history and geography, for a broad general audience.
 
-TEXT, exactly two lines, centered in the middle of the image:
+TEXT, exactly three short elements, stacked and centered in the middle of the image:
 Line 1, large: "Tarih Tahtası"
 Line 2, small: "Geçmişi ve dünyayı çizerek keşfet"
+Line 3, a small button: "ABONE OL"
 Spelling is critical. The last letter of "Tahtası" is a dotless ı (no dot above it). "Geçmişi" contains ç and ş. "dünyayı" ends with a dotless ı. "keşfet" contains ş. Write no other words anywhere.
 
-LETTERING: friendly, bold, very readable handwriting, as if written with a thick board marker. Line 1 near-black #23252B. Line 2 blue #1560C8, clearly smaller. One hand-drawn red underline #D9202E between the two lines, touching no letter.
+LETTERING: friendly, bold, very readable handwriting, as if written with a thick board marker. Line 1 near-black #23252B. Line 2 blue #1560C8, clearly smaller.
 
-SAFE AREA: both lines and the underline must fit inside a small centered box that is 55% of the image width and 25% of the image height. Nothing else may enter this box: plain cream only.
+SUBSCRIBE BUTTON: one small rounded pill button under line 2, solid red #D9202E with a thin near-black outline, off-white bold letters "ABONE OL" and one tiny simple bell icon to the right of the words. Its width is about one quarter of the width of line 1. It must look hand-drawn like the rest, clear but secondary to the channel name. No arrows, no hand cursor, no play button, no YouTube logo.
+
+SAFE AREA: both lines and the button must fit inside a small centered box that is 55% of the image width and 25% of the image height, with clear space between the three elements. Nothing else may enter this box: plain cream only.
 
 SCENE: one balanced, continuous panorama that frames the text from both sides.
 Left side, HISTORY: an ancient temple with columns, a pyramid, a stone castle tower and an old sailing ship with plain cream sails.
 Right side, GEOGRAPHY: a large globe on a stand, snow-capped mountains, a volcano, a winding river and a few trees.
 Keep the most important objects, the temple and the globe, within the middle third of the image height, near the left and right edges.
-Upper area: almost empty, with one elegant compass rose at the top center and two small simple clouds.
+Upper area: almost empty, with one elegant compass rose at the top center.
 Lower area: a hand-drawn old-style world map strip with simplified continents, light blue seas, a dashed blue route and a few small location pins.
 
 STYLE: modern flat 2D illustration with a hand-drawn marker feeling on a clean cream board. Thick near-black outlines for main shapes, thinner lines for details. Clean fills with subtle visible marker strokes and one simple shading tone. Curious, warm, premium, suitable for all ages. Generous empty space, not crowded.
@@ -61,12 +64,15 @@ DO NOT include: extra text, numbers, map labels, country borders, flags, religio
 
 ## 4. Banner: yazısız (aynı sohbette)
 ```
-Make the same banner again with the same scene, style, colors and layout, but with NO text and NO underline at all. Leave the centered box, 55% of the width and 25% of the height, completely empty: plain cream background, no lines, no objects.
+Make the same banner again with the same scene, style, colors and layout, but with NO text and NO button at all. Leave the centered box, 55% of the width and 25% of the height, completely empty: plain cream background, no lines, no objects.
 ```
 
 ## Düzeltme cümleleri
 ```
-Keep everything exactly the same. Only fix the text. Line 1: "Tarih Tahtası". Line 2: "Geçmişi ve dünyayı çizerek keşfet". The last letter of "Tahtası" and of "dünyayı" is a dotless ı.
+Keep everything exactly the same. Only make the red "ABONE OL" button smaller and add more empty space between the channel name, the second line and the button.
+```
+```
+Keep everything exactly the same. Only fix the text. Line 1: "Tarih Tahtası". Line 2: "Geçmişi ve dünyayı çizerek keşfet". Button: "ABONE OL". The last letter of "Tahtası" and of "dünyayı" is a dotless ı.
 ```
 ```
 Keep the same composition, but make it simpler and cleaner: fewer objects, more empty cream space, no gradients, no shadows, no 3D.
