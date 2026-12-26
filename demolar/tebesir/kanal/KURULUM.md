@@ -1,45 +1,37 @@
 # Kanal kurulumu
 
-Durum (26 Aralık 2026): ad kanal sahibinin seçimini bekliyor. Kanalı kanal sahibi açar; buradan YouTube'a bir şey gönderilmez.
+Durum (26 Aralık 2026): kanal sahibi adı **Tarih Tahtası** olarak seçti; içerik tarih ve coğrafya karışımı. Logo ve banner'ı ChatGPT'de kendisi hazırlayacak (`PROMPTLAR.md`). Kanalı kanal sahibi açar; buradan YouTube'a bir şey gönderilmez.
 
-## Ad adayları
+## Adres
 
-YouTube aramasında aynı adda kanal çıkmadı, adresler 26 Aralık 2026'da boştu. Kesin sonucu YouTube kayıt sırasında verir.
-
-| Ad | Adres | Not |
-|---|---|---|
-| **Tarihi Çizdik** (öneri) | @tarihicizdik | Kanalın ne yaptığını iki kelimede söylüyor |
-| Tarihin Tahtası | @tarihintahtasi | Ağırbaşlı; "Tarih Tahtası" (3 abone) ile karışabilir |
-| Bir Tahta Tarih | @birtahtatarih | Sıcak ve farklı; ne anlattığı biraz geç anlaşılıyor |
-
-Dolu çıkanlar: Tarih Tahtası, Tahtada Tarih, Kalemle Tarih, Çizgiyle Tarih, Çizerek Tarih, Çizili Tarih, Tarih Çizgisi, Tarihin Krokisi, Harita Masası, Tarihin Kalemi.
+`@tarihtahtasi` dolu: aynı adda 3 aboneli bir kanal var. 26 Aralık 2026'da boş görünenler: **@tarihtahtasitr** (öneri), @tarih.tahtasi, @tarih_tahtasi, @tarihtahtasiyt. Kesin sonucu YouTube kayıt sırasında verir.
 
 ## Dosyalar
 
 | Dosya | Boyut | Nereye |
 |---|---|---|
-| `profil.png` | 800×800 | Profil resmi; yuvarlak kesime göre çizildi |
-| `kapak-*.png` | 2560×1440 | Banner; seçilen adınki kullanılır. Yazılar 1544×422 güvenli alanın içinde |
+| `profil.png` | 800×800 | Yedek profil resmi ve ChatGPT için stil örneği |
+| `kapak-*.png` | 2560×1440 | Eski ad adaylarının banner'ları, kullanılmıyor. Yazılar 1544×422 güvenli alanın içinde |
 
 Yeniden üretim: `python marka.py profil`, `python marka.py kapak "Ad" dosya.png` (nusret2 ile aynı Python ortamı).
 
 ## Kanal açıklaması
 ```
-Tarihin savaşlarını, kuşatmalarını ve gerçek olaylarını tahtaya çizerek anlatıyoruz.
+Tarih ve coğrafyayı tahtaya çizerek anlatıyoruz.
 
-Her videoda tek bir olay var: Kim, neyi, neden yaptı? Haritalar, gemiler ve kaleler anlatımla birlikte adım adım çiziliyor.
+Savaşlar, kuşatmalar, sınırlar, boğazlar ve şehirler: Ne oldu, nerede oldu ve neden orada oldu? Haritalar, gemiler ve kaleler anlatımla birlikte adım adım çiziliyor.
 
 Bilgiler akademik yayınlardan ve resmî kaynaklardan alınıyor. Kaynakları her videonun açıklamasında bulabilirsin. Kaynaklar birbiriyle çelişiyorsa bunu da yazıyoruz.
 ```
 
 ## Anahtar kelimeler
 ```
-tarih, savaş tarihi, osmanlı tarihi, türk tarihi, çanakkale savaşı, kuşatma, deniz savaşları, haritalı anlatım, çizimle tarih, tarih shorts
+tarih tahtası, tarih, coğrafya, savaş tarihi, osmanlı tarihi, türk tarihi, harita, haritalı anlatım, çanakkale savaşı, kuşatma, tarih shorts, coğrafya shorts
 ```
 
 ## Adımlar
 1. Bilgisayarda youtube.com/channel_switcher adresini aç, "Kanal oluştur" de. Aynı Google hesabında ayrı bir kanal açılır, Chesslab'e dokunulmaz.
-2. Adı ve adresi gir, `profil.png` dosyasını yükle.
+2. Adı ve adresi gir, ChatGPT'den çıkan logoyu yükle.
 3. Sağ üstte yeni kanalın seçili olduğuna bak.
 4. YouTube Studio → Özelleştirme: banner'ı yükle, açıklamayı yapıştır.
 5. Studio → Ayarlar → Kanal: ülke Türkiye, anahtar kelimeler, "çocuklara özel değil".
