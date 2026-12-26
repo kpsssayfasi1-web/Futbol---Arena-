@@ -124,10 +124,15 @@ Motorun kodla yapılan geçişi şöyle işler:
    * Her cümlenin konuşma aralığı kaydedilir ve balon bu aralığa göre ilerler.
 5. `python3 tools/build_gf.py --audio` zaman çizelgesini kurar.
    * Cümleler arasına yapay boşluk konmaz.
-   * Bölüm başında tarama geçişi için ~3,4 sn bırakılır.
-   * Hamlelerin süresi cümleden uzunsa sahne bekler.
+   * **Ses akıcılığı (25 Aralık 2026, kanal sahibi seste kesilme ve duraksama duydu):** her yeni senaryoya
+     `TEMPO = dict(chGap=0.1, lead=2.0, cardEnd=2.4, slot=0.8, moveD=0.75)` ve
+     `PAUSE_MAX = dict(orta=0.20, virgul=0.28, son=0.42)` yazılır. Böylece bölüm geçişinde ses en fazla ~2,5 sn,
+     hamleler oynarken en fazla ~1,5 sn susar; ses düzeyi bütün videoda tek kazançla ayarlanır.
+   * Kayda sonradan boşluk eklenmez; bir kare adı ("d5'teki") net değilse o cümle yeniden okutulur.
+   * Cümleden uzun süren hamle dizisi başka cümleye bölünür ya da o satıra daha küçük `slot` yazılır.
 6. Çıktı: `node render/run_gf.js --range a,b`. Dört parça paralel çizilir; 8 dakikalık bir video yaklaşık 1 saat sürer.
-   Ardından `python3 tools/finish_gf.py` çalıştırılır.
+   Çizimden önce `python3 tools/finish_gf.py --audio-only` ile ses tek başına üretilip denetlenir (uzun sessizlik,
+   kesik kelime). Çizim bitince `python3 tools/finish_gf.py` çalıştırılır.
 
 ## 5. Kontrol (teslimden önce)
 

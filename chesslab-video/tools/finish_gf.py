@@ -53,6 +53,28 @@ def cut_out(a, sg, cuts):
     return out
 
 
+def level_lines(voice, spans, strength=0.7, limit_db=2.5):
+    """Cümlelerin düzeyini birbirine yaklaştırır (cümle başına tek kazanç; konuşmanın içinde oynama olmaz)."""
+    def loud(x):
+        fr = x[:len(x) // 480 * 480, 0].reshape(-1, 480)
+        r = np.sqrt((fr ** 2).mean(1)); r = r[r > r.max() * 0.1]
+        return 20 * np.log10(np.sqrt((r ** 2).mean()) + 1e-9)
+    db = [loud(voice[a:b]) for a, b in spans]
+    mid = float(np.median(db))
+    out = voice.copy()
+    for (a, b), d in zip(spans, db):
+        out[a:b] *= 10 ** (np.clip((mid - d) * strength, -limit_db, limit_db) / 20)
+    return out
+
+
+def static_loudness(wav, target=-15.0):
+    """Bütün videoya tek kazanç: loudnorm'un konuşmayı yükseltip alçaltan canlı ayarı yerine (sonunda tepe sınırlayıcı)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "ebur128", "-f", "null", "-"],
+                       check=True, capture_output=True, text=True).stderr
+    i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    return f"volume={target - i:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=disabled"
+
+
 def main():
     D = gf_data()
     total = D["total"]
@@ -70,7 +92,7 @@ def main():
         tm = json.load(open(P.STIMING if SHORT else P.TIMING, encoding="utf-8"))
         if not D.get("audio"):
             sys.exit(PFX + "_data.js tahmini zamanlamayla üretilmiş: önce python3 tools/build_gf.py --audio")
-        voice = np.zeros((n, 2), np.float32)
+        voice, spans = np.zeros((n, 2), np.float32), []
         for C in D["chapters"]:
             T = tm.get(C["id"])
             if not T:
@@ -85,6 +107,9 @@ def main():
                     x[:f] *= np.linspace(0, 1, f)[:, None]; x[-f:] *= np.linspace(1, 0, f)[:, None]
                 i = int(L["t0"] * SR)
                 voice[i:i + len(x)] += x[:max(0, n - i)]
+                spans.append((i, min(n, i + len(x))))
+        if getattr(P.SC, "TEMPO", None):
+            voice = level_lines(voice, spans)
         pk = np.max(np.abs(voice)) or 1
         voice = voice / pk * 0.95
         mix += voice
@@ -109,13 +134,18 @@ def main():
             v_db = 10 * np.log10((voice[act] ** 2).mean() + 1e-12)
             m_db = 10 * np.log10((mus ** 2).mean() + 1e-12)
             mus *= 10 ** ((v_db + MUSIC_UNDER - m_db) / 20)
-            mix += duck(mus, voice, SR, depth=MUSIC_DUCK)
+            mix += duck(mus, voice, SR, depth=MUSIC_DUCK, **(dict(rel=0.9, hold=0.6) if getattr(P.SC, "TEMPO", None) else {}))
             print(f"Müzik: konuşmanın {-MUSIC_UNDER:.0f} dB altında, konuşurken {20*np.log10(MUSIC_DUCK):.0f} dB daha kısık")
     pk = np.max(np.abs(mix)) or 1
     mix = mix / max(pk, 1.0) * 0.97
     wav = os.path.join(OUT, PFX + "_audio.wav")
     with wave.open(wav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
+    af = "loudnorm=I=-14:TP=-1.5:LRA=11" if not getattr(P.SC, "TEMPO", None) else static_loudness(wav)
+    if "--audio-only" in sys.argv:   # sesi görüntü çizilmeden denetlemek için
+        fin = os.path.join(OUT, PFX + "_ses.m4a")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", af, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", fin], check=True)
+        print("SES HAZIR:", fin); return
     # 3) görüntü parçaları
     parts = sorted(glob.glob(os.path.join(OUT, PFX + "_part_*.mp4")))
     rng = [tuple(map(int, re.findall(PFX + r"_part_(\d+)-(\d+)", p)[0])) for p in parts]
@@ -136,7 +166,7 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid], check=True)
     fin = os.path.join(OUT, PFX + ".mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", vid, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", fin], check=True)
+                    "-af", af, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", fin], check=True)
     print("HAZIR:", fin)
 
 

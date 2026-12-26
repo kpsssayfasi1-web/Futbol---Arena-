@@ -3,14 +3,14 @@
 
 ElevenLabs kesme işaretinde duraksıyor ("d3'e" -> "de üç ... e"). Bu yüzden seslendirmeye giden metinde
 kesme işareti kalmaz:
-  - kare adları okunuşuyla yazılır, ek sayıya bitişir:  d3'e -> de üçe, f5'teki -> fe beşteki, h6'ya -> ha altıya
-  - tek başına dosya harfi okunuşuyla yazılır:          h piyonu -> ha piyonu, c ve d piyonları -> ce ve de piyonları
+  - kare adları okunuşuyla yazılır, ek sayıya bitişir:  d3'e -> de üçe, f5'teki -> fe beşteki, h6'ya -> he altıya
+  - tek başına dosya harfi okunuşuyla yazılır:          h piyonu -> he piyonu, c ve d piyonları -> ce ve de piyonları
   - özel adlardaki kesme işareti kalkar:                 Ediz'e -> Edize, Semerkant'taki -> Semerkanttaki
 Balondaki yazı (s) değişmez; yalnızca ses metni çevrilir.
 """
 import re
 
-FILE = {"a": "a", "b": "be", "c": "ce", "d": "de", "e": "e", "f": "fe", "g": "ge", "h": "ha"}
+FILE = {"a": "a", "b": "be", "c": "ce", "d": "de", "e": "e", "f": "fe", "g": "ge", "h": "he"}   # h: "he" (kanal sahibinin düzeltmesi, 22 Aralık 2026)
 NUM = {"1": "bir", "2": "iki", "3": "üç", "4": "dört", "5": "beş", "6": "altı", "7": "yedi", "8": "sekiz"}
 APOS = "'’‘"
 WORD = "A-Za-zÇĞİÖŞÜçğıöşüâîû"

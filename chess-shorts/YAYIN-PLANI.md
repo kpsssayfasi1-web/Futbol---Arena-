@@ -46,7 +46,7 @@
 | 17 Ara Per | 18:00 | Deney | Tek Vezir Sekiz Piyonu Durdurabilir mi? | VEZİR vs 8 PİYON | 10 farklı başlangıç. |
 | 19 Ara Cmt | 13:00 | Hikâye | Semerkant'ta Tarih: Ediz Gürel, Dünya Şampiyonu Gukesh'e Karşı | ŞAMPİYON DÜŞTÜ | Grand Swiss 2025, 7. tur, 11 Eylül 2025, Caro-Kann, 1-0. Kayıt: `pgn/gurel-gukesh-2025.pgn`. Resmi oyunda görevdeki dünya şampiyonunu yenen ilk Türk. |
 | 22 Ara Sal | 18:00 | Ders | Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası | SEN DE YAPIYORSUN | |
-| 24 Ara Per | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. |
+| 25 Ara Cum (24'ünden kaydı) | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. `tas-tas`: 100 maç oynandı (`maclar/soyma/`), video hazır (8:03), 25 Aralık'ta teslim edildi. |
 | 26 Ara Cmt | 13:00 | Deney | İki Fil mi, İki At mı? Asırlık Tartışmayı Stockfish Çözüyor | FİL Mİ, AT MI? | 13 Aralık'ta "8 At vs 8 Piyon" yerine geldi. |
 | 29 Ara Sal | 18:00 | Ders | Lichess Verisiyle: En Çok Kurban Alan 5 Açılış Tuzağı | BU TUZAĞA DÜŞME | Lichess açılış istatistikleri. Englund tuzağı (Short) tekrar edilmez. |
 | 31 Ara Per | **13:00** | Hikâye | 14 Yaşında 2700: Yağız Kaan, Topalov'a Karşı 6 Oyun | 14 YAŞINDA 2700 | Monte Carlo, Nisan 2026, 5-1 (4 galibiyet, 2 beraberlik). Kayıt: `pgn/topalov-erdogmus-2026.pgn`. Yılbaşı gecesi olduğu için 13:00. |
