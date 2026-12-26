@@ -1,3 +1,12 @@
+# Chesslab ve Tarih Tahtası
+
+Bu depoda birbirinden ayrı iki YouTube kanalı var: satranç kanalı Chesslab (aşağıda) ve tarih-coğrafya kanalı
+[Tarih Tahtası](tarih-tahtasi/CLAUDE.md). Tarih Tahtası oturumu şu cümleyle açılır:
+
+```
+Tarih Tahtası için shorts videosu yapalım.
+```
+
 # Chesslab
 
 "Chesslab" YouTube kanalı için Türkçe satranç Shorts üretici.

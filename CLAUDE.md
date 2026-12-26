@@ -1,12 +1,22 @@
+# İki YouTube kanalı: Chesslab ve Tarih Tahtası
+
+| Kanal | Klasör | Önce okunacak |
+|---|---|---|
+| Chesslab (satranç) | `chess-shorts/`, `chesslab-video/` | Bu dosya |
+| **Tarih Tahtası** (tarih ve coğrafya, krem tahtaya çizim) | `tarih-tahtasi/` | **`tarih-tahtasi/CLAUDE.md`** |
+
+İki kanal birbirinden ayrıdır. Tarih Tahtası işinde bu dosyadan yalnız "YouTube becerileri" bölümü geçerlidir; satranç formatları, takvim,
+motor ve süre kuralları geçmez. Chesslab işinde `tarih-tahtasi/` kullanılmaz. İstek hangi kanal için belli değilse sorulur.
+
 # Chesslab: YouTube satranç kanalı
 
-Bu depo "Chesslab" YouTube kanalının Türkçe satranç Shorts videolarını üretir. Bütün proje `chess-shorts/`
-klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
+Buradan aşağısı, "YouTube becerileri" bölümü dışında, yalnız Chesslab içindir. Shorts `chess-shorts/`, uzun videolar
+`chesslab-video/` klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
 
 ## YouTube becerileri: kesin kural (25 Aralık 2026, kanal sahibinin kararı)
 
 **YouTube ile ilgili her işte `yt-*` becerileri kendiliğinden kullanılır; kanal sahibinin hatırlatması beklenmez.** Chesslab,
-tahta kanalı ve bundan sonra kurulacak bütün kanallar için geçerlidir: kanal kurma, konu, senaryo, başlık, kapak, açıklama,
+Tarih Tahtası ve bundan sonra kurulacak bütün kanallar için geçerlidir: kanal kurma, konu, senaryo, başlık, kapak, açıklama,
 Short, kurgu ve yayın sonrası. İşin adımına uyan beceri, o adıma başlamadan **önce** Skill aracıyla açılır:
 
 | Adım | Beceri |
@@ -44,7 +54,7 @@ Kaynak ve sürüm: `.claude/skills/yt-script/kaynak/KAYNAK.md`.
 
 ## Güncel plan (14 Aralık 2026 – 10 Ocak 2027)
 
-Yayındaki tek kanal Chesslab'dir; tahtaya çizimle anlatılan ikinci kanal deneme aşamasındadır (`kanal-sesi/tahta-kanali.md`).
+İkinci kanal Tarih Tahtası'nın planı `tarih-tahtasi/` klasöründedir.
 Chesslab için geçerli strateji, format dağılımı (deney %40, ders %35,
 Türk satranç hikâyeleri %25), tempo, kapak kuralları ve 4 haftalık takvim `chess-shorts/DEVIR-NOTU.md` dosyasında.
 Her oturumda önce onu, sonra `chess-shorts/YAYIN-PLANI.md`'yi oku (13 Aralık'ta güncellenen takvim, saatler, yeni
