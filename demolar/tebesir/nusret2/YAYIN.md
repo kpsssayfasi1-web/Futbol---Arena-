@@ -28,7 +28,7 @@ Kaynaklar:
 Notlar:
 • Mayın sayısı ve tarih, mayınları döken Nazmi Bey'in günlüğüne göredir. Bazı kaynaklar 20 mayın der, bazıları 17-18 Mart gecesini yazar.
 • Haritada mayınların aralığı ve gemilerin boyu temsilîdir. Son sahnedeki iki gemi aynı ölçektedir.
-• Harita verisi: NASA SRTM, GSHHG. Müzik yapay zekâ ile üretilmiştir.
+• Harita verisi: NASA SRTM, GSHHG. Seslendirme ve müzik yapay zekâ ile üretilmiştir.
 
 #tarih #çanakkale #nusret
 ```
@@ -46,7 +46,7 @@ Mayın sayısı ve tarihte kaynaklar ayrışıyor: Mayınları döken Nazmi Bey'
 ## Yükleme ayarları
 - Kategori: Eğitim. Dil: Türkçe. Çocuklara özel: Hayır.
 - Altyazı: `nusret.srt`, Türkçe, zaman kodlu.
-- **Yapay zekâ bildirimi ("Değiştirilmiş içerik"): Evet.** Müzik yapay zekâyla üretildiği için YouTube bildirim istiyor; erişimi ve geliri azaltmıyor (YouTube Yardım 14328491).
+- **Yapay zekâ bildirimi ("Değiştirilmiş içerik"): Evet.** Müzik (ve seslendirme) yapay zekâyla üretildiği için YouTube bildirim istiyor; erişimi ve geliri azaltmıyor (YouTube Yardım 14328491).
 - Kapak karesi YouTube telefon uygulamasından seçilir.
 
 ## Hedef aramalar
