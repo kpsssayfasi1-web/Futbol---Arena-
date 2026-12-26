@@ -50,7 +50,7 @@ tarih, savaş tarihi, osmanlı tarihi, türk tarihi, çanakkale savaşı, kuşat
 
 `support.google.com` bu ortamda kapalı; bilgiler web aramasının aktardığı YouTube Yardım sayfalarından.
 - Yeni kanal ayrı bir marka hesabı olarak açılır: https://support.google.com/youtube/answer/1646861
-- Adres 14 günde iki kez değiştirilebilir: https://support.google.com/youtube/answer/1646861
+- Adres 14 günde iki kez değiştirilebilir (YouTube Yardım; aramada sayfa adresi netleşmedi, muhtemelen https://support.google.com/youtube/answer/2657964)
 - Banner en çok 6 MB, güvenli alan 2048×1152'de 1235×338; profil resmi en çok 15 MB: https://support.google.com/youtube/answer/10456525
 - Yapay zekâyla üretilen müzik bildirilir; bildirim erişimi ve geliri azaltmaz: https://support.google.com/youtube/answer/14328491
 - Short'un kapak karesi YouTube uygulamasından seçilir: https://support.google.com/youtube/answer/10343433
