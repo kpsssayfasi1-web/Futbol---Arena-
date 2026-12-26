@@ -1,0 +1,719 @@
+{
+  "id": "kolaydan-imkansiza",
+  "layout": "landscape",
+  "title": "10 SEVİYE MAT",
+  "subtitle": "Kolaydan İmkânsıza",
+  "fen": "5rk1/5p1p/2p1b1p1/p1P1P3/5PP1/2N1q3/PP1r3P/3Q1R1K b - - 0 1",
+  "orientation": "white",
+  "theme": "slate",
+  "pieceSet": "mpchess",
+  "verify": {
+    "unique": true
+  },
+  "source": "On pozisyonun hepsi ChessLab için Stockfish'in kendi kendine oynadığı oyunlardan (src/puzzlegen.js) seçildi; Seviye 1 bu video için kurgulandı. Her çözüm Stockfish ile hamle hamle doğrulandı: saldıran tarafın her hamlesi tek ve en hızlı mat, savunan taraf en uzun direnişi seçiyor.",
+  "scenes": [
+    {
+      "say": "Bu pozisyonda siyah oynar ve dört hamlede mat eder. İlk hamle ne bir şah, ne bir alma. Sonuncusunu çok az oyuncu bulur.",
+      "caption": "SİYAH OYNAR, *4 HAMLEDE MAT*",
+      "mood": "think",
+      "highlights": [
+        [
+          "h1",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Bu videoda on mat pozisyonu var. Birincisi tek hamlelik, sonuncusu bu pozisyon. Her seviyede bir öncekinden biraz daha zor bir fikir göreceğiz; hepsi tek çözümlü.",
+      "caption": "10 SEVİYE, *TEK ÇÖZÜM*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 1",
+      "fen": "r5rk/6pp/8/6N1/8/8/1Q3PPP/6K1 w - - 0 1",
+      "say": "Birinci seviye. Beyaz oynar, bir hamlede mat. Siyah şah köşede; yanındaki kareleri kendi kalesi ve piyonları kapatıyor.",
+      "caption": "BEYAZ OYNAR, *1 HAMLEDE MAT*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Nf7#",
+      "glyph": "!",
+      "say": "At f7'ye sıçrıyor ve şah çekiyor. Şahın gidebileceği kare yok. Bu mat. Bu desenin adı boğulmuş mat.",
+      "caption": "Af7# *BOĞULMUŞ MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Birinci seviye kolaydı. İkincide tahtada yalnızca üç taş var; ama mat için önce bir bekleme hamlesi gerekiyor.",
+      "caption": "SIRADAKİ: *ÜÇ TAŞ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 2",
+      "fen": "8/8/k7/2K5/8/6R1/8/8 w - - 0 1",
+      "say": "İkinci seviye. Beyaz oynar, iki hamlede mat. Beyazın bir şahı ve bir kalesi var, siyahın yalnızca şahı.",
+      "caption": "BEYAZ OYNAR, *2 HAMLEDE MAT*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rg7",
+      "glyph": "!",
+      "say": "Kale g7'ye geçiyor ve yedinci yatayı kapatıyor. Şah çekmiyor; bu bir bekleme hamlesi.",
+      "caption": "Kg7! *BEKLEME HAMLESİ*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "g7",
+          "a7",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        1.0
+      ]
+    },
+    {
+      "move": "Ka5",
+      "say": "Siyahın tek yasal hamlesi var: şah a5'e iniyor.",
+      "caption": "Şa5: *TEK HAMLE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Ra7#",
+      "say": "Kale a7'ye geçiyor ve şah çekiyor. a dosyasını kale, b dosyasındaki kareleri beyaz şah tutuyor. Bu mat.",
+      "caption": "Ka7# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Üçüncü seviyede iki fil ve bir kale var. Siyah şah daha geniş bir alanda, ama kaçacak yeri çok az.",
+      "caption": "SIRADAKİ: *İKİ FİL*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 3",
+      "fen": "3k4/8/8/p2B2P1/P2p4/3K4/P4P1B/4R3 w - - 0 1",
+      "say": "Üçüncü seviye. Beyaz oynar, iki hamlede mat. Siyah şah d8'de; e dosyasını kale, c7'yi h2'deki fil tutuyor.",
+      "caption": "BEYAZ OYNAR, *2 HAMLEDE MAT*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "h2",
+          "c7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        6.7
+      ]
+    },
+    {
+      "move": "Bc6",
+      "glyph": "!",
+      "say": "Fil c6'ya çekiliyor. Artık d7 ve e8 karelerini de tutuyor.",
+      "caption": "Fc6! *KAFES KAPANDI*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "c6",
+          "e8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.0
+      ]
+    },
+    {
+      "move": "Kc8",
+      "say": "Siyahın tek yasal hamlesi şahı c8'e götürmek.",
+      "caption": "Şc8: *TEK HAMLE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Re8#",
+      "say": "Kale e8'e geliyor ve şah çekiyor. Kaleyi c6'daki fil koruyor. Bu mat.",
+      "caption": "Ke8# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "arrows": [
+        [
+          "c6",
+          "e8",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        2.9
+      ]
+    },
+    {
+      "say": "Dördüncü seviyede sıra siyahta. Bu kez mat eden taraf, bir taşını beyaz şahın burnunun dibine koyuyor.",
+      "caption": "SIRADAKİ: *SİYAH OYNAR*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 4",
+      "fen": "5b2/1pk5/2p1p3/p7/3qP3/1P6/K4P2/8 b - - 0 1",
+      "say": "Dördüncü seviye. Siyah oynar, iki hamlede mat. Siyah vezir merkezde, beyaz şah a2'de ve yanında piyonlarından başka koruyucu yok.",
+      "caption": "SİYAH OYNAR, *2 HAMLEDE MAT*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Ba3",
+      "glyph": "!",
+      "mark": "l4",
+      "say": "Fil a3'e gidiyor ve kendini beyaz şahın önüne koyuyor. Tehdit, vezirin b2'ye gelip mat etmesi.",
+      "caption": "Fa3! *FİL FEDASI*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "d4",
+          "b2",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        4.0
+      ]
+    },
+    {
+      "goto": "l4",
+      "alt": true,
+      "moves": [
+        "Kxa3",
+        "Qa1#"
+      ],
+      "say": "Beyaz şah fili alsaydı, vezir a1'e gelir ve mat ederdi.",
+      "caption": "Şxa3 OLSAYDI: *MAT*",
+      "mood": "shock",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "l4",
+      "move": "f3",
+      "say": "Beyaz fili almıyor ve f3 oynuyor.",
+      "caption": "f3",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qb2#",
+      "say": "Vezir b2'ye geliyor ve şah çekiyor. a3'teki fil veziri koruyor. Bu mat.",
+      "caption": "Vb2# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "arrows": [
+        [
+          "a3",
+          "b2",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        3.1
+      ]
+    },
+    {
+      "say": "Beşinci seviyede yine beyaz oynuyor. Bu kez ilk hamle şah bile çekmiyor.",
+      "caption": "SIRADAKİ: *SESSİZ HAMLE*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 5",
+      "fen": "5k2/8/8/3Qp1RP/4p3/4P3/2b3p1/6K1 w - - 0 1",
+      "say": "Beşinci seviye. Beyaz oynar, iki hamlede mat. Siyahın g2'deki piyonu vezire çıkmak üzere, ama beyaz şah onun önünü kapatıyor.",
+      "caption": "BEYAZ OYNAR, *2 HAMLEDE MAT*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qe6",
+      "glyph": "!",
+      "say": "Vezir e6'ya geliyor. Şah çekmiyor; ama e7, e8 ve f7 karelerini kapatıyor. g7 ve g8'i zaten g5'teki kale tutuyor.",
+      "caption": "Ve6! *SESSİZ HAMLE*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "g5",
+          "g8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        7.3
+      ]
+    },
+    {
+      "move": "Bb1",
+      "say": "Siyahın piyonları kilitli ve şahı kıpırdayamıyor. Yalnızca fil oynayabiliyor; fil nereye giderse gitsin sonuç değişmiyor.",
+      "caption": "Fb1: *ÇARE YOK*",
+      "mood": "worried"
+    },
+    {
+      "move": "Rg8#",
+      "say": "Kale g8'e geliyor ve şah çekiyor. Bu mat.",
+      "caption": "Kg8# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Böyle pozisyonları sevdiysen ChessLab'e abone ol. Altıncı seviyeden itibaren mat üç hamle sürüyor.",
+      "caption": "*ABONE OL*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 6",
+      "fen": "8/4k1p1/8/1b2P3/5P2/2P1b3/3r4/4K3 b - - 0 1",
+      "say": "Altıncı seviye. Siyah oynar, üç hamlede mat. Beyaz şah e1'de; e3'teki siyah fil d2 ve f2 karelerini tutuyor.",
+      "caption": "SİYAH OYNAR, *3 HAMLEDE MAT*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rc2",
+      "glyph": "!",
+      "say": "Kale c2'ye geçiyor. Tehdit, c1'e inip mat etmek.",
+      "caption": "Kc2! *TEHDİT*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "c2",
+          "c1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.8
+      ]
+    },
+    {
+      "move": "c4",
+      "say": "Beyaz c4 oynuyor ve b5'teki filin çaprazını kapatıyor. Artık şah f1'e ya da e2'ye kaçabilir.",
+      "caption": "c4: *ÇAPRAZ KAPANDI*",
+      "mood": "worried"
+    },
+    {
+      "move": "Bxc4",
+      "say": "Fil c4'teki piyonu alıyor ve çaprazı yeniden açıyor.",
+      "caption": "Fxc4: *ÇAPRAZ AÇIK*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "c4",
+          "f1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.0
+      ]
+    },
+    {
+      "move": "f5",
+      "say": "Beyaz f5 oynuyor.",
+      "caption": "f5",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rc1#",
+      "say": "Kale c1'e iniyor ve şah çekiyor. d2 ve f2'yi e3'teki fil, e2 ve f1'i c4'teki fil tutuyor. Bu mat.",
+      "caption": "Kc1# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Yedinci seviyede bir piyon vezire çıkıyor. Ama mat eden, yeni vezirin kendisi olmuyor.",
+      "caption": "SIRADAKİ: *TERFİ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 7",
+      "fen": "8/2P5/p2RrkN1/8/7P/P1PB4/5PP1/6K1 w - - 0 1",
+      "say": "Yedinci seviye. Beyaz oynar, üç hamlede mat. Beyazın c7'deki piyonu vezire çıkmak üzere; d6'daki kale ise saldırı altında.",
+      "caption": "BEYAZ OYNAR, *3 HAMLEDE MAT*",
+      "mood": "neutral",
+      "threat": [
+        "d6"
+      ]
+    },
+    {
+      "move": "c8=Q",
+      "glyph": "!",
+      "say": "Piyon c8'de vezire çıkıyor. Beyaz, d6'daki kaleyi kurtarmıyor.",
+      "caption": "c8=V! *YENİ VEZİR*",
+      "mood": "excited"
+    },
+    {
+      "move": "Rxd6",
+      "say": "Siyah kaleyi alıyor.",
+      "caption": "Kxd6",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qf8+",
+      "say": "Vezir f8'e gelip şah çekiyor. g6'daki at e7 ve g7 karelerini tutuyor.",
+      "caption": "Vf8+ *ŞAH!*",
+      "mood": "smile"
+    },
+    {
+      "move": "Ke6",
+      "say": "Siyah şah e6'ya kaçıyor.",
+      "caption": "Şe6",
+      "mood": "worried"
+    },
+    {
+      "move": "Qf5#",
+      "say": "Vezir f5'e geçiyor ve şah çekiyor. Veziri d3'teki fil koruyor. Bu mat.",
+      "caption": "Vf5# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "arrows": [
+        [
+          "d3",
+          "f5",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        3.1
+      ]
+    },
+    {
+      "say": "Sekizinci seviyede iki şah karşı karşıya. Mat için kale yetmiyor; siyah şahın da yürümesi gerekiyor.",
+      "caption": "SIRADAKİ: *ŞAH YÜRÜYÜŞÜ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 8",
+      "fen": "8/5p2/1p6/5b2/1k6/3r4/1K6/8 b - - 0 1",
+      "say": "Sekizinci seviye. Siyah oynar, üç hamlede mat. İki şah birbirine çok yakın; siyahın yanında bir kale ve bir fil var.",
+      "caption": "SİYAH OYNAR, *3 HAMLEDE MAT*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rd1",
+      "glyph": "!",
+      "say": "Kale d1'e iniyor ve birinci yatayı kapatıyor. c2'yi f5'teki fil, a3 ve c3'ü siyah şah tutuyor.",
+      "caption": "Kd1! *KAFES*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "f5",
+          "c2",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.5
+      ]
+    },
+    {
+      "move": "Ka2",
+      "say": "Beyazın tek yasal hamlesi şahı a2'ye götürmek.",
+      "caption": "Şa2: *TEK HAMLE*",
+      "mood": "worried"
+    },
+    {
+      "move": "Kc3",
+      "glyph": "!",
+      "say": "Siyah şah c3'e yürüyor ve b2 ile b3'ü kapatıyor. Şah çekmiyor; mat ağını şah tamamlıyor.",
+      "caption": "Şc3! *ŞAH YÜRÜYOR*",
+      "mood": "smile"
+    },
+    {
+      "move": "Ka3",
+      "say": "Beyazın yine tek yasal hamlesi var: şah a3'e çıkıyor.",
+      "caption": "Şa3: *TEK HAMLE*",
+      "mood": "worried"
+    },
+    {
+      "move": "Ra1#",
+      "say": "Kale a1'e geçiyor ve şah çekiyor. Bu mat.",
+      "caption": "Ka1# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Dokuzuncu seviyede mat eden taraf yine siyah. İlk hamle sessiz bir piyon hamlesi.",
+      "caption": "SIRADAKİ: *PİYON HAMLESİ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Seviye 9",
+      "fen": "8/p1p2pk1/8/4r1b1/2P4R/3K1b2/1P6/2r5 b - - 0 1",
+      "say": "Dokuzuncu seviye. Siyah oynar, üç hamlede mat. Beyaz şah d3'te; etrafındaki karelerin çoğunu siyah taşlar tutuyor, ama d4 hâlâ açık.",
+      "caption": "SİYAH OYNAR, *3 HAMLEDE MAT*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "d4",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "c5",
+      "glyph": "!!",
+      "say": "Piyon c5'e geliyor. Şah çekmiyor, bir taş da almıyor; ama d4 karesini kapatıyor. Tehdit, filin e2'ye gelip mat etmesi.",
+      "caption": "c5!! *SON KAÇIŞ KAPANDI*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "f3",
+          "e2",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        7.5
+      ]
+    },
+    {
+      "move": "Rh7+",
+      "say": "Beyaz kalesini h7'ye götürüp şah çekiyor.",
+      "caption": "Kh7+ *ŞAH!*",
+      "mood": "worried"
+    },
+    {
+      "move": "Kxh7",
+      "say": "Siyah şah kaleyi alıyor.",
+      "caption": "Şxh7",
+      "mood": "smile"
+    },
+    {
+      "move": "b3",
+      "say": "Beyaz b3 oynuyor.",
+      "caption": "b3",
+      "mood": "neutral"
+    },
+    {
+      "move": "Be2#",
+      "say": "Fil e2'ye geliyor ve şah çekiyor. d2 ve e3'ü g5'teki fil, c2 ve c3'ü c1'deki kale tutuyor, d4'ü de c5'teki piyon kapatıyor. Bu mat.",
+      "caption": "Fe2# *MAT*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "say": "Ve son seviye: videonun başındaki pozisyon.",
+      "caption": "SIRADAKİ: *SON SEVİYE*",
+      "mood": "think"
+    },
+    {
+      "chapter": "Seviye 10",
+      "fen": "5rk1/5p1p/2p1b1p1/p1P1P3/5PP1/2N1q3/PP1r3P/3Q1R1K b - - 0 1",
+      "say": "Onuncu seviye. Siyah oynar, dört hamlede mat. Beyazın piyonları siyah tarafa doğru ilerlemiş; ama beyaz şahın önünde yalnızca h2'deki piyon var.",
+      "caption": "SİYAH OYNAR, *4 HAMLEDE MAT*",
+      "mood": "think"
+    },
+    {
+      "move": "Qh3",
+      "glyph": "!!",
+      "mark": "l10",
+      "say": "Vezir h3'e gidiyor. Tehdit h2'de ya da g2'de mat.",
+      "caption": "Vh3!! *ÇİFTE MAT TEHDİDİ*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "h3",
+          "h2",
+          "red"
+        ],
+        [
+          "h3",
+          "g2",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.2,
+        2.8
+      ]
+    },
+    {
+      "goto": "l10",
+      "alt": true,
+      "moves": [
+        "Qxd2",
+        "Qxf1#"
+      ],
+      "say": "Beyaz vezirle d2'deki kaleyi alsaydı, siyah vezir f1'deki kaleyi alıp mat ederdi.",
+      "caption": "Vxd2 OLSAYDI: *MAT*",
+      "mood": "shock",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "l10",
+      "move": "Qe2",
+      "say": "Beyaz veziri e2'ye getiriyor ve ikinci yatayı koruyor.",
+      "caption": "Ve2: *SAVUNMA*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "e2",
+          "h2",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        2.0
+      ]
+    },
+    {
+      "move": "Rxe2",
+      "say": "Siyah kaleyle veziri alıyor.",
+      "caption": "Kxe2",
+      "mood": "smile"
+    },
+    {
+      "move": "Nxe2",
+      "say": "At kaleyi geri alıyor.",
+      "caption": "Axe2",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qxf1+",
+      "say": "Siyah vezir f1'deki kaleyi alıp şah çekiyor.",
+      "caption": "Vxf1+ *ŞAH!*",
+      "mood": "excited"
+    },
+    {
+      "move": "Ng1",
+      "say": "At g1'e dönüp araya giriyor.",
+      "caption": "Ag1",
+      "mood": "worried"
+    },
+    {
+      "move": "Bd5#",
+      "say": "Fil d5'e geliyor ve uzun çaprazdan şah çekiyor. g1'deki at araya giremez; f1'deki vezir onu şaha karşı açmaza almış. Bu mat.",
+      "caption": "Fd5# *MAT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "d5",
+          "h1",
+          "red"
+        ],
+        [
+          "f1",
+          "h1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.5,
+        5.9
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chaptersDone": true,
+      "cta": true,
+      "say": "On seviyenin hepsi bitti. Daha fazlası için ChessLab'e abone ol. Bu matların arkasındaki desenleri kanaldaki yedi temel mat deseni videosunda bulabilirsin.",
+      "caption": "DAHA FAZLASI: *ABONE OL*",
+      "mood": "smile"
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "SONUNCUSU",
+      "*ÇOK ZOR*"
+    ],
+    "chip": "Kolaydan İmkânsıza",
+    "highlights": [
+      [
+        "h1",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "10 SEVİYE",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "shock"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor",
+      "1 hamlede mattan 4 hamlede mata: 10 seviye satranç",
+      "10 mat pozisyonu, her biri bir öncekinden zor | ChessLab"
+    ],
+    "description": "On mat pozisyonu, kolaydan imkânsıza. İlki tek hamlelik bir boğulmuş mat, sonuncusu dört hamlelik bir vezir manevrası. Her seviyede pozisyon gösteriliyor ve çözüm adım adım oynanıyor.\n\nBu videoda:\n• Boğulmuş mat ve bekleme hamleleri\n• Fil fedası ve sessiz vezir hamlesi\n• Terfi, şah yürüyüşü ve tek bir piyon hamlesiyle gelen mat\n• Son seviye: dört hamlede mat\n\nPozisyonlar ChessLab için Stockfish'in kendi kendine oynadığı oyunlardan seçildi. Her çözüm tek çözümlüdür ve Stockfish ile hamle hamle doğrulandı.",
+    "chapterIntro": "Giriş",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançbulmacası",
+      "#mat",
+      "#checkmate",
+      "#chesspuzzle"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "satranç bulmacası",
+      "mat bulmacası",
+      "2 hamlede mat",
+      "3 hamlede mat",
+      "4 hamlede mat",
+      "boğulmuş mat",
+      "sessiz hamle",
+      "satranç taktikleri",
+      "satranç öğren",
+      "chess",
+      "chess puzzle",
+      "mate in 2",
+      "mate in 3",
+      "mate in 4"
+    ],
+    "pinnedComment": "Son seviyenin çözümü: 1...Vh3!! 2.Ve2 Kxe2 3.Axe2 Vxf1+ 4.Ag1 Fd5#. Beyaz 2.Vxd2 oynarsa 2...Vxf1# gelir. ♟️"
+  }
+}

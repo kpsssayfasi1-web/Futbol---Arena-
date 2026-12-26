@@ -1,0 +1,100 @@
+{
+  "id": "pencere-savunma",
+  "title": "DOĞRU PENCERE",
+  "subtitle": "Savunma dersi · Arka yatay",
+  "fen": "4r1k1/ppb2pp1/7p/4q3/8/1B6/PPQ2PPP/3R2K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: siyahın iki tehdidi var (Ve1+ ve Vxh2+, ikisi de 2 hamlede mat). 1.g3! tek kurtaran hamle (eşit); 1.h3? Ve1+ 2.Kxe1 Kxe1# ile mat, ikinci en iyi savunma -4,6.",
+  "scenes": [
+    {
+      "say": "Savunma dersi: arka yatay. Sıra beyazda ve siyahın iki mat tehdidi var.",
+      "caption": "SAVUNMA: *İKİ MAT TEHDİDİ*",
+      "mood": "worried"
+    },
+    {
+      "say": "Birinci tehdit: vezir e1'e gelir, beyaz kaleyle alırsa e8'deki kale geri alır ve mat olur.",
+      "caption": "TEHDİT 1: *ARKA YATAY*",
+      "mood": "worried",
+      "arrows": [["e5", "e1", "red"], ["e8", "e1", "red"]],
+      "highlights": [["e1", "red"]]
+    },
+    {
+      "say": "İkinci tehdit: c7'deki fil ve e5'teki vezir aynı çaprazda. Hedef h2.",
+      "caption": "TEHDİT 2: *h2 ÇAPRAZI*",
+      "mood": "worried",
+      "mark": "start",
+      "arrows": [["c7", "h2", "red"]],
+      "highlights": [["h2", "red"]]
+    },
+    {
+      "move": "h3",
+      "glyph": "?",
+      "say": "İlk akla gelen savunma h3, yani şaha pencere açmak. Ama h2 penceresini c7'deki fil tutuyor.",
+      "caption": "h3? *YANLIŞ PENCERE*",
+      "mood": "think",
+      "arrows": [["c7", "h2", "red"]]
+    },
+    {
+      "moves": ["Qe1+", "Rxe1", "Rxe1#"],
+      "say": "Vezir e1'e geliyor, beyaz kaleyle almak zorunda. Siyah kale geri alıyor ve mat.",
+      "caption": "Kxe1# *MAT*",
+      "mood": "sad",
+      "highlights": [["h2", "red"]],
+      "banner": { "text": "MAT!", "color": "red" }
+    },
+    {
+      "goto": "start",
+      "move": "g3",
+      "glyph": "!",
+      "only": true,
+      "say": "Geri saralım. Doğru savunma g3. Bu piyon çaprazı kapatıyor ve şaha g2 penceresini açıyor.",
+      "caption": "g3! *TEK KURTARIŞ*",
+      "mood": "smile",
+      "highlights": [["g3", "green"], ["g2", "green"]]
+    },
+    {
+      "move": "Qe1+",
+      "glyph": "?",
+      "alt": true,
+      "say": "Siyah yine vezirle e1'e gelirse,",
+      "caption": "Ve1+? *AYNI FİKİR*",
+      "mood": "think"
+    },
+    {
+      "moves": ["Rxe1", "Rxe1+", "Kg2"],
+      "say": "beyaz kaleyle alır. Siyah kale şah çeker, ama şah g2'ye kaçar. Mat yok.",
+      "caption": "Şg2: *PENCERE İŞE YARADI*",
+      "mood": "smile",
+      "highlights": [["g2", "green"]]
+    },
+    {
+      "say": "Kural şu: pencere açarken, o kareyi hangi taşın tuttuğuna bak. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 6,
+    "lines": ["PENCERE AÇ,", "*AMA DOĞRU YERE!*"],
+    "chip": "Savunma dersi · Arka yatay",
+    "highlights": [["g3", "green"], ["g2", "green"], ["h2", "red"]],
+    "arrows": [["c7", "g3", "red"]],
+    "sticker": { "text": "TEK KURTARIŞ", "color": "red", "side": "left" },
+    "mascot": { "mood": "think", "side": "left" }
+  },
+  "youtube": {
+    "titles": [
+      "Arka yatay matına karşı doğru pencere: g3! ♟️",
+      "h3 değil, g3! Tek kurtaran savunma | Savunma dersi",
+      "Pencere açmak yetmez, doğru kareyi seç | ChessLab"
+    ],
+    "description": "Siyahın aynı anda iki mat tehdidi var: Ve1+ ile arka yatay matı ve Vxh2+ ile çapraz saldırısı. İlk akla gelen h3? hata, çünkü h2 penceresini c7'deki fil tutuyor. Tek kurtaran hamle g3!: hem çaprazı kapatıyor hem de şaha g2 penceresini açıyor.\n\nBu derste öğrenecekler:\n• Rakibin iki tehdidini birden görmek\n• Arka yatay matı ve pencere (kaçış karesi)\n• Pencereyi tutan taşa bakmak\n• Tek kurtaran savunma: g3!\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#savunma", "#matdeseni", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "savunma", "arka yatay matı", "koridor matı", "mat desenleri", "yeni başlayanlar için satranç", "chess", "chess shorts", "back rank mate", "chess defense"],
+    "pinnedComment": "Şaha pencere açarken o kareyi rakibin hangi taşının tuttuğuna bak: burada h3 değil, g3 ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

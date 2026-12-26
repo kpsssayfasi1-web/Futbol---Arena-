@@ -1,0 +1,105 @@
+{
+  "id": "karsi-karsiya",
+  "title": "KARŞI KARŞIYA",
+  "subtitle": "Oyunsonu tekniği · Ders 1",
+  "fen": "8/4k3/8/3K4/4P3/8/8/8 w - - 0 1",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "source": "Temel şah-piyon oyunsonu (karşı karşıya gelme). Stockfish derinlik 24: sıra beyazdaysa 1.Şe5! tek kazandıran hamle, diğer hamleler berabere; sıra siyahtaysa 1...Şd7! tek beraberlik hamlesi.",
+  "verify": { "mode": "result" },
+  "scenes": [
+    {
+      "say": "Oyunsonu tekniği, birinci ders: karşı karşıya gelme. Şah ve piyon, tek şaha karşı. Kazanmanın anahtarı şah.",
+      "caption": "KARŞI KARŞIYA: *ŞAHLAR YÜZ YÜZE*",
+      "mood": "smile",
+      "highlights": [["d5", "green"], ["e4", "green"], ["e7", "red"]]
+    },
+    {
+      "move": "Ke5",
+      "glyph": "!",
+      "only": true,
+      "pause": 0.6,
+      "say": "Beyaz şah e5'e geliyor. Şahlar karşı karşıya ve sıra siyahta. Siyah şah yol vermek zorunda.",
+      "caption": "Şe5! *KARŞI KARŞIYA*",
+      "mood": "neutral",
+      "highlights": [["e6", "yellow"]]
+    },
+    {
+      "moves": ["Kd7", "Kf6"],
+      "say": "Siyah şah d7'ye çekilince, beyaz şah f6'ya geçiyor ve piyonun önüne çıkıyor.",
+      "caption": "Şd7 Şf6: *ŞAH ÖNDE*",
+      "mood": "smile"
+    },
+    {
+      "moves": ["Ke8", "e5", "Kf8", "e6", "Ke8"],
+      "fast": true,
+      "say": "Artık piyon, şahın koruması altında ilerliyor.",
+      "caption": "PİYON *İLERLİYOR*",
+      "mood": "neutral"
+    },
+    {
+      "moves": ["e7", "Kd7", "Kf7"],
+      "say": "Şah f7'ye geçip terfi karesini koruyor.",
+      "caption": "Şf7: *e8 KARESİ BEYAZIN*",
+      "mood": "neutral",
+      "highlights": [["e8", "green"]]
+    },
+    {
+      "moves": ["Kd6", "e8=Q"],
+      "say": "Ve piyon vezir oluyor.",
+      "caption": "e8=V *VEZİR!*",
+      "mood": "excited",
+      "banner": { "text": "TERFİ!", "color": "gold" }
+    },
+    {
+      "fen": "8/4k3/8/3K4/4P3/8/8/8 b - - 0 1",
+      "say": "Aynı pozisyon, ama sıra siyahta.",
+      "caption": "AYNI POZİSYON: *SIRA SİYAHTA*",
+      "mood": "think"
+    },
+    {
+      "move": "Kd7",
+      "glyph": "!",
+      "only": true,
+      "pause": 0.6,
+      "say": "Siyah şah d7'ye geliyor. Bu kez karşı karşıya gelen siyah ve beyaz şah ilerleyemiyor.",
+      "caption": "Şd7! *SIRA BEYAZDA*",
+      "mood": "neutral",
+      "highlights": [["d6", "yellow"]]
+    },
+    {
+      "moves": ["Ke5", "Ke7", "Kf5", "Kf7", "e5", "Ke7"],
+      "fast": true,
+      "say": "Beyaz ne yaparsa yapsın, siyah şah karşısına geçiyor. Oyun berabere.",
+      "caption": "SONUÇ: *BERABERE*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Kural şu: şahlar karşı karşıyayken, sırası gelen taraf yol verir. Yeni dersler için abone ol.",
+      "caption": "KURAL: *SIRASI GELEN YOL VERİR*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 2,
+    "lines": ["PİYONU DEĞİL,", "*ŞAHI SÜR!*"],
+    "chip": "Oyunsonu tekniği · Ders 1",
+    "highlights": [["e5", "green"], ["e6", "yellow"], ["e7", "red"]],
+    "arrows": [],
+    "sticker": { "text": "Şe5!", "color": "red" },
+    "mascot": { "mood": "smile", "side": "right" }
+  },
+  "youtube": {
+    "titles": [
+      "Karşı karşıya: şah ve piyon oyunsonunun sırrı ♟️",
+      "Piyonu değil, şahı sür! | Oyunsonu tekniği · Ders 1",
+      "Opozisyon nedir? Tek hamle kazanır | ChessLab"
+    ],
+    "description": "Şah ve piyon, tek şaha karşı. Kazanmanın anahtarı karşı karşıya gelme (opozisyon). Sıra beyazdayken Şe5! tek kazandıran hamle; aynı pozisyonda sıra siyahtaysa Şd7! ile siyah beraberliği kurtarır.\n\nBu derste öğrenecekler:\n• Karşı karşıya gelme nedir\n• Şahı piyonun önüne çıkarmak\n• Terfi karesini korumak\n• Sırası gelen tarafın yol vermek zorunda kalması\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#oyunsonu", "#opozisyon", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "oyunsonu", "şah piyon oyunsonu", "karşı karşıya", "opozisyon", "yeni başlayanlar için satranç", "chess", "chess shorts", "opposition", "king and pawn endgame"],
+    "pinnedComment": "Şah ve piyon oyunsonunda önce şah ilerler; karşı karşıya gelen ve sırayı rakibe bırakan taraf kazanır ♟️"
+  }
+}

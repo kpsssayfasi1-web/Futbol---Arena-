@@ -1,0 +1,94 @@
+{
+  "id": "cifte-sah",
+  "title": "ÇİFTE ŞAH",
+  "subtitle": "Taktik Motif Dersi",
+  "fen": "3k4/pp2p2p/5qr1/2b2B2/3N4/8/PP3PPP/3Q2K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Ae6+! (açarak çifte şah) Şe8 2.Vd8+ Şf7 3.Vf8# ile 3 hamlede mat; her beyaz hamle tek çözüm (ikinci en iyi ilk hamle 1.Ab5+ +3,6, mat yok). 1...Şc8 daha kısa sürer. Beyaz oynamazsa siyah ...Fxd4 ile atı alır.",
+  "verify": { "unique": true },
+  "scenes": [
+    {
+      "say": "Açarak şah. Öndeki taş çekilir, arkasındaki taş şah çeker. Çekilen taş da şah çekerse buna çifte şah denir.",
+      "caption": "AÇARAK ŞAH: *ÇİFTE ŞAH*",
+      "mood": "smile"
+    },
+    {
+      "say": "Beyazın veziri d1'de, siyah şah d8'de. Aradaki d4'teki at, d dosyasını kapatıyor. Üstelik bu at, c5'teki fil ve f6'daki vezirin saldırısı altında.",
+      "caption": "d4'TEKİ AT: *PERDE*",
+      "mood": "think",
+      "highlights": [["d1", "green"], ["d4", "yellow"], ["d8", "red"]],
+      "arrows": [["c5", "d4", "red"], ["f6", "d4", "red"]]
+    },
+    {
+      "say": "Çifte şahta şah kaçmak zorundadır. İki taşı birden alamaz, araya da taş koyamaz.",
+      "caption": "ÇİFTE ŞAH: *ŞAH KAÇAR*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Ne6+",
+      "glyph": "!",
+      "say": "At e6'ya sıçrıyor ve d8'e şah çekiyor. Açılan d dosyasından vezir de şah çekiyor.",
+      "caption": "Ae6+! *ÇİFTE ŞAH*",
+      "mood": "excited",
+      "arrows": [["e6", "d8", "red"], ["d1", "d8", "red"]]
+    },
+    {
+      "move": "Ke8",
+      "say": "Şah ne atı ne de veziri alabiliyor. e8'e kaçıyor.",
+      "caption": "Şe8: *KAÇMAK ZORUNDA*",
+      "mood": "worried"
+    },
+    {
+      "move": "Qd8+",
+      "say": "Vezir d8'e girip şah çekiyor. Veziri e6'daki at koruyor.",
+      "caption": "Vd8+: *TEK KARE: f7*",
+      "mood": "smile",
+      "highlights": [["f7", "yellow"]],
+      "arrows": [["e6", "d8", "green"]]
+    },
+    {
+      "move": "Kf7",
+      "say": "Şah tek kareye, f7'ye gidiyor.",
+      "caption": "Şf7: *SON KARE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qf8#",
+      "say": "Vezir f8'e geçiyor ve bu mat. Veziri e6'daki at, atı da f5'teki fil koruyor.",
+      "caption": "Vf8# *MAT*",
+      "mood": "excited",
+      "arrows": [["e6", "f8", "green"], ["f5", "e6", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": ["ÇİFTE ŞAH:", "*ŞAH KAÇMALI!*"],
+    "chip": "Taktik Motif Dersi",
+    "highlights": [["d8", "red"]],
+    "arrows": [["e6", "d8", "red"], ["d1", "d8", "red"]],
+    "sticker": { "text": "3 HAMLEDE MAT", "color": "red", "side": "left" },
+    "mascot": { "mood": "excited", "side": "right", "dy": 235 }
+  },
+  "youtube": {
+    "titles": [
+      "Çifte şah: at çekilir, iki taş birden şah çeker ♟️",
+      "Açarak şah ve çifte şahla 3 hamlede mat | Taktik Motif Dersi",
+      "Çifte şah nedir? Şah kaçmak zorunda | ChessLab"
+    ],
+    "description": "Açarak şahta öndeki taş çekilir, arkasındaki taş şah çeker. Çekilen taş da şah çekerse çifte şah olur ve şah kaçmak zorundadır. Bu pozisyonda d4'teki at saldırı altında; Ae6+! hem attan hem vezirden şah çekiyor, sonra Vd8+ ve Vf8# ile mat.\n\nBu derste öğrenecekler:\n• Açarak şah nedir\n• Çifte şah ve neden şahın kaçmak zorunda olduğu\n• Perde taşı: d4'teki at\n• Ae6+! Şe8 Vd8+ Şf7 Vf8#\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#çifteşah", "#taktik", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "çifte şah", "açarak şah", "taktik motif", "3 hamlede mat", "satranç taktikleri", "chess", "chess shorts", "double check", "discovered check"],
+    "pinnedComment": "Çifte şahta şah ne alabilir ne araya taş koyabilir; tek çaresi kaçmaktır ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

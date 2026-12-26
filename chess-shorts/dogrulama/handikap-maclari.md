@@ -1,0 +1,325 @@
+# Doğrulama — handikap-maclari
+
+Stockfish derinlik 24 · mod: mate · hata yok · 39 uyarı
+
+## Hamleler
+
+- e4: en iyi e2e4 (-4.68), oynanan -4.68
+- d5: en iyi c7c5 (4.56), oynanan 4.51
+- e5: en iyi e4d5 (-4.67), oynanan -4.69
+- d4: en iyi c7c5 (4.62), oynanan 4.37
+- Af3: en iyi g1f3 (-4.52), oynanan -4.52
+- a6: en iyi c7c5 (4.46), oynanan ilk 3 dışında
+- c3: en iyi f1c4 (-4.30), oynanan -4.45
+- Ac6: en iyi b8c6 (4.63), oynanan 4.63
+- Fc4: en iyi f1c4 (-4.53), oynanan -4.53
+- e6: en iyi d4d3 (4.59), oynanan 4.29
+- Ve2: en iyi d1e2 (-4.15), oynanan -4.15
+- Ah6: en iyi g8e7 (4.30), oynanan ilk 3 dışında
+- b4: en iyi b2b4 (-3.91), oynanan -3.91
+- Af5: en iyi f7f6 (3.90), oynanan 3.86
+- a4: en iyi e1g1 (-3.77), oynanan -3.79
+- Fd7: en iyi f5h4 (3.87), oynanan ilk 3 dışında
+- O-O: en iyi e1g1 (-3.32), oynanan -3.32
+- h5: en iyi f5h4 (3.46), oynanan 3.23
+- Fb2: en iyi c1b2 (-3.27), oynanan -3.27
+- Ace7: en iyi c6e7 (3.36), oynanan 3.36
+- b5: en iyi b4b5 (-3.35), oynanan -3.35
+- Kb8: en iyi e7d5 (3.46), oynanan ilk 3 dışında
+- Fd3: en iyi c4d3 (-3.01), oynanan -3.01
+- g6: en iyi a6b5 (3.11), oynanan 3.01
+- Fe4: en iyi c3c4 (-3.00), oynanan ilk 3 dışında
+- Fg7: en iyi a6b5 (3.25), oynanan 3.05
+- Fa3: en iyi b2a3 (-3.36), oynanan -3.36
+- axb5: en iyi a6b5 (3.25), oynanan 3.25
+- axb5: en iyi a4b5 (-3.25), oynanan -3.25
+- Ad5: en iyi c7c6 (3.40), oynanan 2.98
+- Vc4: en iyi e2c4 (-2.76), oynanan -2.76
+- Ade7: en iyi d4c3 (3.11), oynanan ilk 3 dışında
+- h3: en iyi h2h3 (-2.75), oynanan -2.75
+- dxc3: en iyi e8g8 (2.88), oynanan 2.85
+- Fxf5: en iyi d2c3 (-2.63), oynanan -3.35
+- exf5: en iyi e7f5 (3.47), oynanan 2.47
+- dxc3: en iyi d2c3 (-2.64), oynanan -2.64
+- Fe6: en iyi d7e6 (2.77), oynanan 2.77
+- Vc5: en iyi c4c5 (-2.68), oynanan -2.68
+- b6: en iyi b7b6 (2.87), oynanan 2.87
+- Vb4: en iyi c5b4 (-2.85), oynanan -2.85
+- Ff8: en iyi c7c5 (2.95), oynanan 2.51
+- Kfd1: en iyi a1d1 (-2.47), oynanan -2.60
+- Ad5: en iyi e7d5 (2.70), oynanan 2.70
+- Vb3: en iyi b4b3 (-2.59), oynanan -2.59
+- Fxa3: en iyi f8a3 (2.48), oynanan 2.48
+- c4: en iyi c3c4 (-2.59), oynanan -2.59
+- Fc5: en iyi a3c5 (2.74), oynanan 2.74
+- cxd5: en iyi c4d5 (-2.68), oynanan -2.68
+- Fc8: en iyi e6c8 (2.66), oynanan 2.66
+- Ka7: en iyi a1a7 (-2.79), oynanan -2.79
+- O-O: en iyi e8g8 (2.80), oynanan 2.80
+- e6: en iyi e5e6 (-2.84), oynanan -2.84
+- Ve7: en iyi f7e6 (3.42), oynanan ilk 3 dışında
+- Ae5: en iyi f3e5 (-2.40), oynanan -2.40
+- Vf6: en iyi c8b7 (2.49), oynanan 1.98
+- Ke1: en iyi d1e1 (-2.46), oynanan -2.46
+- Kb7: en iyi b8b7 (2.62), oynanan 2.62
+- exf7+: en iyi e6f7 (-2.68), oynanan -2.68
+- Şh7: en iyi g8g7 (2.65), oynanan 1.48
+- Ka8: en iyi a7a8 (-1.52), oynanan -1.52
+- Şg7: en iyi c7c6 (1.51), oynanan 0.74
+- Af3: en iyi e5f3 (-0.65), oynanan -0.65
+- Fd7: en iyi c7c6 (0.80), oynanan 0.00
+- Kxf8: en iyi e1e8 (0.00), oynanan 0.00
+- Fxf8: en iyi c5f8 (0.05), oynanan 0.05
+- Ae5: en iyi f3e5 (-0.07), oynanan -0.07
+- Vd6: en iyi d7c8 (0.03), oynanan 0.01
+- Vb2: en iyi b3b2 (0.00), oynanan 0.00
+- Vf6: en iyi d6b4 (0.00), oynanan ilk 3 dışında
+- Va2: en iyi b2a2 (2.12), oynanan 2.12
+- Vd8: en iyi f6d8 (-1.95), oynanan -1.95
+- Va1: en iyi a2a1 (2.19), oynanan 2.19
+- Vf6?: en iyi g7h7 (-2.12), oynanan ilk 3 dışında
+- Va8: en iyi a1a8 (4.57), oynanan 4.57
+- Fc8: en iyi d7c8 (-4.90), oynanan -4.90
+- Vxc8: en iyi a8c8 (5.05), oynanan 5.05
+- Fb4: en iyi b7a7 (-5.16), oynanan ilk 3 dışında
+- Vg8+: en iyi c8g8 (M9), oynanan M9
+- Şh6: en iyi g7h6 (M-8), oynanan M-8
+- f8=F+: en iyi f7f8q (M8), oynanan M8
+- Fxf8: en iyi b4f8 (M-7), oynanan M-7
+- Af7+: en iyi e5f7 (M7), oynanan M7
+- Vxf7: en iyi f6f7 (M-6), oynanan M-6
+- Vxf7: en iyi g8f7 (M6), oynanan M6
+- c5: en iyi c7c6 (M-5), oynanan M-5
+- Vxf8+: en iyi f7f8 (M5), oynanan M5
+- Şh7: en iyi b7g7 (M-4), oynanan M-3
+- Ke8: en iyi e1e8 (M3), oynanan M3
+- h4: en iyi g6g5 (M-2), oynanan ilk 3 dışında
+- Vh8#: en iyi f8h8 (M1), oynanan M1
+- e4: en iyi e2e4 (-5.44), oynanan -5.44
+- d5: en iyi c7c5 (5.36), oynanan 5.24
+- exd5: en iyi e4d5 (-5.46), oynanan -5.46
+- g6: en iyi g8f6 (5.42), oynanan 5.33
+- Af3: en iyi d2d4 (-5.19), oynanan -5.21
+- c6: en iyi g8f6 (5.23), oynanan 5.07
+- dxc6: en iyi d5c6 (-4.95), oynanan -4.95
+- Axc6: en iyi b8c6 (4.97), oynanan 4.97
+- d4: en iyi d2d4 (-5.04), oynanan -5.04
+- Fe6: en iyi g8f6 (5.00), oynanan ilk 3 dışında
+- c4: en iyi c2c4 (-4.47), oynanan -4.47
+- Ff5: en iyi g8f6 (4.55), oynanan 4.10
+- Ac3: en iyi b1c3 (-4.29), oynanan -4.29
+- Fh6: en iyi f8g7 (4.28), oynanan ilk 3 dışında
+- Fxh6: en iyi c1h6 (-3.07), oynanan -3.07
+- Axh6: en iyi g8h6 (3.21), oynanan 3.21
+- d5: en iyi d4d5 (-3.26), oynanan -3.26
+- Ab8: en iyi f5g4 (3.18), oynanan 3.12
+- Vd2: en iyi h2h3 (-3.07), oynanan -3.17
+- Ag8: en iyi h6g8 (3.08), oynanan 3.08
+- h3: en iyi h2h3 (-3.11), oynanan -3.11
+- Af6: en iyi g8f6 (3.25), oynanan 3.25
+- g4: en iyi g2g4 (-3.27), oynanan -3.27
+- Fd7: en iyi f5e4 (3.35), oynanan 2.77
+- Fg2: en iyi f1g2 (-2.97), oynanan -2.97
+- Vb6: en iyi h7h5 (3.03), oynanan ilk 3 dışında
+- O-O: en iyi e1g1 (-2.39), oynanan -2.39
+- O-O: en iyi h7h6 (2.41), oynanan 2.33
+- Ke1: en iyi f1e1 (-2.33), oynanan -2.33
+- Kc8: en iyi f8e8 (2.39), oynanan ilk 3 dışında
+- Kxe7: en iyi g2f1 (-2.34), oynanan -2.47
+- Vc5: en iyi c8e8 (2.39), oynanan 0.90
+- d6: en iyi d5d6 (-0.88), oynanan -0.88
+- Kc6: en iyi c8c6 (0.86), oynanan 0.86
+- Ab5: en iyi c3b5 (-0.90), oynanan -0.90
+- Fe6: en iyi c5c4 (0.84), oynanan ilk 3 dışında
+- g5: en iyi g4g5 (2.22), oynanan 2.22
+- Abd7: en iyi c5c4 (-2.26), oynanan -3.30
+- gxf6: en iyi g5f6 (3.35), oynanan 3.35
+- Fxc4: en iyi c5c4 (-3.13), oynanan -4.44
+- Ae5: en iyi f3e5 (4.55), oynanan 4.55
+- Fxb5: en iyi d7f6 (-4.58), oynanan -6.32
+- Fxc6: en iyi g2c6 (6.28), oynanan 6.28
+- Fxc6: en iyi c5e5 (-6.62), oynanan ilk 3 dışında
+- Vh6!: en iyi d2h6 (M15), oynanan M15
+- Axf6: en iyi c5c1 (M-14), oynanan M-14
+- Kxf7: en iyi e7f7 (M14), oynanan M14
+- Vc1+: en iyi c5c1 (M-13), oynanan M-13
+- Vxc1: en iyi h6c1 (M12), oynanan M12
+- Kf8: en iyi a8f8 (M-10), oynanan M-10
+- Vc4: en iyi c1c4 (M10), oynanan M10
+- Fd5: en iyi f6d5 (M-9), oynanan M-8
+- Kxf8+: en iyi f7f8 (M8), oynanan M8
+- Şxf8: en iyi g8f8 (M-7), oynanan M-7
+- Vc7: en iyi c4c7 (M7), oynanan M7
+- Şg8: en iyi h7h6 (M-6), oynanan M-6
+- Ve7: en iyi c7e7 (M6), oynanan M6
+- Ag4: en iyi h7h5 (M-5), oynanan ilk 3 dışında
+- d7: en iyi d6d7 (M3), oynanan M3
+- Şh8: en iyi g4f6 (M-2), oynanan ilk 3 dışında
+- Vf8+: en iyi e7f8 (M2), oynanan M2
+- Fg8: en iyi d5g8 (M-1), oynanan M-1
+- Af7#: en iyi e5f7 (M1), oynanan M1
+- d4: en iyi e2e3 (-7.39), oynanan -7.44
+- e6: en iyi d7d5 (7.42), oynanan ilk 3 dışında
+- e4: en iyi e2e4 (-7.41), oynanan -7.41
+- c5: en iyi d7d5 (7.36), oynanan 7.18
+- d5: en iyi d4d5 (-7.14), oynanan -7.14
+- Va5+: en iyi e6d5 (7.24), oynanan ilk 3 dışında
+- Ac3: en iyi c1d2 (-6.88), oynanan -6.90
+- exd5: en iyi e6d5 (6.92), oynanan 6.92
+- exd5: en iyi e4d5 (-6.85), oynanan -6.85
+- Fe7: en iyi f8e7 (6.85), oynanan 6.85
+- Fd3: en iyi g1f3 (-6.80), oynanan -6.80
+- Af6: en iyi g8f6 (6.92), oynanan 6.92
+- Fd2: en iyi c1d2 (-6.97), oynanan -6.97
+- d6: en iyi e8g8 (7.01), oynanan 7.01
+- Af3: en iyi g1f3 (-7.01), oynanan -7.01
+- Abd7: en iyi e8g8 (6.89), oynanan ilk 3 dışında
+- O-O: en iyi e1g1 (-6.76), oynanan -6.76
+- h6: en iyi e8g8 (6.79), oynanan 6.77
+- Kfe1: en iyi a1e1 (-6.76), oynanan -6.79
+- Vd8: en iyi a5d8 (6.72), oynanan 6.72
+- Ah4: en iyi b2b3 (-6.82), oynanan ilk 3 dışında
+- O-O: en iyi d7e5 (7.20), oynanan ilk 3 dışında
+- Af5: en iyi h4f5 (-6.51), oynanan -6.51
+- Ke8: en iyi f8e8 (6.67), oynanan 6.67
+- Axe7+: en iyi f5e7 (-6.63), oynanan -6.63
+- Kxe7: en iyi e8e7 (6.83), oynanan 6.83
+- Kxe7: en iyi e1e7 (-6.80), oynanan -6.80
+- Vxe7: en iyi d8e7 (6.83), oynanan 6.83
+- Ke1: en iyi a1e1 (-6.79), oynanan -6.79
+- Vd8: en iyi e7d8 (6.80), oynanan 6.80
+- Ae4: en iyi c3e4 (-6.79), oynanan -6.79
+- Ae8: en iyi f6e4 (6.93), oynanan 6.43
+- Ff1: en iyi d3f1 (-6.56), oynanan -6.56
+- a6: en iyi d7f6 (6.57), oynanan ilk 3 dışında
+- c4: en iyi e4g3 (-6.51), oynanan ilk 3 dışında
+- a5: en iyi b7b5 (6.70), oynanan 6.51
+- Fc3: en iyi e4c3 (-6.50), oynanan -6.51
+- Af8: en iyi d7f8 (6.58), oynanan 6.58
+- g3: en iyi e4d2 (-6.53), oynanan -6.57
+- Ff5: en iyi f8g6 (6.64), oynanan ilk 3 dışında
+- Fd3: en iyi f1g2 (-6.63), oynanan -6.65
+- Fd7: en iyi f5d7 (6.65), oynanan 6.65
+- Ff1: en iyi h2h4 (-6.68), oynanan ilk 3 dışında
+- Fg4: en iyi f7f5 (6.74), oynanan ilk 3 dışında
+- b3: en iyi a2a3 (-6.62), oynanan ilk 3 dışında
+- Ag6: en iyi f8g6 (6.71), oynanan 6.71
+- a4: en iyi a2a4 (-6.67), oynanan -6.67
+- Vb6: en iyi g4d7 (6.72), oynanan 6.34
+- Ad2: en iyi e4d2 (-6.56), oynanan -6.56
+- Ff5: en iyi b6d8 (6.65), oynanan 6.51
+- Ke3: en iyi f1e2 (-6.60), oynanan -6.63
+- Vd8: en iyi b6d8 (6.65), oynanan 6.65
+- Fg2: en iyi f1g2 (-6.68), oynanan -6.68
+- b6: en iyi e8f6 (6.69), oynanan ilk 3 dışında
+- h4: en iyi d2e4 (-6.46), oynanan -6.64
+- Af6: en iyi d8d7 (6.79), oynanan ilk 3 dışında
+- Kf3: en iyi d2f1 (-6.70), oynanan -6.74
+- Ae4: en iyi f5g4 (7.08), oynanan 7.01
+- Axe4: en iyi d2e4 (-7.25), oynanan -7.25
+- Ae7: en iyi f5e4 (7.15), oynanan ilk 3 dışında
+- Kf4: en iyi f3f4 (-5.01), oynanan -5.01
+- Fxe4: en iyi f5c8 (5.24), oynanan ilk 3 dışında
+- Fxe4: en iyi f4e4 (-5.39), oynanan -5.48
+- h5: en iyi e7g6 (5.60), oynanan ilk 3 dışında
+- Fb1: en iyi e4d3 (-4.85), oynanan ilk 3 dışında
+- f6: en iyi a8a7 (5.42), oynanan ilk 3 dışında
+- Ke4: en iyi f4e4 (-4.82), oynanan -4.82
+- Şf8: en iyi d8d7 (5.14), oynanan ilk 3 dışında
+- Fc2: en iyi b1c2 (-4.63), oynanan -4.63
+- Vb8: en iyi d8d7 (5.01), oynanan ilk 3 dışında
+- Ke6: en iyi e4e6 (-4.87), oynanan -4.87
+- b5: en iyi b6b5 (4.99), oynanan 4.99
+- axb5: en iyi a4b5 (-5.04), oynanan -5.04
+- Ag8: en iyi e7d5 (5.21), oynanan ilk 3 dışında
+- Fd2: en iyi c3d2 (-3.34), oynanan -3.34
+- Vc7: en iyi a8a7 (3.52), oynanan 3.16
+- Fg6: en iyi c2d1 (-3.46), oynanan -3.51
+- Kb8: en iyi g8h6 (3.77), oynanan ilk 3 dışında
+- Fxh5: en iyi d2f4 (-2.98), oynanan -3.18
+- Ah6: en iyi g8h6 (3.28), oynanan 3.28
+- Ff4: en iyi g1g2 (-3.29), oynanan -3.47
+- Af5??: en iyi b8d8 (3.67), oynanan -1.83
+- Fg6: en iyi g3g4 (2.17), oynanan 1.31
+- Ae7: en iyi f5h4 (-1.32), oynanan -1.90
+- Fxd6: en iyi f4d6 (2.18), oynanan 2.18
+- Vd8: en iyi c7d6 (-2.15), oynanan -2.71
+- Fxe7+: en iyi d6e7 (2.19), oynanan 2.19
+- Vxe7: en iyi d8e7 (-3.38), oynanan -3.38
+- Kxe7: en iyi e6e7 (3.48), oynanan 3.48
+- Şxe7: en iyi f8e7 (-3.50), oynanan -3.50
+- g4: en iyi g3g4 (3.31), oynanan 3.31
+- Şd6: en iyi e7d7 (-3.54), oynanan ilk 3 dışında
+- f4: en iyi f2f4 (3.96), oynanan 3.96
+- Ka8: en iyi b8a8 (-3.69), oynanan -3.69
+- Fc2: en iyi g6c2 (4.37), oynanan 4.37
+- Kb8: en iyi a8h8 (-4.04), oynanan ilk 3 dışında
+- Şf2: en iyi g1g2 (4.56), oynanan 4.50
+- Kb7: en iyi b8a8 (-4.64), oynanan ilk 3 dışında
+- h5: en iyi f2f3 (4.91), oynanan 4.91
+- Kb8: en iyi b7b8 (-5.05), oynanan -5.05
+- Şf3: en iyi c2g6 (5.15), oynanan 5.15
+- Kf8: en iyi b8h8 (-5.19), oynanan ilk 3 dışında
+- Fg6: en iyi c2g6 (5.33), oynanan 5.33
+- Ka8: en iyi f8a8 (-5.20), oynanan -5.20
+- g5: en iyi g4g5 (5.62), oynanan 5.62
+- Şe7: en iyi a5a4 (-5.34), oynanan ilk 3 dışında
+- h6: en iyi h5h6 (6.12), oynanan 6.12
+- gxh6: en iyi f6g5 (-6.48), oynanan -6.80
+- gxh6: en iyi g5h6 (7.26), oynanan 7.26
+- Kh8: en iyi f6f5 (-7.72), oynanan -8.09
+- h7: en iyi h6h7 (8.52), oynanan 8.52
+- f5: en iyi f6f5 (-9.02), oynanan -9.02
+- Fxf5: en iyi g6f5 (9.02), oynanan 9.02
+- Ke8: en iyi e7f6 (-11.88), oynanan ilk 3 dışında
+- Şg4: en iyi f3g4 (35.94), oynanan 35.94
+- Kb8: en iyi e7d6 (-35.88), oynanan -36.00
+- b6!: en iyi b5b6 (36.04), oynanan 36.04
+- Kxb6: en iyi b8f8 (-38.85), oynanan ilk 3 dışında
+- h8=V: en iyi h7h8q (M8), oynanan M8
+- Ka6: en iyi e7f7 (M-7), oynanan ilk 3 dışında
+- Vg7+: en iyi h8g7 (M6), oynanan M6
+- Şd8: en iyi e7e8 (M-5), oynanan M-1
+- Vd7#: en iyi g7d7 (M1), oynanan M1
+
+## Uyarılar
+
+- Sahne 7, Fxf5: (tarihi oyun) en iyi hamle değil (kayıp 0.72); en iyi d2c3
+- Sahne 7, exf5: (tarihi oyun) en iyi hamle değil (kayıp 1.00); en iyi e7f5
+- Sahne 8, Ve7: (tarihi oyun) en iyi hamle değil (kayıp 1.18); en iyi f7e6
+- Sahne 8, Vf6: (tarihi oyun) en iyi hamle değil (kayıp 0.51); en iyi c8b7
+- Sahne 8, Şh7: (tarihi oyun) en iyi hamle değil (kayıp 1.17); en iyi g8g7
+- Sahne 8, Şg7: (tarihi oyun) en iyi hamle değil (kayıp 0.77); en iyi c7c6
+- Sahne 8, Fd7: (tarihi oyun) en iyi hamle değil (kayıp 0.80); en iyi c7c6
+- Sahne 8, Vf6: (tarihi oyun) en iyi hamle değil (kayıp 1.85); en iyi d6b4
+- Sahne 11, Fb4: (tarihi oyun) en iyi hamle değil (kayıp 994.72); en iyi b7a7
+- Sahne 12, f8=F+: alternatif çözüm var: f7f8q (M8)
+- Sahne 14, Şh7: (tarihi oyun) savunma en iyisi değil: mat 3 hamlede, b7g7 ile 4
+- Sahne 14, h4: (tarihi oyun) savunma en iyisi değil: mat 1 hamlede, g6g5 ile 2
+- Sahne 16, Fe6: (tarihi oyun) en iyi hamle değil (kayıp 0.61); en iyi g8f6
+- Sahne 16, Fh6: (tarihi oyun) en iyi hamle değil (kayıp 1.08); en iyi f8g7
+- Sahne 17, Fd7: (tarihi oyun) en iyi hamle değil (kayıp 0.58); en iyi f5e4
+- Sahne 17, Vb6: (tarihi oyun) en iyi hamle değil (kayıp 0.68); en iyi h7h5
+- Sahne 19, Vc5: (tarihi oyun) en iyi hamle değil (kayıp 1.49); en iyi c8e8
+- Sahne 20, Fe6: (tarihi oyun) en iyi hamle değil (kayıp 2.94); en iyi c5c4
+- Sahne 21, Abd7: (tarihi oyun) en iyi hamle değil (kayıp 1.04); en iyi c5c4
+- Sahne 21, Fxc4: (tarihi oyun) en iyi hamle değil (kayıp 1.31); en iyi c5c4
+- Sahne 21, Fxb5: (tarihi oyun) en iyi hamle değil (kayıp 1.74); en iyi d7f6
+- Sahne 21, Fxc6: (tarihi oyun) en iyi hamle değil (kayıp 993.23); en iyi c5e5
+- Sahne 24, Fd5: (tarihi oyun) savunma en iyisi değil: mat 8 hamlede, f6d5 ile 9
+- Sahne 24, Ag4: (tarihi oyun) savunma en iyisi değil: mat 3 hamlede, h7h5 ile 5
+- Sahne 27, O-O: (tarihi oyun) en iyi hamle değil (kayıp 0.69); en iyi d7e5
+- Sahne 28, Ae7: (tarihi oyun) en iyi hamle değil (kayıp 2.18); en iyi f5e4
+- Sahne 29, h5: (tarihi oyun) en iyi hamle değil (kayıp 0.84); en iyi e7g6
+- Sahne 29, f6: (tarihi oyun) en iyi hamle değil (kayıp 0.68); en iyi a8a7
+- Sahne 29, Şf8: (tarihi oyun) en iyi hamle değil (kayıp 0.77); en iyi d8d7
+- Sahne 29, Ag8: (tarihi oyun) en iyi hamle değil (kayıp 1.91); en iyi e7d5
+- Sahne 29, Kb8: (tarihi oyun) en iyi hamle değil (kayıp 0.75); en iyi g8h6
+- Sahne 31, Fg6: (tarihi oyun) en iyi hamle değil (kayıp 0.86); en iyi g3g4
+- Sahne 31, Ae7: (tarihi oyun) en iyi hamle değil (kayıp 0.58); en iyi f5h4
+- Sahne 32, Vd8: (tarihi oyun) en iyi hamle değil (kayıp 0.56); en iyi c7d6
+- Sahne 33, Şe7: (tarihi oyun) en iyi hamle değil (kayıp 0.79); en iyi a5a4
+- Sahne 33, Ke8: (tarihi oyun) en iyi hamle değil (kayıp 23.49); en iyi e7f6
+- Sahne 35, Kxb6: (tarihi oyun) en iyi hamle değil (kayıp 961.07); en iyi b8f8
+- Sahne 36, Ka6: (tarihi oyun) savunma en iyisi değil: mat 6 hamlede, e7f7 ile 7
+- Sahne 36, Şd8: (tarihi oyun) savunma en iyisi değil: mat 1 hamlede, e7e8 ile 5

@@ -1,0 +1,3 @@
+Toplam süre: 1.0 dk (57 sn), kelime: 96, zamanlama: ses
+  00 short        0.4 →    53.4 sn  (53 sn)
+Hata yok

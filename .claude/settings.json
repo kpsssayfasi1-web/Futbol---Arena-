@@ -1,5 +1,11 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "ECC_HOOK_PROFILE": "minimal"
+  },
+  "enabledPlugins": {
+    "ecc@ecc": true
+  },
   "extraKnownMarketplaces": {
     "ecc": {
       "source": {
@@ -8,11 +14,5 @@
         "ref": "v2.2.3"
       }
     }
-  },
-  "enabledPlugins": {
-    "ecc@ecc": true
-  },
-  "env": {
-    "ECC_HOOK_PROFILE": "minimal"
   }
 }

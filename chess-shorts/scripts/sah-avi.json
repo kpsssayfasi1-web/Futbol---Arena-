@@ -1,0 +1,96 @@
+{
+  "id": "sah-avi",
+  "title": "ŞAH AVI",
+  "subtitle": "Laboratuvar Dersi",
+  "fen": "2r3k1/3R1pp1/1n4pQ/qr5p/4N3/5R2/PPP5/1K6 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Vxg7+!! Şxg7 2.Kfxf7+ Şh8 3.Kh7+ Şg8 4.Af6+ Şf8 5.Kdf7# ile 5 hamlede mat. Beyazın ilk dört hamlesi tek çözüm (ikinci en iyi ilk hamle -4,5); siyahın hamleleri tek yasal hamle ya da en uzun direniş. Son hamlede Kh8# ve Khf7# da mat.",
+  "scenes": [
+    {
+      "say": "Beyazın veziri h6'da, g7'deki piyonun saldırısı altında. d7'deki kaleyi de b6'daki at tehdit ediyor. Beş hamlede şahı avlayacak.",
+      "caption": "İKİ TAŞ TEHDİTTE: *SALDIR!*",
+      "mood": "worried",
+      "highlights": [["h6", "red"], ["d7", "red"]],
+      "arrows": [["g7", "h6", "red"], ["b6", "d7", "red"]]
+    },
+    {
+      "say": "Kural şu: şahın önündeki piyonlar onun kalkanıdır. Kalkanı kıran bir feda, şahı açıkta bırakır.",
+      "caption": "KURAL: *KALKANI KIR*",
+      "mood": "neutral",
+      "highlights": [["g7", "yellow"], ["f7", "yellow"]]
+    },
+    {
+      "move": "Qxg7+",
+      "glyph": "!!",
+      "say": "Vezir g7'deki piyonu alıp şah çekiyor. Bu bir feda.",
+      "caption": "Vxg7+!! *VEZİR FEDASI*",
+      "mood": "excited"
+    },
+    {
+      "move": "Kxg7",
+      "say": "Siyahın başka yasal hamlesi yok; şah veziri alıyor ve kalkanından çıkıyor.",
+      "caption": "Şxg7: *KALKAN KIRILDI*",
+      "mood": "neutral"
+    },
+    {
+      "moves": ["Rfxf7+", "Kh8"],
+      "say": "f3'teki kale f7'yi alıp şah çekiyor. İki kale artık yedinci yatayda. Şah h8'e kaçıyor.",
+      "caption": "Kfxf7+ *İKİ KALE İÇERİDE*",
+      "mood": "smile",
+      "highlights": [["d7", "green"], ["f7", "green"]]
+    },
+    {
+      "moves": ["Rh7+", "Kg8"],
+      "say": "Kale h7'ye geçip şah çekiyor. d7'deki kale onu koruyor, şahın tek karesi g8.",
+      "caption": "Kh7+: *TEK KARE: g8*",
+      "mood": "neutral",
+      "arrows": [["d7", "h7", "green"]],
+      "highlights": [["g8", "yellow"]]
+    },
+    {
+      "moves": ["Nf6+", "Kf8"],
+      "say": "At f6'dan şah çekiyor. Şah yine tek kareye gitmek zorunda.",
+      "caption": "Af6+: *TEK KARE: f8*",
+      "mood": "think",
+      "highlights": [["f8", "yellow"]]
+    },
+    {
+      "move": "Rdf7#",
+      "say": "d7'deki kale f7'ye geçiyor. h7'deki kale onu koruyor. Bu mat.",
+      "caption": "Kdf7# *MAT*",
+      "mood": "excited",
+      "highlights": [["e8", "red"], ["g8", "red"], ["h7", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 2,
+    "lines": ["VEZİRİ VER,", "*ŞAHI AVLA!*"],
+    "chip": "Laboratuvar Dersi",
+    "highlights": [["g7", "red"]],
+    "arrows": [["h6", "g7", "red"]],
+    "sticker": { "text": "5 HAMLEDE MAT", "color": "red", "side": "left" },
+    "mascot": { "mood": "shock", "side": "right" }
+  },
+  "youtube": {
+    "titles": [
+      "Vezir fedası ve 5 hamlede şah avı ♟️",
+      "Vxg7+!! ile kalkanı kır, şahı avla | Laboratuvar Dersi",
+      "İki kale yedinci yatayda: 5 hamlede mat | ChessLab"
+    ],
+    "description": "Beyazın veziri g7 piyonunun saldırısı altında, d7'deki kale de b6'daki atın hedefinde. Beyaz geri çekilmiyor: Vxg7+!! ile şahın piyon kalkanını kırıyor, iki kaleyi yedinci yataya sokuyor ve her hamlede şah çekerek beş hamlede mat ediyor.\n\nBu derste öğrenecekler:\n• Şahın piyon kalkanı ve onu kıran feda\n• Yedinci yatayda iki kale\n• Tek kareye sürülen şah\n• At ve kaleyle mat ağı\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#vezirfedası", "#şahmat", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "vezir fedası", "şah avı", "5 hamlede mat", "mat kombinasyonu", "satranç taktikleri", "chess", "chess shorts", "queen sacrifice", "king hunt"],
+    "pinnedComment": "Şahın önündeki piyonlar onun kalkanıdır; kalkanı kıran feda şahı açıkta bırakır ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

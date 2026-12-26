@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Montserrat;src:url("../assets/Montserrat.ttf");font-weight:100 900;}
+body{margin:0;background:#000}</style></head><body>
+<script>const QS=new URLSearchParams(location.search);window.VW=+(QS.get('w')||1920);window.VH=+(QS.get('h')||1080);
+document.write(`<canvas id="gl" width="${VW}" height="${VH}"></canvas><canvas id="out" width="${VW}" height="${VH}"></canvas>`);</script>
+<script src="../src/engine.js"></script><script>if(QS.get('engine')!=='old')document.write('<script type="module">import * as T from "../node_modules/three/build/three.module.js";window.THREE=T;<\/script><script src="../src/engine3.js"><\/script>');</script><script src="../src/scene.js"></script><script src="../src/hud.js"></script><script src="../src/fx.js"></script><script src="../src/clips.js"></script><script>document.write(`<script src="../src/${QS.get('data')||'gf_data.js'}"><\/script>`);</script><script src="../src/gf.js"></script><script src="../src/gfcards.js"></script>
+<script>
+let R,ctx,clip;
+window.setup=async(name)=>{for(const w of [600,700,800,900])await document.fonts.load(w+' 40px Montserrat');
+ const m=new Image();m.src='../assets/mascot_hd.png';await m.decode();window.MASC=m;
+ if(QS.get('engine')!=='old')for(let i=0;!window.THREE&&i<500;i++)await new Promise(r=>setTimeout(r,20));
+ R=QS.get('engine')!=='old'?new Renderer3(document.getElementById('gl')):new Renderer(document.getElementById('gl'));R.setLabels(labelCanvas());ctx=document.getElementById('out').getContext('2d');clip=CLIPS[name];if(!clip)throw new Error('Klip yok: '+name);clip.init();return clip.dur;};
+window.frame=(t,q)=>{ctx.clearRect(0,0,VW,VH);clip.render(t,R,ctx,VW,VH);R.gl.finish();return document.getElementById('out').toDataURL('image/jpeg',q||0.92);};
+window.sfx=()=>clip.sfx?clip.sfx():[];
+</script></body></html>
