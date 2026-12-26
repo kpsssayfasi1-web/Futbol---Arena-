@@ -3,7 +3,7 @@ python3 ses.py → cikti/ses.wav (-14 LUFS, stereo) ve cikti/zarf.json (maskotun
 import json, os, re, subprocess, wave
 import numpy as np
 SR, KOK = 48000, os.path.dirname(os.path.abspath(__file__)); CIKTI = os.path.join(KOK, 'cikti'); os.makedirs(CIKTI, exist_ok=True)
-Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KESME:s.KESME,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HAT:s.HAT,KALE:s.KALE_ISIK,SM:s.SAH_MAT}))"], cwd=KOK))
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KESME:s.KESME,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HAT:s.HAT,SOZLER:s.SOZLER,TITRE:s.TITRE}))"], cwd=KOK))
 T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
 sn = lambda d: np.arange(int(d * SR)) / SR
 gurultu = lambda d: r.standard_normal(int(d * SR))
@@ -50,28 +50,25 @@ ses, fx, dip = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N))
 for l in Y['LINES']:
     f, a, d = l['src']; x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(KOK, 'ses', f), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), np.float32).astype(float); ekle(ses, yumusat(x, 0.012, 0.04), l['at'])
 def hamle(m, at, havada):
-    if m.get('fast'): ekle(fx, yanki(tas(0.75, 1.1), 0.12), at); ekle(fx, darbe(0.45, 90, 48, 0.35), at); (ekle(fx, yanki(kirilma(0.5), 0.15), at) if m.get('takes') else None); return
     g, pan = 0.7 + 0.5 * m['amp'], -0.2 if m['to'][0] in 'gh' else 0.1; ekle(fx, akis(havada, 350, 2600, 0.42, 0.8), at - havada, 1, pan); ekle(fx, yanki(tas(g), 0.2), at, 1, pan); ekle(fx, darbe(0.8 * g), at)
     if m.get('takes'): ekle(fx, yanki(kirilma(1.15 * g), 0.25), at, 1, pan); ekle(fx, darbe(0.8, 66, 30, 1.3), at)
-for m in Y['MOVES']: hamle(m, m['land'], m['land'] - m['launch'] + 0.05)
-K = Y['KESME']; hamle(Y['MOVES'][3], 7.95 - 7.62, 0.3); hamle(Y['MOVES'][-1], K['mat'] + (16.4 - 15.92) / 0.94, 0.5)
-for c in Y['CEKIM'][1:]:  # her kesmede kısa bir nefes ve tok vuruş
-    ekle(fx, akis(0.22, 700, 6000, 0.34, 0.92), c['at'] - 0.2); ekle(fx, darbe(0.5, 110, 46, 0.4), c['at'])
-    if c.get('sozAt') and c['set'] != 'bordo': ekle(fx, yanki(salter(0.55), 0.2), c['sozAt'])
-ekle(fx, makara(0.7, 0.55), 5.05); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.6, 3.2, 0.22), 0.3), 5.72); ekle(fx, tel(147, 1.2, 0.6), 7.96)
-H = Y['HAT']; ekle(fx, yanki(salter(1.0), 0.3), H['kale']); ekle(fx, yanki(koro([146.8, 220, 293.7, 440], 1.9, 0.36), 0.3), H['git'] - 0.2)
+K, H, MV = Y['KESME'], Y['HAT'], [m for m in Y['MOVES'] if m['land'] < T]
+for m in MV:  # önce kare ışığı yanar, sonra taş iner
+    hamle(m, m['land'], m['land'] - m['launch'] + 0.05); ekle(fx, yanki(salter(0.34), 0.15), m['launch'] - 0.26)
+hamle(Y['MOVES'][3], 11.4 - 11.07, 0.3); hamle(Y['MOVES'][-1], K['mat'] + (36.0 - 35.5) / 0.94, 0.45)
+for at in K.values(): ekle(fx, akis(0.22, 700, 6000, 0.34, 0.92), at - 0.2); ekle(fx, darbe(0.6, 110, 46, 0.4), at)
+ekle(fx, makara(0.6, 0.5), 5.5); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), 6.1); ekle(fx, tel(110, 1.0, 0.55), 11.42)
+for q in Y['TITRE']:  # ürperen taşın tıkırtısı
+    for at in np.arange(q['at'] + 0.08, min(q['son'], T) - 0.1, 0.1013): ekle(fx, tas(0.10, 2.3), at)
+ekle(fx, yanki(salter(1.0), 0.3), H['kale']); ekle(fx, yanki(koro([146.8, 220, 293.7, 440], 1.9, 0.34), 0.3), H['git'] - 0.2)
 for i in range(8): ekle(fx, yanki(salter(0.28 + 0.03 * i), 0.15), H['git'] + (H['son'] - H['git']) * (i + 0.5) / 8)
-for i, at in enumerate(np.arange(14.0, 15.6, 0.34)): ekle(fx, darbe(0.45 + 0.06 * i, 62, 44, 0.28), at); ekle(fx, darbe(0.30 + 0.04 * i, 56, 41, 0.26), at + 0.12)
-d = 0.72; k = np.linspace(0, 1, int(d * SR)); ekle(fx, yumusat(sum(np.sin(2 * np.pi * np.cumsum(f * (1 + 0.6 * k ** 2)) / SR) for f in (110, 164.8, 233.1)) * k ** 2.4 * 0.16 + bant(gurultu(d), 600, 4200) * k ** 3 * 0.5, 0.02, 0.012), 15.66)  # inişten hemen önce susar
-ekle(fx, darbe(1.4, 74, 27, 2.0), 16.4); ekle(fx, yanki(tini([(73.4, 0.6), (110, 0.5), (155.6, 0.3), (415.3, 0.1)], 2.6, 1.4, 0.42), 0.3), 16.4)
-ekle(fx, yanki(salter(1.2), 0.35), Y['KALE']); ekle(fx, yanki(koro([73.4, 146.8, 220, 293.7], 1.6, 0.32), 0.3), Y['KALE'] - 0.4)
-ekle(fx, makara(0.34, 0.6), Y['SM'] - 0.04); ekle(fx, darbe(1.4, 96, 32, 0.9), Y['SM']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2)], 0.8, 4, 0.22), 0.3), Y['SM'] + 0.28); ekle(fx, yanki(tini([(146.8, 0.5), (220, 0.4), (293.7, 0.35), (440, 0.25), (587.3, 0.15)], 1.0, 1.6, 0.36), 0.3), Y['SM'])
+ekle(fx, darbe(1.2, 74, 30, 1.2), 19.3); ekle(fx, yanki(tini([(73.4, 0.6), (110, 0.5), (155.6, 0.3), (415.3, 0.1)], 0.7, 1.4, 0.4), 0.3), 19.3)
 # zemin: temiz, alçak bir uğultu ve kalp gibi vuran bas; tuzak ilerledikçe sıklaşır
 t = np.arange(N) / SR
 for c in range(2): dip[c] = sum(a * np.sin(2 * np.pi * f * t + c * 0.8 + f) * (0.75 + 0.25 * np.sin(2 * np.pi * h * t + f)) for f, a, h in [(36.7, 0.5, 0.13), (73.4, 0.4, 0.19), (110, 0.16, 0.27)])
-at = 3.7
-while at < 13.9: ekle(dip, darbe(1.3, 60, 42, 0.32), at); at += 0.62 - 0.018 * (at - 3.7)
-dip *= np.interp(t, [0, 0.26, 0.33, 0.5, 2.4, 2.5, 2.7, 7.85, 7.94, 8.1, 16.2, 16.38, 16.6, 18.9, 19.0, T], [0.9, 0.4, 0.3, 1, 1, 0.4, 1, 1, 0.3, 1, 1, 0.1, 1, 0.8, 1, 0.8])
+at = K['basa']
+while at < T - 0.3: ekle(dip, darbe(1.3, 60, 42, 0.32), at); at += 0.64 - 0.013 * (at - K['basa'])
+dip *= np.interp(t, [0, 0.26, 0.33, 0.5, 2.3, 2.42, 2.6, 11.3, 11.39, 11.55, T], [0.9, 0.4, 0.3, 1, 1, 0.4, 1, 1, 0.3, 1, 1])
 e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= np.percentile(e, 97); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
 w = SR // 5; kis = 1 - 0.5 * np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.05, 0, 1); rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean())
 mix = ses / rms(ses) * 0.17 + fx * 0.25 * (0.5 + 0.5 * kis) + dip * 0.05 * (0.4 + 0.6 * kis); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))

@@ -13,15 +13,15 @@ function malzeme(renk, kirik) {
   const m = new THREE.MeshStandardMaterial({ ...GOVDE[renk], side: kirik ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (sh) => {
     isikYamasi(sh, kirik ? '1.0' : 'vO'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG,aO; varying float vG,vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=aG; vO=aO;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vG,vO; uniform vec3 uKoyu;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vG,vO; uniform vec3 uKoyu; uniform sampler2D uKare; uniform float uKis;')
       .replace('#include <color_fragment>', `float met=smoothstep(0.45,0.55,vG); ${kirik ? `met*=1.0-vO; diffuseColor.rgb=mix(diffuseColor.rgb,${renk === 'b' ? 'vec3(0.050,0.047,0.050)+uFon*0.05' : 'vec3(0.86,0.82,0.76)'},vO);` : `diffuseColor.rgb*=mix(${renk === 'w' ? 'mix(uKoyu,vec3(0.45),0.5)' : 'vec3(0.5)'},vec3(1.0),smoothstep(0.05,0.85,vO));`} diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.84,0.82),met);`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(${kirik ? 'mix(roughness,0.42,vO)' : 'roughness'},0.12,met);`).replace('#include <metalnessmap_fragment>', 'float metalnessFactor=met;')
-      .replace('#include <opaque_fragment>', `{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.5); outgoingLight+=fr*(uFon*0.8+0.10)*${renk === 'b' ? '0.75' : '0.20'}; }\n#include <opaque_fragment>`);
+      .replace('#include <opaque_fragment>', `{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.5); outgoingLight+=fr*(uFon*0.8+0.10)*${renk === 'b' ? '0.75' : '0.20'}; outgoingLight*=1.0-uKis*(1.0-texelFetch(uKare,ivec2(clamp(floor(vDw.xz+4.0),0.0,7.0)),0).g)*0.52; }\n#include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => `t${renk}${kirik ? 'k' : ''}`; return m;
 }
-const AT_YONU = { f6: 4.05, b8: 1.0, f3: -2.6, b1: -0.9 };
+const AT_YONU = { f6: 3.35, b8: 3.35, g1: 0.2, b1: 0.2 }; // atlar yandan görünür: siluet uzaktan tanınır
+AT_YONU.f3 = AT_YONU.g1;
 const bakis = (p) => (p.type === 'n' ? AT_YONU[p.home] : p.type === 'b' ? (p.color === 'b' ? -0.7 : 2.4) : 0);
-const YEM_YONU = 2.7, YEM_CEKIM = [2, 3, 4]; // yem atı yandan çekimlerde iğneye, önden çekimlerde izleyiciye dönük
 // kameranın dibinde kalıp görüntüyü kapatan taşlar o çekimde setten alınır
 const YAKIN = 2.5, gizli = Y.CEKIM.map((c, no) => { const goz = [c.at, (Y.CEKIM[no + 1]?.at ?? Y.T) - 1e-3].map((t) => { const k = Y.kamera(t, no), az = k.az * Math.PI / 180, el = k.el * Math.PI / 180; return [k.x + k.d * Math.sin(az) * Math.cos(el), k.y + k.d * Math.sin(el), k.z + k.d * Math.cos(az) * Math.cos(el)]; }); return (p, s) => { const q = Y.pose(p, s); return !q.air && goz.some((g) => Math.hypot(g[0] - q.x, g[1] - 0.8, g[2] - q.z) < YAKIN); }; });
 const DT = 1 / 120, OMUR = 1.1;
@@ -40,11 +40,11 @@ export function taslarKur(sahne) {
   const KOPYA = 7, imgeM = (renk) => new THREE.ShaderMaterial({ transparent: true, uniforms: { ...U, k: { value: 0 } }, vertexShader: 'varying vec3 n,v; void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); n=normalMatrix*normal; v=-p.xyz; gl_Position=projectionMatrix*p; }', fragmentShader: `varying vec3 n,v; uniform float k; void main(){ float f=1.0-abs(dot(normalize(n),normalize(v))); gl_FragColor=vec4(${renk === 'b' ? 'vec3(0.012)' : 'vec3(0.96,0.93,0.88)'},k*(${renk === 'b' ? '0.34+0.66' : '0.22+0.78'}*pow(f,1.6))); }` });
   const imge = MOVES.filter((m) => m.style !== 'push').map((m) => { const p = taslar.find((q) => q.moves.includes(m)), g = sekil(META[p.type]), n = m.fast ? 4 : KOPYA; return { m, p, kopya: Array.from({ length: n }, (_, i) => { const q = new THREE.Mesh(g, imgeM(p.color)); q.frustumCulled = q.visible = false; q.renderOrder = 5 + i; sahne.add(q); return q; }) }; });
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), P2 = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), BIR = new THREE.Vector3(1, 1, 1), YOK = new THREE.Matrix4().makeScale(0, 0, 0), eks = new THREE.Vector3(), fr = new THREE.Frustum(), kure = new THREE.Sphere();
-  let cekim = 0; const don = (p, q) => { Q.setFromAxisAngle(eks.set(0, 1, 0), p.home === 'f6' && YEM_CEKIM.includes(cekim) ? YEM_YONU : p.yaw); if (q.lean) Q.premultiply(Q2.setFromAxisAngle(eks.set(q.dz, 0, -q.dx), q.lean)); return Q; };
-  return { taslar, guncelle(s, cam, no) { cekim = no;
+  const don = (p, q) => { Q.setFromAxisAngle(eks.set(0, 1, 0), p.yaw); if (q.lean) Q.premultiply(Q2.setFromAxisAngle(eks.set(q.dz, 0, -q.dx), q.lean)); return Q; };
+  return { taslar, guncelle(s, cam, no) {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     gruplar.forEach(({ liste, ana, golge }) => { let n = 0; liste.forEach((p, k) => { if ((p.gone && s >= p.gone.land) || gizli[no](p, s)) { golge.setMatrixAt(k, YOK); return; } const q = Y.pose(p, s); M.compose(P.set(q.x, q.y, q.z), don(p, q), BIR); golge.setMatrixAt(k, M); kure.center.set(q.x, q.y + 0.6, q.z); kure.radius = 1.15; if (fr.intersectsSphere(kure)) ana.setMatrixAt(n++, M); }); ana.count = n; ana.instanceMatrix.needsUpdate = golge.instanceMatrix.needsUpdate = true; });
-    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s), var_ = a >= 0 && a < OMUR; e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
+    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, no < 2), var_ = a >= 0 && a < OMUR; e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
     imge.forEach(({ m, p, kopya }) => { const n = kopya.length; kopya.forEach((q, i) => { const ts = lerp(m.launch, m.land, (i + 0.5) / (n + 0.4)), a = s - ts, k = a < 0.02 ? 0 : 0.62 * (0.45 + 0.55 * i / n) * (1 - smooth(s, m.land + 0.02 + 0.05 * i, m.land + 0.26 + 0.07 * i)); q.visible = k > 0.01 && s < m.land + 1; if (!q.visible) return; const o = Y.pose(p, ts); q.position.set(o.x, o.y, o.z); q.quaternion.copy(don(p, o)); q.material.uniforms.k.value = k; }); });
   } };
 }
