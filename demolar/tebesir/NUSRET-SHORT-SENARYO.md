@@ -1,6 +1,6 @@
 # Short 1: Nusret, düşmanın döneceği yolu mayınladı
 
-Durum: **beşinci metin (kanal sahibinin kendi metninin düzenlenmiş hâli), kanal sahibinin onayını bekliyor.** Onaydan önce ses ve çizim yapılmaz.
+Durum: **metin onaylandı (26 Aralık 2026), iki bağımsız denetimden geçti.** Sırada seslendirme var. Sondaki özlü söz onaydan sonra kanal sahibinin isteğiyle eklendi; söz bize ait, kimseye atfedilmez.
 İlk metin "YouTube'a göre yeniden yaz", ikincisi "daha sade ama izleyiciyi ekranda daha çok tutsun" denerek, üçüncüsü "çok sade olmuş, daha iyisini istiyorum" denerek geri çevrildi; hepsi git geçmişinde. Dördüncü metin (teğmenin tanıklığı) üzerine kanal sahibi kendi metnini yazıp düzenlenmesini istedi.
 Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutarsa uzun video.
 
@@ -10,15 +10,16 @@ Kanal: krem tahta, savaşlar, kuşatmalar ve gerçek olaylar. Önce Short, tutar
 |---|---|---|---|---|
 | 1 | 0-7 | Bu düşman zırhlısı birazdan batacak. Hem de raporda “temiz” yazan bir yerde! Peki oraya mayını kim koydu? | İlk karede zırhlı çizilmeye başlamış, yanında “TEMİZ” yazısı | **Büyük soru:** kim koydu, nasıl görmediler? |
 | 2 | 7-14 | Yıl 1915. İngiliz ve Fransız donanması Çanakkale'yi geçmek istiyor. Geçerlerse sırada İstanbul var. | Boğaz haritası, gelen gemiler, İstanbul oku | **Risk:** ne kaybedilebilir? |
-| 3 | 14-21 | Türkler yolu mayınlarla kesiyor. Düşman arıyor… buluyor… temizliyor. Böyle giderse yol açılacak. | Enine kırmızı çizgiler, her kelimede biri siliniyor | Sorun büyüyor |
-| 4 | 21-27 | Ama Türk gözcüler bir açık yakalıyor: Zırhlılar geri çekilirken Erenköy Koyu'na dönüyor. | Dönüş yolu, koy daire içine alınıyor | **Yeniden kanca:** izleyici planı tahmin ediyor |
-| 5 | 27-37 | 7 Mart gecesi küçük bir gemi sessizce yola çıkıyor: Nusret. Gün ağarırken koya giriyor. Kıyı boyunca 26 mayın bırakıp kayboluyor. | Minicik Nusret, arkasında beliren kırmızı noktalar | Tuzak kuruluyor |
-| 6 | 37-42 | Düşman fark ederse plan biter. Bir gün… Beş gün… On gün… Kimse görmüyor. | Çentikler atılıyor, noktalar yerinde duruyor | **Bekleyiş:** yakalanacak mı? |
-| 7 | 42-53 | 18 Mart sabahı rapor geliyor: Yol temiz! Donanma Boğaz'a giriyor, bombardıman başlıyor. Saatler sonra Fransız zırhlısı Bouvet geri dönüyor. Tam o koya… | Baştaki zırhlı ve “TEMİZ” yazısı yeniden | Beklenen an. Ardından **bir saniye sessizlik** |
-| 8 | 53-63 | Patlama! Dev gemi dakikalar içinde sulara gömülüyor. Düşman, top mermisi sanıyor. Sonra iki İngiliz zırhlısı daha aynı mayınlara çarpıyor. | Üç geminin üstü sırayla çiziliyor. Tahtada adları: Bouvet, Irresistible, Ocean | **Ters köşe:** düşman hâlâ anlamıyor |
-| 9 | 63-71 | Akşam donanma geri çekiliyor. Çünkü Nusret, düşmanın geldiği yolu değil, döneceği yolu mayınlamıştı. | Kıyı boyunca tek kırmızı çizgi | **Cevap** en son cümlede; video baştaki gemiye döner |
+| 3 | 14-22 | Türkler yolu mayınlarla kesiyor. Düşman arıyor… buluyor… temizlemeye çalışıyor. Başarırsa yol açılacak. | Enine kırmızı çizgiler, her kelimede biri siliniyor | Sorun büyüyor |
+| 4 | 22-28 | Ama Türkler bir açık yakalıyor: Zırhlılar geri çekilirken Erenköy Koyu'nda dönüş yapıyor. | Dönüş yolu, koy daire içine alınıyor | **Yeniden kanca:** izleyici planı tahmin ediyor |
+| 5 | 28-38 | 7 Mart gecesi küçük bir gemi sessizce yola çıkıyor: Nusret. Gün ağarırken koya giriyor. Kıyı boyunca 26 mayın bırakıp kayboluyor. | Minicik Nusret, arkasında beliren kırmızı noktalar | Tuzak kuruluyor |
+| 6 | 38-43 | Düşman fark ederse plan biter. Bir gün… Beş gün… On gün… Kimse tuzağı fark etmiyor. | Çentikler atılıyor, noktalar yerinde duruyor | **Bekleyiş:** yakalanacak mı? |
+| 7 | 43-55 | 18 Mart sabahı rapor geliyor: Yol temiz! Donanma Boğaz'a giriyor, bombardıman başlıyor. Saatler sonra Fransız zırhlısı Bouvet geri dönüyor. Tam o koya… | Baştaki zırhlı ve “TEMİZ” yazısı yeniden | Beklenen an. Ardından **bir saniye sessizlik** |
+| 8 | 55-65 | Patlama! Dev gemi dakikalar içinde sulara gömülüyor. Düşman bunu top mermisi sanıyor. Sonra iki İngiliz zırhlısı daha aynı hatta çarpıyor. | Üç geminin üstü sırayla çiziliyor. Tahtada adları: Bouvet, Irresistible, Ocean | **Ters köşe:** düşman hâlâ anlamıyor |
+| 9 | 65-72 | Akşam donanma geri çekiliyor. Çünkü Nusret, düşmanın geldiği yolu değil, döneceği yolu mayınlamıştı. | Kıyı boyunca tek kırmızı çizgi | **Cevap** veriliyor |
+| 10 | 72-75 | En tehlikeli yol, temiz sandığın yoldur. | Söz tahtaya elle yazılıyor, “TEMİZ” kelimesinin altı kırmızıyla çiziliyor | **Özlü söz:** baştaki “temiz”e bağlanır, video başa döner |
 
-Bouvet "Buve" diye okunur. Irresistible ve Ocean yalnız tahtada yazar. Süre, demodaki konuşma hızıyla hesaplandı: yaklaşık 71 saniye.
+Bouvet "Buve" diye okunur. Irresistible ve Ocean yalnız tahtada yazar. Süre, demodaki konuşma hızıyla hesaplandı: yaklaşık 75 saniye.
 
 ## Rakip Shorts'lar (otomatik altyazılarından okundu, 25 Aralık 2026)
 
@@ -55,6 +56,15 @@ cevabı son cümleye saklamak ve olayı tahtada çizmek. İzlenmede kanal büyü
 - **Teğmenin konuşması (uzun video için):** Olaydan 31 yıl sonra yayımlanan bir hatıradan geliyor. Kelimeler değiştirilmedi; yüzbaşının adı kaynakta yok.
 - **Metne alınmadı:** Mayınların Ruslardan toplandığı bilgisi (günlük "karbonit" diyor), Bouvet'deki ölü sayısı ve Seyit Onbaşı'nın payı (kaynaklar farklı).
 
-## Kalan denetim
+## Bağımsız denetim (26 Aralık 2026)
 
-Onaydan sonra metin, yazandan bağımsız araçlarla en az iki kez daha denetlenir (KURALLAR.md). İngiliz amiralin 1919'da basılan raporu ağ kapalı olduğu için okunamadı.
+İki ayrı denetçi, metni yazandan bağımsız inceledi: biri 14 makaleyle, diğeri web aramasıyla. Web denetçisi sayfaları
+açamadı (ağ kapalı); yalnız arama sonuçlarındaki alıntılara dayandı.
+
+- **Düzeltildi:** "temizliyor" yerine "temizlemeye çalışıyor" (İngiliz amiralin raporunda ana hattı gece temizleme denemeleri başarısız).
+- **Düzeltildi:** "Kimse görmüyor" yerine "Kimse tuzağı fark etmiyor" (16 Mart'ta bu mayınlardan 3-4'ü bulunmuş ama hat olduğu anlaşılmamış; arama alıntısı, uzun videodan önce kaynağı okunmalı).
+- **Düzeltildi:** "Türk gözcüler" yerine "Türkler"; "Koyu'na dönüyor" yerine "Koyu'nda dönüş yapıyor"; "aynı mayınlara" yerine "aynı hatta".
+- **Çizim uyarısı:** "Yol temiz" raporu mayın tarama gemilerinden gelir, uçaktan değil. Uçak çizilmez.
+- **Yorumlarda gelebilir:** İngiliz resmî tarihi 26 yerine 20 mayın der; bazı kaynaklar 17-18 Mart gecesini yazar.
+
+Ses üretildikten sonra yeniden yazıya çevrilip metinle karşılaştırılacak (KURALLAR.md).
