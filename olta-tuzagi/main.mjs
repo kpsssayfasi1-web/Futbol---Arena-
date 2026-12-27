@@ -24,8 +24,8 @@ function kare(t, taban = 10) {
   const no = Y.cekimNo(t), a = Y.kamera(t, no), b = Y.kamera(t + 1 / FPS, no), hiz = Math.abs(b.az - a.az) / 0.7 + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) / 0.07, s0 = Y.storyTime(t), s1 = Y.storyTime(t + 1 / FPS), tasHizi = Math.max(...taslar.taslar.map((p) => { const q = Y.pose(p, s0), w = Y.pose(p, s1); return q.air ? Math.hypot(w.x - q.x, w.y - q.y, w.z - q.z) : 0; })), N = Math.round(taban * clamp(Math.max(hiz, tasHizi / 0.07), 1, 1.8)), bit = (CEKIM[no + 1]?.at ?? T) - 1e-4; set.renk(CEKIM[no].set); son.basla(N);
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt((i + 0.5) / N), q = i * ACI, k = (i * 7) % N, r2 = Math.sqrt((k + 0.5) / N), a2 = k * ACI + 1.3, ts = Math.min(bit, t), s = Y.storyTime(ts);
-    const p = kamera(ts, no, r * Math.cos(q), r * Math.sin(q), ((i * 0.618) % 1) - 0.5, ((i * 0.7549) % 1) - 0.5); U.uHat.value.set(...Y.hat(s)); U.uKis.value = Y.kis(s); set.kareler(Y.squares(s), Y.SQUARES);
-    set.isik(p, i, N, 0.55 * r2 * Math.cos(a2), 0.55 * r2 * Math.sin(a2), smooth(s, Y.HAT.kale, Y.HAT.kale + 0.15) * (s < 15.74 ? 1 : 0)); taslar.guncelle(s, cam, no); esya.guncelle(ts, no, p, goz, VP);
+    const p = kamera(ts, no, r * Math.cos(q), r * Math.sin(q), ((i * 0.618) % 1) - 0.5, ((i * 0.7549) % 1) - 0.5); U.uHat.value.set(...Y.hat(ts)); U.uKis.value = Y.kis(ts); set.kareler(Y.squares(s, ts), Y.SQUARES);
+    set.isik(p, i, N, 0.55 * r2 * Math.cos(a2), 0.55 * r2 * Math.sin(a2), Y.kaleIsigi(ts)); taslar.guncelle(s, cam, no); esya.guncelle(ts, no, p, goz, VP);
     U.uTit.value.set(0.0016 * r2 * Math.cos(a2 * 2), 0.0016 * r2 * Math.sin(a2 * 2)); yansima(); R.setRenderTarget(son.alt); R.setClearColor(0, 1); R.render(sahne, cam); son.ekle();
   }
   const s = Y.storyTime(t); son.fin.uniforms.vur.value = parlama(s); son.bitir(t); ctx.globalAlpha = 1; ctx.drawImage(R.domElement, 0, 0); katman(ctx, t, Y.moveNo(s), CEKIM[no].set, logo, zarf);

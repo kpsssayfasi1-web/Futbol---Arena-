@@ -19,11 +19,11 @@ function malzeme(renk, kirik) {
       .replace('#include <opaque_fragment>', `{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.5); outgoingLight+=fr*(uFon*0.8+0.10)*${renk === 'b' ? '0.75' : '0.20'}; outgoingLight*=1.0-uKis*(1.0-texelFetch(uKare,ivec2(clamp(floor(vDw.xz+4.0),0.0,7.0)),0).g)*0.52; }\n#include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => `t${renk}${kirik ? 'k' : ''}`; return m;
 }
-const AT_YONU = { f6: 3.35, b8: 3.35, g1: 0.2, b1: 0.2 }; // atlar yandan görünür: siluet uzaktan tanınır
-AT_YONU.f3 = AT_YONU.g1;
+const AT_YONU = { g8: 3.35, b8: 3.35, g1: 0.2, b1: 0.2 }; // atlar yandan görünür: siluet uzaktan tanınır
 const bakis = (p) => (p.type === 'n' ? AT_YONU[p.home] : p.type === 'b' ? (p.color === 'b' ? -0.7 : -2.4) : 0);
 // kameranın dibinde kalıp görüntüyü kapatan taşlar o çekimde setten alınır
-const YAKIN = 2.5, gizli = Y.CEKIM.map((c, no) => { const goz = [c.at, (Y.CEKIM[no + 1]?.at ?? Y.T) - 1e-3].map((t) => { const k = Y.kamera(t, no), az = k.az * Math.PI / 180, el = k.el * Math.PI / 180; return [k.x + k.d * Math.sin(az) * Math.cos(el), k.y + k.d * Math.sin(el), k.z + k.d * Math.cos(az) * Math.cos(el)]; }); return (p, s) => { const q = Y.pose(p, s); return !q.air && goz.some((g) => Math.hypot(g[0] - q.x, g[1] - 0.8, g[2] - q.z) < YAKIN); }; });
+const YAKIN = 2.5, gizli = Y.CEKIM.map((c, no) => { const goz = [c.at, (Y.CEKIM[no + 1]?.at ?? Y.T) - 1e-3].map((t) => { const k = Y.kamera(t, no), az = k.az * Math.PI / 180, el = k.el * Math.PI / 180; return [k.x + k.d * Math.sin(az) * Math.cos(el), k.y + k.d * Math.sin(el), k.z + k.d * Math.cos(az) * Math.cos(el)]; }); return (p, s) => { const q = Y.pose(p, s); return !q.air && goz.some((g) => Math.hypot(g[0] - q.x, g[1] - 0.8, g[2] - q.z) < (c.yakin ?? YAKIN)); }; });
+const s_kanca = (no) => Y.CEKIM[no].sahne === 0;
 const DT = 1 / 120, OMUR = 1.1;
 function yorunge(k, g, p, m, r) {
   const A = XZ(m.from), B = XZ(m.to), l = Math.hypot(B.x - A.x, B.z - A.z), dx = (B.x - A.x) / l, dz = (B.z - A.z) / l, n = Math.ceil(OMUR / DT) + 2, iz = new Float32Array(n * 7), poz = g.attributes.position, uc = []; for (let i = 0; i < poz.count; i += Math.max(1, Math.floor(poz.count / 24))) uc.push(new THREE.Vector3(poz.getX(i), poz.getY(i), poz.getZ(i)));
@@ -43,6 +43,6 @@ export function taslarKur(sahne) {
   return { taslar, guncelle(s, cam, no) {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     gruplar.forEach(({ liste, ana, golge }) => { let n = 0; liste.forEach((p, k) => { if ((p.gone && s >= p.gone.land) || gizli[no](p, s)) { golge.setMatrixAt(k, YOK); return; } const q = Y.pose(p, s); M.compose(P.set(q.x, q.y, q.z), don(p, q), BIR); golge.setMatrixAt(k, M); kure.center.set(q.x, q.y + 0.6, q.z); kure.radius = 1.15; if (fr.intersectsSphere(kure)) ana.setMatrixAt(n++, M); }); ana.count = n; ana.instanceMatrix.needsUpdate = golge.instanceMatrix.needsUpdate = true; });
-    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, no < 2), var_ = a >= 0 && a < OMUR && (no < 2 || e.m.land >= Y.CEKIM[no].at); e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
+    enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, s_kanca(no)), var_ = a >= 0 && a < OMUR && (s_kanca(no) || e.m.land >= Y.CEKIM[no].at); e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
   } };
 }
