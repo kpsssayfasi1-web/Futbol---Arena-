@@ -217,11 +217,11 @@ CHAPTERS = [
         dict(s="Kale g1'den şah çekiyor ve beyaz şah h3'e çıkıyor.", mv="Rg1+ Kh3", hi=["şah"], mood="red"),
         dict(s="Vezir f1'den şah çekiyor ve şah g4'e çıkıyor.", mv="Qf1+ Kg4", hi=["f1'den"], mood="red"),
         dict(s="Bir piyon h5'ten şah çekiyor ve şah f4'e kaçıyor.", mv="h5+ Kf4", hi=["piyon"], mood="red"),
-        dict(s="Herkes şaha bakarken, vezirin yeni karesine bak.", hi=["vezirin"], hl=["f1"]),
-        dict(s="Köşede dururken a6'daki kaleye ulaşamıyordu.", hi=["a6'daki"], hl=["a1", "a6"]),
-        dict(s="Şimdi f1'den a6'ya uzanan çapraz bomboş.", hi=["çapraz"], ar=[("f1", "a6", "gold")]),
-        dict(s="Üç şah çekişin hedefi buydu: kale.", hi=["kale."], hl=["a6"], pause=0.4),
-        dict(s="Ediz'in veziri kaleyi alıyor ve Praggnanandhaa pes ediyor.", mv="Qxa6*", hi=["pes", "ediyor."], mood="red", pause=0.4),
+        dict(s="Herkes şaha bakarken, vezirin yeni karesine bak.", cam=["f1", "a6"], hi=["vezirin"], hl=["f1"]),
+        dict(s="Köşede dururken a6'daki kaleye ulaşamıyordu.", cam=["f1", "a6"], hi=["a6'daki"], hl=["a1", "a6"]),
+        dict(s="Şimdi f1'den a6'ya uzanan çapraz bomboş.", cam=["f1", "a6"], hi=["çapraz"], ar=[("f1", "a6", "gold")]),
+        dict(s="Üç şah çekişin hedefi buydu: kale.", cam=["f1", "a6"], hi=["kale."], hl=["a6"], pause=0.4),
+        dict(s="Ediz'in veziri kaleyi alıyor ve Praggnanandhaa pes ediyor.", cam=["f1", "a6"], mv="Qxa6*", hi=["pes", "ediyor."], mood="red", pause=0.4),
     ]),
 ]
 
