@@ -39,3 +39,18 @@ test('taş indiği an kıpırtısız durur', () => { Y.buildPieces(Y.FEN).forEac
 test('kareler ve kamera her an sonlu; çekim içinde sıçrama yok', () => {
   let once = null; for (let t = 0; t < Y.T; t += 1 / 60) { const s = Y.storyTime(t), k = Y.kamera(t); Object.values(Y.squares(s, t)).flat().forEach((v) => assert.ok(v >= 0 && v <= 1)); ['x', 'y', 'z', 'd', 'az', 'el'].forEach((q) => assert.ok(Number.isFinite(k[q]))); assert.ok(Y.hat(t).every(Number.isFinite)); if (once && once.no === k.no) assert.ok(Math.hypot(k.x - once.x, k.y - once.y, k.z - once.z, k.d - once.d) < 0.3 && Math.abs(k.az - once.az) < 0.6, `sıçrama t=${t}`); once = k; }
 });
+test('yön duygusu: matın ters açısı dışında hiçbir kesmede bakış 45 dereceden fazla dönmez', () => {
+  Y.CEKIM.slice(1).forEach((c, i) => { const o = Y.CEKIM[i], a = Y.kamera(o.son - 0.001, i).az, b = Y.kamera(c.at, i + 1).az; if (Math.abs(a) > 90 || Math.abs(b) > 90) return; assert.ok(Math.abs(a - b) <= 45, `${c.at.toFixed(1)}: ${a | 0} -> ${b | 0}`); });
+  assert.ok(Y.CEKIM.filter((c, i) => Math.abs(Y.kamera(c.at, i).az) > 90).length <= 1);
+});
+test('bütün tahta en az üç ayrı planda, en az 0,9 sn görünür', () => {
+  const genis = Y.CEKIM.filter((c) => c.son - c.at >= 0.9 && [c.at, (c.at + c.son) / 2, c.son - 0.01].every((t) => ['a1', 'a8', 'h1', 'h8'].every((q) => { const [x, y] = izdusum(t, q, 0); return x > 40 && x < 1040 && y > 640 && y < 1600; }))); assert.ok(genis.length >= 3, `${genis.length} geniş plan`);
+});
+test('hamleler YouTube başlığının üstüne iner; duvar yazısı anlatımı tekrar etmez', () => {
+  Y.MOVES.forEach((m) => { const [, y] = izdusum(m.land, m.to, 0); assert.ok(y <= 1440, `${m.san} y=${y | 0}`); });
+  assert.ok(Y.SOZLER.length <= 32, `${Y.SOZLER.length} yazı`); ['4. HAMLE: YEM', 'KAÇMIYOR', 'BIRAKMALIYDI', 'AT TEHLİKEDE', 'ACELE YOK', 'HAT AÇIK', 'ÇOK GEÇ', 'MAT'].forEach((s) => assert.ok(!Y.SOZLER.some((w) => w.soz === s), s));
+});
+test('konum doğru görünür: kameraya yakın diye çizilmeyen taşın karesi kadrajda boş durmaz', () => {
+  Y.CEKIM.forEach((c, no) => { const goz = [c.at, c.son - 1e-3].map((t) => { const k = Y.kamera(t, no), az = k.az * Math.PI / 180, el = k.el * Math.PI / 180; return [k.x + k.d * Math.sin(az) * Math.cos(el), k.y + k.d * Math.sin(el), k.z + k.d * Math.cos(az) * Math.cos(el)]; });
+    for (const t of [c.at + 0.01, c.son - 0.01]) Y.buildPieces(Y.FEN).forEach((p) => { const s = Y.storyTime(t); if (p.gone && s >= p.gone.land) return; const q = Y.pose(p, s); if (q.air || !goz.some((g) => Math.hypot(g[0] - q.x, g[1] - 0.8, g[2] - q.z) < (c.yakin ?? 2.5))) return; const sq = Y.SQUARES.find((k) => Math.hypot(Y.XZ(k).x - q.x, Y.XZ(k).z - q.z) < 0.01), [x, y] = izdusum(t, sq, 0); assert.ok(x < -40 || x > 1120 || y > 1880 || y < 0, `${c.at.toFixed(1)} ${c.ad}: ${sq} boş görünüyor x=${x | 0} y=${y | 0}`); }); });
+});

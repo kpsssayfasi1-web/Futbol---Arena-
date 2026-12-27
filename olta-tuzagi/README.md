@@ -1,6 +1,6 @@
 # Olta Tuzağı: stüdyo filmi
 
-63 saniyelik dikey satranç Short'u (1080x1920, 60 fps): 16 sahne, 31 çekim, 18 hamle.
+62 saniyelik dikey satranç Short'u (1080x1920, 60 fps): 16 sahne, 31 çekim (4'ü bütün tahta), 18 hamle.
 
 Anlaşılırlık kuralları (`npm test` denetler):
 - Her hamle tek çekimde başlar ve biter; kamera hep siyahın tarafında durur, tahtanın yönü değişmez.
