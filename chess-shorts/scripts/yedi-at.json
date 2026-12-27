@@ -48,9 +48,9 @@
         ]
       ],
       "ringsAt": [
+        1,
         1.3,
-        2.6,
-        2.9
+        1.6
       ]
     },
     {
@@ -59,7 +59,7 @@
       "label": {
         "text": "Üç vezir, yedi at",
         "square": "d5",
-        "at": 0.8
+        "at": 0.7
       },
       "say": "Önce üç vezirle deneyelim. Sende yalnızca yedi at var, ilk hamle de senin.",
       "focus": {
@@ -97,15 +97,15 @@
         ]
       ],
       "ringsAt": [
-        0.9,
+        0.75,
+        0.95,
         1.15,
-        1.4,
         2.7,
-        3
+        2.95
       ],
       "move": "Nge2",
       "movesAt": [
-        4
+        2.8
       ]
     },
     {
@@ -131,10 +131,10 @@
       ],
       "movesAt": [
         0.4,
-        1.4,
-        2.4,
-        3.4,
-        4.4
+        1.35,
+        2.3,
+        3.25,
+        4.2
       ]
     },
     {
@@ -158,9 +158,9 @@
         "Qxe2+"
       ],
       "movesAt": [
-        0.8,
-        2,
-        3.6
+        0.1,
+        1.1,
+        2.1
       ]
     },
     {
@@ -181,14 +181,14 @@
       },
       "move": "Qcxb3#",
       "movesAt": [
-        1.4
+        0.1
       ],
       "banner": false,
       "pause": 0.4,
       "label": {
         "text": "Vezirler kazandı",
         "square": "e5",
-        "at": 2.6
+        "at": 1.8
       },
       "rings": [
         [
@@ -197,7 +197,7 @@
         ]
       ],
       "ringsAt": [
-        3.6
+        3.1
       ]
     },
     {
@@ -227,17 +227,26 @@
           "yellow"
         ],
         [
-          "e1",
+          "b1",
+          "green"
+        ],
+        [
+          "f1",
           "green"
         ]
       ],
       "ringsAt": [
-        1.2,
-        3.2
+        1.4,
+        2.55,
+        2.8
       ],
-      "move": "Nce2",
+      "moves": [
+        "Nce2",
+        "Qh8"
+      ],
       "movesAt": [
-        4
+        2.14,
+        3.09
       ]
     },
     {
@@ -255,16 +264,14 @@
         "wide": true
       },
       "moves": [
-        "Qh8",
         "Nhg3",
         "Qxa1",
         "Nbc3"
       ],
       "movesAt": [
-        0.2,
-        1.2,
-        2.2,
-        3.5
+        0,
+        0.95,
+        2.6
       ]
     },
     {
@@ -289,8 +296,8 @@
         "Ka8"
       ],
       "movesAt": [
-        1,
-        2.6
+        0.1,
+        1.7
       ],
       "arrows": [
         [
@@ -300,12 +307,12 @@
         ]
       ],
       "arrowsAt": [
-        1.9
+        1.65
       ]
     },
     {
-      "fen": "k7/8/3N4/1N2qN2/3N4/2N5/3K4/q2N4 b - - 19 12",
-      "dive": "e5",
+      "fen": "k7/8/3N4/1N3N2/3N4/2NK4/7q/q2N4 b - - 21 13",
+      "dive": "h2",
       "say": "Vezir üst üste şah çekiyor. Şahın atların arasında saklanıyor.",
       "focus": {
         "squares": [
@@ -320,20 +327,16 @@
         "wide": true
       },
       "moves": [
-        "Qh2+",
-        "Kd3",
         "Qh3+",
         "Kc2",
         "Qg2+",
         "Kb3"
       ],
       "movesAt": [
-        0.1,
-        1.05,
-        2,
-        2.95,
-        3.9,
-        4.85
+        0,
+        0.95,
+        1.9,
+        2.85
       ]
     },
     {
@@ -359,9 +362,9 @@
         "Kxc6"
       ],
       "movesAt": [
-        0.8,
-        2.3,
-        3.7
+        0,
+        1.2,
+        2.6
       ]
     },
     {
@@ -386,8 +389,8 @@
         "N4xb5"
       ],
       "movesAt": [
-        2,
-        3.4
+        1.1,
+        2.3
       ]
     },
     {
@@ -398,9 +401,9 @@
         "Kb8"
       ],
       "movesAt": [
-        0.6,
-        1.8,
-        3
+        0.3,
+        1.4,
+        2.6
       ]
     },
     {
@@ -410,8 +413,8 @@
         "Ka8"
       ],
       "movesAt": [
-        0.6,
-        1.9
+        0.3,
+        1.65
       ],
       "pause": 0.5,
       "rings": [
@@ -429,16 +432,16 @@
         ]
       ],
       "ringsAt": [
-        2.6,
-        2.8,
-        3
+        2.35,
+        2.5,
+        2.65
       ]
     },
     {
       "say": "Son sıçrayışla çember kapanıyor. Şah mat.",
       "move": "Nc7#",
       "movesAt": [
-        0.6
+        1
       ],
       "banner": {
         "text": "Şah mat",
@@ -453,7 +456,7 @@
         ]
       ],
       "arrowsAt": [
-        1.7
+        1.9
       ],
       "spotlight": [
         "a8",

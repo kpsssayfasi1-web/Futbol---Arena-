@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — yedi-at
 
-Video: `output/yedi-at.mp4` (76 sn) · Kapak: `output/yedi-at_kapak.jpg`
+Video: `output/yedi-at.mp4` (65 sn) · Kapak: `output/yedi-at_kapak.jpg`
 
 ## Başlık önerileri
 

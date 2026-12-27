@@ -22,8 +22,6 @@ Stockfish derinlik 24 · mod: result · hata yok · 2 uyarı
 - Abc3: en iyi f1d2 (2.04), oynanan 2.00
 - Aed6+: en iyi e4d6 (6.46), oynanan 6.46
 - Şa8: en iyi b7b6 (-6.22), oynanan ilk 3 dışında
-- Vh2+: en iyi e5h2 (-7.74), oynanan -7.74
-- Şd3: en iyi d2d3 (8.00), oynanan 8.00
 - Vh3+: en iyi h2g2 (-8.85), oynanan -96.05
 - Şc2: en iyi d1e3 (96.05), oynanan 96.05
 - Vg2+: en iyi h3h2 (-96.05), oynanan -96.05
@@ -43,4 +41,4 @@ Stockfish derinlik 24 · mod: result · hata yok · 2 uyarı
 ## Uyarılar
 
 - Sahne 6, Ace2: (tarihi oyun) sonucu bozuyor: kazanç yerine beraberlik; en iyi h1g3
-- Sahne 7, Vh8: (tarihi oyun) sonucu bozuyor: beraberlik yerine kayıp; en iyi g8h7
+- Sahne 6, Vh8: (tarihi oyun) sonucu bozuyor: beraberlik yerine kayıp; en iyi g8h7
