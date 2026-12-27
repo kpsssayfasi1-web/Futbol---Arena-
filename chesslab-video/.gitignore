@@ -2,3 +2,6 @@ node_modules/
 out/*
 !out/.gitkeep
 __pycache__/
+
+# align_gf.py parça seslerden kendisi üretir
+senaryo/ses_*/_birlesik.wav

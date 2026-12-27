@@ -1,6 +1,6 @@
 {
  "giris": {
-  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/tum.mp3",
+  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/_birlesik.wav",
   "seg": [
    [
     0.0,
@@ -620,7 +620,7 @@
   ]
  },
  "magnus": {
-  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/tum.mp3",
+  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/_birlesik.wav",
   "seg": [
    [
     40.14,
@@ -2618,7 +2618,7 @@
   ]
  },
  "fil": {
-  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/tum.mp3",
+  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/_birlesik.wav",
   "seg": [
    [
     171.32,
@@ -4836,7 +4836,7 @@
   ]
  },
  "sah": {
-  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/tum.mp3",
+  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/_birlesik.wav",
   "seg": [
    [
     309.76,
@@ -7144,7 +7144,7 @@
   ]
  },
  "ediz": {
-  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/tum.mp3",
+  "file": "/home/user/Futbol---Arena-/chesslab-video/senaryo/ses_mi/_birlesik.wav",
   "seg": [
    [
     446.0,
@@ -7295,11 +7295,17 @@
     580.2
    ],
    [
-    580.2,
-    580.2
+    580.24,
+    583.87
    ],
-   null,
-   null
+   [
+    583.87,
+    586.74
+   ],
+   [
+    586.92,
+    591.125
+   ]
   ],
   "dur": [
    4.0,
@@ -7339,9 +7345,9 @@
    3.975,
    3.05,
    2.89,
-   0.0,
-   2.0,
-   2.0
+   3.63,
+   2.87,
+   4.125
   ],
   "match": [
    1.0,
@@ -7382,8 +7388,8 @@
    1.0,
    0.9,
    0.79,
-   0,
-   0
+   1.0,
+   0.98
   ],
   "cuts": [
    [],
@@ -7440,7 +7446,12 @@
    [],
    [],
    [],
-   []
+   [
+    [
+     588.99,
+     589.07
+    ]
+   ]
   ],
   "words": [
    [
@@ -9109,43 +9120,125 @@
    ],
    [
     [
-     0.38,
-     0.68,
+     0.34,
+     0.64,
      "Şimdi"
     ],
     [
-     0.68,
-     1.48,
+     0.64,
+     1.44,
      "F1'den"
     ],
     [
-     1.48,
-     1.92,
+     1.44,
+     1.88,
      "A6"
     ],
     [
-     1.92,
-     2.08,
+     1.88,
+     2.04,
      "'ya"
     ],
     [
-     2.08,
-     2.4,
+     2.04,
+     2.36,
      "uzanan"
     ],
     [
-     2.4,
-     2.96,
+     2.36,
+     2.92,
      "çapraz"
     ],
     [
-     2.96,
-     3.58,
+     2.92,
+     3.54,
      "bomboş."
     ]
    ],
-   [],
-   []
+   [
+    [
+     0.019,
+     0.459,
+     "Üç"
+    ],
+    [
+     0.459,
+     0.719,
+     "şah"
+    ],
+    [
+     0.719,
+     1.259,
+     "çekişin"
+    ],
+    [
+     1.259,
+     1.639,
+     "hedefi"
+    ],
+    [
+     1.639,
+     2.239,
+     "buydu."
+    ],
+    [
+     2.539,
+     3.059,
+     "Kale."
+    ]
+   ],
+   [
+    [
+     0.329,
+     0.529,
+     "Ediz"
+    ],
+    [
+     0.529,
+     0.709,
+     "'in"
+    ],
+    [
+     0.709,
+     1.129,
+     "veziri"
+    ],
+    [
+     1.129,
+     1.629,
+     "kaleyi"
+    ],
+    [
+     1.629,
+     2.149,
+     "alıyor"
+    ],
+    [
+     2.149,
+     2.489,
+     "ve"
+    ],
+    [
+     2.489,
+     3.229,
+     "Pragna'dan"
+    ],
+    [
+     3.229,
+     3.389,
+     "da"
+    ],
+    [
+     3.389,
+     3.589,
+     "pes"
+    ],
+    [
+     3.589,
+     3.849,
+     "ediyor."
+    ]
+   ]
   ],
   "speech": [
    [
@@ -9297,11 +9390,17 @@
     2.75
    ],
    [
-    0.0,
-    0.0
+    0.1,
+    3.54
    ],
-   null,
-   null
+   [
+    0.09,
+    2.65
+   ],
+   [
+    0.1,
+    3.98
+   ]
   ]
  }
 }

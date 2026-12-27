@@ -62,7 +62,8 @@ def audio_files():
             for f in src:
                 cmd += ["-i", f]
             cmd += ["-filter_complex", "".join(f"[{i}:a]" for i in range(len(src))) + f"concat=n={len(src)}:v=0:a=1[a]",
-                    "-map", "[a]", "-ar", "48000", "-ac", "2", out]
+                    "-map", "[a]", "-ar", "48000", out]
+            # kanal sayısı kaynaktaki gibi kalır: mono sesi stereoya çevirmek düzeyi 3 dB düşürür, duraksama kesikleri değişir
             subprocess.run(cmd, check=True)
         print("Parçalar sırayla birleştirildi:", ", ".join(fs))
         return [(out, SC.CHAPTERS)]

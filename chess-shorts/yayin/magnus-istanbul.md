@@ -1,8 +1,8 @@
 # YouTube yükleme bilgileri: magnus-istanbul
 
-Video: `chesslab-video/out/mi.mp4` (@SURE@, yatay 1920x1080) · Yayın: 27 Aralık 2026 Pazar · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `chesslab-video/out/mi.mp4` (10:21, yatay 1920x1080) · Yayın: 27 Aralık 2026 Pazar · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
 
-**Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya, `chesslab-video/senaryo/ses_mi/tum.mp3`).
+**Ses:** kanal sahibinin ElevenLabs kaydı (iki parça: `chesslab-video/senaryo/ses_mi/parca1.mp3`, `parca2.mp3`; ikincisi yalnız son iki cümle).
 
 Müzik kodla bestelendi (`saat_arena_sakin`), telifsizdir. Videoda bitiş ekranı yok; ortada bir kez sessiz "CHESSLAB · ABONE OL" etiketi var.
 
@@ -23,7 +23,11 @@ Dünya Hızlı Satranç Şampiyonası 2026 İstanbul'da başladı ve ilk günün
 Bu videoda ilk günün dört gerçek oyunu var: hangi hamlede kopuyor, saat nasıl daralıyor ve son hatayı kim yapıyor. Hamleler ve kalan süreler resmî oyun kayıtlarından, değerlendirmeler Stockfish'ten.
 
 Bölümler:
-@BOLUM@
+0:00 Giriş: Türkler ilk gün sahnede
+0:39 Magnus 22 hamlede bitiriyor
+2:53 Vahap Şanal, Abdusattorov'un filini hapsediyor
+5:24 Vahap'ın şahı Dubov'a yürüyor
+7:51 Ediz Gürel şahı kovalıyor
 
 Oyunlar (26 Aralık 2026):
 1. tur: Carlsen – Yuffa 1-0
