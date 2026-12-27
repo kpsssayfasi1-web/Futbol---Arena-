@@ -1,0 +1,519 @@
+{
+  "id": "yedi-at",
+  "title": "YEDİ AT, İKİ VEZİR",
+  "subtitle": "Hamle Hamle Bir Oyun",
+  "fen": "k7/8/2NN4/1N6/1K6/4N3/8/8 w - - 5 32",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "çember"
+  ],
+  "verify": {
+    "mode": "result",
+    "historical": true
+  },
+  "source": "27 Aralık 2026 deneyi: şah ve yedi at (ilk yatay, e1 şah), şah ve vezirlere karşı, piyonsuz. İki tarafı da Stockfish 16 tam güçle (beceri 20, hamle başına derinlik 18) oynadı; diziliş ve ilk hamle sırası baştan belirlendi, her maç bir kez oynandı (maclar/at7-*.json). Üç vezir (b8, d8, g8): ilk hamle atlarda, vezirler 15. hamlede mat etti (15...Vcxb3#); ilk hamle vezirlerde, vezirler 11. hamlede mat etti. İki vezir (d8, g8): ilk hamle atlarda, atlar 32.Ac7# ile kazandı; ilk hamle vezirlerde berabere (yetersiz taş). İki tarafta sekizer piyon varken üç vezir: ilk hamle atlarda, vezirler 98. hamlede mat etti; ilk hamle vezirlerde, üç kez tekrarla berabere.",
+  "scenes": [
+    {
+      "say": "Atların rakibi mat ediyor. Oysa rakip bu maça iki vezirle başladı.",
+      "move": "Nc7#",
+      "movesAt": [
+        0
+      ],
+      "banner": false,
+      "focus": {
+        "squares": [
+          "a8",
+          "c6",
+          "d6",
+          "b4"
+        ],
+        "at": -0.2,
+        "hold": 3.2,
+        "zoom": 1.2
+      },
+      "rings": [
+        [
+          "a8",
+          "red"
+        ],
+        [
+          "c6",
+          "green"
+        ],
+        [
+          "d6",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.3,
+        2.6,
+        2.9
+      ]
+    },
+    {
+      "fen": "1q1qk1q1/8/8/8/8/8/8/NNNNKNNN w - - 0 1",
+      "dive": "e1",
+      "label": {
+        "text": "Üç vezir, yedi at",
+        "square": "d5",
+        "at": 0.8
+      },
+      "say": "Önce üç vezirle deneyelim. Sende yalnızca yedi at var, ilk hamle de senin.",
+      "focus": {
+        "squares": [
+          "a1",
+          "h1",
+          "b8",
+          "g8"
+        ],
+        "at": 0,
+        "hold": 6,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "rings": [
+        [
+          "b8",
+          "red"
+        ],
+        [
+          "d8",
+          "red"
+        ],
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "b1",
+          "green"
+        ],
+        [
+          "f1",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        0.9,
+        1.15,
+        1.4,
+        2.7,
+        3
+      ],
+      "move": "Nge2",
+      "movesAt": [
+        4
+      ]
+    },
+    {
+      "say": "İki tarafı da Stockfish tam güçle oynuyor. Üçüncü hamlede iki atın gitmiş oluyor.",
+      "focus": {
+        "squares": [
+          "a1",
+          "h1",
+          "b8",
+          "g8"
+        ],
+        "at": 0,
+        "hold": 6,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "moves": [
+        "Qxb1",
+        "Nhf2",
+        "Qa5+",
+        "Ndc3",
+        "Qbxa1"
+      ],
+      "movesAt": [
+        0.4,
+        1.4,
+        2.4,
+        3.4,
+        4.4
+      ]
+    },
+    {
+      "fen": "4k3/7q/8/8/8/1NNN4/2K1N3/q4q2 b - - 3 9",
+      "dive": "a1",
+      "tag": "Vezir fedası",
+      "say": "Rakip bir vezirini bilerek veriyor. Çünkü elinde iki tane daha var.",
+      "focus": {
+        "squares": [
+          "a2",
+          "g7"
+        ],
+        "at": 0,
+        "hold": 5.5,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "moves": [
+        "Qa2+",
+        "Nxa2",
+        "Qxe2+"
+      ],
+      "movesAt": [
+        0.8,
+        2,
+        3.6
+      ]
+    },
+    {
+      "fen": "4k3/8/1q6/8/8/KN6/N1q5/8 b - - 7 15",
+      "dive": "b6",
+      "say": "On beşinci hamlede mat oluyorsun. Yedi attan geriye tek bir at kalıyor.",
+      "focus": {
+        "squares": [
+          "a3",
+          "c2",
+          "b6",
+          "e8"
+        ],
+        "at": 0,
+        "hold": 5.5,
+        "zoom": 1,
+        "wide": true
+      },
+      "move": "Qcxb3#",
+      "movesAt": [
+        1.4
+      ],
+      "banner": false,
+      "pause": 0.4,
+      "label": {
+        "text": "Vezirler kazandı",
+        "square": "e5",
+        "at": 2.6
+      },
+      "rings": [
+        [
+          "a2",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.6
+      ]
+    },
+    {
+      "fen": "3qk1q1/8/8/8/8/8/8/NNNNKNNN w - - 0 1",
+      "dive": "e1",
+      "label": {
+        "text": "Bir vezir eksik",
+        "square": "d5",
+        "at": 1.2
+      },
+      "say": "Şimdi rakipten tek bir vezir eksilt. Atların aynı, ilk hamle yine senin.",
+      "focus": {
+        "squares": [
+          "a1",
+          "h1",
+          "b8",
+          "g8"
+        ],
+        "at": 0,
+        "hold": 6,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "rings": [
+        [
+          "b8",
+          "yellow"
+        ],
+        [
+          "e1",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        1.2,
+        3.2
+      ],
+      "move": "Nce2",
+      "movesAt": [
+        4
+      ]
+    },
+    {
+      "say": "Rakip yine köşedeki atını kapıyor. Ama atların bu kez dağılmıyor.",
+      "focus": {
+        "squares": [
+          "a1",
+          "h1",
+          "b8",
+          "g8"
+        ],
+        "at": 0,
+        "hold": 5.5,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "moves": [
+        "Qh8",
+        "Nhg3",
+        "Qxa1",
+        "Nbc3"
+      ],
+      "movesAt": [
+        0.2,
+        1.2,
+        2.2,
+        3.5
+      ]
+    },
+    {
+      "fen": "5q2/1k6/8/5N2/3NN3/2N5/8/q2NK1N1 w - - 10 8",
+      "dive": "e4",
+      "tag": "Çember",
+      "say": "Atların birbirini koruyor ve şahın çevresine bir çember kuruyor.",
+      "focus": {
+        "squares": [
+          "a1",
+          "f8",
+          "a8",
+          "f5"
+        ],
+        "at": 0,
+        "hold": 5,
+        "zoom": 0.95,
+        "wide": true
+      },
+      "moves": [
+        "Ned6+",
+        "Ka8"
+      ],
+      "movesAt": [
+        1,
+        2.6
+      ],
+      "arrows": [
+        [
+          "f5",
+          "d6",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        1.9
+      ]
+    },
+    {
+      "fen": "k7/8/3N4/1N2qN2/3N4/2N5/3K4/q2N4 b - - 19 12",
+      "dive": "e5",
+      "say": "Vezir üst üste şah çekiyor. Şahın atların arasında saklanıyor.",
+      "focus": {
+        "squares": [
+          "a1",
+          "h2",
+          "a8",
+          "h3"
+        ],
+        "at": 0,
+        "hold": 6,
+        "zoom": 0.9,
+        "wide": true
+      },
+      "moves": [
+        "Qh2+",
+        "Kd3",
+        "Qh3+",
+        "Kc2",
+        "Qg2+",
+        "Kb3"
+      ],
+      "movesAt": [
+        0.1,
+        1.05,
+        2,
+        2.95,
+        3.9,
+        4.85
+      ]
+    },
+    {
+      "fen": "1k6/4N3/q2N4/1NK5/2NN4/2N5/8/6q1 w - - 40 23",
+      "dive": "e7",
+      "tag": "İlk vezir",
+      "say": "Bir atın şah çekiyor. Rakip onu veziriyle alıyor, şahın da o veziri.",
+      "focus": {
+        "squares": [
+          "a6",
+          "g1",
+          "b8",
+          "e7"
+        ],
+        "at": 0,
+        "hold": 5.5,
+        "zoom": 0.95,
+        "wide": true
+      },
+      "moves": [
+        "Nc6+",
+        "Qxc6+",
+        "Kxc6"
+      ],
+      "movesAt": [
+        0.8,
+        2.3,
+        3.7
+      ]
+    },
+    {
+      "fen": "1k6/8/3N4/1N4q1/1KNN4/4N3/8/8 b - - 8 28",
+      "dive": "g5",
+      "tag": "Son vezir",
+      "say": "Çember daralıyor. Rakip son vezirini de bir ata karşılık veriyor.",
+      "focus": {
+        "squares": [
+          "b8",
+          "g5",
+          "b4",
+          "e3"
+        ],
+        "at": 0,
+        "hold": 5.5,
+        "zoom": 1,
+        "wide": true
+      },
+      "moves": [
+        "Qxb5+",
+        "N4xb5"
+      ],
+      "movesAt": [
+        2,
+        3.4
+      ]
+    },
+    {
+      "say": "Vezir kalmadı. Dört atın, yalnız kalan şahın peşinde.",
+      "moves": [
+        "Ka8",
+        "Na5",
+        "Kb8"
+      ],
+      "movesAt": [
+        0.6,
+        1.8,
+        3
+      ]
+    },
+    {
+      "say": "Bir at şah çekiyor ve şah köşeye sıkışıyor.",
+      "moves": [
+        "Nc6+",
+        "Ka8"
+      ],
+      "movesAt": [
+        0.6,
+        1.9
+      ],
+      "pause": 0.5,
+      "rings": [
+        [
+          "b8",
+          "red"
+        ],
+        [
+          "a7",
+          "red"
+        ],
+        [
+          "b7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.6,
+        2.8,
+        3
+      ]
+    },
+    {
+      "say": "Son sıçrayışla çember kapanıyor. Şah mat.",
+      "move": "Nc7#",
+      "movesAt": [
+        0.6
+      ],
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "pause": 1,
+      "arrows": [
+        [
+          "c7",
+          "a8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.7
+      ],
+      "spotlight": [
+        "a8",
+        "b8",
+        "a7",
+        "b7",
+        "c7",
+        "c6",
+        "d6"
+      ]
+    }
+  ],
+  "cover": {
+    "scene": 14,
+    "lines": [
+      "İKİ VEZİRE",
+      "*YEDİ AT*"
+    ],
+    "chip": "Hamle Hamle Bir Oyun",
+    "mascot": {
+      "mood": "shock",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Yedi at iki veziri yendi, üç vezire yenildi",
+      "7 at vs 2 vezir: Stockfish oynattı, atlar mat etti | Chesslab",
+      "Vezirin yok, yedi atın var: 32 hamlede mat | Satranç"
+    ],
+    "description": "Bir tarafta şah ve yedi at, öteki tarafta şah ve vezirler. Piyon yok, iki tarafı da Stockfish tam güçle oynuyor. Üç vezir atları mat ediyor, ama tek bir vezir eksilince sonuç tersine dönüyor.\n\nVideoda:\n• Üç vezire karşı yedi at: vezirler 15. hamlede mat ediyor\n• İki vezire karşı yedi at: atlar iki veziri de alıyor ve 32.Ac7# ile mat ediyor\n\nDeneyin diğer maçları:\n• Üç vezir, ilk hamle vezirlerde: vezirler 11. hamlede mat ediyor\n• İki vezir, ilk hamle vezirlerde: berabere\n• Üç vezir, iki tarafta sekizer piyon: biri berabere, birini 98. hamlede vezirler kazanıyor\n\nAyarlar: Stockfish 16, beceri 20, hamle başına derinlik 18. Her maç bir kez oynandı, sonuçlar değiştirilmedi.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#stockfish",
+      "#at",
+      "#vezir",
+      "#şahmat",
+      "#satrançdeneyi"
+    ],
+    "tags": [
+      "chesslab",
+      "chess lab",
+      "satranç nasıl oynanır",
+      "satranç",
+      "yedi at",
+      "at vezire karşı",
+      "7 at 2 vezir",
+      "vezir mi at mı",
+      "stockfish",
+      "satranç deneyi",
+      "şah mat",
+      "atla mat",
+      "7 knights vs 2 queens",
+      "knights vs queens",
+      "chess"
+    ],
+    "pinnedComment": "Aynı dizilişte ilk hamle vezirlerde olunca maç berabere bitti. İki vezire karşı atları kazandıran şey ilk hamle.",
+    "relatedVideo": "Stockfish'i Yenmek İçin Kaç Taşını Almalıyız?"
+  }
+}

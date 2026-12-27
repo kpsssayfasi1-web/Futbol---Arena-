@@ -1,0 +1,330 @@
+{
+ "name": "at7-2v-w",
+ "playedAt": "2026-12-27T11:51:45.186Z",
+ "startFen": "3qk1q1/8/8/8/8/8/8/NNNNKNNN w - - 0 1",
+ "settings": {
+  "both": "Stockfish 16+, derinlik 18, tam güç"
+ },
+ "moves": [
+  "Nce2",
+  "Qh8",
+  "Nhg3",
+  "Qxa1",
+  "Nbc3",
+  "Qf6",
+  "Nge4",
+  "Qf8",
+  "Nfg3",
+  "Kd7",
+  "Nd4",
+  "Kc8",
+  "Ngf5",
+  "Kb7",
+  "Ned6+",
+  "Ka8",
+  "Nge2",
+  "Qf6",
+  "Kd2",
+  "Qh8",
+  "N4b5",
+  "Qe5",
+  "Ned4",
+  "Qh2+",
+  "Kd3",
+  "Qh3+",
+  "Kc2",
+  "Qg2+",
+  "Kb3",
+  "Qg8+",
+  "Kb4",
+  "Qd8",
+  "Nde3",
+  "Qa6",
+  "Kb3",
+  "Kb8",
+  "Nec4",
+  "Qg8",
+  "Ne7",
+  "Qg2",
+  "Kb4",
+  "Qh1",
+  "Kc5",
+  "Qg1",
+  "Nc6+",
+  "Qxc6+",
+  "Kxc6",
+  "Qg2+",
+  "Kc5",
+  "Qg5+",
+  "Nd5",
+  "Qg1",
+  "Nde3",
+  "Qg5+",
+  "Kb4",
+  "Qxb5+",
+  "N4xb5",
+  "Ka8",
+  "Na5",
+  "Kb8",
+  "Nc6+",
+  "Ka8",
+  "Nc7#"
+ ],
+ "evals": [
+  {
+   "cp": 144,
+   "mate": null
+  },
+  {
+   "cp": 138,
+   "mate": null
+  },
+  {
+   "cp": 178,
+   "mate": null
+  },
+  {
+   "cp": 154,
+   "mate": null
+  },
+  {
+   "cp": 185,
+   "mate": null
+  },
+  {
+   "cp": 167,
+   "mate": null
+  },
+  {
+   "cp": 190,
+   "mate": null
+  },
+  {
+   "cp": 179,
+   "mate": null
+  },
+  {
+   "cp": 184,
+   "mate": null
+  },
+  {
+   "cp": 192,
+   "mate": null
+  },
+  {
+   "cp": 175,
+   "mate": null
+  },
+  {
+   "cp": 188,
+   "mate": null
+  },
+  {
+   "cp": 214,
+   "mate": null
+  },
+  {
+   "cp": 200,
+   "mate": null
+  },
+  {
+   "cp": 198,
+   "mate": null
+  },
+  {
+   "cp": 266,
+   "mate": null
+  },
+  {
+   "cp": 345,
+   "mate": null
+  },
+  {
+   "cp": 312,
+   "mate": null
+  },
+  {
+   "cp": 349,
+   "mate": null
+  },
+  {
+   "cp": 291,
+   "mate": null
+  },
+  {
+   "cp": 331,
+   "mate": null
+  },
+  {
+   "cp": 334,
+   "mate": null
+  },
+  {
+   "cp": 348,
+   "mate": null
+  },
+  {
+   "cp": 336,
+   "mate": null
+  },
+  {
+   "cp": 328,
+   "mate": null
+  },
+  {
+   "cp": 335,
+   "mate": null
+  },
+  {
+   "cp": 406,
+   "mate": null
+  },
+  {
+   "cp": 336,
+   "mate": null
+  },
+  {
+   "cp": 510,
+   "mate": null
+  },
+  {
+   "cp": 518,
+   "mate": null
+  },
+  {
+   "cp": 435,
+   "mate": null
+  },
+  {
+   "cp": 451,
+   "mate": null
+  },
+  {
+   "cp": 590,
+   "mate": null
+  },
+  {
+   "cp": 473,
+   "mate": null
+  },
+  {
+   "cp": 666,
+   "mate": null
+  },
+  {
+   "cp": 607,
+   "mate": null
+  },
+  {
+   "cp": 612,
+   "mate": null
+  },
+  {
+   "cp": 728,
+   "mate": null
+  },
+  {
+   "cp": 728,
+   "mate": null
+  },
+  {
+   "cp": 683,
+   "mate": null
+  },
+  {
+   "cp": 624,
+   "mate": null
+  },
+  {
+   "cp": 554,
+   "mate": null
+  },
+  {
+   "cp": 910,
+   "mate": null
+  },
+  {
+   "cp": 922,
+   "mate": null
+  },
+  {
+   "cp": 923,
+   "mate": null
+  },
+  {
+   "cp": 619,
+   "mate": null
+  },
+  {
+   "cp": 653,
+   "mate": null
+  },
+  {
+   "cp": 1150,
+   "mate": null
+  },
+  {
+   "cp": 928,
+   "mate": null
+  },
+  {
+   "cp": 931,
+   "mate": null
+  },
+  {
+   "cp": 678,
+   "mate": null
+  },
+  {
+   "cp": 698,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 6
+  },
+  {
+   "cp": null,
+   "mate": 5
+  },
+  {
+   "cp": null,
+   "mate": 5
+  },
+  {
+   "cp": null,
+   "mate": 4
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "1-0",
+ "reason": "mat",
+ "finalFen": "k7/2N5/2NN4/8/1K6/4N3/8/8 b - - 6 32"
+}
