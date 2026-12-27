@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Türkçe–Ermenice sözlük</title>
+<meta name="claude:search" content="İki yönlü aranabilir Türkçe–Ermenice sözlük. Türkçe ya da Ermenice kelime yazılır, taranmış basılı sözlükteki madde kitap görüntüsü olarak, aranan kelime işaretli çıkar. Ermenice ekran klavyesi, sayfa görüntüleme ve kelime listesi vardır. Yeşil başlıklı, telefona uygun, sade bir arama ekranı. Turkish–Armenian dictionary search.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f5a3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sözlük">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="icon" href="simge-192.png">
+<style>
+:root{color-scheme:light dark;--g:light-dark(#0f5a3c,#0c3b29);--bg:light-dark(#ffffff,#101512);--ink:light-dark(#14201a,#e8efe9);--mut:light-dark(#54635a,#a3b3a9);--ln:light-dark(#d5ddd7,#2b3830);--hi:light-dark(#0f5a3c,#8fd8b1);--sel:light-dark(#e9f2ec,#18241d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--ln);background:var(--bg);border-radius:8px;padding:6px 14px;cursor:pointer}
+:focus-visible{outline:3px solid #e2a21b;outline-offset:2px}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:14px 0 16px}
+h1{font-size:21px;line-height:1.2;margin:0 0 10px;font-weight:700}
+.s{display:flex;gap:8px;position:relative}
+#q{flex:1;height:54px;border:0;border-radius:8px;padding:0 48px 0 16px;font-size:20px;background:#fff;color:#14201a}
+#q::placeholder{color:#5d6b63}
+#q::-webkit-search-cancel-button{display:none}
+#x{position:absolute;right:4px;top:5px;border:0;background:none;color:#14201a;font-size:26px;line-height:1;width:44px;padding:0}
+.y{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:10px;border:1px solid #ffffff80;border-radius:8px;overflow:hidden}
+.y button{border:0;border-radius:0;background:transparent;color:#fff;padding:6px 4px;font-size:15px}
+.y button[aria-pressed=true]{background:#fff;color:#0f5a3c;font-weight:700}
+nav{display:flex;gap:8px;margin-top:12px}
+nav button{background:transparent;border-color:#ffffff80;color:#fff}
+nav button[aria-pressed=true]{background:#fff;color:#0f5a3c;border-color:#fff}
+</style>
+<header><div class="w">
+<h1>Türkçe–Ermenice sözlük</h1>
+<div class="y" role="group" aria-label="Çeviri yönü"><button id="y1" aria-pressed="true">Türkçe → Ermenice</button><button id="y2" aria-pressed="false">Ermenice → Türkçe</button></div>
+<div class="s"><input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Türkçe kelime yazın" aria-label="Türkçe kelime yazın"><button id="x" aria-label="Temizle" hidden>×</button></div>
+<nav><button id="t1" aria-pressed="true">Ara</button><button id="t2" aria-pressed="false">Listem</button><button id="t3">Sayfalar</button><button id="t4" aria-pressed="false" hidden>Klavye</button></nav>
+</div></header>
+<style>
+#m{padding-top:20px;padding-bottom:60px}
+h2{font-size:16px;margin:26px 0 8px;color:var(--mut);font-weight:600}
+h2:first-child{margin-top:0}
+.e{border-bottom:1px solid var(--ln)}
+.e>button.h{display:flex;width:100%;border:0;border-radius:0;background:none;padding:10px 2px;text-align:left;align-items:baseline;gap:12px;font-size:19px;font-weight:700}
+.h b{flex:1;overflow-wrap:anywhere;color:var(--hi)}
+.h span{font-size:14px;font-weight:400;color:var(--mut);white-space:nowrap}
+.b{padding:0 0 14px}
+.c{position:relative;overflow:hidden;width:100%;max-width:600px;background:#fff}
+.c img{position:absolute;max-width:none;display:block}
+.a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a button{font-size:15px}
+.p{margin:0 0 14px;color:var(--mut)}
+.n{color:var(--ink);background:var(--sel);padding:14px 16px;border-radius:8px;margin:0 0 16px}
+.n button{margin-top:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c{filter:invert(1) hue-rotate(180deg)}}
+:root[data-theme=dark] .c{filter:invert(1) hue-rotate(180deg)}
+.c mark{position:absolute;background:#ffd54a;mix-blend-mode:multiply;border-radius:3px}
+.k{border-bottom:1px solid var(--ln);padding:2px 0 16px;margin-bottom:6px}
+.k strong{display:block;font-size:30px;line-height:1.25;overflow-wrap:anywhere}
+.k p{margin:6px 0 0;font-size:20px;line-height:1.4;font-weight:600;color:var(--hi)}
+.k small{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
+.g{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.h2{display:flex;flex-wrap:wrap;gap:8px}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--sel);border-top:1px solid var(--ln);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+#kb div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:640px;margin:0 auto}
+#kb button{padding:2px 0;min-height:46px;font-size:20px;line-height:1.1;border-radius:6px}
+#kb small{display:block;font-size:13px;color:var(--mut)}
+#kb .sp{grid-column:span 4;font-size:15px}#kb .dl{grid-column:span 2;font-size:15px}
+body.kb #m{padding-bottom:300px}
+</style>
+<style>
+header{padding-top:calc(14px + env(safe-area-inset-top))}
+#kur{background:var(--sel);border-bottom:1px solid var(--ln);padding:12px 0;font-size:16px}
+#kur p{margin:0}#kur ol{margin:8px 0 0;padding-left:22px}#kur li{margin:4px 0}
+#kur button{margin-top:10px}
+#kur progress{display:block;width:100%;height:10px;margin-top:8px;accent-color:#0f5a3c}
+</style>
+<div id="kur" role="status" hidden><div class="w"></div></div>
+<main class="w" id="m" aria-live="polite"><p class="p">Sözlük yükleniyor…</p></main>
+<section id="kb" aria-label="Ermenice klavye" hidden><div></div></section>
+<style>
+#d{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:auto}
+#d .bar{position:sticky;top:0;z-index:2;background:var(--g);color:#fff;padding:8px 0}
+#d .bar .w{display:flex;gap:8px;align-items:center}
+#d .bar button{background:transparent;border-color:#ffffff80;color:#fff}
+#pn{width:74px;height:44px;border:0;border-radius:8px;text-align:center;background:#fff;color:#14201a}
+#ab{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:900px;margin:0 auto}
+#ab button{flex:none;min-width:44px;padding:4px 10px}
+#pi{max-width:860px;margin:0 auto}#pi .c{max-width:none}
+</style>
+<dialog id="d" aria-label="Kitap sayfası">
+<div class="bar"><div class="w"><button id="dc">Kapat</button><span style="flex:1"></span><button id="dp" aria-label="Önceki sayfa">‹</button><input id="pn" inputmode="numeric" aria-label="Sayfa numarası"><button id="dn" aria-label="Sonraki sayfa">›</button></div></div>
+<div id="ab"></div><div id="pi"></div>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), W=1240, H=1748, P0=11, P1=572;
+// Çevrimiçi sürümde her görüntü dosyasında 2x2 dört sayfa var
+const N=window.PG?1:2, src=p=>window.PG?'data:image/webp;base64,'+window.PG[p]:'pg/'+(p-P0>>2)+'.webp', off=p=>N<2?[0,0]:[((p-P0)&1)*W,((p-P0)>>1&1)*H];
+const low=s=>s.replace(/I/g,'ı').replace(/İ/g,'i').toLowerCase().replace(/[âàá]/g,'a').replace(/[îí]/g,'i').replace(/[ûú]/g,'u').replace(/[êé]/g,'e').replace(/ô/g,'o').replace(/\u0307/g,'').replace(/[^a-zçğıöşü]/g,'');
+const M={'ı':'i','ş':'s','ğ':'g','ç':'c','ö':'o','ü':'u'};
+const asc=s=>s.replace(/[ışğçöü]/g,c=>M[c]);
+const skl=s=>asc(s).replace(/l/g,'i').replace(/rn/g,'m');
+const AL='abcçdefgğhıijklmnoöprsştuüvyz';
+const ord=s=>[...s].map(c=>String.fromCharCode(97+Math.max(0,AL.indexOf(c)))).join('');
+let D=[],saved=[],tab=1,open=new Set();
+try{saved=JSON.parse(localStorage.getItem('sozluk-liste')||'[]')}catch(e){}
+const store=()=>{try{localStorage.setItem('sozluk-liste',JSON.stringify(saved))}catch(e){}};
+const el=(t,o={},...k)=>{const n=Object.assign(document.createElement(t),o);n.append(...k);return n};
+
+function crop(s,mk){const[p,x0,y0,w,h]=s,[ox,oy]=off(p),x=x0+ox,y=y0+oy,c=el('div',{className:'c'}),i=el('img',{alt:'Kitaptaki madde, sayfa '+p,src:src(p),decoding:'async'});
+  c.style.aspectRatio=w+'/'+h;i.style.cssText=`width:${N*W/w*100}%;left:${-x/w*100}%;top:${-y/h*100}%`;
+  i.onerror=()=>{c.style.cssText='';c.textContent='Görüntü yüklenemedi. Sayfayı yenileyin.'};c.append(i);
+  for(const[P,a,b,d,e]of mk||[])if(P===p&&b+e>y0&&b<y0+h&&a+d>x0&&a<x0+w){const m=el('mark');m.style.cssText=`left:${(a-x0)/w*100}%;top:${(b-y0)/h*100}%;width:${d/w*100}%;height:${e/h*100}%`;c.append(m)}
+  return c}
+function body(e,mk){const b=el('div',{className:'b'}),H=e.g.reduce((a,s)=>a+s[4],0),f=mk&&mk[0];
+  if(f&&H>330){const s=e.g.find(s=>s[0]===f[0]&&f[1]+f[3]/2>=s[1]&&f[1]+f[3]/2<=s[1]+s[3]&&f[2]+f[4]/2>=s[2]&&f[2]+f[4]/2<=s[2]+s[4])||e.g[0];
+    const y=Math.max(s[2],f[2]-90),z=Math.min(s[2]+s[4],f[2]+f[4]+90),q=el('button',{textContent:'Maddenin tamamını göster'}),w=el('div');
+    w.append(crop([s[0],s[1],y,s[3],z-y],mk),el('div',{className:'a'},q));q.onclick=()=>w.replaceWith(...e.g.map(s=>crop(s,mk)));b.append(w)}
+  else e.g.forEach(s=>b.append(crop(s,mk)));
+  const s=el('button'),lab=()=>s.textContent=saved.includes(e.i)?'Listemden çıkar':'Listeme ekle';lab();
+  s.onclick=()=>{saved=saved.includes(e.i)?saved.filter(x=>x!==e.i):[e.i,...saved];store();lab()};
+  b.append(el('div',{className:'a'},s,el('button',{textContent:'Kitap sayfası '+e.g[0][0],onclick:()=>page(e.g[0][0])})));return b}
+function row(e,o,mk){const n=el('div',{className:'e'}),h=el('button',{className:'h'},el('b',{textContent:e.t}),el('span',{textContent:'s. '+e.g[0][0]}));
+  let b=null;const tog=v=>{if(v&&!b){b=body(e,mk);n.append(b)}else if(b)b.hidden=!v;h.setAttribute('aria-expanded',v)};
+  h.onclick=()=>tog(h.getAttribute('aria-expanded')!=='true');n.append(h);tog(!!o);return n}
+
+function find(q){const s=low(q),f=asc(s),k=skl(s),R=[[],[],[],[],[]];if(!s)return R;
+  for(const e of D){
+    if(e.s.includes(s))R[0].push(e);
+    else if(e.f.includes(f)||e.a.includes(f))R[1].push(e);
+    else if(e.f.some(x=>x.startsWith(f)))R[2].push(e);
+    else if(e.w.includes(f))R[3].push(e);
+    else if(k.length>2&&(e.k.includes(k)||e.wk.includes(k)))R[4].push(e)}
+  R[2].sort((a,b)=>b.s[0].startsWith(s)-a.s[0].startsWith(s));return R}
+function dist(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function near(q){const f=asc(low(q)),m=f.length>5?2:1;return D.map(e=>[dist(f,e.f[0],m),e]).filter(x=>x[0]<=m).sort((a,b)=>a[0]-b[0]).slice(0,8).map(x=>x[1])}
+function stem(q){const f=asc(low(q)),R=[];for(let n=f.length-1;n>1&&R.length<3;n--){const a=f.slice(0,n),l=a.slice(-1),v=[a];if('dbgc'.includes(l))v.push(a.slice(0,-1)+{d:'t',b:'p',g:'k',c:'c'}[l]);
+  for(const e of D)if(R.length<6&&!R.includes(e)&&v.some(x=>e.f[0]===x+'mek'||e.f[0]===x+'mak'||(n>2||f.length<6)&&e.f[0]===x))R.push(e)}return R}
+function where(q){const o=ord(low(q));let p=P0;for(const e of D){if(e.g[0][0]>561)break;if(e.o<=o)p=e.g[0][0]}return p}
+
+function sec(m,t,L,openN,lim=40){if(!L.length)return;m.append(el('h2',{textContent:t}));L.slice(0,lim).forEach((e,i)=>m.append(row(e,i<openN)));
+  if(L.length>lim){const b=el('button',{textContent:(L.length-lim)+' sonuç daha göster'});b.style.marginTop='12px';b.onclick=()=>{const f=document.createDocumentFragment();L.slice(lim).forEach(e=>f.append(row(e)));b.replaceWith(f)};m.append(b)}}
+function draw(){const m=$('m'),q=$('q').value.trim();$('x').hidden=!q;m.replaceChildren();
+  if(tab===2){const L=saved.map(i=>D[i]).filter(Boolean);if(!L.length){m.append(el('p',{className:'n',textContent:'Listeniz boş. Bir kelimeyi açıp “Listeme ekle” düğmesine basın.'}));return}
+    m.append(el('p',{className:'p',textContent:'Önce karşılığını hatırlamaya çalışın, sonra kelimeye dokunup kontrol edin.'}));L.forEach(e=>m.append(row(e)));return}
+  if(yon===2)return rev(m,q);
+  if(!low(q)){m.append(el('p',{className:'p',textContent:'Kelimeyi yazın, Ermenice karşılığı kitaptaki haliyle çıkar. Türkçe harf kullanmasanız da olur (agac, cicek).'}));
+    sec(m,'Örnek',D.filter(e=>e.s[0]==='kitap'),1);return}
+  const R=find(q),n=R[0].length+R[1].length;
+  if(!R.some(r=>r.length)){const p=where(q),b=el('button',{textContent:'Sayfa '+p+' aç',onclick:()=>page(p)});
+    m.append(el('div',{className:'n'},`“${q}” bulunamadı. Kelimenin yalın halini yazın: evler yerine ev, gidiyor yerine gitmek. Kitapta olsaydı yeri ${p}. sayfa civarıydı.`,el('br'),b));const T=stem(q);sec(m,'Belki şu kelimenin çekimli hali',T,0);sec(m,'Yazılışı yakın kelimeler',near(q).filter(e=>!T.includes(e)),0);return}
+  const X=[...R[0],...R[1]];X.slice(0,60).forEach(e=>m.append(row(e,true)));
+  sec(m,n?'Bu harflerle başlayan diğer kelimeler':'Bu harflerle başlayan kelimeler',R[2],n?0:1);
+  sec(m,'Şu maddelerin içinde geçiyor',R[3],n||R[2].length?0:1);
+  sec(m,'Benzer yazılanlar',R[4],n||R[2].length||R[3].length?0:1)}
+// ---------- Ermenice → Türkçe ----------
+let yon=1,T=null,tp=null,kbOpen=true;
+const hy=s=>s.normalize('NFKC').toLowerCase().replace(/եւ/g,'և').replace(/[\u0559-\u055f\u0589.,:;!?()«»"'‘’“”]/g,'').replace(/[‐–—֊]/g,'-').replace(/\s+/g,' ').trim(), noe=s=>s.replace(/ը/g,'');
+const PH={'ու':'u','ա':'a','բ':'b','գ':'g','դ':'d','ե':'e','զ':'z','է':'e','ը':'','թ':'t','ժ':'c','ի':'i','լ':'l','խ':'h','ծ':'ts','կ':'k','հ':'h','ձ':'dz','ղ':'g','ճ':'c','մ':'m','յ':'y','ն':'n','շ':'s','ո':'o','չ':'c','պ':'p','ջ':'c','ռ':'r','ս':'s','վ':'v','տ':'t','ր':'r','ց':'ts','փ':'p','ք':'k','և':'ev','օ':'o','ֆ':'f'};
+const ph=s=>s.replace(/ու|[ա-ևև]/g,c=>PH[c]??''), lt=s=>s.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ı/g,'').replace(/kh|x/g,'h').replace(/gh|ğ/g,'g').replace(/sh|ş/g,'s').replace(/ch|ç|zh|j/g,'c').replace(/ph/g,'p').replace(/th/g,'t').replace(/q/g,'k').replace(/w/g,'v').replace(/ou|ü/g,'u').replace(/ö/g,'o').replace(/tz/g,'ts').replace(/['’` ]/g,'').replace(/^ye/,'e').replace(/^vo/,'o');
+function loadT(){return tp||(tp=(window.TZ?Promise.resolve(window.TZ):fetch('ters.json').then(r=>{if(!r.ok)throw 0;return r.json()})).then(([V,E])=>{
+    const at=V.map(()=>[]),ex=new Map();
+    E.forEach((S,k)=>S.forEach((s,n)=>{const t=s[1].map(i=>V[i]).join(' ');s.t=t;s.n=noe(t);s[1].forEach(i=>{const a=at[i],l=a[a.length-1];if(!l||l[0]!==k||l[1]!==n)a.push([k,n])});(ex.get(s.n)||ex.set(s.n,[]).get(s.n)).push([k,n])}));
+    const by=new Map();V.forEach((w,i)=>{const n=noe(w);(by.get(n)||by.set(n,[]).get(n)).push(i)});
+    T={V,E,at,ex,by,P:V.map(ph),N:V.map(noe)}}).catch(()=>{tp=null;throw 0}))}
+function hits(q){const n=noe(q),ws=n.split(' '),A=[],B=[],C=[],seen=new Set();
+  const add=(k,m)=>{const S=T.E[k],s=S[m],id=k+':'+m;if(seen.has(id))return;seen.add(id);const P=[...new Set(D[k].g.map(g=>g[0]))];
+    const toks=s[1].map(i=>noe(T.V[i]));let a=-1;for(let i=0;i+ws.length<=toks.length&&a<0;i++)if(ws.every((w,j)=>toks[i+j]===w))a=i;if(a<0)return;
+    const mk=[];for(let i=0;i<s[2].length;i+=6){const w=s[2][i];if(w>=a&&w<a+ws.length)mk.push([P[s[2][i+1]],...s[2].slice(i+2,i+6)])}
+    const r={e:D[k],mk,m,t:s.t,ty:s[0],d:S.filter((z,i)=>i<m&&z[0]===0).length};(s.n===n&&s[0]===0?A:s[0]===0?B:C).push(r)};
+  for(const[k,m]of T.ex.get(n)||[])add(k,m);
+  let c=null;for(const w of ws){const I=T.by.get(w);if(!I){c=[];break}const l=I.flatMap(i=>T.at[i]);if(!c||l.length<c.length)c=l}
+  for(const[k,m]of c||[])add(k,m);
+  A.sort((a,b)=>a.d-b.d||a.e.i-b.e.i);B.sort((a,b)=>a.t.length-b.t.length);C.sort((a,b)=>a.ty-b.ty||(noe(b.t)===n)-(noe(a.t)===n)||a.t.length-b.t.length);return[A,B,C]}
+const uniq=L=>{const s=new Set();return L.filter(r=>!s.has(r.e.i)&&s.add(r.e.i))};
+function chips(m,t,L,note){if(!L.length)return;m.append(el('h2',{textContent:t}));if(note)m.append(el('p',{className:'g',textContent:note}));const b=el('div',{className:'h2'});L.forEach(w=>b.append(el('button',{textContent:w,onclick:()=>{$('q').value=w;setTab(1)}})));m.append(b)}
+function rsec(m,t,L,open,note,lim=20){if(!L.length)return;m.append(el('h2',{textContent:t}));if(note)m.append(el('p',{className:'g',textContent:note}));L.slice(0,lim).forEach((r,i)=>m.append(row(r.e,i<open,r.mk)));
+  if(L.length>lim){const b=el('button',{textContent:(L.length-lim)+' sonuç daha göster'});b.style.marginTop='12px';b.onclick=()=>{const f=document.createDocumentFragment();L.slice(lim).forEach(r=>f.append(row(r.e,false,r.mk)));b.replaceWith(f)};m.append(b)}}
+const freq=i=>T.at[i].length;
+function pref(f,arr,skip,n=12){const o=[];arr.forEach((w,i)=>{if(w.startsWith(f)&&T.V[i]!==skip)o.push(i)});return o.sort((a,b)=>arr[a].length-arr[b].length||freq(b)-freq(a)).slice(0,n).map(i=>T.V[i])}
+function kok(q){const n=noe(q),R=[];for(let i=n.length-1;i>1&&R.length<6;i--){const s=n.slice(0,i);for(const z of[s,s+'ել',s+'ալ'])for(const v of T.by.get(z)||[])if(!R.includes(T.V[v])&&(i>2||z!==s))R.push(T.V[v])}return R.slice(0,6)}
+function yak(a,arr){const m=a.length>5?2:1;return arr.map((w,i)=>[dist(a,w,m),i]).filter(x=>x[0]<=m).sort((x,y)=>x[0]-y[0]||freq(y[1])-freq(x[1])).slice(0,8).map(x=>T.V[x[1]])}
+// Eski (Batı/klasik) yazımı kitabın yeni yazımına çevirir: [yazım, sapma puanı]
+const UN='աեէըիոօև';
+function yeni(w){let L=[['',0]];const n=w.length,at=(i,t)=>w.startsWith(t,i),son=(i,t)=>at(i,t)&&i+t.length===n,un=i=>UN.includes(w[i]||'-');
+  const op=i=>{const c=w[i],p=w[i-1]||'';
+    if(son(i,'եայ'))return[[3,'յա',0]];
+    if(n>3&&son(i,'այ'))return[[2,'ա',0],[2,'այ',1]];
+    if(n>3&&son(i,'ոյ'))return[[2,'ո',0],[2,'ույ',1],[2,'ոյ',1]];
+    if(n>3&&son(i,'իլ'))return[[2,'ել',0],[2,'իլ',1]];
+    if(at(i,'եա'))return p==='յ'?[[2,'ա',0],[2,'եա',1]]:[[2,'յա',0],[2,'եա',1]];
+    if(at(i,'եօ')||at(i,'էօ'))return[[2,'յո',0],[2,'եո',1],[2,'եօ',1]];
+    if(at(i,'իւ'))return un(i+2)||i+2===n?[[2,'իվ',0],[2,'յու',1]]:[[2,'յու',0],[2,'իվ',1]];
+    if(at(i,'ոյ')&&!un(i+2))return[[2,'ույ',0],[2,'ոյ',1]];
+    if(at(i,'ու'))return un(i+2)?[[2,'վ',0],[2,'ու',1],[2,'ուվ',1]]:[[2,'ու',0]];
+    if(c==='ւ')return[[1,'վ',0]];
+    if(c==='և')return[[1,'և',0],[1,'եվ',1]];
+    if(c==='է')return i?[[1,'ե',0],[1,'է',1]]:[[1,'է',0],[1,'ե',1]];
+    if(c==='յ'&&!i)return[[1,'հ',0],[1,'յ',1]];
+    if(c==='օ'&&i)return[[1,'ո',0],[1,'օ',1]];
+    return[[1,c,0]]};
+  const S=[...Array(n+1)].map(()=>[]);S[0]=L;for(let i=0;i<n;i++)if(S[i].length)for(const[l,t,k]of op(i))for(const[u,c]of S[i])if(S[i+l].length<600&&c+k<4)S[i+l].push([u+t,c+k]);
+  return S[n].sort((a,b)=>a[1]-b[1])}
+const kitap=w=>{const I=T.by.get(noe(w));return I&&T.V[I.find(i=>T.V[i]===w)??I[0]]};
+function eski(a){const o=a.split(' ').map(w=>{if(kitap(w))return[w];let k=9;const r=[];for(const[u,c]of yeni(w)){if(c>k)break;const v=u!==w&&kitap(u);if(v){k=c;if(!r.includes(v))r.push(v)}}return r});
+  if(o.some(r=>!r.length))return[];const f=o.length>1?[o.map(r=>r[0]).join(' ')]:o[0];return f.filter(x=>x!==a&&hits(x).some(r=>r.length))}
+function rev(m,q){
+  if(!T){m.append(el('p',{className:'p',textContent:'Ermenice dizin yükleniyor…'}));loadT().then(draw,()=>{m.replaceChildren(el('p',{className:'n',textContent:'Ermenice dizin yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.'}))});return}
+  const a=hy(q);
+  if(!a){m.append(el('p',{className:'p',textContent:'Ermenice kelimeyi yazın, Türkçesi çıkar ve kitaptaki yeri sarıyla işaretlenir. Ermenice harf yoksa okunduğu gibi de yazabilirsiniz (girk, cur). Eski yazım da tanınır (սէր, գիւղ).'}));chips(m,'Örnek',['գիրք','ջուր','տուն','սիրել']);return}
+  if(!/[ա-ֆև]/.test(a)){const f=lt(q);if(!f){m.append(el('p',{className:'n',textContent:'Ermenice kelimeyi yazın.'}));return}
+    const X=[];T.P.forEach((w,i)=>{if(w===f)X.push(i)});X.sort((a,b)=>freq(b)-freq(a));const Y=X.slice(0,8).map(i=>T.V[i]);
+    if(Y.length===1&&f.length>2){m.append(el('p',{className:'g',textContent:`“${q}” okunuşuna uyan Ermenice kelime:`}));return show(m,Y[0])}
+    chips(m,`“${q}” diye okunabilen Ermenice kelimeler`,Y,'Aradığınız kelimeye dokunun.');chips(m,'Böyle başlayanlar',pref(f,T.P).filter(w=>!Y.includes(w)));
+    if(!Y.length)chips(m,'Okunuşu yakın olanlar',yak(f,T.P));if(!m.children.length)m.append(el('p',{className:'n',textContent:`“${q}” okunuşuna uyan Ermenice kelime bulunamadı.`}));return}
+  show(m,a)}
+function show(m,a){let[A,B,C]=hits(a);A=uniq(A);const s=new Set(A.map(r=>r.e.i));B=uniq(B).filter(r=>!s.has(r.e.i)&&s.add(r.e.i));C=uniq(C).filter(r=>!s.has(r.e.i));
+  if(A.length){const k=el('div',{className:'k'},el('strong',{lang:'hy',textContent:a}),el('p',{textContent:A.slice(0,12).map(r=>r.e.t).join(', ')+(A.length>12?' …':'')}));
+    if(A.length>1)k.append(el('small',{textContent:'Kitap bu kelimeyi birden çok Türkçe maddede karşılık olarak veriyor. Hangisinin uyduğunu aşağıdaki maddelerden görebilirsiniz.'}));m.append(k);A.forEach((r,i)=>i<20&&m.append(row(r.e,i<4,r.mk)));if(A.length>20)rsec(m,'Diğer karşılıklar',A.slice(20),0)}
+  else if(B.length||C.length)m.append(el('p',{className:'n',textContent:`“${a}” kitapta tek başına bir karşılık olarak yok. Daha uzun ifadelerin içinde geçiyor.`}));
+  else{const O=eski(a);
+    if(O.length===1){m.append(el('p',{className:'g'},'“'+a+'” eski yazım. Kitapta yeni yazımla geçiyor: ',el('b',{lang:'hy',textContent:O[0]})));return show(m,O[0])}
+    if(O.length){chips(m,'Kitaptaki yeni yazımı',O,'Eski yazımla yazdınız. Aradığınız kelimeye dokunun.');return}
+    let Z=pref(noe(a),T.N,a,18);if(!Z.length)Z=pref(noe(yeni(a)[0][0]),T.N,a,18);if(Z.length){chips(m,'Bu harflerle başlayan Ermenice kelimeler',Z);return}
+    m.append(el('p',{className:'n',textContent:`“${a}” kitapta bulunamadı. Kelimenin yalın halini yazmayı deneyin.`}));const K=kok(a);chips(m,'Belki şu kelimenin çekimli hali',K);chips(m,'Yazılışı yakın kelimeler',yak(noe(a),T.N).filter(w=>!K.includes(w)));return}
+  rsec(m,'Daha uzun bir karşılığın içinde',B,A.length?0:2,'Türkçe başlık, işaretli kelimenin tek başına değil, içinde geçtiği ifadenin karşılığıdır.',8);
+  rsec(m,'Deyim ve örneklerde geçiyor',C,A.length||B.length?0:2,'Burada Türkçe başlık kelimenin karşılığı değildir. İşaretli yerden bir önceki koyu Türkçe ifadeye bakın.',8);
+  if(!a.includes(' '))chips(m,'Bu harflerle başlayan Ermenice kelimeler',pref(noe(a),T.N,a))}
+// ekran klavyesi
+{const K='ա a,բ b,գ g,դ d,ե ye,զ z,է e,ը ı,թ t,ժ j,ի i,լ l,խ h,ծ ts,կ k,հ h,ձ dz,ղ ğ,ճ ç,մ m,յ y,ն n,շ ş,ո vo,չ ç,պ p,ջ c,ռ r,ս s,վ v,տ t,ր r,ց ts,ու u,փ p,ք k,և yev,օ o,ֆ f'.split(','),g=$('kb').firstChild;
+  const put=f=>{const i=$('q');i.value=f(i.value);clearTimeout(tm);setTab(1)};
+  K.forEach(x=>{const[a,b]=x.split(' ');g.append(el('button',{type:'button',onclick:()=>put(v=>v+a)},el('span',{lang:'hy',textContent:a}),el('small',{textContent:b})))});
+  g.append(el('button',{type:'button',className:'sp',textContent:'boşluk',onclick:()=>put(v=>v+' ')}),el('button',{type:'button',className:'dl',textContent:'sil',ariaLabel:'Son harfi sil',onclick:()=>put(v=>v.endsWith('ու')?v.slice(0,-2):v.slice(0,-1))}));
+  $('kb').onmousedown=e=>e.preventDefault()}
+function kbd(){const o=yon===2&&kbOpen&&tab===1;$('kb').hidden=!o;document.body.classList.toggle('kb',o);$('t4').hidden=yon!==2;$('t4').setAttribute('aria-pressed',o);$('q').inputMode=o?'none':'search'}
+function setYon(y,keep){yon=y;$('y1').setAttribute('aria-pressed',y===1);$('y2').setAttribute('aria-pressed',y===2);$('q').placeholder=y===2?'Ermenice kelime yazın':'Türkçe kelime yazın';$('q').setAttribute('aria-label',$('q').placeholder);if(!keep)$('q').value='';setTab(1)}
+const setTab=t=>{tab=t;kbd();$('t1').setAttribute('aria-pressed',t===1);$('t2').setAttribute('aria-pressed',t===2);draw();scrollTo(0,0)};
+
+let cur=P0;
+function box(p){let a=W,b=H,c=0,d=0;for(const e of D)for(const[q,x,y,w,h]of e.g)if(q===p){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+w);d=Math.max(d,y+h)}if(!c)return[p,0,0,W,H];b=Math.max(0,b-75);return[p,a,b,Math.min(W,c)-a,Math.min(H,d+70)-b]}
+function page(p){cur=Math.min(P1,Math.max(P0,p|0||P0));$('pn').value=cur;$('pi').replaceChildren(crop(box(cur)));if(!$('d').open)$('d').showModal();$('d').scrollTop=0}
+$('dc').onclick=()=>$('d').close();$('dp').onclick=()=>page(cur-1);$('dn').onclick=()=>page(cur+1);$('pn').onchange=()=>page(+$('pn').value);$('pn').onfocus=()=>$('pn').select();
+$('d').onkeydown=e=>{if(e.target.id==='pn')return;if(e.key==='ArrowLeft')page(cur-1);if(e.key==='ArrowRight')page(cur+1)};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>setTab(1),120)};$('q').onkeydown=e=>{if(e.key==='Enter'){setTab(1);$('q').blur()}};
+$('x').onclick=()=>{$('q').value='';setTab(1);$('q').focus()};
+$('y1').onclick=()=>yon!==1&&setYon(1);$('y2').onclick=()=>yon!==2&&setYon(2);$('t4').onclick=()=>{kbOpen=!($('kb').hidden===false);setTab(1);if(!kbOpen)$('q').focus()};
+$('t1').onclick=()=>setTab(1);$('t2').onclick=()=>setTab(2);$('t3').onclick=()=>page(cur);
+
+function start(J){D=J.map((r,i)=>{const s=r[0].split(', ').map(low);const f=s.map(asc),w=r[2]?r[2].split(' ').map(x=>asc(low(x))):[],a=r[1]?r[1].split(' ').map(x=>asc(low(x))):[];
+    return{i,t:r[0],s,f,a,k:f.map(skl),w,wk:w.map(skl),g:r[3],o:ord(s[0])}});
+  const seen={};D.forEach(e=>{const c=e.s[0][0];if(e.g[0][0]<562&&!(c in seen))seen[c]=e.g[0][0]});
+  [...AL].forEach(c=>{if(seen[c])$('ab').append(el('button',{textContent:c==='i'?'İ':c.toUpperCase(),onclick:()=>page(seen[c])}))});
+  $('ab').append(el('button',{textContent:'Yer adları',onclick:()=>page(562)}));
+  const h=window.claude&&claude.hot;if(h&&h.snapshot){h.snapshot(()=>({q:$('q').value,tab,yon}));if(h.ready)h.ready(d=>{if(d&&(d.q||d.yon===2)){if(d.yon===2)setYon(2);$('q').value=d.q||'';setTab(d.tab||1)}})}
+  draw()}
+addEventListener('claude:export',e=>e.detail.setRows('#m',D.map(e=>({Kelime:e.t,Sayfa:e.g[0][0]}))));
+if(window.SZ)start(window.SZ);
+else fetch('sozluk.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$('m').textContent='Sözlük yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.'});
+}
+</script>
+<script>
+// ---------- telefona kurma ve internetsiz kullanım ----------
+{
+const kur=document.getElementById('kur'),ic=kur.firstElementChild,DEPO='sozluk',KB='kurulu.json';
+const el=(t,o={},...k)=>{const n=Object.assign(document.createElement(t),o);n.append(...k);return n};
+const goster=(...k)=>{ic.replaceChildren(...k);kur.hidden=false},kapat=()=>el('button',{textContent:'Tamam',onclick:()=>kur.hidden=true});
+const uyg=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const dest='serviceWorker'in navigator&&'caches'in window;
+if(dest)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const al=async(u,n=3)=>{for(;;){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return r;throw 0}catch(e){if(--n<1)throw e;await new Promise(s=>setTimeout(s,900))}}};
+let calisiyor=false,bar=null;
+async function indir(){
+  if(calisiyor||!dest)return;calisiyor=true;
+  try{
+    const c=await caches.open(DEPO),o=await c.match(KB),K=o?await o.json():{};
+    let L;try{L=await(await al('liste.json',1)).json()}catch(e){L=null}
+    if(!L){if(!K.tamam)goster(el('p',{textContent:'Sözlük henüz telefona tam inmedi. İnterneti açın, indirme kaldığı yerden sürer.'}));return}
+    const eks=Object.keys(L).filter(u=>K[u]!==L[u]),ilk=!K.tamam;
+    if(!eks.length){if(!K.tamam){K.tamam=1;await yaz()}return}
+    async function yaz(){await c.put(KB,new Response(JSON.stringify(K),{headers:{'content-type':'application/json'}}))}
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    // önce sayfa görüntüleri, en son sayfanın kendisi ve verisi birlikte
+    const res=eks.filter(u=>u.startsWith('pg/')),cek=eks.filter(u=>!u.startsWith('pg/')),top=eks.length;let n=0;
+    const yazi=el('p'),pr=el('progress',{max:top,value:0});if(ilk)goster(yazi,pr);
+    const say=()=>{pr.value=n;yazi.textContent=`Sözlük telefona iniyor: %${Math.floor(n/top*100)}. Bitene kadar uygulamayı açık tutun.`};say();
+    const isci=async()=>{while(res.length){const u=res.shift();await c.put(u,await al(u));K[u]=L[u];n++;say();if(n%10===0)await yaz()}};
+    await Promise.all([isci(),isci(),isci(),isci()]);
+    const G=await Promise.all(cek.map(al1));function al1(u){return al(u).then(r=>[u,r])}
+    for(const[u,r]of G){await c.put(u,r);K[u]=L[u];n++;say()}
+    K.tamam=1;await yaz();
+    if(ilk)goster(el('p',{textContent:'Hazır. Sözlük telefona indi, artık internetsiz de çalışır.'}),kapat());
+  }catch(e){goster(el('p',{textContent:'İndirme yarıda kaldı. Kaldığı yerden sürdürebilirsiniz.'}),el('button',{textContent:'Devam et',onclick:indir}))}
+  finally{calisiyor=false}
+}
+if(uyg){indir();addEventListener('online',indir);document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&!kur.hidden&&indir())}
+else{
+  const bas='Telefona uygulama olarak kurun, internetsiz de çalışsın.';
+  if(ios)goster(el('p',{textContent:bas}),el('ol',{},el('li',{textContent:'Bu sayfayı Safari’de açın.'}),el('li',{textContent:'Paylaş düğmesine dokunun. Görünmüyorsa önce üç noktaya (⋯) dokunun.'}),el('li',{textContent:'“Ana Ekrana Ekle”yi, sonra “Ekle”yi seçin.'}),el('li',{textContent:'Ana ekrandaki simgeden açın ve indirmenin bitmesini bekleyin.'})),kapat());
+  else if(/Android/.test(navigator.userAgent))goster(el('p',{textContent:bas+' Chrome’da üç nokta menüsünden “Ana ekrana ekle”yi seçin, sonra ana ekrandaki simgeden açıp indirmenin bitmesini bekleyin.'}),kapat());
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();goster(el('p',{textContent:bas+' Kurduktan sonra simgeden açıp indirmenin bitmesini bekleyin.'}),el('button',{textContent:'Telefona kur',onclick:()=>{e.prompt();kur.hidden=true}}))});
+}
+}
+</script>
+</body>
+</html>
