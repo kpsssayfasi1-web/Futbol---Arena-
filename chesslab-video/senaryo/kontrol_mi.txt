@@ -1,8 +1,7 @@
-Toplam süre: 12.9 dk (774 sn), kelime: 1453, zamanlama: tahmin
-Sesle tahmini süre: 10.5 dk (10:27)
-  00 giris        0.4 →    47.3 sn  (47 sn)
-  01 magnus      47.4 →   210.4 sn  (163 sn)
-  02 fil        210.5 →   398.7 sn  (188 sn)
-  03 sah        398.8 →   586.8 sn  (188 sn)
-  04 ediz       586.9 →   771.6 sn  (185 sn)
+Toplam süre: 10.2 dk (615 sn), kelime: 1453, zamanlama: ses
+  00 giris        0.4 →    39.8 sn  (39 sn)
+  01 magnus      39.9 →   173.8 sn  (134 sn)
+  02 fil        173.8 →   323.9 sn  (150 sn)
+  03 sah        324.0 →   471.1 sn  (147 sn)
+  04 ediz       471.2 →   612.3 sn  (141 sn)
 Hata yok
