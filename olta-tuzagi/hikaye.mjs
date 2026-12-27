@@ -1,6 +1,6 @@
 // "Olta Tuzağı", stüdyo filmi (tam video): hamleler, kurgu ve kamera. Her şey zamanın saf fonksiyonudur.
 // Bir sahne = bir anlatım cümlesi. Sahne içindeki bütün zamanlar sahnenin başına göredir; bir sahnenin süresi değişince sonrası kendiliğinden kayar.
-// Kural: her hamle tek çekimde başlar ve biter; kalkış ve varış karesi kadrajda; hamlenin adı duvarda.
+// Kural: her hamle tek çekimde başlar ve biter; kalkış ve varış karesi kadrajda; hamlenin adı duvarda, amacı üstünde, taşların rolü yanlarında.
 // t = ekran zamanı, s = hikâye zamanı. Kanca (ilk sahne) hikâyenin ilerisinden üç an gösterir; sonra s = t.
 export const FEN = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -29,84 +29,74 @@ const SAHNE = [
     igne: [[1, 'g1', 0.13, 0.50, 1.60, 2.62, 3.0, 1.05]] },
   { sure: 4.65, mood: [[0.1, 'neutral'], [2.2, 'smile']],
     ses: ['02', 4.05, [['Yemi', 0, 0.38], ['dördüncü', 0.38, 0.9], ['hamlede', 0.9, 1.32], ['atıyorsun.', 1.32, 1.84], ['Önce', 2.04, 2.42], ['iki', 2.42, 2.64], ['taraf', 2.64, 2.9], ['da', 2.9, 3.06], ['taşlarını', 3.06, 3.56], ['çıkarıyor.', 3.56, 4.0]]],
-    hamle: [[2, 'Nf3', 'g1', 'f3', 0.35, 0.87, { style: 'leap', amp: 0.45 }], [2, 'Nc6', 'b8', 'c6', 1.45, 1.97, { style: 'leap', amp: 0.45 }], [3, 'Bb5', 'f1', 'b5', 2.55, 3.09, { style: 'sweep', amp: 0.45 }], [3, 'Nf6', 'g8', 'f6', 3.67, 4.19, { style: 'leap', amp: 0.45 }]],
+    hamle: [[2, 'Nf3', 'g1', 'f3', 0.35, 0.89, { style: 'leap', amp: 0.45 }], [2, 'Nc6', 'b8', 'c6', 1.45, 2.0, { style: 'leap', amp: 0.45 }], [3, 'Bb5', 'f1', 'b5', 2.55, 3.09, { style: 'kay', amp: 0.45 }], [3, 'Nf6', 'g8', 'f6', 3.67, 4.22, { style: 'leap', amp: 0.45 }]],
     soz: [[0, 1.16, 'AT f3', 'rakip'], [1.16, 2.26, 'AT c6', 'sen'], [2.26, 3.38, 'FİL b5', 'rakip'], [3.38, 4.65, 'AT f6', 'sen']],
-    cekim: [[0, 'kobalt', 'ACILIS']] },
+    cekim: [[0, 'kobalt', 'A']] },
   { sure: 2.8, mood: [[0.2, 'neutral'], [1.4, 'smug']],
     ses: ['03', 2.46, [['Rakip', 0.1, 0.4], ['rok', 0.4, 0.62], ['yapıyor,', 0.62, 1.06], ['şahı', 1.34, 1.64], ['güvende', 1.64, 1.96], ['görünüyor.', 1.96, 2.42]], 1.5],
     hamle: [[4, 'O-O', 'e1', 'g1', 0.42, 1.0, { style: 'sweep', amp: 0.6, rok: ['h1', 'f1', 0.12, 0.2] }]],
     soz: [[0, 1.45, 'ROK', 'rakip'], [1.45, 2.8, 'ŞAH GÜVENDE']], odak: [[1.45, 2.85, ['g1', 'f1', 'f2', 'g2', 'h2', 'h1']]],
-    cekim: [[0, 'kobalt', 'K3']] },
+    amac: [[1.04, 2.8, 'AMAÇ: ŞAHI SAKLAMAK', 'rakip']], cekim: [[0, 'kobalt', 'A']] },
   { sure: 3.6, mood: [[0.1, 'neutral'], [1.4, 'smug']],
     ses: ['04', 2.9, [['Atın', 0, 0.44], ['öne', 0.44, 0.7], ['atlıyor.', 0.7, 1.1], ['Bu,', 1.3, 1.64], ['oltanın', 1.64, 2.12], ['ucundaki', 2.12, 2.64], ['yem.', 2.64, 2.84]]],
-    hamle: [[4, 'Ng4', 'f6', 'g4', 0.42, 1.04, { style: 'leap', amp: 0.8 }]], soz: [[0, 1.42, 'AT g4', 'sen'], [1.42, 3.6, 'YEM']],
-    cekim: [[0, 'safran', 'K4'], [1.42, 'safran', 'GENIS'], [2.42, 'safran', [[0, -2.55, 0.62, -0.5, 6.5, -24, 10], [1, -2.5, 0.62, -0.5, 5.7, -16, 10]]]], igne: [[2, 'g4', 0.10, 0.42, 1.30, 2.42, 2.8, 0.92]] },
+    hamle: [[4, 'Ng4', 'f6', 'g4', 0.4, 1.08, { style: 'leap', amp: 0.8 }]], soz: [[0, 2.42, 'AT g4', 'sen'], [2.42, 3.6, 'YEM']],
+    amac: [[1.12, 2.42, 'AMAÇ: YEM BIRAKMAK', 'sen']], cekim: [[0, 'safran', 'A'], [2.42, 'safran', [[0, -2.55, 0.62, -0.5, 6.5, -24, 10], [1, -2.5, 0.62, -0.5, 5.7, -16, 10]]]], igne: [[1, 'g4', 0.10, 0.42, 1.30, 2.42, 2.8, 0.92]] },
   { sure: 2.05, mood: [[0.2, 'worried']],
     ses: ['05', 1.76, [['Rakip', 0, 0.46], ['piyonuyla', 0.46, 0.94], ['atını', 0.94, 1.26], ['kovalıyor.', 1.26, 1.68]]],
-    hamle: [[5, 'h3', 'h2', 'h3', 0.45, 0.92, { style: 'push' }]], soz: [[0, 2.05, 'PİYON h3', 'rakip']], odak: [[1.05, 2.1, ['h3', 'g4']]], cekim: [[0, 'safran', 'K5']] },
+    hamle: [[5, 'h3', 'h2', 'h3', 0.4, 0.96, { style: 'push' }]], soz: [[0, 2.05, 'PİYON h3', 'rakip']], odak: [[1.02, 2.05, ['h3', 'g4']]], amac: [[1.0, 2.05, 'AMAÇ: ATI KOVMAK', 'rakip']], etiket: [[1.02, 2.05, 'h3', 'SALDIRIYOR', 'ust', 'rakip', 'g4'], [1.14, 2.05, 'g4', 'KORUMASIZ', 'sag', 'sen']], cekim: [[0, 'safran', 'B']] },
   { sure: 3.35, mood: [[0.2, 'smug'], [1.6, 'smile']],
     ses: ['06', 3.0, [['Atın', 0, 0.38], ['kaçmıyor.', 0.38, 1.0], ['Kenar', 1.18, 1.54], ['piyonun', 1.54, 1.82], ['ilerleyip', 1.82, 2.38], ['onu', 2.38, 2.58], ['koruyor.', 2.58, 2.9]]],
-    hamle: [[5, 'h5', 'h7', 'h5', 1.58, 2.12, { style: 'push' }]], soz: [[1.14, 3.35, 'PİYON h5', 'sen']], odak: [[2.3, 3.4, ['h5', 'g4']]],
-    cekim: [[0, 'safran', [[0, -2.55, 0.62, -0.5, 7.0, 14, 11], [1, -2.55, 0.62, -0.5, 6.2, 21, 11]]], [1.14, 'safran', 'K6']] },
+    hamle: [[5, 'h5', 'h7', 'h5', 1.56, 2.16, { style: 'push' }]], soz: [[1.0, 3.35, 'PİYON h5', 'sen']], odak: [[0, 1.42, ['h3', 'g4']], [2.22, 3.35, ['h5', 'g4']]],
+    amac: [[2.2, 3.35, 'AMAÇ: ATI KORUMAK', 'sen']], etiket: [[0, 1.42, 'h3', 'SALDIRIYOR', 'ust', 'rakip', 'g4'], [0, 1.42, 'g4', 'KORUMASIZ', 'sag', 'sen'], [2.22, 3.35, 'h5', 'KORUYOR', 'ust', 'sen', 'g4']], cekim: [[0, 'safran', 'B']] },
   { sure: 3.85, mood: [[0.2, 'neutral'], [0.95, 'shock'], [1.7, 'smug']],
     ses: ['07', 3.6, [['Rakip', 0, 0.5], ['yemi', 0.5, 0.72], ['yutuyor.', 0.72, 1.32], ['Oysa', 1.46, 1.84], ['o', 1.84, 2.0], ['atı', 2.0, 2.26], ['orada', 2.26, 2.5], ['bırakması', 2.5, 2.98], ['gerekiyordu.', 2.98, 3.5]]],
     hamle: [[6, 'hxg4', 'h3', 'g4', 0.5, 0.96, { style: 'strike', takes: 'g4', amp: 1 }]], soz: [[0, 0.98, 'PİYON g4', 'rakip'], [0.98, 3.85, 'HATA ??', 'rakip']],
-    cekim: [[0, 'kirmizi', 'K7', { yakin: 6.5 }], [1.75, 'kirmizi', [[0, -2.55, 0.62, -0.5, 6.6, -22, 11], [1, -2.55, 0.62, -0.5, 5.8, -14, 11]]]], igne: [[1, 'g4', 0.10, 0.42, 1.12, 1.78, 2.3, 0.86]] },
+    amac: [[1.1, 3.85, 'NEDEN: HATTI AÇIYOR', 'rakip']], cekim: [[0, 'kirmizi', 'B'], [1.75, 'kirmizi', [[0, -2.55, 0.62, -0.5, 6.6, -22, 11], [1, -2.55, 0.62, -0.5, 5.8, -14, 11]]]], igne: [[1, 'g4', 0.10, 0.42, 1.12, 1.78, 2.3, 0.86]] },
   { sure: 3.75, mood: [[0.2, 'smile'], [1.8, 'excited']],
     ses: ['08', 3.48, [['Piyonunla', 0, 0.6], ['geri', 0.6, 0.84], ['alıyorsun', 0.84, 1.3], ['ve', 1.3, 1.66], ['kalenin', 1.66, 2.1], ['önü', 2.1, 2.5], ['bir', 2.5, 2.72], ['anda', 2.72, 2.9], ['açılıyor.', 2.9, 3.42]]],
     hamle: [[6, 'hxg4', 'h5', 'g4', 0.5, 0.98, { style: 'strike', takes: 'g4', amp: 0.85 }]], soz: [[0, 1.55, 'PİYON g4', 'sen'], [1.65, 3.75, 'AÇIK HAT']], isik: [1.6, 2.0, 2.95, 3.75, 3.6], odak: [[1.7, 3.95, [...HAT_KARE, 'g1']]],
-    cekim: [[0, 'zumrut', 'K8'], [1.55, 'zumrut', 'GENIS']] },
+    amac: [[1.06, 1.62, 'AMAÇ: HATTI AÇMAK', 'sen']], etiket: [[2.0, 3.75, 'h8', 'ÖNÜ AÇILDI', 'sag', 'sen']], cekim: [[0, 'zumrut', 'C']] },
   { sure: 4.6, mood: [[0.2, 'smug'], [2.6, 'shock'], [3.4, 'smug']],
     ses: ['09', 4.3, [['Şimdi', 0, 0.52], ['rakibin', 0.52, 0.94], ['atı', 0.94, 1.2], ['tehlikede.', 1.2, 1.68], ['Geri', 1.86, 2.24], ['çekiliyor', 2.24, 2.58], ['ve', 2.58, 3.02], ['ikinci', 3.02, 3.42], ['hatasını', 3.42, 3.92], ['yapıyor.', 3.92, 4.2]]],
-    hamle: [[7, 'Ne1', 'f3', 'e1', 2.3, 2.86, { style: 'leap', amp: 0.45 }]], soz: [[1.85, 3.25, 'AT e1', 'rakip'], [3.25, 4.6, '2. HATA ??', 'rakip']], odak: [[0.1, 1.85, ['g4', 'f3']]],
-    cekim: [[0, 'zumrut', [[0, -2.0, 0.6, -1.0, 7.6, -24, 13], [1, -1.95, 0.6, -1.0, 6.8, -16, 13]]], [1.85, 'zumrut', 'K9', { yakin: 4.6 }]] },
+    hamle: [[7, 'Ne1', 'f3', 'e1', 2.26, 2.88, { style: 'leap', amp: 0.45 }]], soz: [[1.85, 3.25, 'AT e1', 'rakip'], [3.25, 4.6, '2. HATA ??', 'rakip']], odak: [[0.3, 1.9, ['g4', 'f3']], [3.35, 4.6, ['h4', 'e1']]],
+    etiket: [[0.3, 1.9, 'g4', 'SALDIRIYOR', 'ust', 'sen', 'f3'], [0.42, 1.9, 'f3', 'TEHLİKEDE', 'sag', 'rakip'], [3.4, 4.6, 'h4', 'KORUMASIZ', 'kare', 'rakip']], amac: [[2.92, 3.25, 'AMAÇ: ATI KURTARMAK', 'rakip'], [3.25, 4.6, 'NEDEN: h4 BOŞ KALDI', 'rakip']], cekim: [[0, 'zumrut', 'C']] },
   { sure: 3.65, mood: [[0.2, 'excited'], [1.9, 'smug']],
     ses: ['10', 3.42, [['Vezirin', 0, 0.7], ['açılan', 0.7, 1.06], ['hatta', 1.06, 1.28], ['iniyor.', 1.28, 1.76], ['Tek', 1.86, 2.04], ['hamlede', 2.04, 2.54], ['mat', 2.54, 2.78], ['tehdidi', 2.78, 3.14], ['var.', 3.14, 3.32]]],
-    hamle: [[7, 'Qh4', 'd8', 'h4', 0.5, 1.22, { style: 'sweep', amp: 0.8 }]], soz: [[0, 1.82, 'VEZİR h4', 'sen'], [1.82, 3.65, 'MAT TEHDİDİ']], isik: [1.85, 1.95, 2.4, 3.65, -0.5], odak: [[1.85, 3.85, ['h4', 'h3', 'h2', 'h1', 'g1']]],
-    cekim: [[0, 'kobalt', 'K10'], [1.82, 'kobalt', [[0, -3.0, 0.75, -1.6, 8.8, -23, 13], [1, -3.0, 0.75, -2.0, 7.6, -14, 13]]]] },
+    hamle: [[7, 'Qh4', 'd8', 'h4', 0.45, 1.26, { style: 'vals', amp: 0.8 }]], soz: [[0, 1.82, 'VEZİR h4', 'sen'], [1.82, 3.65, 'MAT TEHDİDİ']], isik: [1.85, 1.95, 2.4, 3.65, -0.5], odak: [[1.85, 3.85, ['h4', 'h3', 'h2', 'h1', 'g1']]],
+    amac: [[1.3, 1.82, 'AMAÇ: MAT TEHDİDİ', 'sen']], cekim: [[0, 'kobalt', 'C'], [1.82, 'kobalt', [[0, -3.0, 0.75, -1.6, 8.8, -23, 13], [1, -3.0, 0.75, -2.0, 7.6, -14, 13]]]] },
   { sure: 3.75, mood: [[0.2, 'worried']],
     ses: ['11', 3.5, [['Ama', 0, 0.32], ['rakip', 0.32, 0.62], ['piyonunu', 0.62, 1.1], ['sürüyor', 1.1, 1.58], ['ve', 1.58, 1.9], ['şahına', 1.9, 2.26], ['bir', 2.26, 2.52], ['kaçış', 2.52, 2.76], ['karesi', 2.76, 3.14], ['açıyor.', 3.14, 3.44]]],
-    hamle: [[8, 'f4', 'f2', 'f4', 0.7, 1.22, { style: 'push' }]], soz: [[0, 1.85, 'PİYON f4', 'rakip'], [1.85, 3.75, 'KAÇIŞ: f2']], odak: [[1.9, 3.95, ['g1', 'f2', 'h4', 'h1']]],
-    cekim: [[0, 'mor', 'K11'], [1.85, 'mor', 'GENIS']] },
+    hamle: [[8, 'f4', 'f2', 'f4', 0.68, 1.26, { style: 'push' }]], soz: [[0, 1.85, 'PİYON f4', 'rakip'], [1.85, 3.75, 'KAÇIŞ: f2']], odak: [[1.9, 3.75, ['g1', 'f2']]],
+    amac: [[1.3, 3.75, 'AMAÇ: KAÇIŞ AÇMAK', 'rakip']], etiket: [[2.0, 3.75, 'f2', 'KAÇIŞ KARESİ', 'kare', 'rakip']], cekim: [[0, 'mor', 'D']] },
   { sure: 4.45, mood: [[0.2, 'neutral'], [2.3, 'smug']],
     ses: ['12', 4.18, [['Şah', 0, 0.36], ['çekmek', 0.36, 0.74], ['için', 0.74, 0.94], ['acele', 0.94, 1.24], ['etmiyorsun.', 1.24, 1.88], ['Önce', 2.0, 2.38], ['küçük', 2.38, 2.7], ['piyonun', 2.7, 3.16], ['o', 3.16, 3.24], ['kareyi', 3.24, 3.6], ['kapatıyor.', 3.6, 4.08]]],
-    hamle: [[8, 'g3', 'g4', 'g3', 2.5, 2.98, { style: 'push' }]], soz: [[1.98, 3.4, 'PİYON g3', 'sen'], [3.4, 4.45, 'KAÇIŞ YOK']], odak: [[3.4, 4.65, ['g3', 'f2', 'h2', 'g1']]],
-    cekim: [[0, 'mor', [[0, -3.0, 0.8, -0.9, 7.8, -24, 11], [1, -3.0, 0.8, -0.9, 6.8, -16, 11]]], [1.98, 'mor', 'K12', { yakin: 7 }]] },
+    hamle: [[8, 'g3', 'g4', 'g3', 2.48, 3.02, { style: 'push' }]], soz: [[1.98, 3.4, 'PİYON g3', 'sen'], [3.4, 4.45, 'KAÇIŞ YOK']], odak: [[3.4, 4.65, ['g3', 'f2', 'h2', 'g1']]],
+    amac: [[3.06, 4.45, 'AMAÇ: KAÇIŞI KAPATMAK', 'sen']], etiket: [[0.2, 2.2, 'f2', 'KAÇIŞ KARESİ', 'kare', 'rakip'], [3.4, 4.45, 'g3', 'f2 KAPALI', 'ust', 'sen', 'f2']], cekim: [[0, 'mor', 'D']] },
   { sure: 3.35, mood: [[0.2, 'worried'], [2.0, 'shock']],
     ses: ['13', 3.12, [['Rakip', 0, 0.46], ['son', 0.46, 0.74], ['çare', 0.74, 1.08], ['olarak', 1.08, 1.42], ['vezirini', 1.42, 1.94], ['hattın', 1.94, 2.34], ['ortasına', 2.34, 2.72], ['atıyor.', 2.72, 3.04]]],
-    hamle: [[9, 'Qh5', 'd1', 'h5', 1.45, 2.12, { style: 'sweep', amp: 0.7 }]], soz: [[0, 1.15, 'SON ÇARE'], [1.15, 3.35, 'VEZİR h5', 'rakip']], cekim: [[0, 'safran', 'K13']] },
+    hamle: [[9, 'Qh5', 'd1', 'h5', 1.4, 2.16, { style: 'vals', amp: 0.7 }]], soz: [[0, 1.15, 'SON ÇARE'], [1.15, 3.35, 'VEZİR h5', 'rakip']], amac: [[2.2, 3.35, 'AMAÇ: HATTI KAPATMAK', 'rakip']], etiket: [[2.3, 3.35, 'h5', 'KORUMASIZ', 'sag', 'rakip']], cekim: [[0, 'safran', 'D']] },
   { sure: 2.75, mood: [[0.2, 'excited']],
     ses: ['14', 2.45, [['Vezirin', 0, 0.54], ['onu', 0.54, 0.74], ['alıyor.', 0.74, 1.28], ['Hat', 1.4, 1.6], ['yeniden', 1.6, 2.06], ['açık.', 2.06, 2.3]]],
-    hamle: [[9, 'Qxh5', 'h4', 'h5', 0.5, 0.96, { style: 'strike', takes: 'h5', amp: 0.9 }]], soz: [[0, 1.4, 'VEZİR h5', 'sen']], isik: [1.42, 1.5, 2.1, 2.75, 0.5], odak: [[1.45, 2.95, ['h5', 'h4', 'h3', 'h2', 'h1', 'g1']]],
-    cekim: [[0, 'zumrut', 'K14'], [1.4, 'zumrut', [[0, -3.0, 0.6, -0.6, 10.6, 14, 17], [1, -3.0, 0.6, -1.2, 9.6, 8, 17]]]] },
+    hamle: [[9, 'Qxh5', 'h4', 'h5', 0.5, 0.96, { style: 'strike', takes: 'h5', amp: 0.9, dilim: [[0.3, 3.0], [1.9, 0.7], [2.2, -0.2]] }]], soz: [[0, 2.75, 'VEZİR h5', 'sen']], isik: [1.42, 1.5, 2.1, 2.75, 0.5], odak: [[1.45, 2.95, ['h5', 'h4', 'h3', 'h2', 'h1', 'g1']]],
+    amac: [[1.04, 2.75, 'AMAÇ: HATTI AÇMAK', 'sen']], cekim: [[0, 'zumrut', 'D']] },
   { sure: 3.4, mood: [[0.2, 'shock'], [1.8, 'smug']],
     ses: ['15', 2.82, [['Rakip', 0, 0.48], ['bir', 0.48, 0.68], ['atını', 0.68, 1.0], ['daha', 1.0, 1.18], ['alıyor.', 1.18, 1.6], ['Artık', 1.78, 2.16], ['çok', 2.16, 2.36], ['geç.', 2.36, 2.62]]],
-    hamle: [[10, 'Bxc6', 'b5', 'c6', 0.55, 1.02, { style: 'strike', takes: 'c6', amp: 0.8 }]], soz: [[0, 1.72, 'FİL c6', 'rakip']], odak: [[1.75, 3.3, ['h5', 'h4', 'h3', 'h2', 'h1', 'g1']]],
-    cekim: [[0, 'gece', 'K15'], [1.72, 'gece', [[0, -3.0, 0.8, -0.6, 9.4, -22, 12], [1, -3.0, 0.8, -1.0, 8.2, -14, 12]]]] },
+    hamle: [[10, 'Bxc6', 'b5', 'c6', 0.55, 1.02, { style: 'strike', takes: 'c6', amp: 0.8, dilim: [[-1.8, 0.1], [2.1, -0.1]] }]], soz: [[0, 1.72, 'FİL c6', 'rakip']], odak: [[1.75, 3.3, ['h5', 'h4', 'h3', 'h2', 'h1', 'g1']]],
+    amac: [[1.1, 1.72, 'AMAÇ: BİR AT DAHA', 'rakip']], cekim: [[0, 'gece', 'D'], [1.72, 'gece', [[0, -3.0, 0.8, -0.6, 9.4, -22, 12], [1, -3.0, 0.8, -1.0, 8.2, -14, 12]]]] },
   { sure: 6.3, mood: [[0.2, 'excited'], [1.6, 'smug'], [4.0, 'excited']],
     ses: ['16', 4.92, [['Vezirin', 0, 0.52], ['köşeye', 0.52, 0.92], ['iniyor.', 0.92, 1.4], ['Arkasında', 1.48, 2.12], ['o', 2.12, 2.44], ['hiç', 2.44, 2.74], ['oynamayan', 2.74, 3.22], ['kale', 3.22, 3.48], ['var.', 3.48, 3.8], ['Şah', 4.08, 4.42], ['mat.', 4.42, 4.76]]],
-    hamle: [[10, 'Qh1#', 'h5', 'h1', 0.45, 1.08, { style: 'dive', amp: 1.25, mate: true }]], soz: [[0, 1.6, 'VEZİR h1', 'sen'], [2.3, 4.02, 'KALE'], [4.02, 99, 'ŞAH MAT']], isik: [1.62, 1.75, 2.6, 4.02, 3.6],
-    cekim: [[0, 'bordo', 'K16'], [1.6, 'bordo', [[0, -3.0, 0.7, -2.8, 9.0, -160, 14], [1, -3.25, 0.7, -2.4, 10.2, -170, 18]]], [4.02, 'bordo', [[0, -2.75, 0.85, -3.5, 7.6, 32, 10], [1, -2.75, 0.85, -3.5, 6.6, 39, 9]]]],
-    igne: [[2, 'g1', 0.13, 0.50, 1.60, 4.05, 4.5, 1.05]] },
+    hamle: [[10, 'Qh1#', 'h5', 'h1', 0.42, 1.14, { style: 'dive', amp: 1.25, mate: true }]], soz: [[0, 1.6, 'VEZİR h1', 'sen'], [2.3, 4.02, 'KALE'], [4.02, 99, 'ŞAH MAT']], isik: [1.62, 1.75, 2.6, 4.02, 3.6],
+    etiket: [[2.0, 4.02, 'h8', 'VEZİRİ KORUYOR', 'sag', 'sen', 'h1'], [3.0, 4.02, 'g3', 'f2 KAPALI', 'sag', 'sen', 'f2']], odak: [[1.7, 4.02, ['h8', 'h7', 'h6', 'h5', 'h4', 'h3', 'h2', 'h1', 'g1', 'g3', 'f2']]], cekim: [[0, 'bordo', 'E'], [4.02, 'bordo', [[0, -2.75, 0.85, -3.5, 7.6, 32, 10], [1, -2.75, 0.85, -3.5, 6.6, 39, 9]]]],
+    igne: [[1, 'g1', 0.13, 0.50, 1.60, 4.05, 4.5, 1.05]] },
 ];
-// hamle çekimlerinin kamerası: kalkış ve varış kareleri açıkta kalacak şekilde hesaplandı. [yol, dikey kaydırma]
-const HAMLE_KAMERA = {
-  GENIS: [[[0, 0, 0, 0.1, 35.6, 0, 50], [1, 0, 0, 0.1, 34.2, 4, 49]], 0.23], // bütün tahta: izleyici taşların yerini bir bakışta görür
-  ACILIS: [[[0, 0, 0, 0.2, 34.2, -4, 47], [1, 0, 0, 0.2, 32, 3, 45]], 0.22], // Nf3 Nc6 Bb5 Nf6: iki kanat birden
-  K3: [[[0, -1.96, 0.45, -1.15, 13.96, 0, 22.8], [1, -1.96, 0.45, -1.15, 12.66, 8, 21.2]], 0.42], // O-O
-  K4: [[[0, -2.34, 0.45, 2.26, 10.43, -18, 18.8], [1, -2.34, 0.45, 2.26, 9.46, -10, 17.2]], 0.42], // Ng4
-  K5: [[[0, -2.53, 0.45, 0.76, 9.84, 14, 18.8], [1, -2.53, 0.45, 0.76, 8.92, 22, 17.2]], 0.42], // h3
-  K6: [[[0, -4.14, 0.45, 3.71, 9.84, -22, 18.8], [1, -4.14, 0.45, 3.71, 8.92, -14, 17.2]], 0.42], // h5
-  K7: [[[0, -2.68, 0.45, 0.66, 9.84, 12, 18.8], [1, -2.68, 0.45, 0.66, 8.92, 20, 17.2]], 0.36], // hxg4
-  K8: [[[0, -2.59, 0.45, 2.09, 12.43, -18, 18.8], [1, -2.59, 0.45, 2.09, 11.27, -10, 17.2]], 0.42], // hxg4
-  K9: [[[0, -1, 0.45, -1.4, 9.84, -4, 18.8], [1, -1, 0.45, -1.4, 8.92, 4, 17.2]], 0.3], // Ne1
-  K10: [[[0, -0.96, 0.45, 3.37, 16.63, 10, 18.8], [1, -0.96, 0.45, 3.37, 15.08, 18, 17.2]], 0.3], // Qh4
-  K11: [[[0, -1.82, 0.45, -0.4, 9.84, -22, 18.8], [1, -1.82, 0.45, -0.4, 8.92, -14, 17.2]], 0.3], // f4
-  K12: [[[0, -2.5, 0.45, 1.21, 9.84, 14, 18.8], [1, -2.5, 0.45, 1.21, 8.92, 22, 17.2]], 0.42], // g3
-  K13: [[[0, -2.72, 0.45, 1.29, 12.43, -14, 18.8], [1, -2.72, 0.45, 1.29, 11.27, -22, 17.2]], 0.36], // Qh5
-  K14: [[[0, -2.53, 0.45, 2.76, 9.84, 10, 18.8], [1, -2.53, 0.45, 2.76, 8.92, 18, 17.2]], 0.42], // Qxh5
-  K15: [[[0, 2.41, 0.45, 1.7, 12.43, 30, 22.8], [1, 2.41, 0.45, 1.7, 11.27, 22, 21.2]], 0.36], // Bxc6
-  K16: [[[0, -2.82, 0.45, 1.43, 10.43, -6, 18.8], [1, -2.82, 0.45, 1.43, 9.46, 2, 17.2]], 0.42], // Qh1#
+// ana iskelet: hamleler hep aynı yönden, geniş plandan izlenir; kamera kesmeden yaklaşır ve uzaklaşır, renk değişse de akış sürer.
+// anahtar: [sahne sırası, sahne içi zaman, x, z, uzaklık, yön, yükseklik açısı, dikey kaydırma]
+const IZLER = {
+  A: [[1, 0, 0, 0.1, 35.4, -6, 56, 0.215], [2, 0.75, 0, 0.1, 33.8, -3, 56, 0.215], [2, 1.7, -1.3, -1.0, 25, -5, 51, 0.27], [2, 2.2, -1.3, -1.0, 24.6, -6, 51, 0.27], [3, 0.55, 0, 0.1, 34, -5, 56, 0.215], [3, 2.42, 0, 0.1, 33, -3, 56, 0.215]],
+  B: [[4, 0, -1.75, 0.3, 24.4, -9, 51, 0.28], [6, 0.3, -1.75, 0.35, 22.6, -5, 50, 0.275], [6, 1.75, -2.2, 0.1, 17.4, -9, 43, 0.28]],
+  C: [[7, 0, -1.75, 0.3, 22.8, -7, 50, 0.29], [7, 1.1, -1.8, 0.2, 21.4, -6, 49, 0.28], [7, 2.55, 0, 0.1, 34, -4, 56, 0.215], [7, 3.25, 0, 0.1, 33.6, -3, 56, 0.215], [8, 0.9, -1.4, -0.9, 25, -5, 51, 0.27], [8, 3.3, -1.4, -0.9, 23.6, -2, 51, 0.27], [9, 0.42, 0, 0.1, 34, -3, 56, 0.215], [9, 1.82, 0, 0.1, 33, -1, 56, 0.215]],
+  D: [[10, 0, -1.6, -0.7, 25, -7, 51, 0.27], [11, 1.9, -1.6, -0.7, 22.8, -2, 51, 0.27], [11, 4.2, -1.7, -0.7, 21.6, -4, 50, 0.27], [12, 1.2, 0, 0.1, 34, -4, 56, 0.215], [12, 2.45, 0, 0.1, 33.4, -3, 56, 0.215], [13, 0.48, -2.3, 0, 20.4, -9, 45, 0.31], [13, 1.7, -2.3, 0, 18.8, -5, 44, 0.32], [14, 0.45, 1.7, 0.6, 20.6, 3, 45, 0.3], [14, 1.72, 1.8, 0.7, 19, 7, 44, 0.31]],
+  E: [[15, 0, -1.75, -0.1, 25.6, -7, 52, 0.27], [15, 1.35, -1.75, -0.1, 24.6, -5, 52, 0.27], [15, 2.4, 0, 0.1, 34, -4, 56, 0.215], [15, 4.02, 0, 0.1, 33, -2, 56, 0.215]],
 };
 const BAS = SAHNE.reduce((q, c) => [...q, +(q.at(-1) + c.sure).toFixed(3)], [0]), topla = (ad, f) => SAHNE.flatMap((c, i) => (c[ad] || []).map((q, k) => f(q, BAS[i], i, k)));
 export const T = BAS.at(-1), KANCA = BAS[1], SAHNE_BASI = BAS.slice(0, -1);
@@ -115,11 +105,15 @@ export const MATE = MOVES.at(-1), ALIS = MOVES.find((m) => m.takes);
 export const LINES = SAHNE.map((c, i) => ({ at: BAS[i] + 0.04, src: [`${c.ses[0]}.mp3`, c.ses[3] ?? 0, c.ses[1]], words: c.ses[2] }));
 export const SOZLER = topla('soz', ([a, b, soz, kim = null], t0) => ({ at: a < 0 ? -1 : t0 + a, son: b === 99 ? 99 : t0 + b, soz, kim }));
 export const ODAK = topla('odak', ([a, b, kare], t0) => ({ at: t0 + a, son: t0 + b, kare }));
+// amaç: taş inince "kim oynuyor" hapının yerine geçer. etiket: [başla, bitiş, kare, yazı, yer, kim, hedef kare]; hedefli etiketler testte satranç kurallarıyla denetlenir
+export const AMAC = topla('amac', ([a, b, yazi, kim], t0) => ({ at: t0 + a, son: t0 + b, yazi, kim }));
+export const ETIKET = topla('etiket', ([a, b, kare, yazi, yer, kim, hedef = null], t0) => ({ at: t0 + a, son: t0 + b, kare, yazi, yer, kim, hedef }));
 export const MOODS = topla('mood', ([a, m], t0) => [t0 + a, m]);
 export const HATLAR = SAHNE.flatMap((c, i) => (c.isik ? [{ at: BAS[i] + c.isik[0], git: BAS[i] + c.isik[1], son: BAS[i] + c.isik[2], bit: BAS[i] + c.isik[3], z: c.isik[4] }] : []));
+const IZ = Object.fromEntries(Object.entries(IZLER).map(([ad, k]) => [ad, k.map(([i, a, x, z, d, az, el, kay]) => [BAS[i] + a, x, 0.2, z, d, az, el, kay])]));
 export const CEKIM = SAHNE.flatMap((c, i) => c.cekim.map(([a, set, yol, ek = {}], k) => {
-  const bit = c.cekim[k + 1]?.[0] ?? c.sure, [y, kay] = typeof yol === 'string' ? HAMLE_KAMERA[yol] ?? [[[0, 0, 0.4, 0, 20, 0, 30], [1, 0, 0.4, 0, 20, 0, 30]], 0.3] : [yol, 0.27];
-  return { at: BAS[i] + a, son: BAS[i] + bit, set, ad: typeof yol === 'string' ? yol : null, sahne: i, yol: y.map(([u, ...q]) => [BAS[i] + a + u * (bit - a), ...q]), kay, isik: 128, isikEl: 0.72, ...ek };
+  const bit = c.cekim[k + 1]?.[0] ?? c.sure, iz = typeof yol === 'string' ? yol : null;
+  return { at: BAS[i] + a, son: BAS[i] + bit, set, iz, sahne: i, yol: iz ? IZ[iz] : yol.map(([u, ...q]) => [BAS[i] + a + u * (bit - a), ...q, 0.27]), isik: 128, isikEl: 0.72, ...ek };
 }));
 export const IGNELER = SAHNE.flatMap((c, i) => (c.igne || []).map(([k, kare, sag, on, y, a, b, olcek]) => ({ cekim: CEKIM.findIndex((q) => q.sahne === i) + k, kare, sag, on, y, at: BAS[i] + a, var_: BAS[i] + b, olcek })));
 
@@ -129,7 +123,9 @@ export function storyTime(t) {
   return t < KANCA ? MATE.land + 1.2 : t;
 }
 // kırıklar: vuruş gerçek hızda, savrulma ağır çekim; sonraki çekime taşmaz
-export const debrisAge = (m, s, agir) => { const a = s - m.land; return a < 0.07 ? a : 0.07 + (a - 0.07) * (agir ? 0.42 : 0.85); };
+// dilimlenen taş, vuran taş gelmeden hemen önce kesilir
+export const gidis = (m) => m.land - (m.dilim ? 0.13 : 0);
+export const debrisAge = (m, s, agir) => { const a = s - gidis(m); return a < 0.07 ? a : 0.07 + (a - 0.07) * (agir ? 0.42 : 0.62); };
 export const cekimNo = (t) => { let k = 0; CEKIM.forEach((c, i) => { if (c.at <= t + 1e-9) k = i; }); return k; };
 // anahtar kareler arasında durmadan akan yumuşak eğri (monoton Hermite: hedefi aşıp geri dönmez)
 function egri(yol, t, j) {
@@ -138,7 +134,7 @@ function egri(yol, t, j) {
   const h = yol[i + 1][0] - yol[i][0], x = (u - yol[i][0]) / h, x2 = x * x, x3 = x2 * x; return (2 * x3 - 3 * x2 + 1) * yol[i][j] + (x3 - 2 * x2 + x) * h * tg(i) + (3 * x2 - 2 * x3) * yol[i + 1][j] + (x3 - x2) * h * tg(i + 1);
 }
 export function kamera(t, no = cekimNo(t)) {
-  const c = CEKIM[no], [x, y, z, d, az, el] = [1, 2, 3, 4, 5, 6].map((j) => egri(c.yol, t, j)); return { x, y, z, d, az, el, kay: c.kay, isik: c.isik, isikEl: c.isikEl, set: c.set, no };
+  const c = CEKIM[no], [x, y, z, d, az, el, kay] = [1, 2, 3, 4, 5, 6, 7].map((j) => egri(c.yol, t, j)); return { x, y, z, d, az, el, kay, isik: c.isik, isikEl: c.isikEl, set: c.set, no };
 }
 
 // --- taşlar
@@ -146,7 +142,7 @@ export function buildPieces(fen) {
   const list = []; fen.split(' ')[0].split('/').forEach((row, i) => { let f = 0; for (const c of row) { if (/\d/.test(c)) { f += +c; continue; } list.push({ id: list.length, type: c.toLowerCase(), color: c === c.toLowerCase() ? 'b' : 'w', home: 'abcdefgh'[f] + (8 - i), moves: [], gone: null }); f++; } });
   const at = {}; list.forEach((p) => { at[p.home] = p; });
   const oyna = (m, from, to) => { const p = at[from]; delete at[from]; at[to] = p; p.moves.push(m); };
-  MOVES.forEach((m) => { if (m.takes) at[m.takes].gone = m; oyna(m, m.from, m.to); if (m.rok) { const [from, to, a, b] = m.rok; oyna({ ...m, from, to, launch: m.launch + a, land: m.land + b, style: 'leap', rok: null }, from, to); } });
+  MOVES.forEach((m) => { if (m.takes) at[m.takes].gone = m; oyna(m, m.from, m.to); if (m.rok) { const [from, to, a, b] = m.rok; oyna({ ...m, from, to, launch: m.launch + a, land: m.land + b, style: 'asir', rok: null }, from, to); } });
   return list;
 }
 const HGT = { p: 0.8, r: 0.98, n: 1.12, b: 1.36, q: 1.48, k: 1.69 };
@@ -155,17 +151,20 @@ const io = (u, a) => { const k = u ** a; return k / (k + (1 - u) ** a); };
 // taşın o andaki yeri, yüksekliği, eğimi. lean: gidiş yönüne eğim (radyan); taş indiği an kıpırtısız durur
 export function pose(p, s) {
   let sq = p.home, m = null; for (const k of p.moves) { if (s >= k.launch) m = k; if (s >= k.land) sq = k.to; }
-  const B = XZ(sq); let out = { x: B.x, y: 0, z: B.z, lean: 0, dx: 0, dz: 1, air: false, speed: 0 };
+  const B = XZ(sq); let out = { x: B.x, y: 0, z: B.z, lean: 0, dx: 0, dz: 1, air: false, yaw: 0 };
   if (m) {
     const A = XZ(m.from), C = XZ(m.to), dx = C.x - A.x, dz = C.z - A.z, len = Math.hypot(dx, dz), dur = m.land - m.launch; out.dx = dx / len; out.dz = dz / len;
     if (s < m.land) {
-      const u = (s - m.launch) / dur; let e, y, lean;
-      if (m.style === 'leap') { e = io(u, 1.45); y = 1.3 * (4 * e * (1 - e)) ** 0.85; lean = -0.42 * Math.sin(Math.PI * clamp(u * 1.7)) * (1 - u) + 0.34 * Math.sin(Math.PI * clamp((u - 0.35) / 0.65)); }
-      else if (m.style === 'strike') { e = u < 0.42 ? 0.10 * smooth(u, 0, 0.42) : 0.10 + 0.90 * ((u - 0.42) / 0.58) ** 1.7; y = (m.fast ? 0.45 : 0.62) * smooth(u, 0, 0.42) * (1 - ((clamp((u - 0.42) / 0.58)) ** 2.6)); lean = -0.24 * smooth(u, 0, 0.42) * (1 - smooth(u, 0.45, 0.7)) + 0.30 * smooth(u, 0.45, 0.75) * (1 - smooth(u, 0.9, 1)); }
-      else if (m.style === 'sweep') { e = io(u, 2.3); y = 0.17 * smooth(u, 0, 0.16) * (1 - smooth(u, 0.86, 1)); lean = 0.24 * Math.sin(Math.PI * u) * (1 - u) * 1.6 - 0.2 * Math.sin(Math.PI * clamp((u - 0.55) / 0.45)); }
-      else if (m.style === 'dive') { e = u < 0.34 ? 0.02 * smooth(u, 0, 0.34) : 0.02 + 0.98 * io((u - 0.34) / 0.66, 1.7); y = 1.25 * smooth(u, 0, 0.4) * (1 - clamp((u - 0.5) / 0.5) ** 2.8); lean = -0.2 * smooth(u, 0, 0.34) * (1 - smooth(u, 0.38, 0.55)) + 0.34 * smooth(u, 0.42, 0.66) * (1 - smooth(u, 0.86, 1)); }
-      else { e = io(u, 1.9); y = 0.16 * Math.sin(Math.PI * u) ** 0.8; lean = 0.13 * Math.sin(Math.PI * u) * (1 - 1.7 * u); }
-      out = { ...out, x: A.x + dx * e, y, z: A.z + dz * e, lean, air: true };
+      const u = (s - m.launch) / dur, kalk = smooth(u, 0, 0.26), inis = 1 - clamp((u - 0.74) / 0.26) ** 2.2; let e, y, lean, yaw = 0; // her taş önce tahtadan kalkar, sonra yol alır, ağırlığıyla iner
+      if (m.style === 'leap') { e = io(clamp((u - 0.08) / 0.92), 1.5); y = 1.75 * (4 * e * (1 - e)) ** 0.8; lean = -0.36 * Math.sin(Math.PI * clamp(u * 1.6)) * (1 - u) + 0.4 * Math.sin(Math.PI * clamp((u - 0.35) / 0.65)); yaw = 0.55 * Math.sin(Math.PI * smooth(u, 0.1, 1)); } // at: geriye yaslanır, yüksekten atlar
+      else if (m.style === 'strike') { e = u < 0.42 ? 0.10 * smooth(u, 0, 0.42) : 0.10 + 0.90 * ((u - 0.42) / 0.58) ** 1.7; y = 0.8 * smooth(u, 0, 0.42) * (1 - ((clamp((u - 0.42) / 0.58)) ** 2.6)); lean = -0.3 * smooth(u, 0, 0.42) * (1 - smooth(u, 0.45, 0.7)) + 0.34 * smooth(u, 0.45, 0.75) * (1 - smooth(u, 0.9, 1)); }
+      else if (m.style === 'vals') { e = io(clamp((u - 0.12) / 0.8), 2); y = 0.62 * kalk * inis; lean = 0.2 * Math.sin(Math.PI * smooth(u, 0.12, 0.92)) * (1 - 1.4 * smooth(u, 0.3, 0.9)); yaw = 2 * Math.PI * smooth(u, 0.06, 0.94); } // vezir: kendi ekseninde bir tam dönüşle süzülür
+      else if (m.style === 'kay') { e = io(clamp((u - 0.1) / 0.86), 2.4); y = 0.3 * kalk * inis; lean = 0.42 * Math.sin(Math.PI * smooth(u, 0.05, 0.75)) * (1 - 1.5 * smooth(u, 0.35, 0.95)); yaw = 0.7 * Math.sin(Math.PI * smooth(u, 0, 1)); } // fil: çapraza yatarak kayar
+      else if (m.style === 'asir') { e = io(clamp((u - 0.1) / 0.8), 1.7); y = 2.05 * Math.sin(Math.PI * smooth(u, 0.02, 1)) ** 0.9; lean = 0.1 * Math.sin(2 * Math.PI * u); } // rokta kale şahın üstünden aşar
+      else if (m.style === 'sweep') { e = io(clamp((u - 0.12) / 0.8), 2); y = 0.42 * kalk * inis; lean = 0.12 * Math.sin(Math.PI * u) * (1 - 1.6 * u); }
+      else if (m.style === 'dive') { e = u < 0.34 ? 0.02 * smooth(u, 0, 0.34) : 0.02 + 0.98 * io((u - 0.34) / 0.66, 1.7); y = 1.7 * smooth(u, 0, 0.42) * (1 - clamp((u - 0.5) / 0.5) ** 2.8); lean = -0.2 * smooth(u, 0, 0.34) * (1 - smooth(u, 0.38, 0.55)) + 0.38 * smooth(u, 0.42, 0.66) * (1 - smooth(u, 0.86, 1)); yaw = 2 * Math.PI * smooth(u, 0, 0.6); }
+      else { e = io(clamp((u - 0.16) / 0.68), 1.8); y = 0.46 * kalk * inis; lean = 0.16 * Math.sin(Math.PI * smooth(u, 0.12, 0.88)) * (1 - 1.6 * smooth(u, 0.2, 0.9)); } // piyon: kalkar, ilerler, tok diye basar
+      out = { ...out, x: A.x + dx * e, y, z: A.z + dz * e, lean, yaw, air: true };
     }
   }
   return out;
@@ -184,3 +183,5 @@ const hatBul = (t) => HATLAR.find((h) => t >= h.at && t < h.bit);
 export function hat(t) { const h = hatBul(t); return h ? [lerp(h.z, -4.2, smooth(t, h.git, h.son)), smooth(t, h.git - 0.05, h.git + 0.1), 0] : [3.6, 0, 0]; } // [ön uç z, güç, yön]
 export function kaleIsigi(t) { const h = hatBul(t); return h && h.z > 3 ? smooth(t, h.at, h.at + 0.15) : 0; }
 export const moveNo = (s) => { let n = 1; MOVES.forEach((m) => { if (s >= m.launch) n = m.no; }); return n; };
+// renk: kamera kesmeden sürüyorsa stüdyo ışığı kısa bir geçişle değişir; kesmede anında. [önceki set, yeni set, 0..1]
+export function renkGecisi(t, no) { const c = CEKIM[no], o = CEKIM[no - 1]; if (!o || !c.iz || o.iz !== c.iz || o.set === c.set) return [c.set, c.set, 1]; return [o.set, c.set, smooth(t, c.at, c.at + 0.3)]; }

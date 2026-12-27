@@ -3,7 +3,7 @@ python3 ses.py → cikti/ses.wav (-14 LUFS, stereo) ve cikti/zarf.json (maskotun
 import json, os, re, subprocess, wave
 import numpy as np
 SR, KOK = 48000, os.path.dirname(os.path.abspath(__file__)); CIKTI = os.path.join(KOK, 'cikti'); os.makedirs(CIKTI, exist_ok=True)
-Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KANCA:s.KANCA,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HATLAR:s.HATLAR,IGNELER:s.IGNELER,SOZLER:s.SOZLER}))"], cwd=KOK))
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,KANCA:s.KANCA,MOVES:s.MOVES,LINES:s.LINES,CEKIM:s.CEKIM,HATLAR:s.HATLAR,IGNELER:s.IGNELER,SOZLER:s.SOZLER,ETIKET:s.ETIKET,AMAC:s.AMAC}))"], cwd=KOK))
 T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
 sn = lambda d: np.arange(int(d * SR)) / SR
 gurultu = lambda d: r.standard_normal(int(d * SR))
@@ -27,6 +27,10 @@ def kirilma(g=1.0):  # porselen ve lake kırılması: çatırtı + tahtada seken
     for _ in range(46):
         at, f = 0.004 + 1.0 * r.random() ** 2.2, 700 + 3600 * r.random(); q = sn(0.13); i = int(at * SR); k = (np.sin(2 * np.pi * f * q) + 0.5 * np.sin(2 * np.pi * f * 2.71 * q)) * np.exp(-q * (38 + 60 * r.random())); x[i:i + len(k)] += yumusat(k, 0.0006) * 0.42 * r.random() * np.exp(-at * 1.6)
     return yumusat(alt(x, 9000) * g, 0.0006, 0.2)
+def kesik(g=1.0):  # bıçak gibi kesiş: ince metal şırıltısı, ardından düşen ağır parçalar
+    d = 1.4; t = sn(d); x = bant(gurultu(d), 2600, 11000) * np.exp(-t * 26) * 1.5 + sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in [(2210, 0.30, 9), (3370, 0.24, 11), (5130, 0.16, 14), (7450, 0.08, 18)])
+    for at, v in [(0.46, 0.75), (0.63, 0.5), (0.80, 0.3), (0.93, 0.2)]: i = int(at * SR); k = tas(v, 1.5 + 0.5 * r.random())[: len(x) - i]; x[i:i + len(k)] += k
+    return yumusat(x * g, 0.0006, 0.2)
 def akis(d, a, b, g, tepe=0.6):  # hava akışı
     x = gurultu(d); k = np.linspace(0, 1, len(x)); zarf = np.where(k < tepe, (k / tepe) ** 1.8, ((1 - k) / (1 - tepe)) ** 1.3); return yumusat((bant(x, a * 0.4, a) * (1 - k) + bant(x, a, b) * k) * zarf * g, 0.01, 0.04)
 def tel(f, d, g):  # gerilen misina: çekilmiş tel
@@ -51,16 +55,20 @@ for l in Y['LINES']:
     f, a, d = l['src']; x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(KOK, 'ses', f), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), np.float32).astype(float); ekle(ses, yumusat(x, 0.012, 0.04), l['at'])
 def hamle(m, at, havada):
     g, pan = 0.7 + 0.5 * m['amp'], -0.2 if m['to'][0] in 'gh' else 0.1; ekle(fx, akis(havada, 350, 2600, 0.42, 0.8), at - havada, 1, pan); ekle(fx, yanki(tas(g), 0.2), at, 1, pan); ekle(fx, darbe(0.8 * g), at)
-    if m.get('takes'): ekle(fx, yanki(kirilma(1.15 * g), 0.25), at, 1, pan); ekle(fx, darbe(0.8, 66, 30, 1.3), at)
+    if m.get('takes'): ekle(fx, yanki(kesik(1.1 * g), 0.28), at - 0.13, 1, pan) if m.get('dilim') else ekle(fx, yanki(kirilma(1.15 * g), 0.25), at, 1, pan); ekle(fx, darbe(0.8, 66, 30, 1.3), at)
 MV, YAZI = Y['MOVES'], {q['soz']: q['at'] for q in Y['SOZLER']}
 for m in MV:  # önce kare ışığı yanar, sonra taş iner
     hamle(m, m['land'], m['land'] - m['launch'] + 0.05); ekle(fx, yanki(salter(0.34), 0.15), m['launch'] - 0.26)
     if m.get('rok'): ekle(fx, yanki(tas(0.8), 0.2), m['land'] + m['rok'][3], 1, 0.1)
 hamle(next(m for m in MV if m.get('takes')), 0.33, 0.3); hamle(MV[-1], 1.9 + (MV[-1]['land'] - MV[-1]['launch'] - 0.1) / 0.94, 0.45)  # kanca
 SUS0, MAT = Y['LINES'][-2]['at'] + Y['LINES'][-2]['words'][-1][2], MV[-1]['land']  # "Artık çok geç." biter; vezir inene kadar zemin susar
-for at in [c['at'] for c in Y['CEKIM'][1:]]:  # kesmeler sakin, vuruşlar öne çıksın
-    if not SUS0 < at < MAT: ekle(fx, akis(0.22, 700, 6000, 0.15, 0.92), at - 0.2); ekle(fx, darbe(0.32, 110, 46, 0.36), at)
+for o, c in zip(Y['CEKIM'], Y['CEKIM'][1:]):  # kesmeler sakin, vuruşlar öne çıksın; kamera kesmeden sürüyorsa yalnız ışık değişir
+    at = c['at']
+    if c.get('iz') and c['iz'] == o.get('iz'): ekle(fx, yanki(salter(0.4), 0.2), at)
+    elif not SUS0 < at < MAT: ekle(fx, akis(0.22, 700, 6000, 0.15, 0.92), at - 0.2); ekle(fx, darbe(0.32, 110, 46, 0.36), at)
 ekle(fx, darbe(2.1, 62, 27, 1.9), MAT); ekle(fx, yanki(tas(1.5, 0.8), 0.4), MAT)
+for q in Y['ETIKET'] + Y['AMAC']:  # etiket açılırken küçük, tahta bir tık
+    if q['at'] not in [c['at'] for c in Y['CEKIM']]: ekle(fx, yanki(yumusat((np.sin(2 * np.pi * 880 * sn(0.09)) * 0.5 + np.sin(2 * np.pi * 1320 * sn(0.09)) * 0.3) * np.exp(-sn(0.09) * 60), 0.001) * 0.3, 0.12), q['at'] + 0.05)
 for q in Y['IGNELER']: ekle(fx, makara(q['var_'] - q['at'], 0.5), q['at']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), q['var_'] - 0.05)
 for ad in ('HATA ??', '2. HATA ??'): ekle(fx, tel(110, 1.0, 0.5), YAZI[ad])
 for h in Y['HATLAR']:  # h hattı kare kare aydınlanır

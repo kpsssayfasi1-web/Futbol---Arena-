@@ -1,14 +1,16 @@
 # Olta Tuzağı: stüdyo filmi
 
-62 saniyelik dikey satranç Short'u (1080x1920, 60 fps): 16 sahne, 31 çekim (4'ü bütün tahta), 18 hamle.
+62 saniyelik dikey satranç Short'u (1080x1920, 60 fps): 16 sahne, 23 çekim, 18 hamle.
 
 Anlaşılırlık kuralları (`npm test` denetler):
 - Her hamle tek çekimde başlar ve biter; kamera hep siyahın tarafında durur, tahtanın yönü değişmez.
-- Kalkış ve varış kareleri renklenir ve adları karenin köşesinde yazar; ikisi de hamle boyunca kadrajdadır.
-- Duvarda oynayan taraf ve hamle yazar ("SEN OYNUYORSUN / AT g4").
+- Ana iskelet: hamleler geniş plandan izlenir. Kamera `IZLER` boyunca kesmeden yaklaşıp uzaklaşır; yakın çekim yalnız kancada ve vurucu anlardadır.
+- Kalkış ve varış kareleri renklenir; ikisi de hamle boyunca kadrajdadır. Karelerin içine yazı yazılmaz, harf ve sayılar yalnız tahtanın kenarındadır.
+- Duvarda oynayan taraf ve hamle yazar ("SEN OYNUYORSUN / AT g4"). Taş inince üstteki hap hamlenin amacına döner (`amac`).
+- Etiketler (`etiket`) taşın rolünü söyler: saldırıyor, koruyor, korumasız. Test her birini satranç kurallarıyla denetler.
 - Taşlar titremez, iz ya da silüet bırakmaz.
 - Fikir anlatılırken yalnızca ilgili kareler aydınlık kalır.
-- Fikir çekimleri alçak ve yakındır; hamle çekimlerinde yazının ve iki karenin önü açıktır.
+- Her taşın hareketi kendine özgüdür (`pose`); alınan taş kırılır ya da `dilim` ile kesilir.
 
 - `hikaye.mjs`: `SAHNE` listesi. Her sahne bir anlatım cümlesidir: ses, hamle, duvar yazısı, odak, ışık, olta, kamera. Zamanlar sahnenin başına göredir.
 - `set.mjs`, `taslar.mjs`, `esya.mjs`: stüdyo ve tahta, taşlar ve kırıklar, sözler ve olta iğnesi

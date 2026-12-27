@@ -21,7 +21,7 @@ function yansima() {
   U.uAyna.value = null; R.shadowMap.autoUpdate = false; R.setRenderTarget(aynaRT); R.setClearColor(0, 0); R.clear(); R.render(sahne, aynaCam); R.shadowMap.autoUpdate = true; U.uAyna.value = aynaRT.texture;
 }
 function kare(t, taban = 10) {
-  const no = Y.cekimNo(t), a = Y.kamera(t, no), b = Y.kamera(t + 1 / FPS, no), hiz = Math.abs(b.az - a.az) / 0.7 + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) / 0.07, s0 = Y.storyTime(t), s1 = Y.storyTime(t + 1 / FPS), tasHizi = Math.max(...taslar.taslar.map((p) => { const q = Y.pose(p, s0), w = Y.pose(p, s1); return q.air ? Math.hypot(w.x - q.x, w.y - q.y, w.z - q.z) : 0; })), N = Math.round(taban * clamp(Math.max(hiz, tasHizi / 0.07), 1, 1.8)), bit = (CEKIM[no + 1]?.at ?? T) - 1e-4; set.renk(CEKIM[no].set); son.basla(N);
+  const no = Y.cekimNo(t), a = Y.kamera(t, no), b = Y.kamera(t + 1 / FPS, no), hiz = Math.abs(b.az - a.az) / 0.7 + Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) / 0.07, s0 = Y.storyTime(t), s1 = Y.storyTime(t + 1 / FPS), tasHizi = Math.max(...taslar.taslar.map((p) => { const q = Y.pose(p, s0), w = Y.pose(p, s1); return q.air ? Math.hypot(w.x - q.x, w.y - q.y, w.z - q.z) : 0; })), N = Math.round(taban * clamp(Math.max(hiz, tasHizi / 0.07), 1, 1.8)), bit = (CEKIM[no + 1]?.at ?? T) - 1e-4; set.renk(Y.renkGecisi(t, no)); son.basla(N);
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt((i + 0.5) / N), q = i * ACI, k = (i * 7) % N, r2 = Math.sqrt((k + 0.5) / N), a2 = k * ACI + 1.3, ts = Math.min(bit, t), s = Y.storyTime(ts);
     const p = kamera(ts, no, r * Math.cos(q), r * Math.sin(q), ((i * 0.618) % 1) - 0.5, ((i * 0.7549) % 1) - 0.5); U.uHat.value.set(...Y.hat(ts)); U.uKis.value = Y.kis(ts); set.kareler(Y.squares(s, ts), Y.SQUARES);

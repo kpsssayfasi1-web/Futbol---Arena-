@@ -33,7 +33,7 @@ test('anlaşılırlık: hamleler tek tek; taş görülecek hızda, sonrasında d
 });
 test('anlaşılırlık: her hamle tek çekimde ve siyahın tarafından; kareler kadrajda, yazıların altında değil', () => {
   Y.MOVES.forEach((m) => { const no = Y.cekimNo(m.launch), c = Y.CEKIM[no]; assert.ok(m.launch - c.at >= 0.33, `${m.san} kesmeye çok yakın başlıyor`); assert.ok(c.son - m.land >= 0.35, `${m.san} inince hemen kesiliyor`);
-    for (let t = m.launch - 0.25; t < m.land + 0.35; t += 0.05) { assert.ok(Math.abs(Y.kamera(t).az) <= 50, `${m.san} yön`); [m.from, m.to].filter((q) => q === m.to || t <= m.land).forEach((q) => { const [x, y] = izdusum(t, q, 0); assert.ok(x > 90 && x < 990 && y > 700 && y < 1560, `${m.san} ${q} t=${t.toFixed(2)} x=${x | 0} y=${y | 0}`); }); } });
+    for (let t = m.launch - 0.25; t < m.land + 0.35; t += 0.05) { assert.ok(Math.abs(Y.kamera(t).az) <= 50, `${m.san} yön`); [m.from, m.to].filter((q) => q === m.to || t <= m.land).forEach((q) => { const [x, y] = izdusum(t, q, 0); assert.ok(x > 90 && x < 990 && y > 640 && y < (q === m.to ? 1560 : 1610), `${m.san} ${q} t=${t.toFixed(2)} x=${x | 0} y=${y | 0}`); }); } });
 });
 test('taş indiği an kıpırtısız durur', () => { Y.buildPieces(Y.FEN).forEach((p) => { for (let s = 0; s < Y.T; s += 1 / 30) { const q = Y.pose(p, s); if (!q.air) assert.ok(q.y === 0 && q.lean === 0 && Number.isInteger(q.x - 0.5), `${p.type} ${p.home} s=${s}`); } }); });
 test('kareler ve kamera her an sonlu; çekim içinde sıçrama yok', () => {
@@ -43,8 +43,19 @@ test('yön duygusu: matın ters açısı dışında hiçbir kesmede bakış 45 d
   Y.CEKIM.slice(1).forEach((c, i) => { const o = Y.CEKIM[i], a = Y.kamera(o.son - 0.001, i).az, b = Y.kamera(c.at, i + 1).az; if (Math.abs(a) > 90 || Math.abs(b) > 90) return; assert.ok(Math.abs(a - b) <= 45, `${c.at.toFixed(1)}: ${a | 0} -> ${b | 0}`); });
   assert.ok(Y.CEKIM.filter((c, i) => Math.abs(Y.kamera(c.at, i).az) > 90).length <= 1);
 });
-test('bütün tahta en az üç ayrı planda, en az 0,9 sn görünür', () => {
-  const genis = Y.CEKIM.filter((c) => c.son - c.at >= 0.9 && [c.at, (c.at + c.son) / 2, c.son - 0.01].every((t) => ['a1', 'a8', 'h1', 'h8'].every((q) => { const [x, y] = izdusum(t, q, 0); return x > 40 && x < 1040 && y > 640 && y < 1600; }))); assert.ok(genis.length >= 3, `${genis.length} geniş plan`);
+test('tahta hâkimiyeti: hamleler hep siyahın tarafından ve geniş plandan; bütün tahta sürenin en az beşte birinde görünür', () => {
+  Y.MOVES.forEach((m) => { const c = Y.CEKIM[Y.cekimNo(m.launch)]; assert.ok(c.iz, `${m.san} yakın çekimde`); for (let t = m.launch; t <= m.land; t += 0.05) { const k = Y.kamera(t); assert.ok(Math.abs(k.az) <= 12 && k.el >= 42, `${m.san} yön ${k.az.toFixed(0)}`); } });
+  let n = 0, tam = 0; for (let t = 0; t < Y.T; t += 0.1) { n++; if (['a1', 'a8', 'h1', 'h8'].every((q) => { const [x, y] = izdusum(t, q, 0); return x > 20 && x < 1060 && y > 560 && y < 1650; })) tam++; } assert.ok(tam / n >= 0.2, `${(100 * tam / n) | 0}%`);
+});
+test('etiketler satranç kurallarına uyar: saldıran, koruyan, korumasız ve kapalı kare', () => {
+  Y.ETIKET.forEach((e) => { const g = new Chess(Y.FEN); Y.MOVES.filter((m) => m.land <= e.at).forEach((m) => g.move({ from: m.from, to: m.to })); assert.ok(!Y.MOVES.some((m) => m.land > e.at && m.launch < e.son - 0.25 && [m.from, m.to].includes(e.kare)), `${e.kare} ${e.yazi} sırasında oynanıyor`);
+    const taraf = e.kim === 'sen' ? 'b' : 'w', rakip = taraf === 'b' ? 'w' : 'b', q = `${e.at.toFixed(1)} ${e.kare} ${e.yazi}`; if (e.yer === 'kare') assert.equal(g.get(e.kare), undefined, q); else assert.equal(g.get(e.kare)?.color, taraf, q);
+    if (e.hedef) assert.ok(g.attackers(e.hedef, taraf).includes(e.kare), q); if (e.yazi === 'KORUMASIZ') { assert.equal(g.attackers(e.kare, taraf).length, 0, q); assert.ok(g.attackers(e.kare, rakip).length > 0, q); } if (e.yazi === 'TEHLİKEDE') assert.ok(g.attackers(e.kare, rakip).length > 0, q); if (e.yazi === 'KORUYOR') assert.equal(g.attackers(e.hedef, taraf).length, 1, q);
+    if (e.yazi === 'KAÇIŞ KARESİ') { const k = new Chess(g.fen().replace(' w ', ' b ').replace(/ [a-h][36] /, ' - ')); k.move('Qh1+'); assert.ok(k.moves().includes('Kf2'), q); } if (e.yazi === 'ÖNÜ AÇILDI') assert.ok(['h7', 'h6', 'h5', 'h4', 'h3', 'h2', 'h1'].every((k) => !g.get(k)), q); });
+});
+test('amaç ve etiketler okunacak kadar durur, ekrandan taşmaz', () => {
+  Y.ETIKET.forEach((e) => { assert.ok(e.son - e.at >= 0.85, `${e.yazi} ${(e.son - e.at).toFixed(2)}`); for (const t of [e.at, e.son - 0.01]) { const [x, y] = izdusum(t, e.kare, 0.7); assert.ok(x > 20 && x < 1000 && y > 640 && y < 1600, `${e.kare} ${e.yazi} x=${x | 0} y=${y | 0}`); } });
+  Y.AMAC.forEach((e, i) => { assert.ok(e.son - e.at >= 0.5 || Y.AMAC[i + 1]?.at === e.son, e.yazi); const w = Y.SOZLER.find((q) => q.kim && q.at <= e.at && q.son > e.at); assert.ok(!w || w.kim === e.kim, e.yazi); });
 });
 test('hamleler YouTube başlığının üstüne iner; duvar yazısı anlatımı tekrar etmez', () => {
   Y.MOVES.forEach((m) => { const [, y] = izdusum(m.land, m.to, 0); assert.ok(y <= 1440, `${m.san} y=${y | 0}`); });
