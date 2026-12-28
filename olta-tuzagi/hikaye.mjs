@@ -10,7 +10,10 @@ export const XZ = (sq) => ({ x: 3.5 - 'abcdefgh'.indexOf(sq[0]), z: +sq[1] - 4.5
 const kare = (t) => Math.round(t * FPS) / FPS; // hamleler tam karede başlar ve biter: konuş ile tok sesi aynı kareye düşer
 
 // --- üç renk: hazırlık mavi, tuzak yeşil, mat koyu kırmızı. [fon, açık kare, koyu kare, kenar]
-export const SETLER = { hazirlik: ['#1c45bd', '#8fa6ee', '#2443a0', '#07153f'], tuzak: ['#0c7758', '#86c4a8', '#1a6b50', '#03291f'], mat: ['#8a0f1c', '#c9716f', '#651520', '#2c0307'] };
+// görünüm denemesi (?g=): 0 ilk demo, a derin renk, b kum rengi açık kare
+export const GOR = new URLSearchParams(globalThis.location?.search).get('g') || '0';
+export const SETLER = GOR === 'a' ? { hazirlik: ['#17389c', '#6f88d6', '#1a3185', '#040b26'], tuzak: ['#0a5f47', '#5fa386', '#0f4d39', '#021812'], mat: ['#7a0c18', '#bd6660', '#560f19', '#1c0204'] }
+  : GOR === 'b' ? { hazirlik: ['#17389c', '#cbbb9c', '#223f9e', '#040b26'], tuzak: ['#0a5f47', '#cbbb9c', '#11583f', '#021812'], mat: ['#7a0c18', '#cbbb9c', '#701420', '#1c0204'] } : { hazirlik: ['#1c45bd', '#8fa6ee', '#2443a0', '#07153f'], tuzak: ['#0c7758', '#86c4a8', '#1a6b50', '#03291f'], mat: ['#8a0f1c', '#c9716f', '#651520', '#2c0307'] };
 
 // --- sahneler
 // ses: [dosya, süre, kelimeler, dosyada başlangıç]; parca: altyazı parçalarının kelime sayıları
@@ -88,7 +91,7 @@ export const ISTEK = topla('isaret', ([a, b, tur, k, ek = null], t0) => ({ at: +
 export const FOV = 26, KENAR = 4.35, EN = 0.95; // KENAR: tahta bloğunun yarı eni; EN: tahtanın ekran genişliğindeki payı
 const EL = 65, RAD = Math.PI / 180, YARI_EN = Math.tan(FOV / 2 * RAD) * 1080 / 1920;
 export const ANA = { x: 0, y: 0, z: 0, d: KENAR / (YARI_EN * EN) + KENAR * Math.cos(EL * RAD), az: 0, el: EL, kay: 0.015 };
-const YAKIN_KARE = { g4: { x: -2.85, y: 0, z: -0.7, d: 18.5, az: 0, el: 54, kay: 0.20, gir: 0.4 }, g1: { x: -2.2, y: 0.5, z: -3.2, d: 13.5, az: 0, el: 40, kay: 0.12, gir: 0.5 } }; // gir: süzülme süresi
+const YAKIN_KARE = { g4: { x: -2.85, y: 0, z: -0.7, d: 18.5, az: 0, el: 54, kay: 0.26, gir: 0.4 }, g1: { x: -2.2, y: 0.5, z: -3.2, d: 13.5, az: 0, el: 40, kay: 0.12, gir: 0.5 } }; // gir: süzülme süresi
 export const YAKIN = topla('yakin', ([a, b, k], t0) => ({ at: t0 + a, son: b === 99 ? 999 : t0 + b, ...YAKIN_KARE[k] }));
 const suz = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * x * (x * (6 * x - 15) + 10); }; // yumuşak kalkış ve duruş
 export const yakinlik = (t) => YAKIN.reduce((q, y) => Math.max(q, suz(t, y.at, y.at + y.gir) * (1 - suz(t, y.son - y.gir, y.son))), 0);
