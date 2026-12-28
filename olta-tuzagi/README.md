@@ -1,34 +1,36 @@
 # Olta Tuzağı: stüdyo filmi
 
-62 saniyelik dikey satranç Short'u (1080x1920, 60 fps): 16 sahne, 23 çekim, 18 hamle.
+63 saniyelik dikey satranç Short'u (9:16, 60 fps): 16 sahne, 18 hamle, siyahın gözünden.
 
-Anlaşılırlık kuralları (`npm test` denetler):
-- Her hamle tek çekimde başlar ve biter; kamera hep siyahın tarafında durur, tahtanın yönü değişmez.
-- Ana iskelet: hamleler geniş plandan izlenir. Kamera `IZLER` boyunca kesmeden yaklaşıp uzaklaşır; yakın çekim yalnız kancada ve vurucu anlardadır.
-- Kalkış ve varış kareleri renklenir; ikisi de hamle boyunca kadrajdadır. Karelerin içine yazı yazılmaz, harf ve sayılar yalnız tahtanın kenarındadır.
-- Duvarda oynayan taraf ve hamle yazar ("SEN OYNUYORSUN / AT g4"). Taş inince üstteki hap hamlenin amacına döner (`amac`).
-- Etiketler (`etiket`) taşın rolünü söyler: saldırıyor, koruyor, korumasız. Test her birini satranç kurallarıyla denetler.
-- Oynanmayan taşlar tepki verir (`tepki`, `tepki.mjs`): saldıran ve koruyan hedefine eğilir, hedefteki at saldırana döner, alınan taşın yanındakiler bir kez yaslanır, matta şah başını eğer ama devrilmez. Her tepki tek harekettir ve satranç kurallarıyla denetlenir.
-- Her taşın alışı kendinedir: piyon omuz atar (`omuz`), vezir dönerek biçer (`bic`), fil kayarak keser (`kesme`). Alınan taş, iki gövde değdiği anda gider (`temas`).
-- Matta şahın kaçamadığı kareler sırayla kararır (`kapali`).
-- Taşlar titremez, iz ya da silüet bırakmaz.
-- Fikir anlatılırken yalnızca ilgili kareler aydınlık kalır.
-- Her taşın hareketi kendine özgüdür (`pose`); alınan taş kırılır ya da `dilim` ile kesilir.
+Kurallar (`npm test` denetler):
+- **Ana plan:** bütün hamleler aynı, kıpırdamayan plandan oynanır (yataydan 65 derece). 64 kare ve bütün taşlar kadrajdadır, tahta genişliğin %95'ini doldurur. Sürenin en az %80'i bu planda geçer.
+- **Yakın plan** yalnız üç yerdedir (4...Ag4, 6.hxg4, mat), her biri en fazla 1,5 sn. Kesme yoktur; kamera süzülerek girer ve aynı yoldan çıkar. Kanca (ilk 5,75 sn) ayrıdır.
+- **Renk dili:** kırmızı ok = tehdit, mavi ok = koruma, krem ok = açık hat, krem halka = kaçış karesi, kırmızı çarpı = kapanan kare. Son hamlenin iki karesi kendi renginin 18 puan açık tonudur. Işıma ve sarı kare yoktur.
+- **Oklar elle yazılmaz:** `hikaye.mjs` yalnız soruyu verir (`isaret: [başla, bitiş, tür, kare]`), `isaret.py` cevabı python-chess ile hesaplayıp `isaretler.mjs` dosyasına yazar.
+- **Hamle:** çıkış karesi açılır, taş kalkar, gider, konar; 0,45-0,55 sn. Konuş ile Ses C aynı karededir. Sonraki 0,6 saniyede hiçbir şey oynamaz.
+- **Kırılma** yalnız 6.hxg4'tedir, 0,6 sn sürer. Öbür alınan taşlar sessizce silinir.
+- **Zemin** üç renktir: hazırlık mavi, tuzak yeşil, mat koyu kırmızı.
+- **Yazı** ekranın üst dörtte birindedir ve hiçbir taşa değmez. Karelerin içine yazı yazılmaz.
+- **"??"** yalnız `motor.json`'da (Stockfish) ağır hata çıkan hamlelerde kullanılır.
 
-- `hikaye.mjs`: `SAHNE` listesi. Her sahne bir anlatım cümlesidir: ses, hamle, duvar yazısı, odak, ışık, olta, kamera. Zamanlar sahnenin başına göredir.
-- `set.mjs`, `taslar.mjs`, `esya.mjs`: stüdyo ve tahta, taşlar ve kırıklar, sözler ve olta iğnesi
-- `katman.mjs`, `maskot.js`: konuşma balonu, hamle çizgisi, kanal maskotu
-- `son.mjs`, `main.mjs`: son renk, kare çizimi
+Dosyalar:
+- `hikaye.mjs`: sahneler, hamleler, kamera, renkler. Zamanlar sahnenin başına göredir
+- `isaret.py`, `isaretler.mjs`, `isaret.mjs`: işaretlerin hesabı, sonucu, çizimi
+- `motor.py`, `motor.json`: hamlelerin Stockfish değerlendirmesi
+- `set.mjs`, `taslar.mjs`, `tepki.mjs`, `esya.mjs`: stüdyo ve tahta, taşlar ve kırıklar, şahın baş eğmesi, olta iğnesi
+- `katman.mjs`, `maskot.js`: başlık, altyazı, hamle çizgisi, kanal maskotu
+- `son.mjs`, `main.mjs`: son renk ve gren, kare çizimi (duran sahne bir kez çizilir)
+- `ses.py`, `ses_c.py`: ses kurgusu; kanalın onaylı hamle sesi (main: `chesslab-video/audio/sfx.py`)
 - `model/taslar.py`: taş takımını üretir (gerek: bpy, numpy, scipy, scikit-image)
 
 ```
-npm install
+npm install && pip install chess numpy
+python3 isaret.py                    # hamle ya da işaret zamanı değişince
 npm test
 python3 ses.py                       # cikti/ses.wav, cikti/zarf.json
-node ciz.cjs --kare 0,6.1,18.5       # kontrol kareleri
-node ciz.cjs --video --n 12 --aralik 16.8-23.6,49.6-54 --cikis taslak   # yalnız seçilen parçalar
-node ciz.cjs --video --n 12          # cikti/olta-tuzagi.mp4 (4 çekirdekte yaklaşık 2,5 saat; yarıda kalırsa sürer)
+node ciz.cjs --kare 22,31.5,60       # kontrol kareleri
+node ciz.cjs --video --n 16 --aralik 19.9166667-38.4 --cikis demo   # yalnız bir parça
+node ciz.cjs --video --n 16 --kat 2  # tam video, 2160x3840 (--kat 1.3333: 1440x2560)
 ```
 
-Renkleri değiştirmek için `SETLER`, bir sahneyi değiştirmek için `SAHNE` içindeki satırı yeterlidir. Kısmi değişiklikte yalnızca o sahnenin karelerini `cikti/kareler` içinden silip videoyu yeniden çizdir.
-Playwright ve ffmpeg gerekir. Anlatım sesi (`ses/`) yayınlanan videodandır; diğer sesler `ses.py` içinde üretilir.
+Kare klasörü yarıda kalan çizimi sürdürür; sahne değişince ilgili kareleri `cikti/` içinden sil. Playwright ve ffmpeg gerekir. Anlatım sesi (`ses/`) yayınlanan videodandır.

@@ -1,0 +1,15 @@
+// Bu dosyayı isaret.py yazar (python-chess); elle değiştirme.
+export const ISARETLER = [
+  {"at": 18.12, "son": 20, "tur": "tehdit", "kare": "g4", "ek": null, "n": 7, "ok": [["h3", "g4"]], "cerceve": ["g4"], "halka": [], "carpi": [], "kesik": false, "dolu": ["g4"], "fen": "r1bqkb1r/pppp1ppp/2n5/1B2p3/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 0 5"},
+  {"at": 21.22, "son": 22.53, "tur": "koruma", "kare": "g4", "ek": null, "n": 8, "ok": [["h5", "g4"]], "cerceve": [], "halka": [], "carpi": [], "kesik": false, "dolu": ["g4"], "fen": "r1bqkb1r/pppp1pp1/2n5/1B2p2p/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 w kq - 0 6"},
+  {"at": 28.08, "son": 30.12, "tur": "hat", "kare": "h8", "ek": null, "n": 10, "ok": [["h8", "h1"]], "cerceve": [], "halka": [], "carpi": [], "kesik": false, "dolu": [], "fen": "r1bqkb1r/pppp1pp1/2n5/1B2p3/4P1p1/5N2/PPPP1PP1/RNBQ1RK1 w kq - 0 7"},
+  {"at": 30.4, "son": 32.15, "tur": "tehdit", "kare": "f3", "ek": null, "n": 10, "ok": [["g4", "f3"]], "cerceve": ["f3"], "halka": [], "carpi": [], "kesik": false, "dolu": ["f3"], "fen": "r1bqkb1r/pppp1pp1/2n5/1B2p3/4P1p1/5N2/PPPP1PP1/RNBQ1RK1 w kq - 0 7"},
+  {"at": 30.75, "son": 32.15, "tur": "koruma", "kare": "f3", "ek": null, "n": 10, "ok": [["d1", "f3"], ["g2", "f3"]], "cerceve": [], "halka": [], "carpi": [], "kesik": false, "dolu": ["f3"], "fen": "r1bqkb1r/pppp1pp1/2n5/1B2p3/4P1p1/5N2/PPPP1PP1/RNBQ1RK1 w kq - 0 7"},
+  {"at": 36.59, "son": 38.7, "tur": "tehdit", "kare": "h1", "ek": "b", "n": 12, "ok": [["h4", "h1"]], "cerceve": ["h1"], "halka": [], "carpi": [], "kesik": false, "dolu": [], "fen": "r1b1kb1r/pppp1pp1/2n5/1B2p3/4P1pq/8/PPPP1PP1/RNBQNRK1 w kq - 2 8"},
+  {"at": 40.7, "son": 44.15, "tur": "kacis", "kare": "g1", "ek": "Qh1+", "n": 13, "ok": [], "cerceve": [], "halka": ["f2"], "carpi": [], "kesik": false, "dolu": [], "fen": "r1b1kb1r/pppp1pp1/2n5/1B2p3/4PPpq/8/PPPP2P1/RNBQNRK1 b kq f3 0 8"},
+  {"at": 45.39, "son": 46.57, "tur": "kapandi", "kare": "g1", "ek": "Qh1+", "n": 14, "ok": [], "cerceve": [], "halka": [], "carpi": ["f2"], "kesik": false, "dolu": [], "fen": "r1b1kb1r/pppp1pp1/2n5/1B2p3/4PP1q/6p1/PPPP2P1/RNBQNRK1 w kq - 0 9"},
+  {"at": 49.15, "son": 50.32, "tur": "hat", "kare": "h8", "ek": null, "n": 15, "ok": [["h8", "h5"]], "cerceve": [], "halka": [], "carpi": [], "kesik": true, "dolu": ["h5"], "fen": "r1b1kb1r/pppp1pp1/2n5/1B2p2Q/4PP1q/6p1/PPPP2P1/RNB1NRK1 b kq - 1 9"},
+  {"at": 51.85, "son": 53.07, "tur": "hat", "kare": "h5", "ek": null, "n": 16, "ok": [["h5", "h1"]], "cerceve": [], "halka": [], "carpi": [], "kesik": false, "dolu": [], "fen": "r1b1kb1r/pppp1pp1/2n5/1B2p2q/4PP2/6p1/PPPP2P1/RNB1NRK1 w kq - 0 10"},
+  {"at": 58.05, "son": 65.5, "tur": "koruma", "kare": "h1", "ek": null, "n": 18, "ok": [["h8", "h1"]], "cerceve": [], "halka": [], "carpi": [], "kesik": false, "dolu": ["h1"], "fen": "r1b1kb1r/pppp1pp1/2B5/4p3/4PP2/6p1/PPPP2P1/RNB1NRKq w kq - 1 11"},
+  {"at": 59.4, "son": 65.5, "tur": "kapali", "kare": "g1", "ek": null, "n": 18, "ok": [], "cerceve": [], "halka": [], "carpi": ["f2", "h2"], "kesik": false, "dolu": [], "fen": "r1b1kb1r/pppp1pp1/2B5/4p3/4PP2/6p1/PPPP2P1/RNB1NRKq w kq - 1 11"},
+];

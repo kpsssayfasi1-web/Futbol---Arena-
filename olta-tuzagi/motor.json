@@ -1,0 +1,166 @@
+{
+ "motor": "Stockfish 16",
+ "derinlik": 24,
+ "hamleler": [
+  {
+   "hamle": "1.e4",
+   "once": "+0.35",
+   "sonra": "+0.15",
+   "kayip": 1.8,
+   "isaret": "",
+   "eniyi": "1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7"
+  },
+  {
+   "hamle": "1...e5",
+   "once": "+0.15",
+   "sonra": "+0.29",
+   "kayip": 1.3,
+   "isaret": "",
+   "eniyi": "1... e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 5. Nxc6"
+  },
+  {
+   "hamle": "2.Nf3",
+   "once": "+0.29",
+   "sonra": "+0.25",
+   "kayip": 0.4,
+   "isaret": "",
+   "eniyi": "2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O b5"
+  },
+  {
+   "hamle": "2...Nc6",
+   "once": "+0.25",
+   "sonra": "+0.29",
+   "kayip": 0.4,
+   "isaret": "",
+   "eniyi": "2... Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5"
+  },
+  {
+   "hamle": "3.Bb5",
+   "once": "+0.29",
+   "sonra": "+0.20",
+   "kayip": 0.8,
+   "isaret": "",
+   "eniyi": "3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Nxe5"
+  },
+  {
+   "hamle": "3...Nf6",
+   "once": "+0.20",
+   "sonra": "+0.27",
+   "kayip": 0.6,
+   "isaret": "",
+   "eniyi": "3... Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1"
+  },
+  {
+   "hamle": "4.O-O",
+   "once": "+0.27",
+   "sonra": "+0.22",
+   "kayip": 0.5,
+   "isaret": "",
+   "eniyi": "4. O-O Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5"
+  },
+  {
+   "hamle": "4...Ng4",
+   "once": "+0.22",
+   "sonra": "+1.47",
+   "kayip": 11.2,
+   "isaret": "?!",
+   "eniyi": "4... Nxe4 5. Re1 Nd6 6. Nxe5 Be7 7. Bf1 Nxe5 8. Rxe5"
+  },
+  {
+   "hamle": "5.h3",
+   "once": "+1.47",
+   "sonra": "+1.46",
+   "kayip": 0.1,
+   "isaret": "",
+   "eniyi": "5. h3 Nf6 6. Bxc6 dxc6 7. Nxe5 Bc5 8. d3 g5"
+  },
+  {
+   "hamle": "5...h5",
+   "once": "+1.46",
+   "sonra": "+1.80",
+   "kayip": 2.9,
+   "isaret": "",
+   "eniyi": "5... Nf6 6. Bxc6 dxc6 7. Nxe5 Nd7 8. Nc4 g5 9. d4"
+  },
+  {
+   "hamle": "6.hxg4",
+   "once": "+1.80",
+   "sonra": "-2.85",
+   "kayip": 40.1,
+   "isaret": "??",
+   "eniyi": "6. c3 d5 7. Qa4 dxe4 8. Bxc6+ bxc6 9. Qxc6+ Bd7"
+  },
+  {
+   "hamle": "6...hxg4",
+   "once": "-2.85",
+   "sonra": "-2.70",
+   "kayip": 1.1,
+   "isaret": "",
+   "eniyi": "6... hxg4 7. c3 a6 8. Ba4 gxf3 9. Qxf3 Qh4 10. Qh3"
+  },
+  {
+   "hamle": "7.Ne1",
+   "once": "-2.70",
+   "sonra": "#-7",
+   "kayip": 24.6,
+   "isaret": "??",
+   "eniyi": "7. c3 a6 8. Ba4 gxf3 9. Qxf3 Qh4 10. Qh3 Qxh3"
+  },
+  {
+   "hamle": "7...Qh4",
+   "once": "#-7",
+   "sonra": "#-6",
+   "kayip": -0.0,
+   "isaret": "",
+   "eniyi": "7... Qh4 8. f4 Bc5+ 9. d4 g3 10. Qh5 Bxd4+ 11. Be3"
+  },
+  {
+   "hamle": "8.f4",
+   "once": "#-6",
+   "sonra": "#-3",
+   "kayip": 0.0,
+   "isaret": "",
+   "eniyi": "8. f4 g3 9. Qh5 Bc5+ 10. d4 Bxd4+ 11. Be3 Bxe3+"
+  },
+  {
+   "hamle": "8...g3",
+   "once": "#-3",
+   "sonra": "#-5",
+   "kayip": -0.0,
+   "isaret": "",
+   "eniyi": "8... g3 9. Qh5 Rxh5 10. Bxc6 Qh1#"
+  },
+  {
+   "hamle": "9.Qh5",
+   "once": "#-5",
+   "sonra": "#-2",
+   "kayip": 0.0,
+   "isaret": "",
+   "eniyi": "9. Qh5 Bc5+ 10. d4 Bxd4+ 11. Be3 Bxe3+ 12. Rf2 gxf2+"
+  },
+  {
+   "hamle": "9...Qxh5",
+   "once": "#-2",
+   "sonra": "#-1",
+   "kayip": -0.0,
+   "isaret": "",
+   "eniyi": "9... Qxh5 10. b3 Qh1#"
+  },
+  {
+   "hamle": "10.Bxc6",
+   "once": "#-1",
+   "sonra": "#-1",
+   "kayip": 0.0,
+   "isaret": "",
+   "eniyi": "10. a4 Qh1#"
+  },
+  {
+   "hamle": "10...Qh1#",
+   "once": "#-1",
+   "sonra": "#",
+   "kayip": -0.0,
+   "isaret": "",
+   "eniyi": "10... Qh1#"
+  }
+ ]
+}
