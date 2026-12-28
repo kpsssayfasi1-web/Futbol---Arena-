@@ -10,7 +10,7 @@ const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antia
 const sahne = new THREE.Scene(), set = setKur(sahne, R), taslar = taslarKur(sahne), esya = esyaKur(sahne, FOV), son = sonKur(R); katmanKur(ctx);
 const aynaRT = new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType }), aynaCam = new THREE.PerspectiveCamera(); aynaCam.layers.set(1);
 const cam = new THREE.PerspectiveCamera(FOV, W / H, 1.2, 90), goz = new THREE.Vector3(), sag = new THREE.Vector3(), ust = new THREE.Vector3(), yon = new THREE.Vector3(), VP = new THREE.Matrix4();
-const parlama = (s) => MOVES.reduce((q, m) => { const x = s - m.land; return x > 0 && x < 0.5 && (m.takes || m.mate) ? q + 0.12 * m.amp * Math.exp(-x * 16) : q; }, 0); // vuruş anında ışık; kamera ve taşlar sarsılmaz
+const parlama = (s) => MOVES.reduce((q, m) => { const x = s - Y.gidis(m); return x > 0 && x < 0.5 && (m.takes || m.mate) ? q + 0.12 * m.amp * Math.exp(-x * 16) : q; }, 0); // vuruş anında ışık; kamera ve taşlar sarsılmaz
 function kamera(t, no, lx, ly, ax, ay) {
   const p = Y.kamera(t, no), ap = 0.026 * 0.75, az = p.az * RAD, el = p.el * RAD; cam.position.set(p.x + p.d * Math.sin(az) * Math.cos(el), p.y + p.d * Math.sin(el), p.z + p.d * Math.cos(az) * Math.cos(el)); cam.lookAt(p.x, p.y, p.z); cam.updateMatrixWorld(); goz.copy(cam.position);
   const kaydir = (dx, dy) => { cam.updateProjectionMatrix(); const e = cam.projectionMatrix.elements; e[8] += dx; e[9] += dy; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); }, jx = (2 * ax) / W, jy = (2 * ay) / H; kaydir(jx, p.kay + jy); VP.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);

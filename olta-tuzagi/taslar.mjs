@@ -1,6 +1,7 @@
 // Taşlar: siyah lake ve porselen, krom bilezik. Alınan taş ağır çekimde parçalanır; hareket eden taş iz bırakmaz.
 import * as THREE from 'three';
 import * as Y from './hikaye.mjs';
+import { tepki } from './tepki.mjs';
 import { U, isikYamasi, zar } from './set.mjs';
 const { XZ, MOVES, smooth, clamp, lerp } = Y;
 const [META, BIN] = await Promise.all([fetch('./model/taslar.json').then((r) => r.json()), fetch('./model/taslar.bin').then((r) => r.arrayBuffer())]);
@@ -18,6 +19,15 @@ function malzeme(renk, kirik) {
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(${kirik ? 'mix(roughness,0.42,vO)' : 'roughness'},0.12,met);`).replace('#include <metalnessmap_fragment>', 'float metalnessFactor=met;')
       .replace('#include <opaque_fragment>', `{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.5); outgoingLight+=fr*(uFon*0.8+0.10)*${renk === 'b' ? '0.75' : '0.20'}; outgoingLight*=1.0-uKis*(1.0-texelFetch(uKare,ivec2(clamp(floor(vDw.xz+4.0),0.0,7.0)),0).g)*0.52; }\n#include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => `t${renk}${kirik ? 'k' : ''}`; return m;
+}
+// baş eğme: gövde tabandan yukarı doğru giderek kıvrılır; gölge ve yansıma da aynı gövdeyi kullanır
+function bukulur(g) {
+  const poz = g.attributes.position, nor = g.attributes.normal, kopya = (a) => { const q = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { q[i * 3] = a.getX(i); q[i * 3 + 1] = a.getY(i); q[i * 3 + 2] = a.getZ(i); } return q; }, P0 = kopya(poz), N0 = kopya(nor), P1 = P0.slice(), N1 = N0.slice(), ADIM = 0.01, n = 200;
+  g.setAttribute('position', new THREE.BufferAttribute(P1, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N1, 3)); let son = -1;
+  return (aci, dx, dz) => { if (Math.abs(aci - son) < 1e-5) return; son = aci; const egri = [[0, 0, 0]]; for (let i = 1; i <= n; i++) { const a = aci * smooth(i * ADIM, 0.15, 1.35), [x, y] = egri[i - 1]; egri.push([x + Math.sin(a) * ADIM, y + Math.cos(a) * ADIM, a]); }
+    for (let i = 0; i < P0.length; i += 3) { const h = clamp(P0[i + 1] / ADIM, 0, n - 1.001), k = Math.floor(h), u = h - k, [x, y, a] = egri[k].map((v, j) => lerp(v, egri[k + 1][j], u)), c = Math.cos(a), s = Math.sin(a), r = P0[i] * dx + P0[i + 2] * dz, nr = N0[i] * dx + N0[i + 2] * dz, alt = Math.min(0, P0[i + 1]); // r: eğilme yönündeki uzaklık
+      const r2 = x + r * c, nr2 = nr * c + N0[i + 1] * s; P1[i] = P0[i] + dx * (r2 - r); P1[i + 1] = y - r * s + alt; P1[i + 2] = P0[i + 2] + dz * (r2 - r); N1[i] = N0[i] + dx * (nr2 - nr); N1[i + 1] = N0[i + 1] * c - nr * s; N1[i + 2] = N0[i + 2] + dz * (nr2 - nr); }
+    g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; };
 }
 const AT_YONU = { g8: 3.35, b8: 3.35, g1: 0.2, b1: 0.2 }; // atlar yandan görünür: siluet uzaktan tanınır
 const bakis = (p) => (p.type === 'n' ? AT_YONU[p.home] : p.type === 'b' ? (p.color === 'b' ? -0.7 : -2.4) : 0);
@@ -64,14 +74,16 @@ export function taslarKur(sahne) {
   const aynaM = Object.fromEntries(['w', 'b'].map((c) => { const m = new THREE.MeshStandardMaterial({ ...GOVDE[c], roughness: 0.3 }); m.onBeforeCompile = (sh) => { isikYamasi(sh, '1.0'); // havalanan taşın yansıması söner; tahtada silüet gezmez
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vYuk;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvYuk=instanceMatrix[3].y;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vYuk;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\n{ float k=1.0-smoothstep(0.0,0.22,vYuk); if(k<0.01) discard; gl_FragColor*=k; }'); }; m.customProgramCacheKey = () => 'ayna'; return [c, m]; })), gruplar = [];
-  for (const renk of 'wb') for (const tur of 'prnbqk') { const liste = taslar.filter((p) => p.type === tur && p.color === renk), lo = sekil(META[tur].lo), n = liste.length, ana = new THREE.InstancedMesh(sekil(META[tur]), malzeme(renk), n), golge = new THREE.InstancedMesh(lo, golgeM, n), ayna = new THREE.InstancedMesh(lo, aynaM[renk], n); ayna.instanceMatrix = golge.instanceMatrix; ayna.layers.set(1); ana.receiveShadow = golge.castShadow = true; golge.renderOrder = -4; [ana, golge, ayna].forEach((m) => { m.frustumCulled = false; sahne.add(m); }); gruplar.push({ liste, ana, golge }); }
+  for (const renk of 'wb') for (const tur of 'prnbqk') { const liste = taslar.filter((p) => p.type === tur && p.color === renk), lo = sekil(META[tur].lo), n = liste.length, ana = new THREE.InstancedMesh(sekil(META[tur]), malzeme(renk), n), golge = new THREE.InstancedMesh(lo, golgeM, n), ayna = new THREE.InstancedMesh(lo, aynaM[renk], n); ayna.instanceMatrix = golge.instanceMatrix; ayna.layers.set(1); ana.receiveShadow = golge.castShadow = true; golge.renderOrder = -4; [ana, golge, ayna].forEach((m) => { m.frustumCulled = false; sahne.add(m); }); gruplar.push({ liste, ana, golge, buk: tur === 'k' ? [ana.geometry, lo].map(bukulur) : null }); }
   const r = zar(5), enkaz = taslar.filter((p) => p.gone && META[p.type].kirik).map((p) => { if (p.gone.dilim) { const d = dilimle(p, p.gone, r); d.parca.forEach((q) => sahne.add(q.mesh)); return { m: p.gone, ...d }; } const mat = malzeme(p.color, true); return { m: p.gone, parca: META[p.type].kirik.filter((k, i) => i % 2 === 0).map((k) => { const g = sekil(k, true), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = mesh.visible = false; sahne.add(mesh); return { mesh, ...yorunge(k, g, p, p.gone, r), sol: 0.62 + 0.25 * r() }; }) }; });
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), P2 = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), BIR = new THREE.Vector3(1, 1, 1), YOK = new THREE.Matrix4().makeScale(0, 0, 0), eks = new THREE.Vector3(), fr = new THREE.Frustum(), kure = new THREE.Sphere();
   const don = (p, q) => { Q.setFromAxisAngle(eks.set(0, 1, 0), p.yaw + q.yaw); if (q.lean) Q.premultiply(Q2.setFromAxisAngle(eks.set(q.dz, 0, -q.dx), q.lean)); return Q; };
+  // duran taşın tepkisi: taban kenarının üstünde yatar, tabanı tahtaya gömülmez
+  const yasla = (p, s, buk) => { const k = tepki(p, s, p.yaw), l = Math.hypot(k.lx, k.lz), yon = k.egil ?? [0, 1, 0]; buk?.forEach((f) => f(...yon)); if (k.yaw) Q.setFromAxisAngle(eks.set(0, 1, 0), p.yaw + k.yaw); if (l < 1e-5) return; const x = k.lx / l, z = k.lz / l; Q.premultiply(Q2.setFromAxisAngle(eks.set(z, 0, -x), l)); P.x += x * k.taban * (1 - Math.cos(l)); P.z += z * k.taban * (1 - Math.cos(l)); P.y += k.taban * Math.sin(l); };
   const toz = tozKur(sahne, r);
   return { taslar, guncelle(s, cam, no) {
     fr.setFromProjectionMatrix(M.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-    gruplar.forEach(({ liste, ana, golge }) => { let n = 0; liste.forEach((p, k) => { if ((p.gone && s >= Y.gidis(p.gone)) || gizli[no](p, s)) { golge.setMatrixAt(k, YOK); return; } const q = Y.pose(p, s); M.compose(P.set(q.x, q.y, q.z), don(p, q), BIR); golge.setMatrixAt(k, M); kure.center.set(q.x, q.y + 0.6, q.z); kure.radius = 1.15; if (fr.intersectsSphere(kure)) ana.setMatrixAt(n++, M); }); ana.count = n; ana.instanceMatrix.needsUpdate = golge.instanceMatrix.needsUpdate = true; });
+    gruplar.forEach(({ liste, ana, golge, buk }) => { let n = 0; liste.forEach((p, k) => { if ((p.gone && s >= Y.gidis(p.gone)) || gizli[no](p, s)) { golge.setMatrixAt(k, YOK); return; } const q = Y.pose(p, s); don(p, q); P.set(q.x, q.y, q.z); if (!q.air) yasla(p, s, buk); M.compose(P, Q, BIR); golge.setMatrixAt(k, M); kure.center.set(q.x, q.y + 0.6, q.z); kure.radius = 1.15; if (fr.intersectsSphere(kure)) ana.setMatrixAt(n++, M); }); ana.count = n; ana.instanceMatrix.needsUpdate = golge.instanceMatrix.needsUpdate = true; });
     toz.guncelle(s); enkaz.forEach((e) => { const a = Y.debrisAge(e.m, s, s_kanca(no)), var_ = a >= 0 && a < OMUR && (s_kanca(no) || e.m.land >= Y.CEKIM[no].at); if (e.sog) e.sog.value = smooth(a, 0.12, 0.7); e.parca.forEach((d) => { const f = 1 - smooth(a, d.sol - 0.15, d.sol + 0.1); d.mesh.visible = var_ && f > 0.01; if (!d.mesh.visible) return; const x = Math.min(d.n - 2, a / DT), i = Math.floor(x), u = x - i; d.mesh.position.copy(P.fromArray(d.iz, i * 7).lerp(P2.fromArray(d.iz, i * 7 + 7), u)); d.mesh.quaternion.copy(Q.fromArray(d.iz, i * 7 + 3).slerp(Q2.fromArray(d.iz, i * 7 + 10), u)); d.mesh.scale.setScalar(f); }); });
   } };
 }
