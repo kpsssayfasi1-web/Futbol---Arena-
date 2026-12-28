@@ -5,8 +5,6 @@ Stockfish derinlik 24 · mod: eval · hata yok · 0 uyarı
 ## Hamleler
 
 - Axc2+: en iyi d4c2 (7.15), oynanan 7.15
-- e5: en iyi e7e5 (-0.25), oynanan -0.25
-- Fc4: en iyi g1f3 (0.25), oynanan 0.12
 - Ac6: en iyi g8f6 (0.00), oynanan -0.14
 - Vh5: en iyi d2d3 (0.23), oynanan ilk 3 dışında
 - g6: en iyi g7g6 (0.31), oynanan 0.31
