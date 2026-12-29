@@ -4,6 +4,10 @@ Kanalın videoları 42 formatlık tek bir **format havuzundan** çıkar. Claude 
 seçer, senaryoyu yazar, pozisyonu Stockfish ile doğrular, seslendirmeyi üretir, videoyu ve kapağı hazırlar,
 YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
+> **Senaryo ve kurgu (29 Aralık 2026):** bütün formatlarda ilk cümle, sahne sırası, dönüş ve bitiş
+> `SENARYO-VE-KURGU.md`'ye göre yazılır. Aşağıdaki format akışları konunun içeriğini anlatır; sırada ya da girişte
+> çelişki olursa o dosya geçerlidir.
+
 ## Yeni oturum: "Chesslab için shorts videosu yapalım."
 
 > **Shorts kalite standardı (17 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki görünüm, kurgu, zamanlama ve
@@ -11,7 +15,7 @@ YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
 Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
 
-1. `chess-shorts/GECMIS.md` ve `chess-shorts/YAYIN-PLANI.md` dosyalarını okur.
+1. `chess-shorts/GECMIS.md`, `chess-shorts/YAYIN-PLANI.md` ve `chess-shorts/SENARYO-VE-KURGU.md` dosyalarını okur.
 2. Aşağıdaki seçim kurallarına göre havuzdan bir format ve bir konu seçer.
 3. Seçtiği formatı ve konuyu tek cümleyle söyler, onay beklemeden üretime başlar.
 4. Video bitince teslim eder (ev kuralı 8), `GECMIS.md`'ye bir satır ekler, commit edip `main`'e gönderir.
@@ -159,11 +163,11 @@ Kısa ve etkileşimli bir format.
 Bir açılıştaki yaygın tuzak: rakibin doğal görünen hatası ve cezası.
 
 * Akış:
-  1. açılış hamleleri, hızlı
-  2. tuzak anı (`?` / `??` rozetleri)
+  1. yem hamlesinden hemen önceki pozisyon (yem ilk üç hamledeyse oyunun başı)
+  2. tuzak anı (`?` / `??` rozetleri); doğrusu burada tek cümleyle söylenir ("Oysa atı orada bırakması gerekiyordu.")
   3. ceza
-  4. MAT
-  5. "bu tuzağa düşmemek için…" tek cümle
+  4. rakibin son çaresi (dönüş)
+  5. MAT ya da kazanç; video burada biter
 * Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Açılış Tuzağı. Konu: sen seç (ya da: Fried Liver, Elephant Gambiti).
@@ -561,22 +565,21 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    altındaysa seslendirmeye geçilmez; gerçek ses tahminden kısa çıkabildiği için taslakta ~8:30 hedeflenir.
    `render.js` (2B/eski düzen) ve `chesslab-video/tools/build_gf.py --audio` (3B uzun video) 8 dakikanın altındaki
    seslendirilmiş uzun videoyu üretmez.
-2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir.
-   * **0–5 sn, açılış sahnesi:** videonun en çarpıcı pozisyonu (en güzel feda, en büyük gaf) tahtada gösterilir,
-     sonucu söylenmez. İlk cümle merak uyandıran düz bir cümledir: "Bu hamleyle dünya şampiyonu her şeyi kaybetti."
-   * **5–30 sn, vaat:** videoda ne görüleceği, neden önemli olduğu ve kaç bölüm olduğu. Başlıkta ve kapakta verilen
-     söz burada karşılanır.
+2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir. 29 Aralık 2026'dan beri
+   giriş video türüne göre `SENARYO-VE-KURGU.md` bölüm 5'teki gibidir: sıralamada ilk madde 12. saniyeden önce başlar,
+   deneyde yöntem 60. saniyeden sonra gelir, hikâye en gergin sahneyle açılır.
    * **Yasak:** "Merhaba arkadaşlar", "kanalıma hoş geldiniz", girişte abone çağrısı, uzun kendini tanıtma, logo
      animasyonu, izleyiciye soru.
-3. **Açık döngü:** girişte en büyük anın sonda geleceği söylenir (gerçekten sonda olmalıdır). Her bölüm, bir sonraki
-   bölüme merak bırakan tek bir köprü cümlesiyle biter ("Ama asıl sürpriz bir sonraki oyunda.").
+3. **Bölüm geçişi:** köprü cümlesi bilgi taşır ("Bu tuzakta fil gerekiyordu. Sıradakinde yalnız piyon var.").
+   "Asıl sürpriz bir sonraki oyunda" gibi içi boş söz yazılmaz; ileri söz videoda en çok bir kez verilir ve tutulur.
 4. **Tempo:** her 60–90 saniyede yeni bir olay olur: yeni pozisyon, feda, kamera yakınlaşması, bölüm kartı. Uzun
    sessizlik, aynı pozisyonda bir dakikadan uzun bekleme yoktur.
 5. **Bölümler:** 4–8 bölüm. Açıklamaya kendiliğinden eklenir (YouTube kuralı: ilki 0:00, en az 3 bölüm, her biri en
    az 10 sn). Bölüm adları merak uyandırır ama yanıltmaz.
-6. **Abone çağrısı:** iki kez ve tek cümle: videonun en güçlü anından hemen sonra (yaklaşık %40'ta) ve kapanışta.
-7. **Kapanış:** kısa; son 20 saniye bitiş ekranı içindir. Son cümle izleyiciyi kanaldaki ilgili videoya yönlendirir
-   ("Bir sonraki videoda …"), soru değildir. Mat sonrası özet yoktur.
+6. **Abone çağrısı:** sesli çağrı yok; videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir
+   (`UZUN-VIDEO-STANDARDI.md`).
+7. **Kapanış:** video son bölümün doruğuyla ve en çok bir cümleyle biter. Özet, veda ve soru yoktur. İlgili videoya
+   YouTube'un bitiş ekranı öğeleriyle yönlendirilir; bunlar Studio'da eklenir, videoya çizilmez.
 8. **Başlık:** en fazla 60 karakter, merak + aranan kelime ("satranç", oyuncu ya da açılış adı). 3 başlık önerilir.
    Başlık ve kapak yazısı aynı şeyi tekrar etmez, birbirini tamamlar.
 9. **Kapak (1280x720):** stil ve prompt şablonu `KAPAK-STILI.md`'de (2026-12-15'ten beri). En fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
@@ -752,8 +755,8 @@ izleyici yoruma çağrılmaz; `verify.js` "yorumlara yaz", "yorumda" gibi çağr
 ## Shorts kuralları (2026-12-14'ten beri)
 
 8. **İlk cümle sonucu ya da çelişkiyi söyler** ve ilk karede gösterilir: en fazla 12 kelime, ses 0. saniyede başlar.
-   İlk kare boş olmaz (boş balon, boş tahta yok); kapak kadar dolu olur. Mümkünse önce sonucun karesi gösterilir,
-   sonra başa sarılır.
+   İlk kare boş olmaz (boş balon, boş tahta yok). 29 Aralık 2026'dan beri sonuç yalnız sözle söylenir: ekranda oyunun
+   başladığı tahta durur ve başa sarma yapılmaz (`SENARYO-VE-KURGU.md`, bölüm 3).
 9. **Videonun yaklaşık %60'ında bir kıvrım:** "Ama…", "Asıl mesele şu:" gibi bir dönüş. İzleyiciyi ikinci yarıda tutan budur.
 10. **Her cümle ekranda bir değişiklik:** bir hamle, ok, ışık, görsel ya da yazı. Ekranda 3–4 saniyeden uzun süre
     hiçbir şey değişmez. Tarih anlatılırken tahta beklemez; kitap sayfası, zaman çizgisi ya da harita gösterilir

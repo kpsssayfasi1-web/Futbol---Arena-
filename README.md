@@ -12,6 +12,7 @@ Tarih Tahtası için shorts videosu yapalım.
 "Chesslab" YouTube kanalı için Türkçe satranç Shorts üretici.
 
 - Proje: [`chess-shorts/`](chess-shorts/)
+- Senaryo ve kurgu standardı: [`chess-shorts/SENARYO-VE-KURGU.md`](chess-shorts/SENARYO-VE-KURGU.md)
 - Format havuzu ve kurallar: [`chess-shorts/FORMATLAR.md`](chess-shorts/FORMATLAR.md)
 - Üretilen videolar: [`chess-shorts/GECMIS.md`](chess-shorts/GECMIS.md)
 - Yayın takvimi: [`chess-shorts/YAYIN-PLANI.md`](chess-shorts/YAYIN-PLANI.md)

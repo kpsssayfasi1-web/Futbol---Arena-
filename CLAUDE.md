@@ -69,6 +69,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
 0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (17 Aralık 2026, kanal sahibinin kararı):** her yeni Short
    `vezir-sekiz-piyon` kalitesinde ve görünümünde üretilir (3B lab, tahta `adacayi` + taşlar `klasik`, tek satır balon,
    kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
+   **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
+   ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
@@ -85,8 +87,8 @@ Kullanıcı formatı ya da konuyu söylerse onu kullan.
 Kullanıcı **"Chesslab için uzun video yapalım."** yazınca önce `chess-shorts/UZUN-VIDEO-STANDARDI.md`'yi oku
 (17 Aralık 2026, kanal sahibinin kararı: bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stiliyle,
 `chesslab-video/` 3B motoruyla yapılır; farklı pozisyon/taktiklere geçişte temalı tahta geçişi). Sonra aynı şekilde başla, ama uzun video formatlarından
-(6, 29–42) seç ve FORMATLAR.md'deki "Uzun videolar" kurallarına uy: ilk 30 saniyede en çarpıcı an ve vaat,
-selamlama yok, 4–8 bölüm, her bölüm sonunda köprü cümlesi.
+(6, 29–42) seç, FORMATLAR.md'deki "Uzun videolar" kurallarına ve senaryoda `chess-shorts/SENARYO-VE-KURGU.md` bölüm 4–5'e uy:
+selamlama ve yöntem anlatan giriş yok, sıralamada ilk madde 12. saniyeden önce, her bölümde bir dönüş, sonda özet yok.
 
 **Uzun video süresi (18 Aralık 2026, kanal sahibinin kararı): her uzun video en az 8 dakikadır (8:00 ve üstü), kesin kural.**
 Ara reklam 8 dakikada açılır. Bu yüzden konu ve bölümler baştan 8+ dakikayı dolduracak zenginlikte seçilir; içerik
@@ -118,7 +120,7 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
 - Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
 - **Anlatım dili ve Shorts kuralları (2026-12-14'ten beri, FORMATLAR.md'de 12 madde):** şimdiki zaman, en fazla 14
   kelimelik cümle, sesli hamle listesi yok (Short'ta en fazla 3 kare adı), taşın rengi söylenir, hamlenin amacı söylenir,
-  tek ana benzetme, abartı kelimesi yok (efsane, şok, inanılmaz…). İlk cümle sonucu/çelişkiyi söyler ve ilk kare dolu olur;
+  tek ana benzetme, abartı kelimesi yok (efsane, şok, inanılmaz…). İlk cümle sonucu/çelişkiyi söyler, ilk kare oyunun başladığı dolu tahtadır (başa sarma yok);
   %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
   video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İtirazı kapatan, hemen cevaplanan
   tek bir soru izinlidir.

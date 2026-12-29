@@ -4,8 +4,8 @@ Kanal sahibi, bundan sonraki bütün uzun videoların **GPT-6.3 – Claude Fable
 yapılmasını istedi ("İki Yapay Zekâ Satranç Oynadı", 7:24, `chesslab-video/`). Bu dosya o videoda uygulanan görünümü,
 ses ve zamanlama iş akışını ve kontrolü toplar.
 
-* FORMATLAR.md'deki uzun video kuralları geçerliliğini korur: ilk 30 saniye, açık döngü, köprü cümleleri, süre ve
-  anlatım dili.
+* **Senaryo ve kurgu (29 Aralık 2026):** ilk 30 saniye, bölüm sırası, dönüşler, köprü ve bitiş `SENARYO-VE-KURGU.md`'dedir
+  (bölüm 4 ve 5) ve orada yazan geçerlidir. FORMATLAR.md'deki süre ve anlatım dili kuralları da geçerliliğini korur.
 * **Süre: her uzun video en az 8 dakikadır (18 Aralık 2026, kanal sahibinin kararı).** Senaryo taslağında
   (`python3 tools/build_gf.py`, tahmini zamanlama) toplam süre ~8:30 hedeflenir; gerçek ses tahminden yaklaşık %19
   kısa çıkar (GPT – Fable videosunda 9,1 dk tahmin, 7,4 dk ses), rapor bu yüzden "sesle tahmini" süreyi de yazar.
@@ -64,12 +64,14 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
 
 ## 2. Giriş (ilk 30 saniye)
 
-* **İlk kare dolu:** video, doruk pozisyonuyla açılır (örnekte son mat). Siyahtan açılmaz; selamlama yoktur.
-* İlk 30 saniyede şunlar gösterilir:
-  * iki taraf (VS levhaları)
-  * sonuç
-  * videoda ne olacağı (çipler: dönüm noktası, kaçan fırsat, çatal…)
-* Sonra "Şimdi ilk hamleye dönelim." gibi tek bir köprü cümlesi gelir ve tarama geçişiyle 1. bölüme geçilir.
+29 Aralık 2026'da değişti. Ne söyleneceği `SENARYO-VE-KURGU.md` bölüm 5'te, video türüne göre yazılıdır:
+
+* **İlk kare dolu:** siyahtan açılmaz; selamlama yoktur, tahta hareketlidir.
+* **Sıralama:** ayrı giriş yok, ilk madde 12. saniyeden önce başlar.
+* **Deney:** en şaşırtıcı an oynanır, sonra hemen ilk deneme. Yöntem 60. saniyeden sonra.
+* **Hikâye:** en gergin sahne oynanır ve sonuç söylenmeden kesilir. Tarama geçişiyle olayın başına geçilir.
+* VS levhası ve çip kullanılacaksa hamleler oynanırken görünür; onları okutmak için tahta durmaz.
+* "Şimdi ilk hamleye dönelim." gibi geri dönüş cümlesi söylenmez.
 
 ## 3. Tahta geçişi (bölümler arası)
 
@@ -101,7 +103,7 @@ Motorun kodla yapılan geçişi şöyle işler:
 
 ## 4. Seslendirme ve zamanlama
 
-1. Senaryo `yt-script` becerisiyle (`CLAUDE.md`, "YouTube becerileri") `senaryo/<id>.py` dosyasında yazılır. Her cümle için şunlar tanımlanır:
+1. Senaryo `SENARYO-VE-KURGU.md`'ye göre `yt-script` becerisiyle (`CLAUDE.md`, "YouTube becerileri") `senaryo/<id>.py` dosyasında yazılır. Her cümle için şunlar tanımlanır:
    * balon metni (`s`)
    * okunuş (`tts`)
    * vurgulu kelimeler (`hi`)
