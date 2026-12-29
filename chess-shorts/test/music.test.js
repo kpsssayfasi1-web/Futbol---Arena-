@@ -1,7 +1,7 @@
 // Arka plan müziği: konuşmanın altında kalır, dönüş ve doruktan önce susar, kısa parça video boyunca sürer.
 const test = require('node:test');
 const assert = require('node:assert');
-const { underscore, quietSpans, MUSIC } = require('../src/music');
+const { underscore, quietSpans, composerArgs, MUSIC } = require('../src/music');
 
 const SR = 1000;
 const tone = (sec, amp) => Float32Array.from({ length: sec * SR }, (_, i) => amp * Math.sin(i * 0.7));
@@ -47,4 +47,12 @@ test('sessiz aralık sahnenin sonundaki duraklamadır', () => {
   const steps = [{ t1: 4, pause: 0 }, { t1: 9, pause: 0.5 }, { t1: 12, pause: 0.2 }, { t1: 15, pause: 1 }];
   assert.deepStrictEqual(quietSpans(steps), [[8.5, 9]], 'kısa duraklama ve son sahne sayılmaz');
   assert.ok(MUSIC.minQuiet > 0.2);
+});
+
+test('besteciye format ya da senaryodaki hava ve son iki an verilir', () => {
+  const steps = [{ t1: 5, pause: 0.5 }, { t1: 9, pause: 0.5 }, { t1: 14, pause: 1 }, { t1: 18, pause: 0 }];
+  const timeline = { id: 'x', duration: 20, steps };
+  const auto = composerArgs({ subtitle: 'Açılış Tuzağı' }, timeline, 'm.wav');
+  assert.deepStrictEqual(auto, ['--ad', 'x', '--sure', '20.000', '--anlar', '9.000,14.000', '--format', 'Açılış Tuzağı', '--cikti', 'm.wav']);
+  assert.ok(composerArgs({ subtitle: 'Açılış Tuzağı', muzik: 'zafer' }, timeline, 'm.wav').join(' ').includes('--ruh zafer'));
 });

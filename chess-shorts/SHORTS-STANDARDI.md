@@ -68,7 +68,8 @@ dosya geçerlidir.
    `lanesAt`, `label.at`; sahne başından saniye). Hamleler arası en az ~0,95 sn.
 6. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
    Halka, ok ve etiket zamanları kaydırılmaz.
-7. Müzik: `muzik/uret.py` ile video süresi + 2 sn'lik parça, `chess-shorts/muzik/<id>.ogg`. `render.js` kendiliğinden koyar.
+7. Müzik: `render.js` konuya göre kendiliğinden besteler (`muzik/bestele.py`). Formatın havası konuya uymuyorsa senaryoya
+   `"muzik": "gerilim"` gibi yazılır.
 8. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
    o yer görünüyorsa ses yeniden üretilmez.
 

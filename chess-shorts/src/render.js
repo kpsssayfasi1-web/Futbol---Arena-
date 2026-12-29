@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Usage: node src/render.js scripts/saavedra.json [--stills 2,10,20] [--cover] [--workers 4]
-//        [--music synth|none|path.mp3] (varsayılan: muzik/<id>.ogg) [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
+//        [--music synth|none|path.mp3] (varsayılan: konuya göre bestelenir) [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 const { chromium } = require('playwright');
 const { build } = require('./build');
 const { mix, writeWav, mouthEnvelope } = require('./audio');
-const { musicFileFor } = require('./music');
+const { composeMusic } = require('./music');
 const { writeVoiceoverSheet } = require('./voiceover');
 const { writePublishSheet } = require('./publish');
 const { verifyScript, writeReport } = require('./verify');
@@ -215,9 +215,9 @@ async function main() {
   const outDir = path.join(ROOT, 'build', timeline.id);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const music = args.music || musicFileFor(timeline.id);
-  if (!music && timeline.meta.modern) console.warn(`UYARI: arka plan müziği yok. Her videoda müzik olur: muzik/README.md (chess-shorts/muzik/${timeline.id}.ogg)`);
-  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music: music || 'synth' });
+  // yeni videolarda müzik konuya göre bestelenir (muzik/README.md); eski videolar kendi zeminini korur
+  const music = args.music || (timeline.meta.modern ? composeMusic(script, timeline, path.join(outDir, 'muzik.wav')) : 'synth');
+  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music });
   if (audio.voice) timeline.envelope = mouthEnvelope(audio.voice, fps);
   const wavFile = path.join(outDir, 'audio.wav');
   writeWav(wavFile, audio.samples);

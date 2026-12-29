@@ -107,9 +107,9 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 - **18 Aralık 2026 – Müzik:** kanal sahibi arka plan müziği istedi. Uzun videolarda (GPT videosu hariç) özgün,
   kodla bestelenmiş, telifsiz müzik çalar (`audio/music.py`): bölüm havası senaryodaki `MUSIC` sözlüğünden gelir,
   konuşmanın ~21 dB altında durur ve konuşurken kısılır (`tools/finish_gf.py`, `--no-music` ile kapanır). Shorts müziksiz.
-- **29 Aralık 2026 – Müzik (öncekinin yerine geçer):** Shorts dahil her videoda müzik var. Parçalar `muzik/uret.py` (ACE-Step) ile üretilir,
-  `audio/parca/<ID>/<hava>.ogg` olarak durur, `audio/music_dosya.py` bölümlere yerleştirir. Kurallar: `../muzik/README.md`,
-  test: `python3 tools/test_muzik.py`. 18 ve 19 Aralık tarihli müzik maddeleri yalnız eski videolar içindir.
+- **29 Aralık 2026 – Müzik (öncekinin yerine geçer):** Shorts dahil her videoda müzik var. Müziği `../muzik/bestele.py` besteler,
+  hazır parça ve yapay zekâ müzik modeli kullanılmaz. Senaryoda `MUSIC` = bölüm -> gerilim, sinsi, duygu, rekabet, gizem, zafer;
+  Short kesitinde `MUSIC_SHORT`. Kurallar: `../muzik/README.md`, test: `python3 ../muzik/test_bestele.py`. 18 ve 19 Aralık tarihli müzik maddeleri yalnız eski videolar içindir.
 - **19 Aralık 2026 – Rekabetçi müzik, bitiş:** `audio/music_rekabet.py` (`duello`, `saat`, `arena`, `saat_arena`);
   senaryoda `MUSIC_STYLE` varsa `finish_gf.py` onu `MUSIC` havalarından gelen yoğunluk eğrisiyle çalar. Bitiş ekranı
   **yok** (kanal sahibi istemedi). Ortada bir kez sessiz abone etiketi: satıra `fx="abone"` (`src/gfcards.js`).

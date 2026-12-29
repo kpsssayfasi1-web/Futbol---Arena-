@@ -7,8 +7,8 @@ sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
 
 * **Orkestra, koro ve opera havası yok.** Kanal sahibi ilk örnekleri "hep opera müziği gibi" buldu; daha dramatik ve
   birbirinden farklı müzik istedi. Tarife `orchestra`, `choir`, `strings`, `cello`, `cinematic score` yazılmaz.
-* Art arda iki videoda aynı parça ve aynı hava kullanılmaz. Tablo başlangıçtır; konu isterse `--ek` ile renk eklenir
-  ya da `uret.py`'ye yeni bir hava yazılır.
+* Art arda iki videoda aynı hava kullanılmaz. Aynı havadaki iki video da aynı müziği almaz: ton, tempo, akor, ezgi ve
+  ritim videonun adından türetilir. Yeni bir renk gerekirse `ruhlar.py`'ye yeni hava ya da kalıp yazılır.
 
 | Hava (`--ruh`) | Müzik | Nerede |
 |---|---|---|
@@ -19,27 +19,23 @@ sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
 | `gizem` | Kalimba, çan, sakin elektronik vuruş | Etüt, ilginç bilgi, yanlış bilinen |
 | `zafer` | Epik hip hop, büyük davullar | Feda, geri dönüş, şampiyon |
 
-## Üretim
+## Üretim: müziği biz besteliyoruz
 
-Kaynak: ACE-Step 1.5 XL turbo (Hugging Face, MIT lisansı). Model yaklaşık 11 GB iner; bir dakikalık müzik 4 çekirdekte
-yaklaşık 2 dakikada çıkar.
+**Hazır parça, müzik sitesi ve yapay zekâ müzik modeli (ACE-Step dahil) kullanılmaz** (kanal sahibinin kararı: "ben sürekli
+kontrol edemem, sen üreteceksin"). `bestele.py` akoru, ezgiyi, bası ve ritmi yazar; `calgi.py` her çalgının sesini sıfırdan
+hesaplar. Yalnız `numpy` gerekir. Bir dakikalık müzik yaklaşık 8 saniyede çıkar. Bilinen bir ezgi elle yazılmaz.
 
-```bash
-python3 -m venv /tmp/muzik && /tmp/muzik/bin/pip install torch diffusers transformers accelerate soundfile
-/tmp/muzik/bin/python muzik/uret.py --ruh sinsi --sure 64 --cikti chess-shorts/muzik/<id>.ogg
-```
-
-* **Short:** tek parça, `chess-shorts/muzik/<id>.ogg`. Süre = video süresi + 2 sn. `render.js` onu kendiliğinden koyar;
-  dosya yoksa uyarır. `"pause"` değeri 0,4 sn ve üstü olan sahnenin sonunda (dönüş ve doruktan önce) müzik susar.
-* **Uzun video:** 3–4 hava, her biri 90–180 sn, `chesslab-video/audio/parca/<ID>/<hava>.ogg`. Senaryodaki `MUSIC`
-  her bölüme hava adı verir. Hava bölüm değişince değişir, büyük dönüşte mutlaka değişir. Uzun videodan kesilen Short'un
-  parçası `chesslab-video/audio/parca/<ID>s/short.ogg`.
+* **Short:** `render.js` müziği kendiliğinden besteler. Havayı format seçer (`ruhlar.py` içindeki `FORMAT_RUHU`); konu başka
+  bir duygu istiyorsa senaryoya `"muzik": "gerilim"` gibi yazılır. Müzik sakin başlar, dönüşe kadar yükselir. `"pause"` değeri
+  0,4 sn ve üstü olan sahnenin sonunda susar; son iki sessizliğin (dönüş ve doruk) bittiği anda büyük vuruş gelir.
+* **Uzun video:** senaryodaki `MUSIC` her bölüme yukarıdaki havalardan birini verir, 3–4 hava kullanılır, büyük dönüşte hava
+  mutlaka değişir. `finish_gf.py` besteler. Aynı hava geri gelince aynı ezgi döner. Kesilen Short için `MUSIC_SHORT`.
+* **Dinlemek için:** `python3 muzik/bestele.py --ruh sinsi --ad deneme --sure 60 --anlar 40,52 --cikti deneme.wav`
+* **Test:** `python3 muzik/test_bestele.py`
 * **Düzey:** müzik konuşurken sesin yaklaşık 18 dB altındadır. Konuşma her zaman öndedir.
 
-## Telif ve yayın
+## Telif
 
-* ACE-Step'in üreticisi çıkan müziğin ticari kullanımına izin veriyor. Yine de hiçbir müzik için "uyarı gelmez" denemez:
-  video önce **liste dışı** yüklenir, telif uyarısı yoksa herkese açılır.
-* YouTube yapay zekâ müziğinin bildirilmesini istiyor: yüklerken "değiştirilmiş ya da sentetik içerik" sorusuna **Evet**.
-  Bu, para kazanmayı ve izlenmeyi kısıtlamaz. Teslimde kanal sahibine hatırlatılır.
-* Şarkıcı, grup, film ya da eser adı tarife yazılmaz.
+Müzik her video için yeni yazılır, içinde başkasına ait kayıt yoktur. Kanal sahibinden müzik için ek bir denetim istenmez.
+"Hiç uyarı gelmez" diye söz de verilmez: YouTube'un otomatik taraması nadiren özgün müziği de yanlış eşleştirebilir. Böyle bir
+bildirim gelirse itiraz edilir ve o videonun müziği yeniden bestelenir.

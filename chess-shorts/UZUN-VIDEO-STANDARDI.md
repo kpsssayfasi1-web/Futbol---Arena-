@@ -48,9 +48,9 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
     biraz yükselir ve geri çekilir; böylece tahtanın kenarı balonun ve hamle listesinin altına girmez.
 * **Ses efekti:** her taş inişinde tek bir tok ses çalar. Bunun dışında efekt yoktur. Hiçbir yerde parlama yoktur.
 * **Arka plan müziği (29 Aralık 2026, kanal sahibinin kararı):** her uzun videoda müzik vardır ve hava bölüme göre değişir
-  (senaryoda `MUSIC`: gerilim, sinsi, duygu, rekabet, gizem, zafer). Parçalar kodla bestelenmez; `muzik/uret.py` ile
-  üretilip `chesslab-video/audio/parca/<ID>/` klasörüne konur. Orkestra ve opera havası olmaz. Seçim tablosu, düzey ve
-  telif: `../muzik/README.md`. Eski videoların kodla bestelenen müziği (`music.py`, `music_rekabet.py`) yalnız onları
+  (senaryoda `MUSIC`: gerilim, sinsi, duygu, rekabet, gizem, zafer). Müziği `muzik/bestele.py` nota nota
+  besteler, `finish_gf.py` kendiliğinden koyar; hazır parça kullanılmaz. Orkestra ve opera havası olmaz. Seçim tablosu, düzey ve
+  telif: `../muzik/README.md`. Eski videoların müziği (`music.py`, `music_rekabet.py`) yalnız onları
   yeniden üretmek için durur.
 * **Bitiş (19 Aralık 2026, kanal sahibinin kararı):** videoda **bitiş ekranı çizilmez**; video son cümle ve sonuç bandıyla
   biter. Videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir (`fx="abone"`), sesli çağrı yoktur.

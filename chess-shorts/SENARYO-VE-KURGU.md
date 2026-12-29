@@ -19,7 +19,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | İlk olay | İlk 3 saniyede bir hamle | İlk madde 12. saniyeden önce |
 | Başa dönüş | Yok | Yalnız hikâyede, bir kez, duyurulmadan |
 | Süre | Kural yok, hikâye kadar | En az 8:00, dolgusuz |
-| Müzik | Var, konuya göre tek parça (`muzik/README.md`) | Var, bölüm havasına göre değişir |
+| Müzik | Var, konuya göre bestelenir (`muzik/README.md`) | Var, bölüm havasına göre değişir |
 | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
 
 ## 2. Her videoda geçerli anlatım kuralları

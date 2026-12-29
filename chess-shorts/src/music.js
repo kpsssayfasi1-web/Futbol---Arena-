@@ -1,6 +1,6 @@
 // Arka plan müziği (29 Aralık 2026, kanal sahibinin kararı: her videoda konuya uygun müzik).
-// Parça `muzik/uret.py` ile üretilir ve `chess-shorts/muzik/<id>.ogg` olarak durur (README: muzik/README.md).
-const fs = require('fs');
+// Müziği `muzik/bestele.py` nota nota besteler; hazır kayıt kullanılmaz (kurallar: muzik/README.md).
+const { execFileSync } = require('child_process');
 const path = require('path');
 
 const MUSIC = {
@@ -13,11 +13,24 @@ const MUSIC = {
   loopFade: 2,
   fadeOut: 1.5,
 };
-const MUSIC_DIR = path.join(__dirname, '..', 'muzik');
+const COMPOSER = path.join(__dirname, '..', '..', 'muzik', 'bestele.py');
+const MAX_HITS = 2; // dönüş ve doruk
 const VOICE_ON = 0.02;
 
-function musicFileFor(id, dir = MUSIC_DIR) {
-  return ['.ogg', '.mp3', '.wav'].map((ext) => path.join(dir, id + ext)).find((f) => fs.existsSync(f)) || null;
+// Senaryodaki "muzik" havayı seçer; yoksa format belirler. Büyük vuruşlar son iki sessizliğin bittiği ana oturur.
+function composerArgs(script, timeline, out) {
+  const hits = quietSpans(timeline.steps).slice(-MAX_HITS).map(([, end]) => end.toFixed(3));
+  return ['--ad', timeline.id, '--sure', timeline.duration.toFixed(3), '--anlar', hits.join(','),
+    ...(script.muzik ? ['--ruh', script.muzik] : ['--format', script.subtitle || '']), '--cikti', out];
+}
+
+function composeMusic(script, timeline, out) {
+  try {
+    console.log(execFileSync('python3', [COMPOSER, ...composerArgs(script, timeline, out)], { encoding: 'utf8' }).trim());
+  } catch (e) {
+    throw new Error(`Arka plan müziği bestelenemedi (numpy kurulu mu? pip install numpy): ${e.stderr || e.message}`);
+  }
+  return out;
 }
 
 // Dönüş ve doruktan önceki duraklamalar (sahnenin `pause` alanı). Son sahnenin duraklaması kapanıştır, müzik sürer.
@@ -29,6 +42,7 @@ function quietSpans(steps) {
 
 // Kısa parçayı çapraz geçişle uzatır.
 function extend(music, n, sr) {
+  if (music.length >= n - sr * 0.1) return Float32Array.from({ length: n }, (_, i) => music[i] || 0);
   const out = new Float32Array(n);
   const fade = Math.min(Math.floor(MUSIC.loopFade * sr), Math.floor(music.length / 3));
   const hop = music.length - fade;
@@ -80,4 +94,4 @@ function underscore(music, voice, { sr, quiet = [] }) {
   });
 }
 
-module.exports = { underscore, quietSpans, musicFileFor, MUSIC };
+module.exports = { underscore, quietSpans, composerArgs, composeMusic, MUSIC };
