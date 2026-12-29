@@ -1,7 +1,7 @@
 # Chesslab günlük kanal raporu
 
 `python3 rapor.py` herkese açık YouTube verilerini toplar, ham raporu yazar ve o anki izlenmeleri `gecmis/` klasörüne kaydeder.
-Sonraki çalıştırma artışları bu kayda göre hesaplar. `--kaydetme` kayıt bırakmadan dener. Rakipler ve aramalar `ayarlar.json` içindedir.
+Sonraki çalıştırma artışları bu kayda göre hesaplar. Günlük görev kayıtları depoda değil rapor sayfasında (`gecmis/`) saklar; önce oradan indirir, sonra yenisini ekler. `--kaydetme` kayıt bırakmadan dener. Rakipler ve aramalar `ayarlar.json` içindedir.
 
 - Anahtar burada yoktur; "Youtube" bulut ortamı onu istek çıkarken ekler.
 - Rakipler iki grupta: Türkçe (13) ve Dünya (28; dil adın yanında). Aramalar `[söz, dil]` biçimindedir.
