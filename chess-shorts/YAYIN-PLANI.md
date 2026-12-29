@@ -2,24 +2,59 @@
 
 *13 Aralık 2026'da devir notuna (`DEVIR-NOTU.md`) göre baştan yazıldı. Saatler Türkiye saati (UTC+3).*
 *Bu dönem: 14 Aralık 2026 – 10 Ocak 2027. 4 hafta sonunda verilere göre yeniden ayarlanır (3 aylık taahhüt).*
+*29 Aralık 2026'da kanal sahibinin onayıyla güncellendi: kalan uzun video konuları, haftalık Shorts dağılımı, konu puanlaması ve tempo.*
 
 ## Haftalık düzen
 
 | Gün | Uzun video | Short |
 |---|---|---|
-| Salı | **18:00** | 20:00 (o günün uzun videosundan kesit) |
-| Perşembe | **18:00** | 20:00 (o günün uzun videosundan kesit) |
-| Cumartesi | **13:00** | 20:00 (o günün uzun videosundan kesit) |
-| Pazartesi, Çarşamba, Cuma, Pazar | — | 12:00 |
+| Salı | **18:00** | 20:00 |
+| Perşembe | **18:00** | 20:00 |
+| Cumartesi | **13:00** | 20:00 |
+| Pazartesi, Çarşamba, Cuma | — | 12:00 (ana) ve 20:00 (hafif) |
+| Pazar | — | 12:00 |
 
-* Haftada 3 uzun video, günde **en fazla 1** Short (haftada 7).
-* Uzun video günlerinde Short o videodan kesittir ve **İlgili video** alanına o video yazılır. Bağlantı çalışsın diye
-  Short uzun videodan sonra, 20:00'de çıkar.
-* Diğer günlerin Short türleri: "2 hamlede mat" bulmacası (çözüm videoda hemen gösterilir),
-  "Bir Taş Eksik, Yine de Mat" serisi (#2–#5), "Sen olsan hangisini seçerdin?" (soru videoda sorulur, hemen cevaplanır; yorum çağrısı yok). İlgili video: yayında olan
-  ve konusuna en yakın uzun video.
+* Haftada 3 uzun video ve 10 Short: her gün 1 ana Short, haftada 3 gün buna ek 1 hafif Short.
+* **7 ana Short'un dağılımı (29 Aralık 2026):** 3 açılış tuzağı, 2 terfi, pat ya da mat pozisyonu,
+  1 "kim kazanır" deneyi, 1 boş yer (o haftanın patlayan konusu).
+* Uzun videodan kesit artık zorunlu değil. Konusu Shorts'a uygunsa yapılır; o zaman uzun videodan sonra, 20:00'de
+  çıkar ve **İlgili video** alanına o uzun video yazılır. Diğer Shorts'ta İlgili video, konusuna en yakın yayındaki
+  uzun videodur.
 * **Uzun video en az 8 dakika (18 Aralık 2026, kanal sahibinin kararı).** Ara reklam 8:00'de açılır; dolgu eklenmez,
   içerik baştan 8+ dakikaya göre planlanır.
+
+## Tempo basamakları (29 Aralık 2026, kanal sahibinin onayıyla)
+
+| Dönem | Uzun | Shorts |
+|---|---|---|
+| 29 Aralık – 10 Ocak | Haftada 3 | Haftada 10 (3 gün çift) |
+| 11 Ocak – 7 Şubat | 2 günde 1 | Haftada 10–14 |
+| Şubat sonrası | 2 günde 1, büyük olayda ek video | Günde 2 |
+
+Bir üst basamağa ancak üç şart birden tutarsa geçilir:
+
+1. Son 10 Short'un ortalama izlenme yüzdesi en az %70.
+2. Shorts'un ortanca izlenmesi düşmüyor.
+3. En az 3 video önceden hazır.
+
+* **Ana Short:** tam kalite. **Hafif Short:** tek pozisyon, tek fikir, hazır sahneyle.
+* Aynı gün çıkan iki Short'un arasında en az 6 saat bırakılır (tahmin; sonuçlarla ölçülecek).
+* Her gün uzun video ve günde 3 Short şimdilik yok.
+
+## Konu nasıl seçilir? (29 Aralık 2026)
+
+Her pazar kilitli filtrelerle arama yapılır (`claude/wonderful-pascal-4rwtr4` dalında `kanal-raporu/ARAMA-FILTRELERI.md`).
+Çıkan konular puanlanır:
+
+| Soru | En çok puan |
+|---|---|
+| En az 2 farklı kanalda patlamış mı? | 30 |
+| Türkçede az mı yapılmış? | 20 |
+| Benzeri bizde tuttu mu? | 20 |
+| Tek kare ve tek cümleyle anlaşılıyor mu? | 20 |
+| Üretimi kolay mı? | 10 |
+
+70 ve üstü takvime girer, 50–69 yedekte bekler, 50 altı yapılmaz.
 
 ## Format dağılımı (üç sütun)
 
@@ -27,6 +62,8 @@
 2. **Bilmen gereken (~%35):** geniş kitle, arama trafiği; her birinde bir deney ya da Stockfish dokunuşu.
 3. **Türk satranç hikâyeleri (~%25):** Ediz Gürel, Yağız Kaan Erdoğmuş, tarihi oyunlar. Gerçek fotoğraf yok;
    kapakta maskot ve tahta. Hamleler yalnızca gerçek kayıttan (`pgn/` klasörü, Lichess yayınları).
+
+29 Aralık 2026'dan beri takvimde sıralama ve kural videoları da var. Oranlar 10 Ocak'taki kontrolde yeniden belirlenir.
 
 ## Başlık ve kapak çeşitliliği
 
@@ -48,15 +85,15 @@
 | 22 Ara Sal | 18:00 | Ders | Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası | SEN DE YAPIYORSUN | |
 | 25 Ara Cum (24'ünden kaydı) | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. `tas-tas`: 100 maç oynandı (`maclar/soyma/`), video hazır (8:03), 25 Aralık'ta teslim edildi. |
 | 26 Ara Cmt | 13:00 | Deney | İki Fil mi, İki At mı? Asırlık Tartışmayı Stockfish Çözüyor | FİL Mİ, AT MI? | 13 Aralık'ta "8 At vs 8 Piyon" yerine geldi. |
-| 29 Ara Sal | 18:00 | Ders | Lichess Verisiyle: En Çok Kurban Alan 5 Açılış Tuzağı | BU TUZAĞA DÜŞME | Lichess açılış istatistikleri. Englund tuzağı (Short) tekrar edilmez. |
-| 31 Ara Per | **13:00** | Hikâye | 14 Yaşında 2700: Yağız Kaan, Topalov'a Karşı 6 Oyun | 14 YAŞINDA 2700 | Monte Carlo, Nisan 2026, 5-1 (4 galibiyet, 2 beraberlik). Kayıt: `pgn/topalov-erdogmus-2026.pgn`. Yılbaşı gecesi olduğu için 13:00. |
+| 29 Ara Sal | 18:00 | Sıralama | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor | 10 SEVİYE MAT | Hazır yedek `kolaydan-imkansiza` (7:05; 8 dakika kuralının altında). 5 Açılış Tuzağı'nın yerine; tuzak konusu 31 Aralık'a taşındı. |
+| 31 Ara Per | **13:00** | Sıralama | En Acımasız 8 Açılış Tuzağı | EN ACIMASIZ 8 | Yağız Kaan – Topalov üretilmediği için yerine geldi. Lichess açılış istatistikleri kullanılabilir. Yılbaşı gecesi olduğu için 13:00. Topalov videosu bitmişse o çıkar. |
 | 2 Oca Cmt | 13:00 | Deney | Beyazla Başlamak Hile mi? 20 Maçlık Test | BEYAZ HİLE Mİ? | Tam güçte çoğu oyun berabere biter; deney farklı güç seviyeleriyle kurulur. |
-| 5 Oca Sal | 18:00 | Ders | Beraberlikten Kurtaran 5 Oyun Sonu | BERABERE KALMA | Philidor, kare kuralı, yanlış renkli fil, vezire karşı 7. yatay piyonu, üçgen manevrası. Lucena, opozisyon, pat tekrar edilmez. |
-| 7 Oca Per | 18:00 | Deney | Sizin Seçtiğiniz Deney | SİZ SEÇTİNİZ | Yorumlar 3 Ocak'ta kapanır. Yeterli fikir gelmezse yedek: 8 At vs 8 Piyon. |
-| 9 Oca Cmt | 13:00 | Hikâye | Ölümsüz Oyun (1851): Vezir, İki Kale ve Bir Fil Feda | HER ŞEYİNİ VERDİ | Anderssen – Kieseritzky, Londra. |
+| 5 Oca Sal | 18:00 | Kural | Satrançta !! ? ?? İşaretleri Ne Demek? | !! NE DEMEK? | Beraberlikten Kurtaran 5 Oyun Sonu'nun yerine. Oyun sonları Shorts'a taşındı. |
+| 7 Oca Per | 18:00 | Deney | 8 At, 8 Piyona Karşı | 8 AT vs 8 PİYON | "Sizin Seçtiğiniz Deney"in yerine (yoruma çağrı yok). |
+| 9 Oca Cmt | 13:00 | Sıralama | Tarihin En Büyük 8 Fedası | HER ŞEYİNİ VERDİ | Ölümsüz Oyun (Anderssen – Kieseritzky, Londra 1851) 1 numara. |
 
-**Hazır yedek:** `kolaydan-imkansiza` (10 Seviye Mat) 8 Aralık'ta üretildi, henüz yüklenmedi. Bir video
-yetişmezse onun yerine çıkar.
+**Yedek konular:** 14 Yaşında 2700: Yağız Kaan – Topalov (`pgn/topalov-erdogmus-2026.pgn`), Beraberlikten Kurtaran
+5 Oyun Sonu, Ölümsüz Oyun. Hazır yedek video kalmadı; `kolaydan-imkansiza` 29 Aralık'ta kullanılıyor.
 
 **Sonraki aylar için havuz** (kanal sahibi 13 Aralık'ta istedi): 8 At vs 8 Piyon ve başka taş kombinasyonları.
 Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** serisi olarak planlanabilir.
@@ -64,7 +101,7 @@ Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** se
 ## Her uzun videonun sonu
 
 ~~"Sıradaki deney ne olsun?" sorusu.~~ 14 Aralık'tan beri yorum sorusu yok: video doruk anında biter, izleyici yoruma
-çağrılmaz. 7 Ocak'taki "Sizin Seçtiğiniz Deney" için kanal sahibine sorulacak (yorum toplanmazsa yedek: 8 At vs 8 Piyon).
+çağrılmaz.
 
 ## Para kazanma hedefi
 
