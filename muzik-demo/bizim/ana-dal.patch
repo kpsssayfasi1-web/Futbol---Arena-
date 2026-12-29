@@ -1,0 +1,1279 @@
+From 64ab03cf6301cefba4ce5193a0a221ef47921f25 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 29 Dec 2026 14:52:47 +0000
+Subject: [PATCH] =?UTF-8?q?feat:=20arka=20plan=20m=C3=BCzi=C4=9Fini=20kend?=
+ =?UTF-8?q?i=20bestecimiz=20yazar?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hazır parça ve yapay zekâ müzik modeli kalktı. muzik/bestele.py her video için
+konuya göre altı havadan birini nota nota besteler; vuruşlar dönüşe ve doruğa oturur.
+Shorts (render.js) ve uzun video (finish_gf.py) müziği kendiliğinden koyar.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01Kq1vYkzm5kKTz4vnpAUaCg
+---
+ CLAUDE.md                            |   3 +-
+ chess-shorts/SENARYO-VE-KURGU.md     |   2 +-
+ chess-shorts/SHORTS-STANDARDI.md     |   3 +-
+ chess-shorts/UZUN-VIDEO-STANDARDI.md |   6 +-
+ chess-shorts/muzik/.gitkeep          |   0
+ chess-shorts/src/music.js            |  26 +-
+ chess-shorts/src/render.js           |  10 +-
+ chess-shorts/test/music.test.js      |  10 +-
+ chesslab-video/CLAUDE.md             |   6 +-
+ chesslab-video/audio/music_dosya.py  |  56 -----
+ chesslab-video/audio/parca/.gitkeep  |   0
+ chesslab-video/tools/finish_gf.py    |  34 +--
+ chesslab-video/tools/test_muzik.py   |  20 --
+ muzik/README.md                      |  38 ++-
+ muzik/bestele.py                     | 354 +++++++++++++++++++++++++++
+ muzik/calgi.py                       | 251 +++++++++++++++++++
+ muzik/ruhlar.py                      |  74 ++++++
+ muzik/test_bestele.py                |  54 ++++
+ muzik/uret.py                        |  61 -----
+ 19 files changed, 812 insertions(+), 196 deletions(-)
+ delete mode 100644 chess-shorts/muzik/.gitkeep
+ delete mode 100644 chesslab-video/audio/music_dosya.py
+ delete mode 100644 chesslab-video/audio/parca/.gitkeep
+ delete mode 100644 chesslab-video/tools/test_muzik.py
+ create mode 100644 muzik/bestele.py
+ create mode 100644 muzik/calgi.py
+ create mode 100644 muzik/ruhlar.py
+ create mode 100644 muzik/test_bestele.py
+ delete mode 100644 muzik/uret.py
+
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 34ccab0..dbf0a2d 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -72,7 +72,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
+    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
+    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
+    **Her videonun (Shorts ve uzun) arka planında konuya göre seçilmiş müzik olur (29 Aralık 2026, kanal sahibinin kararı):**
+-   `muzik/README.md`. Orkestra ve opera havası yok; müziği sen seç, sorma.
++   `muzik/README.md`. Müziği biz besteleriz (`muzik/bestele.py`), hazır parça ve yapay zekâ müzik modeli kullanılmaz.
++   Orkestra ve opera havası yok; havayı sen seç, sorma.
+ 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
+    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
+ 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
+diff --git a/chess-shorts/SENARYO-VE-KURGU.md b/chess-shorts/SENARYO-VE-KURGU.md
+index de15145..1f01ef9 100644
+--- a/chess-shorts/SENARYO-VE-KURGU.md
++++ b/chess-shorts/SENARYO-VE-KURGU.md
+@@ -19,7 +19,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
+ | İlk olay | İlk 3 saniyede bir hamle | İlk madde 12. saniyeden önce |
+ | Başa dönüş | Yok | Yalnız hikâyede, bir kez, duyurulmadan |
+ | Süre | Kural yok, hikâye kadar | En az 8:00, dolgusuz |
+-| Müzik | Var, konuya göre tek parça (`muzik/README.md`) | Var, bölüm havasına göre değişir |
++| Müzik | Var, konuya göre bestelenir (`muzik/README.md`) | Var, bölüm havasına göre değişir |
+ | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
+ 
+ ## 2. Her videoda geçerli anlatım kuralları
+diff --git a/chess-shorts/SHORTS-STANDARDI.md b/chess-shorts/SHORTS-STANDARDI.md
+index 5532925..1623f16 100644
+--- a/chess-shorts/SHORTS-STANDARDI.md
++++ b/chess-shorts/SHORTS-STANDARDI.md
+@@ -68,7 +68,8 @@ dosya geçerlidir.
+    `lanesAt`, `label.at`; sahne başından saniye). Hamleler arası en az ~0,95 sn.
+ 6. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
+    Halka, ok ve etiket zamanları kaydırılmaz.
+-7. Müzik: `muzik/uret.py` ile video süresi + 2 sn'lik parça, `chess-shorts/muzik/<id>.ogg`. `render.js` kendiliğinden koyar.
++7. Müzik: `render.js` konuya göre kendiliğinden besteler (`muzik/bestele.py`). Formatın havası konuya uymuyorsa senaryoya
++   `"muzik": "gerilim"` gibi yazılır.
+ 8. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
+    o yer görünüyorsa ses yeniden üretilmez.
+ 
+diff --git a/chess-shorts/UZUN-VIDEO-STANDARDI.md b/chess-shorts/UZUN-VIDEO-STANDARDI.md
+index c5304ed..cbf7464 100644
+--- a/chess-shorts/UZUN-VIDEO-STANDARDI.md
++++ b/chess-shorts/UZUN-VIDEO-STANDARDI.md
+@@ -48,9 +48,9 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
+     biraz yükselir ve geri çekilir; böylece tahtanın kenarı balonun ve hamle listesinin altına girmez.
+ * **Ses efekti:** her taş inişinde tek bir tok ses çalar. Bunun dışında efekt yoktur. Hiçbir yerde parlama yoktur.
+ * **Arka plan müziği (29 Aralık 2026, kanal sahibinin kararı):** her uzun videoda müzik vardır ve hava bölüme göre değişir
+-  (senaryoda `MUSIC`: gerilim, sinsi, duygu, rekabet, gizem, zafer). Parçalar kodla bestelenmez; `muzik/uret.py` ile
+-  üretilip `chesslab-video/audio/parca/<ID>/` klasörüne konur. Orkestra ve opera havası olmaz. Seçim tablosu, düzey ve
+-  telif: `../muzik/README.md`. Eski videoların kodla bestelenen müziği (`music.py`, `music_rekabet.py`) yalnız onları
++  (senaryoda `MUSIC`: gerilim, sinsi, duygu, rekabet, gizem, zafer). Müziği `muzik/bestele.py` nota nota
++  besteler, `finish_gf.py` kendiliğinden koyar; hazır parça kullanılmaz. Orkestra ve opera havası olmaz. Seçim tablosu, düzey ve
++  telif: `../muzik/README.md`. Eski videoların müziği (`music.py`, `music_rekabet.py`) yalnız onları
+   yeniden üretmek için durur.
+ * **Bitiş (19 Aralık 2026, kanal sahibinin kararı):** videoda **bitiş ekranı çizilmez**; video son cümle ve sonuç bandıyla
+   biter. Videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir (`fx="abone"`), sesli çağrı yoktur.
+diff --git a/chess-shorts/muzik/.gitkeep b/chess-shorts/muzik/.gitkeep
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/chess-shorts/src/music.js b/chess-shorts/src/music.js
+index 2f17ed7..c6da193 100644
+--- a/chess-shorts/src/music.js
++++ b/chess-shorts/src/music.js
+@@ -1,6 +1,6 @@
+ // Arka plan müziği (29 Aralık 2026, kanal sahibinin kararı: her videoda konuya uygun müzik).
+-// Parça `muzik/uret.py` ile üretilir ve `chess-shorts/muzik/<id>.ogg` olarak durur (README: muzik/README.md).
+-const fs = require('fs');
++// Müziği `muzik/bestele.py` nota nota besteler; hazır kayıt kullanılmaz (kurallar: muzik/README.md).
++const { execFileSync } = require('child_process');
+ const path = require('path');
+ 
+ const MUSIC = {
+@@ -13,11 +13,24 @@ const MUSIC = {
+   loopFade: 2,
+   fadeOut: 1.5,
+ };
+-const MUSIC_DIR = path.join(__dirname, '..', 'muzik');
++const COMPOSER = path.join(__dirname, '..', '..', 'muzik', 'bestele.py');
++const MAX_HITS = 2; // dönüş ve doruk
+ const VOICE_ON = 0.02;
+ 
+-function musicFileFor(id, dir = MUSIC_DIR) {
+-  return ['.ogg', '.mp3', '.wav'].map((ext) => path.join(dir, id + ext)).find((f) => fs.existsSync(f)) || null;
++// Senaryodaki "muzik" havayı seçer; yoksa format belirler. Büyük vuruşlar son iki sessizliğin bittiği ana oturur.
++function composerArgs(script, timeline, out) {
++  const hits = quietSpans(timeline.steps).slice(-MAX_HITS).map(([, end]) => end.toFixed(3));
++  return ['--ad', timeline.id, '--sure', timeline.duration.toFixed(3), '--anlar', hits.join(','),
++    ...(script.muzik ? ['--ruh', script.muzik] : ['--format', script.subtitle || '']), '--cikti', out];
++}
++
++function composeMusic(script, timeline, out) {
++  try {
++    console.log(execFileSync('python3', [COMPOSER, ...composerArgs(script, timeline, out)], { encoding: 'utf8' }).trim());
++  } catch (e) {
++    throw new Error(`Arka plan müziği bestelenemedi (numpy kurulu mu? pip install numpy): ${e.stderr || e.message}`);
++  }
++  return out;
+ }
+ 
+ // Dönüş ve doruktan önceki duraklamalar (sahnenin `pause` alanı). Son sahnenin duraklaması kapanıştır, müzik sürer.
+@@ -29,6 +42,7 @@ function quietSpans(steps) {
+ 
+ // Kısa parçayı çapraz geçişle uzatır.
+ function extend(music, n, sr) {
++  if (music.length >= n - sr * 0.1) return Float32Array.from({ length: n }, (_, i) => music[i] || 0);
+   const out = new Float32Array(n);
+   const fade = Math.min(Math.floor(MUSIC.loopFade * sr), Math.floor(music.length / 3));
+   const hop = music.length - fade;
+@@ -80,4 +94,4 @@ function underscore(music, voice, { sr, quiet = [] }) {
+   });
+ }
+ 
+-module.exports = { underscore, quietSpans, musicFileFor, MUSIC };
++module.exports = { underscore, quietSpans, composerArgs, composeMusic, MUSIC };
+diff --git a/chess-shorts/src/render.js b/chess-shorts/src/render.js
+index df67421..8dfbe73 100644
+--- a/chess-shorts/src/render.js
++++ b/chess-shorts/src/render.js
+@@ -1,13 +1,13 @@
+ #!/usr/bin/env node
+ // Usage: node src/render.js scripts/saavedra.json [--stills 2,10,20] [--cover] [--workers 4]
+-//        [--music synth|none|path.mp3] (varsayılan: muzik/<id>.ogg) [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
++//        [--music synth|none|path.mp3] (varsayılan: konuya göre bestelenir) [--name "KANAL ADI"] [--handle @kanal] [--fps 60]
+ const fs = require('fs');
+ const path = require('path');
+ const { spawn } = require('child_process');
+ const { chromium } = require('playwright');
+ const { build } = require('./build');
+ const { mix, writeWav, mouthEnvelope } = require('./audio');
+-const { musicFileFor } = require('./music');
++const { composeMusic } = require('./music');
+ const { writeVoiceoverSheet } = require('./voiceover');
+ const { writePublishSheet } = require('./publish');
+ const { verifyScript, writeReport } = require('./verify');
+@@ -215,9 +215,9 @@ async function main() {
+   const outDir = path.join(ROOT, 'build', timeline.id);
+   fs.mkdirSync(outDir, { recursive: true });
+ 
+-  const music = args.music || musicFileFor(timeline.id);
+-  if (!music && timeline.meta.modern) console.warn(`UYARI: arka plan müziği yok. Her videoda müzik olur: muzik/README.md (chess-shorts/muzik/${timeline.id}.ogg)`);
+-  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music: music || 'synth' });
++  // yeni videolarda müzik konuya göre bestelenir (muzik/README.md); eski videolar kendi zeminini korur
++  const music = args.music || (timeline.meta.modern ? composeMusic(script, timeline, path.join(outDir, 'muzik.wav')) : 'synth');
++  const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music });
+   if (audio.voice) timeline.envelope = mouthEnvelope(audio.voice, fps);
+   const wavFile = path.join(outDir, 'audio.wav');
+   writeWav(wavFile, audio.samples);
+diff --git a/chess-shorts/test/music.test.js b/chess-shorts/test/music.test.js
+index 0dc8289..c70a77e 100644
+--- a/chess-shorts/test/music.test.js
++++ b/chess-shorts/test/music.test.js
+@@ -1,7 +1,7 @@
+ // Arka plan müziği: konuşmanın altında kalır, dönüş ve doruktan önce susar, kısa parça video boyunca sürer.
+ const test = require('node:test');
+ const assert = require('node:assert');
+-const { underscore, quietSpans, MUSIC } = require('../src/music');
++const { underscore, quietSpans, composerArgs, MUSIC } = require('../src/music');
+ 
+ const SR = 1000;
+ const tone = (sec, amp) => Float32Array.from({ length: sec * SR }, (_, i) => amp * Math.sin(i * 0.7));
+@@ -48,3 +48,11 @@ test('sessiz aralık sahnenin sonundaki duraklamadır', () => {
+   assert.deepStrictEqual(quietSpans(steps), [[8.5, 9]], 'kısa duraklama ve son sahne sayılmaz');
+   assert.ok(MUSIC.minQuiet > 0.2);
+ });
++
++test('besteciye format ya da senaryodaki hava ve son iki an verilir', () => {
++  const steps = [{ t1: 5, pause: 0.5 }, { t1: 9, pause: 0.5 }, { t1: 14, pause: 1 }, { t1: 18, pause: 0 }];
++  const timeline = { id: 'x', duration: 20, steps };
++  const auto = composerArgs({ subtitle: 'Açılış Tuzağı' }, timeline, 'm.wav');
++  assert.deepStrictEqual(auto, ['--ad', 'x', '--sure', '20.000', '--anlar', '9.000,14.000', '--format', 'Açılış Tuzağı', '--cikti', 'm.wav']);
++  assert.ok(composerArgs({ subtitle: 'Açılış Tuzağı', muzik: 'zafer' }, timeline, 'm.wav').join(' ').includes('--ruh zafer'));
++});
+diff --git a/chesslab-video/CLAUDE.md b/chesslab-video/CLAUDE.md
+index e7d6977..4649335 100644
+--- a/chesslab-video/CLAUDE.md
++++ b/chesslab-video/CLAUDE.md
+@@ -107,9 +107,9 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
+ - **18 Aralık 2026 – Müzik:** kanal sahibi arka plan müziği istedi. Uzun videolarda (GPT videosu hariç) özgün,
+   kodla bestelenmiş, telifsiz müzik çalar (`audio/music.py`): bölüm havası senaryodaki `MUSIC` sözlüğünden gelir,
+   konuşmanın ~21 dB altında durur ve konuşurken kısılır (`tools/finish_gf.py`, `--no-music` ile kapanır). Shorts müziksiz.
+-- **29 Aralık 2026 – Müzik (öncekinin yerine geçer):** Shorts dahil her videoda müzik var. Parçalar `muzik/uret.py` (ACE-Step) ile üretilir,
+-  `audio/parca/<ID>/<hava>.ogg` olarak durur, `audio/music_dosya.py` bölümlere yerleştirir. Kurallar: `../muzik/README.md`,
+-  test: `python3 tools/test_muzik.py`. 18 ve 19 Aralık tarihli müzik maddeleri yalnız eski videolar içindir.
++- **29 Aralık 2026 – Müzik (öncekinin yerine geçer):** Shorts dahil her videoda müzik var. Müziği `../muzik/bestele.py` besteler,
++  hazır parça ve yapay zekâ müzik modeli kullanılmaz. Senaryoda `MUSIC` = bölüm -> gerilim, sinsi, duygu, rekabet, gizem, zafer;
++  Short kesitinde `MUSIC_SHORT`. Kurallar: `../muzik/README.md`, test: `python3 ../muzik/test_bestele.py`. 18 ve 19 Aralık tarihli müzik maddeleri yalnız eski videolar içindir.
+ - **19 Aralık 2026 – Rekabetçi müzik, bitiş:** `audio/music_rekabet.py` (`duello`, `saat`, `arena`, `saat_arena`);
+   senaryoda `MUSIC_STYLE` varsa `finish_gf.py` onu `MUSIC` havalarından gelen yoğunluk eğrisiyle çalar. Bitiş ekranı
+   **yok** (kanal sahibi istemedi). Ortada bir kez sessiz abone etiketi: satıra `fx="abone"` (`src/gfcards.js`).
+diff --git a/chesslab-video/audio/music_dosya.py b/chesslab-video/audio/music_dosya.py
+deleted file mode 100644
+index e349275..0000000
+--- a/chesslab-video/audio/music_dosya.py
++++ /dev/null
+@@ -1,56 +0,0 @@
+-# -*- coding: utf-8 -*-
+-"""Hazır müzik parçalarını bölümlere yerleştirir (29 Aralık 2026, kanal sahibinin kararı).
+-
+-Parçalar muzik/uret.py ile üretilir ve audio/parca/<ID>/<hava>.ogg olarak durur; hava adı senaryodaki MUSIC değeridir.
+-Aynı havada kalan ardışık bölümlerde parça kesilmez, hava değişince çapraz geçiş yapılır.
+-"""
+-import os
+-import numpy as np
+-
+-LOOP_FADE, SEC_FADE = 2.0, 1.2    # sn: parça tekrar ederken ve hava değişirken
+-
+-
+-def find(folder, name):
+-    for ext in (".ogg", ".mp3", ".wav"):
+-        p = os.path.join(folder, name + ext)
+-        if os.path.exists(p):
+-            return p
+-    return None
+-
+-
+-def extend(x, n, sr):
+-    """Kısa parçayı çapraz geçişle n örneğe uzatır."""
+-    f = min(int(LOOP_FADE * sr), len(x) // 3)
+-    hop, out = len(x) - f, np.zeros((n, x.shape[1]), np.float32)
+-    ramp = np.sqrt(np.linspace(0, 1, f))[:, None]
+-    for k, s in enumerate(range(0, n, hop)):
+-        y = x.copy()
+-        if k:
+-            y[:f] *= ramp
+-        if s + hop < n:
+-            y[-f:] *= ramp[::-1]
+-        out[s:s + len(y)] += y[:n - s]
+-    return out
+-
+-
+-def compose(secs, dur, sr, tracks):
+-    """secs: [(başlangıç, bitiş, hava)], tracks: {hava: (n, 2) dizi}. Parçalar aynı düzeye getirilir."""
+-    runs = []
+-    for a, b, m in secs:
+-        if runs and runs[-1][2] == m:
+-            runs[-1] = (runs[-1][0], b, m)
+-        else:
+-            runs.append((a, b, m))
+-    n, out = int(dur * sr), np.zeros((int(dur * sr), 2), np.float32)
+-    f = int(SEC_FADE * sr)
+-    ramp = np.sqrt(np.linspace(0, 1, f))[:, None]
+-    for i, (a, b, m) in enumerate(runs):
+-        s, e = int(a * sr), min(n, int(b * sr) + (f if i + 1 < len(runs) else 0))
+-        x = extend(tracks[m], e - s, sr)
+-        x *= 0.1 / (np.sqrt((x ** 2).mean()) + 1e-9)
+-        if i:
+-            x[:f] *= ramp[:len(x)]
+-        if i + 1 < len(runs):
+-            x[-f:] *= ramp[::-1][-len(x):]
+-        out[s:e] += x
+-    return out
+diff --git a/chesslab-video/audio/parca/.gitkeep b/chesslab-video/audio/parca/.gitkeep
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/chesslab-video/tools/finish_gf.py b/chesslab-video/tools/finish_gf.py
+index da5d6db..086437f 100644
+--- a/chesslab-video/tools/finish_gf.py
++++ b/chesslab-video/tools/finish_gf.py
+@@ -7,7 +7,7 @@ Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice] [--no-music]     (
+ Ses:      her taş inişinde tek tok ses (audio/sfx.py, kilitli). Seslendirme cümle cümle, balonun başladığı anda.
+ Müzik:    18 Aralık 2026'dan sonraki uzun videolarda alçak, özgün arka plan müziği (audio/music.py): bölüm havası
+           senaryodaki MUSIC'ten, konuşma sırasında kısılır. --no-music ile kapatılır. GPT videosu müziksiz.
+-          29 Aralık 2026'dan beri parçalar muzik/uret.py ile üretilir: audio/parca/<ID>/<hava>.ogg, kesitte audio/parca/<ID>s/short.ogg.
++          29 Aralık 2026'dan beri müziği muzik/bestele.py besteler (MUSIC'te yeni hava adları; kesitte MUSIC_SHORT ya da ilk hava).
+ """
+ import os, sys, json, glob, re, subprocess, wave
+ import numpy as np
+@@ -21,7 +21,7 @@ import senaryo as P  # noqa: E402
+ PFX = P.SPFX if SHORT else P.PFX
+ sys.path.insert(0, os.path.join(ROOT, "audio"))
+ MUSIC_UNDER = -21.0    # müzik, konuşmanın ortalama düzeyinin bu kadar dB altında (cümle aralarında)
+-FILE_UNDER, FILE_DUCK = -13.5, 0.55   # hazır parçalar (audio/parca/<ID>): konuşurken toplam ~18 dB altta
++NEW_UNDER, NEW_DUCK = -13.5, 0.55     # muzik/bestele.py: konuşurken toplam ~18 dB altta
+ MUSIC_DUCK = 0.5       # konuşma sırasında müzik bu orana iner (~-6 dB daha)
+ 
+ 
+@@ -116,28 +116,28 @@ def main():
+         voice = voice / pk * 0.95
+         mix += voice
+         # 3) arka plan müziği (yalnızca 18 Aralık sonrası uzun videolar)
+-        #    29 Aralık 2026'dan beri hazır parçalar (muzik/README.md); parça yoksa eski kodla bestelenen müzik
+-        parca = os.path.join(ROOT, "audio", "parca", PFX)
+-        ready = os.path.isdir(parca)
++        #    29 Aralık 2026'dan beri muzik/bestele.py: MUSIC'te yeni hava adları (muzik/README.md) yazılıysa o besteler
++        sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "muzik"))
++        from ruhlar import RUHLAR
++        moods = getattr(P.SC, "MUSIC", None) or {}
++        ready = bool(moods) and set(moods.values()) <= set(RUHLAR)
+         if not ready and not P.OLD:
+-            print(f"UYARI: hazır müzik parçası yok ({parca}); her videoda müzik olur: muzik/README.md")
+-        if not P.OLD and "--no-music" not in sys.argv and (ready or (not SHORT and getattr(P.SC, "MUSIC", None))):
++            print("UYARI: senaryodaki MUSIC yeni havaları kullanmıyor; yeni videoda gerilim, sinsi, duygu, rekabet, gizem, zafer yazılır")
++        if not P.OLD and "--no-music" not in sys.argv and (ready or (not SHORT and moods)):
+             from music import compose, duck
+             if SHORT:
+-                secs = [(0, total + 1, "short")]
++                secs = [(0, total + 1, getattr(P.SC, "MUSIC_SHORT", next(iter(moods.values()))))]
+             else:
+-                secs = [(C["T"], C["end"], getattr(P.SC, "MUSIC", {}).get(C["id"], "sakin")) for C in D["chapters"]]
++                missing = [C["id"] for C in D["chapters"] if ready and C["id"] not in moods]
++                if missing:
++                    sys.exit(f"MUSIC'te havası yazılmamış bölüm: {', '.join(missing)}")
++                secs = [(C["T"], C["end"], moods.get(C["id"], "sakin")) for C in D["chapters"]]
+                 secs[-1] = (secs[-1][0], total + 1, secs[-1][2])
+             style = getattr(P.SC, "MUSIC_STYLE", None)
+-            under, depth = (FILE_UNDER, FILE_DUCK) if ready else (MUSIC_UNDER, MUSIC_DUCK)
++            under, depth = (NEW_UNDER, NEW_DUCK) if ready else (MUSIC_UNDER, MUSIC_DUCK)
+             if ready:
+-                import music_dosya as MD
+-                files = {m: MD.find(parca, m) for _, _, m in secs}
+-                missing = sorted(m for m, f in files.items() if not f)
+-                if missing:
+-                    sys.exit(f"müzik parçası yok: {', '.join(missing)} ({parca}); muzik/uret.py ile üret")
+-                mus = MD.compose(secs, n / SR, SR, {m: decode(f) for m, f in files.items()})[:n]
+-                f = int(3 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
++                from bestele import bolumlerle
++                mus = bolumlerle(secs, n / SR, PFX)[:n]
+             elif style:   # 19 Aralık 2026: rekabetçi tarz (audio/music_rekabet.py), yoğunluk bölüm havasından
+                 import music_rekabet as MR
+                 lvl = dict(sakin=0.3, gergin=0.8, yukselen=0.6, karanlik=0.5, saat=1.0, final=0.9)
+diff --git a/chesslab-video/tools/test_muzik.py b/chesslab-video/tools/test_muzik.py
+deleted file mode 100644
+index 378859c..0000000
+--- a/chesslab-video/tools/test_muzik.py
++++ /dev/null
+@@ -1,20 +0,0 @@
+-# -*- coding: utf-8 -*-
+-"""Müzik parçalarının bölümlere yerleşimi: python3 tools/test_muzik.py"""
+-import os, sys
+-import numpy as np
+-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audio"))
+-from music_dosya import compose, find  # noqa: E402
+-
+-SR = 1000
+-tone = lambda sec, w, amp: (amp * np.sin(np.arange(sec * SR) * w))[:, None].repeat(2, 1).astype(np.float32)
+-T = dict(gergin=tone(8, 0.7, 0.9), sakin=tone(8, 0.05, 0.2))
+-rms = lambda x: float(np.sqrt((x ** 2).mean()))
+-x = compose([(0, 20, "gergin"), (20, 30, "gergin"), (30, 60, "sakin")], 60, SR, T)
+-assert x.shape == (60 * SR, 2)
+-seg = [rms(x[t * SR:(t + 1) * SR]) for t in range(1, 59)]
+-assert min(seg) > 0.05, "müzikte boşluk var"
+-assert max(seg) < 0.2, "hava değişince düzey sıçrıyor"
+-zc = lambda y: int((np.diff(np.sign(y[:, 0])) != 0).sum())
+-assert zc(x[25 * SR:26 * SR]) > 5 * zc(x[40 * SR:41 * SR]), "hava değişmiyor"
+-assert find("/yok", "gergin") is None
+-print("müzik testi: hata yok")
+diff --git a/muzik/README.md b/muzik/README.md
+index 522081a..73956d6 100644
+--- a/muzik/README.md
++++ b/muzik/README.md
+@@ -7,8 +7,8 @@ sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
+ 
+ * **Orkestra, koro ve opera havası yok.** Kanal sahibi ilk örnekleri "hep opera müziği gibi" buldu; daha dramatik ve
+   birbirinden farklı müzik istedi. Tarife `orchestra`, `choir`, `strings`, `cello`, `cinematic score` yazılmaz.
+-* Art arda iki videoda aynı parça ve aynı hava kullanılmaz. Tablo başlangıçtır; konu isterse `--ek` ile renk eklenir
+-  ya da `uret.py`'ye yeni bir hava yazılır.
++* Art arda iki videoda aynı hava kullanılmaz. Aynı havadaki iki video da aynı müziği almaz: ton, tempo, akor, ezgi ve
++  ritim videonun adından türetilir. Yeni bir renk gerekirse `ruhlar.py`'ye yeni hava ya da kalıp yazılır.
+ 
+ | Hava (`--ruh`) | Müzik | Nerede |
+ |---|---|---|
+@@ -19,27 +19,23 @@ sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
+ | `gizem` | Kalimba, çan, sakin elektronik vuruş | Etüt, ilginç bilgi, yanlış bilinen |
+ | `zafer` | Epik hip hop, büyük davullar | Feda, geri dönüş, şampiyon |
+ 
+-## Üretim
++## Üretim: müziği biz besteliyoruz
+ 
+-Kaynak: ACE-Step 1.5 XL turbo (Hugging Face, MIT lisansı). Model yaklaşık 11 GB iner; bir dakikalık müzik 4 çekirdekte
+-yaklaşık 2 dakikada çıkar.
++**Hazır parça, müzik sitesi ve yapay zekâ müzik modeli (ACE-Step dahil) kullanılmaz** (kanal sahibinin kararı: "ben sürekli
++kontrol edemem, sen üreteceksin"). `bestele.py` akoru, ezgiyi, bası ve ritmi yazar; `calgi.py` her çalgının sesini sıfırdan
++hesaplar. Yalnız `numpy` gerekir. Bir dakikalık müzik yaklaşık 8 saniyede çıkar. Bilinen bir ezgi elle yazılmaz.
+ 
+-```bash
+-python3 -m venv /tmp/muzik && /tmp/muzik/bin/pip install torch diffusers transformers accelerate soundfile
+-/tmp/muzik/bin/python muzik/uret.py --ruh sinsi --sure 64 --cikti chess-shorts/muzik/<id>.ogg
+-```
+-
+-* **Short:** tek parça, `chess-shorts/muzik/<id>.ogg`. Süre = video süresi + 2 sn. `render.js` onu kendiliğinden koyar;
+-  dosya yoksa uyarır. `"pause"` değeri 0,4 sn ve üstü olan sahnenin sonunda (dönüş ve doruktan önce) müzik susar.
+-* **Uzun video:** 3–4 hava, her biri 90–180 sn, `chesslab-video/audio/parca/<ID>/<hava>.ogg`. Senaryodaki `MUSIC`
+-  her bölüme hava adı verir. Hava bölüm değişince değişir, büyük dönüşte mutlaka değişir. Uzun videodan kesilen Short'un
+-  parçası `chesslab-video/audio/parca/<ID>s/short.ogg`.
++* **Short:** `render.js` müziği kendiliğinden besteler. Havayı format seçer (`ruhlar.py` içindeki `FORMAT_RUHU`); konu başka
++  bir duygu istiyorsa senaryoya `"muzik": "gerilim"` gibi yazılır. Müzik sakin başlar, dönüşe kadar yükselir. `"pause"` değeri
++  0,4 sn ve üstü olan sahnenin sonunda susar; son iki sessizliğin (dönüş ve doruk) bittiği anda büyük vuruş gelir.
++* **Uzun video:** senaryodaki `MUSIC` her bölüme yukarıdaki havalardan birini verir, 3–4 hava kullanılır, büyük dönüşte hava
++  mutlaka değişir. `finish_gf.py` besteler. Aynı hava geri gelince aynı ezgi döner. Kesilen Short için `MUSIC_SHORT`.
++* **Dinlemek için:** `python3 muzik/bestele.py --ruh sinsi --ad deneme --sure 60 --anlar 40,52 --cikti deneme.wav`
++* **Test:** `python3 muzik/test_bestele.py`
+ * **Düzey:** müzik konuşurken sesin yaklaşık 18 dB altındadır. Konuşma her zaman öndedir.
+ 
+-## Telif ve yayın
++## Telif
+ 
+-* ACE-Step'in üreticisi çıkan müziğin ticari kullanımına izin veriyor. Yine de hiçbir müzik için "uyarı gelmez" denemez:
+-  video önce **liste dışı** yüklenir, telif uyarısı yoksa herkese açılır.
+-* YouTube yapay zekâ müziğinin bildirilmesini istiyor: yüklerken "değiştirilmiş ya da sentetik içerik" sorusuna **Evet**.
+-  Bu, para kazanmayı ve izlenmeyi kısıtlamaz. Teslimde kanal sahibine hatırlatılır.
+-* Şarkıcı, grup, film ya da eser adı tarife yazılmaz.
++Müzik her video için yeni yazılır, içinde başkasına ait kayıt yoktur. Kanal sahibinden müzik için ek bir denetim istenmez.
++"Hiç uyarı gelmez" diye söz de verilmez: YouTube'un otomatik taraması nadiren özgün müziği de yanlış eşleştirebilir. Böyle bir
++bildirim gelirse itiraz edilir ve o videonun müziği yeniden bestelenir.
+diff --git a/muzik/bestele.py b/muzik/bestele.py
+new file mode 100644
+index 0000000..dcc48b0
+--- /dev/null
++++ b/muzik/bestele.py
+@@ -0,0 +1,354 @@
++# -*- coding: utf-8 -*-
++"""Arka plan müziğini nota nota besteler ve çalar (29 Aralık 2026, kanal sahibinin kararı: müziği biz üretiriz).
++
++Hazır kayıt, örnek ses, müzik sitesi ya da yapay zekâ müzik modeli kullanılmaz; yalnız numpy. Kurallar: muzik/README.md
++
++  python3 muzik/bestele.py --ruh sinsi --ad olta-tuzagi --sure 68.7 --anlar 45.8,60.7 --cikti muzik.wav
++
++--ad: aynı ad her zaman aynı müziği, başka ad başka ton, akor, ezgi ve ritim verir.
++--anlar: büyük vuruşların saniyesi (dönüş, doruk). Ölçüler bu anlara oturur, öncesinde ses yükselir."""
++import argparse
++import wave
++import numpy as np
++
++import calgi as C
++from ruhlar import DIZILER, FORMAT_RUHU, RUHLAR, VARSAYILAN
++
++SR = C.SR
++VURGU = {"X": 1.0, "x": 0.72, "o": 0.38}
++MIN_OLCU = 2            # iki an arasında bundan az ölçü varsa tempo değiştirilmez
++GECIS = 1.2             # uzun videoda hava değişirken çapraz geçiş (sn)
++SON = 2.6               # son vuruşun çınlaması (sn)
++DUZEY = 0.12            # çıktının ortalama düzeyi
++TABAN = 0.28            # yoğunluk sıfırken kalan güç: küçüldükçe yükseliş belirginleşir
++
++
++class Tuval:
++    """Üç kanal grubu: davul, bas, armoni (yankılı)."""
++
++    def __init__(self, dur):
++        self.n = int(dur * SR)
++        self.bus = {k: np.zeros((self.n, 2), np.float32) for k in ("davul", "bas", "armoni", "ezgi")}
++        self.kick = []
++
++    def koy(self, bus, y, t, g=1.0, pan=0.0):
++        i = int(t * SR)
++        if i < 0 or i >= self.n:
++            return
++        y = y[:self.n - i]
++        a = (pan + 1) * np.pi / 4
++        self.bus[bus][i:i + len(y), 0] += y * g * np.cos(a) * 1.414
++        self.bus[bus][i:i + len(y), 1] += y * g * np.sin(a) * 1.414
++
++
++# ---------------- plan: ölçüler ve yoğunluk ----------------
++def olculer(bpm, dur, anlar):
++    """[(başlangıç, ölçü süresi, bölüm no)]: her an bir ölçü başına denk gelir (tempo en çok birkaç yüzde oynar)."""
++    bar, out, a = 240.0 / bpm, [], 0.0
++    for no, b in enumerate(list(anlar) + [None]):
++        if b is None:
++            while a < dur:
++                out.append((a, bar, no)); a += bar
++            break
++        k = max(1, round((b - a) / bar))
++        d = (b - a) / k
++        out += [(a + i * d, d, no) for i in range(k)]
++        if k >= MIN_OLCU:
++            bar = d
++        a = b
++    return out
++
++
++def yogunluk(plan, dur, anlar, kapanis=True):
++    """Short: sakin başlar, dönüşe kadar yükselir, dönüşten sonra dolu. An yoksa dalgalı (uzun video)."""
++    out, bolum = [], {}
++    for i, (_, _, no) in enumerate(plan):
++        bolum.setdefault(no, []).append(i)
++    for i, (t, _, no) in enumerate(plan):
++        k, m = bolum[no].index(i), len(bolum[no])
++        if not anlar:
++            dalga = (0.45, 0.6, 0.8, 1.0, 0.9, 0.6)[(i // 4) % 6]
++            e = 0.3 if i == 0 else 0.42 if i < 4 else dalga
++        elif no == 0:
++            e = 0.3 if k == 0 else 0.4 + 0.42 * k / max(1, m - 1)
++        else:
++            e = 1.0
++        if kapanis and t > dur - SON - 0.5:
++            e = 0.0
++        out.append(e)
++    return out
++
++
++# ---------------- ezgi ----------------
++def derece(dizi, d):
++    return DIZILER[dizi][d % 7] + 12 * (d // 7)
++
++
++def ezgi_yaz(rng, akorlar, yogun):
++    """Dört ölçülük cümle: A A' B A. Güçlü vuruşlar akor sesinde durur, aralar komşu perdelerle yürür."""
++    def ritim():
++        adim = [0]
++        while adim[-1] < 14:
++            adim.append(adim[-1] + int(rng.choice([2, 3, 4, 6], p=[0.3 * yogun + 0.1, 0.25, 0.35, 0.3 - 0.3 * yogun + 0.0])))
++        return [a for a in adim if a < 16 and (a == 0 or rng.random() < 0.55 + 0.45 * yogun)]
++
++    def hat(r, bas):
++        p, out = bas, []
++        for a in r:
++            if a % 8 == 0:
++                p = min((o + 7 * q for o in (0, 2, 4) for q in (-1, 0, 1)), key=lambda x: (abs(x - p), x))
++            else:
++                p += int(rng.choice([-2, -1, 1, 2], p=[0.15, 0.35, 0.35, 0.15]))
++            p = int(np.clip(p, -3, 9))
++            out.append((a, p))
++        return out
++    ra, rb = ritim(), ritim()
++    a, b = hat(ra, int(rng.choice([0, 2, 4]))), hat(rb, int(rng.choice([2, 4, 7])))
++    a2 = a[:-1] + [(a[-1][0], a[-1][1] + int(rng.choice([-1, 1, 2])))]
++    katla = lambda d: d - 7 if d > 11 else d                       # çok tize çıkmasın
++    return [[(s, katla(p + akorlar[i])) for s, p in m] for i, m in enumerate((a, a2, b, a))]
++
++
++def ezgi_sesi(tur, midi, sec):
++    if tur == "piyano":
++        return C.piano(midi, 2.8), 0.5
++    if tur == "gitar":
++        return C.pluck(midi, 0.9, 0.984, 2200), 0.55
++    if tur == "kalimba":
++        return C.bell(midi, 1.4, "kalimba"), 0.5
++    if tur == "can":
++        return C.bell(midi, 2.4, "can"), 0.3
++    return C.saw(midi, round(min(sec, 0.7), 2), 3200, 900, 0.2, 3, 14, 0.01, 0.12), 0.34
++
++
++# ---------------- katmanlar ----------------
++def davul_cal(tv, kalip, t, adim, g, seviye):
++    for ad, p in kalip.items():
++        for i, c in enumerate(p):
++            if c in VURGU:
++                pan = dict(hat=0.3, tick=-0.35, snap=0.2, metal=-0.25, brush=0.1).get(ad, 0)
++                tv.koy("davul", C.drum(ad), t + i * adim, g * VURGU[c] * seviye.get(ad, 0.5), pan)
++                if ad in ("kick", "tok"):
++                    tv.kick.append(t + i * adim)
++
++
++def bas_cal(tv, R, kalip, t, adim, kok, e):
++    vur = [i for i, c in enumerate(kalip) if c in VURGU] + [16]
++    for i, j in zip(vur, vur[1:]):
++        g, sec = VURGU[kalip[i]], round((j - i) * adim, 3)
++        if R["bas_tur"] == "808":
++            y = C.sub(kok, round(min(sec * 0.96, 1.6), 3), 2.4, 0, 0.9)
++        elif R["bas_tur"] == "yumusak":
++            y = C.sub(kok, round(min(sec * 0.95, 2.2), 3), 1.1, 0, 1.6)
++        elif R["bas_tur"] == "oktav":
++            y = C.saw(kok + (12 if i % 4 == 2 else 0), round(min(sec, adim * 1.6), 3), 700 + 1100 * e, 240, 0.09, 2, 9)
++        else:
++            y = C.saw(kok, round(min(sec, adim * 1.5), 3), 380 + 900 * e, 170, 0.12, 2, 12)
++        tv.koy("bas", y, t + i * adim, 0.8 * g)
++
++
++YATAK = dict(karanlik=(420, 700, 5, 20, 0.30), ince=(700, 500, 3, 12, 0.13), sicak=(650, 900, 4, 13, 0.20), parlak=(900, 1700, 5, 18, 0.20))
++
++
++def yatak_cal(tv, R, t, bar, kok, dizi, a, e, seed):
++    c0, c1, v, sp, g = YATAK[R["yatak"]]
++    notalar = (a, a + 4, a + 7) if R["yatak"] == "karanlik" else (a, a + 2, a + 4, a + 7)
++    for k, d in enumerate(notalar):
++        m = kok + 12 + derece(dizi, d)
++        while m > kok + 31:
++            m -= 12
++        for yan in (-0.75, 0.75):
++            y = C.saw(m, round(bar * 1.12, 3), c0, c1 * (0.6 + 0.4 * round(e, 1)), bar * 0.5, v, sp, bar * 0.18, bar * 0.3, (seed, yan))
++            tv.koy("armoni", y, t, g * (0.55 + 0.45 * e) / np.sqrt(len(notalar)), yan)
++
++
++def arpej_cal(tv, R, t, adim, kok, dizi, a, e, yon):
++    if R["arpej"] == "piyano":
++        for k, d in enumerate((a, a + 4, a + 7, a + 9, a + 7, a + 4, a + 7, a + 4)):
++            tv.koy("armoni", C.piano(kok + 12 + derece(dizi, d), 2.4, 0.8), t + k * 2 * adim, 0.30 + 0.1 * (k == 0), -0.25)
++        return
++    sira = (0, 2, 4, 7, 4, 2, 7, 4) if yon else (0, 4, 7, 9, 7, 4, 2, 4)
++    for k in range(16):
++        y = C.saw(kok + 24 + derece(dizi, a + sira[k % 8]), round(adim * 0.9, 3), 1000 + 1800 * round(e, 1), 500, 0.06, 2, 8)
++        tv.koy("armoni", y, t + k * adim, (0.17 if k % 4 else 0.24), 0.5 if k % 2 else -0.5)
++
++
++def bakir_cal(tv, kalip, t, adim, kok, dizi, a):
++    for i, c in enumerate(kalip):
++        if c in VURGU:
++            for k, d in enumerate((a, a + 2, a + 4, a + 7)):
++                y = C.saw(kok + 12 + derece(dizi, d), round(adim * 2.6, 3), 3400, 500, 0.14, 3, 16, 0.012, 0.12)
++                tv.koy("armoni", y, t + i * adim, 0.2 * VURGU[c], (k - 1.5) / 3)
++
++
++SEVIYE = dict(kick=0.85, tok=0.75, snare=0.6, gate=0.55, clap=0.5, snap=0.32, brush=0.4, hat=0.2, open=0.2, tick=0.16, metal=0.32, tom=0.55)
++
++
++def besteci(R, ad, plan, e, tv, anlar, dur):
++    rng = C.rng_of("beste", ad)
++    sec = lambda xs: xs[int(rng.integers(len(xs)))]
++    kok, dizi = int(rng.integers(R["kok"][0], R["kok"][1] + 1)), R["dizi"]
++    akor, davul, bas, yon = sec(R["akor"]), sec(R["davul"]), sec(R["bas"]), rng.random() < 0.5
++    bakir = sec(R["bakir"]) if R.get("bakir") else None
++    cumle = [ezgi_yaz(rng, akor, R["yogun"]) for _ in range(2)]
++    for i, (t, bar, no) in enumerate(plan):
++        y, a, adim, m = e[i], akor[i % 4], bar / 16, i % 4
++        if y == 0:                                                # bitiş: ana akorda çınlar
++            if i and e[i - 1] > 0:
++                yatak_cal(tv, R, t, SON, kok, dizi, 0, 0.6, i)
++                tv.koy("bas", C.sub(kok, SON, 1.4, 0, 1.2), t, 0.7)
++            continue
++        son = i + 1 < len(plan) and plan[i + 1][2] != no           # vuruştan önceki ölçü
++        yatak_cal(tv, R, t, bar, kok, dizi, a, y, i % 8)
++        kb = kok + derece(dizi, a)
++        kb = kb - 12 if kb > kok + 7 and kok > 34 else kb
++        if y > 0.35:
++            bas_cal(tv, R, bas, t, adim, kb, y)
++        if y > 0.55 and not son:
++            davul_cal(tv, davul, t, adim, 0.6 + 0.4 * y, SEVIYE)
++        elif y > 0.25:
++            davul_cal(tv, R["hafif"], t, adim, 0.9, SEVIYE)
++        if R["tom"] and m == 3 and y > 0.65:
++            davul_cal(tv, dict(tom=R["tom"]), t, adim, 0.8, SEVIYE)
++        if R.get("arpej") and (y > 0.5 or R["arpej"] == "piyano"):
++            arpej_cal(tv, R, t, adim, kok, dizi, a, y, yon)
++        if bakir and y > 0.7 and not son:
++            bakir_cal(tv, bakir, t, adim, kok, dizi, a)
++        if R["braam"] and m == 0 and y > 0.45:
++            tv.koy("armoni", C.braam(kb if kb < 40 else kb - 12, 3.0), t, 0.35 + 0.35 * y)
++        if y >= 0.4 and not (m == 3 and i % 8 == 3 and R["ezgi"] != "piyano"):       # her sekiz ölçüde bir nefes
++            nt = cumle[(i // 8) % 2][m]
++            for k, (s, p) in enumerate(nt):
++                uz = ((nt[k + 1][0] if k + 1 < len(nt) else 16) - s) * adim
++                ses, g = ezgi_sesi(R["ezgi"], kok + 12 * (R["ezgi_oktav"] - 1) + derece(dizi, p), uz)
++                tv.koy("ezgi", ses, t + s * adim, g * (0.7 + 0.3 * y), 0.15 * (-1) ** k)
++    for an in anlar:
++        vurus_koy(tv, R, kok, an, plan)
++    if not anlar:                                                  # uzun video: her 16 ölçüde bir yumuşak vuruş
++        for i, (t, bar, _) in enumerate(plan):
++            if i and i % 16 == 0 and e[i]:
++                tv.koy("davul", C.riser(round(bar, 2)), t - bar, 0.16)
++                tv.koy("davul", C.drum("boom"), t, 0.5)
++    return dict(kok=kok, akor=akor, cumle=cumle)
++
++
++def vurus_koy(tv, R, kok, an, plan):
++    bar = min((p for p in plan if p[0] <= an + 0.01), key=lambda p: an - p[0])[1]
++    yumusak = 0.45 if R["ezgi"] in ("piyano", "kalimba") else 1.0
++    boy = round(min(2 * bar, an), 2)
++    if boy > 0.5:
++        tv.koy("davul", C.riser(boy), an - boy, 0.4 * yumusak)
++    tv.koy("davul", C.drum("impact"), an, 0.75 * yumusak)
++    tv.koy("davul", C.drum("crash"), an, 0.3 * yumusak, 0.2)
++    tv.koy("bas", C.sub(kok, 1.8, 2.6, 0, 0.8), an, 0.7)
++
++
++# ---------------- karıştırma ----------------
++def dengele(x, noktalar):
++    n = C.hizli_boy(len(x))
++    f = np.maximum(np.fft.rfftfreq(n, 1 / SR), 1.0)
++    fr, db = zip(*noktalar)
++    g = 10 ** (np.interp(np.log(f), np.log(fr), db) / 20)
++    return np.fft.irfft(np.fft.rfft(x, n, axis=0) * g.astype(np.float32)[:, None], n, axis=0)[:len(x)].astype(np.float32)
++
++
++def guc_egrisi(plan, e, n, taban):
++    """Yoğunluk arttıkça müziğin bütünü de güçlenir; iki ölçü arasında yumuşak geçer."""
++    t = np.array([p[0] + 0.15 * p[1] for p in plan])
++    return np.interp(np.arange(n) / SR, t, [taban + (1 - taban) * max(y, 0.6 if y == 0 else y) for y in e]).astype(np.float32)
++
++
++def karistir(tv, R, bar, plan, e):
++    n = tv.n
++    pompa = np.ones(n, np.float32)                                 # bas davul vururken öteki sesler kısılır
++    m = int(0.22 * SR)
++    egri = 0.45 + 0.55 * np.linspace(0, 1, m, dtype=np.float32) ** 1.4
++    for t in tv.kick:
++        i = int(t * SR)
++        if 0 <= i < n:
++            pompa[i:i + m] = np.minimum(pompa[i:i + m], egri[:n - i])
++    b = tv.bus
++    ezgi = b["ezgi"] + 0.55 * C.echo(b["ezgi"], bar * 3 / 16, 0.42, 4)
++    ezgi += 0.45 * C.reverb(b["ezgi"], 2.4)
++    arm = C.band(b["armoni"], 110, 9000) * pompa[:, None]
++    arm += 0.35 * C.reverb(arm, 2.6, 3500)
++    dv = b["davul"] + 0.16 * C.reverb(b["davul"], 1.4, 5000)
++    x = 0.95 * dv + 0.75 * b["bas"] * pompa[:, None] + 0.95 * arm + 0.8 * ezgi
++    if R.get("citirti"):
++        w = C.rng_of("plak")
++        pop = np.zeros(n, np.float32)
++        yer = w.integers(0, n, int(n / SR * 7))
++        pop[yer] = w.uniform(-1, 1, len(yer))
++        x += (0.5 * C.band(pop, 800, 6000) + 0.002 * C.band(w.standard_normal(n).astype(np.float32), 500, 5000))[:, None]
++    x = dengele(C.band(x, 30, 15000), R["eq"])
++    x *= 0.22 / (np.sqrt((x ** 2).mean()) + 1e-9)
++    x = np.tanh(1.15 * x) * guc_egrisi(plan, e, n, TABAN)[:, None]
++    return (x * DUZEY / (np.sqrt((x ** 2).mean()) + 1e-9)).astype(np.float32)
++
++
++def bestele(ruh, dur, ad="", anlar=(), kapanis=True, ayrinti=False):
++    """(n, 2) float32 döndürür. anlar: büyük vuruşların saniyesi, artan sırada."""
++    R = RUHLAR[ruh]
++    if dur < 4:
++        raise ValueError("müzik en az 4 sn olmalı")
++    anlar = [a for a in sorted(anlar) if 2.0 < a < dur - 1.0]
++    bpm = float(C.rng_of("tempo", ad).uniform(*R["bpm"]))
++    plan = olculer(bpm, dur, anlar)
++    e = yogunluk(plan, dur, anlar, kapanis)
++    tv = Tuval(dur)
++    bilgi = besteci(R, ad, plan, e, tv, anlar, dur)
++    x = karistir(tv, R, plan[0][1], plan, e)
++    if kapanis:
++        f = int(min(1.5, dur / 4) * SR)
++        x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
++    x[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR), dtype=np.float32)[:, None]
++    return (x, dict(bilgi, bpm=bpm, plan=plan, yogunluk=e)) if ayrinti else x
++
++
++def bolumlerle(secs, dur, ad):
++    """Uzun video: secs = [(başlangıç, bitiş, hava)]. Aynı havada kalan bölümlerde müzik kesilmez; hava yeniden
++    gelince aynı ezgi döner. Hava değişen yer büyük vuruşla açılır."""
++    kos = []
++    for a, b, m in secs:
++        if kos and kos[-1][2] == m:
++            kos[-1] = (kos[-1][0], b, m)
++        else:
++            kos.append((a, b, m))
++    out, f = np.zeros((int(dur * SR), 2), np.float32), int(GECIS * SR)
++    for i, (a, b, m) in enumerate(kos):
++        s = int(a * SR)
++        x = bestele(m, max(4.0, min(dur, b + GECIS) - a), f"{ad}-{m}", kapanis=i + 1 == len(kos))[:len(out) - s]
++        if i:
++            x[:f] *= np.sqrt(np.linspace(0, 1, f, dtype=np.float32))[:len(x), None]
++            v = C.drum("boom")[:len(x)] * 0.25
++            x[:len(v)] += v[:, None]
++        if i + 1 < len(kos):
++            x[-f:] *= np.sqrt(np.linspace(1, 0, f, dtype=np.float32))[-len(x):, None]
++        out[s:s + len(x)] += x
++    return out
++
++
++def yaz(path, x):
++    pk = max(1.0, float(np.abs(x).max()) / 0.98)
++    with wave.open(path, "wb") as w:
++        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
++        w.writeframes((x / pk * 32767).astype("<i2").tobytes())
++
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    ap.add_argument("--ruh", choices=sorted(RUHLAR), help="yazılmazsa --format'tan seçilir")
++    ap.add_argument("--format", default="", help="Short formatının adı (senaryodaki subtitle)")
++    ap.add_argument("--sure", type=float, required=True)
++    ap.add_argument("--ad", required=True)
++    ap.add_argument("--anlar", default="")
++    ap.add_argument("--cikti", required=True, help=".wav")
++    a = ap.parse_args()
++    ruh = a.ruh or FORMAT_RUHU.get(a.format, VARSAYILAN)
++    x, b = bestele(ruh, a.sure, a.ad, [float(s) for s in a.anlar.split(",") if s], ayrinti=True)
++    yaz(a.cikti, x)
++    print(f"Müzik bestelendi: {ruh}, {b['bpm']:.0f} BPM, {a.sure:.1f} sn -> {a.cikti}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/muzik/calgi.py b/muzik/calgi.py
+new file mode 100644
+index 0000000..0da06fe
+--- /dev/null
++++ b/muzik/calgi.py
+@@ -0,0 +1,251 @@
++# -*- coding: utf-8 -*-
++"""Besteleyicinin çalgıları. Her ses burada sıfırdan hesaplanır: hazır kayıt, örnek ses ya da model yoktur."""
++import functools
++import zlib
++import numpy as np
++
++SR = 48000
++TAU = 2 * np.pi
++
++
++def hz(midi):
++    return 440.0 * 2 ** ((midi - 69) / 12)
++
++
++def rng_of(*key):
++    """Aynı anahtar her zaman aynı sesi verir."""
++    return np.random.default_rng(zlib.crc32(repr(key).encode()))
++
++
++def hizli_boy(n):
++    """n'den küçük olmayan, FFT'nin hızlı çalıştığı boy."""
++    b = 1 << max(0, int(np.ceil(np.log2(n))) - 4)
++    return int(np.ceil(n / b)) * b
++
++
++def band(x, lo=0, hi=0, order=2):
++    """Yumuşak bant süzgeci (lo altını, hi üstünü keser)."""
++    n = hizli_boy(len(x))
++    f = np.fft.rfftfreq(n, 1 / SR).astype(np.float32)
++    g = np.ones_like(f)
++    if lo:
++        g *= 1 / np.sqrt(1 + (lo / np.maximum(f, 1e-3)) ** (2 * order))
++    if hi:
++        g *= 1 / np.sqrt(1 + (f / hi) ** (2 * order))
++    g = g if x.ndim == 1 else g[:, None]
++    return np.fft.irfft(np.fft.rfft(x, n, axis=0) * g, n, axis=0)[:len(x)].astype(np.float32)
++
++
++def env(n, a=0.005, r=0.05):
++    e = np.ones(n, np.float32)
++    na, nr = min(n, max(1, int(a * SR))), min(n, max(1, int(r * SR)))
++    e[:na] *= np.linspace(0, 1, na)
++    e[-nr:] *= np.linspace(1, 0, nr) ** 1.5
++    return e
++
++
++def _n(sec):
++    return max(2, int(sec * SR))
++
++
++# ---------------- perdeli çalgılar (tek kanal) ----------------
++TABLO, PARLAKLIK = 8192, 10          # dalga tablosunun boyu ve parlaklık basamağı
++
++
++@functools.lru_cache(maxsize=400)
++def _dalgalar(f0, top, seviye):
++    """Testere dalgasının bir turu, her parlaklık basamağı için: her nota için sinüsleri yeniden toplamaktan çok hızlı."""
++    h = np.arange(1, top + 1)
++    sin = np.sin(TAU * np.outer(h, np.arange(TABLO) / TABLO)) / h[:, None]
++    g = 1 / np.sqrt(1 + (h * f0 / np.array(seviye)[:, None]) ** 4)
++    return (g @ sin).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=400)
++def saw(midi, sec, cut0, cut1, sweep=0.25, voices=1, spread=0.0, a=0.005, r=0.05, seed=0):
++    """Testere dalgası; parlaklığı cut0'dan cut1'e iner ya da çıkar. voices/spread: kalın, geniş ses."""
++    n, f0 = _n(sec), hz(midi)
++    t = np.arange(n, dtype=np.float32) / SR
++    top = min(36, int(min(9000, 5 * max(cut0, cut1)) / f0) + 1)
++    seviye = np.geomspace(min(cut0, cut1), max(cut0, cut1) * 1.0001, PARLAKLIK)
++    tablo = _dalgalar(f0, top, tuple(seviye))
++    cut = cut1 + (cut0 - cut1) * np.exp(-t / max(sweep, 1e-3))
++    k = np.log(cut / seviye[0]) / np.log(seviye[-1] / seviye[0]) * (PARLAKLIK - 1)
++    k0 = np.clip(k.astype(np.int32), 0, PARLAKLIK - 2)
++    oran = np.clip(k - k0, 0, 1).astype(np.float32)
++    rng, y = rng_of("saw", midi, voices, seed), np.zeros(n, np.float32)
++    for v in range(voices):
++        f = f0 * 2 ** (spread * (v - (voices - 1) / 2) / 1200)
++        yer = ((np.arange(n) * (f / SR) + rng.random()) % 1.0 * TABLO).astype(np.int32) % TABLO
++        y += tablo[k0, yer] * (1 - oran) + tablo[k0 + 1, yer] * oran
++    return (y * env(n, a, r) * 0.5 / np.sqrt(voices)).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=200)
++def sub(midi, sec, drive=2.0, slide=0, dec=0.0):
++    """808 bas: kısa perde düşüşü ve doygunluk (telefon hoparlöründe de duyulsun diye üst sesli)."""
++    n = _n(sec)
++    t = np.arange(n) / SR
++    f = hz(midi) * (1 + 1.2 * np.exp(-t / 0.018)) * 2 ** (slide / 12 * np.clip((t - 0.55 * sec) / (0.2 * sec), 0, 1))
++    y = np.sin(TAU * np.cumsum(f) / SR)
++    y = np.tanh(drive * y) / np.tanh(drive) + 0.12 * np.tanh(3 * np.sin(2 * TAU * np.cumsum(f) / SR))
++    if dec:
++        y = y * np.exp(-t / dec)
++    return (y * env(n, 0.003, 0.06) * 0.8).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=300)
++def pluck(midi, sec=1.2, damp=0.992, bright=2600):
++    """Tel çekişi (Karplus-Strong): susturulmuş gitar."""
++    f = hz(midi)
++    p = int(SR / f)
++    buf = band(rng_of("pluck", midi).uniform(-1, 1, p * 4).astype(np.float32), 0, bright)[p:2 * p]
++    buf = buf - buf.mean()
++    rows = []
++    for _ in range(int(sec * f) + 2):
++        rows.append(buf)
++        buf = damp * (0.5 * buf + 0.5 * np.roll(buf, 1))
++    raw = np.concatenate(rows)
++    n = _n(sec)
++    y = np.interp(np.arange(n) * f * (p + 0.5) / SR, np.arange(len(raw)), raw, right=0)   # tam perdeye getir
++    return (y / (np.abs(y).max() + 1e-9) * env(n, 0.001, 0.15) * 0.7).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=300)
++def piano(midi, sec=3.0, soft=1.0):
++    """Keçeli piyano: hafif uyumsuz üst sesler, her biri kendi hızında söner; çekiç gürültüsü çok az."""
++    n, f = _n(sec), hz(midi)
++    t = np.arange(n, dtype=np.float32) / SR
++    y, rng = np.zeros(n, np.float32), rng_of("piano", midi)
++    for h in range(1, 13):
++        fh = f * h * np.sqrt(1 + 0.0004 * h * h)
++        if fh > 7000:
++            break
++        g = h ** -1.1 * np.exp(-fh / (1500 * soft)) * (0.6 + 0.4 * abs(np.sin(h * 0.42)))
++        dec = 2.6 * (220 / f) ** 0.45 / (1 + 0.35 * (h - 1))
++        for det in (-0.35, 0.4):
++            y += 0.5 * g * np.sin(TAU * fh * 2 ** (det / 1200) * t + rng.random() * TAU) * np.exp(-t / dec)
++    m = _n(0.04)
++    y[:m] += 0.05 * band(rng.standard_normal(m).astype(np.float32), 200, 1500) * np.exp(-np.arange(m) / (0.01 * SR))
++    return (y * env(n, 0.004, min(0.4, sec / 3)) * 0.9).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=300)
++def bell(midi, sec=1.6, kind="kalimba"):
++    """Kalimba (tahta, kısa) ya da çan (metal, uzun)."""
++    parts = dict(kalimba=((1, 1, 0.55), (2.01, 0.12, 0.2), (5.4, 0.16, 0.06), (8.9, 0.05, 0.03)),
++                 can=((1, 1, 1.4), (2.0, 0.35, 0.9), (2.76, 0.28, 0.6), (5.4, 0.12, 0.3)))[kind]
++    n, f = _n(sec), hz(midi)
++    t = np.arange(n) / SR
++    y = sum(g * np.sin(TAU * f * r * t) * np.exp(-t / d) for r, g, d in parts if f * r < 12000)
++    return (y * env(n, 0.002, 0.1) * 0.6).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=60)
++def braam(midi, sec=3.0):
++    """Ağır, bozulmuş alçak vuruş: gerilim müziğinin imzası."""
++    y = saw(midi, sec, 2600, 260, 0.6, 5, 26, 0.02, 0.9) + 0.7 * saw(midi + 7, sec, 1600, 200, 0.5, 3, 18, 0.03, 0.9)
++    y = y + 0.8 * saw(midi - 12, sec, 600, 200, 0.6, 1, 0, 0.02, 0.9)
++    return (np.tanh(3.2 * y) * 0.6 * np.exp(-np.arange(len(y)) / (sec * 0.5 * SR))).astype(np.float32)
++
++
++# ---------------- davullar ----------------
++def _hit(key, sec):
++    n = _n(sec)
++    return n, np.arange(n) / SR, rng_of(key).standard_normal(n).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=None)
++def drum(name):
++    if name == "kick":
++        n, t, w = _hit(name, 0.4)
++        y = np.sin(TAU * np.cumsum(48 + 130 * np.exp(-t / 0.028)) / SR) * np.exp(-t / 0.13)
++        y = np.tanh(2.2 * y) + 0.25 * band(w, 2000, 6000) * np.exp(-t / 0.004)
++    elif name == "tok":                      # yumuşak, lo-fi bas davul
++        n, t, w = _hit(name, 0.35)
++        y = np.sin(TAU * np.cumsum(52 + 70 * np.exp(-t / 0.03)) / SR) * np.exp(-t / 0.11)
++    elif name == "boom":                     # uzak, büyük davul
++        n, t, w = _hit(name, 2.2)
++        y = np.sin(TAU * np.cumsum(38 + 60 * np.exp(-t / 0.06)) / SR) * np.exp(-t / 0.55)
++        y = np.tanh(2.5 * y) + 0.5 * band(w, 60, 420) * np.exp(-t / 0.22)
++    elif name == "snare":
++        n, t, w = _hit(name, 0.35)
++        y = 0.6 * np.sin(TAU * np.cumsum(180 + 90 * np.exp(-t / 0.02)) / SR) * np.exp(-t / 0.07)
++        y = np.tanh(1.6 * (y + 0.6 * band(w, 900, 9000) * np.exp(-t / 0.10)))
++    elif name == "gate":                     # seksenler trampeti: geniş ve birden kesilen
++        n, t, w = _hit(name, 0.45)
++        y = 0.7 * np.sin(TAU * np.cumsum(165 + 80 * np.exp(-t / 0.025)) / SR) * np.exp(-t / 0.09)
++        y = np.tanh(1.8 * (y + 0.45 * band(w, 500, 8000) * np.where(t < 0.22, 1 - t * 1.5, 0) * np.minimum(1, t / 0.001)))
++    elif name == "clap":
++        n, t, w = _hit(name, 0.3)
++        e = sum(np.where(t >= d, np.exp(-np.maximum(t - d, 0) / 0.006), 0) for d in (0, 0.011, 0.022)) + \
++            np.where(t >= 0.03, np.exp(-np.maximum(t - 0.03, 0) / 0.07), 0)
++        y = 0.7 * band(w, 900, 6500) * e
++    elif name == "snap":
++        n, t, w = _hit(name, 0.12)
++        y = band(w, 1600, 5200) * np.exp(-t / 0.011) + 0.5 * np.sin(TAU * 1900 * t) * np.exp(-t / 0.006)
++    elif name == "brush":
++        n, t, w = _hit(name, 0.25)
++        y = 0.5 * band(w, 700, 4200) * np.minimum(1, t / 0.012) * np.exp(-t / 0.06)
++    elif name == "hat":
++        n, t, w = _hit(name, 0.07)
++        y = 0.5 * band(w, 6500, 13000) * np.exp(-t / 0.014)
++    elif name == "open":
++        n, t, w = _hit(name, 0.35)
++        y = 0.4 * band(w, 6000, 13000) * np.exp(-t / 0.09)
++    elif name == "tick":                     # saat
++        n, t, w = _hit(name, 0.05)
++        y = np.sin(TAU * 2300 * t) * np.exp(-t / 0.004) + 0.4 * band(w, 3000, 8000) * np.exp(-t / 0.003)
++    elif name == "metal":                    # sanayi vuruşu
++        n, t, w = _hit(name, 0.7)
++        y = sum(np.sin(TAU * f * t + i) * np.exp(-t / d) for i, (f, d) in
++                enumerate(((311, .16), (587, .12), (843, .1), (1319, .07), (2093, .05)))) * 0.3
++        y = np.tanh(2.5 * (y + 0.4 * band(w, 500, 5000) * np.exp(-t / 0.03))) * 0.7
++    elif name == "tom":
++        n, t, w = _hit(name, 0.6)
++        y = np.tanh(1.8 * np.sin(TAU * np.cumsum(82 + 55 * np.exp(-t / 0.04)) / SR) * np.exp(-t / 0.18))
++    elif name == "crash":
++        n, t, w = _hit(name, 2.4)
++        y = 0.5 * band(w, 3000, 12000) * np.exp(-t / 0.6) * np.minimum(1, t / 0.002)
++    elif name == "impact":                   # dönüş ve doruk vuruşu
++        n, t, w = _hit(name, 3.2)
++        y = np.tanh(3 * np.sin(TAU * np.cumsum(34 + 95 * np.exp(-t / 0.05)) / SR) * np.exp(-t / 0.7))
++        y = y + 0.8 * band(w, 80, 1800) * np.exp(-t / 0.28) + 0.25 * band(w, 3000, 9000) * np.exp(-t / 0.5)
++    else:
++        raise KeyError(name)
++    return (y * env(n, 0.0005, 0.03)).astype(np.float32)
++
++
++@functools.lru_cache(maxsize=16)
++def riser(sec):
++    """Vuruştan önce yükselen ses."""
++    n = _n(sec)
++    t = np.linspace(0, 1, n, dtype=np.float32)
++    w = rng_of("riser").standard_normal(n).astype(np.float32)
++    y = band(w, 300, 1400) * (1 - t) + band(w, 1800, 7000) * t
++    y = y + 0.35 * np.sin(TAU * np.cumsum(180 * 2 ** (2 * t)) / SR)
++    return (0.5 * y * t ** 2.2 * env(n, 0.01, 0.01)).astype(np.float32)
++
++
++# ---------------- mekân ----------------
++def reverb(x, sec=1.8, dark=4500):
++    """Salon yankısı: söner gürültüyle evrişim (iki kanal ayrı)."""
++    m = _n(sec)
++    t = np.arange(m) / SR
++    ir = rng_of("oda", sec).standard_normal((m, 2)).astype(np.float32) * np.exp(-t / (sec / 5))[:, None]
++    ir[:_n(0.012)] = 0
++    ir = band(ir.astype(np.float32), 180, dark)
++    ir /= np.sqrt((ir ** 2).sum(0))
++    size = hizli_boy(len(x) + m)
++    return np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(ir, size, axis=0), size, axis=0)[:len(x)].astype(np.float32)
++
++
++def echo(x, sec, fb=0.4, times=4):
++    """Sağ sol dolaşan gecikme."""
++    y, d = np.zeros_like(x), _n(sec)
++    for k in range(1, times + 1):
++        if k * d >= len(x):
++            break
++        src = x[:-k * d]
++        y[k * d:] += fb ** k * (src[:, ::-1] if k % 2 else src)
++    return y
+diff --git a/muzik/ruhlar.py b/muzik/ruhlar.py
+new file mode 100644
+index 0000000..cd0326f
+--- /dev/null
++++ b/muzik/ruhlar.py
+@@ -0,0 +1,74 @@
++# -*- coding: utf-8 -*-
++"""Altı müzik havası. Her havada seçenekler vardır; hangisinin çalacağını videonun adı belirler, böylece aynı havadaki
++iki video aynı müziği almaz.
++
++Kalıplar 16'lık adımlarla yazılır: X vurgulu, x normal, o hafif, . sus.
++Akorlar dizinin dereceleridir (0 = ana akor). eq: (frekans, dB) noktaları, ses dengesini düzeltir."""
++
++RUHLAR = dict(
++    # mat tehdidi, son an, büyük hata
++    gerilim=dict(
++        bpm=(96, 108), kok=(36, 41), dizi="frig",
++        akor=[(0, 0, 1, 0), (0, 5, 1, 0), (0, 0, 5, 1), (0, 3, 1, 1)],
++        davul=[dict(kick="X.....x...X.....", metal="........x.....x.", hat="..x...x...x...x."),
++               dict(kick="X..x......X..x..", metal="....x.......x...", hat="x.x.x.x.x.x.x.x."),
++               dict(kick="X.........X.x...", metal="........X.......", hat="..xo..xo..xo..xo")],
++        hafif=dict(tick="x...o...x...o..."), tom="............xxxx", bas=["x.x.x.x.x.x.x.x.", "xxx.xxx.xxx.xxx.", "x..x..x.x..x..x."],
++        bas_tur="darbe", yatak="karanlik", ezgi="can", ezgi_oktav=3, yogun=0.35, braam=True, eq=((40, -3), (150, 2), (800, 0), (2500, 5), (9000, 4))),
++    # açılış tuzağı, yem, av
++    sinsi=dict(
++        bpm=(70, 90), kok=(36, 43), dizi="armonik",
++        akor=[(0, 0, 5, 4), (0, 3, 0, 4), (0, 5, 3, 4), (0, 0, 3, 4)],
++        davul=[dict(kick="X......x..x.....", clap="........X.......", hat="x.x.x.x.x.x.xxxx"),
++               dict(kick="X..x......x...x.", clap="........X.......", hat="x.xxx.x.x.x.xoxo"),
++               dict(kick="X.....x...x.....", clap="........X......o", hat="x.x.xxx.x.xxx.x.")],
++        hafif=dict(snap="....x.......x..."), tom=None, bas=["X......x..x.....", "X..x......x.....", "X.....x...x..x.."],
++        bas_tur="808", yatak="ince", ezgi="gitar", ezgi_oktav=2, yogun=0.7, braam=False, eq=((60, -3), (170, 0), (400, 2), (2500, 4), (9000, 5))),
++    # hikâye, kayıp, veda
++    duygu=dict(
++        bpm=(66, 74), kok=(40, 45), dizi="minor",
++        akor=[(0, 5, 2, 6), (0, 3, 5, 6), (5, 6, 0, 0), (0, 6, 5, 3)],
++        davul=[dict(tok="X.....x...x.....", brush="....x.......x...", hat="..o...o...o...o."),
++               dict(tok="X..x......x.....", brush="....x.......x..o", hat="o.o.o.o.o.o.o.o.")],
++        hafif=dict(), tom=None, bas=["x.......x.......", "x..............."],
++        bas_tur="yumusak", yatak="sicak", ezgi="piyano", ezgi_oktav=3, yogun=0.5, braam=False, citirti=True, arpej="piyano",
++        eq=((50, -4), (90, -2), (180, 5), (400, 0), (2500, 2), (9000, 0))),
++    # deney, kim kazanır, maç anlatımı
++    rekabet=dict(
++        bpm=(112, 122), kok=(33, 40), dizi="minor",
++        akor=[(0, 5, 6, 4), (0, 0, 5, 6), (0, 3, 5, 6), (0, 6, 5, 6)],
++        davul=[dict(kick="X...x...X...x...", gate="....X.......X...", hat="..x...x...x...x."),
++               dict(kick="X...x...X..xx...", gate="....X.......X...", hat="x.xox.xox.xox.xo")],
++        hafif=dict(hat="..o...o...o...o."), tom="..........x.x.xx", bas=["x.xxx.xxx.xxx.xx", "xoxoxoxoxoxoxoxo", "x.x.x.xxx.x.x.xx"],
++        bas_tur="oktav", yatak="parlak", ezgi="synth", ezgi_oktav=3, yogun=0.45, braam=False, arpej="synth", eq=((40, -7), (90, 0), (350, 3), (1300, 3), (9000, 0))),
++    # etüt, ilginç bilgi, yanlış bilinen
++    gizem=dict(
++        bpm=(82, 94), kok=(38, 45), dizi="dor",
++        akor=[(0, 3, 0, 6), (0, 6, 3, 3), (0, 2, 3, 0), (0, 0, 6, 3)],
++        davul=[dict(tok="X.....x...x.....", snap="....x.......x...", hat="..x.o.x...x.o.xo"),
++               dict(tok="X..x..x.........", snap="....x.....x.....", hat="x..x..x.x..x..x.")],
++        hafif=dict(tick="..o.....o..o...."), tom=None, bas=["x.....x...x.....", "x..x....x......."],
++        bas_tur="yumusak", yatak="sicak", ezgi="kalimba", ezgi_oktav=3, yogun=0.75, braam=False, arpej=None, eq=((50, -4), (180, 4), (400, 0), (2500, 7), (9000, 6))),
++    # feda, geri dönüş, şampiyon
++    zafer=dict(
++        bpm=(84, 94), kok=(36, 43), dizi="minor",
++        akor=[(0, 5, 2, 6), (5, 6, 0, 0), (0, 2, 5, 6), (0, 6, 5, 6)],
++        davul=[dict(kick="X..x..X...X.....", snare="....X.......X...", hat="x.x.x.x.x.x.x.x."),
++               dict(kick="X.X....x..X.....", snare="....X.......X..o", hat="x.xxx.x.x.xxx.x.")],
++        hafif=dict(hat="x...x...x...x..."), tom="........x.x.xxxx", bas=["X..x..X...X.....", "X.......X..x...."],
++        bas_tur="808", yatak="parlak", ezgi="synth", ezgi_oktav=2, yogun=0.55, braam=False, bakir=["X.....X.....x...", "X..X..X........."],
++        eq=((40, -3), (180, 2), (400, 2), (1300, 3), (9000, 1))),
++)
++
++DIZILER = dict(minor=(0, 2, 3, 5, 7, 8, 10), armonik=(0, 2, 3, 5, 7, 8, 11), frig=(0, 1, 3, 5, 7, 8, 10), dor=(0, 2, 3, 5, 7, 9, 10))
++
++# Short formatı -> hava (senaryoda "muzik" yazılırsa o geçerlidir)
++FORMAT_RUHU = {
++    "Açılış Tuzağı": "sinsi", "Tuzak Derlemesi": "sinsi", "Tek Hata": "gerilim", "Kıl Payı": "gerilim",
++    "Şampiyonların Gafları": "gerilim", "Savunma Dersi": "gerilim", "Nadir Matlar": "gerilim", "Mat Deseni Dersi": "gerilim",
++    "Satranç Hikâyesi": "duygu", "Unutulan Dâhiler": "duygu", "Satranç Belgeseli": "duygu", "Handikap Maçları": "rekabet",
++    "Hamle Hamle Bir Oyun": "rekabet", "Acemi, Orta, Usta": "rekabet", "Motorun Hamlesi": "rekabet", "İlk 5": "rekabet",
++    "Seri Matlar": "rekabet", "Maç Anlatımı": "rekabet", "Ya Zafer Ya Felaket": "zafer", "Ölümsüz Oyun": "zafer",
++    "Ters Köşe": "zafer", "Efsane Oyunlar ve Etütler": "gizem", "İlginç Bilgiler": "gizem", "Yanlış Bilinenler": "gizem",
++}
++VARSAYILAN = "gizem"
+diff --git a/muzik/test_bestele.py b/muzik/test_bestele.py
+new file mode 100644
+index 0000000..6f585ee
+--- /dev/null
++++ b/muzik/test_bestele.py
+@@ -0,0 +1,54 @@
++# -*- coding: utf-8 -*-
++"""Besteci testleri: python3 muzik/test_bestele.py"""
++import os, sys, unittest
++import numpy as np
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++import calgi as C  # noqa: E402
++from bestele import bestele, bolumlerle, olculer  # noqa: E402
++from ruhlar import DIZILER, FORMAT_RUHU, RUHLAR, VARSAYILAN  # noqa: E402
++
++SR = C.SR
++db = lambda x: 10 * np.log10(float((x ** 2).mean()) + 1e-12)
++
++
++class Besteci(unittest.TestCase):
++    def test_ayni_ad_ayni_muzik_baska_ad_baska_muzik(self):
++        a, b, c = (bestele("sinsi", 8, ad) for ad in ("bir", "bir", "iki"))
++        self.assertTrue(np.array_equal(a, b))
++        self.assertLess(abs(np.corrcoef(a[:, 0], c[:, 0])[0, 1]), 0.6)
++
++    def test_her_hava_bosluksuz_ve_patlamadan_calar(self):
++        for ruh in RUHLAR:
++            x = bestele(ruh, 14, "deneme", [9])
++            self.assertEqual(x.shape, (14 * SR, 2), ruh)
++            self.assertLess(np.abs(x).max(), 1.0, ruh)
++            for s in range(1, 13):
++                self.assertGreater(db(x[s * SR:(s + 1) * SR]), -45, f"{ruh} {s}. saniye sessiz")
++
++    def test_an_olcu_basina_oturur_ve_muzik_yukselir(self):
++        plan = olculer(100, 60, [40.3, 52.1])
++        for an in (40.3, 52.1):
++            self.assertLess(min(abs(p[0] - an) for p in plan), 1e-6)
++        x = bestele("gerilim", 30, "deneme", [18])
++        self.assertGreater(db(x[18 * SR:24 * SR]), db(x[SR:7 * SR]) + 3)
++
++    def test_ezgi_dizinin_icinde_ve_akorlar_gecerli(self):
++        for ruh, R in RUHLAR.items():
++            _, b = bestele(ruh, 6, "deneme", ayrinti=True)
++            self.assertTrue(all(-10 <= p <= 14 for c in b["cumle"] for m in c for _, p in m), ruh)
++            self.assertIn(R["dizi"], DIZILER)
++            for grup in R["davul"] + [R["hafif"]]:
++                self.assertTrue(all(len(p) == 16 for p in grup.values()), ruh)
++
++    def test_uzun_video_hava_degisirken_bosluk_yok(self):
++        x = bolumlerle([(0, 6, "rekabet"), (6, 12, "rekabet"), (12, 20, "gerilim")], 20, "uz")
++        self.assertEqual(len(x), 20 * SR)
++        for s in range(1, 18):
++            self.assertGreater(db(x[s * SR:(s + 1) * SR]), -45, f"{s}. saniye")
++
++    def test_format_havalari_gecerli(self):
++        self.assertTrue(set(FORMAT_RUHU.values()) | {VARSAYILAN} <= set(RUHLAR))
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/muzik/uret.py b/muzik/uret.py
+deleted file mode 100644
+index 8bbf88b..0000000
+--- a/muzik/uret.py
++++ /dev/null
+@@ -1,61 +0,0 @@
+-# -*- coding: utf-8 -*-
+-"""Arka plan müziği üretir (ACE-Step 1.5 XL turbo, MIT lisansı). Kurulum ve kurallar: muzik/README.md
+-
+-  python3 muzik/uret.py --ruh gerilim --sure 64 --cikti chess-shorts/muzik/<id>.ogg
+-  python3 muzik/uret.py --ruh sinsi --sure 60 --ek "slower, more space" --tohum 2 --cikti ...
+-"""
+-import argparse, os, subprocess, tempfile
+-
+-os.environ.setdefault("HF_HUB_DISABLE_XET", "1")   # ortamın ağı yalnız normal indirme adresine izin veriyor
+-MODEL = "ACE-Music/acestep-v15-xl-turbo-diffusers"
+-ORTAK = "instrumental, modern production, clean mix, "
+-# ad: (tarif, vuruş/dakika, ton). Orkestra, koro ve opera havası yok (kanal sahibi, 29 Aralık 2026).
+-RUHLAR = dict(
+-    gerilim=("dark electronic thriller, deep pulsing sub bass, distorted analog synth, industrial percussion, "
+-             "ticking hi-hats, heavy hits, dread building to a dramatic drop", 110, "C minor"),
+-    sinsi=("dark trap beat, 808 bass, muted electric guitar plucks, finger snaps, sneaky, confident, tense pauses, "
+-           "crisp hi-hats", 84, "F minor"),
+-    duygu=("intimate emotional ambient, lone soft piano, warm analog synth pad, slow lo-fi beat, vinyl texture, "
+-           "melancholic, heartfelt, swelling in the second half", 72, "A minor"),
+-    rekabet=("dark synthwave, driving arpeggiated synth bass, punchy electronic drums, competitive, determined, "
+-             "night race energy, rising tension", 118, "E minor"),
+-    gizem=("mysterious downtempo electronica, kalimba and muted bells, soft glitch beat, deep warm bass, curious, "
+-           "suspended, late night", 90, "D minor"),
+-    zafer=("epic hip hop beat, huge drums, rising synth brass stabs, distorted bass, triumphant, bold, powerful", 92,
+-           "G minor"),
+-)
+-
+-
+-def main():
+-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    ap.add_argument("--ruh", choices=sorted(RUHLAR), required=True)
+-    ap.add_argument("--sure", type=float, required=True, help="saniye (en fazla 240)")
+-    ap.add_argument("--cikti", required=True)
+-    ap.add_argument("--tohum", type=int, default=1, help="aynı ruhun başka bir parçası için değiştir")
+-    ap.add_argument("--ek", default="", help="tarife eklenecek İngilizce sözler (konuya özel renk)")
+-    a = ap.parse_args()
+-    if not 10 <= a.sure <= 240:
+-        ap.error("--sure 10 ile 240 arasında olmalı")
+-    import torch, soundfile as sf
+-    from diffusers import AceStepPipeline
+-    torch.set_num_threads(os.cpu_count() or 4)
+-    p = AceStepPipeline.from_pretrained(MODEL, torch_dtype=torch.bfloat16, low_cpu_mem_usage=True)
+-    p.vae.to(torch.float32)
+-    decode = p.vae.decode
+-    p.vae.decode = lambda z, *k, **w: decode(z.float(), *k, **w)
+-    tarif, bpm, ton = RUHLAR[a.ruh]
+-    with torch.no_grad():
+-        x = p(prompt=ORTAK + tarif + (", " + a.ek if a.ek else ""), lyrics="[Instrumental]", audio_duration=a.sure,
+-              num_inference_steps=8, bpm=bpm, keyscale=ton, timesignature="4",
+-              generator=torch.Generator().manual_seed(a.tohum * 1000 + ord(a.ruh[0]))).audios[0]
+-    x = x.float().cpu().numpy()
+-    os.makedirs(os.path.dirname(os.path.abspath(a.cikti)), exist_ok=True)
+-    with tempfile.TemporaryDirectory() as d:
+-        wav = os.path.join(d, "m.wav")
+-        sf.write(wav, x.T if x.shape[0] < 8 else x, 48000)
+-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, a.cikti], check=True)
+-    print("MÜZİK HAZIR:", a.cikti)
+-
+-
+-if __name__ == "__main__":
+-    main()
+-- 
+2.43.0
+
