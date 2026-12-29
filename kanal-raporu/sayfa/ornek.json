@@ -1,0 +1,9 @@
+{"tarih":"2026-01-01","baslik":"Örnek rapor: günün bulgusu burada tek cümleyle yazar",
+"uyari":"İsteğe bağlı: tablo yenilenmediyse ya da bir kaynak okunamadıysa burada söylenir.",
+"ozet":["Günün en önemli bulgusu.","İkinci bulgu.",{"metin":"Videoya bağlantılı bulgu","video":"AAAAAAAAAAA"}],
+"saat":{"yapilan":1000,"hedef":4000,"not":"Veri 30 Aralık'a kadar. Bu hızla 20 Ocak civarı."},
+"sayilar":[{"ad":"Abone","deger":"1.000","fark":"+12","not":"son 24 saat"},{"ad":"Toplam izlenme","deger":"100.000","fark":"+5.000"},{"ad":"Uzun video, günde","deger":"150 saat","not":"son 7 gün ortalaması"},{"ad":"Yeni yorum","deger":"9"}],
+"seri":{"baslik":"Uzun videolar günde kaç saat izlendi","birim":"saat","noktalar":[["2025-12-28",120],["2025-12-29",180.5],["2025-12-30",150]],"not":"Kaynak: Studio tablosu."},
+"oneriler":[{"baslik":"Çalışma başlığı","bicim":"Short, 50 saniye","neden":"Dayandığı sayı ve belirsizliği."}],
+"bolumler":[{"baslik":"Bölümün bulgusu","metin":["Kısa açıklama."],"tablo":{"sutunlar":["Video","Tür","İzlenme","Artış","Kat"],"satirlar":[[{"metin":"Başlık","video":"AAAAAAAAAAA"},"Short","1.000","+100","2,1x"]]},"maddeler":["Madde"],"yanitlar":[{"yorum":"İzleyicinin yorumu","yanit":"Hazır kısa yanıt"}]}],
+"kaynak":"YouTube Data API ve Studio tablosu, 1 Ocak 20.40. Tıklama oranı bu kaynaklarda yok."}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Chesslab günlük</title>
+<meta name="claude:search" content="Satranç YouTube kanalının günlük raporu. Gün seçilir; günün bulgusu, abone ve izlenme, 4.000 saate kalan yol satranç tahtası üzerinde, rakipler, yorumlar ve yarın için konu önerileri okunur. Kanal günlüğü, analiz panosu, rapor arşivi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--soft:light-dark(#4a565c,#a9b8bf);--panel:light-dark(#e3ecf0,#1b2930);--rule:light-dark(#121212,#5d6f78);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#235a75);--mid:light-dark(#c3d4dc,#2b3f49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+header .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-bottom:12px}
+.tab{background:var(--red);color:light-dark(#fff,#10191e);font-weight:700;padding:14px 14px 8px}
+nav{display:flex;gap:6px}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;min-width:44px;color:var(--ink);background:var(--panel);border:0;border-radius:4px;padding:0 12px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:20px;line-height:1.25}
+.bas{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;padding-block:16px 32px}
+.bas ul{padding:0;list-style:none;margin:20px 0 0;max-width:62ch}
+.bas li{padding-block:12px;border-top:1px solid var(--rule)}
+.uyari{background:var(--panel);padding:12px 14px;margin:16px 0 0}
+figure{margin:0}
+.tahta{display:grid;grid-template-columns:repeat(8,1fr);max-width:400px;border:1px solid var(--rule)}
+.tahta i{aspect-ratio:1;background:var(--panel)}.tahta i.k{background:var(--mid)}
+.tahta i.d{background:var(--red)}.tahta i.d.k{background:color-mix(in srgb,var(--red) 82%,#000)}
+figcaption{margin-top:10px;color:var(--soft);font-size:14px;max-width:400px}figcaption b{color:var(--ink);font-size:18px}
+.sayilar{background:var(--panel)}
+.sayilar .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;padding-block:22px}
+.sayilar b{display:block;font:600 32px/1.1 "Source Serif 4",Georgia,serif;margin-block:4px}
+.sayilar small,.not{color:var(--soft);font-size:14px}.sayilar em{font-style:normal;font-weight:600;font-size:14px;display:block}
+section{padding-block:32px}
+#seri svg{display:block;width:100%;height:210px;margin-top:14px;overflow:visible}#seri text{fill:var(--soft);font-size:13px}#seri rect{fill:var(--slate)}#seri rect.son{fill:var(--red)}
+.oner{background:var(--slate);color:#fff}
+.oner .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;margin-top:20px}
+.oner article{border-top:2px solid #fff;padding-top:12px}.oner p{margin:8px 0 0}.oner .not{color:#dbe9f0}
+.bolum{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:12px 32px}
+.bolum p,.bolum li{max-width:70ch}.bolum p:first-child{margin-top:0}.bolum ul{padding-left:20px;margin-block:10px}.bolum li{margin-bottom:6px}
+.scroll{overflow-x:auto;margin-block:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--mid);vertical-align:top}th{font-size:14px;color:var(--soft);border-color:var(--rule)}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.yanit{background:var(--panel);padding:14px;margin-block:12px}.yanit p{margin:0 0 10px}.yanit button{background:var(--bg)}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px;padding-block:18px 40px}
+@media(max-width:760px){.bas,.bolum{grid-template-columns:minmax(0,1fr)}.bas{gap:24px}table{font-size:13px}.scroll .name{position:sticky;left:0;width:36vw;background:var(--bg)}}
+</style></head><body>
+<header><div class="in"><span class="tab">Chesslab günlük</span>
+<nav aria-label="Gün seçimi"><button id="once" aria-label="Önceki gün">‹</button><select id="gun" aria-label="Gün"></select><button id="sonra" aria-label="Sonraki gün">›</button></nav></div></header>
+<main id="ana"><div class="in"><p>Rapor yükleniyor…</p></div></main>
+<script>
+{
+const $=i=>document.getElementById(i),ana=$('ana');
+const e=(ad,oz={},...c)=>{const n=document.createElement(ad);for(const k in oz)k==='class'?n.className=oz[k]:n.setAttribute(k,oz[k]);n.append(...c.filter(x=>x!=null&&x!==''));return n};
+const tl=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:1});
+const uzunGun=d=>{const[y,a,g]=d.split('-').map(Number);return new Date(y,a-1,g).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})};
+const kisaGun=d=>{const[y,a,g]=d.split('-').map(Number);return new Date(y,a-1,g).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})};
+const oku=async y=>{const r=await fetch(y,{cache:'no-cache'});if(!r.ok)throw Error(y+' '+r.status);return r.json()};
+// Bir hücre ya da madde düz yazıdır ya da {metin, video}: video varsa YouTube bağlantısı olur.
+const yazi=x=>{if(x==null||typeof x!=='object')return String(x??'');return /^[\w-]{11}$/.test(x.video||'')?e('a',{href:'https://www.youtube.com/watch?v='+x.video},x.metin):String(x.metin??'')};
+const tahta=s=>{const oran=Math.min(1,s.yapilan/s.hedef),dolu=Math.floor(oran*64),t=e('div',{class:'tahta',role:'img','aria-label':`${s.hedef} saatin ${s.yapilan} saati tamamlandı`});
+ for(let i=0;i<64;i++){const satir=7-Math.floor(i/8),n=satir*8+i%8;t.append(e('i',{class:((satir+i%8)%2?'':'k')+(n<dolu?' d':'')}))}
+ return e('figure',{},t,e('figcaption',{},e('b',{},`${tl(s.yapilan)} / ${tl(s.hedef)} saat`),e('br'),s.not||'',` Her kare ${tl(s.hedef/64)} saat.`))};
+let seri=null,ro=new ResizeObserver(()=>seri&&ciz(...seri));
+const ciz=(svg,p,birim)=>{svg.replaceChildren();const w=svg.clientWidth,h=210,ns='http://www.w3.org/2000/svg',mx=Math.max(...p.map(x=>x[1]),1),b=w/p.length,ad=Math.ceil(46/b);
+ const s=(t,o,m)=>{const n=document.createElementNS(ns,t);for(const k in o)n.setAttribute(k,o[k]);if(m!=null)n.textContent=m;svg.append(n);return n};
+ const tepe=p.reduce((m,x,i)=>x[1]>p[m][1]?i:m,0),son=p.length-1;
+ p.forEach(([g,v],i)=>{const y=(h-50)*v/mx,x=i*b,r=s('rect',{x:x+b*.12,y:h-24-y,width:b*.76,height:y,class:i===son?'son':''});const t=document.createElementNS(ns,'title');t.textContent=`${kisaGun(g)}: ${tl(v)} ${birim}`;r.append(t);
+  if((son-i)%ad===0)s('text',{x:x+b/2,y:h-6,'text-anchor':'middle'},kisaGun(g));
+  if(i===son||(i===tepe&&(son-i)*b>40))s('text',{x:x+b/2,y:h-30-y,'text-anchor':'middle'},tl(v))})};
+const bolum=b=>{const g=e('div');(b.metin||[]).forEach(m=>g.append(e('p',{},yazi(m))));
+ if(b.tablo)g.append(e('div',{class:'scroll'},e('table',{},e('thead',{},e('tr',{},...b.tablo.sutunlar.map((s,i)=>e('th',{class:i?'':'name'},s)))),e('tbody',{},...b.tablo.satirlar.map(r=>e('tr',{},...r.map((h,i)=>e('td',{class:i?'':'name'},yazi(h)))))))));
+ if(b.maddeler?.length)g.append(e('ul',{},...b.maddeler.map(m=>e('li',{},yazi(m)))));
+ (b.yanitlar||[]).forEach(y=>{const d=e('button',{type:'button'},'Yanıtı kopyala');d.onclick=async()=>{try{await navigator.clipboard.writeText(y.yanit);d.textContent='Kopyalandı'}catch{d.textContent='Kopyalanamadı, yazıyı seç'}setTimeout(()=>d.textContent='Yanıtı kopyala',2000)};
+  g.append(e('div',{class:'yanit'},e('p',{class:'not'},yazi(y.yorum)),e('p',{},y.yanit),d))});
+ return e('section',{class:'bolum'},e('h2',{},b.baslik),g)};
+const goster=r=>{seri=null;ro.disconnect();
+ const ust=e('div',{class:'in bas'},e('div',{},e('h1',{},r.baslik),r.uyari?e('p',{class:'uyari'},r.uyari):null,e('ul',{},...r.ozet.map(o=>e('li',{},yazi(o))))),r.saat?tahta(r.saat):null);
+ const parca=[ust,e('div',{class:'sayilar'},e('div',{class:'in'},...r.sayilar.map(s=>e('div',{},e('small',{},s.ad),e('b',{},s.deger),s.fark?e('em',{},s.fark):null,s.not?e('small',{},s.not):null))))];
+ if(r.seri?.noktalar?.length){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',r.seri.baslik);
+  parca.push(e('section',{id:'seri',class:'in'},e('h2',{},r.seri.baslik),svg,r.seri.not?e('p',{class:'not'},r.seri.not):null));seri=[svg,r.seri.noktalar,r.seri.birim]}
+ if(r.oneriler?.length)parca.push(e('section',{class:'oner'},e('div',{class:'in'},e('h2',{},'Yarın için öneriler'),e('div',{class:'g'},...r.oneriler.map(o=>e('article',{},e('h3',{},o.baslik),e('p',{class:'not'},o.bicim),e('p',{},o.neden)))))));
+ parca.push(e('div',{class:'in'},...r.bolumler.map(bolum),e('footer',{},r.kaynak)));
+ ana.replaceChildren(...parca);if(seri){ciz(...seri);ro.observe(seri[0])}};
+let gunler=[];
+const ac=async()=>{const h=location.hash.slice(1),d=gunler.includes(h)?h:gunler[0],i=gunler.indexOf(d);
+ if(!d){ana.replaceChildren(e('div',{class:'in bas'},e('div',{},e('h1',{},'İlk rapor hazırlanıyor'),e('p',{},'Raporlar burada gün gün birikecek.'))));$('once').disabled=$('sonra').disabled=true;return}
+ $('gun').value=d;$('once').disabled=i>=gunler.length-1;$('sonra').disabled=i<=0;
+ try{goster(await oku(`gun/${d}.json`));scrollTo(0,0)}catch(x){ana.replaceChildren(e('div',{class:'in'},e('p',{},`Bu günün raporu açılamadı (${x.message}).`)))}};
+const git=k=>{location.hash=gunler[gunler.indexOf($('gun').value)+k]};
+$('once').onclick=()=>git(1);$('sonra').onclick=()=>git(-1);$('gun').onchange=()=>{location.hash=$('gun').value};
+addEventListener('hashchange',ac);
+oku('gunler.json').then(l=>{gunler=l.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).sort().reverse();$('gun').append(...gunler.map(d=>e('option',{value:d},uzunGun(d))))},()=>{}).then(ac);
+}
+</script></body></html>

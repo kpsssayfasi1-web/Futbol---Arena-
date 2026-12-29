@@ -11,12 +11,17 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from hesap import arti, artis, kat, onceki_kayit, ortancalar, saat_tr, sade_video, sayi, yas_saat, zaman
+from hesap import (arti, artis, kanal_basina, kat, onceki_kayit, ortancalar, saat_tr, sade_video, sayi, yas_saat,
+                   yeni_kanallar, zaman)
 
 KLASOR = Path(__file__).parent
 GECMIS = KLASOR / "gecmis"
 AYAR = json.loads((KLASOR / "ayarlar.json").read_text("utf8"))
 API = "https://youtube.googleapis.com/youtube/v3/"
+AD = {k: ad for grup in AYAR["rakipler"].values() for k, ad in grup.items()}
+PATLAMA_GUN = {"Short": 14, "Uzun": 30}  # uzun videolar daha seyrek çıkar ve yavaş büyür
+KAYIT_GUN = 45  # rakiplerin daha eski videoları kayda girmez, dosya küçük kalsın
+YENI_KANAL_EN_AZ = 20000
 
 
 class ApiHatasi(RuntimeError):
@@ -57,16 +62,27 @@ def yuklenenler(kanal, sayfa_siniri=1):
     return videolar(kimlik)
 
 
+def rakip_videolari(kanal):
+    """Bir kanal kapanmış ya da gizlenmiş olabilir; bu bütün raporu durdurmasın."""
+    try:
+        return yuklenenler(kanal)
+    except ApiHatasi as h:
+        print(f"UYARI: {AD[kanal]} okunamadı: {h}", file=sys.stderr)
+        return []
+
+
 def kanallar(kimlikler):
-    r = istek("channels", part="statistics", id=",".join(kimlikler))
+    parcalar = [kimlikler[i:i + 50] for i in range(0, len(kimlikler), 50)]
+    ham = paralel(lambda p: istek("channels", part="statistics", id=",".join(p), maxResults=50).get("items", []), parcalar)
     return {k["id"]: {a: int(k["statistics"].get(b, 0)) for a, b in
-                      (("abone", "subscriberCount"), ("izlenme", "viewCount"), ("video", "videoCount"))} for k in r["items"]}
+                      (("abone", "subscriberCount"), ("izlenme", "viewCount"), ("video", "videoCount"))} for g in ham for k in g}
 
 
-def ara(sorgu, simdi):
-    r = istek("search", part="id", q=sorgu, type="video", regionCode="TR", relevanceLanguage="tr", order="viewCount",
-              publishedAfter=(simdi - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ"), maxResults=8)
-    return sorgu, [i["id"]["videoId"] for i in r["items"]]
+def ara(sorgu, dil, simdi):
+    bolge = {"regionCode": "TR"} if dil == "tr" else {}
+    r = istek("search", part="id", q=sorgu, type="video", relevanceLanguage=dil, order="viewCount", **bolge,
+              publishedAfter=(simdi - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ"), maxResults=8 if dil == "tr" else 6)
+    return f"{sorgu} ({dil})", [i["id"]["videoId"] for i in r["items"]]
 
 
 def yorumlar(kanal, baslangic):
@@ -131,24 +147,36 @@ def yorum_bolumu(liste, bizim):
     return "\n\n".join(parca)
 
 
-def rakip_bolumu(rakip, bilgi, eski, simdi):
-    parca = ["## 3. Rakipler (son 50 videoları)", "| Kanal | Abone | İzlenme artışı | Son 7 gün video | Short ortancası | Uzun ortancası |\n" + "|---" * 6 + "|"]
+def rakip_tablosu(ad, grup, veri):
+    rakip, bilgi, eski, simdi = veri
+    parca = [f"## 3. Rakipler: {ad} ({len(grup)} kanal, son 50 videoları)",
+             "| Kanal | Abone | İzlenme artışı | Son 7 gün video | Short ortancası | Uzun ortancası |\n" + "|---" * 6 + "|"]
     patlayan, yeni = [], []
-    for kid, liste in rakip.items():
-        ort = ortancalar(liste, simdi)
+    for kid in (k for k in grup if k in bilgi):
+        ort = ortancalar(rakip[kid], simdi)
         once = (eski or {}).get("kanallar", {}).get(kid)
         b = bilgi[kid]
-        parca[-1] += (f"\n| {AYAR['rakipler'][kid]} | {sayi(b['abone'])} | {arti(b['izlenme'] - once['izlenme'] if once else None)} | "
-                      f"{sum(yas_saat(v, simdi) <= 168 for v in liste)} | {sayi(ort['Short'])} | {sayi(ort['Uzun'])} |")
-        for v in liste:
-            if yas_saat(v, simdi) <= 14 * 24 and (kat(v, ort) or 0) >= AYAR["patlama_kati"]:
+        parca[-1] += (f"\n| {AD[kid]} | {sayi(b['abone'])} | {arti(b['izlenme'] - once['izlenme'] if once else None)} | "
+                      f"{sum(yas_saat(v, simdi) <= 168 for v in rakip[kid])} | {sayi(ort['Short'])} | {sayi(ort['Uzun'])} |")
+        for v in rakip[kid]:
+            if yas_saat(v, simdi) <= PATLAMA_GUN[v["tur"]] * 24 and (kat(v, ort) or 0) >= AYAR["patlama_kati"]:
                 patlayan.append((kat(v, ort), kid, satir(v, simdi, eski, ort)))
             if yas_saat(v, simdi) <= 26:
                 yeni.append((v["izlenme"], kid, satir(v, simdi, eski, ort)))
-    for ad, liste in (("Son 14 günde kendi ortancasını en az 2 kat geçenler", patlayan), ("Son 24 saatte yayınlananlar", yeni)):
-        parca.append(f"### {ad}\n" + "| Kanal " + BASLIK.replace("\n", "\n|---"))
-        parca[-1] += "".join(f"\n| {AYAR['rakipler'][k]} {s}" for _, k, s in sorted(liste, reverse=True)[:20])
+    for baslik, liste, sinir in (("Kendi ortancasını en az 2 kat geçenler (Short 14 gün, uzun 30 gün)", patlayan, 3),
+                                 ("Son 24 saatte yayınlananlar", yeni, 2)):
+        parca.append(f"### {baslik}\n" + "| Kanal " + BASLIK.replace("\n", "\n|---"))
+        parca[-1] += "".join(f"\n| {AD[k]} {s}" for _, k, s in kanal_basina(sorted(liste, reverse=True), sinir)[:20])
     return "\n\n".join(parca)
+
+
+def yeni_kanal_bolumu(bulunan):
+    parca = ["## 5. Listede olmayan, aramalarda öne çıkan kanallar"]
+    for k in yeni_kanallar(bulunan, {AYAR["kanal"], *AD}, YENI_KANAL_EN_AZ)[:12]:
+        e = k["en_iyi"]
+        parca.append(f"- {k['kanal']} ({k['kanal_id']}): {k['video']} video, {sayi(k['izlenme'])} izlenme; "
+                     f"en iyisi {e['tur']}: {e['baslik'][:80]} {e['id']}")
+    return "\n".join(parca)
 
 
 def arama_bolumu(aramalar, bul, simdi):
@@ -166,16 +194,18 @@ def main():
     eski = onceki_kayit([json.loads(p.read_text("utf8")) for p in GECMIS.glob("*.json")], simdi)
     baslangic = zaman(eski["zaman"]) if eski else simdi - timedelta(hours=24)
     bizim = yuklenenler(AYAR["kanal"], 10)
-    rakip = dict(zip(AYAR["rakipler"], paralel(yuklenenler, AYAR["rakipler"])))
-    bilgi = kanallar([AYAR["kanal"], *AYAR["rakipler"]])
-    aramalar = paralel(lambda s: ara(s, simdi), AYAR["aramalar"])
+    rakip = dict(zip(AD, paralel(rakip_videolari, AD)))
+    bilgi = kanallar([AYAR["kanal"], *AD])
+    aramalar = paralel(lambda s: ara(*s, simdi), AYAR["aramalar"])
     bul = {v["id"]: v for v in videolar(sorted({i for _, l in aramalar for i in l}))}
     print(f"# Ham rapor {saat_tr(simdi.isoformat())} (karşılaştırma: {saat_tr(eski['zaman']) if eski else 'önceki kayıt yok'})\n")
     print("\n\n".join([kendi_bolumu(bizim, bilgi[AYAR["kanal"]], eski, simdi), yorum_bolumu(yorumlar(AYAR["kanal"], baslangic), bizim),
-                       rakip_bolumu(rakip, bilgi, eski, simdi), arama_bolumu(aramalar, bul, simdi)]))
+                       *(rakip_tablosu(ad, grup, (rakip, bilgi, eski, simdi)) for ad, grup in AYAR["rakipler"].items()),
+                       arama_bolumu(aramalar, bul, simdi), yeni_kanal_bolumu(bul.values())]))
     if "--kaydetme" not in sys.argv:
         kayit = {"zaman": simdi.isoformat(), "kanallar": bilgi,
-                 "izlenme": {v["id"]: v["izlenme"] for v in bizim + [x for l in rakip.values() for x in l]}}
+                 "izlenme": {v["id"]: v["izlenme"] for v in bizim + [
+                     x for l in rakip.values() for x in l if yas_saat(x, simdi) <= KAYIT_GUN * 24]}}
         (GECMIS / f"{simdi:%Y-%m-%dT%H%M}.json").write_text(json.dumps(kayit, separators=(",", ":")), "utf8")
 
 

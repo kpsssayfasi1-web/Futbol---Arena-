@@ -1,6 +1,7 @@
 """Rapor hesapları: ağ kullanmaz, bu yüzden tek başına sınanabilir."""
 import re
 import statistics
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 TURKIYE = timezone(timedelta(hours=3))
@@ -27,6 +28,7 @@ def sade_video(ham, short_siniri):
     return {
         "id": ham["id"],
         "kanal": ham["snippet"].get("channelTitle", "").strip(),
+        "kanal_id": ham["snippet"].get("channelId"),
         "baslik": ham["snippet"]["title"].replace("|", "/").strip(),  # "|" tabloyu böler
         "yayin": ham["snippet"]["publishedAt"],
         "sn": sn,
@@ -53,6 +55,28 @@ def ortancalar(videolar, simdi):
 def kat(video, ortanca):
     o = ortanca.get(video["tur"])
     return video["izlenme"] / o if o else None
+
+
+def kanal_basina(liste, sinir):
+    """(puan, kanal, ...) listesinde her kanaldan en çok `sinir` kayıt bırakır; sıra korunur."""
+    sayac = Counter()
+    sonuc = []
+    for kayit in liste:
+        sayac[kayit[1]] += 1
+        if sayac[kayit[1]] <= sinir:
+            sonuc.append(kayit)
+    return sonuc
+
+
+def yeni_kanallar(videolar, bilinen, en_az):
+    """Aramalarda çıkan ama izlenmeyen kanallar: toplam izlenmeye göre, en iyi videosuyla."""
+    grup = {}
+    for v in videolar:
+        if v["kanal_id"] not in bilinen:
+            grup.setdefault(v["kanal_id"], []).append(v)
+    liste = [{"kanal_id": k, "kanal": l[0]["kanal"], "video": len(l), "izlenme": sum(v["izlenme"] for v in l),
+              "en_iyi": max(l, key=lambda v: v["izlenme"])} for k, l in grup.items()]
+    return sorted((k for k in liste if k["izlenme"] >= en_az), key=lambda k: -k["izlenme"])
 
 
 def artis(video, eski):
