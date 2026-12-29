@@ -41,9 +41,27 @@ Bir üst basamağa ancak üç şart birden tutarsa geçilir:
 * Aynı gün çıkan iki Short'un arasında en az 6 saat bırakılır (tahmin; sonuçlarla ölçülecek).
 * Her gün uzun video ve günde 3 Short şimdilik yok.
 
+## Üretim düzeni (29 Aralık 2026, kanal sahibinin onayıyla)
+
+**Üretim takvime göre yapılır; günlük rapor takvimi düzeltmek içindir.** Filtre konuyu bulur, takvim sıraya koyar,
+günlük sonucu gösterir.
+
+| Ne zaman | Ne yapılır |
+|---|---|
+| Her gün | Takvimdeki video üretilir; günlük rapora yalnız olağan dışı bir şey var mı diye bakılır. |
+| Her pazar | Haftanın verisi ve filtre aramasıyla gelecek haftanın konuları ayarlanır. |
+| 10 Ocak | Bütün dönem değerlendirilir, yeni takvim kurulur. |
+
+Takvimi hafta içinde yalnız şunlar değiştirir; değişiklik nedeniyle birlikte tek cümleyle söylenir:
+
+1. Bir video patlarsa benzeri birkaç gün içinde haftanın boş yerine konur.
+2. Büyük bir satranç olayı olursa o konu öne alınır.
+3. Aynı tür video 3 kez üst üste zayıf kalırsa o türe ara verilir.
+
 ## Konu nasıl seçilir? (29 Aralık 2026)
 
 Her pazar kilitli filtrelerle arama yapılır (`claude/wonderful-pascal-4rwtr4` dalında `kanal-raporu/ARAMA-FILTRELERI.md`).
+3 Ocak 2027'den itibaren aramayı pazar akşamı günlük rapor görevi yapar ve sonucu puanlarıyla rapor sayfasına yazar.
 Çıkan konular puanlanır:
 
 | Soru | En çok puan |
@@ -85,7 +103,7 @@ Her pazar kilitli filtrelerle arama yapılır (`claude/wonderful-pascal-4rwtr4` 
 | 22 Ara Sal | 18:00 | Ders | Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası | SEN DE YAPIYORSUN | |
 | 25 Ara Cum (24'ünden kaydı) | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. `tas-tas`: 100 maç oynandı (`maclar/soyma/`), video hazır (8:03), 25 Aralık'ta teslim edildi. |
 | 26 Ara Cmt | 13:00 | Deney | İki Fil mi, İki At mı? Asırlık Tartışmayı Stockfish Çözüyor | FİL Mİ, AT MI? | 13 Aralık'ta "8 At vs 8 Piyon" yerine geldi. |
-| 29 Ara Sal | 18:00 | Sıralama | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor | 10 SEVİYE MAT | Hazır yedek `kolaydan-imkansiza` (7:05; 8 dakika kuralının altında). 5 Açılış Tuzağı'nın yerine; tuzak konusu 31 Aralık'a taşındı. |
+| 30 Ara Çar (29'undan kaydı) | 18:00 | Sıralama | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor | 10 SEVİYE MAT | Hazır yedek `kolaydan-imkansiza` (7:05; yayından önce gerçek içerikle 8 dakikanın üstüne çıkarılacak). Aynı gün tek Short çıkar (12:00); hafif Short atlanır. 5 Açılış Tuzağı'nın yerine; tuzak konusu 31 Aralık'a taşındı. |
 | 31 Ara Per | **13:00** | Sıralama | En Acımasız 8 Açılış Tuzağı | EN ACIMASIZ 8 | Yağız Kaan – Topalov üretilmediği için yerine geldi. Lichess açılış istatistikleri kullanılabilir. Yılbaşı gecesi olduğu için 13:00. Topalov videosu bitmişse o çıkar. |
 | 2 Oca Cmt | 13:00 | Deney | Beyazla Başlamak Hile mi? 20 Maçlık Test | BEYAZ HİLE Mİ? | Tam güçte çoğu oyun berabere biter; deney farklı güç seviyeleriyle kurulur. |
 | 5 Oca Sal | 18:00 | Kural | Satrançta !! ? ?? İşaretleri Ne Demek? | !! NE DEMEK? | Beraberlikten Kurtaran 5 Oyun Sonu'nun yerine. Oyun sonları Shorts'a taşındı. |
@@ -93,7 +111,7 @@ Her pazar kilitli filtrelerle arama yapılır (`claude/wonderful-pascal-4rwtr4` 
 | 9 Oca Cmt | 13:00 | Sıralama | Tarihin En Büyük 8 Fedası | HER ŞEYİNİ VERDİ | Ölümsüz Oyun (Anderssen – Kieseritzky, Londra 1851) 1 numara. |
 
 **Yedek konular:** 14 Yaşında 2700: Yağız Kaan – Topalov (`pgn/topalov-erdogmus-2026.pgn`), Beraberlikten Kurtaran
-5 Oyun Sonu, Ölümsüz Oyun. Hazır yedek video kalmadı; `kolaydan-imkansiza` 29 Aralık'ta kullanılıyor.
+5 Oyun Sonu, Ölümsüz Oyun. Hazır yedek video kalmadı; `kolaydan-imkansiza` 30 Aralık'ta kullanılıyor.
 
 **Sonraki aylar için havuz** (kanal sahibi 13 Aralık'ta istedi): 8 At vs 8 Piyon ve başka taş kombinasyonları.
 Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** serisi olarak planlanabilir.
