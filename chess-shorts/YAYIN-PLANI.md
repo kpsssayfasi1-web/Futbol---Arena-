@@ -2,7 +2,7 @@
 
 *13 Aralık 2026'da devir notuna (`DEVIR-NOTU.md`) göre baştan yazıldı. Saatler Türkiye saati (UTC+3).*
 *Bu dönem: 14 Aralık 2026 – 10 Ocak 2027. 4 hafta sonunda verilere göre yeniden ayarlanır (3 aylık taahhüt).*
-*29 Aralık 2026'da kanal sahibinin onayıyla güncellendi: kalan uzun video konuları, haftalık Shorts dağılımı ve konu puanlaması.*
+*29 Aralık 2026'da kanal sahibinin onayıyla güncellendi: kalan uzun video konuları, haftalık Shorts dağılımı, konu puanlaması ve tempo.*
 
 ## Haftalık düzen
 
@@ -11,16 +11,35 @@
 | Salı | **18:00** | 20:00 |
 | Perşembe | **18:00** | 20:00 |
 | Cumartesi | **13:00** | 20:00 |
-| Pazartesi, Çarşamba, Cuma, Pazar | — | 12:00 |
+| Pazartesi, Çarşamba, Cuma | — | 12:00 (ana) ve 20:00 (hafif) |
+| Pazar | — | 12:00 |
 
-* Haftada 3 uzun video, günde **en fazla 1** Short (haftada 7).
-* **Haftalık 7 Short'un dağılımı (29 Aralık 2026):** 3 açılış tuzağı, 2 terfi, pat ya da mat pozisyonu,
+* Haftada 3 uzun video ve 10 Short: her gün 1 ana Short, haftada 3 gün buna ek 1 hafif Short.
+* **7 ana Short'un dağılımı (29 Aralık 2026):** 3 açılış tuzağı, 2 terfi, pat ya da mat pozisyonu,
   1 "kim kazanır" deneyi, 1 boş yer (o haftanın patlayan konusu).
 * Uzun videodan kesit artık zorunlu değil. Konusu Shorts'a uygunsa yapılır; o zaman uzun videodan sonra, 20:00'de
   çıkar ve **İlgili video** alanına o uzun video yazılır. Diğer Shorts'ta İlgili video, konusuna en yakın yayındaki
   uzun videodur.
 * **Uzun video en az 8 dakika (18 Aralık 2026, kanal sahibinin kararı).** Ara reklam 8:00'de açılır; dolgu eklenmez,
   içerik baştan 8+ dakikaya göre planlanır.
+
+## Tempo basamakları (29 Aralık 2026, kanal sahibinin onayıyla)
+
+| Dönem | Uzun | Shorts |
+|---|---|---|
+| 29 Aralık – 10 Ocak | Haftada 3 | Haftada 10 (3 gün çift) |
+| 11 Ocak – 7 Şubat | 2 günde 1 | Haftada 10–14 |
+| Şubat sonrası | 2 günde 1, büyük olayda ek video | Günde 2 |
+
+Bir üst basamağa ancak üç şart birden tutarsa geçilir:
+
+1. Son 10 Short'un ortalama izlenme yüzdesi en az %70.
+2. Shorts'un ortanca izlenmesi düşmüyor.
+3. En az 3 video önceden hazır.
+
+* **Ana Short:** tam kalite. **Hafif Short:** tek pozisyon, tek fikir, hazır sahneyle.
+* Aynı gün çıkan iki Short'un arasında en az 6 saat bırakılır (tahmin; sonuçlarla ölçülecek).
+* Her gün uzun video ve günde 3 Short şimdilik yok.
 
 ## Konu nasıl seçilir? (29 Aralık 2026)
 
