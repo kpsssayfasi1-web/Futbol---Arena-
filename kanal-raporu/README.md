@@ -11,5 +11,6 @@ Sonraki çalıştırma artışları bu kayda göre hesaplar. `--kaydetme` kayıt
 ## Studio verileri (`apps-script/`)
 
 `Kod.gs` ve `appsscript.json`, kanal sahibinin Google E-Tablosuna bağlı Apps Script projesine yapıştırılır. İzlenme saati, abone,
-trafik ve izlenme eğrisini her akşam 19.30 civarında tabloya yazar. Yalnız okuma izni ister. Tıklama oranı bu yoldan gelmeyebilir;
-gelmezse "Durum" sayfasında hata yazar, öteki sayfalar etkilenmez.
+trafik ve izlenme eğrisini her akşam 19.30 civarında tabloya yazar. Yalnız okuma izni ister. Tıklama oranı bu yoldan
+gelmiyor (29 Aralık 2026'da denendi, "query is not supported"); "Durum" sayfasındaki o hata beklenir, öteki sayfalar etkilenmez.
+Tablo özeldir; günlük rapor onu Google Sheets bağlantısıyla okur, kimliği depoda tutulmaz.
