@@ -8,6 +8,8 @@ Sonraki çalıştırma artışları bu kayda göre hesaplar. Günlük görev kay
 - Raporun 5. bölümü listede olmayan kanalları önerir; liste elle büyütülür.
 - Günlük kullanım: 16 arama ve yaklaşık 100 birim (sınır: 100 arama ve 10.000 birim).
 - Short ayrımı süreye göredir (en çok 180 saniye); YouTube bunu ayrıca söylemez.
+- `python3 filtre.py`: kilitli filtrelerle (`ARAMA-FILTRELERI.md`, sayılar `filtreler.json`) YouTube genelinde arama; pazar raporunda çalışır.
+  22 arama. "Kat" = izlenme / kanalın son 50 videosunun aynı türdeki ortancası; Studio'nun outlier puanıyla birebir aynı değildir.
 - Sınama: `python3 -m unittest test_hesap`
 
 ## Studio verileri (`apps-script/`)

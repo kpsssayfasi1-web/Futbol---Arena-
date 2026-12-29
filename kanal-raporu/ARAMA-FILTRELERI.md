@@ -35,3 +35,8 @@ Yer: YouTube Studio, kanal analizleri, **Araştırma** sekmesi. Ekranda aynı de
 
 - "İzleyicilerimin izledikleri" filtresi kapalı.
 - Beğeni ve yorum filtre değildir; liste çıktıktan sonra ayrıca bakılır.
+
+## Kim, ne zaman?
+
+29 Aralık 2026'da kanal sahibi onayladı: 3 Ocak 2027'den itibaren her pazar günlük rapor görevi bu ölçütlerle `filtre.py`yi
+çalıştırır ve konuları puanlar. Kanal sahibi Studio'dan yalnız istediği zaman bakar.

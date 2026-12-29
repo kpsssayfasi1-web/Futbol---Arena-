@@ -35,6 +35,29 @@ class HesapTesti(unittest.TestCase):
         self.assertIsNone(h.artis(video("eskiden-kayitsiz"), eski))
         self.assertIsNone(h.artis(video(), None))
 
+    def test_dil_uyar(self):
+        self.assertTrue(h.dil_uyar({"dil": "tr-TR", "baslik": "x"}, "tr"))
+        self.assertFalse(h.dil_uyar({"dil": "en", "baslik": "satranç"}, "tr"))
+        self.assertTrue(h.dil_uyar({"dil": None, "baslik": "Çoban matı"}, "tr"))
+        self.assertFalse(h.dil_uyar({"dil": None, "baslik": "Chess trap"}, "tr"))
+        self.assertTrue(h.dil_uyar({"dil": None, "baslik": "Chess trap"}, "en"))
+        self.assertFalse(h.dil_uyar({"dil": None, "baslik": "शतरंज chess"}, "en"))
+
+    def test_on_eleme(self):
+        f = {"tur": "Short", "dil": "tr", "gun": 90, "kat": 5, "izlenme": 50000}
+        def v(kimlik, **ek):
+            return {**video(kimlik, 60000), "kanal_id": kimlik, "dil": "tr", "baslik": "x", **ek}
+        liste = [v("iyi"), v("az", izlenme=49999), v("eski", yayin="2026-01-01T00:00:00Z"), v("uzun", tur="Uzun"), v("buyuk"), v("bizim")]
+        abone = {"iyi": 500, "az": 1, "eski": 1, "uzun": 1, "buyuk": 100000, "bizim": 1}
+        self.assertEqual([x["id"] for x in h.on_eleme(liste, f, abone, 100000, {"bizim"}, SIMDI)], ["iyi"])
+
+    def test_filtre_sonucu(self):
+        ortanca = {"a": {"Short": 100}, "b": {"Short": 1000}, "c": {"Short": None}}
+        liste = [{**video(k, 1000), "kanal_id": k} for k in "abc"]
+        gecen, belirsiz = h.filtre_sonucu(liste, {"kat": 5}, ortanca)
+        self.assertEqual([(round(k), v["id"]) for k, v in gecen], [(10, "a")])
+        self.assertEqual([v["id"] for v in belirsiz], ["c"])
+
     def test_onceki_kayit_cok_yeniyi_atlar(self):
         k = [{"zaman": (SIMDI - timedelta(hours=s)).isoformat()} for s in (48, 24, 1)]
         self.assertEqual(h.onceki_kayit(k, SIMDI), k[1])

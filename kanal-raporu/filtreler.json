@@ -1,0 +1,61 @@
+{
+  "aciklama": "ARAMA-FILTRELERI.md ile aynı, kilitli. Kanal sahibi istemeden değiştirilmez.",
+  "abone_en_cok": 100000,
+  "filtreler": [
+    {
+      "ad": "Shorts, Türkçe",
+      "tur": "Short",
+      "dil": "tr",
+      "gun": 90,
+      "kat": 5,
+      "izlenme": 50000,
+      "aramalar": [
+        "satranç",
+        "satranç tuzağı",
+        "açılış tuzağı",
+        "şah mat"
+      ]
+    },
+    {
+      "ad": "Shorts, yabancı",
+      "tur": "Short",
+      "dil": "en",
+      "gun": 28,
+      "kat": 10,
+      "izlenme": 100000,
+      "aramalar": [
+        "chess trap",
+        "checkmate",
+        "chess stalemate",
+        "chess underpromotion"
+      ]
+    },
+    {
+      "ad": "Uzun video, Türkçe",
+      "tur": "Uzun",
+      "dil": "tr",
+      "gun": 365,
+      "kat": 2,
+      "izlenme": 1000,
+      "aramalar": [
+        "satranç",
+        "satranç açılışları",
+        "satranç hataları"
+      ]
+    },
+    {
+      "ad": "Uzun video, yabancı",
+      "tur": "Uzun",
+      "dil": "en",
+      "gun": 90,
+      "kat": 3,
+      "izlenme": 10000,
+      "aramalar": [
+        "chess ranked",
+        "rarest chess move",
+        "fastest checkmates",
+        "chess rules explained"
+      ]
+    }
+  ]
+}
