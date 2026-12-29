@@ -1,0 +1,427 @@
+{
+  "id": "fil-terfisi",
+  "title": "VEZİR DEĞİL, FİL",
+  "subtitle": "Nadir Matlar",
+  "fen": "5r2/k2P4/2K5/8/1N6/8/8/8 b - - 0 1",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "muzik": "sinsi",
+  "keywords": [
+    "fil",
+    "mat"
+  ],
+  "verify": {
+    "mode": "mate"
+  },
+  "source": "Özgün pozisyon: beyaz Şc6, Ab4, d7 piyonu; siyah Şa7, Kf8, hamle siyahta. Bilgisayar taramasıyla bulundu (şah, at ve piyona karşı şah ve kale; terfi karesindeki kale alınınca vezir ve kale pat, fil mat). Stockfish 16, derinlik 30: 1...Kc8+ sonrası tek kazanan hamle 2.dxc8=F (5 hamlede mat); 2.dxc8=V ve 2.dxc8=K pat, 2.dxc8=A+ iki atla mat zorlanamadığı için berabere, bütün şah hamleleri 0,00. 1...Kd8 ya da 1...Kg8 oynansaydı oyun berabereydi, yani 1...Kc8+ gerçek bir hata.",
+  "scenes": [
+    {
+      "say": "Piyonunu vezir yaparsan kazanamıyorsun. Kazandıran tek bir taş var.",
+      "move": "Rc8+",
+      "movesAt": [
+        0.3
+      ],
+      "glyph": "??",
+      "icon": false,
+      "mark": "karar",
+      "tag": "Vezir yapma",
+      "rings": [
+        [
+          "d7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.6
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "e6"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.15,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip sana kalesini bedava veriyor, çünkü piyonunun vezir olacağını sanıyor.",
+      "rings": [
+        [
+          "c8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.8
+      ],
+      "arrows": [
+        [
+          "d7",
+          "c8",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        3.0
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Kaleyi alıyorsun, piyonun vezir oluyor. Ama rakibin hiçbir hamlesi kalmıyor.",
+      "move": "dxc8=Q",
+      "movesAt": [
+        0.4
+      ],
+      "glyph": "??",
+      "rings": [
+        [
+          "a8",
+          "red"
+        ],
+        [
+          "b8",
+          "red"
+        ],
+        [
+          "b7",
+          "red"
+        ],
+        [
+          "b6",
+          "red"
+        ],
+        [
+          "a6",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.0,
+        3.2,
+        3.4,
+        3.6,
+        3.8
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Şahı tehdit altında değil. Pat, oyun berabere.",
+      "rings": [
+        [
+          "a7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.3
+      ],
+      "label": {
+        "text": "Pat",
+        "square": "e5",
+        "at": 1.8
+      },
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Kale seçersen de pat, çünkü o da aynı yolları kapatıyor.",
+      "goto": "karar",
+      "tag": "Kale olursa",
+      "move": "dxc8=R",
+      "movesAt": [
+        0.6
+      ],
+      "glyph": "??",
+      "rings": [
+        [
+          "a8",
+          "red"
+        ],
+        [
+          "b8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.0,
+        3.3
+      ],
+      "label": {
+        "text": "Yine pat",
+        "square": "e5",
+        "at": 3.8
+      },
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "At seçersen şah çekiyorsun, ama iki atla mat zorlanamıyor.",
+      "goto": "karar",
+      "tag": "At olursa",
+      "move": "dxc8=N+",
+      "movesAt": [
+        0.6
+      ],
+      "glyph": "??",
+      "rings": [
+        [
+          "c8",
+          "yellow"
+        ],
+        [
+          "b4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.6,
+        2.9
+      ],
+      "label": {
+        "text": "Berabere",
+        "square": "e5",
+        "at": 3.6
+      },
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Ama piyonun fil olursa, köşedeki iki kare açık kalıyor.",
+      "goto": "karar",
+      "tag": "Fil olursa",
+      "move": "dxc8=B",
+      "movesAt": [
+        0.6
+      ],
+      "glyph": "!",
+      "only": true,
+      "rings": [
+        [
+          "a8",
+          "green"
+        ],
+        [
+          "b8",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        2.6,
+        2.9
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Bu yüzden pat olmuyor. Rakip oynamak zorunda.",
+      "move": "Kb8",
+      "movesAt": [
+        1.8
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Filin öne çıkıyor ve şahın kaçış yolunu kesiyor.",
+      "move": "Ba6",
+      "movesAt": [
+        0.4
+      ],
+      "lanes": [
+        [
+          "a6",
+          "c8",
+          "red"
+        ]
+      ],
+      "lanesAt": [
+        2.0
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip köşeye kaçıyor, ama şahın da arkasından yaklaşıyor.",
+      "moves": [
+        "Ka8",
+        "Kb6"
+      ],
+      "movesAt": [
+        0.4,
+        3.2
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Artık gidebileceği tek kare var. Atın onu orada karşılıyor.",
+      "moves": [
+        "Kb8",
+        "Nc6+"
+      ],
+      "movesAt": [
+        0.5,
+        3.0
+      ],
+      "pause": 0.5,
+      "focus": {
+        "squares": [
+          "a8",
+          "d5"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.3,
+        "wide": true
+      }
+    },
+    {
+      "say": "Şah köşeye dönüyor. Vezir yapmadığın o piyon mat ediyor.",
+      "moves": [
+        "Ka8",
+        "Bb7#"
+      ],
+      "movesAt": [
+        0.3,
+        2.4
+      ],
+      "focus": {
+        "squares": [
+          "a8",
+          "c6"
+        ],
+        "at": -0.2,
+        "hold": 7,
+        "zoom": 1.45,
+        "wide": true
+      }
+    }
+  ],
+  "cover": {
+    "scene": 7,
+    "lines": [
+      "VEZİR YAPMA",
+      "*FİL YAP*"
+    ],
+    "chip": "Nadir Matlar",
+    "mascot": {
+      "mood": "smug",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Vezir olursa berabere, fil olursa 5 hamlede mat",
+      "Bu piyonu vezir yapma: tek kazandıran taş fil",
+      "Terfide neden fil seçilir? Pat tuzağı ve mat"
+    ],
+    "description": "Terfide vezir yerine fil seçmek ne zaman doğru? Bu pozisyonda vezir ve kale pat yapıyor, at beraberliğe götürüyor, yalnız fil kazandırıyor.\n\nVideoda:\n• 1...Kc8+: rakip kalesini bedava veriyor\n• 2.dxc8=V ve 2.dxc8=K: pat\n• 2.dxc8=A+: iki atla mat zorlanamıyor\n• 2.dxc8=F: fil terfisi ve 5 hamlede mat\n\nDevamı: 2...Şb8 3.Fa6 Şa8 4.Şb6 Şb8 5.Ac6+ Şa8 6.Fb7#\n\nNot: Pozisyon bu video için kurgulandı. Kaleyi almadan şahı kaçırmak da berabere. Rakip kalesini vermek yerine d8'e çekseydi oyun berabere kalırdı. Bütün hamleler Stockfish ile doğrulandı.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#terfi",
+      "#pat",
+      "#mat",
+      "#fil",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "chess lab",
+      "satranç nasıl oynanır",
+      "satranç",
+      "piyon terfisi",
+      "fil terfisi",
+      "pat nedir",
+      "terfide neden fil",
+      "satrançta beraberlik",
+      "satranç oyunsonu",
+      "fil ve at matı",
+      "satranç taktikleri",
+      "underpromotion",
+      "bishop promotion"
+    ],
+    "pinnedComment": "Terfiden önce rakibin hamlelerine bak: oynayacak hamlesi kalmıyorsa vezir oyunu berabere bitirir.",
+    "relatedVideo": "Damiano'dan Kırlangıç Kuyruğuna: 7 Mat Deseni Daha"
+  }
+}
