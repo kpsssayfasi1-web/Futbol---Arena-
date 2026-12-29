@@ -71,6 +71,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
+   **Her videonun (Shorts ve uzun) arka planında konuya göre seçilmiş müzik olur (29 Aralık 2026, kanal sahibinin kararı):**
+   `muzik/README.md`. Orkestra ve opera havası yok; müziği sen seç, sorma.
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders

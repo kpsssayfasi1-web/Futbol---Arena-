@@ -242,6 +242,7 @@ async function build(scriptPath, opts = {}) {
       index: i,
       t0: t,
       t1: t + dur,
+      pause: scene.pause || 0,
       speechStart: t + 0.08,
       speechEnd: t + 0.08 + speech,
       voFile,

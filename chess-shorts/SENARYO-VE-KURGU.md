@@ -19,7 +19,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | İlk olay | İlk 3 saniyede bir hamle | İlk madde 12. saniyeden önce |
 | Başa dönüş | Yok | Yalnız hikâyede, bir kez, duyurulmadan |
 | Süre | Kural yok, hikâye kadar | En az 8:00, dolgusuz |
-| Müzik | Yok | Var, bölüm havasına göre |
+| Müzik | Var, konuya göre tek parça (`muzik/README.md`) | Var, bölüm havasına göre değişir |
 | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
 
 ## 2. Her videoda geçerli anlatım kuralları
@@ -69,8 +69,8 @@ Saniyeler 45–60 saniyelik bir Short için yol göstericidir, süre hedefi değ
 3. **Tek dönüş.** İkinci sürpriz başka bir Short'un konusudur.
 4. **Kesme yerine hamle.** Hareketi taşlar, oklar ve işaretler verir. Bir hamle başladığı çekimde biter.
 5. **Dikkat tek yerde.** Aynı anda bir hamle ve ona ait en çok bir işaret grubu olur.
-6. **Sessizlik bir araçtır.** Yalnız dönüş ve doruktan önce kullanılır. Short'ta müzik yoktur; gerilimi taş sesi
-   ve sessizlik taşır.
+6. **Sessizlik bir araçtır.** Yalnız dönüş ve doruktan önce kullanılır; o anda arka plan müziği de susar ve
+   yalnız taş sesi duyulur.
 7. **Son cümle ilk cümleye bağlanır.** Aynı nesneye döner ("uyuyan kale"), aynı cümleyi tekrarlamaz.
 8. Selam, kanal tanıtımı, özet, izleyiciye soru ve sesli abone çağrısı yok.
 

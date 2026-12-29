@@ -1,0 +1,50 @@
+// Arka plan müziği: konuşmanın altında kalır, dönüş ve doruktan önce susar, kısa parça video boyunca sürer.
+const test = require('node:test');
+const assert = require('node:assert');
+const { underscore, quietSpans, MUSIC } = require('../src/music');
+
+const SR = 1000;
+const tone = (sec, amp) => Float32Array.from({ length: sec * SR }, (_, i) => amp * Math.sin(i * 0.7));
+const db = (x, a, b) => {
+  let s = 0;
+  for (let i = a * SR; i < b * SR; i++) s += x[Math.floor(i)] ** 2;
+  return 10 * Math.log10(s / ((b - a) * SR) + 1e-12);
+};
+
+test('müzik konuşurken konuşmanın yaklaşık 18 dB altındadır', () => {
+  const voice = tone(20, 0.5);
+  const bed = underscore(tone(20, 0.9), voice, { sr: SR });
+  const gap = db(bed, 5, 15) - db(voice, 5, 15);
+  assert.ok(gap < -16 && gap > -21, `fark ${gap.toFixed(1)} dB`);
+});
+
+test('konuşma yokken müzik yükselir', () => {
+  const voice = tone(20, 0.5).map((v, i) => (i > 10 * SR ? 0 : v));
+  const bed = underscore(tone(20, 0.9), voice, { sr: SR });
+  assert.ok(db(bed, 13, 17) > db(bed, 4, 8) + 3);
+});
+
+test('sessiz aralıkta müzik susar, sonra geri gelir', () => {
+  const bed = underscore(tone(20, 0.9), tone(20, 0.5), { sr: SR, quiet: [[10, 10.5]] });
+  assert.ok(db(bed, 10.05, 10.45) < -80);
+  assert.ok(db(bed, 11, 13) > -40);
+});
+
+test('kısa parça video boyunca boşluksuz sürer, sonda söner', () => {
+  const bed = underscore(tone(8, 0.9), tone(30, 0.5), { sr: SR });
+  for (let t = 1; t < 27; t++) assert.ok(db(bed, t, t + 1) > -45, `${t}. saniyede müzik yok`);
+  assert.ok(Math.abs(bed[bed.length - 1]) < 1e-3);
+});
+
+test('girdi dizileri değişmez', () => {
+  const music = tone(5, 0.9);
+  const copy = Float32Array.from(music);
+  underscore(music, tone(6, 0.5), { sr: SR });
+  assert.deepStrictEqual(music, copy);
+});
+
+test('sessiz aralık sahnenin sonundaki duraklamadır', () => {
+  const steps = [{ t1: 4, pause: 0 }, { t1: 9, pause: 0.5 }, { t1: 12, pause: 0.2 }, { t1: 15, pause: 1 }];
+  assert.deepStrictEqual(quietSpans(steps), [[8.5, 9]], 'kısa duraklama ve son sahne sayılmaz');
+  assert.ok(MUSIC.minQuiet > 0.2);
+});

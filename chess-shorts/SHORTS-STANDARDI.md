@@ -40,6 +40,8 @@ dosya geçerlidir.
   pozisyonu başta gösterilmez, başa sarılmaz. Son cümle ilk cümledeki nesneye bağlanır. Ayrıntı ve dört kalıp:
   `SENARYO-VE-KURGU.md` bölüm 3.
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önceki sahneye `"pause": 0.5`.
+* **Arka plan müziği her Short'ta var (29 Aralık 2026, kanal sahibinin kararı):** konuya göre Claude seçer, orkestra ve
+  opera havası olmaz. Seçim tablosu, üretim ve telif: `../muzik/README.md`.
 * Sen dili, şimdiki zaman, cümle en fazla 14 kelime, sesli en fazla 3 kare adı, abartı kelimesi yok (FORMATLAR.md).
 * **Deney videolarında** maçlar gerçekten oynatılır ve bir kez oynanır: kayıtlar `maclar/<ad>-*.json`, ayarlar
   `source` alanına ve YouTube açıklamasına yazılır. Videoda gösterilmeyen maç açıklamanın "Videoda" listesine girmez.
@@ -66,7 +68,8 @@ dosya geçerlidir.
    `lanesAt`, `label.at`; sahne başından saniye). Hamleler arası en az ~0,95 sn.
 6. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
    Halka, ok ve etiket zamanları kaydırılmaz.
-7. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
+7. Müzik: `muzik/uret.py` ile video süresi + 2 sn'lik parça, `chess-shorts/muzik/<id>.ogg`. `render.js` kendiliğinden koyar.
+8. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
    o yer görünüyorsa ses yeniden üretilmez.
 
 ## 4. Kontrol (teslimden önce)

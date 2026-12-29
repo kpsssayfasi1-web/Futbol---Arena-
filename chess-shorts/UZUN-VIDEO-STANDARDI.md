@@ -47,15 +47,13 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
   * Hamle ve mat anlarında aksiyona yakın, alçak açı. Hamleler tahtaya yayılmışsa ya da uzak yataydaysa kamera
     biraz yükselir ve geri çekilir; böylece tahtanın kenarı balonun ve hamle listesinin altına girmez.
 * **Ses efekti:** her taş inişinde tek bir tok ses çalar. Bunun dışında efekt yoktur. Hiçbir yerde parlama yoktur.
-* **Arka plan müziği (18 Aralık 2026, kanal sahibinin kararı):** uzun videolarda alçak bir arka plan müziği çalar.
-  Müzik kodla bestelenir (`chesslab-video/audio/music.py`), bu yüzden telifsizdir ve kredi harcamaz. Havası bölüme
-  göre değişir (senaryoda `MUSIC`: sakin, gergin, yükselen, karanlık, saat, final). Konuşmanın ~21 dB altında durur
-  ve konuşma sırasında biraz daha kısılır. Shorts'ta müzik yoktur.
-* **Rekabetçi müzik ve bitiş (19 Aralık 2026, kanal sahibinin kararı):** satranç da bir mücadele olduğu için uzun
-  videolarda rekabeti öne çıkaran müzik de seçilebilir (`chesslab-video/audio/music_rekabet.py`: `duello`, `saat`,
-  `arena`, `saat_arena`). Senaryoda `MUSIC_STYLE` yazılırsa o tarz çalar; bölüm havası (`MUSIC`) yalnız yoğunluğu
-  belirler. Videoda **bitiş ekranı çizilmez**; video son cümle ve sonuç bandıyla biter. Videonun ortasında bir kez
-  sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir (`fx="abone"`), sesli çağrı yoktur.
+* **Arka plan müziği (29 Aralık 2026, kanal sahibinin kararı):** her uzun videoda müzik vardır ve hava bölüme göre değişir
+  (senaryoda `MUSIC`: gerilim, sinsi, duygu, rekabet, gizem, zafer). Parçalar kodla bestelenmez; `muzik/uret.py` ile
+  üretilip `chesslab-video/audio/parca/<ID>/` klasörüne konur. Orkestra ve opera havası olmaz. Seçim tablosu, düzey ve
+  telif: `../muzik/README.md`. Eski videoların kodla bestelenen müziği (`music.py`, `music_rekabet.py`) yalnız onları
+  yeniden üretmek için durur.
+* **Bitiş (19 Aralık 2026, kanal sahibinin kararı):** videoda **bitiş ekranı çizilmez**; video son cümle ve sonuç bandıyla
+  biter. Videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir (`fx="abone"`), sesli çağrı yoktur.
 * **Seslendirme metni (18 Aralık 2026, kanal sahibinin kararı):** kanal sahibine **tek parça** verilir. Metinde kesme
   işareti olmaz: kare adları okunuşuyla yazılır ("de üçe", "fe beşteki"), özel adlar ekleriyle bitişik yazılır
   ("Edize"). Böylece ses ekte duraksamaz. Bunu `chesslab-video/tools/tts_tr.py` otomatik yapar.

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const { execFileSync } = require('child_process');
 const { coinSounds } = require('./coins');
+const { underscore, quietSpans } = require('./music');
 
 const SR = 48000;
 
@@ -215,15 +216,16 @@ function mix(timeline, opts) {
     hasVoice = true;
     add(voice, decodeAudio(s.voFile, 'loudnorm=I=-15:TP=-1.5:LRA=11'), s.speechStart);
   });
-  if (opts.music !== 'none') {
-    const music = opts.music && opts.music !== 'synth' ? decodeAudio(opts.music) : ambientPad(timeline.duration);
-    const musicGain = opts.music && opts.music !== 'synth' ? 0.12 : 1;
+  if (opts.music && opts.music !== 'none' && opts.music !== 'synth') {
+    underscore(decodeAudio(opts.music), voice, { sr: SR, quiet: quietSpans(timeline.steps) }).forEach((v, i) => { total[i] += v; });
+  } else if (opts.music !== 'none') {
+    const music = ambientPad(timeline.duration);
     // duck music under the voice
     let env = 0;
     for (let i = 0; i < total.length; i++) {
       const target = Math.abs(voice[i]) > 0.02 ? 1 : 0;
       env += (target - env) * (target > env ? 0.002 : 0.00005);
-      total[i] += (music[i % music.length] || 0) * musicGain * (1 - 0.6 * env);
+      total[i] += (music[i % music.length] || 0) * (1 - 0.6 * env);
     }
   }
   for (let i = 0; i < total.length; i++) total[i] += voice[i];

@@ -6,7 +6,8 @@ Kullanım:  python3 tools/finish_gf.py [--short] [--no-voice] [--no-music]     (
 Önce:     node render/run_gf.js --range a,b  (parçalar out/gf_part_*.mp4, aralıklar boşluksuz)
 Ses:      her taş inişinde tek tok ses (audio/sfx.py, kilitli). Seslendirme cümle cümle, balonun başladığı anda.
 Müzik:    18 Aralık 2026'dan sonraki uzun videolarda alçak, özgün arka plan müziği (audio/music.py): bölüm havası
-          senaryodaki MUSIC'ten, konuşma sırasında kısılır. --no-music ile kapatılır. GPT videosu ve Shorts müziksiz.
+          senaryodaki MUSIC'ten, konuşma sırasında kısılır. --no-music ile kapatılır. GPT videosu müziksiz.
+          29 Aralık 2026'dan beri parçalar muzik/uret.py ile üretilir: audio/parca/<ID>/<hava>.ogg, kesitte audio/parca/<ID>s/short.ogg.
 """
 import os, sys, json, glob, re, subprocess, wave
 import numpy as np
@@ -20,6 +21,7 @@ import senaryo as P  # noqa: E402
 PFX = P.SPFX if SHORT else P.PFX
 sys.path.insert(0, os.path.join(ROOT, "audio"))
 MUSIC_UNDER = -21.0    # müzik, konuşmanın ortalama düzeyinin bu kadar dB altında (cümle aralarında)
+FILE_UNDER, FILE_DUCK = -13.5, 0.55   # hazır parçalar (audio/parca/<ID>): konuşurken toplam ~18 dB altta
 MUSIC_DUCK = 0.5       # konuşma sırasında müzik bu orana iner (~-6 dB daha)
 
 
@@ -114,12 +116,29 @@ def main():
         voice = voice / pk * 0.95
         mix += voice
         # 3) arka plan müziği (yalnızca 18 Aralık sonrası uzun videolar)
-        if not SHORT and not P.OLD and "--no-music" not in sys.argv and getattr(P.SC, "MUSIC", None):
+        #    29 Aralık 2026'dan beri hazır parçalar (muzik/README.md); parça yoksa eski kodla bestelenen müzik
+        parca = os.path.join(ROOT, "audio", "parca", PFX)
+        ready = os.path.isdir(parca)
+        if not ready and not P.OLD:
+            print(f"UYARI: hazır müzik parçası yok ({parca}); her videoda müzik olur: muzik/README.md")
+        if not P.OLD and "--no-music" not in sys.argv and (ready or (not SHORT and getattr(P.SC, "MUSIC", None))):
             from music import compose, duck
-            secs = [(C["T"], C["end"], P.SC.MUSIC.get(C["id"], "sakin")) for C in D["chapters"]]
-            secs[-1] = (secs[-1][0], total + 1, secs[-1][2])
+            if SHORT:
+                secs = [(0, total + 1, "short")]
+            else:
+                secs = [(C["T"], C["end"], getattr(P.SC, "MUSIC", {}).get(C["id"], "sakin")) for C in D["chapters"]]
+                secs[-1] = (secs[-1][0], total + 1, secs[-1][2])
             style = getattr(P.SC, "MUSIC_STYLE", None)
-            if style:   # 19 Aralık 2026: rekabetçi tarz (audio/music_rekabet.py), yoğunluk bölüm havasından
+            under, depth = (FILE_UNDER, FILE_DUCK) if ready else (MUSIC_UNDER, MUSIC_DUCK)
+            if ready:
+                import music_dosya as MD
+                files = {m: MD.find(parca, m) for _, _, m in secs}
+                missing = sorted(m for m, f in files.items() if not f)
+                if missing:
+                    sys.exit(f"müzik parçası yok: {', '.join(missing)} ({parca}); muzik/uret.py ile üret")
+                mus = MD.compose(secs, n / SR, SR, {m: decode(f) for m, f in files.items()})[:n]
+                f = int(3 * SR); mus[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
+            elif style:   # 19 Aralık 2026: rekabetçi tarz (audio/music_rekabet.py), yoğunluk bölüm havasından
                 import music_rekabet as MR
                 lvl = dict(sakin=0.3, gergin=0.8, yukselen=0.6, karanlik=0.5, saat=1.0, final=0.9)
                 xs, ys = [], []
@@ -133,9 +152,9 @@ def main():
             act = np.abs(voice).max(1) > 0.02
             v_db = 10 * np.log10((voice[act] ** 2).mean() + 1e-12)
             m_db = 10 * np.log10((mus ** 2).mean() + 1e-12)
-            mus *= 10 ** ((v_db + MUSIC_UNDER - m_db) / 20)
-            mix += duck(mus, voice, SR, depth=MUSIC_DUCK, **(dict(rel=0.9, hold=0.6) if getattr(P.SC, "TEMPO", None) else {}))
-            print(f"Müzik: konuşmanın {-MUSIC_UNDER:.0f} dB altında, konuşurken {20*np.log10(MUSIC_DUCK):.0f} dB daha kısık")
+            mus *= 10 ** ((v_db + under - m_db) / 20)
+            mix += duck(mus, voice, SR, depth=depth, **(dict(rel=0.9, hold=0.6) if getattr(P.SC, "TEMPO", None) else {}))
+            print(f"Müzik: konuşmanın {-under:.0f} dB altında, konuşurken {20*np.log10(depth):.0f} dB daha kısık")
     pk = np.max(np.abs(mix)) or 1
     mix = mix / max(pk, 1.0) * 0.97
     wav = os.path.join(OUT, PFX + "_audio.wav")
