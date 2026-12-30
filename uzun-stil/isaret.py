@@ -125,7 +125,8 @@ def hamle_izi(b, t):
 
 def olay(b, t, tur, k, t0, t1):
     if not t0 < t < t1: return
-    q = t - t0; cek = float(yum((t - t1 + 0.32) / 0.32)); a = 1 - cek; isik = ((q - 0.9) / 1.7) % 1 if q > 0.9 else None; uz, dolu = cik(q / 0.42), float(yum((q - 0.08) / 0.58))
+    q = t - t0; son = 0.55 if tur == 'kapali' else 0.32; cek = float(yum((t - t1 + son) / son))        # beş koyu kare birden söner, daha ağır çekilir
+    a = 1 - cek; isik = ((q - 0.9) / 1.7) % 1 if q > 0.9 else None; uz, dolu = cik(q / 0.42), float(yum((q - 0.08) / 0.58))
     if tur == 'tehdit':
         yon = _yon(k[-2], k[-1]); b.kare(k[-1], R['tehdit'], float(yum((q - 0.42) / 0.40)), yon, (0.74 + 0.12 * nabiz(q)) * a, (0.84 + 0.14 * nabiz(q)) * a)
         b.ok(k, R['tehdit'], uz, dolu, a, cek, 0.49, isik); g = cik((q - 0.40) / 0.45); b.halka(k[-1], R['krem'], min(g * 2, 1) * a, 0.405 + 0.05 * (1 - g), yon=yon, acik=g)
