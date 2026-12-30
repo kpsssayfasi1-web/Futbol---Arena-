@@ -10,6 +10,42 @@
     "kopyasını"
   ],
   "source": "Dört At Açılışı, İspanyol simetrik yol. Hamleler gerçekçilik ölçümünden geçti: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 11...Fxf3 oyuncuların yaklaşık %66'sının, 12...gxf6 %91'inin seçimi (Maia-2, 1100-1900). 20.Vxf6+ yerine 20.Kg1 kazancı büyütür (Stockfish derinlik 20: +5,4 ve +1,4).",
+  "muzik": "gizem",
+  "youtube": {
+    "titles": [
+      "Rakip bütün hamlelerini kopyaladı, 22 hamlede mat oldu",
+      "Hamlelerini kopyalayan rakibi nasıl yenersin?",
+      "Kopyacı rakip bu hamleyi kopyalayamıyor: 22 hamlede mat"
+    ],
+    "description": "Hamlelerini aynen kopyalayan rakibi nasıl yenersin? Dört At Açılışı'nda on hamle boyunca ayna gibi oynanan bir oyun, sessiz bir vezir hamlesi ve 22. hamlede mat.\n\nVideoda:\n• 10...Ad4: tahtanın iki yarısı birbirinin aynısı\n• 11.Vd2: sessiz hamle, vezir h6'ya bakıyor\n• 11...Fxf3: kopya bozuluyor\n• 13.Vh6: vezir şahın dibinde\n• 18...Kg8: rakip yine kopyalıyor\n• 20.Kg1: kopyalanamayan hamle\n• 22.Vxg7#: mat\n\nNot: \"Üç kişiden ikisi\" oranı, insan hamlelerini tahmin eden Maia-2 modelinin sonucudur (1100-1900 puan arası, 11...Fxf3 yaklaşık %66). Ölçüm değil, tahmindir. Hamleler Stockfish ile doğrulandı.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançtuzağı",
+      "#açılış",
+      "#dörtataçılışı",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "satranç",
+      "satranç nasıl oynanır",
+      "kopyacı rakip",
+      "hamleleri kopyalayan rakip",
+      "simetrik oyun",
+      "dört at açılışı",
+      "açılış tuzağı",
+      "satranç tuzakları",
+      "satranç açılışları",
+      "mat",
+      "satranç taktikleri",
+      "four knights game",
+      "copycat chess"
+    ],
+    "pinnedComment": "Kopyacıyı bozan hamle 11.Vd2. Kopyayı bitiren hamle ise 20.Kg1, çünkü o karede rakibin kendi veziri oturuyor.",
+    "relatedVideo": "En Acımasız 8 Açılış Tuzağı: Bedava Fil ve Mat (31 Aralık 13:00'te yayında; Short ondan sonra yüklenir)"
+  },
   "scenes": [
     {
       "say": "Rakip bütün hamlelerini kopyalıyor. Peki kendi kopyanı nasıl yeneceksin?",
