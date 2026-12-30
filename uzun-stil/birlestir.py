@@ -1,13 +1,12 @@
-"""Levha + hareket kareleri + tahtaya serili oklar + yazı katmanı -> video.
+"""Levha + hareket kareleri + kakma oklar + yazı katmanı -> video.
 python birlestir.py --veri | --kare 5,12 | --video"""
 import json, math, os, subprocess, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 import hikaye as H
 
 K = os.path.dirname(os.path.abspath(__file__)); C = f'{K}/cikti'; W, HH = 1920, 1080
 DIZ, HAM, _ = H.konumlar(); oku = lambda f, m='RGB': np.asarray(Image.open(f).convert(m), np.float32)
-RENK = {'kirmizi': (206, 40, 26), 'altin': (222, 164, 58)}
 
 
 def duzlem():
@@ -21,45 +20,25 @@ def duzlem():
 yer = lambda k: ('abcdefgh'.index(k[0]) - 3.5, int(k[1]) - 4.5)
 
 
-def ok_sekli(a, b, u):
-    """Dipten uca incelmeyen, başı yuvarlak ok; u: çizilme oranı."""
-    (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 - y0); d = ((x1 - x0) / l, (y1 - y0) / l); n = (-d[1], d[0]); s, e = 0.40, 0.40 + (l - 0.40 - 0.30) * u; bas = min(0.40, e - s)
-    q = lambda r, w: (x0 + d[0] * r + n[0] * w, y0 + d[1] * r + n[1] * w); g = 0.085
-    yay = [q(s - g * math.sin(i * math.pi / 10), g * math.cos(i * math.pi / 10)) for i in range(11)]
-    return [q(e - bas, g), *yay, q(e - bas, -g), q(e - bas - 0.03, -0.235), q(e, 0), q(e - bas - 0.03, 0.235)]
-
-
-def isaretler(t, P, taban, bos, maske):
-    """Ok ve kare işaretleri: tahtanın ışığını ve gölgesini alır, taşların altında kalır."""
-    cikti = taban; isik = np.clip((taban.mean(2) + 6) / (bos.mean(2) + 6), 0.35, 1.08)[..., None]; acik = 1 - maske[..., None] / 255
-    def bas(cokgen, renk, guc, kenar=None):
-        nonlocal cikti; im = Image.new('L', (W * 2, HH * 2)); c = ImageDraw.Draw(im); p = [(x * 2, y * 2) for x, y in P(cokgen)]
-        if kenar: ic = [(x * 2, y * 2) for x, y in P(kenar)]; c.polygon(p, fill=255); c.polygon(ic, fill=0)
-        else: c.polygon(p, fill=255)
-        m = np.asarray(im.resize((W, HH), Image.BOX), np.float32)
-        if not kenar: g = np.asarray(Image.fromarray(np.roll(m, 4, 0).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), np.float32)[..., None] / 255 * acik * 0.38 * guc; cikti = cikti * (1 - g)
-        a = m[..., None] / 255 * acik * guc; cikti = cikti * (1 - a) + np.array(renk, np.float32) * isik * a
-    for k, r, a, b in H.ISARET:
-        g = H.yumusak((t - a) / 0.3) * H.yumusak((b - t) / 0.25)
-        if g > 0: x, y = yer(k); kare = lambda q: [(x - q, y - q), (x + q, y - q), (x + q, y + q), (x - q, y + q)]; bas(kare(0.47), RENK[r], g * 0.95, kare(0.40))
-    for a, b, r, t0, t1 in H.OK:
-        g = H.yumusak((t1 - t) / 0.25); u = 1 - (1 - H.kis((t - t0) / 0.5)) ** 3
-        if t > t0 and g > 0: bas(ok_sekli(a, b, max(u, 0.12)), RENK[r], g * 0.96)
-    return cikti
-
-
 class Film:
     def __init__(s):
-        s.P = duzlem(); s.levha = [oku(f'{C}/levha-{i}.png') for i in range(len(DIZ))]; s.bos = oku(f'{C}/levha-bos.png'); s.maske = [np.asarray(Image.open(f'{C}/maske-{i}.png').getchannel('A'), np.float32) for i in range(len(DIZ))]; s.pen = json.load(open(f'{C}/pencere.json'))
+        s.levha = [oku(f'{C}/levha-{i}.png') for i in range(len(DIZ))]; s.pen = json.load(open(f'{C}/pencere.json')); s.isaret = json.load(open(f'{C}/isaret.json')); s.son = (None, None)
+
+    def yerlestir(s, i, ad, kutu):
+        """Çizilen pencereyi durağan levhaya koyar; kenarı yumuşak karışır, dikiş görünmez. Blender yuvarlarken üstten satır eksiltir, alt kenar sabittir."""
+        x0, _, _, y1 = kutu; r = oku(ad); h, w = r.shape[:2]; y0 = y1 - h; g = s.levha[i].copy(); n = 26
+        u = np.minimum(np.arange(w) + (n if x0 == 0 else 0), np.arange(w)[::-1] + (n if x0 + w == W else 0)) / n; v = np.minimum(np.arange(h) + (n if y0 == 0 else 0), np.arange(h)[::-1] + (n if y1 == HH else 0)) / n
+        a = np.clip(np.minimum(*np.meshgrid(u, v)), 0, 1)[..., None]; g[y0:y1, x0:x0 + w] = g[y0:y1, x0:x0 + w] * (1 - a) + r * a; return g
 
     def kare(s, f):
-        t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.png'
-        if tur == 'dur': g = isaretler(t, s.P, s.levha[i], s.bos, s.maske[i])
-        elif tur == 'kamera': g = oku(ad)
-        else:
-            x0, y0, x1, y1 = s.pen[i]; r = oku(ad); h, w = r.shape[:2]; y0 = y1 - h; g = s.levha[i].copy(); n = 26       # pencerenin kenarı yumuşak karışır, dikiş görünmez; Blender yuvarlarken üstten satır eksiltir, alt kenar sabittir
-            u = np.minimum(np.arange(w), np.arange(w)[::-1]) / n; v = np.minimum(np.arange(h), np.arange(h)[::-1]) / n; a = np.clip(np.minimum(*np.meshgrid(u, v)), 0, 1)[..., None]
-            g[y0:y0 + h, x0:x0 + w] = g[y0:y0 + h, x0:x0 + w] * (1 - a) + r * a
+        t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.png'; d = H.isaretler(t) if tur == 'dur' else ()
+        if tur == 'kamera': g = oku(ad)
+        elif tur == 'hamle': g = s.yerlestir(i, ad, s.pen[i])
+        elif d:
+            q = H.isaret_adi(i, d)
+            if s.son[0] != q: s.son = (q, s.yerlestir(i, f'{C}/isaret/{q}.png', s.isaret[q]))
+            g = s.son[1]
+        else: g = s.levha[i]
         k = oku(f'{C}/yazi/{f:05d}.png', 'RGBA'); a = k[..., 3:] / 255; g = g * (1 - a) + k[..., :3] * a
         return np.clip(g + 0.5, 0, 255).astype(np.uint8)
 
@@ -67,7 +46,8 @@ class Film:
 def veri():
     P = duzlem(); n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     ham = [dict(h, rozetYer=[(p := P([yer(h['nereye'])])[0])[0] + 46, p[1] - 74]) for h in HAM]
-    json.dump(dict(fps=H.FPS, kare=n, soz=H.SOZ, kart=H.KART, ham=ham, yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=q['yazi'], hukum=q.get('hukum', ''))      # bar izleyicinin gözünden
+    json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, kart=H.KART, ham=ham, yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

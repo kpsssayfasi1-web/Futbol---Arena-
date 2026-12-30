@@ -16,7 +16,8 @@ def srgb(h, a=1.0):
 
 GORUNUM = {
     'porselen': dict(fon='#d8cdbd', acik='#d6c6a8', koyu='#234a7e', cerceve='#122a52', metal='#dfc08a',
-                     beyaz='#fbf7ef', siyah='#0a0d16'),
+                     beyaz='#fbf7ef', siyah='#0a0d16',
+                     cikis='#1f7480', varis='#8fbcc4', kirmizi='#7a1a18', mine_kirmizi='#cf2412', mine_altin='#d9982b'),
 }
 
 
@@ -40,6 +41,49 @@ def _malzeme(ad, renk, pur, metal=0.0, kat=0.0, sss=0.0, benek=0.0, parlak=0.5):
         r = n.new('ShaderNodeMapRange'); r.inputs['To Min'].default_value = pur - benek; r.inputs['To Max'].default_value = pur + benek
         l.new(t.outputs['Fac'], r.inputs['Value']); l.new(r.outputs['Result'], b.inputs['Roughness'])
     return m
+
+
+def _sir_ekle(m):
+    """Kare malzemesine ortadan kenara yayılan ikinci renk: 'yayilma' 0-1; ilerleyen kenarda ince açık bir sır çizgisi."""
+    n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']
+    def hesap(islem, a, k=None):
+        d = n.new('ShaderNodeMath'); d.operation = islem; d.use_clamp = islem in ('MULTIPLY_ADD', 'MULTIPLY')
+        for i, v in enumerate((a, k)):
+            if v is None: continue
+            if isinstance(v, (int, float)): d.inputs[i].default_value = v
+            else: l.new(v, d.inputs[i])
+        return d.outputs[0]
+    r = n.new('ShaderNodeValue'); r.name = 'yayilma'; r.outputs[0].default_value = 0
+    k = n.new('ShaderNodeTexCoord'); a = n.new('ShaderNodeSeparateXYZ'); l.new(k.outputs['Object'], a.inputs[0])
+    uzak = hesap('SQRT', hesap('ADD', hesap('POWER', hesap('ABSOLUTE', a.outputs[0]), 2.6), hesap('POWER', hesap('ABSOLUTE', a.outputs[1]), 2.6)))      # yuvarlaktan kareye dönen cephe
+    ic = hesap('SUBTRACT', hesap('MULTIPLY', r.outputs[0], 0.68), uzak); dolu = hesap('MULTIPLY', hesap('ADD', ic, 0.0), 28.0)
+    s = n.new('ShaderNodeMix'); s.name = 'sir'; s.data_type = 'RGBA'; s.inputs[6].default_value = b.inputs['Base Color'].default_value; l.new(dolu, s.inputs[0])
+    cizgi = hesap('MULTIPLY', hesap('MULTIPLY', dolu, hesap('SUBTRACT', 1.0, hesap('MULTIPLY', ic, 17.0))), hesap('MULTIPLY', hesap('SUBTRACT', 1.0, r.outputs[0]), 3.0))
+    c = n.new('ShaderNodeMix'); c.data_type = 'RGBA'; c.inputs[7].default_value = srgb('#f4efe2'); l.new(cizgi, c.inputs[0]); l.new(s.outputs[2], c.inputs[6]); l.new(c.outputs[2], b.inputs['Base Color'])
+
+
+def _yuvarla(p, yaricap, adim=6):
+    """Çokgenin köşelerini yumuşatır; yaricap: her köşe için kesilecek uzunluk."""
+    c = []
+    for i, (q, r) in enumerate(zip(p, yaricap)):
+        a, b = p[i - 1], p[(i + 1) % len(p)]
+        if r <= 0: c.append(q); continue
+        def kay(o): d = math.dist(q, o); k = min(r, d * 0.48) / d; return q[0] + (o[0] - q[0]) * k, q[1] + (o[1] - q[1]) * k
+        u, v = kay(a), kay(b); c += [tuple((1 - t) ** 2 * u[j] + 2 * t * (1 - t) * q[j] + t * t * v[j] for j in (0, 1)) for t in (i / adim for i in range(adim + 1))]
+    return c
+
+
+def ok_sekli(a, b, uz, pay=0.36):
+    """Kuyruğu ince, başa doğru genişleyen ok; pay: hedef karenin ortasından ne kadar önce durur."""
+    (x0, y0), (x1, y1) = yer(a), yer(b); l = math.dist((x0, y0), (x1, y1)); d = ((x1 - x0) / l, (y1 - y0) / l); s = 0.30; e = s + max((l - s - pay) * uz, 0.16)
+    bas = min(0.34, (e - s) * 0.6); o = bas / 0.34; q = lambda r, w: (x0 + d[0] * r - d[1] * w, y0 + d[1] * r + d[0] * w); g = 0.066 * o
+    return _yuvarla([q(s, 0.034), q(s, -0.034), q(e - bas * 0.90, -g), q(e - bas, -0.185 * o), q(e, 0), q(e - bas, 0.185 * o), q(e - bas * 0.90, g)], [0.03, 0.03, 0.03 * o, 0.07 * o, 0.06 * o, 0.07 * o, 0.03 * o])
+
+
+def cerceve_sekli(k):
+    """Karenin içine oturan, köşeleri yuvarlak ince çerçeve (dış ve iç çizgi)."""
+    x, y = yer(k); c = lambda q, r: _yuvarla([(x - q, y - q), (x + q, y - q), (x + q, y + q), (x - q, y + q)], [r] * 4, 8)
+    return [c(0.440, 0.12), c(0.402, 0.09)]
 
 
 def _tas_malzemesi(ad, renk, metal, **ozellik):
@@ -93,12 +137,15 @@ class Sahne:
         r = self.r
         self.mal = {'w': _tas_malzemesi('beyaz', r['beyaz'], r['metal'], pur=0.24, kat=0.7, sss=0.25, benek=0.05),
                     'b': _tas_malzemesi('siyah', r['siyah'], r['metal'], pur=0.26, kat=0.9, benek=0.06)}
-        self._tahta(); self._isik(); self._kamera(); self.taslar = {}
+        for k in ('kirmizi', 'altin'): self.mal['mine_' + k] = _malzeme('mine-' + k, r['mine_' + k], 0.42, kat=0.25, benek=0.05)
+        self._tahta(); self._isik(); self._kamera(); self.taslar, self.isaretler = {}, []
 
     def _tahta(self):
         r = self.r
         acik, koyu = _malzeme('acik', r['acik'], 0.32, kat=0.35, benek=0.08), _malzeme('koyu', r['koyu'], 0.28, kat=0.5, benek=0.08)
         cer, met = _malzeme('cerceve', r['cerceve'], 0.3, kat=0.6, benek=0.06), _malzeme('pirinc', r['metal'], 0.24, metal=1.0, benek=0.06)
+        for m in (acik, koyu): _sir_ekle(m)
+        self.mal['pirinc'] = met
         _kutu('govde', (9.1, 9.1, 0.5), (0, 0, -0.31), cer, 0.09, 6)
         _kutu('pirinc', (8.14, 8.14, 0.1), (0, 0, -0.098), met, 0.012)       # karelerin çevresindeki ve arasındaki ince pirinç
         self.kare = {}
@@ -150,24 +197,27 @@ class Sahne:
         x, y = yer(kare); o.location = (x, y, 0); o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0); return o
 
     def boya(self, renkler):
-        """renkler: {kare: ('son'|'kirmizi', güç)}; adı geçmeyen kare kendi rengine döner."""
-        for i, (k, o) in enumerate(self.kare.items()):
-            koyu = ('abcdefgh'.index(k[0]) + int(k[1])) % 2; a = np.array(srgb(self.r['koyu' if koyu else 'acik'])); tur, g = renkler.get(k, ('son', 0))
-            b = np.array(srgb('#b3261c' if tur == 'kirmizi' else '#7fa3cf' if koyu else '#a6c2e6'))
-            o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = tuple(a + (b - a) * g)
+        """renkler: {kare: ('cikis'|'varis'|'kirmizi', yayılma 0-1)}; adı geçmeyen kare kendi rengine döner."""
+        for k, o in self.kare.items():
+            n = o.data.materials[0].node_tree.nodes; tur, r = renkler.get(k, ('cikis', 0))
+            n['yayilma'].outputs[0].default_value = r; n['sir'].inputs[7].default_value = srgb(self.r[tur])
+
+    def isaret(self, durum):
+        """Tahtaya kakılmış mine ok ve çerçeveler (hikaye.isaretler); altlarında ince pirinç kenar."""
+        for o in self.isaretler: c = o.data; bpy.data.objects.remove(o, do_unlink=True); bpy.data.curves.remove(c)
+        self.isaretler = []
+        for q in durum:
+            sekil = [ok_sekli(q[1], q[2], q[4], q[5])] if q[0] == 'ok' else cerceve_sekli(q[1]); renk, cik = q[-2] if q[0] == 'cerceve' else q[3], q[-1]
+            for mal, tasma, kal, pah in ((self.mal['pirinc'], 0.027, 0.010, 0.006), (self.mal['mine_' + renk], 0.0, 0.022, 0.012)):
+                c = bpy.data.curves.new('isaret', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH'; c.extrude = kal; c.bevel_depth = pah; c.bevel_resolution = 3; c.offset = tasma - pah
+                for p in sekil:
+                    e = c.splines.new('POLY'); e.points.add(len(p) - 1); e.points.foreach_set('co', [v for x, y in p for v in (x, y, 0, 1)]); e.use_cyclic_u = True
+                o = bpy.data.objects.new('isaret', c); o.location.z = -0.05 * (1 - cik); o.hide_render = cik < 0.02; o.data.materials.append(mal); self.s.collection.objects.link(o); self.isaretler.append(o)
 
     def pencere(self, kutu):
         """kutu: (x0, y0, x1, y1) piksel ya da None; yalnız o bölge çizilir."""
         r = self.s.render; r.use_border = r.use_crop_to_border = kutu is not None
         if kutu: W, H = r.resolution_x, r.resolution_y; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = kutu[0] / W, kutu[2] / W, 1 - kutu[3] / H, 1 - kutu[1] / H
-
-    def maske(self, dosya):
-        """Yalnız taşların kapladığı alan (oklar taşların altından geçsin diye)."""
-        tas = set(self.taslar.values()); gizli = [o for o in self.s.objects if o.type in ('MESH', 'FONT') and o not in tas]; c = self.s.cycles; eski = c.samples, c.use_denoising
-        for o in gizli: o.hide_render = True
-        self.s.render.film_transparent = True; c.samples, c.use_denoising = 12, False; self.ciz(dosya)
-        for o in gizli: o.hide_render = False
-        self.s.render.film_transparent = False; c.samples, c.use_denoising = eski
 
     def ciz(self, dosya):
         self.s.render.filepath = dosya; bpy.ops.render.render(write_still=True)

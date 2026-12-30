@@ -1,0 +1,41 @@
+{
+ "motor": "Stockfish 16",
+ "ilk": {
+  "sans": 52.5,
+  "yazi": "+0.4"
+ },
+ "hamle": [
+  {
+   "san": "a3",
+   "enIyi": "e3",
+   "sans": 52.3,
+   "yazi": "+0.4",
+   "hukum": "İyi hamle",
+   "derinlik": 32
+  },
+  {
+   "san": "Ngxe5",
+   "enIyi": "Ngxe5",
+   "sans": 51.9,
+   "yazi": "+0.4",
+   "hukum": "En iyi hamle",
+   "derinlik": 34
+  },
+  {
+   "san": "axb4",
+   "enIyi": "Nxe5",
+   "sans": 0.0,
+   "yazi": "M1",
+   "hukum": "Büyük hata",
+   "derinlik": 245
+  },
+  {
+   "san": "Nd3#",
+   "enIyi": "Nd3#",
+   "sans": 0.0,
+   "yazi": "0-1",
+   "hukum": "Şah mat",
+   "derinlik": 0
+  }
+ ]
+}

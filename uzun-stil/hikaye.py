@@ -1,11 +1,13 @@
 """Demo: Budapeşte Tuzağı'nın sonu. Hamleler, zamanlar, sözler, işaretler ve kamera (çizimden bağımsız, saf veri)."""
-import math
+import functools, hashlib, math
 import chess
 
 FPS, SURE = 30, 26.0
+TARAF = 'b'      # izleyicinin rengi: tahtada altta, barda altta
 ONCE = 'd4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7'.split()
 # (hamle, iniş anı, süre, listede yazılışı, rozet)
-HAMLE = [('a3', 2.10, 0.50, 'a3', ''), ('Ngxe5', 7.20, 0.60, 'Agxe5', ''), ('axb4', 10.60, 0.55, 'axb4', '??'), ('Nd3#', 15.60, 0.70, 'Ad3#', 'mat')]
+HAMLE = [('a3', 2.10, 0.67, 'a3', ''), ('Ngxe5', 7.20, 0.87, 'Agxe5', ''), ('axb4', 10.60, 0.80, 'axb4', '??'), ('Nd3#', 15.60, 0.93, 'Ad3#', 'mat')]
+YERLES = 0.30      # inişten sonra varılan karenin rengi bu sürede dolar; hamle kareleri o ana kadar canlı çizilir
 # (başlangıç, bitiş, söz, vurgulu kelimeler, ruh)
 SOZ = [
     (0.35, 2.60, 'Piyonuyla filini kovalıyor.', ['filini'], 'neutral'),
@@ -18,9 +20,10 @@ SOZ = [
     (18.90, 21.70, 'Vezirle alayım dese, önü tıkalı.', ['tıkalı.'], 'smile'),
     (22.00, 25.70, 'Piyonla alayım dese, karşısında vezirin var.', ['vezirin'], 'smug'),
 ]
-# oklar tahtaya serilidir: kırmızı saldırı, mavi değil altın plan; (nereden, nereye, renk, başlangıç, bitiş)
-OK = [('a3', 'b4', 'kirmizi', 2.45, 5.95), ('d3', 'e1', 'kirmizi', 18.75, 25.80), ('e7', 'e1', 'altin', 22.60, 25.80)]
-ISARET = [('b4', 'kirmizi', 2.75, 5.95), ('d2', 'altin', 19.30, 21.80), ('e2', 'altin', 23.10, 25.80)]
+# tahtaya kakılan mine oklar: kırmızı saldırı, altın engel; (nereden, nereye, renk, başlangıç, bitiş)
+OK = [('a3', 'b4', 'kirmizi', 2.45, 5.95), ('d3', 'e1', 'kirmizi', 18.75, 99), ('e7', 'e2', 'altin', 22.60, 99)]
+CERCEVE = [('d2', 'altin', 19.30, 21.80), ('e2', 'altin', 23.05, 99)]
+UZA, CIK, BAT = 0.50, 0.27, 0.27      # okun uzaması, çerçevenin yükselmesi, ikisinin tahtaya geri batması
 KART = [
     (2.60, 5.80, 'NEDEN a3?', [('kirmizi', 'File saldırıyor'), ('gri', 'Fil kaçsın istiyor')]),
     (7.55, 9.75, 'NEDEN AT e5?', [('altin', 'Bir piyon aldın'), ('altin', 'At artık d3 karesini görüyor')]),
@@ -51,6 +54,7 @@ def kamera(t):
     return s
 
 
+@functools.lru_cache(maxsize=1)
 def konumlar():
     """Her hamleden önceki ve sonraki dizilişler: [{kare: 'wN'}], hamle ayrıntıları."""
     b = chess.Board(); [b.push_san(m) for m in ONCE]
@@ -65,34 +69,51 @@ def konumlar():
 
 
 def tas_yeri(h, t):
-    """Hamledeki taş: (0-1 yol, yükseklik, eğim). Kalkar, süzülür, ağırlığıyla iner; titreme ve iz yok."""
-    u = kis((t - h['t0']) / (h['t1'] - h['t0'])); yol = yumusak(kis((u - 0.06) / 0.88)); tepe = 1.15 if h['at'] else 0.55
-    return yol, tepe * math.sin(math.pi * u ** 0.85) ** 1.15 if 0 < u < 1 else 0.0, 0.16 * math.sin(2 * math.pi * u) * (1 if h['at'] else 0.7)
+    """Hamledeki taş: (0-1 yol, yükseklik, eğim, dönüş). Baştan tutulmuş gibi kalkar, tabanı hafifçe geride kalır, dik iner ve oturur; titreme ve iz yok."""
+    u = kis((t - h['t0']) / (h['t1'] - h['t0'])); p = kis((u - 0.12) / 0.70); yol = p * p * p * (p * (6 * p - 15) + 10)
+    z = (1.30 if h['at'] else 0.62) * yumusak(u / 0.46) * (1 - kis((u - 0.56) / 0.44) ** 2.3)
+    ivme = p * (1 - p) * (1 - 2 * p) / 0.0962       # sarkaç: hızlanırken taban geride, yavaşlarken önde
+    return yol, z, 0.19 * ivme, 0.30 * math.sin(math.pi * p) if h['at'] else 0.0
 
 
-def alinan_inis(h, t):
-    """Alınan taş, saldıran gelmeden tahtaya gömülür (0 yerinde, 1 kayboldu)."""
-    s = h['t1'] - h['t0']; return yumusak((t - (h['t1'] - 0.62 * s)) / (0.42 * s))
+def alinan(h, t):
+    """Alınan taş: (devrilme 0-1, itilme, batma). Saldıran gelirken itilir, devrilir ve o inmeden tahtadan çıkar."""
+    u = kis((t - h['t0']) / (h['t1'] - h['t0'])); p = kis((u - 0.40) / 0.44); return yumusak(p / 0.8), 0.42 * yumusak(p), 2.3 * p ** 2.6
 
 
 def kare_rengi(t):
-    """Tahtanın kendi kareleri: {kare: (renk, güç)}. Son hamle açık ton, mat edilen şah kırmızı."""
+    """Tahtanın kendi kareleri: {kare: (tür, yayılma 0-1)}. Renk taşın durduğu yerden kenarlara yayılır, sıradaki hamlede ortaya çekilir."""
     ham, c = konumlar()[1], {}
+    def koy(k, tur, r):
+        if r > c.get(k, ('', 0))[1]: c[k] = (tur, round(r, 4))
     for i, h in enumerate(ham):
-        son = ham[i + 1]['t0'] + 0.25 if i + 1 < len(ham) else 1e9
-        g = yumusak((t - h['t0']) / 0.25) * (1 - yumusak((t - son) / 0.25)); v = yumusak((t - h['t1'] + 0.10) / 0.10) * (1 - yumusak((t - son) / 0.25))
-        if g > 0: c[h['nereden']] = ('son', max(g * 0.75, c.get(h['nereden'], ('', 0))[1]))
-        if v > 0: c[h['nereye']] = ('son', max(v, c.get(h['nereye'], ('', 0))[1]))
-    m = yumusak((t - ham[-1]['t1'] - 0.12) / 0.35)
-    if m > 0: c['e1'] = ('kirmizi', m)
+        kapan = 1 - yumusak((t - ham[i + 1]['t0']) / 0.33) if i + 1 < len(ham) else 1
+        koy(h['nereden'], 'cikis', min(yumusak((t - h['t0'] - 0.07) / 0.50), kapan)); koy(h['nereye'], 'varis', min(yumusak((t - h['t1'] + 0.05) / (YERLES + 0.05)), kapan))
+    koy(next(k for k, p in konumlar()[0][-1].items() if p == 'wK'), 'kirmizi', yumusak((t - ham[-1]['t1'] - 0.12) / 0.45))
     return c
 
 
+def isaretler(t):
+    """O an tahtada duran ok ve çerçeveler: (('ok', nereden, nereye, renk, uzunluk 0-1, hedefe pay, yükselme 0-1) | ('cerceve', kare, renk, yükselme))."""
+    c = []; bat = lambda b: 1 - yumusak((t - b + BAT) / BAT)
+    for a, b, r, t0, t1 in OK:
+        if t0 < t < t1: c.append(('ok', a, b, r, round(yumusak(0.18 + 0.82 * (t - t0) / UZA) if t < t0 + UZA else 1.0, 4), 0.50 if any(b == k for k, *_ in CERCEVE) else 0.36, round(min(yumusak((t - t0) / 0.13), bat(t1)), 4)))
+    for k, r, t0, t1 in CERCEVE:
+        if t0 < t < t1: c.append(('cerceve', k, r, round(min(yumusak((t - t0) / CIK), bat(t1)), 4)))
+    return tuple(q for q in c if q[-1] > 0.001)
+
+
+def isaret_adi(i, d): return f'{i}-' + hashlib.md5(repr(d).encode()).hexdigest()[:10]
+
+
+def durgun_an(i): return konumlar()[1][i - 1]['t1'] + 1.0 if i else 0.0
+
+
 def parca(t):
-    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no). Mat inişinden itibaren kareler canlı çizilir; levhada şahın karesi hazır kırmızıdır."""
-    _, ham, _ = konumlar() if not hasattr(parca, 'o') else parca.o
+    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no). Mat inişinden kameranın dönüşüne kadar bütün ekran canlı çizilir."""
     if not hasattr(parca, 'o'): parca.o = konumlar()
-    if ham[-1]['t1'] <= t < YAKLAS[3]: return 'kamera', sum(t >= h['t1'] for h in ham)
+    ham = parca.o[1]
+    if ham[-1]['t1'] <= t < YAKLAS[3]: return 'kamera', len(ham)
     for i, h in enumerate(ham):
-        if h['t0'] < t < h['t1']: return 'hamle', i
+        if h['t0'] < t < h['t1'] + YERLES: return 'hamle', i
     return 'dur', sum(t >= h['t1'] for h in ham)
