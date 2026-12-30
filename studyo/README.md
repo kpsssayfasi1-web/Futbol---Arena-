@@ -18,3 +18,5 @@ python3 ses.py
 node ciz.cjs --kadraj dikey --kare 0.45,4,11.8
 node ciz.cjs --kadraj dikey --video     # cikti/studyo-dikey.mp4, yarıda kalırsa sürer
 ```
+
+Yeşil, mavi ve safran renkli ilk hâli kanal sahibi istemedi (30 Aralık 2026). `stil.mjs` içinde seçim için dört aydınlık görünüm var; `--stil ahsap|porselen|mercan|metal` ile çizilir.

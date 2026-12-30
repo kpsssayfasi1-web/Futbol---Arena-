@@ -1,6 +1,7 @@
 // index.html?kadraj=dikey|yatay — her kare N alt karenin ortalamasıdır: odak derinliği, yumuşak gölge, ortam gölgesi, kısa pozlama (iz bırakmayan akıcı hareket)
 import * as THREE from 'three';
 import * as Y from './hikaye.mjs';
+import { STIL } from './stil.mjs';
 const AD = new URLSearchParams(location.search).get('kadraj') ?? 'dikey', K = Y.KADRAJ[AD], { W, H } = K, POZ = 0.4 / Y.FPS;
 await Promise.all(['700 40px Poppins', '800 40px Poppins', '400 40px Anton'].map((f) => document.fonts.load(f, 'AŞĞİış?')));
 const [{ setKur, U }, { taslarKoy }, { oklarKur }, { sonKur }, { katman }] = await Promise.all(['set', 'taslar', 'oklar', 'son', 'katman'].map((a) => import(`./${a}.mjs`)));
@@ -14,7 +15,7 @@ function yansit(p) { // cilalı tahta: aynadaki görüntü kare başına bir kez
   U.uAyna.value = null; R.shadowMap.autoUpdate = false; R.setRenderTarget(RT); R.setClearColor(0, 0); R.clear(); R.render(sahne, acam); R.shadowMap.autoUpdate = true; U.uAyna.value = RT.texture;
 }
 function kare(t, taban = 8) {
-  const p0 = Y.kamera(AD, t), N = Math.round(taban * (1 + 1.5 * Math.min(1, p0.ap * 1.3))), odak = Y.odak(t); set.renk(Y.renkGecisi(t)); set.kareler(Y.kareler(t), Y.SQUARES); U.uKis.value = 0.62 * odak[0]; oklar(t); taslar.forEach((q) => q.guncelle(t, cam)); set.isik(0, N, 0, 0); yansit(p0); son.basla(N);
+  const p0 = Y.kamera(AD, t), N = Math.round(taban * (1 + 1.5 * Math.min(1, p0.ap * 1.3))), odak = Y.odak(t); set.renk(STIL ? ['stil', 'stil', 1] : Y.renkGecisi(t)); set.kareler(Y.kareler(t), Y.SQUARES); U.uKis.value = 0.62 * odak[0]; oklar(t); taslar.forEach((q) => q.guncelle(t, cam)); set.isik(0, N, 0, 0); yansit(p0); son.basla(N);
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt((i + 0.5) / N), a = i * 2.399963, k = (i * 7) % N, r2 = Math.sqrt((k + 0.5) / N) * 0.62, a2 = k * 2.399963 + 1.3, ts = Math.max(0, t + POZ * ((((i * 5) % N) + 0.5) / N - 0.5)), p = Y.kamera(AD, ts), ap = 0.05 * p.ap;
     yerles(p, r * Math.cos(a) * ap, r * Math.sin(a) * ap, (2 * (((i * 0.618034 + 0.3) % 1) - 0.5)) / W, (2 * (((i * 0.754878 + 0.6) % 1) - 0.5)) / H); set.isik(i, N, r2 * Math.cos(a2), r2 * Math.sin(a2)); taslar.forEach((q) => q.guncelle(ts, cam)); U.uTit.value.set(0.0016 * r2 * Math.cos(a2 * 2), 0.0016 * r2 * Math.sin(a2 * 2)); R.setRenderTarget(son.alt); R.setClearColor(0, 1); R.render(sahne, cam); son.ekle();

@@ -1,7 +1,10 @@
 // Stüdyo: tek renk fon, lake tahta, ana ışık + yumuşak dolgu
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { SETLER, KADRAJ } from './hikaye.mjs';
+import { SETLER as S0, KADRAJ } from './hikaye.mjs';
+import { STIL } from './stil.mjs';
+const SETLER = STIL ? { ...S0, stil: STIL.set } : S0;
+export const DAMAR = 'float dn(vec3 p){ return fract(sin(dot(floor(p),vec3(127.1,311.7,74.7)))*43758.5453); } float dg(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(mix(dn(i),dn(i+vec3(1,0,0)),f.x),mix(dn(i+vec3(0,1,0)),dn(i+vec3(1,1,0)),f.x),f.y),mix(mix(dn(i+vec3(0,0,1)),dn(i+vec3(1,0,1)),f.x),mix(dn(i+vec3(0,1,1)),dn(i+vec3(1,1,1)),f.x),f.y),f.z); } float damar(vec3 p){ float h=dg(p*vec3(3.0,3.0,0.5))*1.6; return 0.74+0.22*(0.5+0.5*sin((p.x*2.2+h)*9.0))+0.20*dg(p*vec3(46.0,46.0,2.2)); }';
 export const { W, H } = KADRAJ[new URLSearchParams(location.search).get('kadraj') ?? 'dikey'];
 export const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 export const zar = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
@@ -26,11 +29,11 @@ export function setKur(sahne, R) {
   const m = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.2, envMapIntensity: 0.5 });
   m.onBeforeCompile = (sh) => {
     isikYamasi(sh, '1.0');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAcik,uKoyu,uHat,uVur; uniform float uKis; uniform sampler2D uKare,uAyna; uniform vec2 uTit; vec2 yp; vec4 kv; float ic,oluk;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAcik,uKoyu,uHat,uVur; uniform float uKis; uniform sampler2D uKare,uAyna; uniform vec2 uTit; vec2 yp; vec4 kv; float ic,oluk; ' + (STIL?.damar ? DAMAR : ''))
       .replace('#include <color_fragment>', `vec2 g=vDw.xz+4.0, id=clamp(floor(g),0.0,7.0); yp=g-id-0.5; vec2 al=abs(vDw.xz); ic=step(max(al.x,al.y),4.0)*step(-0.004,vDw.y); float ke=max(abs(yp.x),abs(yp.y)); oluk=smoothstep(0.487,0.4955,ke)*ic; kv=texelFetch(uKare,ivec2(id),0);
         vec3 kare=mix(uAcik,uKoyu,mod(id.x+id.y,2.0)); kare=mix(kare,uVur,kv.r*0.86);
         kare=mix(kare,uVur*1.1,kv.b*smoothstep(0.40,0.41,ke)*smoothstep(0.482,0.472,ke));
-        diffuseColor.rgb=mix(uKoyu*0.80,kare,ic); diffuseColor.rgb*=1.0-0.55*oluk;`)
+        diffuseColor.rgb=mix(uKoyu*0.80,kare,ic); diffuseColor.rgb*=1.0-0.55*oluk; ${STIL?.damar ? 'diffuseColor.rgb*=damar(ic>0.5?vec3(yp.x+dn(vec3(id,1.0))*7.0,dn(vec3(id,2.0))*5.0,yp.y+dn(vec3(id,3.0))*9.0):vDw.zyx*vec3(1.0,1.0,0.6));' : ''}`)
       .replace('#include <opaque_fragment>', `{ float u=step(0.9,normalize((vec4(normal,0.0)*viewMatrix).xyz).y); float fr=0.035+0.55*pow(1.0-clamp(normalize(cameraPosition-vDw).y,0.0,1.0),3.6); vec2 q=gl_FragCoord.xy/uOlcu; q.x=1.0-q.x; vec4 ay=texture2D(uAyna,q+uTit); outgoingLight=mix(outgoingLight,ay.rgb/max(ay.a,0.01),ay.a*fr*u);
         float dx=vDw.x+3.5, on=uHat.z>0.5?smoothstep(uHat.x+0.15,uHat.x-0.5,vDw.z):smoothstep(uHat.x-0.15,uHat.x+0.5,vDw.z); outgoingLight+=mix(diffuseColor.rgb,uAcik,0.45)*${KREM}*uHat.y*on*ic*1.35*smoothstep(0.52,0.47,abs(dx))*(1.0-kv.r)*(1.0-0.75*smoothstep(0.3,0.8,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))); outgoingLight*=1.0-uKis*(1.0-kv.g*ic)*0.52; outgoingLight*=1.0-0.93*kv.a*ic; }\n#include <opaque_fragment>`);
   };

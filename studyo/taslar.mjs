@@ -2,21 +2,23 @@
 import * as THREE from 'three';
 import * as Y from './hikaye.mjs';
 import { tepki } from './tepki.mjs';
-import { U, isikYamasi, zar } from './set.mjs';
+import { U, isikYamasi, zar, DAMAR } from './set.mjs';
+import { STIL } from './stil.mjs';
+const BILEZIK = `vec3(${(STIL?.bilezik ?? [0.86, 0.84, 0.82]).map((v) => v.toFixed(3)).join(',')})`;
 const { XZ, MOVES, smooth, clamp, lerp } = Y;
 const [META, BIN] = await Promise.all([fetch('./model/taslar.json').then((r) => r.json()), fetch('./model/taslar.bin').then((r) => r.arrayBuffer())]);
 function sekil(m, corba) { // köşe başına 8 sayı: konum 3, normal 3, metal, ortam gölgesi (kırıkta: iç yüz)
   const b = new THREE.InterleavedBuffer(new Float32Array(BIN, m.v[0], m.v[1] * 8), 8), g = new THREE.BufferGeometry(); [['position', 3, 0], ['normal', 3, 3], ['aG', 1, 6], ['aO', 1, 7]].forEach(([ad, n, o]) => g.setAttribute(ad, new THREE.InterleavedBufferAttribute(b, n, o)));
   if (!corba) g.setIndex(new THREE.BufferAttribute(new Uint32Array(BIN, m.i[0], m.i[1]), 1)); return g;
 }
-const GOVDE = { w: { color: '#f4efe6', roughness: 0.26, envMapIntensity: 0.55 }, b: { color: '#09090c', roughness: 0.16, envMapIntensity: 1.25 } };
+const GOVDE = STIL ? { w: STIL.w, b: STIL.b } : { w: { color: '#f4efe6', roughness: 0.26, envMapIntensity: 0.55 }, b: { color: '#09090c', roughness: 0.16, envMapIntensity: 1.25 } };
 function malzeme(renk, kirik) {
   const m = new THREE.MeshStandardMaterial({ ...GOVDE[renk], side: kirik ? THREE.DoubleSide : THREE.FrontSide });
   m.onBeforeCompile = (sh) => {
-    isikYamasi(sh, kirik ? '1.0' : 'vO'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG,aO; varying float vG,vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=aG; vO=aO;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vG,vO; uniform vec3 uKoyu; uniform sampler2D uKare; uniform float uKis;')
-      .replace('#include <color_fragment>', `float met=smoothstep(0.45,0.55,vG); ${kirik ? `met*=1.0-vO; diffuseColor.rgb=mix(diffuseColor.rgb,${renk === 'b' ? 'vec3(0.050,0.047,0.050)+uFon*0.05' : 'vec3(0.86,0.82,0.76)'},vO);` : `diffuseColor.rgb*=mix(${renk === 'w' ? 'mix(uKoyu,vec3(0.45),0.5)' : 'vec3(0.5)'},vec3(1.0),smoothstep(0.05,0.85,vO));`} diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.84,0.82),met);`)
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(${kirik ? 'mix(roughness,0.42,vO)' : 'roughness'},0.12,met);`).replace('#include <metalnessmap_fragment>', 'float metalnessFactor=met;')
+    isikYamasi(sh, kirik ? '1.0' : 'vO'); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aG,aO; varying float vG,vO; varying vec3 vOz;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvG=aG; vO=aO; vOz=position;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vG,vO; uniform vec3 uKoyu; uniform sampler2D uKare; uniform float uKis; varying vec3 vOz; ' + (STIL?.damar ? DAMAR : ''))
+      .replace('#include <color_fragment>', `float met=smoothstep(0.45,0.55,vG); ${kirik ? `met*=1.0-vO; diffuseColor.rgb=mix(diffuseColor.rgb,${renk === 'b' ? 'vec3(0.050,0.047,0.050)+uFon*0.05' : 'vec3(0.86,0.82,0.76)'},vO);` : `diffuseColor.rgb*=mix(${renk === 'w' ? 'mix(uKoyu,vec3(0.45),0.5)' : 'vec3(0.5)'},vec3(1.0),smoothstep(0.05,0.85,vO));`} diffuseColor.rgb=mix(diffuseColor.rgb,${BILEZIK},met); ${STIL?.damar && !kirik ? 'diffuseColor.rgb*=mix(damar(vOz.xzy*vec3(1.3,1.3,1.0)+3.0),1.0,met);' : ''}`)
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(${kirik ? 'mix(roughness,0.42,vO)' : 'roughness'},0.12,met);`).replace('#include <metalnessmap_fragment>', 'float metalnessFactor=max(metalness,met);')
       .replace('#include <opaque_fragment>', `{ float fr=pow(1.0-clamp(dot(normal,normalize(vViewPosition)),0.0,1.0),3.5); outgoingLight+=fr*(uFon*0.8+0.10)*${renk === 'b' ? '0.75' : '0.20'}; outgoingLight*=1.0-uKis*(1.0-texelFetch(uKare,ivec2(clamp(floor(vDw.xz+4.0),0.0,7.0)),0).g)*0.52; }\n#include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => `t${renk}${kirik ? 'k' : ''}`; return m;
 }
