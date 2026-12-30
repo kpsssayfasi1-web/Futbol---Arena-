@@ -23,7 +23,7 @@ function yansima() {
 }
 const V = new THREE.Vector3();
 function kare(t, N = 10) {
-  const c = Y.renk(t), gecis = c.g < 1, B = Y.XZ(c.kare); son.basla(N); set.kareler(boya(t), Y.SQUARES, (q) => Y.odaktaMi(q, t)); set.iz(hamleIzi(t)); U.uHat.value.set(...Y.hat(t)); U.uKis.value = Y.kis(t);
+  const c = Y.renk(t), gecis = c.g < 1, B = Y.XZ(c.kare); son.basla(N); set.kareler(boya(t), Y.SQUARES, (q) => Y.odaktaMi(q, t)); U.uHat.value.set(...Y.hat(t)); U.uKis.value = Y.kis(t);
   if (!gecis) set.renk(c.yeni);
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt((i + 0.5) / N), q = i * ACI, k = (i * 7) % N, r2 = Math.sqrt((k + 0.5) / N), a2 = k * ACI + 1.3, p = kamera(t, r * Math.cos(q), r * Math.sin(q), ((i * 0.618) % 1) - 0.5, ((i * 0.7549) % 1) - 0.5);

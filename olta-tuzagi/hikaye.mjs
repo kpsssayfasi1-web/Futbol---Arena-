@@ -1,6 +1,7 @@
 // "Olta Tuzağı", stüdyo filmi (30 saniyelik görünüm demosu): hamleler, kurgu, kamera, işaret istekleri. Her şey zamanın saf fonksiyonudur.
 // Bir sahne = bir anlatım cümlesi. Sahne içindeki zamanlar sahnenin başına göredir; bir sahnenin süresi değişince sonrası kendiliğinden kayar.
 // Kural: kamera hiç kesmez ve hep siyahın tarafındadır. Hamle, iki karesi de görünürken oynanır; yakın plan yalnız vuruştan sonradır.
+import { STIL } from './stil.mjs';
 export const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4', FPS = 60, FOV = 26;
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const smooth = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -118,6 +119,7 @@ const HAREKET = {
   r: { yol: [0.1, 0.92], yuk: 0.12, kalk: 0.2, in: 0.8, egim: 0.12, otur: 0.08 }, k: { yol: [0.1, 0.9], yuk: 0.2, kalk: 0.26, in: 0.7, egim: 0.1, otur: 0.08 },
   n: { yol: [0.06, 0.92], yuk: 1.45, egim: 0.34, otur: 0.12 }, // at: şahlanır, atlar, burnu önde iner
   alis: { yol: [0.06, 0.96], yuk: 0.95, kalk: 0.46, in: 0.6, egim: 0.34, otur: 0.1 }, // alış: kalkar, bir an durur, alınanın üstüne çakılır
+  bas: { yol: [0.04, 0.7], yuk: 1.75, kalk: 0.5, in: 0.74, egim: 0.2, otur: 0 }, // alınanın üstüne çıkar, basar
   carp: { yol: [0.05, 0.97], yuk: 0.2, kalk: 0.24, in: 0.8, egim: 0.42, otur: 0.12 }, // çarpış: alçaktan hızlanıp omuz atar
   mat: { yol: [0.05, 0.66], yuk: 1.4, kalk: 0.5, in: 0.82, egim: 0.28, otur: 0.07, tur: 0.5 }, // mat: karenin üstünde asılı kalır, iner
 };
@@ -126,7 +128,7 @@ const yuzCevir = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export function pose(p, s) {
   const m = p.moves.find((k) => s >= k.launch && s < k.land), B = XZ(squareAt(p, s)), out = { x: B.x, y: 0, z: B.z, lean: 0, dx: 0, dz: 1, yaw: p.type === 'q' ? 2 * Math.PI * p.moves.reduce((k, q) => k + (s >= q.land ? HAREKET[q.mate ? 'mat' : 'q'].tur : 0), 0) : 0, air: false }; if (!m) return out;
   const A = XZ(m.from), C = XZ(m.to), len = Math.hypot(C.x - A.x, C.z - A.z), dx = (C.x - A.x) / len, dz = (C.z - A.z) / len, u = (s - m.launch) / (m.land - m.launch);
-  const at = p.type === 'n' && !m.takes, h = m.mate ? HAREKET.mat : m.carp ? HAREKET.carp : m.takes && p.type !== 'b' ? HAREKET.alis : HAREKET[p.type], v = clamp((u - h.yol[0]) / (h.yol[1] - h.yol[0])), e = akis(v);
+  const at = p.type === 'n' && !m.takes, h = m.mate ? HAREKET.mat : m.takes && STIL.alis === 3 ? HAREKET.bas : m.takes && p.type !== 'b' ? HAREKET.carp : m.carp ? HAREKET.carp : m.takes && p.type !== 'b' ? HAREKET.alis : HAREKET[p.type], v = clamp((u - h.yol[0]) / (h.yol[1] - h.yol[0])), e = akis(v);
   const y = at ? h.yuk * Math.sin(Math.PI * clamp(0.9 * e + 0.1 * u)) ** 0.85 : h.yuk * akis(u / h.kalk) * (1 - clamp((u - h.in) / (0.97 - h.in)) ** 2.2);
   const lean = (at ? -h.egim * Math.cos(Math.PI * v) * Math.sin(Math.PI * v) ** 0.6 : h.egim * clamp(0.55 + 0.15 * len, 0.6, 1.1) * ivme(v)) - h.otur * oturus(u);
   const yaw = at ? clamp(yuzCevir(Math.atan2(-dz, dx) - (p.yaw ?? 0)), -0.75, 0.75) * Math.sin(Math.PI * smooth(u, 0.05, 0.95)) : out.yaw + 2 * Math.PI * (h.tur ?? 0) * smooth(u, 0.02, 0.96); // at, atlarken gittiği yöne döner
