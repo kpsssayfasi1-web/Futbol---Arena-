@@ -21,7 +21,7 @@
       ]
     },
     {
-      "say": "Kopyalayamayacağı tek bir an bularak.",
+      "say": "Kopyalayamayacağı bir hamleyle.",
       "moves": [
         "Nc3",
         "Nc6",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "say": "Şahını saklıyorsun, o da saklıyor.",
+      "say": "Şahın güvende. Onunki de.",
       "moves": [
         "O-O",
         "O-O",
@@ -39,18 +39,18 @@
         "Bg5",
         "Bg4"
       ],
-      "glyph": "?",
+      "glyph": "?!",
       "tag": "Ayna"
     },
     {
-      "say": "Atın ortaya sıçrıyor, onunki de.",
+      "say": "Atın ortada. Onunki de.",
       "moves": [
         "Nd5",
         "Nd4"
       ]
     },
     {
-      "say": "Onun filini kapıyorsun, o da seninkini. Atın geri dönüyor, onunki de.",
+      "say": "Onun filini kapıyorsun. O da seninkini. Atın geri dönüyor. Eh, onunki de.",
       "moves": [
         "Nxb4",
         "Nxb5",
@@ -59,10 +59,8 @@
       ]
     },
     {
-      "say": "Şimdi vezirini sessizce bir adım öne alıyorsun.",
-      "moves": [
-        "Qd2"
-      ],
+      "say": "Sonra vezirin tek bir adım atıyor. Sessizce.",
+      "move": "Qd2",
       "arrows": [
         [
           "d2",
@@ -75,19 +73,13 @@
       ]
     },
     {
-      "say": "Rakip sıkılıyor. Bu kez ilk ben alayım diyor, atını kapıyor.",
-      "moves": [
-        "Bxf3"
-      ],
-      "tag": "Kopya bitti",
-      "glyph": "?"
+      "say": "Ama rakip dayanamıyor: Bu sefer ilk ben alayım!",
+      "move": "Bxf3",
+      "glyph": "?",
+      "tag": "Ayna çatlıyor"
     },
     {
-      "say": "İyi de, şahını kim koruyacak? Filin onun atını kapıyor, şahının önü açılıyor.",
-      "moves": [
-        "Bxf6",
-        "gxf6"
-      ],
+      "say": "Al bakalım. Peki şahını kim koruyacak?",
       "rings": [
         [
           "g8",
@@ -99,10 +91,15 @@
       ]
     },
     {
-      "say": "Vezirin açılan kapıya dayanıyor.",
+      "say": "Filin onun atını kapıyor. Şahının önünde artık kocaman bir delik var.",
       "moves": [
-        "Qh6"
-      ],
+        "Bxf6",
+        "gxf6"
+      ]
+    },
+    {
+      "say": "Vezirin o delikten içeri dalıyor.",
+      "move": "Qh6",
       "focus": {
         "squares": [
           "h6",
@@ -114,13 +111,13 @@
       }
     },
     {
-      "say": "Rakip direniyor.",
+      "say": "Rakip çırpınıyor. Şah!",
       "move": "Ne2+",
       "glyph": "?",
       "tag": "Son çare"
     },
     {
-      "say": "Üç kez şah çekiyor, iki taşını veriyor.",
+      "say": "Bir şah daha! Bir daha! İki taşı gidiyor, senin şahın hâlâ ayakta.",
       "moves": [
         "Kh1",
         "Bxg2+",
@@ -131,7 +128,7 @@
       ]
     },
     {
-      "say": "Şahını köşeye saklıyorsun. O da saklıyor! Kaleni getiriyorsun. O da getiriyor!",
+      "say": "Şahını köşeye alıyorsun. O da! Kaleni getiriyorsun. O da!",
       "moves": [
         "Kh1",
         "Kh8",
@@ -141,7 +138,27 @@
       "tag": "Yine kopya"
     },
     {
-      "say": "Kaleler gidiyor. Piyonu şahla almak cazip, ama rakip vezirini araya koyup oyunu uzatıyor.",
+      "say": "Can çıkar, huy çıkmaz.",
+      "lintOk": [
+        "tense"
+      ],
+      "rings": [
+        [
+          "h1",
+          "yellow"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.2,
+        0.5
+      ]
+    },
+    {
+      "say": "Kaleler gidiyor. Çoğu oyuncu burada piyonu kapıyor, rakip de nefes alıyor.",
       "moves": [
         "Rxg8+",
         "Qxg8"
@@ -155,11 +172,23 @@
       ],
       "arrowsAt": [
         2.4
-      ],
-      "pause": 0.5
+      ]
     },
     {
-      "say": "Sen son kaleni getiriyorsun.",
+      "say": "Acele yok.",
+      "pause": 0.5,
+      "rings": [
+        [
+          "f6",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.1
+      ]
+    },
+    {
+      "say": "Son kalen de geliyor. Hadi, bunu da kopyala.",
       "move": "Rg1",
       "glyph": "!!",
       "beams": [
@@ -174,7 +203,7 @@
       ]
     },
     {
-      "say": "Bunu kopyalayamıyor. Kendi veziri yolu kapatıyor.",
+      "say": "Kopyalayamıyor, çünkü yolda kendi veziri var.",
       "rings": [
         [
           "a8",
@@ -187,27 +216,27 @@
       ],
       "ringsAt": [
         0.3,
-        1.7
+        1.4
       ]
     },
     {
-      "say": "Vezir kaçıyor.",
+      "say": "Veziri kaçıyor.",
       "move": "Qf8",
       "glyph": "??"
     },
     {
-      "say": "Şimdi piyonu şahla kapıyorsun.",
+      "say": "Piyon artık senin.",
       "move": "Qxf6+"
     },
     {
-      "say": "Veziri araya giriyor. Vezirin onu da alıyor. Şah mat!",
+      "say": "Vezirini araya atıyor. O da senin. Şah mat.",
       "moves": [
         "Qg7",
         "Qxg7#"
       ]
     },
     {
-      "say": "Hadi, bunu da kopyala.",
+      "say": "Bunun kopyası yok.",
       "rings": [
         [
           "h8",

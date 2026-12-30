@@ -18,6 +18,8 @@ const LIMITS = {
   firstSentenceWords: 12, // kural 8
   spokenSquares: 3, // kural 3 (Shorts)
   staticGap: 4, // kural 10, saniye
+  yorRun: 4, // Shorts'ta art arda en fazla kaç cümle "-yor" ile biter (SENARYO-VE-KURGU.md 2A)
+  yorShare: 60, // Shorts'ta "-yor" ile biten cümlelerin en yüksek yüzdesi
 };
 
 // kural 7: abartı kelimeleri (ekleriyle: "efsanevi", "şoke", "inanılmazdı" ...)
@@ -67,6 +69,17 @@ function isAorist(sentence) {
   return !ws.some((w) => /(s[ae]|[ıiuü]nc[ae]|d[ıiuü]kç[ae])$/u.test(w.toLocaleLowerCase('tr-TR')));
 }
 
+// "-yor" ile biten cümleler: şimdiki zaman doğrudur ama hepsi böyle biterse anlatım tekdüze olur
+const YOR_END = /yor(um|sun|uz|sunuz|lar)?$/iu;
+
+function rhythm(script) {
+  const ends = (script.scenes || []).flatMap((scene) => sentences(scene.say))
+    .map((s) => YOR_END.test(s.replace(/[^\p{L}\p{N}]+$/u, '')));
+  let run = 0;
+  const longest = ends.reduce((max, yor) => { run = yor ? run + 1 : 0; return Math.max(max, run); }, 0);
+  return { longest, share: ends.length ? Math.round((100 * ends.filter(Boolean).length) / ends.length) : 0, count: ends.length };
+}
+
 function narrationChecks(script, out) {
   const style = styleOf(script);
   const portrait = script.layout !== 'landscape';
@@ -107,6 +120,10 @@ function narrationChecks(script, out) {
 
   if (portrait && squares > LIMITS.spokenSquares) {
     report(null, `anlatımda ${squares} kare adı sesli okunuyor, Short'ta en fazla ${LIMITS.spokenSquares} (notasyon zaten ekranda)`);
+  }
+  const { longest, share, count } = rhythm(script);
+  if (portrait && style >= 2 && (longest > LIMITS.yorRun || (count >= 10 && share > LIMITS.yorShare))) {
+    out.warnings.push(`anlatım tekdüze: cümlelerin %${share} kadarı "-yor" ile bitiyor, art arda en çok ${longest} (sınır %${LIMITS.yorShare} ve ${LIMITS.yorRun}); araya fiilsiz ya da emirli kısa cümle girsin`);
   }
   // sorunun cevabı videoda gelir: son cümle soru olamaz
   const spoken = scenes.flatMap((scene, i) => sentences(scene.say).map((s) => ({ i, s })));
@@ -283,4 +300,4 @@ function chunkWords(words, maxChars = 30, maxLines = 2) {
   return chunks;
 }
 
-module.exports = { legacyIds, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
+module.exports = { legacyIds, COMMENT_BAIT, styleOf, narrationChecks, rhythm, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };

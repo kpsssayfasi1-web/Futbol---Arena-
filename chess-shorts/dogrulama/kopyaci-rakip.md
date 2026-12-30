@@ -17,7 +17,7 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 - d3: en iyi d2d3 (0.19), oynanan 0.19
 - d6: en iyi b4c3 (-0.16), oynanan -0.19
 - Fg5: en iyi c3e2 (0.25), oynanan 0.04
-- Fg4?: en iyi c6e7 (-0.04), oynanan ilk 3 dışında
+- Fg4?!: en iyi c6e7 (-0.04), oynanan ilk 3 dışında
 - Ad5: en iyi g5f6 (1.25), oynanan 0.71
 - Ad4: en iyi c6d4 (-0.80), oynanan -0.80
 - Axb4: en iyi c2c3 (0.88), oynanan ilk 3 dışında

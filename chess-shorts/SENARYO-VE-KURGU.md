@@ -68,6 +68,15 @@ Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne ya
 6. **Çözümden sonra rakip bir kez daha direnir,** ama yalnız pozisyonda gerçekten böyle bir kaynak varsa.
 7. **Son cümle ilk cümleye takılan kısa bir sözdür:** "Hadi, bunu da kopyala." Mattan sonra açıklama yoktur.
 8. Ses sakin ve gülümseyen bir tondadır. Bağırma, abartı kelimesi, dolgu ve özet yine yoktur.
+9. **Ritim: "-yor" dizisi kurma.** Art arda en çok 4 cümle ve cümlelerin en çok %60'ı "-yor" ile biter. Ötekiler fiilsiz
+   ("Atın ortada. Onunki de."), emirli ("Al bakalım.") ya da iki kelimeliktir ("Acele yok."). `verify.js` aşınca uyarır.
+10. **Rakip araya girip konuşur.** "… diyor" ile aktarılmaz, sözü doğrudan gelir: "Ama rakip dayanamıyor: Bu sefer ilk ben alayım!"
+    Bir Short'ta 1–2 kez.
+11. **Tek bir şaka, üç kez, her seferinde değişerek.** Önce kurulur, sonra bozulur, sonda ters döner. Kopyacı oyununda:
+    "Onunki de." → "O da! Can çıkar, huy çıkmaz." → "Hadi, bunu da kopyala." Başka şaka eklenmez.
+12. **Göster, etiketleme.** "Sessiz ve güçlü bir hamle" yerine ne olduğu: "Vezirin tek bir adım atıyor. Sessizce."
+13. **Asıl hamleden önce fren.** Önce herkesin oynadığı yol, sonra iki kelime, sonra sessizlik, sonra hamle.
+14. **Yüksek sesle oku.** Arkadaşına söylemeyeceğin cümle ("tek bir an bularak") yeniden yazılır.
 
 Bu hava Türkçe satranç Shorts'larının samimi anlatımından esinlenir. Başka bir anlatıcının cümleleri, esprileri, hitapları
 ya da sesi kopyalanmaz.

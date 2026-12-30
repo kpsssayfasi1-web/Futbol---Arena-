@@ -300,3 +300,13 @@ test('move icons: unknown glyph or icon is an error, icon needs a move', async (
   const ok = await check(base([{ move: 'Rd7', say: 'Kalen yedinci sıraya çıkıyor.', icon: false }]));
   assert.doesNotMatch(ok.errors.join('\n'), /simge/);
 });
+
+test('rhythm: a row of sentences ending in "-yor" is reported as monotonous', () => {
+  const { narrationChecks, rhythm } = require('../src/narration');
+  const flat = { id: 't', scenes: [{ say: 'Atın çıkıyor. O da çıkıyor. Filin gidiyor. Vezirin geliyor. Rakip bakıyor.' }] };
+  const lively = { id: 't', scenes: [{ say: 'Atın ortada. Onunki de. Filin gidiyor. Vezirin geliyor. Bak sen!' }] };
+  assert.deepStrictEqual(rhythm(flat), { longest: 5, share: 100, count: 5 });
+  const lint = (script) => { const out = { errors: [], warnings: [] }; narrationChecks(script, out); return out; };
+  assert.match(lint(flat).warnings.join(), /tekdüze/);
+  assert.deepStrictEqual(lint(lively), { errors: [], warnings: [] });
+});
