@@ -71,9 +71,9 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
-   **Chesslab'in dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video):** tek anlatıcı maskot, gündelik dille anlatır;
-   yerinde mizah, zekice dönüş ve argo var, küfür yok; taşlar ve rakip konuşmaz (aynı dosya, bölüm 1A).
-   **Shorts'un anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili; soru ya da çelişkiyle açılır, sonuç sona
+   **Anlatım dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video; kanalın tek anlatım dili):** tek anlatıcı
+   maskot, gündelik dille anlatır; yerinde mizah, zekice dönüş ve argo var, küfür yok; taşlar ve rakip konuşmaz (aynı
+   dosya, bölüm 1A). Eski anlatım tarzları kaldırıldı. Shorts soru ya da çelişkiyle açılır, sonuç sona
    saklanır (aynı dosya, bölüm 2A). **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu seçilirken önce
    `node src/mekanik.js` ile ölçülür, puan izleyicinin düzeyine yetmiyorsa başka oyun ya da pozisyon seçilir (bölüm 2B).
    **Hamleler gerçekçi olur (30 Aralık 2026, kanal sahibinin kararı, atlanmaz):** iki tarafın her hamlesini gerçek bir insan oynar mı diye
@@ -127,10 +127,9 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   kaydırabileceği yerler zaman koduyla bulunur ve düzeltilir. **Çelişen yerde kanal kuralları geçerlidir:**
   abartı kelimesi, "görsel şok", dolgu cümle ve süreyi uzatmak için ekleme yapılmaz. Metin ya da hamle değiştiyse `verify`
   yeniden çalıştırılır. Adımlar: `SHORTS-STANDARDI.md` bölüm 3, `UZUN-VIDEO-STANDARDI.md` bölüm 4.
-- Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
-- **Anlatım dili ve Shorts kuralları (2026-12-14'ten beri, FORMATLAR.md'de 12 madde):** şimdiki zaman, en fazla 14
-  kelimelik cümle, sesli hamle listesi yok (Short'ta en fazla 3 kare adı), taşın rengi söylenir, hamlenin amacı söylenir,
-  tek ana benzetme, abartı kelimesi yok (efsane, şok, inanılmaz…). İlk cümle Shorts'ta soru/çelişki kurar (sonuç söylenmez), uzun videoda sonucu/çelişkiyi söyler; ilk kare oyunun başladığı dolu tahtadır (başa sarma yok);
+- **Anlatım dili:** yalnız `chess-shorts/SENARYO-VE-KURGU.md` bölüm 1A (ders ve normal formatlarda aynı).
+- **Kurgu kuralları (FORMATLAR.md, "Shorts kuralları"):** ilk cümle Shorts'ta soru/çelişki kurar (sonuç söylenmez), uzun
+  videoda sonucu/çelişkiyi söyler; ilk kare oyunun başladığı dolu tahtadır (başa sarma yok);
   %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
   video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İzleyiciye soru
   serbesttir, cevabı videoda verilir.
@@ -143,11 +142,6 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 - **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
   akar (`vo/<id>/NN.words.json`, depoya girer) ve ses metinden saparsa (kelimelerin %85'inden azı duyulursa) uyarı
   çıkar; o sahnenin sesi yeniden üretilmeden video yayınlanmaz.
-- **İzleyiciye soru serbest (30 Aralık 2026, kanal sahibinin kararı; 14 Aralık'taki yasağın yerine):** "Sence kim kazanıyor?" gibi
-  sorular sorulabilir. Cevap videoda verilir, video soruyla bitmez. "Yorumlara yaz" gibi yoruma çağrı ve "DÜŞÜN" sayacı
-  yine yoktur.
-- **Sen dili (14 Aralık'tan beri):** anlatıcı izleyiciye "sen" der: izleyicinin tarafı "sen/senin", karşı taraf "rakip".
-  Tarihi oyunlarda bilerek üçüncü kişi anlatım seçilirse senaryoya `"anlatim": "ucuncu"` (FORMATLAR.md, anlatım kuralı 4).
 - Seslendirme: ElevenLabs, ses **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`; 17 Aralık 2026'da kanal sahibi kalıcı yaptı,
   kendi sesini klonlayana kadar değişmez), model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,

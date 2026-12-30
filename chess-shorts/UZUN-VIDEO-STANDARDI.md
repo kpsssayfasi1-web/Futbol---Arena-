@@ -5,7 +5,7 @@ yapılmasını istedi ("İki Yapay Zekâ Satranç Oynadı", 7:24, `chesslab-vide
 ses ve zamanlama iş akışını ve kontrolü toplar.
 
 * **Senaryo ve kurgu (29 Aralık 2026):** ilk 30 saniye, bölüm sırası, dönüşler, köprü ve bitiş `SENARYO-VE-KURGU.md`'dedir
-  (bölüm 4 ve 5) ve orada yazan geçerlidir. FORMATLAR.md'deki süre ve anlatım dili kuralları da geçerliliğini korur.
+  (bölüm 4 ve 5) ve orada yazan geçerlidir. Anlatım dili aynı dosyanın 1A ve 4A bölümleridir; süre kuralı FORMATLAR.md'dedir.
 * **Süre: en az 8 dakika kuralı kalktı (30 Aralık 2026, kanal sahibinin kararı).** Video, en iyi hâli ne kadarsa o kadardır, ama
   8 dakikanın çok altına düşmez; süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. Gerçek ses tahminden yaklaşık
   %19 kısa çıkar (GPT – Fable videosunda 9,1 dk tahmin, 7,4 dk ses), `python3 tools/build_gf.py` bu yüzden "sesle

@@ -22,10 +22,19 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | Müzik | Var, konuya göre bestelenir (`muzik/README.md`) | Var, bölüm havasına göre değişir |
 | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
 
-## 1A. Chesslab'in anlatım dili: maskot, gündelik dille (30 Aralık 2026, kanal sahibinin kararı)
+## 1A. Chesslab'in anlatım dili (30 Aralık 2026, kanal sahibinin kararı)
 
-Kanal sahibi birçok örneği eledikten sonra bu dili seçti: "Heh bu dilde işte." Shorts ve uzun videonun ortak dilidir. Bu
-dosyada bununla çelişen anlatım kuralı varsa bu bölüm geçerlidir (eski örnek metinler de).
+**Kanalın tek anlatım dili budur;** Shorts ve uzun videoda, ders ve normal formatlarda aynıdır. Önceki anlatım tarzları
+kaldırıldı. Başka bir dosyada bununla çelişen bir söz kalmışsa bu bölüm geçerlidir. Kanal sahibi bu dili birçok örneği
+eledikten sonra seçti: "Heh bu dilde işte."
+
+> Geri vermeye hiç niyeti yok. Filini getiriyor, yetmiyor, atını da getiriyor. Altı üstü bir piyon, ama tapusunu almış
+> gibi sahipleniyor. Filinle bir şah çakıyorsun. Öbür atını araya sokup paçayı kurtarıyor. Kurtarıyor da, o at şimdi
+> kendi vezirinin önünü tıkadı.
+
+Onaylı metnin tamamı: `chesslab-video/senaryo/sekiz_tuzak_metin.md`. Yeni senaryodan önce okunur; cümleleri kopyalanmaz.
+
+**Dil**
 
 1. **Tek anlatıcı var: maskot.** Karşılıklı konuşma, taklit, konuşan taş ya da rakibin ağzından söz yok.
    "Rakip: Benim o!" yerine "tapusunu almış gibi sahipleniyor".
@@ -35,33 +44,49 @@ dosyada bununla çelişen anlatım kuralı varsa bu bölüm geçerlidir (eski ö
 4. **Mizah hamleden çıkar.** Hamle komikse espri gelir, değilse düz anlatılır. Pozisyonla ilgisi olmayan benzetme
    (market, otopark) yazılmaz.
 5. **Zekâ dönüştedir.** Önce söylenen bir söz sonda başka anlam kazanır: "saçma sapan" denen vezir matı tutar.
-6. **Bizden biri.** Rakiple değil, hepimizin düştüğü hâlle uğraşılır: "Dürüst olalım, biz de zamanında atladık."
+6. **Bizden biri.** Rakibe takılırız ama küçümsemeyiz; aynı hataya hepimiz düşeriz: "Dürüst olalım, biz de zamanında atladık."
 7. **Düşündüren cümle öğüt vermez,** kısa söylenir ve geçilir: "En iyi tuzak, düşerken keyif alınandır." Bölüm başına bir.
-8. **Akar.** Cümleler "da, ama, çünkü, hem de" ile bağlanır; art arda kopuk iki kelimelik laf dizilmez.
-9. **Kapanış kuru bir sözdür:** "Neyse, filin hayrını görsün."
+8. **Kapanış kuru bir sözdür:** "Neyse, filin hayrını görsün."
+
+**Cümle**
+
+9. **Akar.** Cümleler "da, ama, çünkü, hem de" ile bağlanır; art arda kopuk iki kelimelik laf dizilmez. Bir cümle en
+   fazla 14 kelimedir.
+10. **Tekdüze olmaz.** Art arda en çok 4 cümle ve cümlelerin en çok %60'ı "-yor" ile biter.
+11. **Olay şimdiki zamanla anlatılır:** "Filini getiriyor." Genel söz ve sohbet geniş zamanla olabilir: "Normalde apar
+    topar kaçarsın." "Sen olsan sen de alırsın."
+12. **Sen dili.** İzleyicinin tarafı "sen", karşı taraf "rakip". Taşın sahibi belli olur: "senin filin", "onun atı". Tahta
+    izleyicinin tarafından görünür (`orientation`). Tarihî oyunda bilerek üçüncü kişi seçilirse `"anlatim": "ucuncu"`.
+13. **Hamlenin karesi değil, işi söylenir.** Sesli kare adı Short'ta en çok 3, uzun videoda dakikada en çok 3–4. Hamle listesi okunmaz.
+14. **Göster, etiketleme.** "Sessiz ve güçlü bir hamle" yerine ne olduğu: "Vezirin tek bir adım atıyor."
+15. **Rakibin hamlesi kesinmiş gibi önceden söylenmez,** izleyici "ya yapmazsa?" der. Rakip oynayınca söylenir: "Rok
+    atıyorsun, o da atıyor." İhtimal, ihtimal olarak anlatılır: "vezirini araya koyup direnebilir".
+16. **Soru serbest,** cevabı videoda verilir ve video soruyla bitmez. "DÜŞÜN" sayacı ve yoruma çağrı yok.
+17. **Yok:** abartı kelimesi (efsane, şok, inanılmaz, muhteşem, çılgın), dolgu cümle, malzeme sayımı, "bu pozisyonu ben
+    kurdum", selamlama, sesli "abone ol", mattan sonra özet.
+18. **Yüksek sesle oku.** Arkadaşına söylemeyeceğin cümle yeniden yazılır.
+
+**Ses:** rahat ve gülümseyen bir ton, ölçülü duygu. Satır başına en çok bir hafif etiket; bağırma, fısıltı, kahkaha yok.
+Ayarlar: Short'ta `FORMATLAR.md` ev kuralı 3, uzun videoda `UZUN-VIDEO-STANDARDI.md` bölüm 4.
 
 **Elenenler (yeniden önerilmez):** hamle hamle tarif, tahtayı mahalleye benzetmek, oyunu bir taşın anlatması, yalnız
-tepki veren kopuk cümleler, bilmece kurgusu, konuşan taşlar.
+tepki veren kopuk cümleler, bilmece kurgusu, konuşan taşlar. Başka bir anlatıcının cümleleri ve esprileri kopyalanmaz.
 
-Örnek metin: `chesslab-video/senaryo/sekiz_tuzak_metin.md`.
+## 2. Her videoda geçerli hikâye kuralları
 
-## 2. Her videoda geçerli anlatım kuralları
-
-`FORMATLAR.md`'deki "Anlatım dili" maddeleri (şimdiki zaman, en fazla 14 kelime, sen dili, abartı kelimesi yok)
-aynen geçerlidir. Onlara şunlar eklenir:
+Dil bölüm 1A'dadır. Bu bölüm hikâyenin nasıl kurulduğunu söyler:
 
 1. **Cümleler sebeple bağlanır.** İki olay arasına "ve sonra" değil, "ama", "çünkü", "bu yüzden" ya da "oysa" girer.
    Hedef: her 10 cümlede en az 3 bağ. Bağ gerçek bir sebep göstermeli; sayı tutsun diye eklenmez.
 2. **Rakibin ne sandığı söylenir.** Short'ta en az bir kez, uzun videoda her bölümde bir kez:
    "Rakip, atın kaçacağını sanıyor." Rakibin düşüncesi pozisyondan anlaşılıyor olmalı. Gerçek oyuncuya kaynaksız
    düşünce yakıştırılmaz; "hamle doğal görünüyor" denir.
-3. **Hamle adı değil, hamlenin işi söylenir.** "At d5'e" değil, "Öteki atın son kaçış karesini kapatıyor."
-4. **Çıkarma testi:** bir cümle silinince hikâye değişmiyorsa o cümle yazılmaz.
-5. **Yıl, turnuva ve unvan** yalnız hikâyeyi değiştiriyorsa ve ilk cümleden sonra söylenir. Gerisi açıklamaya yazılır.
-6. **Açılış adı** Short'ta sesli söylenmez; başlığa ve açıklamaya yazılır. Uzun videoda bölüm adıdır.
-7. **Söz tutulur.** İlk cümle, başlık ve kapak ne vaat ediyorsa video onu gösterir. Zorunlu olmayan bir sonuç
+3. **Çıkarma testi:** bir cümle silinince hikâye değişmiyorsa o cümle yazılmaz.
+4. **Yıl, turnuva ve unvan** yalnız hikâyeyi değiştiriyorsa ve ilk cümleden sonra söylenir. Gerisi açıklamaya yazılır.
+5. **Açılış adı** Short'ta sesli söylenmez; başlığa ve açıklamaya yazılır. Uzun videoda bölüm adıdır.
+6. **Söz tutulur.** İlk cümle, başlık ve kapak ne vaat ediyorsa video onu gösterir. Zorunlu olmayan bir sonuç
    zorunluymuş gibi anlatılmaz: "Alırsa mat oluyor" yerine "Alıyor ve onuncu hamlede mat oluyor."
-8. **Kalıbın sırası sabittir, cümleleri değildir.** Son 3 videonun ilk cümle türü tekrar edilmez. Türler:
+7. **Kalıbın sırası sabittir, cümleleri değildir.** Son 3 videonun ilk cümle türü tekrar edilmez. Türler:
    * sonuç (yalnız uzun videoda, bölüm 2A): "Rakip bu atı alıyor ve onuncu hamlede mat oluyor."
    * çelişki: "Vezirin tek başına altı taş alıyor. Oyun yine de berabere."
    * izleyicinin hatası: "Bir kale öndesin, ama matı bir türlü bulamıyorsun."
@@ -71,47 +96,17 @@ aynen geçerlidir. Onlara şunlar eklenir:
 
    Örnekler yalnız yapıyı gösterir; söylenen her iddia o videonun pozisyonunda doğrulanır.
 
-## 2A. Shorts'un anlatım tarzı: rakiple uğraşan arkadaş (30 Aralık 2026, kanal sahibinin kararı)
+## 2A. Yalnız Shorts'ta geçerli anlatım kuralları
 
-Bundan sonraki **bütün Shorts** bu tarzda yazılır. Uzun videoların tarzı değişmedi. Bu bölüm Shorts'ta bölüm 2'yle
-çelişirse bu bölüm geçerlidir.
-
-Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne yapacağını söyler, rakiple tatlı tatlı uğraşır.
+Dil bölüm 1A'dadır; Short'ta ona şunlar eklenir:
 
 1. **Soru ya da çelişkiyle aç, sonucu sona sakla.** İlk cümlede mat, kaçıncı hamlede bittiği ya da kimin
    kazandığı söylenmez. "Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin?" İkinci cümle merakı büyüten kısa
    bir cevaptır, bilgi vermez.
-2. **Konuşur gibi yaz.** "İyi de", "madem öyle", "hadi", "buyur, al diyorsun" gibi bağlar serbesttir. Bir Short'ta en
-   çok 3 tane; her videoda aynıları kullanılmaz.
-3. **Rakip bir karakterdir.** Ne sandığını maskot söyler (bölüm 1A): "Fili unuttun sanıyor." Rakiple
-   uğraşılır, ama küçümsenmez ve ona hakaret edilmez.
-4. **Canlı fiiller:** "alıyor, gidiyor" yerine yerine göre "kapıyor, sıçrıyor, dalıyor, sıkışıyor, önüne atıyorsun".
-   Cümlelerin hepsi "-yor" ile bitmez; araya kısa cümle girer: "Rakip rahat." "Bir adım daha."
-5. **Taşın sahibi belli olur:** "senin filin", "onun atı". Aynı türden iki taş karışmaz.
-6. **Çözümden sonra rakip bir kez daha direnir,** ama yalnız pozisyonda gerçekten böyle bir kaynak varsa.
-7. **Son cümle ilk cümleye takılan kısa bir sözdür:** "Hadi, bunu da kopyala." Mattan sonra açıklama yoktur.
-8. Ses sakin ve gülümseyen bir tondadır. Bağırma, abartı kelimesi, dolgu ve özet yine yoktur.
-9. **Ritim: "-yor" dizisi kurma.** Art arda en çok 4 cümle ve cümlelerin en çok %60'ı "-yor" ile biter. Ötekiler fiilsiz
-   ("Atın ortada. Onunki de."), emirli ("Al bakalım.") ya da iki kelimeliktir ("Acele yok."). `verify.js` aşınca uyarır.
-10. *(Kalktı, 30 Aralık 2026: rakip araya girip konuşmaz, bölüm 1A.)*
-11. **Tek bir şaka, üç kez, her seferinde değişerek.** Önce kurulur, sonra bozulur, sonda ters döner. Kopyacı oyununda:
-    "Onunki de." → "O da çekiyor! Can çıkar, huy çıkmaz." → "Hadi, bunu da kopyala!" Başka şaka eklenmez.
-12. **Göster, etiketleme.** "Sessiz ve güçlü bir hamle" yerine ne olduğu: "Vezirin tek bir adım atıyor. Sessizce."
-13. **Asıl hamleden önce fren.** Önce herkesin oynadığı yol, sonra iki kelime, sonra sessizlik, sonra hamle.
-14. **Yüksek sesle oku.** Arkadaşına söylemeyeceğin cümle ("tek bir an bularak") yeniden yazılır.
-15. **Rakibin hamlesi kesinmiş gibi önceden söylenmez.** İzleyici haklı olarak "ya yapmazsa?" der. "O da rok atacak",
-    "atını alacak", "o da seninkini alsın" yazılmaz; rakip oynayınca söylenir: "Rok atıyorsun, o da atıyor." Bir ihtimal
-    anlatılacaksa ihtimal olarak söylenir: "vezirini araya koyup direnebilir". Rakip beklenen kalıbı bozarsa bu saklanmaz,
-    dönüş olarak kullanılır: "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!"
-16. **İzleyiciyi yönlendir, nedenini söyle.** Kritik yerde emir kipi ve bir "çünkü": "Sakın hemen piyonu alma, çünkü…"
-    Emir yalnız izleyicinin hamlesi içindir. Her cümle emir olmaz, Short'ta 3–5 tane yeter.
-
-Bu hava Türkçe satranç Shorts'larının samimi anlatımından esinlenir. Başka bir anlatıcının cümleleri, esprileri, hitapları
-ya da sesi kopyalanmaz.
-
-**Örnek (kopyacı rakip, `scripts/kopyaci-rakip.json`):**
-
-> Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin? / Bozma, bırak kopyalasın. / Rok atıyorsun, o da atıyor. / Atın ortada. Onunki de. / Onun filini alıyorsun. O da seninkini. Atın geri dönüyor. Eh, onunki de. / Şimdi vezirin tek bir adım öne. Sessizce. / Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım! / Al bakalım. Ama şahını kim koruyacak? / Sen de onun atını alıyorsun ve şahının önü açılıyor. / Vezirin hemen o boşluğa dalıyor. / Rakip can havliyle şah çekiyor. / Bir daha! Bir daha! Korkma, taşlarını topla. / Şahını köşeye çek. O da çekiyor! Kaleni getir. O da getiriyor! / Can çıkar, huy çıkmaz. / Kaleler gidiyor. Sakın hemen piyonu alma, çünkü rakip vezirini araya koyup direnebilir. / Acele yok. / *(0,5 sn sessizlik)* / Son kaleni getir. Hadi, bunu da kopyala! / Kopyalayamıyor, çünkü yolda kendi veziri var. / Veziri kaçıyor. / Piyon artık senin. / Araya giriyor, onu da alıyorsun. Şah mat. / Bunun kopyası yok.
+2. **Asıl hamleden önce fren.** Önce herkesin oynadığı yol, sonra kısa bir cümle, sonra sessizlik, sonra hamle.
+3. **Kritik yerde yönlendir, nedenini söyle:** "Sakın hemen piyonu alma, çünkü…" Emir yalnız izleyicinin hamlesi içindir.
+4. **Çözümden sonra rakip bir kez daha direnir,** ama yalnız pozisyonda gerçekten böyle bir kaynak varsa.
+5. **Son cümle ilk cümleye takılan kısa bir sözdür.** Mattan sonra açıklama yoktur.
 
 ## 2B. Hamle mekaniği: doğru yetmez, güçlü de olmalı (30 Aralık 2026, kanal sahibinin kararı)
 
@@ -211,25 +206,24 @@ Haftalık dağılım `YAYIN-PLANI.md`'dedir. Sıradaki Short'un formatı şu dö
 
 ### Örnek: `olta-tuzagi` bu kalıpla
 
-Video yayında; yeniden yapılmayacak. Yalnız sahne sırasını gösterir; dili ve sonucu söyleyen ilk cümlesi bölüm 2A'dan önceki tarzdır. Başlangıç: 4.O-O'dan sonraki pozisyon.
+Video yayında; yeniden yapılmayacak. Yalnız sahne sırasını gösterir, metni eski dilde olduğu için buradan çıkarıldı.
+Başlangıç: 4.O-O'dan sonraki pozisyon.
 
-| # | Ekran | Cümle | Görevi |
-|---|---|---|---|
-| 1 | 4...Ag4 | Rakip bu atı alıyor ve onuncu hamlede mat oluyor. | söz |
-| 2 | h8 kalesi işaretli | Sebebi, köşede uyuyan kalen. | ipucu |
-| 3 | 5.h3 | Rakip piyonuyla atını kovalıyor, çünkü kaçacağını sanıyor. | rakibin aklı |
-| 4 | 5...h5 | Ama atın kaçmıyor. Kenar piyonun ilerleyip onu koruyor. | ama |
-| 5 | 6.hxg4 | Rakip yemi yutuyor. Oysa atı orada bırakması gerekiyordu. | hata ve doğrusu |
-| 6 | 6...hxg4, h hattı | Piyonunla geri alıyorsun, bu yüzden kalenin önü açılıyor. | bu yüzden |
-| 7 | 7.Ae1 | Rakibin atı da tehlikede. Geri çekiliyor. | ikinci hata |
-| 8 | 7...Vh4, 0,5 sn sessizlik | Vezirin açılan hatta iniyor. Tehdit, tek hamlede mat. | gerilim |
-| 9 | 8.f4 | Ama rakip, şahına bir kaçış karesi açıyor. | **dönüş** |
-| 10 | 8...g3 | Bu yüzden şah çekmiyorsun. Önce küçük piyonun o kareyi kapatıyor. | çözüm |
-| 11 | 9.Vh5 Vxh5 | Rakip vezirini araya atıyor. Vezirin onu da alıyor. | son çare |
-| 12 | 10.Fxc6, 0,5 sn sessizlik | Rakip bir at daha alıyor, ama artık çok geç. | nefes |
-| 13 | 10...Vh1# | Vezirin köşeye iniyor. Arkasında o uyuyan kale var. Şah mat. | doruk, başa bağ |
-
-Eski sürüm mat karesiyle açılıp ilk hamleye dönüyordu ve üç hazırlık hamlesini anlatıyordu.
+| # | Ekran | Görevi |
+|---|---|---|
+| 1 | 4...Ag4 | söz |
+| 2 | h8 kalesi işaretli | ipucu |
+| 3 | 5.h3 | rakibin aklı |
+| 4 | 5...h5 | ama |
+| 5 | 6.hxg4 | hata ve doğrusu |
+| 6 | 6...hxg4, h hattı | bu yüzden |
+| 7 | 7.Ae1 | ikinci hata |
+| 8 | 7...Vh4, 0,5 sn sessizlik | gerilim |
+| 9 | 8.f4 | **dönüş** |
+| 10 | 8...g3 | çözüm |
+| 11 | 9.Vh5 Vxh5 | son çare |
+| 12 | 10.Fxc6, 0,5 sn sessizlik | nefes |
+| 13 | 10...Vh1# | doruk, başa bağ |
 
 ## 4. Uzun video: bütün türlerin ortak iskeleti
 
@@ -260,9 +254,9 @@ Yaklaşık 8:30'luk bir video için örnek (süre hedef değildir, bölümler i�
 7. **Bölüm sırası gücüne göre kurulur:** en iyi ikinci başta, en zayıf ortadan sonra, en iyi sonda.
 8. **Bölüm adları** açıklamada tam saatleriyle yazılır; ilki 0:00'dır ve "Giriş" diye boş bir bölüm açılmaz.
 
-## 4A. Uzun videonun anlatım tarzı: aynı arkadaş, daha sakin ve daha derin (30 Aralık 2026)
+## 4A. Yalnız uzun videoda geçerli anlatım kuralları (30 Aralık 2026)
 
-Dil bölüm 1A'dadır; ayrıca sen dili, canlı fiil ve rakibin hamlesini önceden söylememek (bölüm 2A) burada da geçer. Uzun videoya özgü olanlar şunlardır:
+Dil bölüm 1A'dadır; uzun videoda ona şunlar eklenir:
 
 **Neden:** dört uzun videomuzda izleyicinin %36–50'si ilk dakikada gitti; en sert kayıp istatistik ve özgeçmiş
 anlatılırken oldu. Üçünde, yeni bölümün ilk 20 saniyesinde kayıp 2–4 kat hızlandı. Metinlerde dakikada 9–12 kare adı
@@ -279,14 +273,11 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
    * **beklentiyi boz:** herkesin yapacağı söylenir, tersi yapılır
 2. **Bölüm gerilimle ya da bir önceki bölümle farkıyla açılır,** kurulumla değil. "Yeniden beyazsın, bir piyon
    öndesin" yerine "Gürültü bitti. Bu tuzakta mat yok, feda yok."
-3. **Hamlenin işi söylenir, karesi değil.** Dakikada en çok 3–4 kare adı.
-4. **Bilgi, gerektiği anda ve tek cümle.** Yöntem, istatistik ve özgeçmiş arka arkaya dizilmez.
-5. **Bölümler birbirini hatırlar.** Önceki bir bölümdeki an sonra bir kez geri gelir ("Aynı açılış. Bu kez intikam var.").
-6. **Ritim:** art arda en çok 4 "-yor" cümlesi, bütün metinde en çok %60. Bir bölümde uzun cümleler varsa sonraki kısadır.
-7. **Sayı abartılmaz.** Bir oran yalnız bir seviye için doğruysa o seviye söylenir; model tahmini "tahminimize göre"dir.
-8. **Son cümle videonun son nesnesine aittir:** "Mesele vezir olmak değilmiş. Bizimki olmadı, gitti rakibinkini aldı."
-
-Örnek metin: `chesslab-video/senaryo/sekiz_tuzak_metin.md`.
+3. **Bilgi, gerektiği anda ve tek cümle.** Yöntem, istatistik ve özgeçmiş arka arkaya dizilmez.
+4. **Bölümler birbirini hatırlar.** Önceki bir bölümdeki an sonra bir kez geri gelir ("Aynı açılış. Bu kez intikam var.").
+5. **Ritim:** bir bölümde uzun cümleler varsa sonraki kısadır.
+6. **Sayı abartılmaz.** Bir oran yalnız bir seviye için doğruysa o seviye söylenir; model tahmini "tahminimize göre"dir.
+7. **Son cümle videonun son nesnesine aittir:** "Mesele vezir olmak değilmiş. Bizimki olmadı, gitti rakibinkini aldı."
 
 ## 5. Uzun videonun üç kalıbı
 
@@ -302,14 +293,6 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
 * **Büyük dönüş:** ortadaki madde kuralı bozar (taraf değişir, tuzağı kuran düşer, taş azalır).
 * **Bölüm sayısı:** 8 dakika için 7–8 madde. Geri sayımsa en güçlü madde 1 numaradır ve sondadır.
 
-Örnek başlangıç (Légal tuzağı: 1.e4 e5 2.Af3 d6 3.Fc4 Fg4 4.Ac3 g6 5.Axe5 Fxd1 6.Fxf7+ Şe7 7.Ad5#):
-
-> Sekiz tuzağın ilki, Légal. Rakip vezirini alıyor ve iki hamle sonra mat oluyor. İki taraf da taşlarını
-> çıkarıyor, her şey normal. Rakip filiyle atını vezirine bağlıyor. Atının artık kıpırdamayacağını sanıyor, bu
-> yüzden rahatça bir piyon sürüyor. Ama atın kalkıyor ve vezirini açıkta bırakıyor. Rakip veziri alıyor. Oysa atı
-> alsaydı yalnızca bir piyon geride kalacaktı. Filin şah çekiyor, şahın gidecek tek karesi var. Öteki atın geliyor.
-> Şah mat.
-
 ### Deney (39, 40 ve "kim kazanır" videoları)
 
 * **0:00–0:12:** deneyin en şaşırtıcı anı oynanır. Deneyin genel sonucu ve son puan söylenmez.
@@ -319,12 +302,6 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
 * **Büyük dönüş:** sonucun beklentinin tersine döndüğü deneme. **Son:** cevap ve kazanan; puan tablosu tek kare.
 * Deney önce çalıştırılır, senaryo sonuca göre yazılır. Dönüş yoksa uydurulmaz; konu ya da soru değişir.
 
-Örnek başlangıç (`tas-tas` verisiyle; kalıp örneği, video yayında):
-
-> Stockfish iki atı ve iki fili olmadan oynuyor. Şimdi vezirini de kalenin önüne bırakıyor. Kale veziri alıyor, piyon
-> kaleyi alıyor ve şah mat. Nerede kırıldığını bulmak için taşlarını tek tek alıyoruz. İlk basamakta yalnızca bir
-> atı eksik.
-
 ### Hikâye (29, 30, 31, 34, 37, 38, 41)
 
 * **0:00–0:20:** en gergin sahne oynanır ve **sonuç söylenmeden** kesilir. Tek geri dönüş buradadır.
@@ -333,12 +310,6 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
 * Açılış hamleleri hızlı geçer, durulan yer 4–6 kilit andır.
 * **Büyük dönüş:** kaçan fırsat ya da beklenmeyen cevap. **Son:** baştaki sahneye dönülür ve bu kez bitirilir.
 * Gerçek kişilerde söz, düşünce ve duygu ancak kaynakla yazılır.
-
-Örnek başlangıç (`gurel-gukesh` verisiyle; kalıp örneği, video yayında):
-
-> Dünya şampiyonu Gukesh'in saatinde iki dakikadan az zaman kalıyor. Karşısında on altı yaşındaki Ediz Gürel var.
-> Gukesh kalesini çekiyor ve denge Ediz'den yana dönüyor. Oysa Ediz bu oyunda bir kez öne geçip avantajını
-> kaybetmişti. Her şey zehirli bir piyonla başlıyor.
 
 Tek oyun anlatan videoda `tools/build_gf.py` önce `HOOK_PLIES` aralığını, sonra 1. hamleden başlayarak oyunu bekler;
 bu kalıp o düzene uyar.
@@ -362,8 +333,8 @@ bu kalıp o düzene uyar.
 
 - [ ] Hamle mekaniği puanı seçilen düzeye yetiyor, "riskli" uyarıları çözüldü (bölüm 2B)
 - [ ] Her hamlenin mantık puanı en az 6 ve "çoğu oyuncu … oynar" uyarılarının cevabı videoda var (bölüm 2C)
-- [ ] Dil bölüm 2A'ya uyuyor: rakiple uğraşan arkadaş, canlı fiiller, taşın sahibi belli
-- [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor ("ya yapmazsa?" sorusu, bölüm 2A madde 15)
+- [ ] Dil bölüm 1A'ya uyuyor: maskot tek başına, gündelik dille anlatıyor; konuşan taş ya da rakip yok
+- [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor ("ya yapmazsa?" sorusu, bölüm 1A madde 15)
 - [ ] İlk cümle en fazla 12 kelime, soru ya da çelişki kuruyor ve sonucu söylemiyor
 - [ ] İlk kare oyunun başladığı tahta, ilk hamle ilk 3 saniyede
 - [ ] 2. sahnede tahta başka pozisyona atlamıyor
@@ -377,6 +348,8 @@ bu kalıp o düzene uyar.
 
 **Uzun video**
 
+- [ ] Dil bölüm 1A'ya uyuyor ve art arda iki bölüm aynı biçimde anlatılmıyor (bölüm 4A)
+- [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor
 - [ ] İlk 12 saniyede başlığın sözü karşılanıyor ve olay başlıyor
 - [ ] İlk 60 saniyede yöntem, liste ve tanıtım yok
 - [ ] En iyi ikinci bölüm ilk 3 dakikada, en iyi bölüm sonda

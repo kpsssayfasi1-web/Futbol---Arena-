@@ -36,7 +36,7 @@ dosya geçerlidir.
 ## 2. Kurgu ve anlatım
 
 * **12 sahne civarı.** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. Metin anlatılacak şey kadar yazılır; ses sonradan kırpılmaz.
-* **Anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili, `SENARYO-VE-KURGU.md` bölüm 2A.
+* **Anlatım dili (30 Aralık 2026, kanal sahibinin kararı):** `SENARYO-VE-KURGU.md` bölüm 1A, Shorts'a özgü ekler bölüm 2A.
 * **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu, `node src/mekanik.js` ile ölçülerek seçilir (bölüm 2B).
 * **Hamleler gerçekçi olur (30 Aralık 2026, kanal sahibinin kararı):** iki tarafın her hamlesi `node src/gercekcilik.js` ile puanlanır, en düşük
   puan 6'dır (bölüm 2C). Teslimde en düşük ve ortalama puan söylenir.
@@ -46,7 +46,6 @@ dosya geçerlidir.
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önceki sahneye `"pause": 0.5`.
 * **Arka plan müziği her Short'ta var (29 Aralık 2026, kanal sahibinin kararı):** konuya göre Claude seçer, orkestra ve
   opera havası olmaz. Seçim tablosu, üretim ve telif: `../muzik/README.md`.
-* Sen dili, şimdiki zaman, cümle en fazla 14 kelime, sesli en fazla 3 kare adı, abartı kelimesi yok (FORMATLAR.md).
 * **Deney videolarında** maçlar gerçekten oynatılır ve bir kez oynanır: kayıtlar `maclar/<ad>-*.json`, ayarlar
   `source` alanına ve YouTube açıklamasına yazılır. Videoda gösterilmeyen maç açıklamanın "Videoda" listesine girmez.
 * Normal formatlarda `"verify": {"mode": "result"}` (deney) ya da formatın kendi doğrulama modu; rapor hatasız olmalı.

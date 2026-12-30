@@ -1,4 +1,4 @@
-// Anlatım dili ve Shorts kuralları (FORMATLAR.md, 2026-12-14'ten beri).
+// Anlatım dili (SENARYO-VE-KURGU.md bölüm 1A) ve Shorts kuralları (FORMATLAR.md) denetimi.
 //
 // - styleOf(script): 1 = eski videolar (GECMIS.md'de 14 Aralık'tan önce yer alanlar ya da "legacy": true),
 //   2 = yeni kurallar. Eski videolar yeniden üretilirse eski görünümüyle çıkar ve yeni kurallar onlara uyarı olarak yazılır.
@@ -14,15 +14,15 @@ const ROOT = path.join(__dirname, '..');
 const RULES_SINCE = '2026-12-14';
 
 const LIMITS = {
-  sentenceWords: 14, // kural 2
+  sentenceWords: 14, // 1A madde 9
   firstSentenceWords: 12, // kural 8
-  spokenSquares: 3, // kural 3 (Shorts)
+  spokenSquares: 3, // 1A madde 13 (Shorts)
   staticGap: 4, // kural 10, saniye
-  yorRun: 4, // Shorts'ta art arda en fazla kaç cümle "-yor" ile biter (SENARYO-VE-KURGU.md 2A)
+  yorRun: 4, // Shorts'ta art arda en fazla kaç cümle "-yor" ile biter (1A madde 10)
   yorShare: 60, // Shorts'ta "-yor" ile biten cümlelerin en yüksek yüzdesi
 };
 
-// kural 7: abartı kelimeleri (ekleriyle: "efsanevi", "şoke", "inanılmazdı" ...)
+// 1A madde 17: abartı kelimeleri (ekleriyle: "efsanevi", "şoke", "inanılmazdı" ...)
 const HYPE = /(^|[^\p{L}])(efsane\p{L}*|şok\p{L}*|inanılmaz\p{L}*|muhteşem\p{L}*|çılgın\p{L}*)/iu;
 const SQUARE = /(^|[^\p{L}\p{N}])([a-h][1-8])(?![\p{N}])/gu;
 // izleyiciye soru serbest (2026-12-30), yoruma çağrı değil (2026-12-14): "yorumlara yaz" gibi cümle olmaz
@@ -101,7 +101,7 @@ function narrationChecks(script, out) {
         report(i, `ilk cümle ${n} kelime, en fazla ${LIMITS.firstSentenceWords} (sonucu ya da çelişkiyi kısa söyle)`);
       }
       if (!skip.has('tense') && isAorist(s)) {
-        out.warnings.push(`Sahne ${i + 1}: cümle geniş zamanla bitiyor, şimdiki zaman kullan ("geçer" değil "geçiyor"): "${s}" (doğruysa sahneye "lintOk": ["tense"])`);
+        out.warnings.push(`Sahne ${i + 1}: cümle geniş zamanla bitiyor: "${s}". Olay anlatılıyorsa şimdiki zaman kullan ("geçer" değil "geçiyor"); genel söz ya da sohbetse doğru (sahneye "lintOk": ["tense"])`);
       }
     });
     const hype = say.match(HYPE);

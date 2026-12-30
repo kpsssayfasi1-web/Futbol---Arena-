@@ -89,7 +89,7 @@ Chesslab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
 | 31 | **Dünya Şampiyonları** | Normal | Bir şampiyonun hayatı ve imza anları | 8–12 dk | Uzun video | — |
 | 32 | **En İyi 10** | Normal | Geri sayımlı büyük sıralama: 10'dan 1'e | 8–12 dk | Uzun video | — |
 | 33 | **Kolaydan İmkânsıza** | Normal | Giderek zorlaşan 8–10 pozisyon ve çözümleri | 8–12 dk | Uzun video | — |
-| 34 | **Maç Anlatımı** | Normal | Stockfish'in özgün oyunu, spiker anlatımıyla | 8–12 dk | Uzun video | — |
+| 34 | **Maç Anlatımı** | Normal | Stockfish'in özgün oyunu, baştan sona | 8–12 dk | Uzun video | — |
 | 35 | **Tuzak Derlemesi** | Normal | Bir açılışın ya da seviyenin en tehlikeli tuzakları | 8–12 dk | Uzun video | — |
 | 36 | **Açılış Rehberi** | Ders | Bir açılışın fikri, planları ve tuzakları | 8–12 dk | Uzun video | — |
 | 37 | **Satranç Gizemleri** | Normal | Sırlarla ve tartışmalarla dolu gerçek olaylar | 8–12 dk | Uzun video | — |
@@ -104,9 +104,9 @@ Bütün formatlarda kapanış ve sabit yorum soru değil, düz cümledir. Videod
 
 **Ders ve normal video farkı:**
 
-* **Ders** formatlarında anlatım eğitici ve adım adım. Sesli kapanış cümlesi yok (Shorts kuralı 12).
-* **Normal** formatlarda anlatım bir hikâye gibi akar: merak uyandıran kanca, gerilim, sonuç. Kural öğretme,
-  "bu derste" ya da "ders" sözü yoktur. Cümleler yine kısa ve nettir, dolgu yoktur, duygu minimaldir.
+* **Dil iki türde de aynıdır:** `SENARYO-VE-KURGU.md` bölüm 1A.
+* **Ders** formatlarında konu adım adım kurulur ve kural açıkça söylenir. Sesli kapanış cümlesi yok (Shorts kuralı 12).
+* **Normal** formatlarda bir olay anlatılır: merak, gerilim, sonuç. Kural öğretme, "bu derste" ya da "ders" sözü yoktur.
   Sesli "abone ol" kapanışı yok (Shorts kuralı 12). Açıklamanın son satırı: "Chesslab: satrancın en ilginç anları. Abone ol!"
   Açıklamada "Bu derste öğrenecekler" listesi yerine kısa bir "Videoda" listesi olur.
 * Doğrulama, mat görünümü, marka ve kapak kuralları iki türde de aynıdır.
@@ -442,7 +442,7 @@ Normal video. Bir taraf çılgın görünen bir feda oynar; video, fedanın sonu
   2. feda (`!!` ya da `??` rozeti sonuç sahnesinde değil, fedanın oynandığı sahnede)
   3. rakibin en iyi cevabı ve gerilim
   4. sonuç: MAT (zafer) ya da çöküş (felaket); felakette `goto` ile doğru hamle tek sahnede
-* Pozisyon özgündür; fedanın sonucu Stockfish ile doğrulanır. Kanca soru değil, düz cümledir.
+* Pozisyon özgündür; fedanın sonucu Stockfish ile doğrulanır. Kanca soru ya da çelişki kurar (`SENARYO-VE-KURGU.md` bölüm 2A).
 * Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Ya Zafer Ya Felaket. Konu: sen seç.
@@ -584,7 +584,7 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
 9. **Kapak (1280x720):** stil ve prompt şablonu `KAPAK-STILI.md`'de (2026-12-15'ten beri). En fazla 4 kelime, tahtadaki en çarpıcı an, yüksek kontrast. Studio'daki
    "Test ve karşılaştır" ile kapak denemesi yapılabilir; teslimde gerekirse 2 kapak seçeneği verilir.
 10. **Açıklama:** ilk iki satır videonun vaadini ve aranan kelimeyi içerir; sonra bölümler ve kanaldaki ilgili videolar.
-11. **Anlatım:** normal formatlarda hikâye ya da spiker gibi; ders formatlarında adım adım. Ses ve duygu kuralları Shorts'la aynı.
+11. **Anlatım:** dil `SENARYO-VE-KURGU.md` bölüm 1A, uzun videoya özgü kurallar bölüm 4A.
 12. **Doğrulama:** her bölüm `verify.js` ile hatasız; gerçek oyunlarda tarih, isim ve hamleler kaynağa göre
     (`"verify": {"historical": true}`), özgün pozisyonlarda Stockfish.
 
@@ -637,7 +637,7 @@ Normal. Giderek zorlaşan 8–10 pozisyon; her biri gösterilir ve çözülür. 
 
 ### 34. Maç Anlatımı
 
-Normal. Stockfish'in kendine karşı oynadığı özgün bir oyun, futbol spikeri gibi canlı ama sakin anlatımla.
+Normal. Stockfish'in kendine karşı oynadığı özgün bir oyun, kanalın kendi diliyle anlatılır.
 
 * Bölümler: açılış → orta oyun → kriz → final. Sakin bölümler `fast`, kritik anlar ayrı sahnede.
 * Oyuncu adı yoktur ("Beyaz", "Siyah"); oyun `src/mateline.js` ile üretilir ve doğrulanır.
@@ -725,30 +725,10 @@ oyunlar.
 
 > Chesslab için uzun video yapalım. Format: Satranç Rekorları. Konu: sen seç.
 
-## Anlatım dili (2026-12-14'ten beri, her videoda)
+## Anlatım dili
 
-Kanal sahibi Lucena Short'unun ayrıntılı analizinden ve başka bir kanalın tuzak Short'undan sonra bu dili onayladı.
-Amaç: satranç bilmeyen biri de takip edebilsin, bilen biri hata bulamasın. Bu bölüm eski anlatım maddeleriyle
-çelişirse bu bölüm geçerlidir.
-
-1. **Şimdiki zaman:** "Kale d4'e geçiyor." Geniş zaman ("geçer", "alır", "sürer") kullanılmaz; ders kitabı gibi durur.
-2. **Kısa cümle:** bir cümle en fazla 14 kelime. Vurgu anından önce kısa bir cümle gelir: "Tuzak kapanıyor."
-3. **Sesli hamle listesi yok:** "Beyaz e4, siyah d5, beyaz f3'e at…" gibi okuma yapılmaz. Bir Short'ta sesli en fazla
-   3 kare adı söylenir; notasyon zaten ekranda.
-4. **Sen dili (2026-12-14'ten beri):** anlatıcı izleyiciye "sen" diye seslenir. İzleyicinin tarafı "sen" ("Atını
-   merkeze sür.", "Kalen tehlikede."), karşı taraf "rakip" ("Rakip piyonu alıyor.", "Rakibin kalesi"). Renk yerine taraf
-   söylenir; aynı türden iki taş karışabilecekse konumuyla ayrılır ("köşedeki kalen"). Tahta izleyicinin tarafından
-   gösterilir (`orientation`). Tarihi oyun ve hikâyelerde üçüncü kişi anlatım bilerek seçilirse senaryoya
-   `"anlatim": "ucuncu"` yazılır; o zaman taşın rengi söylenir. `verify.js` "Beyaz/Siyah ..." ile başlayan cümleyi uyarır.
-5. **Hamlenin amacı söylenir,** yalnızca ne yaptığı değil: "şahı uzaklaştırmak için", "köprünün ilk taşı".
-6. **Tek ana benzetme:** her videoda bir benzetme seçilir (köprü, yem, kapan…) ve sonuna kadar o kullanılır.
-7. **Abartı kelimesi yok:** efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz. Duygu kelimeyle değil, olayın
-   kendisiyle ve duraklamayla verilir (minimal duygu kuralına uygun).
-
-**Sorular (2026-12-30, kanal sahibinin kararı; eski yasağın yerine):** izleyiciye soru sorulabilir ("Sence kim
-kazanıyor?"), itiraz sorusu da ("Peki siyah atı almazsa? Bu kez beyaz at h8'deki kaleyi alıyor."). Sayı sınırı yoktur.
-Cevap videoda verilir; video soruyla bitmez. Düşünme süresi ("DÜŞÜN" sayacı) verilmez. **Yoruma çağrı yok (2026-12-14,
-kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da, izleyici yoruma çağrılmaz; `verify.js` "yorumlara yaz", "yorumda" gibi çağrıları hata sayar.
+Kanalın tek anlatım dili `SENARYO-VE-KURGU.md` **bölüm 1A**'dadır (30 Aralık 2026, kanal sahibinin kararı). 14 Aralık
+2026'daki dil maddeleri kaldırıldı; burada ayrıca dil kuralı yazılmaz.
 
 ## Shorts kuralları (2026-12-14'ten beri)
 
@@ -765,15 +745,12 @@ kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da, izleyi
     ya da abone çağrısı en fazla 1,5 sn'lik bir yazıyla geçer. Son cümle, video başa döndüğünde ilk cümleye bağlanacak
     şekilde yazılır (döngü).
 
-Örnek (Lucena, yeni dille): "Kale oyunsonlarının en ünlü pozisyonu, onu kitabına hiç koymamış bir adamın adını
-taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezir oluyor." (bitiş)
-
 **Program bu kuralları kendisi uygular (2026-12-14'ten beri, `src/narration.js`):**
 
 * **Doğrulama (`verify.js`):** 14 kelimeyi aşan cümle, 12 kelimeyi aşan ilk cümle, abartı kelimesi, sesli "abone ol",
   `"cta"` sahnesi, Short'ta 3'ten fazla sesli kare adı, yoruma çağrı ya da soruyla biten video
   **hata** sayılır ve video üretilmez. Geniş zamanla biten cümle **uyarıdır**; koşul cümleleri ("çekilirse … çeker")
-  sayılmaz. Bilerek geniş zaman kullanılan sahneye `"lintOk": ["tense"]` yazılır.
+  sayılmaz. Genel söz ve sohbet geniş zamanla olabilir (bölüm 1A); o sahneye `"lintOk": ["tense"]` yazılır.
 * **Durgunluk (`render.js`):** zaman çizelgesi kurulunca ekranda 4 sn'den uzun süre hamle, ok, işaretli kare, ışık,
   tehdit, afiş ya da geçiş olmayan aralıklar aranır; varsa video üretilmez ve aralıklar saniyesiyle yazılır.
   Altyazının değişmesi bu sayıma girmez.
@@ -788,13 +765,13 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
   Video doruk anında biter; ardından balonda 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı çıkar.
 * **Eski videolar:** `GECMIS.md`'de 14 Aralık'tan önce yer alan videolar yeniden üretilirse eski görünümüyle çıkar
   ve yeni anlatım kuralları onlara yalnızca uyarı olarak yazılır. Bir senaryoyu elle seçmek için `"legacy": true/false`.
-* Uzun videolarda (yatay) anlatım dili kuralları (1–7) aynen denetlenir; altyazı, dolu ilk kare ve kapanış yazısı
+* Uzun videolarda (yatay) anlatım dili aynen denetlenir; altyazı, dolu ilk kare ve kapanış yazısı
   şimdilik yalnızca Shorts'ta.
 
 ## Ev kuralları (her formatta)
 
 1. **Varsayılan: her seferinde tek video.** Bir video bitip onaylanmadan diğerine geçilmez. Tek mesajda birden fazla video istenirse hepsi aynı oturumda yapılır.
-2. **Anlatım:** ders formatlarında eğitici ve adım adım; normal formatlarda hikâye gibi (yukarıdaki fark). İkisinde de sakin, dolgu cümle yok. Dil ve kurgu için yukarıdaki "Anlatım dili" ve "Shorts kuralları" bölümleri geçerlidir.
+2. **Anlatım:** dil `SENARYO-VE-KURGU.md` bölüm 1A; kurgu aynı dosya ve yukarıdaki "Shorts kuralları".
 3. **Seslendirme (ElevenLabs):**
    * ses: Batuhan Altınova – Warm, `vwmWyMlmlJtiiXeCVRKn`
    * model: `eleven_v4`, her sahne için tek üretim
