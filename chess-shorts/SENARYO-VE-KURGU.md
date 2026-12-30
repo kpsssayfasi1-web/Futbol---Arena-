@@ -238,6 +238,35 @@ Yaklaşık 8:30'luk bir video için örnek (süre hedef değildir, bölümler i�
 7. **Bölüm sırası gücüne göre kurulur:** en iyi ikinci başta, en zayıf ortadan sonra, en iyi sonda.
 8. **Bölüm adları** açıklamada tam saatleriyle yazılır; ilki 0:00'dır ve "Giriş" diye boş bir bölüm açılmaz.
 
+## 4A. Uzun videonun anlatım tarzı: aynı arkadaş, daha sakin ve daha derin (30 Aralık 2026)
+
+Shorts'taki dil (bölüm 2A) uzun videoda da geçer: sen dili, rakibin kendi sözü, canlı fiil, rakibin hamlesini önceden
+söylememek. Uzun videoya özgü olanlar şunlardır:
+
+**Neden:** dört uzun videomuzda izleyicinin %36–50'si ilk dakikada gitti; en sert kayıp istatistik ve özgeçmiş
+anlatılırken oldu. Üçünde, yeni bölümün ilk 20 saniyesinde kayıp 2–4 kat hızlandı. Metinlerde dakikada 9–12 kare adı
+ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.)
+
+1. **Her bölüm başka biçimde anlatılır.** Art arda iki bölüm aynı biçimde olmaz, bir biçim videoda en çok iki kez kullanılır:
+   * **ipucu:** garip bir ayrıntı gösterilir ("Bu veziri aklında tut."), sonda işe yarar
+   * **rakibin kafasının içi:** hesabı onun ağzından, sonra unuttuğu şey
+   * **kısa fıkra:** tek özellik (cimri, aceleci), tek vuruş
+   * **düşen sensin:** izleyici tuzağın öbür tarafına oturur
+   * **kovalamaca:** kısa soluklu cümleler, hızlı hamleler
+   * **yavaş kapan:** sessiz ve sakin, sonda kapı kapanır
+   * **soru ve cevap:** "Rakibin vezirini kim koruyor?" cevap hemen ardından
+   * **beklentiyi boz:** herkesin yapacağı söylenir, tersi yapılır
+2. **Bölüm gerilimle ya da bir önceki bölümle farkıyla açılır,** kurulumla değil. "Yeniden beyazsın, bir piyon
+   öndesin" yerine "Gürültü bitti. Bu tuzakta mat yok, feda yok."
+3. **Hamlenin işi söylenir, karesi değil.** Dakikada en çok 3–4 kare adı.
+4. **Bilgi, gerektiği anda ve tek cümle.** Yöntem, istatistik ve özgeçmiş arka arkaya dizilmez.
+5. **Bölümler birbirini hatırlar.** Önceki bir bölümdeki an sonra bir kez geri gelir ("Aynı açılış. Bu kez intikam var.").
+6. **Ritim:** art arda en çok 4 "-yor" cümlesi, bütün metinde en çok %60. Bir bölümde uzun cümleler varsa sonraki kısadır.
+7. **Sayı abartılmaz.** Bir oran yalnız bir seviye için doğruysa o seviye söylenir; model tahmini "tahminimize göre"dir.
+8. **Son cümle videonun son nesnesine aittir:** "Piyonun vezir olmadı. Rakibin vezirini götürdü."
+
+Örnek metin: `chesslab-video/senaryo/sekiz_tuzak_metin.md`.
+
 ## 5. Uzun videonun üç kalıbı
 
 ### Sıralama (6, 32, 33, 35, 36, 42 ve "7 hata" gibi kural videoları)
