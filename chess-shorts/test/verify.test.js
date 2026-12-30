@@ -6,7 +6,7 @@ const { verifyScript } = require('../src/verify');
 // Back-rank position: White Rd1, Kg1; Black Kg8 with pawns f7 g7 h7. Rd8 is mate.
 const FEN = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
 const base = (scenes, extra = {}) => ({ id: 't', fen: FEN, subtitle: 'Mat Deseni Dersi', scenes, ...extra });
-const SIMPLE = { verify: { basitNot: 'test pozisyonu' } };
+const SIMPLE = { verify: { basitNot: 'test pozisyonu', mantikNot: 'test pozisyonu' } };
 const check = (script) => verifyScript(script, { engine: false });
 
 test('an illegal move is an error', async () => {

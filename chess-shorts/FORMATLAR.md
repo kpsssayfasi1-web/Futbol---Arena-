@@ -853,6 +853,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
      en az 1 piyon kaybettirir, `!`/`!!` hamleler en iyi hamledir; `!!` ya da `"verify": {"unique": true}` tek çözüm ister.
    * **Hamle mekaniği (30 Aralık 2026, `src/mekanik.js`):** hamleler çok basitse yeni Short üretilmez; ölçüt ve düzeyler
      `SENARYO-VE-KURGU.md` bölüm 2B'de.
+   * **Gerçekçilik (30 Aralık 2026, `src/gercekcilik.js`):** gerçek bir insanın oynamayacağı hamle varsa yeni Short
+     üretilmez; ölçüt bölüm 2C'de.
    * "Ya şöyle olsaydı" sahneleri `goto` ya da `"alt": true` taşır; tarihi oyun ve etütlerde `"verify": {"historical": true}`.
    * "Tek hamle", "tek kurtaran hamle" denen sahneye `"only": true` yazılır; Stockfish'in ikinci en iyi hamlesi açıkça
      kötü olmalıdır (en az 1,5 piyon, ya da sonucu değiştirmeli).

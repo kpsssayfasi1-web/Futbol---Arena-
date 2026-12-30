@@ -17,8 +17,7 @@
 //   yem     : göze ilk çarpan hamle (alış, şah, vezir çıkma) kazanma şansını en az 20 puan düşürüyor
 // Motorun birinci seçmediği hamle derinlikten puan almaz; tek hamlede mat en çok 2 puandır.
 // İzleyicinin hamlesi kazanma şansını en az 10 puan düşürüp 65'in altına indiriyorsa "riskli" yazılır: rakip doğru oynarsa plan çöker.
-// Rakibin hatası da ölçülür: motor daha ilk bakışta hata olduğunu görüyorsa "kaba" yazılır; gerçek oyunda sık yapıldığı
-// bilinmiyorsa rakip bile bile yeniliyor gibi durur. Puanı düşürmez, uyarı verir.
+// Hamleleri gerçek bir insanın oynayıp oynamayacağını gercekcilik.js ölçer.
 // Puanlar bizim ölçümüzdür, oyuncuların Elo'su değildir.
 const fs = require('fs');
 const path = require('path');
@@ -33,7 +32,6 @@ const LIMITS = {
   gap: 20, // kazanma şansı farkı (0–100)
   blunder: 10, // hata sayılan kayıp
   safe: 65, // kazanma şansı hâlâ bunun üstündeyse hamle riskli sayılmaz
-  shallow: 3, // "ilk bakış" derinliği
   mateInOne: 2, // tek hamlede matın en çok puanı
   simple: 3, // bu puanın altı: çok basit
   strong: 6, // bu puan ve üstü: güçlü
@@ -142,20 +140,6 @@ async function heroReport(engine, move) {
   return { ...move, ...facts, points: heroPoints(facts) };
 }
 
-async function rivalReport(engine, move) {
-  const chess = new Chess(move.before);
-  if (chess.moves().length === 1) return null;
-  const lossAt = async (depth) => {
-    const [best] = (await engine.profile(move.before, { depth })).lines;
-    const [played] = (await engine.profile(move.before, { depth, only: move.uci })).lines;
-    return winPct(best) - winPct(played);
-  };
-  const loss = await lossAt(LIMITS.lureDepth);
-  if (loss < LIMITS.blunder) return null;
-  const natural = temptingMoves(move.before, null).includes(move.uci) || (await lossAt(LIMITS.shallow)) < LIMITS.gap;
-  return { ...move, loss, natural };
-}
-
 // Videonun güzel hamlelerini oynayan taraf.
 function heroSide(script, moves) {
   if (script.verify && script.verify.kahraman) return script.verify.kahraman;
@@ -175,16 +159,8 @@ async function mechanics(moves, side) {
   engine.send('setoption name Threads value 1'); // aynı senaryo hep aynı puanı alsın
   try {
     const heroMoves = [];
-    const mistakes = [];
-    for (const m of unique) {
-      if (m.color === side) {
-        if (!MISTAKES.includes(m.glyph)) heroMoves.push(await heroReport(engine, m));
-      } else {
-        const r = await rivalReport(engine, m);
-        if (r) mistakes.push(r);
-      }
-    }
-    return { heroMoves, mistakes, ...rate(heroMoves) };
+    for (const m of unique.filter((x) => x.color === side && !MISTAKES.includes(x.glyph))) heroMoves.push(await heroReport(engine, m));
+    return { heroMoves, ...rate(heroMoves) };
   } finally {
     engine.quit();
   }
@@ -199,20 +175,17 @@ function reportLines(res) {
     ].filter(Boolean);
     return `${toTurkishSan(m.san)}: ${m.points} puan (${marks.join(', ')})`;
   });
-  const rival = res.mistakes.map((m) => `rakip ${toTurkishSan(m.san)}: hata (kazanma şansı −${Math.round(m.loss)}), ${m.natural ? 'inandırıcı' : 'KABA'}`);
-  return [`Hamle mekaniği: ${res.level} (${res.total} puan)`, ...hero, ...rival];
+  return [`Hamle mekaniği: ${res.level} (${res.total} puan)`, ...hero];
 }
 
-// { errors, warnings }: basitlik hatadır; riskli hamle ve kaba rakip hatası yazara hatırlatılır.
+// { errors, warnings }: basitlik hatadır, riskli hamle yazara hatırlatılır.
 function problems(res, level = 'orta') {
   const min = LEVELS[level];
   if (!min) return { errors: [`"seviye" şunlardan biri olmalı: ${Object.keys(LEVELS).join(', ')}`], warnings: [] };
   const errors = res.total >= min ? [] : [`hamleler çok basit: ${res.total} puan, "${level}" düzeyi için en az ${min}; gizli, sessiz ya da feda içeren bir hamle ya da göz alıcı ama yanlış bir seçenek gerekir`];
   const risky = res.heroMoves.filter((m) => m.risky)
     .map((m) => `${toTurkishSan(m.san)} riskli: rakip doğru oynarsa bu taraf kötüleşiyor, anlatımda söylenmeli`);
-  const crude = res.mistakes.filter((m) => !m.natural)
-    .map((m) => `rakibin ${toTurkishSan(m.san)} hatası kaba: gerçek oyunlarda sık yapıldığı bilinmiyorsa daha inandırıcı bir hata seçilmeli`);
-  return { errors, warnings: [...risky, ...crude] };
+  return { errors, warnings: risky };
 }
 
 module.exports = {

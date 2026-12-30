@@ -103,12 +103,34 @@ Videonun puanı en güçlü hamlenin puanıdır; 3 ve üstü alan başka hamlele
 * **Zor hamle, zor anlatım değildir.** Hamle güçlü, cümle basit olur. Tek fikir ve en fazla 3 kare adı kuralı sürer.
 * **Göz alıcı yanlış gösterilir.** Araç bir "yem" bulduysa (herkesin oynayacağı ama kaçıran hamle) senaryoda kullanılır.
 * **"Riskli" uyarısı:** rakip doğru oynarsa plan çöküyor demektir. Hamle değişir ya da bu, videoda açıkça söylenir.
-* **"Kaba" uyarısı:** rakibin hatası ilk bakışta görünüyor. Gerçek oyunlarda sık yapıldığı bilinmiyorsa daha inandırıcı
-  bir hata seçilir; rakip bile bile yenilmez.
 * Puan bizim ölçümüzdür. Elo değildir ve videoda Elo gibi söylenmez. İzlenmeyi de tek başına belirlemez: konu ve anlatım
   yine önce gelir.
 * Az taşla yapılan deneylerde ya da bilerek kolay anlatılan bir konuda `"basitNot": "<neden>"` yazılırsa hata uyarıya
   döner. Gerekçe teslimde kanal sahibine söylenir.
+
+## 2C. Gerçekçilik: bu hamleyi gerçek bir insan oynar mı? (30 Aralık 2026, kanal sahibinin kararı)
+
+İzleyiciler "bu hamle gerçek hayatta böyle oynanmaz" diye yazıyor. En çok da **rakibin** hamlesine takılıyorlar: "Kimse o
+piyonu fille yemez, piyonla yer." Bu yüzden **her yeni Short'ta, atlanmadan,** iki tarafın her hamlesi puanlanır:
+
+```bash
+node src/gercekcilik.js --fen start --moves "e4 e5 Nf3 ..."
+```
+
+* Her hamle 0–10 **mantık puanı** alır. Açılışta 1 milyon gerçek Lichess maçının sayımı, sonrasında insan hamlelerini
+  öğrenmiş Maia-2 modeli, yanında Stockfish kullanılır. Oyuncuların en az %10'u oynuyorsa ya da hamle iyi hamleyse geçer.
+* **En düşük puan 6'dır.** Altında kalan tek hamle bile yeni Short'u durdurur. Çare açıklama değil, başka hamledir:
+  rakibin o konumda en sık yaptığı **gerçek** hata aranır, oyun onun üzerine kurulur.
+* Oyuncuların %75'inden çoğu başka hamle oynarken rakip bambaşka bir şey yapıyorsa hamle geçmez.
+* **"Çoğu oyuncu burada … oynar" uyarısı** izleyicinin soracağı sorudur ("neden atı almadı?"). Cevabı kısa bir cümleyle,
+  okla ya da etiketle verilir. Kahramanın gizli hamlesinde bu, videonun en iyi malzemesidir.
+* **Konum da gerçek olmalı.** Oyun açılıştan başlar ya da gerçek bir maçtan veya yayımlanmış etütten alınır. Boşlukta
+  kurulmuş konum yalnız deney, bulmaca ve temel mat videolarında kullanılır ve kurgu olduğu söylenir ya da açıklamada yazar.
+* Gerçek oyun ve etütlerde (`"historical": true`) düşük puan yalnız uyarıdır; hamle gerçekten oynanmıştır. Bilerek yapılan
+  başka bir istisna `"mantikNot": "<neden>"` ister ve teslimde kanal sahibine söylenir.
+* Yüzdeler tahmindir. Videoda "oyuncuların yüzde 66'sı" gibi bir sayı söylenirse kaynağı açıklamaya yazılır.
+
+Örnek: kopyacı oyununda 11...Vd7'yi oyuncuların %3'ü oynuyor, elendi. Yerine %66'sının oynadığı 11...Fxf3 kondu.
 
 ## 3. Short: saniye saniye kurgu
 
@@ -264,7 +286,8 @@ bu kalıp o düzene uyar.
 ## 6. Yazım sırası
 
 1. **Tek cümlelik özet:** "[Biri] [şunu] yapıyor, ama [beklenmedik şey] oluyor, çünkü [neden]." Bu cümle
-   kurulamıyorsa konu hazır değildir. Hamleler `mekanik.js` ile ölçülür (bölüm 2B); puan yetmezse konu ya da oyun değişir.
+   kurulamıyorsa konu hazır değildir. Hamleler `mekanik.js` ve `gercekcilik.js` ile
+   ölçülür (bölüm 2B ve 2C); puan yetmezse konu ya da oyun değişir.
 2. **Kalıp seçilir** (Short: A–D, uzun: sıralama, deney, hikâye). Son 3 videonun ilk cümle türüne bakılır.
 3. **Dönüş ve son cümle** önce yazılır, sonra gövde.
 4. **Beş ilk cümle** denenir (`yt-script`), kurallara en iyi uyan ve doğru olan seçilir.
@@ -277,7 +300,8 @@ bu kalıp o düzene uyar.
 
 **Short**
 
-- [ ] Hamle mekaniği puanı seçilen düzeye yetiyor, "riskli" ve "kaba" uyarıları çözüldü (bölüm 2B)
+- [ ] Hamle mekaniği puanı seçilen düzeye yetiyor, "riskli" uyarıları çözüldü (bölüm 2B)
+- [ ] Her hamlenin mantık puanı en az 6 ve "çoğu oyuncu … oynar" uyarılarının cevabı videoda var (bölüm 2C)
 - [ ] Dil bölüm 2A'ya uyuyor: rakiple uğraşan arkadaş, canlı fiiller, taşın sahibi belli
 - [ ] İlk cümle en fazla 12 kelime, soru ya da çelişki kuruyor ve sonucu söylemiyor
 - [ ] İlk kare oyunun başladığı tahta, ilk hamle ilk 3 saniyede

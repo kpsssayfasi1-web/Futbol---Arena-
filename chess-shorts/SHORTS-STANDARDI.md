@@ -38,6 +38,8 @@ dosya geçerlidir.
 * **12 sahne civarı.** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. Metin anlatılacak şey kadar yazılır; ses sonradan kırpılmaz.
 * **Anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili, `SENARYO-VE-KURGU.md` bölüm 2A.
 * **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu, `node src/mekanik.js` ile ölçülerek seçilir (bölüm 2B).
+* **Hamleler gerçekçi olur (30 Aralık 2026, kanal sahibinin kararı):** iki tarafın her hamlesi `node src/gercekcilik.js` ile puanlanır, en düşük
+  puan 6'dır (bölüm 2C). Teslimde en düşük ve ortalama puan söylenir.
 * **İlk cümle soru ya da çelişki kurar, sonucu söylemez; ekranda oyunun başladığı tahta durur.** Doruk
   pozisyonu başta gösterilmez, başa sarılmaz. Son cümle ilk cümledeki nesneye bağlanır. Ayrıntı ve dört kalıp:
   `SENARYO-VE-KURGU.md` bölüm 3.

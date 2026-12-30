@@ -20,6 +20,8 @@
 //       a pawn; "!" and "!!" moves must be the best move.
 //   move quality (src/mekanik.js, since 2026-12-30): how hidden, sacrificial, quiet or tempting-to-miss the moves are.
 //     Too simple is an error for new Shorts, a warning for long videos and for older ones.
+//   realism (src/gercekcilik.js, since 2026-12-30): would real players make these moves? Every move of both sides gets 0-10
+//     from real game counts, the Maia human-move model and Stockfish; below 6 is an error for new Shorts, a warning otherwise.
 //   house style (warnings): questions to the viewer, old spellings of the channel name.
 //   YouTube info (src/publish.js, since 2026-12-26): no #short(s), no pawn emoji or font line in the description,
 //     "satranç nasıl oynanır" always among the tags. Errors for new videos.
@@ -32,6 +34,7 @@
 //   "historical": true (a real game or study: engine findings are warnings),
 //   "seviye": "baslangic" | "orta" (default) | "ileri" (the audience: sets the lowest move-quality score), "kahraman": "w" | "b" (whose moves
 //   are scored), "basitNot": "why simple moves are right here" (too simple becomes a warning),
+//   "mantikNot": "why an unlikely move is right here" (unrealistic becomes a warning),
 //   "allowRepeat": true (a compilation that reuses earlier positions on purpose: repeats become warnings) }
 // Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
 //   "good": true (a good but not the best move, shown on purpose, e.g. the middle level in "Acemi, Orta, Usta":
@@ -45,6 +48,7 @@ const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
 const { narrationChecks, legacyIds } = require('./narration');
 const { mechanics, heroSide, reportLines, problems } = require('./mekanik');
+const { realism, realismLines, realismProblems } = require('./gercekcilik');
 const { channelRuleProblems, isPublishedBefore } = require('./publish');
 const GLYPHS = ['!!', '!', '★', '!?', '?!', '?', '??'];
 
@@ -470,8 +474,32 @@ async function mechanicsChecks(script, scenes, out) {
   const res = await mechanics(moves, heroSide(script, moves));
   out.mechanics = reportLines(res);
   const { errors, warnings } = problems(res, opts.seviye);
-  const strict = script.layout !== 'landscape' && !legacyIds(MECHANICS_SINCE).has(script.id) && !opts.basitNot;
-  (strict ? out.errors : out.warnings).push(...errors.map((e) => (opts.basitNot ? `${e} (gerekçe: ${opts.basitNot})` : e)));
+  report(script, out, errors, opts.basitNot);
+  out.warnings.push(...warnings);
+}
+
+// New Shorts are held to these rules; long videos, older ones and those with a stated reason only get a warning.
+function report(script, out, errors, reason) {
+  const strict = script.layout !== 'landscape' && !legacyIds(MECHANICS_SINCE).has(script.id) && !reason;
+  (strict ? out.errors : out.warnings).push(...errors.map((e) => (reason ? `${e} (gerekçe: ${reason})` : e)));
+}
+
+// Realism: viewers object to moves nobody would play. Moves of a real game or a published study were really played.
+async function realismChecks(script, scenes, out) {
+  const moves = scenes.flatMap((s) => s.moves);
+  if (!moves.length) return;
+  const opts = script.verify || {};
+  const reason = opts.mantikNot || (opts.historical ? 'gerçek oyun ya da yayımlanmış etüt' : null);
+  let res;
+  try {
+    res = await realism(moves, heroSide(script, moves));
+  } catch (e) {
+    report(script, out, [`gerçekçilik ölçülemedi (kurulum: pip install numpy chess): ${e.message.split('\n')[0]}`], reason);
+    return;
+  }
+  out.realism = realismLines(res);
+  const { errors, warnings } = realismProblems(res);
+  report(script, out, errors, reason);
   out.warnings.push(...warnings);
 }
 
@@ -484,6 +512,7 @@ async function verifyScript(script, { depth = 24, engine = true } = {}) {
   if (engine && !out.errors.length) {
     await engineChecks(script, scenes, out, depth);
     await mechanicsChecks(script, scenes, out);
+    await realismChecks(script, scenes, out);
   }
   return out;
 }
@@ -495,7 +524,7 @@ function writeReport(script, res, depth) {
     `# Doğrulama — ${script.id}`, '',
     `Stockfish derinlik ${depth} · mod: ${res.mode || '-'} · ${res.errors.length ? `**${res.errors.length} HATA**` : 'hata yok'} · ${res.warnings.length} uyarı`, '',
     '## Hamleler', '', ...res.lines.map((l) => `- ${l}`), '',
-    ...(res.mechanics ? [`## ${res.mechanics[0]}`, '', ...res.mechanics.slice(1).map((l) => `- ${l}`), ''] : []),
+    ...[res.mechanics, res.realism].filter(Boolean).flatMap(([title, ...rows]) => [`## ${title}`, '', ...rows.map((l) => `- ${l}`), '']),
   ];
   if (res.errors.length) lines.push('## Hatalar', '', ...res.errors.map((e) => `- ${e}`), '');
   if (res.warnings.length) lines.push('## Uyarılar', '', ...res.warnings.map((e) => `- ${e}`), '');
@@ -515,7 +544,7 @@ if (require.main === module) {
     const res = await verifyScript(script, { depth, engine: !args.includes('--no-engine') });
     writeReport(script, res, depth);
     res.lines.forEach((l) => console.log('  ' + l));
-    (res.mechanics || []).forEach((l, k) => console.log((k ? '  ' : '') + l));
+    [res.mechanics, res.realism].filter(Boolean).forEach((part) => part.forEach((l, k) => console.log((k ? '  ' : '') + l)));
     res.warnings.forEach((w) => console.log('UYARI: ' + w));
     res.errors.forEach((e) => console.log('HATA: ' + e));
     console.log(res.errors.length ? `${script.id}: ${res.errors.length} hata` : `${script.id}: doğrulandı (${res.mode})`);

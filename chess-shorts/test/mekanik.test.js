@@ -52,7 +52,7 @@ test('points: forced and weakening moves earn nothing, a mate in one is capped',
 });
 
 test('the lowest score depends on the audience', () => {
-  const res = { ...rate([{ points: 3 }]), heroMoves: [], mistakes: [] };
+  const res = { ...rate([{ points: 3 }]), heroMoves: [] };
   assert.deepStrictEqual(problems(res, 'baslangic').errors, []);
   assert.match(problems(res, 'orta').errors[0], /çok basit/);
   assert.match(problems(res, 'uzman').errors[0], /seviye/);

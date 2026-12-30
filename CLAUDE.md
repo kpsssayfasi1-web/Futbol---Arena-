@@ -74,6 +74,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    **Shorts'un anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili; soru ya da çelişkiyle açılır, sonuç sona
    saklanır (aynı dosya, bölüm 2A). **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu seçilirken önce
    `node src/mekanik.js` ile ölçülür, puan izleyicinin düzeyine yetmiyorsa başka oyun ya da pozisyon seçilir (bölüm 2B).
+   **Hamleler gerçekçi olur (30 Aralık 2026, kanal sahibinin kararı, atlanmaz):** iki tarafın her hamlesini gerçek bir insan oynar mı diye
+   `node src/gercekcilik.js` ile puanla; 10 üzerinden 6'nın altında tek hamle bile kalmaz (bölüm 2C).
    **Her videonun (Shorts ve uzun) arka planında konuya göre seçilmiş müzik olur (29 Aralık 2026, kanal sahibinin kararı):**
    `muzik/README.md`. Müziği biz besteleriz (`muzik/bestele.py`), hazır parça ve yapay zekâ müzik modeli kullanılmaz.
    Müzik profesyonel duyulur, sahnenin duygusuna uyar ve en alt ses düzeyinde kalır (30 Aralık 2026, kanal sahibinin kararı).
@@ -114,7 +116,7 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   başka kılıkta yeniden işlenmez. `verify.js` aynı başlangıç pozisyonunu, ekran başlığını ya da YouTube başlığını başka
   bir senaryoda bulursa hata verir (bilerek eski pozisyonları toplayan derleme videoda `"verify": { "allowRepeat": true }`).
 - **Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz.** Uzun video yatay, dolgusuz; süresi en iyi hâli ne kadarsa o kadar (30 Aralık 2026). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
-- Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
+- Oyunlar açılıştan, gerçek maçtan ya da etütten kurulur ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
@@ -199,8 +201,8 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 cd chess-shorts
 npm install
 sudo apt-get install -y stockfish   # ffmpeg ve Chromium ortamda hazır
-python3 -m venv .venv && .venv/bin/pip install faster-whisper   # Whisper: altyazı zamanları ve seslendirme kontrolü
+python3 -m venv .venv && .venv/bin/pip install faster-whisper chess   # Whisper: altyazı ve ses kontrolü; chess: gerçekçilik ölçümü
 ```
 
-Whisper modeli (medium, ~1,5 GB) ilk kullanımda indirilir; ortamın ağında xethub kapalı olduğu için `src/align.py`
+Gerçekçilik ölçümünün Maia-2 modeli (93 MB) ilk kullanımda indirilir ve imzası denetlenir. Whisper modeli (medium, ~1,5 GB) ilk kullanımda indirilir; ortamın ağında xethub kapalı olduğu için `src/align.py`
 indirmeyi `HF_HUB_DISABLE_XET=1` ile yapar. Kurulum yapılmazsa video yine üretilir, altyazı zamanları tahmin edilir.
