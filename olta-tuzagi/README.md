@@ -9,17 +9,17 @@ Kurallar (`npm test` denetler):
 - Her hamlenin kalkış ve varış karesi hamle boyunca kadrajdadır.
 - Her perdenin rengi vardır: safran (yem), kırmızı (hata), zümrüt (açık hat), kobalt (vezir), bordo (mat). Yeni renk, vuruşun olduğu kareden daire olarak yayılır.
 - Büyük sözler taşlara değmez. Karelerin içine yazı yazılmaz.
-- Kareler hamleyi anlatır (`boya.mjs`): taşın geçtiği kareler kısa süre aydınlanır, çıkış karesi koyu bir yuvaya döner (ortasında taban halkası), arkada hedefe toplanan bir çizgi kalır (atta L), varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin açık tonudur.
-- Oklar (`ok.mjs`) tahtaya oturan krem kenarlı mat plakalardır: kırmızı tehdit, mavi koruma. Matta kaçış kareleri kırmızıya döner. Hedefe değince hedef karesi okun renginde dolar. Yerleri python-chess ile hesaplanır.
+- Kareler hamleyi anlatır (`boya.mjs`): çıkış karesinin rengi taşın gittiği yöne doğru koyulaşır, varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin vurgu rengidir (`set.mjs`).
+- Oklar (`ok.mjs`) tahtaya boyalı ve mattır, kuyruğu siliktir: kırmızı tehdit, mavi koruma. Hedef taşın çevresinde aynı renkte halka kapanır. Matta kaçış kareleri kırmızıya döner. Yerleri python-chess ile hesaplanır.
 - Değer ikonları (`!! ! !? ?! ? ?? #`, `ikon.mjs`) her hamlede değil, `ikon` yazılan hamlede çıkar. Hangi ikon olduğunu Stockfish belirler (`deger.py`), elle yazılmaz.
-- Her taşın hareketi kendine özgüdür (`HAREKET`); inişte önce kenarı değer, sonra düz oturur. Alınan taş önce çatlar, sonra dağılır.
+- Her taşın hareketi kendine özgüdür (`HAREKET`); taşlar her zaman dimdik durur, eğilmez ve gerilmez. Alınan taş ince toza dönüşür, toz `ruzgar` karesine doğru akar (`alis.mjs`).
 - Üstünlük çubuğu (`katman.mjs`) "sen" tarafının Stockfish kazanma ihtimalidir.
 - Ses katmanları konuşmaya göre ayarlanır (`ses.py`): müzik 27, efektler 17, taş sesi 13 LU geride.
 - Taşlar titremez, iz ya da silüet bırakmaz; şah devrilmez.
 
 Dosyalar:
 - `hikaye.mjs`: sahneler, renkler (`SETLER`, `RENKLER`), hamleler, kamera yolu (`YOL`)
-- `set.mjs`, `taslar.mjs`, `tepki.mjs`: stüdyo ve tahta, taşlar ve kırıklar, komşu taşların tepkisi
+- `set.mjs`, `taslar.mjs`, `alis.mjs`: stüdyo ve tahta, taşlar, taş alışı
 - `esya.mjs`: sözler ve olta iğnesi
 - `isaret.py` → `isaretler.mjs`, `deger.py` → `degerler.mjs`: konumdan hesaplanan oklar ve hamle değerleri; `not.mjs`: ikon ve renk eşlemesi
 - `katman.mjs`, `maskot.js`: konuşma balonu, hamle hapı, ilerleme çizgisi, maskot

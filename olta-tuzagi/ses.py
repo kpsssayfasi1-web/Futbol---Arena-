@@ -22,11 +22,10 @@ def ekle(hedef, x, at, g=1.0, pan=0.0):
     x = np.stack([x, x]) if x.ndim == 1 else x; i = int(at * SR); a, b = max(0, i), min(N, i + x.shape[1])
     if b > a: hedef[:, a:b] += x[:, a - i:b - i] * g * np.array([[min(1, 1 - pan)], [min(1, 1 + pan)]])
 def darbe(g, f0=95, f1=38, d=1.0): t = sn(d); return yumusat(np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t * 16)) / SR) * np.exp(-t * 4.6) * g, 0.002, 0.1)
-def kirilma(g=1.0):  # porselen ve lake kırılması: çatırtı + tahtada seken parçalar
-    d = 1.5; t = sn(d); x = bant(gurultu(d), 500, 6500) * (np.exp(-t * 34) * 1.6 + 0.22 * np.exp(-t * 7))
-    for _ in range(46):
-        at, f = 0.004 + 1.0 * r.random() ** 2.2, 700 + 3600 * r.random(); q = sn(0.13); i = int(at * SR); k = (np.sin(2 * np.pi * f * q) + 0.5 * np.sin(2 * np.pi * f * 2.71 * q)) * np.exp(-q * (38 + 60 * r.random())); x[i:i + len(k)] += yumusat(k, 0.0006) * 0.42 * r.random() * np.exp(-at * 1.6)
-    return yumusat(alt(x, 9000) * g, 0.0006, 0.2)
+def toz(g=1.0):  # taşın toza dönüşüp akması: kısa kuru hışırtı, seyrelen ince taneler
+    d = 1.1; t = sn(d); x = bant(gurultu(d), 1800, 7500) * np.minimum(1, t / 0.05) * np.exp(-t * 5.5) * 0.55 + bant(gurultu(d), 250, 1100) * np.minimum(1, t / 0.03) * np.exp(-t * 9) * 0.8
+    for _ in range(260): at = 0.02 + 0.95 * r.random() ** 1.8; i = int(at * SR); n = 220; k = r.standard_normal(n) * np.exp(-np.arange(n) / 26) * (0.25 + 0.5 * r.random()) * (1 - at); x[i:i + n] += k[:len(x) - i]
+    return yumusat(alt(x, 8000) * g, 0.004, 0.3)
 def akis(d, a, b, g, tepe=0.6):  # hava akışı
     x = gurultu(d); k = np.linspace(0, 1, len(x)); zarf = np.where(k < tepe, (k / tepe) ** 1.8, ((1 - k) / (1 - tepe)) ** 1.3); return yumusat((bant(x, a * 0.4, a) * (1 - k) + bant(x, a, b) * k) * zarf * g, 0.01, 0.04)
 def tel(f, d, g):  # gerilen misina: çekilmiş tel
@@ -46,7 +45,7 @@ for l in Y['LINES']:
 MV = Y['MOVES']; MAT = MV[-1]['land']; ILK = next(m for m in MV if m.get('takes'))
 for m in MV:
     pan = -0.2 if m['to'][0] in 'gh' else 0.15; ekle(tok, thud_c(1.0, 0.8 if m.get('mate') else 0.6 if m.get('takes') else 0.0), m['land'], 1.9, pan)  # Ses C: taş inince tek vuruş
-    if m.get('takes'): te = m['land'] - m['temas']; ekle(fx, yanki(kirilma(0.85), 0.2)[:, :int(1.0 * SR)] * np.linspace(1, 0, int(1.0 * SR)) ** 0.7, te, 1, pan); ekle(fx, darbe(0.7, 66, 32, 0.9), te)
+    if m.get('takes'): te = m['land'] - m['temas']; ekle(fx, yanki(toz(0.7), 0.15), te, 1, pan); ekle(fx, darbe(0.7, 66, 32, 0.9), te)
 ekle(fx, darbe(1.9, 62, 27, 1.9), MAT)
 for q in Y['RENKLER'][1:]: ekle(fx, akis(0.55, 180, 1500, 0.30, 0.35), q['at'])  # renk yayılırken kısık hava
 for q in [i for i in Y['ISTEK'] if i['tur'] in ('tehdit', 'koruma')]:  # ok: kısık bir hışırtıyla uzanır, hedefe değince karesi dolar (tehdit pes, koruma tok ve yumuşak)

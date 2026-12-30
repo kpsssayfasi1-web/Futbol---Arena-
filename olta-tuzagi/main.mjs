@@ -1,7 +1,7 @@
 // Olta Tuzağı, stüdyo filmi. Her kare N alt karenin ortalamasıdır: odak derinliği, yumuşak gölge, ortam gölgesi, hareket bulanıklığı.
 import * as THREE from 'three';
 import * as Y from './hikaye.mjs';
-import { boya, hamleIzi } from './boya.mjs';
+import { boya } from './boya.mjs';
 import { GW as W, GH as H, KAT, U, setKur } from './set.mjs';
 const { T, FOV } = Y, RAD = Math.PI / 180, ACI = Math.PI * (3 - Math.sqrt(5));
 await Promise.all(['700 40px Poppins', '800 40px Poppins', '400 40px Anton'].map((f) => document.fonts.load(f, 'AŞĞİış?')));
