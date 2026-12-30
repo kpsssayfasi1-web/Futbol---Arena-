@@ -22,5 +22,5 @@ export function okKur(sahne) {
     ag.receiveShadow = true; ag.renderOrder = -6; ag.frustumCulled = ag.visible = false; sahne.add(ag); return { i, ag, u, son, kilit, gec: kilit ? 0.07 * (Math.round(Math.max(Math.abs(B.x - A.x), Math.abs(B.z - A.z))) - 1) : 0 };
   }));
   return { guncelle(t) { oklar.forEach(({ i, ag, u, son, kilit, gec }) => { ag.visible = t > i.at + gec && t < i.son; if (!ag.visible) return; const a = 1 - (1 - clamp((t - i.at - gec) / OK_CIZ)) ** 3, z = clamp((t - i.son + OK_SIL) / OK_SIL);
-    if (kilit) { u.uBas.value = 1 + 0.75 * (1 - a) + 0.25 * z * z; u.uSay.value = smooth(a, 0, 0.5) * (1 - z); return; } u.uSon.value = 0.05 + (son - 0.05) * a; u.uBas.value = STIL.ok === 1 ? 0.2 : 0.3; u.uSay.value = 1 - smooth(z, 0, 1); }); } };
+    if (kilit) { u.uBas.value = 1 + 0.75 * (1 - a) + 0.25 * z * z; u.uSay.value = smooth(a, 0, 0.5) * (1 - z); return; } const bas = STIL.ok === 1 ? 0.2 : 0.3, ilk = bas + 0.12; u.uBas.value = bas; u.uSon.value = ilk + (son - ilk) * a; /* boy hiç sıfıra inmez: sıfır boyda şekil bozulur */ u.uSay.value = 1 - smooth(z, 0, 1); }); } };
 }
