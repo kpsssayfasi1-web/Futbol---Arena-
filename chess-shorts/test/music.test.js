@@ -1,7 +1,7 @@
 // Arka plan müziği: konuşmanın altında kalır, dönüş ve doruktan önce susar, kısa parça video boyunca sürer.
 const test = require('node:test');
 const assert = require('node:assert');
-const { underscore, quietSpans, composerArgs, MUSIC } = require('../src/music');
+const { underscore, underscoreStereo, quietSpans, composerArgs, MUSIC } = require('../src/music');
 
 const SR = 1000;
 const tone = (sec, amp) => Float32Array.from({ length: sec * SR }, (_, i) => amp * Math.sin(i * 0.7));
@@ -11,11 +11,11 @@ const db = (x, a, b) => {
   return 10 * Math.log10(s / ((b - a) * SR) + 1e-12);
 };
 
-test('müzik konuşurken konuşmanın yaklaşık 18 dB altındadır', () => {
+test('müzik konuşurken konuşmanın yaklaşık 24 dB altındadır', () => {
   const voice = tone(20, 0.5);
   const bed = underscore(tone(20, 0.9), voice, { sr: SR });
   const gap = db(bed, 5, 15) - db(voice, 5, 15);
-  assert.ok(gap < -16 && gap > -21, `fark ${gap.toFixed(1)} dB`);
+  assert.ok(gap < -22 && gap > -27, `fark ${gap.toFixed(1)} dB`);
 });
 
 test('konuşma yokken müzik yükselir', () => {
@@ -34,6 +34,17 @@ test('kısa parça video boyunca boşluksuz sürer, sonda söner', () => {
   const bed = underscore(tone(8, 0.9), tone(30, 0.5), { sr: SR });
   for (let t = 1; t < 27; t++) assert.ok(db(bed, t, t + 1) > -45, `${t}. saniyede müzik yok`);
   assert.ok(Math.abs(bed[bed.length - 1]) < 1e-3);
+});
+
+test('stereo müzikte sağ sol dengesi korunur, orta kanal tek kanallı düzeyle aynıdır', () => {
+  const voice = tone(20, 0.5);
+  const left = tone(20, 0.9);
+  const right = left.map((v) => v * 0.5);
+  const { mid, side } = underscoreStereo({ left, right }, voice, { sr: SR });
+  const mono = underscore(left.map((v, i) => (v + right[i]) / 2), voice, { sr: SR });
+  assert.deepStrictEqual(mid, mono);
+  const i = 5003;
+  assert.ok(Math.abs((mid[i] - side[i]) / (mid[i] + side[i]) - 0.5) < 1e-4);
 });
 
 test('girdi dizileri değişmez', () => {

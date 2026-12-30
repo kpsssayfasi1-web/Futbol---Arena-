@@ -73,6 +73,7 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
    **Her videonun (Shorts ve uzun) arka planında konuya göre seçilmiş müzik olur (29 Aralık 2026, kanal sahibinin kararı):**
    `muzik/README.md`. Müziği biz besteleriz (`muzik/bestele.py`), hazır parça ve yapay zekâ müzik modeli kullanılmaz.
+   Müzik profesyonel duyulur, sahnenin duygusuna uyar ve en alt ses düzeyinde kalır (30 Aralık 2026, kanal sahibinin kararı).
    Orkestra ve opera havası yok; havayı sen seç, sorma.
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.

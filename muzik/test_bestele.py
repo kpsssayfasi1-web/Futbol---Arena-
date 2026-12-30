@@ -4,7 +4,7 @@ import os, sys, unittest
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import calgi as C  # noqa: E402
-from bestele import bestele, bolumlerle, olculer  # noqa: E402
+from bestele import bestele, bolumlerle, olculer, yerlesim  # noqa: E402
 from ruhlar import DIZILER, FORMAT_RUHU, RUHLAR, VARSAYILAN  # noqa: E402
 
 SR = C.SR
@@ -39,6 +39,22 @@ class Besteci(unittest.TestCase):
             self.assertIn(R["dizi"], DIZILER)
             for grup in R["davul"] + [R["hafif"]]:
                 self.assertTrue(all(len(p) == 16 for p in grup.values()), ruh)
+
+    def test_akorlar_sicramadan_baglanir(self):
+        for ruh, R in RUHLAR.items():
+            for dizi_akor in R["akor"]:
+                onceki = None
+                for a in dizi_akor * 2:
+                    v = yerlesim(40, R["dizi"], (a, a + 2, a + 4, a + 7), onceki)
+                    self.assertTrue(all(49 <= m <= 71 for m in v), ruh)
+                    if onceki:
+                        self.assertLessEqual(max(min(abs(m - o) for o in onceki) for m in v), 4, f"{ruh} {dizi_akor}")
+                    onceki = v
+
+    def test_davul_vuruslari_birbirinin_kopyasi_degil(self):
+        a, b = C.vurus("hat", 0), C.vurus("hat", 1)
+        n = min(len(a), len(b))
+        self.assertFalse(np.allclose(a[:n], b[:n], atol=1e-3))
 
     def test_uzun_video_hava_degisirken_bosluk_yok(self):
         x = bolumlerle([(0, 6, "rekabet"), (6, 12, "rekabet"), (12, 20, "gerilim")], 20, "uz")

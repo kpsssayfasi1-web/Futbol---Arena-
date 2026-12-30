@@ -220,7 +220,7 @@ async function main() {
   const audio = mix(timeline, { glyphSfx: GLYPH_SFX, moveDur: timeline.meta.moveDur || MOVE_DUR, music });
   if (audio.voice) timeline.envelope = mouthEnvelope(audio.voice, fps);
   const wavFile = path.join(outDir, 'audio.wav');
-  writeWav(wavFile, audio.samples);
+  writeWav(wavFile, audio.samples, audio.side);
 
   fs.writeFileSync(path.join(outDir, 'timeline.json'), JSON.stringify(timeline, null, 1));
   fs.writeFileSync(path.join(outDir, 'timeline.js'), 'window.TIMELINE = ' + JSON.stringify(timeline) + ';');

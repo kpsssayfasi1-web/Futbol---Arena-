@@ -4,10 +4,10 @@ const { execFileSync } = require('child_process');
 const path = require('path');
 
 const MUSIC = {
-  underVoiceDb: -13.5, // cümle aralarında müziğin konuşmaya göre düzeyi
-  duck: 0.55, // konuşurken kalan oran (~5 dB daha kısık, toplam ~18 dB)
+  underVoiceDb: -18, // cümle aralarında müziğin konuşmaya göre düzeyi
+  duck: 0.5, // konuşurken kalan oran (~6 dB daha kısık, toplam ~24 dB; kanal sahibi, 30 Aralık 2026: en alt düzey)
   attack: 0.08, // sn
-  release: 0.5,
+  release: 0.9, // cümle aralarında müzik kabarıp inmesin
   minQuiet: 0.4, // sahne sonundaki bu kadar uzun duraklamada müzik susar
   quietFade: 0.12,
   loopFade: 2,
@@ -75,9 +75,9 @@ function quietGain(t, spans) {
   }, 1);
 }
 
-function underscore(music, voice, { sr, quiet = [] }) {
+// Müziğin her örneği için ses düzeyi: konuşmada kısılır, sessiz aralıkta susar, sonda söner.
+function bedGain(bed, voice, { sr, quiet = [] }) {
   const n = voice.length;
-  const bed = extend(music, n, sr);
   const level = voicedRms(voice, voice) || 0.1;
   const gain = (level * 10 ** (MUSIC.underVoiceDb / 20)) / (voicedRms(bed) || 1);
   const hold = Math.floor(0.25 * sr);
@@ -85,13 +85,27 @@ function underscore(music, voice, { sr, quiet = [] }) {
   const kDown = 1 - Math.exp(-1 / (MUSIC.release * sr));
   let env = 0;
   let last = -Infinity;
-  return bed.map((v, i) => {
+  return Float32Array.from({ length: n }, (_, i) => {
     if (Math.abs(voice[i]) > VOICE_ON) last = i;
     const target = i - last <= hold ? 1 : 0;
     env += (target - env) * (target > env ? kUp : kDown);
     const end = Math.min(1, (n - 1 - i) / (MUSIC.fadeOut * sr));
-    return v * gain * (1 - (1 - MUSIC.duck) * env) * quietGain(i / sr, quiet) * end;
+    return gain * (1 - (1 - MUSIC.duck) * env) * quietGain(i / sr, quiet) * end;
   });
 }
 
-module.exports = { underscore, quietSpans, composerArgs, composeMusic, MUSIC };
+function underscore(music, voice, opts) {
+  const bed = extend(music, voice.length, opts.sr);
+  const gain = bedGain(bed, voice, opts);
+  return bed.map((v, i) => v * gain[i]);
+}
+
+// Stereo: orta (iki kanalın ortalaması) ve yan (iki kanalın farkı) aynı düzeyle kısılır.
+function underscoreStereo({ left, right }, voice, opts) {
+  const mid = extend(left.map((v, i) => (v + right[i]) / 2), voice.length, opts.sr);
+  const side = extend(left.map((v, i) => (v - right[i]) / 2), voice.length, opts.sr);
+  const gain = bedGain(mid, voice, opts);
+  return { mid: mid.map((v, i) => v * gain[i]), side: side.map((v, i) => v * gain[i]) };
+}
+
+module.exports = { underscore, underscoreStereo, quietSpans, composerArgs, composeMusic, MUSIC };

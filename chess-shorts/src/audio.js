@@ -3,7 +3,7 @@
 const fs = require('fs');
 const { execFileSync } = require('child_process');
 const { coinSounds } = require('./coins');
-const { underscore, quietSpans } = require('./music');
+const { underscoreStereo, quietSpans } = require('./music');
 
 const SR = 48000;
 
@@ -168,6 +168,13 @@ function decodeAudio(file, filter) {
   return new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
 }
 
+function decodeStereo(file) {
+  const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '2', '-ar', String(SR), '-'], { maxBuffer: 1 << 30 });
+  const x = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
+  const channel = (c) => Float32Array.from({ length: x.length / 2 }, (_, i) => x[2 * i + c]);
+  return { left: channel(0), right: channel(1) };
+}
+
 // Sound events derived from the same rules the renderer uses.
 function soundEvents(timeline, glyphs, moveDur) {
   const ev = [{ t: 0.05, name: 'whoosh', gain: 1 }];
@@ -205,6 +212,7 @@ const BOARD_GAIN = 0.6;
 function mix(timeline, opts) {
   const total = buf(timeline.duration);
   const voice = buf(timeline.duration);
+  let side = null; // müziğin sağ-sol farkı; konuşma ve efektler ortada kalır
   const cache = {};
   soundEvents(timeline, opts.glyphSfx, opts.moveDur).forEach((e) => {
     cache[e.name] = cache[e.name] || SFX[e.name]();
@@ -217,7 +225,9 @@ function mix(timeline, opts) {
     add(voice, decodeAudio(s.voFile, 'loudnorm=I=-15:TP=-1.5:LRA=11'), s.speechStart);
   });
   if (opts.music && opts.music !== 'none' && opts.music !== 'synth') {
-    underscore(decodeAudio(opts.music), voice, { sr: SR, quiet: quietSpans(timeline.steps) }).forEach((v, i) => { total[i] += v; });
+    const bed = underscoreStereo(decodeStereo(opts.music), voice, { sr: SR, quiet: quietSpans(timeline.steps) });
+    bed.mid.forEach((v, i) => { total[i] += v; });
+    side = bed.side;
   } else if (opts.music !== 'none') {
     const music = ambientPad(timeline.duration);
     // duck music under the voice
@@ -231,7 +241,7 @@ function mix(timeline, opts) {
   for (let i = 0; i < total.length; i++) total[i] += voice[i];
   // soft limiter
   for (let i = 0; i < total.length; i++) total[i] = Math.tanh(total[i] * 1.1) * 0.92;
-  return { samples: total, voice: hasVoice ? voice : null };
+  return { samples: total, side, voice: hasVoice ? voice : null };
 }
 
 function mouthEnvelope(voice, fps) {
@@ -247,12 +257,14 @@ function mouthEnvelope(voice, fps) {
   return { fps, values: values.map((v) => Math.min(1, v / ref)).map((v) => (v < 0.12 ? 0 : v)) };
 }
 
-function writeWav(file, samples) {
+const toInt16 = (v) => (Math.max(-1, Math.min(1, v)) * 32767) | 0;
+
+function writeWav(file, samples, side = null) {
   const data = Buffer.alloc(samples.length * 4);
   for (let i = 0; i < samples.length; i++) {
-    const v = Math.max(-1, Math.min(1, samples[i])) * 32767;
-    data.writeInt16LE(v | 0, i * 4);
-    data.writeInt16LE(v | 0, i * 4 + 2);
+    const s = side ? side[i] : 0;
+    data.writeInt16LE(toInt16(samples[i] + s), i * 4);
+    data.writeInt16LE(toInt16(samples[i] - s), i * 4 + 2);
   }
   const h = Buffer.alloc(44);
   h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVE', 8);

@@ -8,6 +8,7 @@ Hazır kayıt, örnek ses, müzik sitesi ya da yapay zekâ müzik modeli kullan�
 --ad: aynı ad her zaman aynı müziği, başka ad başka ton, akor, ezgi ve ritim verir.
 --anlar: büyük vuruşların saniyesi (dönüş, doruk). Ölçüler bu anlara oturur, öncesinde ses yükselir."""
 import argparse
+import itertools
 import wave
 import numpy as np
 
@@ -20,19 +21,28 @@ MIN_OLCU = 2            # iki an arasında bundan az ölçü varsa tempo değiş
 GECIS = 1.2             # uzun videoda hava değişirken çapraz geçiş (sn)
 SON = 2.6               # son vuruşun çınlaması (sn)
 DUZEY = 0.12            # çıktının ortalama düzeyi
-TABAN = 0.28            # yoğunluk sıfırken kalan güç: küçüldükçe yükseliş belirginleşir
+TABAN = 0.45            # yoğunluk sıfırken kalan güç: küçüldükçe yükseliş belirginleşir
+KAYMA = 0.006           # insan eli: notaların zamanı en çok bu kadar oynar (sn)
+SIDDET = 0.12           # insan eli: notaların şiddeti en çok bu oranda oynar
+# Konuşmanın anlaşıldığı 1,5-4 kHz biraz geri çekilir; telefonda duyulmayan alt bas azalır, gövde (300-900 Hz) öne gelir
+KONUSMA_PAYI = ((45, -7), (90, -5), (180, -1.5), (320, 2.5), (900, 3), (1500, 0), (2400, -2.5), (3800, -2), (6000, 0), (9000, 0))
 
 
 class Tuval:
     """Üç kanal grubu: davul, bas, armoni (yankılı)."""
 
-    def __init__(self, dur):
+    def __init__(self, dur, ad=""):
         self.n = int(dur * SR)
         self.bus = {k: np.zeros((self.n, 2), np.float32) for k in ("davul", "bas", "armoni", "ezgi")}
         self.kick = []
+        self.rng = C.rng_of("el", ad)
+
+    def el(self, kayma=KAYMA):
+        """(zaman kayması, şiddet çarpanı): çalan bir insandaki küçük farklar."""
+        return float(self.rng.uniform(-kayma, kayma)), 1 + float(self.rng.uniform(-SIDDET, SIDDET))
 
     def koy(self, bus, y, t, g=1.0, pan=0.0):
-        i = int(t * SR)
+        i = max(0, int(t * SR)) if t > -2 * KAYMA else -1
         if i < 0 or i >= self.n:
             return
         y = y[:self.n - i]
@@ -85,7 +95,7 @@ def derece(dizi, d):
 
 
 def ezgi_yaz(rng, akorlar, yogun):
-    """Dört ölçülük cümle: A A' B A. Güçlü vuruşlar akor sesinde durur, aralar komşu perdelerle yürür."""
+    """Dört ölçülük cümle: A A' B ve tek notalık cevap. Güçlü vuruşlar akor sesinde durur, aralar komşu perdelerle yürür."""
     def ritim():
         adim = [0]
         while adim[-1] < 14:
@@ -106,7 +116,10 @@ def ezgi_yaz(rng, akorlar, yogun):
     a, b = hat(ra, int(rng.choice([0, 2, 4]))), hat(rb, int(rng.choice([2, 4, 7])))
     a2 = a[:-1] + [(a[-1][0], a[-1][1] + int(rng.choice([-1, 1, 2])))]
     katla = lambda d: d - 7 if d > 11 else d                       # çok tize çıkmasın
-    return [[(s, katla(p + akorlar[i])) for s, p in m] for i, m in enumerate((a, a2, b, a))]
+    sonla = lambda m, hedef: m[:-1] + [(m[-1][0], min((h + 7 * q for h in hedef for q in (-1, 0, 1)), key=lambda x: abs(x - m[-1][1])))]
+    a, a2, b = sonla(a, (0, 2, 4)), sonla(a2, (2, 4)), sonla(b, (4, 2))         # her cümle parçası akor sesinde durur
+    cevap = [(0, a[0][1])]                                         # dördüncü ölçü: tek uzun nota, müzik nefes alır
+    return [[(s, katla(p + akorlar[i])) for s, p in m] for i, m in enumerate((a, a2, b, cevap))]
 
 
 def ezgi_sesi(tur, midi, sec):
@@ -127,7 +140,8 @@ def davul_cal(tv, kalip, t, adim, g, seviye):
         for i, c in enumerate(p):
             if c in VURGU:
                 pan = dict(hat=0.3, tick=-0.35, snap=0.2, metal=-0.25, brush=0.1).get(ad, 0)
-                tv.koy("davul", C.drum(ad), t + i * adim, g * VURGU[c] * seviye.get(ad, 0.5), pan)
+                dt, el = tv.el(KAYMA / 3 if ad in ("kick", "tok") else KAYMA)
+                tv.koy("davul", C.vurus(ad, int(tv.rng.integers(C.CESIT))), t + i * adim + dt, el * g * VURGU[c] * seviye.get(ad, 0.5), pan)
                 if ad in ("kick", "tok"):
                     tv.kick.append(t + i * adim)
 
@@ -144,22 +158,33 @@ def bas_cal(tv, R, kalip, t, adim, kok, e):
             y = C.saw(kok + (12 if i % 4 == 2 else 0), round(min(sec, adim * 1.6), 3), 700 + 1100 * e, 240, 0.09, 2, 9)
         else:
             y = C.saw(kok, round(min(sec, adim * 1.5), 3), 380 + 900 * e, 170, 0.12, 2, 12)
-        tv.koy("bas", y, t + i * adim, 0.8 * g)
+        tv.koy("bas", y, t + i * adim, 0.8 * g * tv.el()[1])
 
 
 YATAK = dict(karanlik=(420, 700, 5, 20, 0.30), ince=(700, 500, 3, 12, 0.13), sicak=(650, 900, 4, 13, 0.20), parlak=(900, 1700, 5, 18, 0.20))
 
 
+def yerlesim(kok, dizi, dereceler, onceki):
+    """Akorun seslerini bir önceki akora en yakın yere koyar: sesler sıçramaz, komşu perdeye kayar."""
+    alt, ust = kok + 9, kok + 31
+    yerler = [[m for m in range(alt, ust + 1) if (m - kok - derece(dizi, d)) % 12 == 0] for d in dereceler]
+    def bedel(v):
+        v = sorted(v)
+        sik = sum(max(0, 3 - (q - p)) for p, q in zip(v, v[1:]))   # birbirine çok yakın sesler bulanır
+        if onceki:
+            return sum(min((p - q) ** 2 for q in onceki) for p in v) + sum(min((p - q) ** 2 for q in v) for p in onceki) + 2 * sik
+        return abs(sum(v) / len(v) - (kok + 19)) + 2 * sik
+    return tuple(sorted(min(itertools.product(*yerler), key=lambda v: (bedel(v), sorted(v)))))
+
+
 def yatak_cal(tv, R, t, bar, kok, dizi, a, e, seed):
     c0, c1, v, sp, g = YATAK[R["yatak"]]
     notalar = (a, a + 4, a + 7) if R["yatak"] == "karanlik" else (a, a + 2, a + 4, a + 7)
-    for k, d in enumerate(notalar):
-        m = kok + 12 + derece(dizi, d)
-        while m > kok + 31:
-            m -= 12
+    tv.akor = yerlesim(kok, dizi, notalar, getattr(tv, "akor", None))
+    for m in tv.akor:
         for yan in (-0.75, 0.75):
             y = C.saw(m, round(bar * 1.12, 3), c0, c1 * (0.6 + 0.4 * round(e, 1)), bar * 0.5, v, sp, bar * 0.18, bar * 0.3, (seed, yan))
-            tv.koy("armoni", y, t, g * (0.55 + 0.45 * e) / np.sqrt(len(notalar)), yan)
+            tv.koy("armoni", y, t, g * (0.55 + 0.45 * e) / np.sqrt(len(tv.akor)), yan)
 
 
 def arpej_cal(tv, R, t, adim, kok, dizi, a, e, yon):
@@ -219,9 +244,10 @@ def besteci(R, ad, plan, e, tv, anlar, dur):
         if y >= 0.4 and not (m == 3 and i % 8 == 3 and R["ezgi"] != "piyano"):       # her sekiz ölçüde bir nefes
             nt = cumle[(i // 8) % 2][m]
             for k, (s, p) in enumerate(nt):
+                dt, el = tv.el()
                 uz = ((nt[k + 1][0] if k + 1 < len(nt) else 16) - s) * adim
                 ses, g = ezgi_sesi(R["ezgi"], kok + 12 * (R["ezgi_oktav"] - 1) + derece(dizi, p), uz)
-                tv.koy("ezgi", ses, t + s * adim, g * (0.7 + 0.3 * y), 0.15 * (-1) ** k)
+                tv.koy("ezgi", ses, t + s * adim + dt, el * g * (0.7 + 0.3 * y), 0.15 * (-1) ** k)
     for an in anlar:
         vurus_koy(tv, R, kok, an, plan)
     if not anlar:                                                  # uzun video: her 16 ölçüde bir yumuşak vuruş
@@ -237,9 +263,9 @@ def vurus_koy(tv, R, kok, an, plan):
     yumusak = 0.45 if R["ezgi"] in ("piyano", "kalimba") else 1.0
     boy = round(min(2 * bar, an), 2)
     if boy > 0.5:
-        tv.koy("davul", C.riser(boy), an - boy, 0.4 * yumusak)
-    tv.koy("davul", C.drum("impact"), an, 0.75 * yumusak)
-    tv.koy("davul", C.drum("crash"), an, 0.3 * yumusak, 0.2)
+        tv.koy("davul", C.riser(boy), an - boy, 0.2 * yumusak)
+    tv.koy("davul", C.drum("impact"), an, 0.5 * yumusak)
+    tv.koy("davul", C.drum("crash"), an, 0.14 * yumusak, 0.2)
     tv.koy("bas", C.sub(kok, 1.8, 2.6, 0, 0.8), an, 0.7)
 
 
@@ -262,7 +288,7 @@ def karistir(tv, R, bar, plan, e):
     n = tv.n
     pompa = np.ones(n, np.float32)                                 # bas davul vururken öteki sesler kısılır
     m = int(0.22 * SR)
-    egri = 0.45 + 0.55 * np.linspace(0, 1, m, dtype=np.float32) ** 1.4
+    egri = 0.68 + 0.32 * np.linspace(0, 1, m, dtype=np.float32) ** 1.4
     for t in tv.kick:
         i = int(t * SR)
         if 0 <= i < n:
@@ -270,19 +296,20 @@ def karistir(tv, R, bar, plan, e):
     b = tv.bus
     ezgi = b["ezgi"] + 0.55 * C.echo(b["ezgi"], bar * 3 / 16, 0.42, 4)
     ezgi += 0.45 * C.reverb(b["ezgi"], 2.4)
-    arm = C.band(b["armoni"], 110, 9000) * pompa[:, None]
+    arm = C.koro(C.band(b["armoni"], 110, 9000)) * pompa[:, None]
     arm += 0.35 * C.reverb(arm, 2.6, 3500)
     dv = b["davul"] + 0.16 * C.reverb(b["davul"], 1.4, 5000)
-    x = 0.95 * dv + 0.75 * b["bas"] * pompa[:, None] + 0.95 * arm + 0.8 * ezgi
+    x = 0.95 * dv + 0.75 * b["bas"] * pompa[:, None] + 1.05 * arm + 0.55 * ezgi
     if R.get("citirti"):
         w = C.rng_of("plak")
         pop = np.zeros(n, np.float32)
         yer = w.integers(0, n, int(n / SR * 7))
         pop[yer] = w.uniform(-1, 1, len(yer))
-        x += (0.5 * C.band(pop, 800, 6000) + 0.002 * C.band(w.standard_normal(n).astype(np.float32), 500, 5000))[:, None]
+        x += (0.15 * C.band(pop, 800, 6000) + 0.002 * C.band(w.standard_normal(n).astype(np.float32), 500, 5000))[:, None]
     x = dengele(C.band(x, 30, 15000), R["eq"])
     x *= 0.22 / (np.sqrt((x ** 2).mean()) + 1e-9)
-    x = np.tanh(1.15 * x) * guc_egrisi(plan, e, n, TABAN)[:, None]
+    x = dengele(C.bus_sikistir(x), KONUSMA_PAYI)
+    x = np.tanh(0.9 * x) * guc_egrisi(plan, e, n, TABAN)[:, None]
     return (x * DUZEY / (np.sqrt((x ** 2).mean()) + 1e-9)).astype(np.float32)
 
 
@@ -295,7 +322,7 @@ def bestele(ruh, dur, ad="", anlar=(), kapanis=True, ayrinti=False):
     bpm = float(C.rng_of("tempo", ad).uniform(*R["bpm"]))
     plan = olculer(bpm, dur, anlar)
     e = yogunluk(plan, dur, anlar, kapanis)
-    tv = Tuval(dur)
+    tv = Tuval(dur, ad)
     bilgi = besteci(R, ad, plan, e, tv, anlar, dur)
     x = karistir(tv, R, plan[0][1], plan, e)
     if kapanis:

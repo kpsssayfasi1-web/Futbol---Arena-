@@ -3,6 +3,9 @@
 **Her videonun arka planında müzik olur: Shorts ve uzun video.** Müziği konuya göre Claude seçer, kanal sahibine
 sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
 
+**30 Aralık 2026, kanal sahibinin kararı:** müziği biz üretiriz, ama **basit, ucuz duyulan müzik istenmez; profesyonel arka
+plan müziği** istenir. Müzik sahnenin duygusuna göre seçilir, öne çıkmaz ve en alt ses düzeyinde durur.
+
 ## Seçim
 
 * **Orkestra, koro ve opera havası yok.** Kanal sahibi ilk örnekleri "hep opera müziği gibi" buldu; daha dramatik ve
@@ -32,7 +35,17 @@ hesaplar. Yalnız `numpy` gerekir. Bir dakikalık müzik yaklaşık 8 saniyede �
   mutlaka değişir. `finish_gf.py` besteler. Aynı hava geri gelince aynı ezgi döner. Kesilen Short için `MUSIC_SHORT`.
 * **Dinlemek için:** `python3 muzik/bestele.py --ruh sinsi --ad deneme --sure 60 --anlar 40,52 --cikti deneme.wav`
 * **Test:** `python3 muzik/test_bestele.py`
-* **Düzey:** müzik konuşurken sesin yaklaşık 18 dB altındadır. Konuşma her zaman öndedir.
+* **Düzey (30 Aralık 2026):** müzik konuşurken sesin yaklaşık **24 dB altındadır**, cümle aralarında 18 dB altında. Short'ta
+  `chess-shorts/src/music.js`, uzun videoda `finish_gf.py` ayarlar. Konuşma her zaman öndedir.
+
+## Profesyonel duyulması için (besteci bunları kendisi yapar, bozma)
+
+* **İnsan eli:** notaların zamanı ve şiddeti çok az oynar, davulların dört çeşidi vardır; hiçbir vuruş ötekinin kopyası değildir.
+* **Akor bağlama:** her akor bir öncekine en yakın yere yerleşir (`yerlesim`), sesler sıçramaz.
+* **Seyrek ezgi:** cümleler akor sesinde durur, her dördüncü ölçüde tek uzun nota kalır; ezgi konuşmayla yarışmaz.
+* **Konuşmaya yer:** konuşmanın anlaşıldığı 1,5–4 kHz müzikte geri çekilir (`KONUSMA_PAYI`); telefonda duyulmayan alt bas azdır.
+* **Karışım:** yumuşak sıkıştırma, oda yankısı ve stereo genişlik vardır; dönüş vuruşları kısıktır, birden fırlamaz.
+* Yeni bir hava ya da çalgı eklenince örnek, gerçek bir seslendirmenin altında kanal sahibine dinletilir.
 
 ## Telif
 

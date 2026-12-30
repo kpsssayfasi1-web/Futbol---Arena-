@@ -21,7 +21,7 @@ import senaryo as P  # noqa: E402
 PFX = P.SPFX if SHORT else P.PFX
 sys.path.insert(0, os.path.join(ROOT, "audio"))
 MUSIC_UNDER = -21.0    # müzik, konuşmanın ortalama düzeyinin bu kadar dB altında (cümle aralarında)
-NEW_UNDER, NEW_DUCK = -13.5, 0.55     # muzik/bestele.py: konuşurken toplam ~18 dB altta
+NEW_UNDER, NEW_DUCK = -18.0, 0.5      # muzik/bestele.py: konuşurken toplam ~24 dB altta (en alt düzey)
 MUSIC_DUCK = 0.5       # konuşma sırasında müzik bu orana iner (~-6 dB daha)
 
 

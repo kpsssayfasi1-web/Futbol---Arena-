@@ -227,17 +227,57 @@ def riser(sec):
     return (0.5 * y * t ** 2.2 * env(n, 0.01, 0.01)).astype(np.float32)
 
 
+CESIT = 4               # aynı davulun birbirinden hafif farklı vuruşları
+
+
+@functools.lru_cache(maxsize=None)
+def vurus(name, v=0):
+    """Davulun v. çeşidi: perdesi ve parlaklığı çok az oynar, art arda vuruşlar kopya gibi duyulmaz."""
+    y = drum(name)
+    if v % CESIT == 0:
+        return y
+    oran = 1 + (-0.018, 0.012, 0.024)[v % CESIT - 1]
+    z = np.interp(np.arange(int(len(y) / oran)) * oran, np.arange(len(y)), y).astype(np.float32)
+    return band(z, 0, (9000, 11500, 7500)[v % CESIT - 1], 1)
+
+
 # ---------------- mekân ----------------
 def reverb(x, sec=1.8, dark=4500):
-    """Salon yankısı: söner gürültüyle evrişim (iki kanal ayrı)."""
-    m = _n(sec)
+    """Salon yankısı: ilk yansımalar, sonra tizleri baslardan önce sönen kuyruk (iki kanal ayrı)."""
+    m, rng = _n(sec), rng_of("oda", sec)
     t = np.arange(m) / SR
-    ir = rng_of("oda", sec).standard_normal((m, 2)).astype(np.float32) * np.exp(-t / (sec / 5))[:, None]
-    ir[:_n(0.012)] = 0
-    ir = band(ir.astype(np.float32), 180, dark)
+    ir = np.zeros((m, 2), np.float32)
+    for lo, hi, sonme in ((180, 700, 4.2), (700, 2200, 5.5), (2200, dark, 8.5)):
+        w = rng.standard_normal((m, 2)).astype(np.float32) * np.exp(-t * sonme / sec)[:, None]
+        ir += band(w.astype(np.float32), lo, hi)
+    ir[:_n(0.022)] = 0
+    for k in range(10):                                            # ilk yansımalar: odanın boyu duyulur
+        ir[int(rng.uniform(0.011, 0.06) * SR), k % 2] += float(rng.choice([-1, 1])) * 2.2 * 0.86 ** k
+    ir = band(ir, 180, dark)
     ir /= np.sqrt((ir ** 2).sum(0))
     size = hizli_boy(len(x) + m)
     return np.fft.irfft(np.fft.rfft(x, size, axis=0) * np.fft.rfft(ir, size, axis=0), size, axis=0)[:len(x)].astype(np.float32)
+
+
+def koro(x, derinlik=0.0022, hiz=0.31):
+    """Yavaşça salınan kısa gecikme: yatak seslerine genişlik ve hareket verir."""
+    n = len(x)
+    i, y = np.arange(n), np.empty_like(x)
+    for k in (0, 1):
+        d = (0.013 + 0.004 * k + derinlik * np.sin(TAU * hiz * i / SR + k * np.pi / 2)) * SR
+        y[:, k] = np.interp(i - d, i, x[:, k], left=0)
+    return 0.8 * x + 0.45 * y
+
+
+def bus_sikistir(x, esik_db=-16.0, oran=2.0, pencere=0.12):
+    """Yumuşak sıkıştırma: katmanları birbirine yapıştırır, tek tek fırlayan sesleri bastırır."""
+    m = _n(pencere)
+    guc = np.concatenate([[0.0], np.cumsum((x ** 2).mean(1), dtype=np.float64)])
+    i = np.arange(len(x))
+    a, b = np.maximum(i - m // 2, 0), np.minimum(i + m // 2 + 1, len(x))
+    db = 10 * np.log10((guc[b] - guc[a]) / (b - a) + 1e-12)
+    g = -np.maximum(db - esik_db, 0) * (1 - 1 / oran)
+    return x * (10 ** (g / 20)).astype(np.float32)[:, None]
 
 
 def echo(x, sec, fb=0.4, times=4):
