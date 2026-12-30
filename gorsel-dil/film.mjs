@@ -7,6 +7,7 @@ import { FPS, SURE, PALET_ADI, TAM, YAKIN, HAMLE_SURESI, HAMLE, DURUS, GECIS, SU
 
 const W = 1080, H = 1920, N_DURUS = 32, N_HAREKET = 24, N_SUZULME = 14, ORTAC = 0.5; // ORTAC: kare süresinin ne kadarında perde açık
 const BATIS = 2.6; // alınan taş saydamlaşmaz (silüet kalmasın), karesine gömülür
+const DEGME = 0.95; // alan taş bu kadar yaklaşınca (kare) gömülme başlar
 const sinir = (v) => Math.min(1, Math.max(0, v)), yumusak = (v) => { const x = sinir(v); return x * x * x * (x * (x * 6 - 15) + 10); };
 const kareSayisi = (sn) => Math.round(sn * FPS);
 const HAMLE_KARE = kareSayisi(HAMLE_SURESI), SUZULME_KARE = kareSayisi(SUZULME.sure);
@@ -32,7 +33,7 @@ function sahne(anahtar, tanim, p) { if (acik?.anahtar !== anahtar) { acik?.S.bir
 function hareket(S, h, i) {
   const { nereden, nereye, alinan } = HAMLE[h], q = S.esya[nereden], hedef = alinan ? S.esya[nereye] : null, [ax, az] = yerXZ(nereden), [bx, bz] = yerXZ(nereye), kalkis = 0.32 + 0.04 * Math.hypot(bx - ax, bz - az);
   S.sonHamle(sonHamle(h), sonHamle(h + 1), yumusak(i / HAMLE_KARE));
-  return (k, N) => { const u = (i + (((k * 0.618) % 1) - 0.5) * ORTAC) / HAMLE_KARE, p = yumusak(u); q.position.set(ax + (bx - ax) * p, kalkis * Math.sin(Math.PI * p), az + (bz - az) * p); if (hedef) { const b = yumusak((u - 0.3) / 0.5); hedef.position.y = -BATIS * b; hedef.visible = b < 1; } };
+  return (k, N) => { const u = (i + (((k * 0.618) % 1) - 0.5) * ORTAC) / HAMLE_KARE, p = yumusak(u); q.position.set(ax + (bx - ax) * p, kalkis * Math.sin(Math.PI * p), az + (bz - az) * p); if (hedef) { const b = sinir((DEGME - Math.hypot(bx - ax, bz - az) * (1 - p)) / (DEGME - 0.12)) ** 1.3; hedef.position.y = -BATIS * b; hedef.visible = b < 1; } };
 }
 const karisik = (a, b, k) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((n) => [n, (a[n] || 0) + ((b[n] || 0) - (a[n] || 0)) * k]));
 const TAM_KAMERA = { az: 0, el: 63, d: 44, ...TAM };
