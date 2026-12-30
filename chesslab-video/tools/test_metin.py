@@ -17,6 +17,12 @@ class Metin(unittest.TestCase):
         self.assertEqual(B.banned_words("Yorumlara yaz, abone ol."), ["abone", "yorum"])
         self.assertEqual(B.banned_words("İnanılmaz bir hamle"), ["inanılmaz"])
 
+    def test_duygu_etiketi_yalniz_seslendirme_metninde(self):
+        satir = dict(s="Evet, at.", duygu="warmly")
+        self.assertEqual(B.voice_text(satir), "[warmly] Evet, at.")
+        self.assertNotIn("[", B.tts_text(satir))
+        self.assertEqual(B.voice_text(dict(s="Evet, at.")), "Evet, at.")
+
     def test_sekiz_tuzak_satirlari_onayli_metinle_ayni(self):
         md = open(os.path.join(ROOT, "senaryo", "sekiz_tuzak_metin.md"), encoding="utf-8").read()
         metin = " ".join(" ".join(c.split("\n")[2:]) for c in re.split(r"^## ", md, flags=re.M)[1:]).split()

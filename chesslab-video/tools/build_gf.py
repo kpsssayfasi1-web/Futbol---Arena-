@@ -57,6 +57,23 @@ def tts_text(line):
     return t if P.OLD else speak(t)
 
 
+DUYGU = ("warmly", "curious", "serious", "slightly amused")   # hafif etiketler; fısıltı, kahkaha ve heyecan yok
+DUYGU_MAX = 3                                                 # bölüm başına
+
+
+def voice_text(line):
+    """ElevenLabs'e giden metin: varsa başında duygu etiketi. Ses hizalaması etiketsiz tts_text'i kullanır."""
+    return f"[{line['duygu']}] {tts_text(line)}" if line.get("duygu") else tts_text(line)
+
+
+def check_duygu():
+    for ch in SC.CHAPTERS:
+        tags = [L["duygu"] for L in ch["lines"] if L.get("duygu")]
+        errors.extend(f"{ch['id']}: izinsiz duygu etiketi: {t}" for t in tags if t not in DUYGU)
+        if len(tags) > DUYGU_MAX:
+            errors.append(f"{ch['id']}: {len(tags)} duygu etiketi var (en fazla {DUYGU_MAX})")
+
+
 def classify(ply, r):
     if ply in OVERRIDE:
         return OVERRIDE[ply]
@@ -284,7 +301,8 @@ def main():
     if MULTI:
         import multi
         plies, segs, prices = multi.build(SC, EVAL, errors)
-        check_words()
+        check_duygu()
+    check_words()
     else:
         plies = build_plies()
         check_lines()
@@ -345,7 +363,7 @@ def write_out(data, chapters, total):
             md.append(f"## {ch['no']:02d}-{ch['id']}.mp3" + (f"  ({ch['title']})" if ch.get("title") else "  (Giriş)"))
             md += ["", "```", " ".join(tts_text(L) for L in ch["lines"]), "```", ""]
     else:   # 18 Aralık 2026: tek parça metin, kesme işaretsiz Türkçe okunuş
-        body = "\n\n".join(" ".join(tts_text(L) for L in ch["lines"]) for ch in SC.CHAPTERS)
+        body = "\n\n".join(" ".join(voice_text(L) for L in ch["lines"]) for ch in SC.CHAPTERS)
         md += ["Metnin **tamamını tek seferde** üret ve tek dosya olarak gönder (ör. `tum.mp3`).",
                "Kare adları okunuşuyla yazıldı (de üçe, fe beşteki) ve kesme işareti yok: ses ekte duraksamasın diye.",
                "Paragraf araları bölüm geçişleridir. ElevenLabs uzunluk yüzünden kabul etmezse paragraf aralarından böl,",

@@ -114,6 +114,9 @@ Motorun kodla yapılan geçişi şöyle işler:
 2. **Dopamin kontrolü (24 Aralık 2026'dan beri, senaryonun son kontrolü):** metin kanal sahibine verilmeden önce `dopamin`
    skill'iyle taranır. Yöntem ve sınırlar `SHORTS-STANDARDI.md` bölüm 3, 2. adımdaki gibidir. Uzun videoda ayrıca ilk 30 saniye ve
    her bölümün başı ile köprü cümlesi tek tek bakılır. Değişiklikten sonra hamleler yeniden doğrulanır.
+   **Küçük duygular (30 Aralık 2026, kanal sahibinin isteği, sesi bozmayacak ölçüde):** satıra `duygu` yazılır; yalnız
+   `warmly`, `curious`, `serious`, `slightly amused`; bölüm başına en çok 3. Kahkaha, iç çekme, fısıltı ve heyecan yok.
+   Önce tek bölüm üretilip dinlenir; ses bozulursa metin etiketsiz kullanılır.
 3. Seslendirme metni kanal sahibine verilir. Ses Batuhan Altınova – Warm, model `eleven_v4`. Kanal sahibi sesi tek
    dosya olarak gönderir: `senaryo/ses/tum.mp3`.
 4. `python3 tools/align_gf.py` sesi cümlelere böler. Bölme şu kurallarla yapılır:
