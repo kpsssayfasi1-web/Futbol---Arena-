@@ -12,7 +12,7 @@
   "source": "Dört At Açılışı, İspanyol simetrik yol. Hamleler gerçekçilik ölçümünden geçti: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 11...Fxf3 oyuncuların yaklaşık %66'sının, 12...gxf6 %91'inin seçimi (Maia-2, 1100-1900). 20.Vxf6+ yerine 20.Kg1 kazancı büyütür (Stockfish derinlik 20: +5,4 ve +1,4).",
   "scenes": [
     {
-      "say": "Rakibin her hamleni kopyalıyorsa sakın bozma, bırak kopyalasın.",
+      "say": "Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin?",
       "moves": [
         "e4",
         "e5",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "say": "Atını çıkar, o da çıkaracak. Filini çıkar, o da çıkaracak.",
+      "say": "Bozma, bırak kopyalasın.",
       "moves": [
         "Nc3",
         "Nc6",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "say": "Rok at, o da rok atacak. Güzel, her şey plana uygun.",
+      "say": "Rok at, o da atacak.",
       "moves": [
         "O-O",
         "O-O",
@@ -43,14 +43,14 @@
       "tag": "Bırak kopyalasın"
     },
     {
-      "say": "Şimdi atınla ortaya gel. Merak etme, o da gelecek.",
+      "say": "Atın ortaya geliyor. Tabii onunki de.",
       "moves": [
         "Nd5",
         "Nd4"
       ]
     },
     {
-      "say": "Sen fili al, o da alsın. Atını geri getir, o da getirsin.",
+      "say": "Onun filini al, o da seninkini alsın. Atınla geri dön, o da dönsün.",
       "moves": [
         "Nxb4",
         "Nxb5",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "say": "İşte tuzak burada: vezirini bir adım öne koyuyorsun, o kadar.",
+      "say": "Şimdi tuzağı kur: vezirin tek bir adım öne.",
       "move": "Qd2",
       "tag": "Tuzak",
       "arrows": [
@@ -70,20 +70,16 @@
         ]
       ],
       "arrowsAt": [
-        2.4
+        1.9
       ]
     },
     {
-      "say": "Rakip büyük ihtimalle atını alacak, çünkü bedava görünüyor.",
+      "say": "Rakip dayanamıyor: Bu sefer ilk ben alayım!",
       "move": "Bxf3",
       "glyph": "?"
     },
     {
-      "say": "Ama sen de onun atını alıyorsun ve şahının önü açılıyor.",
-      "moves": [
-        "Bxf6",
-        "gxf6"
-      ],
+      "say": "Al bakalım. Ama şahını kim koruyacak?",
       "rings": [
         [
           "g8",
@@ -91,11 +87,18 @@
         ]
       ],
       "ringsAt": [
-        2.6
+        1.2
       ]
     },
     {
-      "say": "Vezirini de o boşluğa koy, bak şimdi ne yapacak.",
+      "say": "Sen de onun atını alıyorsun ve şahının önü açılıyor.",
+      "moves": [
+        "Bxf6",
+        "gxf6"
+      ]
+    },
+    {
+      "say": "Vezirin hemen o boşluğa dalıyor.",
       "move": "Qh6",
       "focus": {
         "squares": [
@@ -103,18 +106,18 @@
           "g8"
         ],
         "at": 0.3,
-        "hold": 2.6,
+        "hold": 2.2,
         "zoom": 1.2
       }
     },
     {
-      "say": "Can havliyle şah çekecek.",
+      "say": "Rakip can havliyle şah çekiyor.",
       "move": "Ne2+",
       "glyph": "?",
       "tag": "Son çare"
     },
     {
-      "say": "Bir daha çekecek, bir daha çekecek. Hiç korkma, taşlarını topla.",
+      "say": "Bir daha! Bir daha! Korkma, taşlarını topla.",
       "moves": [
         "Kh1",
         "Bxg2+",
@@ -125,33 +128,44 @@
       ]
     },
     {
-      "say": "Şimdi şahını köşeye çek. Ne yapıyor? O da çekiyor!",
+      "say": "Şahını köşeye çek. O da çekiyor! Kaleni getir. O da getiriyor!",
       "moves": [
         "Kh1",
-        "Kh8"
-      ],
-      "tag": "Yine kopya"
-    },
-    {
-      "say": "Kaleni getir. Bak, onu bile kopyalıyor!",
-      "moves": [
+        "Kh8",
         "Rg1",
         "Rg8"
+      ],
+      "tag": "Yine kopya",
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Can çıkar, huy çıkmaz.",
+      "rings": [
+        [
+          "h1",
+          "yellow"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.2,
+        0.5
       ],
       "lintOk": [
         "tense"
       ]
     },
     {
-      "say": "Kaleleri değiştir ve burada çok dikkat et.",
+      "say": "Kaleler gidiyor. Şimdi sakın piyonu alma, çünkü rakip araya vezirini koyup nefes alıyor.",
       "moves": [
         "Rxg8+",
         "Qxg8"
-      ]
-    },
-    {
-      "say": "Sakın piyonu alma, çünkü araya vezirini koyup nefes alacak.",
-      "pause": 0.5,
+      ],
       "arrows": [
         [
           "h6",
@@ -160,7 +174,7 @@
         ]
       ],
       "arrowsAt": [
-        0.4
+        2.2
       ],
       "rings": [
         [
@@ -169,11 +183,24 @@
         ]
       ],
       "ringsAt": [
-        1.8
+        3.8
       ]
     },
     {
-      "say": "Onun yerine son kaleni getir. Hadi, bunu da kopyala bakalım!",
+      "say": "Acele yok.",
+      "pause": 0.5,
+      "rings": [
+        [
+          "f6",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.1
+      ]
+    },
+    {
+      "say": "Son kaleni getir. Hadi, bunu da kopyala!",
       "move": "Rg1",
       "glyph": "!!",
       "beams": [
@@ -184,14 +211,14 @@
         ]
       ],
       "beamsAt": [
-        1.2
+        0.9
       ],
       "lintOk": [
         "tense"
       ]
     },
     {
-      "say": "Kopyalayamaz ki, yolda kendi veziri duruyor.",
+      "say": "Kopyalayamıyor, çünkü yolda kendi veziri var.",
       "rings": [
         [
           "a8",
@@ -208,26 +235,23 @@
       ]
     },
     {
-      "say": "Vezirini kurtarmaya çalışacak.",
+      "say": "Veziri kaçıyor.",
       "move": "Qf8",
       "glyph": "??"
     },
     {
-      "say": "İşte piyonu şimdi alıyorsun.",
+      "say": "Piyon artık senin.",
       "move": "Qxf6+"
     },
     {
-      "say": "Araya giriyor, onu da alıyorsun ve şah mat.",
+      "say": "Araya giriyor, onu da alıyorsun. Şah mat.",
       "moves": [
         "Qg7",
         "Qxg7#"
       ]
     },
     {
-      "say": "Bir daha kimseyi kopyalamaz.",
-      "lintOk": [
-        "tense"
-      ],
+      "say": "Bunun kopyası yok.",
       "rings": [
         [
           "h8",
