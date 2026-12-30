@@ -1,12 +1,11 @@
-Toplam süre: 9.7 dk (580 sn), kelime: 1076, zamanlama: tahmin
-Sesle tahmini süre: 7.8 dk (7:49)
-  00 giris        0.4 →     9.2 sn  (9 sn)
-  01 budapeste     9.3 →   109.7 sn  (100 sn)
-  02 fil        109.8 →   174.1 sn  (64 sn)
-  03 cimri      174.2 →   238.5 sn  (64 sn)
-  04 sibirya    238.6 →   308.0 sn  (69 sn)
-  05 ciger      308.1 →   379.1 sn  (71 sn)
-  06 nuh        379.2 →   459.3 sn  (80 sn)
-  07 vezir      459.4 →   506.4 sn  (47 sn)
-  08 lasker     506.5 →   577.6 sn  (71 sn)
+Toplam süre: 7.6 dk (458 sn), kelime: 1076, zamanlama: ses
+  00 giris        0.4 →     7.2 sn  (7 sn)
+  01 budapeste     7.3 →    84.9 sn  (78 sn)
+  02 fil         85.0 →   136.1 sn  (51 sn)
+  03 cimri      136.2 →   185.0 sn  (49 sn)
+  04 sibirya    185.1 →   240.1 sn  (55 sn)
+  05 ciger      240.2 →   294.8 sn  (55 sn)
+  06 nuh        294.9 →   360.2 sn  (65 sn)
+  07 vezir      360.4 →   399.4 sn  (39 sn)
+  08 lasker     399.5 →   455.8 sn  (56 sn)
 Hata yok

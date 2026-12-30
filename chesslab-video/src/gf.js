@@ -25,7 +25,8 @@ function gfScene(pos,plyTimes,plies,opt={}){
   // terfi: piyon küçülüp kaybolur, yeni taş yukarıdan iner; sonraki hamleler yeni taşa bağlanır
   for(const pr of promos){const mv=s.moves.find(m=>m.to===pr.sq&&Math.abs(m.t+m.d-pr.land)<1e-6);const pawn=s.pieces[mv.pid];pawn.capT=pr.land+0.05;
     const [x,z]=SQ(pr.sq);const id=s.pieces.length;s.pieces.push({id,c:pr.c,type:pr.type,sq:pr.sq,x0:x,z0:z,ry:hash(id)*0.6,dropT:pr.land,promo:true});
-    for(const m of s.moves){if(m.t>pr.land&&m.pid===mv.pid)m.pid=id;}}
+    for(const m of s.moves){if(m.t<=pr.land)continue;if(m.pid===mv.pid)m.pid=id;
+      if(m.cap===mv.pid){m.cap=id;s.pieces[id].capT=m.t+m.d*0.8;}}}   // terfi eden taş yenirse o da kalkar
   return s;}
 
 function gfPlyMap(key){const out={};const src=GF.moves[key]||{};for(const k in src)out[+k]=src[k];return out;}

@@ -88,7 +88,7 @@ CHAPTERS = [
         dict(s="Buraya kadar hep sen kazıkladın. Bu sefer tongaya basan sensin.", mv="e4 c5", hi=["sensin."]),
         dict(s="İşin kötüsü, gayet güzel oynarken basıyorsun.", hi=["güzel"]),
         dict(s="Bir piyon feda ediyorsun, karşılığında taşların cayır cayır çıkıyor.", mv="d4 cxd4 c3 dxc3 Nxc3", hi=["cayır"]),
-        dict(s="Atlar, fil, rok, vezir. Kitap gibi.", mv="Nc6 Nf3 e6 Bc4 Nf6 O-O Qc7 Qe2", hi=["Kitap", "gibi."]),
+        dict(s="Atlar, fil, rok, vezir. Kitap gibi.", mv="Nc6 Nf3 e6 Bc4 Nf6 O-O Qc7 Qe2", slot=0.48, hi=["Kitap", "gibi."]),
         dict(duygu="serious", s="Derken rakibin atı gelip şahının tepesine konuyor.", mv="Ng4", hi=["tepesine"], hl=["g4"]),
         dict(s="Sinir oluyorsun tabii. Kenar piyonunu sürüp kışt diyorsun.", mv="h3", hi=["kışt"], ar=[("h3", "g4", "gold")]),
         dict(s="Tuhaf olan şu: tahminimize göre yeni başlayanların beşte biri bunu oynuyor.", hi=["beşte", "biri"], hl=["h3"]),
@@ -101,7 +101,7 @@ CHAPTERS = [
         dict(fx="abone", duygu="warmly", s="Tepene konan taşı kovalamadan önce bir sor: bu niye geldi?", hi=["niye", "geldi?"], hl=["g4"]),
     ]),
     bolum(5, "ciger", "KIZARMIŞ CİĞER", "Şah sokakta", "A", "w", book=9, lines=[
-        dict(duygu="warmly", s="Moral bozmak yok, hıncını şimdi alıyorsun. Beyazlar yine sende.", mv="e4 e5 Nf3 Nc6 Bc4 Nf6", hi=["hıncını"]),
+        dict(duygu="warmly", s="Moral bozmak yok, hıncını şimdi alıyorsun. Beyazlar yine sende.", mv="e4 e5 Nf3 Nc6 Bc4 Nf6", slot=0.62, hi=["hıncını"]),
         dict(s="Atını öne atıyorsun, filinle birlikte aynı piyona çullanıyor.", mv="Ng5", hi=["aynı"], ar=[("g5", "f7", "gold"), ("c4", "f7", "gold")]),
         dict(s="Rakip ortadan piyon sürüp filin önünü kesiyor. Buraya kadar aferin.", mv="d5", hi=["aferin."]),
         dict(s="Sen piyonu alıyorsun, o da atıyla geri alıyor. Aferini geri aldık.", mv="exd5 Nxd5", hi=["geri", "aldık."]),
@@ -117,7 +117,7 @@ CHAPTERS = [
         dict(s="Rakip o piyonu alacağına filini kovalasaydı, şahı şimdi evinde çayını içiyordu.", back=9, hi=["çayını"], ar=[("c6", "a5", "green")]),
     ]),
     bolum(6, "nuh", "NUH'UN GEMİSİ", "Sinsi olanı", "B", "b", book=11, lines=[
-        dict(duygu="serious", s="Bu sefer sesi biraz kısalım, çünkü bu tuzak çok sinsi.", mv="e4 e5 Nf3 Nc6 Bb5", hi=["sinsi."]),
+        dict(duygu="serious", s="Bu sefer sesi biraz kısalım, çünkü bu tuzak çok sinsi.", mv="e4 e5 Nf3 Nc6 Bb5", slot=0.62, hi=["sinsi."]),
         dict(s="Mat yok, feda yok. Rakip soyulduğunu en son anlıyor.", hi=["en", "son"]),
         dict(s="Üstelik neredeyse herkes düşüyor: tahminimize göre yüz kişiden doksan yedisi.", hi=["doksan", "yedisi."]),
         dict(s="Siyahlar sende. Rakibin filini iki piyonla dürte dürte kenara yolluyorsun.", mv="a6 Ba4 d6 d4 b5 Bb3", hi=["dürte"], hl=["b3"]),
@@ -136,7 +136,7 @@ CHAPTERS = [
         dict(s="En iyi tuzak, düşerken keyif alınandır.", hi=["keyif"]),
     ]),
     bolum(7, "vezir", "YALNIZ VEZİR", "Sibirya'nın hesabı", "C", "w", book=9, lines=[
-        dict(s="Gelelim Sibirya'nın hesabına. Aynı açılış, aynı piyon, bu kez kazıklayan sensin.", mv="e4 c5 d4 cxd4 c3 dxc3 Nxc3", hi=["hesabına."]),
+        dict(s="Gelelim Sibirya'nın hesabına. Aynı açılış, aynı piyon, bu kez kazıklayan sensin.", mv="e4 c5 d4 cxd4 c3 dxc3 Nxc3", slot=0.65, hi=["hesabına."]),
         dict(s="Taşlar çıkıyor, piyonunu rakibin atının üstüne sürüyorsun.", mv="d6 Bc4 Nf6 e5", hi=["üstüne"], ar=[("e5", "f6", "red")]),
         dict(s="O da alıyor. Tahminimize göre burada her iki kişiden biri alıyor.", mv="dxe5", hi=["iki", "biri"]),
         dict(s="Gözden kaçan şu: ortalık boşaldı, iki vezir burun buruna.", hi=["burun", "buruna."], ar=[("d1", "d8", "red")]),

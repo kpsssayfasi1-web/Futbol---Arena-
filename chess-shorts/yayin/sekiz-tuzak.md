@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri: sekiz-tuzak
 
-Video: `chesslab-video/out/st.mp4` (@SURE@, yatay 1920x1080) · Yayın: 31 Aralık 2026 Perşembe, 13:00 · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `chesslab-video/out/st.mp4` (7:38, yatay 1920x1080) · Yayın: 31 Aralık 2026 Perşembe, 13:00 · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
 
 **Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya, hafif duygu etiketleriyle).
 
@@ -21,7 +21,14 @@ Rakip bedava fili yiyor ve 8. hamlede mat oluyor. Satrançta en acımasız 8 aç
 Budapeşte Gambiti, Vezir Gambiti, Sicilya Smith-Morra, İki At Savunması, İspanyol Açılışı ve Albin Karşı Gambiti'nden sekiz tuzak. Yedisinde tuzağı sen kuruyorsun, birinde (Sibirya) düşen sensin.
 
 Bölümler:
-@BOLUM@
+0:00 1. Budapeşte: bedava fil ve şah mat
+1:24 2. Fil Tuzağı: o at kıpırdıyor
+2:16 3. Cimrinin Piyonu: inadın bedeli
+3:05 4. Sibirya: bu sefer düşen sensin
+4:00 5. Kızarmış Ciğer: şah sokakta
+4:54 6. Nuh'un Gemisi: en sinsisi
+6:00 7. Yalnız Vezir: Sibirya'nın hesabı
+6:39 8. Lasker: vezir değil, at
 
 Oranlar nereden geliyor: "gerçek maçlarda" dediğimiz oranlar, Lichess'te Temmuz 2014'te oynanmış maçlardan sayıldı. "Tahminimize göre" dediğimiz oranlar, insan hamlelerini tahmin eden Maia-2 modelinin sonucudur, yani ölçüm değil tahmindir. Hamleler Stockfish ile denetlendi.
 
