@@ -1,6 +1,6 @@
 # Doğrulama — kopyaci-rakip
 
-Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
+Stockfish derinlik 24 · mod: mate · hata yok · 5 uyarı
 
 ## Hamleler
 
@@ -121,6 +121,8 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 
 ## Uyarılar
 
+- Sahne 13: cümle geniş zamanla bitiyor, şimdiki zaman kullan ("geçer" değil "geçiyor"): "Kaleni getir." (doğruysa sahneye "lintOk": ["tense"])
+- Sahne 16: cümle geniş zamanla bitiyor, şimdiki zaman kullan ("geçer" değil "geçiyor"): "Onun yerine son kaleni getir." (doğruysa sahneye "lintOk": ["tense"])
 - siyah Af6: çoğu oyuncu burada Ac6 oynar (%59); neden oynanmadığı anlatımda ya da ekranda belli olmalı
 - beyaz Vd2: çoğu oyuncu burada Axf6+ oynar (%72); neden oynanmadığı anlatımda ya da ekranda belli olmalı
 - beyaz Kg1: çoğu oyuncu burada Vxf6+ oynar (%92); neden oynanmadığı anlatımda ya da ekranda belli olmalı
