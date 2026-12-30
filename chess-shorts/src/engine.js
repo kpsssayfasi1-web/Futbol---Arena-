@@ -87,6 +87,39 @@ class Engine {
     return Object.keys(lines).sort((a, b) => a - b).map((k) => lines[k]);
   }
 
+  /**
+   * Like analyse(), but from a cleared hash and with the best move of every depth, so it shows
+   * how early the engine sees a move. only: restrict the search to one move ('e2e4').
+   * Returns { lines: [{ move, cp, mate }], byDepth: [{ depth, best }] }.
+   */
+  async profile(fen, { depth = 16, multipv = 1, only = null } = {}) {
+    const lines = {};
+    const best = {};
+    const onInfo = (line) => {
+      if (!line.startsWith('info') || !line.includes(' pv ') || /upperbound|lowerbound/.test(line)) return;
+      const rank = parseInt((line.match(/ multipv (\d+)/) || [0, 1])[1], 10);
+      const score = line.match(/ score (cp|mate) (-?\d+)/);
+      const reached = parseInt((line.match(/ depth (\d+)/) || [0, 0])[1], 10);
+      if (!score) return;
+      const value = parseInt(score[2], 10);
+      const move = line.split(' pv ')[1].trim().split(' ')[0];
+      lines[rank] = { move, cp: score[1] === 'cp' ? value : null, mate: score[1] === 'mate' ? value : null };
+      if (rank === 1) best[reached] = move;
+    };
+    this.listeners.push(onInfo);
+    this.send(`setoption name MultiPV value ${multipv}`);
+    this.send('ucinewgame');
+    this.send(`position fen ${fen}`);
+    this.send(`go depth ${depth}${only ? ` searchmoves ${only}` : ''}`);
+    await this.waitFor((l) => l.startsWith('bestmove'));
+    this.listeners = this.listeners.filter((f) => f !== onInfo);
+    this.send('setoption name MultiPV value 1');
+    return {
+      lines: Object.keys(lines).sort((a, b) => a - b).map((k) => lines[k]),
+      byDepth: Object.keys(best).map(Number).sort((a, b) => a - b).map((d) => ({ depth: d, best: best[d] })),
+    };
+  }
+
   quit() { this.send('quit'); }
 }
 

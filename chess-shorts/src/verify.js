@@ -18,6 +18,8 @@
 //     other videos: every unmarked move is within the tolerance of the engine's best move
 //       (default 50 centipawns, 90 in "fast" scenes); "?" and "??" moves must lose at least
 //       a pawn; "!" and "!!" moves must be the best move.
+//   move quality (src/mekanik.js, since 2026-12-30): how hidden, sacrificial, quiet or tempting-to-miss the moves are.
+//     Too simple is an error for new Shorts, a warning for long videos and for older ones.
 //   house style (warnings): questions to the viewer, old spellings of the channel name.
 //   YouTube info (src/publish.js, since 2026-12-26): no #short(s), no pawn emoji or font line in the description,
 //     "satranç nasıl oynanır" always among the tags. Errors for new videos.
@@ -28,6 +30,8 @@
 //
 // Per-script options: "verify": { "mode": "mate" | "eval" | "result" (endgames: every move keeps win/draw), "unique": true, "tolerance": 50,
 //   "historical": true (a real game or study: engine findings are warnings),
+//   "seviye": "baslangic" | "orta" (default) | "ileri" (the audience: sets the lowest move-quality score), "kahraman": "w" | "b" (whose moves
+//   are scored), "basitNot": "why simple moves are right here" (too simple becomes a warning),
 //   "allowRepeat": true (a compilation that reuses earlier positions on purpose: repeats become warnings) }
 // Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
 //   "good": true (a good but not the best move, shown on purpose, e.g. the middle level in "Acemi, Orta, Usta":
@@ -39,7 +43,8 @@ const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
-const { narrationChecks } = require('./narration');
+const { narrationChecks, legacyIds } = require('./narration');
+const { mechanics, heroSide, reportLines, problems } = require('./mekanik');
 const { channelRuleProblems, isPublishedBefore } = require('./publish');
 const GLYPHS = ['!!', '!', '★', '!?', '?!', '?', '??'];
 
@@ -455,13 +460,31 @@ async function engineChecks(script, scenes, out, depth) {
   out.mode = mode;
 }
 
+const MECHANICS_SINCE = '2026-12-30';
+
+// Move quality: a wrong move never gets here, a dull one is stopped here.
+async function mechanicsChecks(script, scenes, out) {
+  const moves = scenes.flatMap((s) => s.moves);
+  if (!moves.length) return;
+  const opts = script.verify || {};
+  const res = await mechanics(moves, heroSide(script, moves));
+  out.mechanics = reportLines(res);
+  const { errors, warnings } = problems(res, opts.seviye);
+  const strict = script.layout !== 'landscape' && !legacyIds(MECHANICS_SINCE).has(script.id) && !opts.basitNot;
+  (strict ? out.errors : out.warnings).push(...errors.map((e) => (opts.basitNot ? `${e} (gerekçe: ${opts.basitNot})` : e)));
+  out.warnings.push(...warnings);
+}
+
 async function verifyScript(script, { depth = 24, engine = true } = {}) {
   const out = { errors: [], warnings: [], lines: [], mode: null };
   let scenes;
   try { scenes = replay(script); } catch (e) { out.errors.push(e.message); return out; }
   staticChecks(script, scenes, out);
   repeatChecks(script, out);
-  if (engine && !out.errors.length) await engineChecks(script, scenes, out, depth);
+  if (engine && !out.errors.length) {
+    await engineChecks(script, scenes, out, depth);
+    await mechanicsChecks(script, scenes, out);
+  }
   return out;
 }
 
@@ -472,6 +495,7 @@ function writeReport(script, res, depth) {
     `# Doğrulama — ${script.id}`, '',
     `Stockfish derinlik ${depth} · mod: ${res.mode || '-'} · ${res.errors.length ? `**${res.errors.length} HATA**` : 'hata yok'} · ${res.warnings.length} uyarı`, '',
     '## Hamleler', '', ...res.lines.map((l) => `- ${l}`), '',
+    ...(res.mechanics ? [`## ${res.mechanics[0]}`, '', ...res.mechanics.slice(1).map((l) => `- ${l}`), ''] : []),
   ];
   if (res.errors.length) lines.push('## Hatalar', '', ...res.errors.map((e) => `- ${e}`), '');
   if (res.warnings.length) lines.push('## Uyarılar', '', ...res.warnings.map((e) => `- ${e}`), '');
@@ -491,6 +515,7 @@ if (require.main === module) {
     const res = await verifyScript(script, { depth, engine: !args.includes('--no-engine') });
     writeReport(script, res, depth);
     res.lines.forEach((l) => console.log('  ' + l));
+    (res.mechanics || []).forEach((l, k) => console.log((k ? '  ' : '') + l));
     res.warnings.forEach((w) => console.log('UYARI: ' + w));
     res.errors.forEach((e) => console.log('HATA: ' + e));
     console.log(res.errors.length ? `${script.id}: ${res.errors.length} hata` : `${script.id}: doğrulandı (${res.mode})`);

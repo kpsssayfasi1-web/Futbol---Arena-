@@ -36,7 +36,9 @@ dosya geçerlidir.
 ## 2. Kurgu ve anlatım
 
 * **12 sahne civarı.** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. Metin anlatılacak şey kadar yazılır; ses sonradan kırpılmaz.
-* **İlk cümle sonucu ya da çelişkiyi söyler, ekranda ise oyunun başladığı tahta durur (29 Aralık 2026).** Doruk
+* **Anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili, `SENARYO-VE-KURGU.md` bölüm 2A.
+* **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu, `node src/mekanik.js` ile ölçülerek seçilir (bölüm 2B).
+* **İlk cümle soru ya da çelişki kurar, sonucu söylemez; ekranda oyunun başladığı tahta durur.** Doruk
   pozisyonu başta gösterilmez, başa sarılmaz. Son cümle ilk cümledeki nesneye bağlanır. Ayrıntı ve dört kalıp:
   `SENARYO-VE-KURGU.md` bölüm 3.
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önceki sahneye `"pause": 0.5`.

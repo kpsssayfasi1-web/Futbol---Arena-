@@ -752,9 +752,9 @@ kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da, izleyi
 
 ## Shorts kuralları (2026-12-14'ten beri)
 
-8. **İlk cümle sonucu ya da çelişkiyi söyler** ve ilk karede gösterilir: en fazla 12 kelime, ses 0. saniyede başlar.
-   İlk kare boş olmaz (boş balon, boş tahta yok). 29 Aralık 2026'dan beri sonuç yalnız sözle söylenir: ekranda oyunun
-   başladığı tahta durur ve başa sarma yapılmaz (`SENARYO-VE-KURGU.md`, bölüm 3).
+8. **İlk cümle soru ya da çelişki kurar, sonucu söylemez** (30 Aralık 2026): en fazla 12 kelime, ses 0. saniyede başlar.
+   İlk kare boş olmaz (boş balon, boş tahta yok). Ekranda oyunun başladığı tahta durur ve başa sarma yapılmaz
+   (`SENARYO-VE-KURGU.md`, bölüm 2A ve 3).
 9. **Videonun yaklaşık %60'ında bir kıvrım:** "Ama…", "Asıl mesele şu:" gibi bir dönüş. İzleyiciyi ikinci yarıda tutan budur.
 10. **Her cümle ekranda bir değişiklik:** bir hamle, ok, ışık, görsel ya da yazı. Ekranda 3–4 saniyeden uzun süre
     hiçbir şey değişmez. Tarih anlatılırken tahta beklemez; kitap sayfası, zaman çizgisi ya da harita gösterilir
@@ -771,7 +771,7 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
 **Program bu kuralları kendisi uygular (2026-12-14'ten beri, `src/narration.js`):**
 
 * **Doğrulama (`verify.js`):** 14 kelimeyi aşan cümle, 12 kelimeyi aşan ilk cümle, abartı kelimesi, sesli "abone ol",
-  `"cta"` sahnesi, Short'ta 3'ten fazla sesli kare adı, birden fazla soru, cevapsız soru ya da izleyiciye yönelen soru
+  `"cta"` sahnesi, Short'ta 3'ten fazla sesli kare adı, yoruma çağrı ya da soruyla biten video
   **hata** sayılır ve video üretilmez. Geniş zamanla biten cümle **uyarıdır**; koşul cümleleri ("çekilirse … çeker")
   sayılmaz. Bilerek geniş zaman kullanılan sahneye `"lintOk": ["tense"]` yazılır.
 * **Durgunluk (`render.js`):** zaman çizelgesi kurulunca ekranda 4 sn'den uzun süre hamle, ok, işaretli kare, ışık,
@@ -851,6 +851,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * Stockfish (derinlik ≥ 24): mat videolarında saldıran en hızlı matı, savunan en uzun direnişi oynar;
      diğer videolarda işaretsiz her hamle en iyi hamleden en fazla 0,5 piyon geride olur. `?`/`??` hamleler gerçekten
      en az 1 piyon kaybettirir, `!`/`!!` hamleler en iyi hamledir; `!!` ya da `"verify": {"unique": true}` tek çözüm ister.
+   * **Hamle mekaniği (30 Aralık 2026, `src/mekanik.js`):** hamleler çok basitse yeni Short üretilmez; ölçüt ve düzeyler
+     `SENARYO-VE-KURGU.md` bölüm 2B'de.
    * "Ya şöyle olsaydı" sahneleri `goto` ya da `"alt": true` taşır; tarihi oyun ve etütlerde `"verify": {"historical": true}`.
    * "Tek hamle", "tek kurtaran hamle" denen sahneye `"only": true` yazılır; Stockfish'in ikinci en iyi hamlesi açıkça
      kötü olmalıdır (en az 1,5 piyon, ya da sonucu değiştirmeli).

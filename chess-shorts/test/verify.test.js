@@ -6,6 +6,7 @@ const { verifyScript } = require('../src/verify');
 // Back-rank position: White Rd1, Kg1; Black Kg8 with pawns f7 g7 h7. Rd8 is mate.
 const FEN = '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1';
 const base = (scenes, extra = {}) => ({ id: 't', fen: FEN, subtitle: 'Mat Deseni Dersi', scenes, ...extra });
+const SIMPLE = { verify: { basitNot: 'test pozisyonu' } };
 const check = (script) => verifyScript(script, { engine: false });
 
 test('an illegal move is an error', async () => {
@@ -68,13 +69,22 @@ test('engine: a move that throws away the mate is an error', { skip: !hasStockfi
 });
 
 test('engine: the fastest mate passes', { skip: !hasStockfish }, async () => {
-  const res = await verifyScript(base([{ move: 'Rd8#', say: 'Kale d8, bu mat.' }]), { depth: 12 });
+  const res = await verifyScript(base([{ move: 'Rd8#', say: 'Kale d8, bu mat.' }], SIMPLE), { depth: 12 });
   assert.deepStrictEqual(res.errors, []);
+});
+
+test('engine: a new Short with a plain mate in one is too simple', { skip: !hasStockfish }, async () => {
+  const scenes = [{ move: 'Rd8#', say: 'Kale d8, bu mat.' }];
+  const short = await verifyScript(base(scenes), { depth: 12 });
+  assert.match(short.errors.join('\n'), /çok basit/);
+  const long = await verifyScript(base(scenes, { layout: 'landscape' }), { depth: 12 });
+  assert.deepStrictEqual(long.errors, []);
+  assert.match(long.warnings.join('\n'), /çok basit/);
 });
 
 test('engine: a "good" move may be slower than the best but must keep the win', { skip: !hasStockfish }, async () => {
   // Rd8# mates at once; Rd7 is slower but keeps a clear win, h3 too (the extra rook); a "good" blunder is an error
-  const ok = await verifyScript(base([{ move: 'Rd7', say: 'Kale d7.', good: true }]), { depth: 12 });
+  const ok = await verifyScript(base([{ move: 'Rd7', say: 'Kale d7.', good: true }], SIMPLE), { depth: 12 });
   assert.deepStrictEqual(ok.errors, []);
   const bad = await verifyScript({ id: 't', fen: '6k1/5ppp/8/8/8/8/1q3PPP/3R2K1 w - - 0 1', subtitle: 'Mat Deseni Dersi', scenes: [{ move: 'Rd2', say: 'Kale d2.', good: true }] }, { depth: 12 });
   assert.match(bad.errors.join('\n'), /iyi hamle/);

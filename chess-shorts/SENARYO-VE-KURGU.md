@@ -14,7 +14,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | | Short | Uzun video |
 |---|---|---|
 | Yapı | Tek fikir, tek büyük dönüş | Her bölümde küçük dönüş, ortada büyük dönüş |
-| İlk cümle | Sonuç ya da çelişki, en fazla 12 kelime | Aynı |
+| İlk cümle | Soru ya da çelişki, en fazla 12 kelime; sonuç söylenmez (bölüm 2A) | Sonuç ya da çelişki, en fazla 12 kelime |
 | İlk kare | Oyunun **başladığı** tahta | İlk maddenin tahtası ya da en gergin sahne |
 | İlk olay | İlk 3 saniyede bir hamle | İlk madde 12. saniyeden önce |
 | Başa dönüş | Yok | Yalnız hikâyede, bir kez, duyurulmadan |
@@ -39,7 +39,7 @@ aynen geçerlidir. Onlara şunlar eklenir:
 7. **Söz tutulur.** İlk cümle, başlık ve kapak ne vaat ediyorsa video onu gösterir. Zorunlu olmayan bir sonuç
    zorunluymuş gibi anlatılmaz: "Alırsa mat oluyor" yerine "Alıyor ve onuncu hamlede mat oluyor."
 8. **Kalıbın sırası sabittir, cümleleri değildir.** Son 3 videonun ilk cümle türü tekrar edilmez. Türler:
-   * sonuç: "Rakip bu atı alıyor ve onuncu hamlede mat oluyor."
+   * sonuç (yalnız uzun videoda, bölüm 2A): "Rakip bu atı alıyor ve onuncu hamlede mat oluyor."
    * çelişki: "Vezirin tek başına altı taş alıyor. Oyun yine de berabere."
    * izleyicinin hatası: "Bir kale öndesin, ama matı bir türlü bulamıyorsun."
    * yanlış inanış: "Bu piyonu herkes almak istiyor. Alan kaybediyor."
@@ -48,13 +48,75 @@ aynen geçerlidir. Onlara şunlar eklenir:
 
    Örnekler yalnız yapıyı gösterir; söylenen her iddia o videonun pozisyonunda doğrulanır.
 
+## 2A. Shorts'un anlatım tarzı: rakiple uğraşan arkadaş (30 Aralık 2026, kanal sahibinin kararı)
+
+Bundan sonraki **bütün Shorts** bu tarzda yazılır. Uzun videoların tarzı değişmedi. Bu bölüm Shorts'ta bölüm 2'yle
+çelişirse bu bölüm geçerlidir.
+
+Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne yapacağını söyler, rakiple tatlı tatlı uğraşır.
+
+1. **Soru ya da çelişkiyle aç, sonucu sona sakla.** İlk cümlede mat, kaçıncı hamlede bittiği ya da kimin
+   kazandığı söylenmez. "Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin?" İkinci cümle merakı büyüten kısa
+   bir cevaptır, bilgi vermez.
+2. **Konuşur gibi yaz.** "İyi de", "madem öyle", "hadi", "buyur, al diyorsun" gibi bağlar serbesttir. Bir Short'ta en
+   çok 3 tane; her videoda aynıları kullanılmaz.
+3. **Rakip bir karakterdir.** Ne sandığı kendi ağzından söylenir: "Aynısını yaparsam eşit kalırım diyor." Rakiple
+   uğraşılır, ama küçümsenmez ve ona hakaret edilmez.
+4. **Canlı fiiller:** "alıyor, gidiyor" yerine yerine göre "kapıyor, sıçrıyor, dalıyor, sıkışıyor, önüne atıyorsun".
+   Cümlelerin hepsi "-yor" ile bitmez; araya kısa cümle girer: "Rakip rahat." "Bir adım daha."
+5. **Taşın sahibi belli olur:** "senin filin", "onun atı". Aynı türden iki taş karışmaz.
+6. **Çözümden sonra rakip bir kez daha direnir,** ama yalnız pozisyonda gerçekten böyle bir kaynak varsa.
+7. **Son cümle ilk cümleye takılan kısa bir sözdür:** "Hadi, bunu da kopyala." Mattan sonra açıklama yoktur.
+8. Ses sakin ve gülümseyen bir tondadır. Bağırma, abartı kelimesi, dolgu ve özet yine yoktur.
+
+Bu hava Türkçe satranç Shorts'larının samimi anlatımından esinlenir. Başka bir anlatıcının cümleleri, esprileri, hitapları
+ya da sesi kopyalanmaz.
+
+**Örnek (kopyacı rakip, kanal sahibinin onayladığı tarz):**
+
+> Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin? / Vezirini önüne koyarak. / Piyonunu sürüyorsun, o da
+> sürüyor. Vezirini çıkarıyorsun, o da çıkarıyor. / Şimdi vezirini rakip filin yoluna bırakıyorsun. Buyur, al diyorsun. /
+> Alsa, oyun onun. Ama o, aynısını yaparsam eşit kalırım diyor. / Ve vezirini o da kenara çekiyor. / *(0,5 sn sessizlik)* /
+> İyi de, şahını kim koruyacak? / Vezirin fili alıyor. Şah mat! / Hadi, bunu da kopyala.
+
+Örnek yalnız **dili** gösterir. Hamleleri bölüm 2B'ye göre çok basittir (0 puan), video olarak bu oyunla yapılmaz.
+
+## 2B. Hamle mekaniği: doğru yetmez, güçlü de olmalı (30 Aralık 2026, kanal sahibinin kararı)
+
+Konu seçilirken, senaryo yazılmadan **önce** ölçülür:
+
+```bash
+node src/mekanik.js --fen start --moves "e4 e5 Nf3 ..."     # ya da --fen "<pozisyon>"
+```
+
+Araç videonun kahramanının her hamlesine puan verir: Stockfish'in geç bulduğu hamle (en çok 3), feda (2), göze çarpan
+ama yanlış bir seçenek (2), gerekli alt terfi (2), sessiz tek hamle (1), tek iyi hamle (1). Tek hamlede mat en çok 2 alır.
+Videonun puanı en güçlü hamlenin puanıdır; 3 ve üstü alan başka hamleler en çok 2 puan ekler.
+
+| İzleyici (`"verify": {"seviye": …}`) | En az puan | Ne zaman? |
+|---|---|---|
+| `baslangic` | 3 | Temel mat ve ilk tuzaklar. Yeni başlayan takip eder, ama tek bakışta bulamaz |
+| `orta` (varsayılan) | 4 | Çoğu Short |
+| `ileri` | 6 | Etüt, usta oyunu, uzun hesap |
+
+* `verify.js` bunu her yeni Short'ta ölçer; puan yetmezse video üretilmez. Uzun videolarda uyarır.
+* **Zor hamle, zor anlatım değildir.** Hamle güçlü, cümle basit olur. Tek fikir ve en fazla 3 kare adı kuralı sürer.
+* **Göz alıcı yanlış gösterilir.** Araç bir "yem" bulduysa (herkesin oynayacağı ama kaçıran hamle) senaryoda kullanılır.
+* **"Riskli" uyarısı:** rakip doğru oynarsa plan çöküyor demektir. Hamle değişir ya da bu, videoda açıkça söylenir.
+* **"Kaba" uyarısı:** rakibin hatası ilk bakışta görünüyor. Gerçek oyunlarda sık yapıldığı bilinmiyorsa daha inandırıcı
+  bir hata seçilir; rakip bile bile yenilmez.
+* Puan bizim ölçümüzdür. Elo değildir ve videoda Elo gibi söylenmez. İzlenmeyi de tek başına belirlemez: konu ve anlatım
+  yine önce gelir.
+* Az taşla yapılan deneylerde ya da bilerek kolay anlatılan bir konuda `"basitNot": "<neden>"` yazılırsa hata uyarıya
+  döner. Gerekçe teslimde kanal sahibine söylenir.
+
 ## 3. Short: saniye saniye kurgu
 
 Saniyeler 45–60 saniyelik bir Short için yol göstericidir, süre hedefi değildir. Kısa Short'ta oranlar korunur.
 
 | Süre | Senaryo | Kurgu |
 |---|---|---|
-| **0–3 sn: söz** | Tek cümlede sonuç ya da çelişki | Tahta dolu, oyunun başladığı an. İlk hamle cümle bitmeden oynanır |
+| **0–3 sn: söz** | Tek cümlede soru ya da çelişki; sonuç söylenmez (bölüm 2A) | Tahta dolu, oyunun başladığı an. İlk hamle cümle bitmeden oynanır |
 | **3–8 sn: ipucu** | Neyin ters gideceği sezdirilir: "Sebebi, köşede uyuyan kalen." | O taş ya da kare işaretlenir. Tahta değişmez |
 | **8 sn – %60: zincir** | Her cümle öncekine sebeple bağlı | Bir cümle, bir ekran olayı. Hamle söylendiği kelimede oynanır |
 | **Yaklaşık %60: dönüş** | "Ama…" Plan bozulur ya da rakip kaçış bulur | Dönüşten önce kısa cümle ve 0,5 sn sessizlik |
@@ -63,7 +125,7 @@ Saniyeler 45–60 saniyelik bir Short için yol göstericidir, süre hedefi değ
 
 ### Kesin kurallar
 
-1. **Başa sarma yok.** Sonuç sözle söylenir, mat pozisyonu başta gösterilmez. İlk iki sahne aynı oyunun devamıdır:
+1. **Başa sarma yok.** Mat pozisyonu başta gösterilmez, sonuç da söylenmez (bölüm 2A). İlk iki sahne aynı oyunun devamıdır:
    senaryonun başındaki `fen` oyunun başladığı pozisyondur, 2. sahneye yeni `fen` yazılmaz.
 2. **Nereden başlanır?** Olaydan en fazla bir hamle önce. Tuzakta yem hamlesinden hemen önce başlanır; yem ilk üç
    hamledeyse oyun baştan oynanır. "Önce taşlar çıkıyor" gibi hazırlık anlatılmaz.
@@ -95,7 +157,7 @@ Haftalık dağılım `YAYIN-PLANI.md`'dedir. Sıradaki Short'un formatı şu dö
 
 ### Örnek: `olta-tuzagi` bu kalıpla
 
-Video yayında; yeniden yapılmayacak. Yalnız kalıbı gösterir. Başlangıç: 4.O-O'dan sonraki pozisyon.
+Video yayında; yeniden yapılmayacak. Yalnız sahne sırasını gösterir; dili ve sonucu söyleyen ilk cümlesi bölüm 2A'dan önceki tarzdır. Başlangıç: 4.O-O'dan sonraki pozisyon.
 
 | # | Ekran | Cümle | Görevi |
 |---|---|---|---|
@@ -202,7 +264,7 @@ bu kalıp o düzene uyar.
 ## 6. Yazım sırası
 
 1. **Tek cümlelik özet:** "[Biri] [şunu] yapıyor, ama [beklenmedik şey] oluyor, çünkü [neden]." Bu cümle
-   kurulamıyorsa konu hazır değildir.
+   kurulamıyorsa konu hazır değildir. Hamleler `mekanik.js` ile ölçülür (bölüm 2B); puan yetmezse konu ya da oyun değişir.
 2. **Kalıp seçilir** (Short: A–D, uzun: sıralama, deney, hikâye). Son 3 videonun ilk cümle türüne bakılır.
 3. **Dönüş ve son cümle** önce yazılır, sonra gövde.
 4. **Beş ilk cümle** denenir (`yt-script`), kurallara en iyi uyan ve doğru olan seçilir.
@@ -215,7 +277,9 @@ bu kalıp o düzene uyar.
 
 **Short**
 
-- [ ] İlk cümle en fazla 12 kelime ve sonucu ya da çelişkiyi söylüyor
+- [ ] Hamle mekaniği puanı seçilen düzeye yetiyor, "riskli" ve "kaba" uyarıları çözüldü (bölüm 2B)
+- [ ] Dil bölüm 2A'ya uyuyor: rakiple uğraşan arkadaş, canlı fiiller, taşın sahibi belli
+- [ ] İlk cümle en fazla 12 kelime, soru ya da çelişki kuruyor ve sonucu söylemiyor
 - [ ] İlk kare oyunun başladığı tahta, ilk hamle ilk 3 saniyede
 - [ ] 2. sahnede tahta başka pozisyona atlamıyor
 - [ ] İlk 8 saniyede hazırlık, yıl, açılış adı ya da yöntem yok

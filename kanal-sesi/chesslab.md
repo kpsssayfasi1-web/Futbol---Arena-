@@ -7,7 +7,11 @@ Satrancı seven, daha iyi oynamak ya da iyi bir satranç hikâyesi izlemek istey
 
 ## Nasıl konuşuyoruz?
 - Sakin, çok az duygulu, sade. İzleyiciye "sen" denir, karşı taraf "rakip"tir. Tarihi oyunlarda üçüncü kişi olabilir.
-- Şimdiki zaman, kısa cümleler (en fazla 14 kelime). İlk cümle sonucu ya da çelişkiyi söyler.
+- Şimdiki zaman, kısa cümleler (en fazla 14 kelime).
+- **Shorts (30 Aralık 2026, kanal sahibinin kararı):** tahtanın başında yanında oturan arkadaş gibi; rakiple tatlı tatlı uğraşır. İlk cümle soru ya da çelişki
+  kurar, sonuç sona saklanır. "İyi de", "madem öyle", "buyur, al diyorsun", "hadi" gibi konuşma sözleri serbest.
+  Tam tarif ve örnek: `chess-shorts/SENARYO-VE-KURGU.md` bölüm 2A.
+- Uzun videolarda ilk cümle sonucu ya da çelişkiyi söyler.
 - Derslerde adım adım, diğer videolarda hikâye gibi.
 
 ## Kullanmadığımız sözler ve kalıplar
