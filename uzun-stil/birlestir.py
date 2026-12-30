@@ -43,10 +43,18 @@ class Film:
         return np.clip(g + 0.5, 0, 255).astype(np.uint8)
 
 
+def izleyici_yazi(yazi, sans, siyah):
+    """Motorun beyaza göre yazdığı değeri izleyiciye göre yazar: '-0.4' senin 0.4 geride olduğundur, '-M1' rakibin matı."""
+    if yazi in ('1-0', '0-1'): return yazi
+    if yazi[0] == 'M': return yazi if (sans < 50) == siyah else '\u2212' + yazi
+    d = float(yazi) * (-1 if siyah else 1)
+    return f'{d:+.1f}'.replace('-', '\u2212') if round(d, 1) else '0.0'
+
+
 def veri():
     P = duzlem(); n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     ham = [dict(h, rozetYer=[(p := P([yer(h['nereye'])])[0])[0] + 46, p[1] - 74]) for h in HAM]
-    D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=q['yazi'], hukum=q.get('hukum', ''))      # bar izleyicinin gözünden
+    D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''))      # bar izleyicinin gözünden
     json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, kart=H.KART, ham=ham, yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
