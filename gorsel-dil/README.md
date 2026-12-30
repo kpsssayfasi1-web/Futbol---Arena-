@@ -1,7 +1,7 @@
 # Chesslab görsel dili (öneri, 30 Aralık 2026)
 
-Durum: **kanal sahibi seçmedi.** Seçilene kadar `chess-shorts/SHORTS-STANDARDI.md` geçerlidir.
-Örnek kareler 30 Aralık'ta gönderildi; kanal sahibi demo üzerinden devam etmek istedi. Bu klasör örnek kareleri ve hareketli demoyu üretir.
+**REDDEDİLDİ (30 Aralık 2026, kanal sahibi):** "Çok sıradan kalmış, eski stilimiz daha iyiydi, daha da geliştirmek gerekiyor." Yeni videoda
+kullanılmaz; geliştirilen stil `chess-shorts/renderer3d/sinema.js` (`"kalite": 3`, demo). Bu klasör örnek kareleri ve hareketli demoyu üretir.
 
 | Konu | Kural |
 |---|---|

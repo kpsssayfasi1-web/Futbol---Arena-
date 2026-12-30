@@ -14,18 +14,28 @@ export function wordColor(w) {
 // Altyazı parçaları TEK SATIRDIR (2026-12-17, kanal sahibinin kararı): bir parça, kartın genişliğine sığdığı kadar
 // kelime alır, ikinci satıra asla taşmaz. Kelimelerin ekrana geliş hızı seslendirmedeki gerçek kelime zamanlarıdır
 // (Whisper); parça kısaldıkça kart sesle aynı hızda daha sık yenilenir. measure(text) piksel genişliği döndürür.
+let WHOLE = false;
+export function setWholeSentences(on) { WHOLE = on; }
 export function subtitleChunks(words, measure) {
   const maxN = SUB.words;
   const maxW = SUB.maxW - 76;
   const gap = Math.round(SUB.font * 0.48);
   const width = measure || ((text) => text.length * SUB.font * 0.6);
   const chunks = [];
+  // "kalite": 3: kısa cümle, sığmıyorsa virgüle kadar olan parça bölünmez (yazı biraz küçülür); son kelime tek kalmaz
+  const fits = (q) => q.length <= maxN && q.reduce((a, w) => a + width(w.text) * 1.06, gap * (q.length - 1)) < maxW * 1.4;
+  const group = new Map();
+  if (WHOLE) [...new Set(words.map((w) => w.sentence))].forEach((s) => {
+    const q = words.filter((w) => w.sentence === s);
+    const parts = fits(q) ? [q] : q.reduce((a, w) => { a[a.length - 1].push(w); if (/[,;:]$/.test(w.text)) a.push([]); return a; }, [[]]);
+    parts.filter((p) => p.length && fits(p)).forEach((p) => p.forEach((w) => group.set(w, p)));
+  });
   let cur = [];
   let lw = 0;
   words.forEach((w, i) => {
     const prev = words[i - 1];
     const ww = width(w.text) * 1.06; // söylenen kelime %6 büyür
-    const brk = cur.length && (cur.length >= maxN || lw + gap + ww > maxW || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
+    const brk = cur.length && !(group.has(w) && group.get(w) === group.get(prev)) && (cur.length >= maxN || lw + gap + ww > maxW || /[.,!?:;…]$/.test(prev.text) || prev.sentence !== w.sentence);
     if (brk) { chunks.push(cur); cur = []; lw = 0; }
     lw += (cur.length ? gap : 0) + ww;
     cur.push(w);

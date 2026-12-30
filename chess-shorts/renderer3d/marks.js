@@ -75,6 +75,25 @@ export function roundSq(sq, color, a, inset = 6) {
   mctx.beginPath(); mctx.roundRect(p.x - h, p.y - h, h * 2, h * 2, 22); mctx.fill();
   mctx.restore();
 }
+// ışıklı kare ("kalite": 3): kenardan içeri yumuşak ışık, ince parlak çerçeve, dışarı hafif taşma
+export function glowSq(sq, color, a) {
+  if (a <= 0) return;
+  const p = px(sq);
+  const h = MPX / 2 - 5;
+  mctx.save();
+  mctx.globalAlpha = 0.5 * a;
+  const out = mctx.createRadialGradient(p.x, p.y, h * 0.7, p.x, p.y, h * 1.9);
+  out.addColorStop(0, color + 'cc'); out.addColorStop(1, color + '00');
+  mctx.fillStyle = out; mctx.fillRect(p.x - h * 2, p.y - h * 2, h * 4, h * 4);
+  mctx.globalAlpha = a;
+  const g = mctx.createRadialGradient(p.x, p.y, h * 0.2, p.x, p.y, h * 1.4);
+  g.addColorStop(0, color + '77'); g.addColorStop(1, color + 'f0');
+  mctx.fillStyle = g;
+  mctx.beginPath(); mctx.roundRect(p.x - h, p.y - h, h * 2, h * 2, 14); mctx.fill();
+  mctx.strokeStyle = 'rgba(255,255,255,0.75)'; mctx.lineWidth = 3;
+  mctx.beginPath(); mctx.roundRect(p.x - h + 4, p.y - h + 4, h * 2 - 8, h * 2 - 8, 11); mctx.stroke();
+  mctx.restore();
+}
 // köşeli nişangâh: dört köşe dışarıdan dönerek kareye kapanır (k: 0→1)
 export function reticle(sq, color, k, alpha = 1) {
   if (k <= 0 || alpha <= 0) return;

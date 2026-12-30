@@ -91,7 +91,8 @@ async function openRenderer3d(browser, timeline, dir = 'renderer3d') {
     if (!file.startsWith(ROOT) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
     route.fulfill({ status: 200, contentType: MIME[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
   });
-  await page.goto(LOCAL_HOST + dir + '/index.html');
+  // "kalite": 3 kenarları alt karelerle pürüzsüzleştirir; tarayıcının kenar yumuşatması yalnızca yavaşlatırdı
+  await page.goto(LOCAL_HOST + dir + '/index.html' + (timeline.meta.quality === 3 ? '?altkare' : ''));
   await page.waitForFunction(() => window.CS3 && window.CS3.ready);
   await page.evaluate((tl) => window.CS.init(tl), timeline);
   return page;

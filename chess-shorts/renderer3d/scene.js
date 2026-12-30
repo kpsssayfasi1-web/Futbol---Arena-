@@ -12,15 +12,18 @@ import { buildSvgPieceGeometries } from './svgpieces.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawIcon, ICON_STYLE } from './icons.js';
 import { W, H, setCanvasSize, INK, MUSTARD, NAVY, GOLD, DANGER, SIDE, ARROW, clamp, prog, lerp, ease, upperTr, setOrient, orient, sqXZ, parseFen, makeCanvas, rng } from './util.js';
-import { MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, fuseLine, heatSquare, shockwave, dotPath, burst, ringSpec, drawLights } from './marks.js';
-import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea } from './overlay.js';
+import { glowSq, MARK_UNITS, MPX, marksCanvas, mctx, px, line, ring, roundSq, reticle, fuseLine, heatSquare, shockwave, dotPath, burst, ringSpec, drawLights } from './marks.js';
+import { drawSubtitle, drawDim, drawWatermark, drawOutro, drawMateBanner, setSubtitleArea, setWholeSentences } from './overlay.js';
 import { drawHost, hostMoods, HOST } from './host.js';
 import { setupCoins, placeCoins } from './coins.js';
 import { Q2, studioEnvironment, tableTexture, boardGeometry, drawInlay, contactShadow, placeContact, BoardReflection, drawVignette } from './quality.js';
+import { Cinema, Q3, FLIGHT, trayPieces, drawMist } from './sinema.js';
+import { makeCinePath } from './sinema-kamera.js';
 import { LESSON, chapterSpans, drawLessonPanel, drawChapterCard, drawRewind, drawProgressBar } from './lesson.js';
 
 
-let HQ = false; // "kalite": 2 (quality.js)
+let HQ = false; // "kalite": 2 ve 3 (quality.js)
+let CINE = null; // "kalite": 3 (sinema.js, demo)
 let REFLECT = null;
 const contacts = [];
 let MOVE_DUR = 0.56; // build.js'teki meta.moveDur (init'te okunur): taş sesi bu sürenin sonunda
@@ -28,7 +31,7 @@ const out = document.getElementById('c');
 const ctx = out.getContext('2d');
 const glCanvas = document.getElementById('gl');
 
-const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: !new URLSearchParams(window.location.search).has('altkare'), preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
 renderer.setSize(W, H, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -104,9 +107,11 @@ boardMesh.receiveShadow = true;
 scene.add(boardMesh);
 
 function buildLook(boardName, pieceName) {
-  const B = LOOKS.boards[boardName] || LOOKS.boards[LOOKS.default.board];
+  let B = LOOKS.boards[boardName] || LOOKS.boards[LOOKS.default.board];
+  if (CINE) B = { ...B, light: Q3.light, dark: Q3.dark };
   LOOK = { board: B, pieces: LOOKS.pieces[pieceName] || LOOKS.pieces[LOOKS.default.pieces] };
-  const tc = makeCanvas(512, 512);
+  const tc = CINE ? null : makeCanvas(512, 512);
+  if (!CINE) {
   const tg = tc.getContext('2d');
   tg.fillStyle = B.table; tg.fillRect(0, 0, 512, 512); noise(tg, 512, 512, 5, 3);
   table.material.map = texOf(tc);
@@ -118,6 +123,7 @@ function buildLook(boardName, pieceName) {
   wg.fillStyle = gr; wg.fillRect(0, 0, 8, 256);
   wall.material.map = texOf(wc);
   wall.material.needsUpdate = true;
+  }
   scene.background = new THREE.Color(B.wall);
   const top = makeCanvas(2048, 2048);
   drawBoardTop(top.getContext('2d'), 2048, B);
@@ -125,9 +131,11 @@ function buildLook(boardName, pieceName) {
   topMat.needsUpdate = true;
   frameMat.color = new THREE.Color(B.frame);
   if (HQ) {
-    table.material.map = texOf(tableTexture(B.table));
-    table.geometry = new THREE.PlaneGeometry(40, 40);
-    table.position.z = 0;
+    if (!CINE) {
+      table.material.map = texOf(tableTexture(B.table));
+      table.geometry = new THREE.PlaneGeometry(40, 40);
+      table.position.z = 0;
+    }
     boardMesh.geometry = boardGeometry(BOARD + 2 * FRAME, BOARD_H);
     topMat.roughness = 0.42;
     frameMat.roughness = 0.35;
@@ -233,7 +241,7 @@ async function buildPieces() {
   ['w', 'b'].forEach((c) => {
     const spec = P[c];
     MAT[c] = new THREE.MeshPhysicalMaterial({
-      color: P.wood ? '#ffffff' : spec.color,
+      color: P.wood ? '#ffffff' : CINE ? (c === 'w' ? Q3.ivory : Q3.ebony) : spec.color,
       map: P.wood ? woodTexture(spec.color, c === 'w' ? 21 : 37) : null,
       roughness: spec.roughness ?? 0.35,
       metalness: spec.metalness ?? 0,
@@ -246,6 +254,7 @@ async function buildPieces() {
   OUTLINE.hot = outlineMaterial(DANGER, 0.03);
   // ince kontur (ters yüz, normal boyunca şişirilmiş): açık renkli taşlar açık karelerde kaybolmasın
   OUTLINE.w = outlineMaterial(P.w.outline || (HQ ? '#6b5a42' : '#3b342b'), P.w.outlineWidth ?? (HQ ? Q2.outlineW : 0.014));
+  if (CINE) OUTLINE.w = null; // ışık ve gölge ayırır, çizgi film konturu yok
   OUTLINE.b = P.b.outline ? outlineMaterial(P.b.outline, P.b.outlineWidth ?? 0.01) : null;
 }
 const OUTLINE = {};
@@ -280,7 +289,7 @@ function meshFor(kind, i) {
     m.castShadow = true;
     m.receiveShadow = true;
     if (HQ) m.layers.enable(1); // yansımada yalnızca taşlar
-    const ol = new THREE.Mesh(outlineGeo(kind[0]), OUTLINE.w);
+    const ol = new THREE.Mesh(outlineGeo(kind[0]), OUTLINE.w || OUTLINE.hot);
     m.add(ol);
     m.userData.outline = ol;
     scene.add(m);
@@ -431,8 +440,10 @@ function applyCamera(t) {
   const p = camPose(t);
   const az = THREE.MathUtils.degToRad(p.azim);
   const el = THREE.MathUtils.degToRad(p.elev);
-  camera.position.set(p.tx + p.dist * Math.sin(az) * Math.cos(el), p.dist * Math.sin(el), p.tz + p.dist * Math.cos(az) * Math.cos(el));
-  camera.lookAt(p.tx, 0, p.tz);
+  const ty = p.ty || 0;
+  camera.position.set(p.tx + p.dist * Math.sin(az) * Math.cos(el), ty + p.dist * Math.sin(el), p.tz + p.dist * Math.cos(az) * Math.cos(el));
+  camera.lookAt(p.tx, ty, p.tz);
+  camera.userData.focus = p.dist;
 }
 
 // --- işaretler: kareler, yol çizgileri, oklar, halkalar ---------------------------------------------------------
@@ -446,7 +457,7 @@ function drawMarks(state, t) {
     const col = sideColor(lm.color);
     const a = anim ? clamp(anim.p * 2) : 1;
     roundSq(lm.from, col, 0.26 * a, 10);
-    roundSq(lm.to, col, 0.62 * a, 6);
+    if (CINE) glowSq(lm.to, col, a); else roundSq(lm.to, col, 0.62 * a, 6);
   }
   (st.highlights || []).forEach(([sq, col]) => roundSq(sq, ARROW[col] || col || MUSTARD, 0.55));
   (st.threat || []).forEach((sq, i) => {
@@ -487,7 +498,7 @@ function drawMarks(state, t) {
     const col = sideColor(m.color);
     ring(m.to, col, (t - landing(m)) / 0.8, 1.9);
     if (m.captured) burst(captureSquare(m), col, (t - landing(m) + 0.05) / 0.6, i + 1);
-    if (m.icon && ICON_STYLE[m.icon]) ring(m.to, ICON_STYLE[m.icon].bg, (t - landing(m) - 0.12) / 0.9, 1.5);
+    if (!CINE && m.icon && ICON_STYLE[m.icon]) ring(m.to, ICON_STYLE[m.icon].bg, (t - landing(m) - 0.12) / 0.9, 1.5);
   });
   (st.rings || []).forEach((r, i) => {
     const { sq, col } = ringSpec(r);
@@ -527,9 +538,11 @@ function placePieces(state, t) {
     const s = SCALE[pc.type] * (o.scale ?? 1);
     mesh.scale.set(s, s * (o.squash ?? 1), s);
     mesh.position.set(pos.x, (pos.y || 0) + (HQ ? Q2.seat : 0), pos.z);
+    const ground = o.ground || 0;
     if (HQ) {
       if (!contacts[nContact]) { contacts[nContact] = contactShadow(); scene.add(contacts[nContact]); }
-      placeContact(contacts[nContact++], pos.x, pos.y || 0, pos.z, CONTACT_R[pc.type], o.scale ?? 1);
+      placeContact(contacts[nContact], pos.x, (pos.y || 0) - ground, pos.z, CONTACT_R[pc.type], o.scale ?? 1);
+      contacts[nContact++].position.y += ground;
     }
     // atlar yandan görünsün: beyazınki sola, siyahınki sağa bakar
     const face = pc.type === 'n' ? (pc.color === 'w' ? 0.22 : Math.PI - 0.22) : (pc.color === 'w' || (HQ && 'kb'.includes(pc.type)) ? 0 : Math.PI);
@@ -564,12 +577,13 @@ function placePieces(state, t) {
     const e = ease.inOut(clamp(k));
     put(null, pc, { x: c.x, z: c.z, y: -0.15 * e }, { scale: 1 - e, spin: e * Math.PI * 1.5 });
   };
+  if (CINE) placeTray(put, t);
   if (anim && anim.m.captured) {
     const pc = parseFen(anim.m.fenBefore)[capSq];
-    if (anim.p < 0.7) put(capSq, pc, sqXZ(capSq));
+    if (CINE) { if (anim.p < FLIGHT.from) put(capSq, pc, sqXZ(capSq)); } else if (anim.p < 0.7) put(capSq, pc, sqXZ(capSq));
     else vanish(capSq, pc, ((anim.p - 0.7) * MOVE_DUR) / 0.4);
   }
-  tumbling.forEach(({ m, pc }) => {
+  if (!CINE) tumbling.forEach(({ m, pc }) => {
     const k = (t - landing(m) + 0.3 * MOVE_DUR) / 0.4;
     if (k < 1 && pc) vanish(captureSquare(m), pc, k);
   });
@@ -589,6 +603,17 @@ function placePieces(state, t) {
       put(null, { type: 'r', color: m.color }, { x: lerp(ra.x, rb.x, e), z: lerp(ra.z, rb.z, e), y: 0.14 * Math.sin(Math.PI * p) });
     }
   }
+}
+
+// "kalite": 3: alınan taş yay çizerek uçar, masadaki sıraya konur
+function placeTray(put, t) {
+  trayPieces(TL, stepAt, landing, MOVE_DUR, YOU, t).forEach((q) => {
+    const end = { x: q.slot.x, y: -BOARD_H, z: q.slot.z };
+    if (q.flight === null) { put(null, q, end, { ground: -BOARD_H }); return; }
+    const a = sqXZ(q.from), k = ease.inOut(q.flight) * 0.6 + q.flight * 0.4;
+    const y = lerp(0, -BOARD_H, k) + 2.3 * Math.sin(Math.PI * k);
+    put(null, q, { x: lerp(a.x, end.x, k), y, z: lerp(a.z, end.z, k) }, { tiltX: 0.55 * Math.sin(Math.PI * k), ground: -BOARD_H });
+  });
 }
 
 // --- etiketler ve simgeler: kameraya dönük, taşın üstünde -------------------------------------------------------
@@ -659,7 +684,53 @@ function placeIcons(state, t) {
 
 // --- 2B katman: altyazı, karartma, kapanış ---------------------------------------------------------------------
 // --- dışa açık arayüz (render.js) --------------------------------------------------------------------------------
+// "kalite": 3: her kare Q3.samples alt karenin ortalaması (yumuşak gölge, hareket bulanıklığı, hafif odak, pürüzsüz kenar)
+const _sag = new THREE.Vector3(), _ust = new THREE.Vector3();
+function renderCine(t) {
+  const mate = mateInfo(t);
+  drawMarks(boardAt(t), t);
+  for (let i = 0; i < Q3.samples; i++) {
+    const tt = Math.max(0, t + ((i + 0.5) / Q3.samples - 0.5) * Q3.shutter), s = boardAt(tt), last = s.anim ? null : s.last;
+    applyCamera(tt);
+    camera.updateMatrixWorld();
+    const r = Math.sqrt((i + 0.5) / Q3.samples) * Q3.aperture, a = i * 2.399963, lx = r * Math.cos(a), ly = r * Math.sin(a);
+    camera.position.addScaledVector(_sag.setFromMatrixColumn(camera.matrixWorld, 0), lx).addScaledVector(_ust.setFromMatrixColumn(camera.matrixWorld, 1), ly);
+    camera.updateProjectionMatrix();
+    const e = camera.projectionMatrix.elements, f = camera.userData.focus;
+    e[8] += (2 * (((i * 0.618) % 1) - 0.5)) / W - (e[0] * lx) / f; e[9] += (2 * (((i * 0.7549) % 1) - 0.5)) / H - (e[5] * ly) / f;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    placePieces(s, tt); placeLabels(s, tt); placeIcons(s, tt); placeCoins(tt);
+    if (mate) Object.values(iconCache).forEach((sp) => { sp.visible = false; }); // yakın planda simge şahı örtmesin
+    CINE.jitter(i);
+    const kingOf = (m) => sqXZ(kingSquare(parseFen(m.fen), m.color === 'w' ? 'b' : 'w'));
+    CINE.mate = mate && { ...mate, pos: sqXZ(mate.king) };
+    CINE.update(tt, { landed: s.last ? tt - landing(s.last) : 9, to: last && sqXZ(last.to), color: last && sideColor(last.color), check: last && last.check && !mate ? kingOf(last) : null });
+    if (REFLECT && i === 0) REFLECT.render(renderer, scene, camera);
+    renderer.render(scene, camera);
+    ctx.globalAlpha = 1 / (i + 1);
+    ctx.drawImage(glCanvas, 0, 0, W, H);
+  }
+  ctx.globalAlpha = 1;
+  drawMist(ctx, W, H);
+  drawVignette(ctx, W, H);
+}
+function renderFrameCine(t) {
+  renderCine(t);
+  const st = stepAt(t), o = TL.meta.outro;
+  drawWatermark(ctx, watermark);
+  if (!o || t < o.t) {
+    drawSubtitle(ctx, st, t, glCanvas);
+    if (TL.meta.host) drawHost(ctx, TL, HOST_EVENTS, t);
+  }
+  if (o && t >= o.t) { // kapanış: arka plan bulanıklaşır, yazılar üst üste binmez
+    ctx.filter = `blur(${(26 * ease.out(prog(t, o.t, 0.35))).toFixed(1)}px)`;
+    ctx.drawImage(out, 0, 0);
+    ctx.filter = 'none';
+  }
+  drawOutro(ctx, o, watermark, t);
+}
 function renderFrame(t) {
+  if (CINE) { renderFrameCine(t); return; }
   const state = boardAt(t);
   applyCamera(t);
   drawMarks(state, t);
@@ -729,9 +800,16 @@ function setupQuality() {
   REFLECT = new BoardReflection(BOARD, W * Q2.ss, H * Q2.ss);
   scene.add(REFLECT.mesh);
 }
+function setupCinema() {
+  setupQuality();
+  glCanvas.width = W; glCanvas.height = H; renderer.setSize(W, H, false);
+  REFLECT.res.set(W, H);
+  CINE = new Cinema({ scene, key, hemi, fill, rim, table, wall, boardH: BOARD_H });
+}
 async function init(tl) {
   TL = tl;
   if (tl.meta.quality === 2) setupQuality();
+  if (tl.meta.quality === 3) { setupCinema(); await CINE.loadText(); CINE.setText(upperTr('Şah mat')); }
   const landscape = tl.meta.layout === 'landscape';
   if (landscape) setupLandscape(tl);
   configureCamera(landscape);
@@ -743,7 +821,8 @@ async function init(tl) {
   setupCoins(scene, tl.coins);
   HOST_EVENTS = hostMoods(TL, landing, YOU);
   setSubtitleArea(!!TL.meta.host, LESSON_ON ? { cx: LESSON.boardCx, cy: 984, maxW: 1200 } : null);
-  pathPose = makeCameraPath({ TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur: MOVE_DUR });
+  setWholeSentences(!!CINE);
+  pathPose = (CINE ? makeCinePath : makeCameraPath)({ parseFen, TL, sqXZ, landing, mateInfo, stepAt, clamp, lerp, prog, ease, moveDur: MOVE_DUR });
   renderFrame(0);
 }
 // geliştirme: kamerayı elle konumla (taş yakın çekimleri için)
