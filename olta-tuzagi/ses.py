@@ -40,16 +40,16 @@ def makara(d, g):  # misina makarasının tıkırtısı
     while i < len(x) - 600: k = r.standard_normal(260) * np.exp(-np.arange(260) / 38); x[i:i + 260] += k * (0.6 + 0.4 * r.random()); i += int(SR * (0.012 + 0.030 * (i / len(x)) ** 2))
     return yumusat(bant(x, 1800, 9000) * g, 0.004, 0.02)
 
-ses, fx = np.zeros((2, N)), np.zeros((2, N))
+ses, fx, tok = np.zeros((2, N)), np.zeros((2, N)), np.zeros((2, N))  # tok: taşın tahtaya inişi; öbür efektlerden ayrı ayarlanır
 for l in Y['LINES']:
     f, a, d = l['src']; x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(KOK, 'ses', f), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), np.float32).astype(float); ekle(ses, yumusat(x, 0.012, 0.06), l['at'])
 MV = Y['MOVES']; MAT = MV[-1]['land']; ILK = next(m for m in MV if m.get('takes'))
 for m in MV:
-    pan = -0.2 if m['to'][0] in 'gh' else 0.15; ekle(fx, thud_c(1.0, 0.8 if m.get('mate') else 0.6 if m.get('takes') else 0.0), m['land'], 1.9, pan)  # Ses C: taş inince tek vuruş
+    pan = -0.2 if m['to'][0] in 'gh' else 0.15; ekle(tok, thud_c(1.0, 0.8 if m.get('mate') else 0.6 if m.get('takes') else 0.0), m['land'], 1.9, pan)  # Ses C: taş inince tek vuruş
     if m.get('takes'): te = m['land'] - m['temas']; ekle(fx, yanki(kirilma(0.85), 0.2)[:, :int(1.0 * SR)] * np.linspace(1, 0, int(1.0 * SR)) ** 0.7, te, 1, pan); ekle(fx, darbe(0.7, 66, 32, 0.9), te)
 ekle(fx, darbe(1.9, 62, 27, 1.9), MAT)
 for q in Y['RENKLER'][1:]: ekle(fx, akis(0.55, 180, 1500, 0.30, 0.35), q['at'])  # renk yayılırken kısık hava
-for q in Y['ISTEK']:  # ok: kısık bir hışırtıyla uzanır, hedefe değince karesi dolar (tehdit pes, koruma tok ve yumuşak)
+for q in [i for i in Y['ISTEK'] if i['tur'] in ('tehdit', 'koruma')]:  # ok: kısık bir hışırtıyla uzanır, hedefe değince karesi dolar (tehdit pes, koruma tok ve yumuşak)
     ekle(fx, akis(Y['OK_CIZ'], 500, 2600, 0.20, 0.7), q['at']); notalar = [(196, 0.5), (207.7, 0.4), (392, 0.12)] if q['tur'] == 'tehdit' else [(293.7, 0.5), (440, 0.35), (587.3, 0.15)]
     ekle(fx, yanki(tini(notalar, 0.7, 6, 0.26, 0.006), 0.25), q['at'] + Y['OK_CIZ'] * 0.72)
 # değer ikonu: madalyon dönerek gelir (ince metal), sonra değerini söyler: iyi hamle yükselir, hata yarım ses iner, mat pes çan
@@ -64,14 +64,18 @@ ekle(fx, tel(110, 1.0, 0.5), next(q['at'] for q in Y['SOZLER'] if q['soz'] == 'H
 t = np.arange(N) / SR
 e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= np.percentile(e, 97); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
 rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.03, 0, 1)
-# müzik: konuşurken sesin 24 dB altında, aralarda 18; ilk alıştan ve mattan hemen önce susar
+# Düzeyler, konuşmanın düzeyine göre (LU): müzik her yerde aynı düzeyde ve çok geride, efektler onun önünde, taş sesi en önde. İlk alıştan ve mattan hemen önce müzik susar
 VUR = [ILK['land'] - ILK['temas'], MAT]; mz = np.zeros((2, N)); x = bestele('sinsi', T, 'olta-tuzagi-film', VUR).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
 for v in VUR: mz *= np.interp(t, [v - 0.55, v - 0.35, v - 0.02, v], [1, 0.04, 0.04, 1])
-SES = 0.17; mix = ses / rms(ses) * SES + fx * 0.27 * (1 - 0.35 * konus) + mz * SES * 10 ** ((-18 - 6 * konus) / 20); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
 def yaz(p, x):
     with wave.open(p, 'wb') as d_: d_.setnchannels(2); d_.setsampwidth(2); d_.setframerate(SR); d_.writeframes((np.clip(x.T, -1, 1) * 32767).astype('<i2').tobytes())
-ham, son = os.path.join(CIKTI, 'ham.wav'), os.path.join(CIKTI, 'ses.wav'); yaz(ham, mix * min(1, 0.95 / np.abs(mix).max()))
+ham, son = os.path.join(CIKTI, 'ham.wav'), os.path.join(CIKTI, 'ses.wav')
 olc = lambda p: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+def duzey(x, lufs):  # katmanı istenen ses yüksekliğine getirir
+    yaz(ham, x / np.abs(x).max() * 0.5); return x / np.abs(x).max() * 0.5 * 10 ** ((lufs - olc(ham)) / 20)
+KONUSMA, MUZIK, EFEKT, TAS = -20, -27, -17, -13
+mix = duzey(ses, KONUSMA) + duzey(mz, KONUSMA + MUZIK) + duzey(fx, KONUSMA + EFEKT) * (1 - 0.3 * konus) + duzey(tok, KONUSMA + TAS); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
+yaz(ham, mix * min(1, 0.95 / np.abs(mix).max()))
 db = -14 - olc(ham)
 for _ in range(3): subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', ham, '-af', f'volume={db}dB,alimiter=limit=0.8:level=false:latency=true', '-ar', str(SR), son]); db += -14 - olc(son)
 os.remove(ham); print('LUFS', olc(son), 'süre', N / SR)

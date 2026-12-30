@@ -1,6 +1,7 @@
 // 2B katman: hamle çizgisi, tek satır konuşma balonu, maskot, logo
 import { HAMLE_AD, MOVES, SETLER, MOODS, LINES, clamp, lerp } from './hikaye.mjs';
 import { W } from './set.mjs';
+import { ustunluk } from './not.mjs';
 const CS = window.CS, M = { x: 834, y: 92, k: 200 }, BALON = { x: 48, y: 122, h: 128, en: 756 }, PUNTO = 62, ARA = 17; let OBEK = null;
 Object.assign(CS, { lerp, clamp, hexA: (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',')},${a})`, roundRect: (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); }, ease: { outCubic: (p) => 1 - (1 - p) ** 3 }, LAYOUT: { mascot: { x: 0, y: 0, w: 252, h: 252 } } });
 export function katmanKur(g) {
@@ -20,7 +21,13 @@ function hap(g, t) {
   const w = HAMLE_AD.find((q) => t >= q.at && t < q.son); if (!w) return; const sen = w.kim === 'sen', ac = w.at < 0 ? 1 : 1 - (1 - clamp((t - w.at) / 0.24)) ** 3, h = 66, y = 288, P = 26; g.save(); g.textBaseline = 'middle'; g.font = '700 34px Poppins'; const kim = sen ? 'SEN' : 'RAKİP', a = g.measureText(kim).width; g.font = '800 40px Poppins'; const tam = 2 * P + a + 18 + g.measureText(w.yazi).width;
   g.fillStyle = sen ? '#0c0c0f' : '#f6efe2'; g.beginPath(); g.roundRect(48, y, Math.max(h, tam * ac), h, h / 2); g.fill(); g.clip(); g.globalAlpha = clamp((ac - 0.3) / 0.4); g.fillStyle = sen ? 'rgba(255,255,255,0.62)' : 'rgba(12,12,15,0.58)'; g.font = '700 34px Poppins'; g.fillText(kim, 48 + P, y + h / 2 + 3); g.fillStyle = sen ? '#ffffff' : '#0c0c0f'; g.font = '800 40px Poppins'; g.fillText(w.yazi, 48 + P + a + 18, y + h / 2 + 3); g.restore();
 }
+// üstünlük çubuğu: solda rakibin (beyaz), sağda senin (siyah) payın. Değer Stockfish ölçümüdür
+const CUBUK = { x: 632, y: 315, w: 400, h: 28 };
+function cubuk(g, t) {
+  const { x, y, w, h } = CUBUK, sen = clamp(ustunluk(t) / 100, 0.04, 1), k = x + w * (1 - sen); g.save(); g.fillStyle = 'rgba(12,12,15,0.9)'; g.beginPath(); g.roundRect(x - 4, y - 4, w + 8, h + 8, h / 2 + 4); g.fill(); g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.clip(); g.fillStyle = '#f6efe2'; g.fillRect(x, y, w, h); g.fillStyle = '#17171c'; g.fillRect(k, y, w, h);
+  g.textBaseline = 'middle'; g.font = '800 21px Poppins'; g.textAlign = 'right'; g.fillStyle = '#ffffff'; const yazi = `SEN %${Math.round(ustunluk(t))}`; if (w * sen > 100) g.fillText(yazi, x + w - 15, y + h / 2 + 1.5); g.restore();
+}
 export function katman(g, t, no, set, logo, zarf) {
   const n = MOVES.length, x0 = 48, en = W - 96, b = 8, w = (en - b * (n - 1)) / n; for (let i = 0; i < n; i++) { g.fillStyle = i < no ? '#fff6e8' : 'rgba(255,246,232,0.28)'; g.beginPath(); g.roundRect(x0 + i * (w + b), 46, w, 8, 4); g.fill(); }
-  hap(g, t); balon(g, t, set); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
+  hap(g, t); cubuk(g, t); balon(g, t, set); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
 }

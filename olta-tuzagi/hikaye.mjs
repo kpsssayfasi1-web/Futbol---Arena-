@@ -21,7 +21,7 @@ export const SETLER = {
 const SAHNE = [
   { sure: 3.25, mood: [[-9, 'smile'], [1.3, 'smug']],
     ses: ['04', 2.9, [['Atın', 0, 0.44], ['öne', 0.44, 0.7], ['atlıyor.', 0.7, 1.1], ['Bu,', 1.3, 1.64], ['oltanın', 1.64, 2.12], ['ucundaki', 2.12, 2.64], ['yem.', 2.64, 2.84]]],
-    hamle: [[4, 'Ng4', 'f6', 'g4', 0.3, 0.95]], soz: [[-1, 1.25, 'OLTA TUZAĞI'], [1.32, 3.1, 'YEM']], igne: [['g4', 0.10, 0.46, 1.42, 1.15, 1.8, 2.85, 3.4, 1.0]] },
+    hamle: [[4, 'Ng4', 'f6', 'g4', 0.25, 0.95]], soz: [[-1, 1.25, 'OLTA TUZAĞI'], [1.32, 3.1, 'YEM']], igne: [['g4', 0.10, 0.46, 1.42, 1.15, 1.8, 2.85, 3.4, 1.0]] },
   { sure: 2.15, mood: [[0.2, 'worried']],
     ses: ['05', 1.76, [['Rakip', 0, 0.46], ['piyonuyla', 0.46, 0.94], ['atını', 0.94, 1.26], ['kovalıyor.', 1.26, 1.68]]],
     hamle: [[5, 'h3', 'h2', 'h3', 0.62, 1.12]], soz: [[1.12, 4.1, 'TEHDİT']], isaret: [[1.36, 3.5, 'tehdit', 'g4']], tepki: [[1.72, 'g4', 'h3', 'cekil']] },
@@ -33,7 +33,7 @@ const SAHNE = [
     hamle: [[6, 'hxg4', 'h3', 'g4', 0.42, 1.02, { takes: 'g4', ikon: 'sol' }]], soz: [[0.95, 2.6, 'HATA']], renk: ['kirmizi', 0.86], igne: [['g4', 0.10, 0.42, 1.2, 1.3, 1.8, 2.45, 2.9, 0.92]] },
   { sure: 4.0, mood: [[0.2, 'smile'], [1.8, 'excited']],
     ses: ['08', 3.48, [['Piyonunla', 0, 0.6], ['geri', 0.6, 0.84], ['alıyorsun', 0.84, 1.3], ['ve', 1.3, 1.66], ['kalenin', 1.66, 2.1], ['önü', 2.1, 2.5], ['bir', 2.5, 2.72], ['anda', 2.72, 2.9], ['açılıyor.', 2.9, 3.42]]],
-    hamle: [[6, 'hxg4', 'h5', 'g4', 0.72, 1.3, { takes: 'g4', ikon: 'sol' }]], soz: [[2.0, 4.1, 'AÇIK HAT']], renk: ['zumrut', 1.14], isik: [2.0, 2.15, 3.2, 4.1, 3.6], odak: [[2.0, 4.1, ['h8', 'h7', 'h6', 'h5', 'h4', 'h3', 'h2', 'h1', 'g1']]] },
+    hamle: [[6, 'hxg4', 'h5', 'g4', 0.7, 1.3, { takes: 'g4', carp: true, ikon: 'sol' }]], soz: [[2.0, 4.1, 'AÇIK HAT']], renk: ['zumrut', 1.14], isik: [2.0, 2.15, 3.2, 4.1, 3.6], odak: [[2.0, 4.1, ['h8', 'h7', 'h6', 'h5', 'h4', 'h3', 'h2', 'h1', 'g1']]] },
   { sure: 4.6, mood: [[0.2, 'smug'], [2.9, 'shock'], [3.7, 'smug']],
     ses: ['09', 4.3, [['Şimdi', 0, 0.52], ['rakibin', 0.52, 0.94], ['atı', 0.94, 1.2], ['tehlikede.', 1.2, 1.68], ['Geri', 1.86, 2.24], ['çekiliyor', 2.24, 2.58], ['ve', 2.58, 3.02], ['ikinci', 3.02, 3.42], ['hatasını', 3.42, 3.92], ['yapıyor.', 3.92, 4.2]]],
     hamle: [[7, 'Ne1', 'f3', 'e1', 2.1, 2.8, { ikon: 'ust' }]], soz: [[0.55, 2.8, 'TEHDİT'], [2.95, 4.95, 'İKİNCİ HATA']], isaret: [[0.6, 2.05, 'tehdit', 'f3']], tepki: [[0.95, 'f3', 'g4', 'cekil']] },
@@ -46,7 +46,7 @@ const SAHNE = [
   { sure: 6.2, mood: [[0.2, 'excited'], [1.8, 'smug'], [4.0, 'excited']],
     ses: ['16', 4.92, [['Vezirin', 0, 0.52], ['köşeye', 0.52, 0.92], ['iniyor.', 0.92, 1.4], ['Arkasında', 1.48, 2.12], ['o', 2.12, 2.44], ['hiç', 2.44, 2.74], ['oynamayan', 2.74, 3.22], ['kale', 3.22, 3.48], ['var.', 3.48, 3.8], ['Şah', 4.08, 4.42], ['mat.', 4.42, 4.76]]],
     hamle: [[8, 'Qh1#', 'h4', 'h1', 0.4, 1.35, { mate: true, ikon: 'ust' }]], soz: [[2.2, 3.95, 'KALE'], [4.08, 99, 'ŞAH MAT']], renk: ['bordo', 1.35],
-    isaret: [[2.2, 4.0, 'koruma', 'h1']], igne: [['g1', 0.14, 0.52, 1.95, 4.1, 4.65, 98, 99, 1.12]] },
+    isaret: [[2.2, 4.0, 'koruma', 'h1'], [4.3, 99, 'kapali', 'g1']], igne: [['g1', 0.14, 0.52, 1.95, 4.1, 4.65, 98, 99, 1.12]] },
 ];
 const BAS = SAHNE.reduce((q, c) => [...q, kare(q.at(-1) + c.sure)], [0]), topla = (ad, f) => SAHNE.flatMap((c, i) => (c[ad] || []).map((q) => f(q, BAS[i])));
 const TEMAS = 0.16; // alan taş, yerine oturmadan bu kadar önce alınana değer
@@ -94,7 +94,8 @@ export function kamera(t) { const [x, y, z, ld, az, el, kay] = [1, 2, 3, 4, 5, 6
 
 export const storyTime = (t) => t;
 export const gidis = (m) => m.land - (m.temas ?? 0);
-export const debrisAge = (m, s) => { const a = s - gidis(m); return a < 0.06 ? a : 0.06 + (a - 0.06) * (m.dilim ? 0.9 : 0.5); }; // vuruş gerçek hızda, savrulma ağır çekim
+const CATLAK = 0.09;
+export const debrisAge = (m, s) => { const a = s - gidis(m); if (a < 0 || m.dilim) return a < 0.06 ? a : 0.06 + (a - 0.06) * 0.9; return a < CATLAK ? a * 0.3 : a < CATLAK + 0.07 ? CATLAK * 0.3 + a - CATLAK : CATLAK * 0.3 + 0.07 + (a - CATLAK - 0.07) * 0.5; }; // taş önce çatlar ve bir an öyle durur, sonra patlar; savrulma ağır çekim
 
 // --- taşlar
 export function buildPieces(fen) {
@@ -111,23 +112,24 @@ export const TABAN = { p: 0.25, r: 0.298, n: 0.298, b: 0.296, q: 0.318, k: 0.332
 const akis = (v) => { v = clamp(v); return v * v * v * (v * (6 * v - 15) + 10); }, ivme = (v) => (v <= 0 || v >= 1 ? 0 : (60 * v - 180 * v * v + 120 * v * v * v) / 5.7735); // 0..1..0..-1..0
 // yol: yatay gidişin başı ve sonu; yuk: yükseklik; kalk: yükselişin bittiği, in: alçalışın başladığı an (hepsi sürenin payı); egim: salınım; otur: son yatıklık
 const HAREKET = {
-  p: { yol: [0.08, 0.9], yuk: 0.2, kalk: 0.26, in: 0.7, egim: 0.17, otur: 0.13 }, // piyon: kısa, sert itiş
-  b: { yol: [0.08, 0.92], yuk: 0.16, kalk: 0.2, in: 0.8, egim: 0.26, otur: 0.1 }, // fil: alçaktan keser geçer
-  q: { yol: [0.1, 0.9], yuk: 0.62, kalk: 0.36, in: 0.62, egim: 0.24, otur: 0.12 }, // vezir: yüksekten süzülür
+  p: { yol: [0.1, 0.9], yuk: 0.32, kalk: 0.3, in: 0.68, egim: 0.24, otur: 0.15 }, // piyon: kısa, sert itiş
+  b: { yol: [0.08, 0.92], yuk: 0.16, kalk: 0.2, in: 0.8, egim: 0.34, otur: 0.1 }, // fil: alçaktan keser geçer
+  q: { yol: [0.08, 0.9], yuk: 0.85, kalk: 0.38, in: 0.6, egim: 0.3, otur: 0.13, tur: 0.5 }, // vezir: yüksekten, kendi ekseninde yarım dönerek süzülür
   r: { yol: [0.1, 0.92], yuk: 0.12, kalk: 0.2, in: 0.8, egim: 0.12, otur: 0.08 }, k: { yol: [0.1, 0.9], yuk: 0.2, kalk: 0.26, in: 0.7, egim: 0.1, otur: 0.08 },
   n: { yol: [0.06, 0.92], yuk: 1.45, egim: 0.34, otur: 0.12 }, // at: şahlanır, atlar, burnu önde iner
   alis: { yol: [0.06, 0.96], yuk: 0.95, kalk: 0.46, in: 0.6, egim: 0.34, otur: 0.1 }, // alış: kalkar, bir an durur, alınanın üstüne çakılır
-  mat: { yol: [0.05, 0.66], yuk: 1.35, kalk: 0.5, in: 0.8, egim: 0.24, otur: 0.07 }, // mat: karenin üstünde asılı kalır, iner
+  carp: { yol: [0.05, 0.97], yuk: 0.2, kalk: 0.24, in: 0.8, egim: 0.42, otur: 0.12 }, // çarpış: alçaktan hızlanıp omuz atar
+  mat: { yol: [0.05, 0.66], yuk: 1.4, kalk: 0.5, in: 0.82, egim: 0.28, otur: 0.07, tur: 0.5 }, // mat: karenin üstünde asılı kalır, iner
 };
 const oturus = (u) => smooth(u, 0.62, 0.86) * (1 - clamp((u - 0.88) / 0.12) ** 2);
 const yuzCevir = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export function pose(p, s) {
-  const m = p.moves.find((k) => s >= k.launch && s < k.land), B = XZ(squareAt(p, s)), out = { x: B.x, y: 0, z: B.z, lean: 0, dx: 0, dz: 1, yaw: 0, air: false }; if (!m) return out;
+  const m = p.moves.find((k) => s >= k.launch && s < k.land), B = XZ(squareAt(p, s)), out = { x: B.x, y: 0, z: B.z, lean: 0, dx: 0, dz: 1, yaw: p.type === 'q' ? 2 * Math.PI * p.moves.reduce((k, q) => k + (s >= q.land ? HAREKET[q.mate ? 'mat' : 'q'].tur : 0), 0) : 0, air: false }; if (!m) return out;
   const A = XZ(m.from), C = XZ(m.to), len = Math.hypot(C.x - A.x, C.z - A.z), dx = (C.x - A.x) / len, dz = (C.z - A.z) / len, u = (s - m.launch) / (m.land - m.launch);
-  const at = p.type === 'n' && !m.takes, h = m.mate ? HAREKET.mat : m.takes && p.type !== 'b' ? HAREKET.alis : HAREKET[p.type], v = clamp((u - h.yol[0]) / (h.yol[1] - h.yol[0])), e = akis(v);
+  const at = p.type === 'n' && !m.takes, h = m.mate ? HAREKET.mat : m.carp ? HAREKET.carp : m.takes && p.type !== 'b' ? HAREKET.alis : HAREKET[p.type], v = clamp((u - h.yol[0]) / (h.yol[1] - h.yol[0])), e = akis(v);
   const y = at ? h.yuk * Math.sin(Math.PI * clamp(0.9 * e + 0.1 * u)) ** 0.85 : h.yuk * akis(u / h.kalk) * (1 - clamp((u - h.in) / (0.97 - h.in)) ** 2.2);
   const lean = (at ? -h.egim * Math.cos(Math.PI * v) * Math.sin(Math.PI * v) ** 0.6 : h.egim * clamp(0.55 + 0.15 * len, 0.6, 1.1) * ivme(v)) - h.otur * oturus(u);
-  const yaw = at ? clamp(yuzCevir(Math.atan2(-dz, dx) - (p.yaw ?? 0)), -0.75, 0.75) * Math.sin(Math.PI * smooth(u, 0.05, 0.95)) : 0; // at, atlarken gittiği yöne döner
+  const yaw = at ? clamp(yuzCevir(Math.atan2(-dz, dx) - (p.yaw ?? 0)), -0.75, 0.75) * Math.sin(Math.PI * smooth(u, 0.05, 0.95)) : out.yaw + 2 * Math.PI * (h.tur ?? 0) * smooth(u, 0.02, 0.96); // at, atlarken gittiği yöne döner
   return { ...out, x: A.x + dx * len * e, y: Math.max(y, TABAN[p.type] * OLCEK[p.type] * Math.sin(Math.abs(lean)), 0), z: A.z + dz * len * e, lean, dx, dz, yaw, air: true };
 }
 

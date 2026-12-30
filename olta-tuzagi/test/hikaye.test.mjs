@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { Chess } from 'chess.js'; import * as THREE from 'three';
-import * as Y from '../hikaye.mjs'; import { ISARETLER } from '../isaretler.mjs'; import { NOTLAR, NOT_RENK } from '../not.mjs'; import { DEGERLER } from '../degerler.mjs'; import { boya, yolKareleri, ISARET_RENK, OK_CIZ } from '../boya.mjs';
+import * as Y from '../hikaye.mjs'; import { ISARETLER } from '../isaretler.mjs'; import { NOTLAR, NOT_RENK, ustunluk } from '../not.mjs'; import { DEGERLER } from '../degerler.mjs'; import { boya, hamleIzi, yolKareleri, ISARET_RENK, OK_CIZ } from '../boya.mjs';
 const YAZI_ALTI = 575, SON = Y.T - 1e-3, TUR = { p: 'PİYON', n: 'AT', b: 'FİL', r: 'KALE', q: 'VEZİR', k: 'ŞAH' };
 const cam = new THREE.PerspectiveCamera(Y.FOV, 1080 / 1920, 1, 200), v = new THREE.Vector3();
 function bak(t) { const p = Y.kamera(t), az = p.az * Math.PI / 180, el = p.el * Math.PI / 180; cam.position.set(p.x + p.d * Math.sin(az) * Math.cos(el), p.y + p.d * Math.sin(el), p.z + p.d * Math.cos(az) * Math.cos(el)); cam.lookAt(p.x, p.y, p.z); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); return (x, y, z) => { v.set(x, y, z).project(cam); return [540 * (1 + v.x), 960 * (1 - v.y + p.kay)]; }; }
@@ -10,7 +10,7 @@ test('hamleler kurallı, doğru numaralı ve sonu mat', () => {
   assert.ok(g.isCheckmate()); g.remove('h8'); assert.ok(!g.isCheckmate(), 'mat h8 kalesine dayanıyor');
 });
 test('"MAT TEHDİDİ" doğru: vezir h4e gelince Qh1 tek hamlede mat', () => { const g = new Chess(Y.FEN); Y.MOVES.slice(0, 7).forEach((m) => g.move(m.san)); const k = new Chess(g.fen().replace(' w ', ' b ')); assert.equal(k.move('Qh1').san, 'Qh1#'); });
-test('oklar konumdan hesaplanmış ve güncel', () => { execFileSync('python3', ['isaret.py', '--denetle'], { cwd: new URL('..', import.meta.url) }); assert.deepEqual(ISARETLER.map((i) => i.ok[0].join('')), ['h3g4', 'h5g4', 'g4f3', 'h4h1', 'h8h1']); });
+test('oklar konumdan hesaplanmış ve güncel', () => { execFileSync('python3', ['isaret.py', '--denetle'], { cwd: new URL('..', import.meta.url) }); assert.deepEqual(ISARETLER.filter((i) => i.ok.length).map((i) => i.ok[0].join('')), ['h3g4', 'h5g4', 'g4f3', 'h4h1', 'h8h1']); });
 test('taşlar doğru karelerde biter, inince dimdik durur, yol boyunca sıçramaz', () => {
   const g = new Chess(Y.FEN); Y.MOVES.forEach((m) => g.move(m.san)); Y.buildPieces(Y.FEN).forEach((p) => { if (!p.gone) { const t = g.get(Y.squareAt(p, 99)); assert.ok(t && t.type === p.type && t.color === p.color); } let o = Y.pose(p, 0); for (let s = 0; s < Y.T; s += 1 / 60) { const q = Y.pose(p, s); assert.ok(Math.hypot(q.x - o.x, q.y - o.y, q.z - o.z) < 0.5, `${p.type}${p.home} ${s.toFixed(2)}`); if (!q.air) assert.ok(q.y === 0 && q.lean === 0); o = q; } });
 });
@@ -35,9 +35,13 @@ test('değer ikonları ölçümden gelir ve her hamlede yoktur', () => {
 test('ikonlar kadrajın içinde ve yazının altında durur', () => {
   const tas = Y.buildPieces(Y.FEN); NOTLAR.forEach((n) => { const p = tas.find((q) => Y.squareAt(q, n.at) === n.kare && !(q.gone && q.gone.land <= n.at)), k = Y.XZ(n.kare); for (let t = n.at + 0.3; t < Math.min(n.son, SON) - 0.2; t += 0.1) { const f = bak(t), [x, y] = f(k.x, Y.heightOf(p), k.z), r = Math.min(84, Math.max(46, 0.34 * Math.abs(f(k.x + 0.5, Y.heightOf(p), k.z)[0] - f(k.x - 0.5, Y.heightOf(p), k.z)[0]))), cx = x + n.yan * r * 1.45, cy = y - (n.yan ? 0 : r * 1.2); assert.ok(cx - r > 0 && cx + r < 1080, `${n.san} ${t.toFixed(1)} x=${cx | 0}`); if (Y.SOZLER.some((w) => t >= w.at && t < w.son)) assert.ok(cy - r > YAZI_ALTI - 12, `${n.san} ${t.toFixed(1)} y=${cy | 0} r=${r | 0}`); } });
 });
-test('kareler doğru boyanır: çıkış köşebent, varış dolu; tehdit kırmızı, koruma mavi; matta şahın karesi kırmızı', () => {
-  Y.MOVES.forEach((m, i) => { const b = boya(m.land + 0.3); assert.ok(b[m.to].alt.dolu > 0.9 && b[m.to].alt.sil === 1, m.san); assert.ok(b[m.from].alt.kose > 0.9 && b[m.from].alt.dolu < 0.5, m.san); if (!m.ikon) assert.equal(b[m.to].alt.renk, null); else assert.equal(b[m.to].alt.renk, NOT_RENK[DEGERLER[i].not]); });
-  ISARETLER.forEach((i) => { const b = boya(i.at + OK_CIZ + 0.2); assert.equal(b[i.kare].ust.renk, ISARET_RENK[i.tur]); assert.ok(b[i.kare].ust.dolu > 0.9); }); assert.equal(boya(SON).g1.ust.renk, ISARET_RENK.tehdit);
+test('kareler doğru boyanır: çıkış oyuk, varış dolu; tehdit kırmızı, koruma mavi; matta şahın karesi kırmızı', () => {
+  Y.MOVES.forEach((m, i) => { const b = boya(m.land + 0.3); assert.ok(b[m.to].alt.dolu > 0.9 && b[m.to].alt.sil === 1, m.san); assert.ok(b[m.from].yuva > 0.6 && b[m.from].alt.dolu < 0.01, m.san); if (!m.ikon) assert.equal(b[m.to].alt.renk, null); else assert.equal(b[m.to].alt.renk, NOT_RENK[DEGERLER[i].not]); });
+  ISARETLER.filter((i) => i.ok.length).forEach((i) => { const b = boya(i.at + OK_CIZ + 0.2); assert.equal(b[i.kare].ust.renk, ISARET_RENK[i.tur]); assert.ok(b[i.kare].ust.dolu > 0.9); }); assert.equal(boya(SON).g1.ust.renk, ISARET_RENK.tehdit);
   assert.deepEqual(yolKareleri({ from: 'd8', to: 'h4' }, 'q'), ['e7', 'f6', 'g5']); assert.deepEqual(yolKareleri({ from: 'f6', to: 'g4' }, 'n'), ['f5', 'f4']);
 });
 test('taş tahtaya gömülmez, inişte düz oturur', () => { Y.buildPieces(Y.FEN).forEach((p) => p.moves.forEach((m) => { for (let s = m.launch; s < m.land; s += 1 / 240) { const q = Y.pose(p, s); assert.ok(q.y >= Y.TABAN[p.type] * Y.OLCEK[p.type] * Math.sin(Math.abs(q.lean)) - 1e-9, m.san); } const son = Y.pose(p, m.land - 1 / 240); assert.ok(Math.abs(son.lean) < 0.03 && son.y < 0.03, `${m.san} ${son.lean} ${son.y}`); })); });
+test('hamle izi taşı izler, atta L çizer, inişten sonra toplanır', () => {
+  Y.MOVES.forEach((m) => { const orta = hamleIzi((m.launch + m.land) / 2), son = hamleIzi(m.land); assert.ok(orta && orta.son > 0 && orta.bas === 0, m.san); assert.ok(son.son > son.bas, m.san); assert.equal(hamleIzi(m.land + 0.7), null, m.san); }); const [a, k, c] = hamleIzi(0.6).nokta; assert.ok((a.x === k.x) !== (a.z === k.z) && (k.x === c.x) !== (k.z === c.z));
+});
+test('üstünlük çubuğu ölçümü gösterir: hatalarda sana kayar, sonunda dolar', () => { const son = (i) => ustunluk(Y.MOVES[i].land + 0.8); assert.ok(son(3) - son(2) > 25); assert.ok(son(5) > 99 && ustunluk(SON) === 100); for (let t = 0; t < SON; t += 1 / 60) assert.ok(Math.abs(ustunluk(t + 1 / 60) - ustunluk(t)) < 4); });
