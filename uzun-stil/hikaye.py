@@ -89,10 +89,10 @@ def kare_rengi(t):
 
 
 def parca(t):
-    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no)."""
+    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no). Mat inişinden itibaren kareler canlı çizilir; levhada şahın karesi hazır kırmızıdır."""
     _, ham, _ = konumlar() if not hasattr(parca, 'o') else parca.o
     if not hasattr(parca, 'o'): parca.o = konumlar()
-    if YAKLAS[0] < t < YAKLAS[3]: return 'kamera', sum(t >= h['t1'] for h in ham)
+    if ham[-1]['t1'] <= t < YAKLAS[3]: return 'kamera', sum(t >= h['t1'] for h in ham)
     for i, h in enumerate(ham):
         if h['t0'] < t < h['t1']: return 'hamle', i
     return 'dur', sum(t >= h['t1'] for h in ham)

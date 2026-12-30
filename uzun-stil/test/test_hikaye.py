@@ -25,5 +25,12 @@ class Hikaye(unittest.TestCase):
     def test_kamera_yakin_cekim_disinda_sabit(self):
         self.assertEqual(H.kamera(1), H.GENIS); self.assertEqual(H.kamera(20), H.GENIS)
 
+    def test_duran_karede_mat_kirmizisi_tamdir(self):
+        """Levhada mat karesi tam kırmızıdır; kızarma sürerken levha kullanılırsa kırmızı bir kare yanıp söner."""
+        for f in range(int(H.SURE * H.FPS)):
+            t = f / H.FPS; tur, i = H.parca(t)
+            if tur == 'dur' and i == 4:
+                self.assertAlmostEqual(H.kare_rengi(t).get('e1', ('', 0))[1], 1, msg=f'kare {f}')
+
 
 if __name__ == '__main__': unittest.main()

@@ -133,7 +133,7 @@ class Sahne:
         """egim: tahtaya bakış açısı (90 = tam üstten); kay: kadrajı sağa/sola kaydırır."""
         y = 1 if self.taraf == 'b' else -1; e, a = math.radians(egim), math.radians(yan); h = Vector(hedef)
         yon = Vector((math.sin(a) * math.cos(e), y * math.cos(a) * math.cos(e), math.sin(e)))
-        self.kam.location = h + yon * uzak; self.kam.rotation_euler = (-yon).to_track_quat('-Z', 'Y').to_euler()
+        self.kam.location = h + yon * uzak; self.kam.rotation_euler = (-yon).to_track_quat('-Z', 'Y').to_euler('XYZ', self.kam.rotation_euler)       # +180/-180 atlaması olmasın
         self.kam.data.shift_x, self.kam.data.shift_y = kay
         self.kam.data.dof.use_dof = aciklik > 0
         if aciklik: self.kam.data.dof.focus_distance = uzak; self.kam.data.dof.aperture_fstop = aciklik
