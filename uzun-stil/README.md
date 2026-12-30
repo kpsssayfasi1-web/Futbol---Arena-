@@ -2,15 +2,19 @@
 
 Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 fps. Tahta ve taşlar Blender Cycles ile (bpy) çizilir. Uzun videoların three.js kuralının dışındadır; standart değişmedi.
 
-- `hikaye.py`: hamleler, sözler, kamera, taş hareketi, kare renkleri, ok ve çerçevelerin zamanı. `sahne.py`: tahta, taşlar, ışık, yayılan sır, kakma oklar. `uret.py`: Cycles kareleri.
-- `degerle.py`: Stockfish değerleri ve hamle hükümleri (`deger.json`). `katman.html`, `katman.cjs`: yazı katmanı ve kazanma barı. `birlestir.py`: birleştirme, video. `sfx.py`: onaylı tok ses (Ses C).
+Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel sonradan boyanır. Bu yüzden renk, ok ya da zaman değişince **yeniden çizim gerekmez**: yalnız son satır çalıştırılır (birkaç dakika). Yeniden çizim yalnız taş hareketi, diziliş, ışık veya kamera değişince gerekir.
+
+- `hikaye.py`: hamleler, sözler, kamera, taş hareketi, tozlaşma ve `OLAY` listesi (tehdit, niyet, sah, kapali, engel, red, bag).
+- `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
+- `sus.py`: hamle rozetleri ve bar (`sus/*.png`, bir kez). `katman.html`, `katman.cjs`: yazılar, bar, rozetler, maskot. `birlestir.py`: video. `sfx.py`: onaylı tok ses (Ses C).
+- `degerle.py`: Stockfish değerleri ve hamle hükümleri (`deger.json`). "Harika hamle" (!!): motorun birinci tercihi ve gerçekten taş yemliyor.
 
 ```
-pip install bpy numpy pillow python-chess; apt-get install stockfish
-python test/test_hikaye.py && python test/test_kamera.py
+pip install bpy numpy pillow scipy python-chess opencolorio OpenEXR pyoidn; apt-get install stockfish
+for t in hikaye isaret kamera bar; do python test/test_$t.py; done
 python degerle.py                                      # yalnız hamleler değişirse
-python uret.py levha && python uret.py isaret && python uret.py kareler      # yarıda kalırsa kaldığı yerden sürer
+python uret.py levha && python uret.py kareler         # yarıda kalırsa kaldığı yerden sürer
 python birlestir.py --veri && node katman.cjs && python birlestir.py --video     # cikti/uzun-stil-demo.mp4
 ```
 
-Hareketi hızlı denemek için: `python uret.py kareler --yalniz 6.6,6.9 --ornek 5 --yuzde 45` (sonra `cikti/kare` silinir).
+Hareketi hızlı denemek için: `python uret.py kareler --yalniz 6.6,6.9 --ornek 6 --yuzde 50` (sonra `cikti/kare` silinir).

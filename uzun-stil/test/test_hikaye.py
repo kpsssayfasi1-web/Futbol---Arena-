@@ -15,25 +15,19 @@ class Hikaye(unittest.TestCase):
         for h in H.konumlar()[1]:
             self.assertEqual((H.tas_yeri(h, h['t0'])[0], H.tas_yeri(h, h['t1'])[0]), (0, 1)); self.assertAlmostEqual(H.tas_yeri(h, h['t1'])[1], 0)
 
-    def test_ok_ve_cerceveler_hamle_sirasinda_yok(self):
-        for f in range(int(H.SURE * H.FPS)):
-            if H.parca(f / H.FPS)[0] != 'dur': self.assertEqual(H.isaretler(f / H.FPS), (), f'kare {f}')
-
-    def test_tas_tahtaya_girmez_ve_dik_oturur(self):
-        import math
+    def test_tas_tahtaya_girmez_dik_oturur_geri_gitmez(self):
         for h in H.konumlar()[1]:
-            for n in range(201):
-                _, z, e, _ = H.tas_yeri(h, h['t0'] + (h['t1'] - h['t0']) * n / 200); self.assertGreaterEqual(z - 0.32 * abs(math.sin(e)), -0.012, f"{h['san']} {n}")
-            self.assertAlmostEqual(H.tas_yeri(h, h['t1'])[2], 0)
+            p = [H.tas_yeri(h, h['t0'] + (h['t1'] - h['t0']) * n / 200) for n in range(201)]; self.assertTrue(all(z >= -1e-9 for _, z in p)); self.assertTrue(all(b[0] >= a[0] - 1e-9 for a, b in zip(p, p[1:])))
 
-    def test_alinan_tas_saldiran_inmeden_kaybolur(self):
+    def test_alinan_tas_saldiran_varmadan_tozlasir(self):
         for h in H.konumlar()[1]:
-            if h['alma']: self.assertEqual(H.alinan(h, h['t0'])[0], 0); self.assertGreater(H.alinan(h, h['t1'] - 0.1 * (h['t1'] - h['t0']))[2], 1.7)
+            s = h['t1'] - h['t0']; self.assertEqual(H.toz(h, h['t0'])[0], 0); self.assertGreater(H.toz(h, h['t0'] + 0.62 * s)[0], 0.8); self.assertEqual(H.toz(h, h['t1'] - 0.2 * s)[0], 1)
+            self.assertLess(h['t0'] + 0.72 * s + H.TOZ_SURE, h['t1'] + H.YERLES)        # son tane, canlı çizim bitmeden kaybolur
 
     def test_degerler_hamlelerle_ayni_sirada(self):
         import json; d = json.load(open(os.path.join(os.path.dirname(H.__file__), 'deger.json')))
         self.assertEqual([q['san'] for q in d['hamle']], [q[0] for q in H.HAMLE]); self.assertTrue(all(0 <= q['sans'] <= 100 for q in d['hamle']))
-        for q, h in zip(d['hamle'], H.HAMLE): self.assertEqual(h[4] == '??', q['hukum'] == 'Büyük hata')
+        for q, h in zip(d['hamle'], H.HAMLE): self.assertEqual(h[4], H.HUKUM[q['hukum']])
 
     def test_sozler_ust_uste_binmez(self):
         for a, b in zip(H.SOZ, H.SOZ[1:]): self.assertLessEqual(a[1], b[0])
@@ -41,11 +35,19 @@ class Hikaye(unittest.TestCase):
     def test_kamera_yakin_cekim_disinda_sabit(self):
         self.assertEqual(H.kamera(1), H.GENIS); self.assertEqual(H.kamera(20), H.GENIS)
 
-    def test_duran_karede_renkler_levhayla_ayni(self):
-        """Levha tek andır; renk hâlâ yayılırken levha kullanılırsa kare bir an yanıp söner."""
-        for f in range(int(H.SURE * H.FPS)):
-            t = f / H.FPS; tur, i = H.parca(t); dolu = lambda q: {k: v for k, v in H.kare_rengi(q).items() if v[1] > 0}
-            if tur == 'dur': self.assertEqual(dolu(t), dolu(H.durgun_an(i)), f'kare {f}')
+    def test_tahtadaki_olaylar_kurala_uygun(self):
+        """Ok ve işaretlerin söylediği şey o andaki dizilişte gerçekten doğru mu?"""
+        import chess; k = chess.parse_square; b = chess.Board(); [b.push_san(m) for m in H.ONCE]; ham = H.konumlar()[1]
+        for tur, x, t0, t1 in H.OLAY:
+            q = b.copy(); [q.push_san(h['san']) for h in ham if h['t1'] <= t0]
+            if tur in ('tehdit', 'niyet', 'sah'): self.assertIn(k(x[-1]), q.attacks(k(x[0])), (tur, x))
+            if tur == 'tehdit': self.assertNotEqual(q.color_at(k(x[0])), q.color_at(k(x[-1])))
+            if tur == 'sah': self.assertEqual(q.king(q.turn), k(x[-1])); self.assertTrue(q.is_check())
+            if tur == 'kapali': self.assertEqual({k(y) for y in x}, set(q.attacks(q.king(q.turn)))); self.assertFalse(any(m.from_square == q.king(q.turn) for m in q.legal_moves))
+            if tur == 'engel': self.assertIn(k(x[2]), chess.SquareSet(chess.between(k(x[0]), k(x[1])))); self.assertIsNotNone(q.piece_at(k(x[2])))
+            if tur == 'red': self.assertFalse(q.is_legal(chess.Move(k(x[0]), k(x[1])))); self.assertTrue(q.is_pseudo_legal(chess.Move(k(x[0]), k(x[1]))))
+            if tur == 'bag': self.assertTrue(q.is_pinned(q.color_at(k(x[1])), k(x[1]))); self.assertEqual(q.king(q.color_at(k(x[1]))), k(x[2]))
+            for h in ham: self.assertFalse(t0 < h['t0'] < t1 - 0.4, f"{tur} olayı {h['san']} başlarken sürüyor")
 
 
 if __name__ == '__main__': unittest.main()

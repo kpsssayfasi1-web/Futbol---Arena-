@@ -1,25 +1,25 @@
 {
  "motor": "Stockfish 16",
  "ilk": {
-  "sans": 52.5,
-  "yazi": "+0.4"
+  "sans": 51.3,
+  "yazi": "+0.3"
  },
  "hamle": [
   {
    "san": "a3",
    "enIyi": "e3",
-   "sans": 52.3,
+   "sans": 52.0,
    "yazi": "+0.4",
    "hukum": "İyi hamle",
-   "derinlik": 32
+   "derinlik": 26
   },
   {
    "san": "Ngxe5",
    "enIyi": "Ngxe5",
-   "sans": 51.9,
+   "sans": 52.5,
    "yazi": "+0.4",
-   "hukum": "En iyi hamle",
-   "derinlik": 34
+   "hukum": "Harika hamle",
+   "derinlik": 27
   },
   {
    "san": "axb4",
