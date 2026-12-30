@@ -71,6 +71,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
+   **Chesslab'in dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video):** tek anlatıcı maskot, gündelik dille anlatır;
+   yerinde mizah, zekice dönüş ve argo var, küfür yok; taşlar ve rakip konuşmaz (aynı dosya, bölüm 1A).
    **Shorts'un anlatım tarzı (30 Aralık 2026, kanal sahibinin kararı):** rakiple uğraşan arkadaş dili; soru ya da çelişkiyle açılır, sonuç sona
    saklanır (aynı dosya, bölüm 2A). **Hamleler çok basit olmaz (30 Aralık 2026, kanal sahibinin kararı):** konu seçilirken önce
    `node src/mekanik.js` ile ölçülür, puan izleyicinin düzeyine yetmiyorsa başka oyun ya da pozisyon seçilir (bölüm 2B).

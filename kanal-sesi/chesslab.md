@@ -6,6 +6,9 @@
 Satrancı seven, daha iyi oynamak ya da iyi bir satranç hikâyesi izlemek isteyen Türkçe izleyici.
 
 ## Nasıl konuşuyoruz?
+- **Chesslab'in dili (30 Aralık 2026, kanal sahibinin kararı; Shorts ve uzun video):** tek anlatıcı maskot, gündelik dil,
+  yerinde mizah ve argo (küfür yok), akıcı cümleler, "bizden biri" havası. Karşılıklı konuşma ve konuşan taş yok.
+  "Altı üstü bir piyon, ama tapusunu almış gibi sahipleniyor." Tam tarif: `chess-shorts/SENARYO-VE-KURGU.md` bölüm 1A.
 - Sakin, çok az duygulu, sade. İzleyiciye "sen" denir, karşı taraf "rakip"tir. Tarihi oyunlarda üçüncü kişi olabilir.
 - Şimdiki zaman, kısa cümleler (en fazla 14 kelime).
 - **Shorts (30 Aralık 2026, kanal sahibinin kararı):** tahtanın başında yanında oturan arkadaş gibi; rakiple tatlı tatlı uğraşır. İlk cümle soru ya da çelişki

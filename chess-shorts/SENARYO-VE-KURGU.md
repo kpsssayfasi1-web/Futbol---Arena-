@@ -22,6 +22,29 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | Müzik | Var, konuya göre bestelenir (`muzik/README.md`) | Var, bölüm havasına göre değişir |
 | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
 
+## 1A. Chesslab'in anlatım dili: maskot, gündelik dille (30 Aralık 2026, kanal sahibinin kararı)
+
+Kanal sahibi birçok örneği eledikten sonra bu dili seçti: "Heh bu dilde işte." Shorts ve uzun videonun ortak dilidir. Bu
+dosyada bununla çelişen anlatım kuralı varsa bu bölüm geçerlidir (eski örnek metinler de).
+
+1. **Tek anlatıcı var: maskot.** Karşılıklı konuşma, taklit, konuşan taş ya da rakibin ağzından söz yok.
+   "Rakip: Benim o!" yerine "tapusunu almış gibi sahipleniyor".
+2. **Gündelik dil,** arkadaşına kahvede anlatır gibi: "bildiğin bedava", "hiç oralı olmuyorsun", "altı üstü bir piyon".
+3. **Argo serbest, küfür ve hakaret yok:** götürüyor, cebe atıyor, tongaya basıyor, ayvayı yedi, bir at bayıldı. Aynı
+   deyim bir videoda iki kez kullanılmaz; her cümleye deyim konmaz.
+4. **Mizah hamleden çıkar.** Hamle komikse espri gelir, değilse düz anlatılır. Pozisyonla ilgisi olmayan benzetme
+   (market, otopark) yazılmaz.
+5. **Zekâ dönüştedir.** Önce söylenen bir söz sonda başka anlam kazanır: "saçma sapan" denen vezir matı tutar.
+6. **Bizden biri.** Rakiple değil, hepimizin düştüğü hâlle uğraşılır: "Dürüst olalım, biz de zamanında atladık."
+7. **Düşündüren cümle öğüt vermez,** kısa söylenir ve geçilir: "En iyi tuzak, düşerken keyif alınandır." Bölüm başına bir.
+8. **Akar.** Cümleler "da, ama, çünkü, hem de" ile bağlanır; art arda kopuk iki kelimelik laf dizilmez.
+9. **Kapanış kuru bir sözdür:** "Neyse, filin hayrını görsün."
+
+**Elenenler (yeniden önerilmez):** hamle hamle tarif, tahtayı mahalleye benzetmek, oyunu bir taşın anlatması, yalnız
+tepki veren kopuk cümleler, bilmece kurgusu, konuşan taşlar.
+
+Örnek metin: `chesslab-video/senaryo/sekiz_tuzak_metin.md`.
+
 ## 2. Her videoda geçerli anlatım kuralları
 
 `FORMATLAR.md`'deki "Anlatım dili" maddeleri (şimdiki zaman, en fazla 14 kelime, sen dili, abartı kelimesi yok)
@@ -60,7 +83,7 @@ Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne ya
    bir cevaptır, bilgi vermez.
 2. **Konuşur gibi yaz.** "İyi de", "madem öyle", "hadi", "buyur, al diyorsun" gibi bağlar serbesttir. Bir Short'ta en
    çok 3 tane; her videoda aynıları kullanılmaz.
-3. **Rakip bir karakterdir.** Ne sandığı kendi ağzından söylenir: "Aynısını yaparsam eşit kalırım diyor." Rakiple
+3. **Rakip bir karakterdir.** Ne sandığını maskot söyler (bölüm 1A): "Fili unuttun sanıyor." Rakiple
    uğraşılır, ama küçümsenmez ve ona hakaret edilmez.
 4. **Canlı fiiller:** "alıyor, gidiyor" yerine yerine göre "kapıyor, sıçrıyor, dalıyor, sıkışıyor, önüne atıyorsun".
    Cümlelerin hepsi "-yor" ile bitmez; araya kısa cümle girer: "Rakip rahat." "Bir adım daha."
@@ -70,8 +93,7 @@ Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne ya
 8. Ses sakin ve gülümseyen bir tondadır. Bağırma, abartı kelimesi, dolgu ve özet yine yoktur.
 9. **Ritim: "-yor" dizisi kurma.** Art arda en çok 4 cümle ve cümlelerin en çok %60'ı "-yor" ile biter. Ötekiler fiilsiz
    ("Atın ortada. Onunki de."), emirli ("Al bakalım.") ya da iki kelimeliktir ("Acele yok."). `verify.js` aşınca uyarır.
-10. **Rakip araya girip konuşur.** "… diyor" ile aktarılmaz, sözü doğrudan gelir: "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!"
-    Bir Short'ta 1–2 kez.
+10. *(Kalktı, 30 Aralık 2026: rakip araya girip konuşmaz, bölüm 1A.)*
 11. **Tek bir şaka, üç kez, her seferinde değişerek.** Önce kurulur, sonra bozulur, sonda ters döner. Kopyacı oyununda:
     "Onunki de." → "O da çekiyor! Can çıkar, huy çıkmaz." → "Hadi, bunu da kopyala!" Başka şaka eklenmez.
 12. **Göster, etiketleme.** "Sessiz ve güçlü bir hamle" yerine ne olduğu: "Vezirin tek bir adım atıyor. Sessizce."
@@ -240,8 +262,7 @@ Yaklaşık 8:30'luk bir video için örnek (süre hedef değildir, bölümler i�
 
 ## 4A. Uzun videonun anlatım tarzı: aynı arkadaş, daha sakin ve daha derin (30 Aralık 2026)
 
-Shorts'taki dil (bölüm 2A) uzun videoda da geçer: sen dili, rakibin kendi sözü, canlı fiil, rakibin hamlesini önceden
-söylememek. Uzun videoya özgü olanlar şunlardır:
+Dil bölüm 1A'dadır; ayrıca sen dili, canlı fiil ve rakibin hamlesini önceden söylememek (bölüm 2A) burada da geçer. Uzun videoya özgü olanlar şunlardır:
 
 **Neden:** dört uzun videomuzda izleyicinin %36–50'si ilk dakikada gitti; en sert kayıp istatistik ve özgeçmiş
 anlatılırken oldu. Üçünde, yeni bölümün ilk 20 saniyesinde kayıp 2–4 kat hızlandı. Metinlerde dakikada 9–12 kare adı
@@ -249,7 +270,7 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
 
 1. **Her bölüm başka biçimde anlatılır.** Art arda iki bölüm aynı biçimde olmaz, bir biçim videoda en çok iki kez kullanılır:
    * **ipucu:** garip bir ayrıntı gösterilir ("Bu veziri aklında tut."), sonda işe yarar
-   * **rakibin kafasının içi:** hesabı onun ağzından, sonra unuttuğu şey
+   * **rakibin hesabı:** ne düşündüğünü maskot anlatır, sonra unuttuğu şey gelir
    * **kısa fıkra:** tek özellik (cimri, aceleci), tek vuruş
    * **düşen sensin:** izleyici tuzağın öbür tarafına oturur
    * **kovalamaca:** kısa soluklu cümleler, hızlı hamleler
@@ -263,7 +284,7 @@ ve art arda 8–13 "-yor" cümlesi vardı. (4 video: ipucu, kesin kanıt değil.
 5. **Bölümler birbirini hatırlar.** Önceki bir bölümdeki an sonra bir kez geri gelir ("Aynı açılış. Bu kez intikam var.").
 6. **Ritim:** art arda en çok 4 "-yor" cümlesi, bütün metinde en çok %60. Bir bölümde uzun cümleler varsa sonraki kısadır.
 7. **Sayı abartılmaz.** Bir oran yalnız bir seviye için doğruysa o seviye söylenir; model tahmini "tahminimize göre"dir.
-8. **Son cümle videonun son nesnesine aittir:** "Piyonun vezir olmadı. Rakibin vezirini götürdü."
+8. **Son cümle videonun son nesnesine aittir:** "Mesele vezir olmak değilmiş. Bizimki olmadı, gitti rakibinkini aldı."
 
 Örnek metin: `chesslab-video/senaryo/sekiz_tuzak_metin.md`.
 
