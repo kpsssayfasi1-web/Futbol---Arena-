@@ -70,25 +70,26 @@ Anlatıcı, tahtanın başında yanında oturan bir arkadaş gibidir: sana ne ya
 8. Ses sakin ve gülümseyen bir tondadır. Bağırma, abartı kelimesi, dolgu ve özet yine yoktur.
 9. **Ritim: "-yor" dizisi kurma.** Art arda en çok 4 cümle ve cümlelerin en çok %60'ı "-yor" ile biter. Ötekiler fiilsiz
    ("Atın ortada. Onunki de."), emirli ("Al bakalım.") ya da iki kelimeliktir ("Acele yok."). `verify.js` aşınca uyarır.
-10. **Rakip araya girip konuşur.** "… diyor" ile aktarılmaz, sözü doğrudan gelir: "Ama rakip dayanamıyor: Bu sefer ilk ben alayım!"
+10. **Rakip araya girip konuşur.** "… diyor" ile aktarılmaz, sözü doğrudan gelir: "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!"
     Bir Short'ta 1–2 kez.
 11. **Tek bir şaka, üç kez, her seferinde değişerek.** Önce kurulur, sonra bozulur, sonda ters döner. Kopyacı oyununda:
-    "Onunki de." → "O da! Can çıkar, huy çıkmaz." → "Hadi, bunu da kopyala." Başka şaka eklenmez.
+    "Onunki de." → "O da çekiyor! Can çıkar, huy çıkmaz." → "Hadi, bunu da kopyala!" Başka şaka eklenmez.
 12. **Göster, etiketleme.** "Sessiz ve güçlü bir hamle" yerine ne olduğu: "Vezirin tek bir adım atıyor. Sessizce."
 13. **Asıl hamleden önce fren.** Önce herkesin oynadığı yol, sonra iki kelime, sonra sessizlik, sonra hamle.
 14. **Yüksek sesle oku.** Arkadaşına söylemeyeceğin cümle ("tek bir an bularak") yeniden yazılır.
+15. **Rakibin hamlesi kesinmiş gibi önceden söylenmez.** İzleyici haklı olarak "ya yapmazsa?" der. "O da rok atacak",
+    "atını alacak", "o da seninkini alsın" yazılmaz; rakip oynayınca söylenir: "Rok atıyorsun, o da atıyor." Bir ihtimal
+    anlatılacaksa ihtimal olarak söylenir: "vezirini araya koyup direnebilir". Rakip beklenen kalıbı bozarsa bu saklanmaz,
+    dönüş olarak kullanılır: "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!"
+16. **İzleyiciyi yönlendir, nedenini söyle.** Kritik yerde emir kipi ve bir "çünkü": "Sakın hemen piyonu alma, çünkü…"
+    Emir yalnız izleyicinin hamlesi içindir. Her cümle emir olmaz, Short'ta 3–5 tane yeter.
 
 Bu hava Türkçe satranç Shorts'larının samimi anlatımından esinlenir. Başka bir anlatıcının cümleleri, esprileri, hitapları
 ya da sesi kopyalanmaz.
 
-**Örnek (kopyacı rakip, kanal sahibinin onayladığı tarz):**
+**Örnek (kopyacı rakip, `scripts/kopyaci-rakip.json`):**
 
-> Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin? / Vezirini önüne koyarak. / Piyonunu sürüyorsun, o da
-> sürüyor. Vezirini çıkarıyorsun, o da çıkarıyor. / Şimdi vezirini rakip filin yoluna bırakıyorsun. Buyur, al diyorsun. /
-> Alsa, oyun onun. Ama o, aynısını yaparsam eşit kalırım diyor. / Ve vezirini o da kenara çekiyor. / *(0,5 sn sessizlik)* /
-> İyi de, şahını kim koruyacak? / Vezirin fili alıyor. Şah mat! / Hadi, bunu da kopyala.
-
-Örnek yalnız **dili** gösterir. Hamleleri bölüm 2B'ye göre çok basittir (0 puan), video olarak bu oyunla yapılmaz.
+> Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin? / Bozma, bırak kopyalasın. / Rok atıyorsun, o da atıyor. / Atın ortada. Onunki de. / Onun filini alıyorsun. O da seninkini. Atın geri dönüyor. Eh, onunki de. / Şimdi vezirin tek bir adım öne. Sessizce. / Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım! / Al bakalım. Ama şahını kim koruyacak? / Sen de onun atını alıyorsun ve şahının önü açılıyor. / Vezirin hemen o boşluğa dalıyor. / Rakip can havliyle şah çekiyor. / Bir daha! Bir daha! Korkma, taşlarını topla. / Şahını köşeye çek. O da çekiyor! Kaleni getir. O da getiriyor! / Can çıkar, huy çıkmaz. / Kaleler gidiyor. Sakın hemen piyonu alma, çünkü rakip vezirini araya koyup direnebilir. / Acele yok. / *(0,5 sn sessizlik)* / Son kaleni getir. Hadi, bunu da kopyala! / Kopyalayamıyor, çünkü yolda kendi veziri var. / Veziri kaçıyor. / Piyon artık senin. / Araya giriyor, onu da alıyorsun. Şah mat. / Bunun kopyası yok.
 
 ## 2B. Hamle mekaniği: doğru yetmez, güçlü de olmalı (30 Aralık 2026, kanal sahibinin kararı)
 
@@ -312,6 +313,7 @@ bu kalıp o düzene uyar.
 - [ ] Hamle mekaniği puanı seçilen düzeye yetiyor, "riskli" uyarıları çözüldü (bölüm 2B)
 - [ ] Her hamlenin mantık puanı en az 6 ve "çoğu oyuncu … oynar" uyarılarının cevabı videoda var (bölüm 2C)
 - [ ] Dil bölüm 2A'ya uyuyor: rakiple uğraşan arkadaş, canlı fiiller, taşın sahibi belli
+- [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor ("ya yapmazsa?" sorusu, bölüm 2A madde 15)
 - [ ] İlk cümle en fazla 12 kelime, soru ya da çelişki kuruyor ve sonucu söylemiyor
 - [ ] İlk kare oyunun başladığı tahta, ilk hamle ilk 3 saniyede
 - [ ] 2. sahnede tahta başka pozisyona atlamıyor

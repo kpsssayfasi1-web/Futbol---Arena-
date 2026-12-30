@@ -30,7 +30,7 @@
       ]
     },
     {
-      "say": "Rok at, o da atacak.",
+      "say": "Rok atıyorsun, o da atıyor.",
       "moves": [
         "O-O",
         "O-O",
@@ -40,17 +40,17 @@
         "Bg4"
       ],
       "glyph": "?!",
-      "tag": "Bırak kopyalasın"
+      "tag": "Ayna"
     },
     {
-      "say": "Atın ortaya geliyor. Tabii onunki de.",
+      "say": "Atın ortada. Onunki de.",
       "moves": [
         "Nd5",
         "Nd4"
       ]
     },
     {
-      "say": "Onun filini al, o da seninkini alsın. Atınla geri dön, o da dönsün.",
+      "say": "Onun filini alıyorsun. O da seninkini. Atın geri dönüyor. Eh, onunki de.",
       "moves": [
         "Nxb4",
         "Nxb5",
@@ -59,9 +59,9 @@
       ]
     },
     {
-      "say": "Şimdi tuzağı kur: vezirin tek bir adım öne.",
+      "say": "Şimdi vezirin tek bir adım öne. Sessizce.",
       "move": "Qd2",
-      "tag": "Tuzak",
+      "tag": "Sessiz hamle",
       "arrows": [
         [
           "d2",
@@ -74,9 +74,10 @@
       ]
     },
     {
-      "say": "Rakip dayanamıyor: Bu sefer ilk ben alayım!",
+      "say": "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!",
       "move": "Bxf3",
-      "glyph": "?"
+      "glyph": "?",
+      "tag": "Ayna çatlıyor"
     },
     {
       "say": "Al bakalım. Ama şahını kim koruyacak?",
@@ -161,7 +162,7 @@
       ]
     },
     {
-      "say": "Kaleler gidiyor. Şimdi sakın piyonu alma, çünkü rakip araya vezirini koyup nefes alıyor.",
+      "say": "Kaleler gidiyor. Sakın hemen piyonu alma, çünkü rakip vezirini araya koyup direnebilir.",
       "moves": [
         "Rxg8+",
         "Qxg8"
@@ -184,6 +185,9 @@
       ],
       "ringsAt": [
         3.8
+      ],
+      "lintOk": [
+        "tense"
       ]
     },
     {

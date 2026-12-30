@@ -10,6 +10,7 @@ Satrancı seven, daha iyi oynamak ya da iyi bir satranç hikâyesi izlemek istey
 - Şimdiki zaman, kısa cümleler (en fazla 14 kelime).
 - **Shorts (30 Aralık 2026, kanal sahibinin kararı):** tahtanın başında yanında oturan arkadaş gibi; rakiple tatlı tatlı uğraşır. İlk cümle soru ya da çelişki
   kurar, sonuç sona saklanır. "İyi de", "madem öyle", "buyur, al diyorsun", "hadi" gibi konuşma sözleri serbest.
+  Rakibin hamlesi kesinmiş gibi önceden söylenmez ("o da atacak" değil, "o da atıyor").
   Tam tarif ve örnek: `chess-shorts/SENARYO-VE-KURGU.md` bölüm 2A.
 - Uzun videolarda ilk cümle sonucu ya da çelişkiyi söyler.
 - Derslerde adım adım, diğer videolarda hikâye gibi.
