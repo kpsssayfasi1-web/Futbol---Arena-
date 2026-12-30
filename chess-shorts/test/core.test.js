@@ -18,6 +18,17 @@ test('spells squares for TTS and joins Turkish suffixes', () => {
   assert.strictEqual(speakSquares("vezir b2'yi alıyor"), 'vezir be ikiyi alıyor');
 });
 
+test('duygu: tek hafif etiket, seçilen cümlenin başında', () => {
+  const { fullText, duyguError } = require('../src/tts');
+  const scene = { say: 'Atın ortada. Onunki de!', duygu: 'slightly amused', duyguAt: 2 };
+  assert.strictEqual(ttsPrompt(scene), 'Atın ortada. [slightly amused] Onunki de.');
+  assert.strictEqual(ttsPrompt({ say: 'Alma.', mood: 'smile', duygu: 'serious' }), '[serious] Alma.');
+  assert.strictEqual(duyguError({ say: 'Alma.' }), null);
+  assert.match(duyguError({ say: 'Alma.', duygu: 'whispers' }), /izinsiz/);
+  assert.match(duyguError({ ...scene, duyguAt: 3 }), /2 cümle/);
+  assert.strictEqual(fullText({ scenes: [{ say: 'Bir.' }, { say: 'İki.' }, { say: 'Üç.', tag: 'Son' }] }), 'Bir. İki.\n\nÜç.');
+});
+
 test('prefixes the mood tag and honours a manual tts override', () => {
   assert.strictEqual(ttsPrompt({ mood: 'excited', say: 'Piyon c7!' }, 'energetic'), '[excited] Piyon ce yedi!');
   // calm: soft tag, no shouting, no ALL-CAPS emphasis

@@ -18,7 +18,9 @@
         "e5",
         "Nf3",
         "Nf6"
-      ]
+      ],
+      "duygu": "curious",
+      "duyguAt": 2
     },
     {
       "say": "Hiç bozma, bırak çeksin kopyasını.",
@@ -47,7 +49,9 @@
       "moves": [
         "Nd5",
         "Nd4"
-      ]
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2
     },
     {
       "say": "Filini alıyorsun, o da seninkini alıyor. Dönüyorsun, dönüyor. İnsanın kâğıdını koluyla kapatası geliyor.",
@@ -89,7 +93,8 @@
       ],
       "ringsAt": [
         1.2
-      ]
+      ],
+      "duygu": "warmly"
     },
     {
       "say": "Sen de onun atını alıyorsun. Piyonuyla geri alıyor, ama şahının kapısı açık kaldı.",
@@ -188,7 +193,9 @@
       ],
       "lintOk": [
         "tense"
-      ]
+      ],
+      "duygu": "serious",
+      "duyguAt": 2
     },
     {
       "say": "Önce son bir soru.",
@@ -216,7 +223,9 @@
       ],
       "beamsAt": [
         0.9
-      ]
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2
     },
     {
       "say": "Çekemiyor, çünkü kalesinin geleceği yerde kendi veziri oturuyor.",
@@ -261,7 +270,8 @@
       ],
       "ringsAt": [
         0.2
-      ]
+      ],
+      "duygu": "warmly"
     }
   ],
   "verify": {

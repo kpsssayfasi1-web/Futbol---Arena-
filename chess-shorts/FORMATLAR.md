@@ -781,6 +781,9 @@ Kanalın tek anlatım dili `SENARYO-VE-KURGU.md` **bölüm 1A**'dadır (30 Aral�
      * `think`, `shock` → `[curious]`
      * `worried`, `sad` → `[serious]`
      * `neutral` → etiket yok
+   * **elle duygu (30 Aralık 2026, kanal sahibinin isteği):** ton gerçekten değişiyorsa sahneye `"duygu"` yazılır:
+     `warmly`, `curious`, `serious` ya da `slightly amused`. Etiket `"duyguAt"` ile seçilen cümlenin başına gelir
+     (yazılmazsa ilk cümle). Bir Short'ta 4–6 tane yeter. Tek parça metin: `node src/tts.js scripts/<id>.json --tek`.
    * **yasak:** fısıltı (`[softly]`, `[whispers]`) ve aşırı heyecan (`[excited]`, `[dramatically]`, `[surprised]`).
      Ünlemler noktaya, BÜYÜK HARF vurgular normale çevrilir.
    * Sıfır duygu da istenmiyor; `plain` (etiketsiz) yalnızca kullanıcı isterse. `calm` ve `energetic` eski videolarda kaldı.

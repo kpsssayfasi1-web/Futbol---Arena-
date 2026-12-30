@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { COIN } = require('./coins');
+const { duyguError } = require('./tts');
 
 const ROOT = path.join(__dirname, '..');
 const RULES_SINCE = '2026-12-14';
@@ -104,6 +105,8 @@ function narrationChecks(script, out) {
         out.warnings.push(`Sahne ${i + 1}: cümle geniş zamanla bitiyor: "${s}". Olay anlatılıyorsa şimdiki zaman kullan ("geçer" değil "geçiyor"); genel söz ya da sohbetse doğru (sahneye "lintOk": ["tense"])`);
       }
     });
+    const feeling = duyguError(scene);
+    if (feeling) report(i, feeling);
     const hype = say.match(HYPE);
     if (hype) report(i, `abartı kelimesi "${hype[2]}" (efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz)`);
     const bait = say.match(COMMENT_BAIT);

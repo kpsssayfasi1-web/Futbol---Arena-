@@ -65,8 +65,38 @@ function calmText(text) {
 //   energetic: the old excited style
 const STYLES = ['minimal', 'plain', 'calm', 'energetic'];
 
+// Light feelings a script may ask for by hand (30 December 2026): "duygu" on a scene puts one tag before its
+// sentence number "duyguAt" (1 = first, the default). Used instead of the mood tag; same list as the long videos.
+const DUYGU = ['warmly', 'curious', 'serious', 'slightly amused'];
+
+function duyguError(scene) {
+  if (scene.duygu === undefined) return null;
+  if (!DUYGU.includes(scene.duygu)) return `izinsiz duygu etiketi "${scene.duygu}" (${DUYGU.join(', ')})`;
+  const count = spokenSentences(scene.say).length;
+  const at = scene.duyguAt ?? 1;
+  return Number.isInteger(at) && at >= 1 && at <= count ? null : `duyguAt ${at}: sahnede ${count} cümle var`;
+}
+
+function spokenSentences(text) {
+  return String(text || '').trim().split(/(?<=[.!?…])\s+/);
+}
+
+function withDuygu(scene) {
+  const error = duyguError(scene);
+  if (error) throw new Error(error);
+  const at = scene.duyguAt ?? 1;
+  return spokenSentences(calmText(speakSquares(scene.say)))
+    .map((s, k) => (k === at - 1 ? `[${scene.duygu}] ${s}` : s)).join(' ');
+}
+
+// The whole narration as one text for ElevenLabs; a new paragraph starts at every scene with a "tag".
+function fullText(script) {
+  return script.scenes.map((s, i) => (i === 0 ? '' : s.tag ? '\n\n' : ' ') + ttsPrompt(s, script.style)).join('');
+}
+
 function ttsPrompt(scene, style = 'minimal') {
   if (scene.tts) return scene.tts; // hand-written override wins
+  if (scene.duygu !== undefined && style === 'minimal') return withDuygu(scene);
   const text = speakSquares(scene.say || '');
   if (style === 'energetic') {
     const tag = MOOD_TAG[scene.mood || 'neutral'];
@@ -107,12 +137,13 @@ function generate(script, root) {
   });
 }
 
-module.exports = { ttsPrompt, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, MINIMAL_TAG, STYLES, VOICE_ID, MODEL_ID };
+module.exports = { ttsPrompt, fullText, duyguError, DUYGU, speakSquares, calmText, generate, MOOD_TAG, CALM_TAG, MINIMAL_TAG, STYLES, VOICE_ID, MODEL_ID };
 
-// Usage: node src/tts.js scripts/<id>.json [--generate]
+// Usage: node src/tts.js scripts/<id>.json [--generate | --tek]   (--tek: tek parça metin)
 if (require.main === module) {
   const path = require('path');
   const script = require(path.resolve(process.argv[2]));
   if (process.argv.includes('--generate')) generate(script, path.join(__dirname, '..'));
+  else if (process.argv.includes('--tek')) console.log(fullText(script));
   else script.scenes.forEach((s, i) => console.log(`${String(i + 1).padStart(2, '0')}\t${ttsPrompt(s, script.style)}`));
 }
