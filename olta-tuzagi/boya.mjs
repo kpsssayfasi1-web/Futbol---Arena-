@@ -13,7 +13,7 @@ export function yolKareleri(m, tur) {
   if (tur === 'n') { const uzun = Math.abs(df) > Math.abs(dr); return [1, 2].map((k) => (uzun ? kare(f0 + k * Math.sign(df), r0) : kare(f0, r0 + k * Math.sign(dr)))); }
   return Array.from({ length: Math.max(Math.abs(df), Math.abs(dr)) - 1 }, (_, k) => kare(f0 + (k + 1) * Math.sign(df), r0 + (k + 1) * Math.sign(dr)));
 }
-const KARE_RENK = { ...NOT_RENK, '#': '#f3e6d6', '??': '#7a0c30' };
+export const KARE_RENK = { ...NOT_RENK, '#': '#f3e6d6', '??': '#7a0c30' };
 const TASLAR = buildPieces(FEN), IZLER = MOVES.map((m) => { // her yol karesinin, taş üstünden geçerken ışıdığı an
   const p = TASLAR.find((q) => q.moves.includes(m)), k = yolKareleri(m, p.type), A = XZ(m.from), B = XZ(m.to), tam = Math.hypot(B.x - A.x, B.z - A.z);
   return k.map((sq, i) => { const pay = (i + 1) / (k.length + 1); let t = m.launch; while (t < m.land) { const q = pose(p, t); if (Math.hypot(q.x - A.x, q.z - A.z) / tam >= pay) break; t += 1 / 240; } return { sq, at: t }; });
