@@ -21,7 +21,8 @@ function gfmInit(){if(GMV.ready)return;const T=GMV.T=gfmTimes(),P=id=>GF.plies[i
     // bölüm geçişi: eski taşlar gömülür, yeni pozisyonun taşları tarama çizgisiyle yükselir
     if(nx&&nx.ch!==g.ch)g.S.state(nx.T).forEach(o=>{const p=g.S.pieces[o.id];if(p.sinkT===undefined)p.sinkT=nx.T+gfSweepInv(o.z)-0.15;});
     if(g.line<0&&g.ch>0)g.S.pieces.forEach(p=>{if(!p.promo)p.riseT=g.T+gfSweepInv(p.z0)+0.08;});});
-  const mates=GF.plies.filter(p=>p.mate&&T[p.ply]);const lm=mates[mates.length-1];GMV.mateT=lm?T[lm.ply].t+T[lm.ply].d:null;
+  const mates=GF.plies.filter(p=>p.mate&&T[p.ply]);const bl=GFV.lines.find(L=>L.banner);   // bant, işaretli cümlenin matına aittir
+  const lm=(bl&&mates.find(p=>T[p.ply].t>=bl.t0-0.01&&T[p.ply].t<=bl.t1+bl.hold+0.01))||mates[mates.length-1];GMV.mateT=lm?T[lm.ply].t+T[lm.ply].d:null;
   GMV.cam=gfmCamKeys();GMV.ready=true;}
 function gfmSegAt(t){let g=GMV.segs[0];for(const s of GMV.segs)if(t>=s.T)g=s;return g;}
 
@@ -132,7 +133,8 @@ function gfmRender(t,R,ctx,W,H){gfmInit();const T=GMV.T,ci=gfChapterAt(t),C=GF.c
   narrate(ctx,W,t,GFV.lines.map(L=>({t0:L.t0,t1:L.t1,s:L.s,hi:L.hi,mood:L.mood,sp:L.sp})));
   if(ci>0)gfmChapterCard(ctx,W,H,t,C);
   if(GFV.lines.some(L=>L.banner)){const b0=GMV.mateT+1.15,nx=GFV.lines.find(L=>L.t0>b0);   // bant sonraki cümlenin balonuyla çakışmaz
-    matBanner(ctx,W,H,t,b0,Math.min(b0+3.7,nx?nx.t0-0.5:1e9),GF.meta.banner.title,GF.meta.banner.sub);}
+    if(nx)matBanner(ctx,W,H,t,GMV.mateT+0.35,GMV.mateT+3.2,GF.meta.banner.title,GF.meta.banner.sub,262);   // video ortasında: balonun altında
+    else matBanner(ctx,W,H,t,b0,b0+3.7,GF.meta.banner.title,GF.meta.banner.sub);}
   const o=clamp((t-(GF.total-0.5))/0.5,0,1);if(o>0){ctx.fillStyle=`rgba(0,0,0,${o})`;ctx.fillRect(0,0,W,H);}}
 
 function gfmSfx(){gfmInit();const ev=[];GMV.segs.forEach(g=>g.ids.forEach(i=>{const p=GF.plies[i-1],m=GMV.T[i],land=+(m.t+m.d).toFixed(3),[x]=SQ(p.to);

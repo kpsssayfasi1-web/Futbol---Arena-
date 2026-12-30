@@ -11,10 +11,10 @@ EVAL = "sekiz-tuzak-analiz.json"
 END_TAIL = 2.2
 TEMPO = dict(chGap=0.1, lead=2.0, cardEnd=2.4, slot=0.8, moveD=0.75)
 PAUSE_MAX = dict(orta=0.20, virgul=0.28, son=0.42)
-META = dict(brand="8 AÇILIŞ TUZAĞI", banner=dict(title="ŞAH MAT", sub="8...Nd3#  ·  BUDAPEŞTE TUZAĞI"))
-MUSIC_STYLE = "saat_arena_sakin"
-MUSIC = dict(giris="gergin", budapeste="gergin", fil="sakin", cimri="sakin", sibirya="karanlik", ciger="yukselen",
-             nuh="sakin", vezir="yukselen", lasker="final")
+META = dict(brand="8 AÇILIŞ TUZAĞI", banner=dict(title="ŞAH MAT", sub="8... Ad3#  ·  BUDAPEŞTE TUZAĞI"))
+# muzik/README.md: tuzak = sinsi, merak = gizem, büyük dönüşte (düşen sensin) gerilim, feda ve final = zafer
+MUSIC = dict(giris="sinsi", budapeste="sinsi", fil="sinsi", cimri="gizem", sibirya="gerilim", ciger="zafer",
+             nuh="gizem", vezir="sinsi", lasker="zafer")
 TTS_REPLACE = []
 CARDS = {}
 
@@ -47,8 +47,8 @@ CHAPTERS = [
         dict(s="Kızmak yok: tahminimize göre yeni başlayan her üç kişiden ikisi buna balıklama atlıyor.", hi=["üç", "ikisi"], hl=["b4"]),
         dict(s="Dürüst olalım, biz de zamanında atladık.", hi=["biz", "de"]),
         dict(duygu="serious", s="Ama o fil unutulmuş falan değil, bayağı yem.", hi=["yem."]),
-        dict(s="Atın şahın dibine çöküyor. Şah mat.", mv="Nd3#", hi=["Şah", "mat."], mood="red", pause=0.4),
-        dict(s="Rakip çırpınıyor ama nafile. Vezirle alayım dese önü tıkalı, hem de kendi atıyla.", hi=["tıkalı,"], hl=["d2"]),
+        dict(s="Atın şahın dibine çöküyor. Şah mat.", mv="Nd3#", hi=["Şah", "mat."], mood="red", pause=0.4, banner=True),
+        dict(pause=0.6, s="Rakip çırpınıyor ama nafile. Vezirle alayım dese önü tıkalı, hem de kendi atıyla.", hi=["tıkalı,"], hl=["d2"]),
         dict(s="Piyonla alayım dese, karşısında senin o saçma sapan vezirin duruyor.", hi=["vezirin"], ar=[("e7", "e1", "red")]),
         dict(s="Kıpırdadığı an şahı gidiyor. Ayvayı yedi.", hi=["Ayvayı", "yedi."], hl=["e2"]),
         dict(duygu="warmly", s="Taş toplamakla oyun kazanılsaydı, satranç bu kadar can yakmazdı.", hi=["can"]),
@@ -98,7 +98,7 @@ CHAPTERS = [
         dict(s="Almazsan da vezirinin tepesinde dikiliyor.", back=18, hi=["vezirinin"], ar=[("d4", "e2", "red")]),
         dict(s="En iyi ihtimalle vezirini iki ata satıyorsun. Kelepir sayılmaz.", mv="hxg4 Nxe2+ Bxe2", hi=["iki", "ata"]),
         dict(s="Oysa atı boş verip kaleni ortaya çeksen, oyun dengedeydi.", back=16, hi=["kaleni"], ar=[("f1", "d1", "green")]),
-        dict(duygu="warmly", s="Tepene konan taşı kovalamadan önce bir sor: bu niye geldi?", hi=["niye", "geldi?"], hl=["g4"]),
+        dict(fx="abone", duygu="warmly", s="Tepene konan taşı kovalamadan önce bir sor: bu niye geldi?", hi=["niye", "geldi?"], hl=["g4"]),
     ]),
     bolum(5, "ciger", "KIZARMIŞ CİĞER", "Şah sokakta", "A", "w", book=9, lines=[
         dict(duygu="warmly", s="Moral bozmak yok, hıncını şimdi alıyorsun. Beyazlar yine sende.", mv="e4 e5 Nf3 Nc6 Bc4 Nf6", hi=["hıncını"]),

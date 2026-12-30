@@ -51,9 +51,9 @@ function mascot(ctx,W,t,reacts){if(!window.MASC)return;let bump=0,txt=null,col='
     ctx.fillStyle=col==='#f6c445'?'#141821':col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,bx+bw/2,by+bh/2+1);ctx.restore();}}
 
 // ---------- ŞAH MAT broadcast banner ----------
-function matBanner(ctx,W,H,t,t0,t1,title,sub){const q=t-t0;if(q<0||t>t1+0.5)return;const out=clamp((t1+0.5-t)/0.5,0,1);
+function matBanner(ctx,W,H,t,t0,t1,title,sub,y){const q=t-t0;if(q<0||t>t1+0.5)return;const out=clamp((t1+0.5-t)/0.5,0,1);
   ctx.save();
-  ctx.globalAlpha=out;const cy=H*0.19;const bw=lerp(0,1080,eout(clamp(q/0.45,0,1)));const bh=150,sk=40;const cx=W/2-70;const x0=cx-bw/2;
+  ctx.globalAlpha=out;const cy=y||H*0.19;const bw=lerp(0,1080,eout(clamp(q/0.45,0,1)));const bh=150,sk=40;const cx=W/2-70;const x0=cx-bw/2;
   // shadow plate
   ctx.shadowColor='rgba(0,0,0,0.55)';ctx.shadowBlur=40;ctx.beginPath();ctx.moveTo(x0+sk,cy-bh/2);ctx.lineTo(x0+bw+sk*0,cy-bh/2);ctx.lineTo(x0+bw-sk,cy+bh/2);ctx.lineTo(x0,cy+bh/2);ctx.closePath();
   const g=ctx.createLinearGradient(0,cy-bh/2,0,cy+bh/2);g.addColorStop(0,'#16223f');g.addColorStop(1,'#0a1124');ctx.fillStyle=g;ctx.fill();ctx.shadowColor='transparent';
@@ -125,7 +125,7 @@ function moveList3(ctx,t,rows){const vis=rows.filter(r=>t>=r.t);if(!vis.length)r
   ctx.textBaseline='middle';vis.forEach((r,i)=>{const cur=i===vis.length-1;const ra=clamp((t-r.t)/0.25,0,1);ctx.globalAlpha=al*ra;const yy=y+32+i*42;
     if(cur){ctx.fillStyle='rgba(246,196,69,0.18)';rr(ctx,x+8,yy-18,w-16,36,10);ctx.fill();}
     ctx.font=`600 20px ${FONT}`;ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fillText(r.n,x+18,yy);
-    ctx.font=`800 24px ${FONT}`;ctx.fillStyle=r.mate?'#f6c445':r.c==='w'?'#ffffff':'#a9bddb';ctx.fillText(r.m,x+52,yy);
+    ctx.font=`800 24px ${FONT}`;ctx.fillStyle=r.mate?'#f6c445':r.c==='w'?'#ffffff':'#a9bddb';ctx.fillText(r.m,x+52,yy,w-101);   // uzun hamle (fxg1=A) simgeye değmez
     if(r.badge)drawBadge(ctx,x+w-30,yy,15,r.badge);});ctx.restore();}
 
 // ===== ŞAH MAT variant 2: cinematic centred title =====
