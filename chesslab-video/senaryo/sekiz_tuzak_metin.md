@@ -1,4 +1,4 @@
-# En Acımasız 8 Açılış Tuzağı: konuşma metni (taslak, kanal sahibinin onayını bekliyor)
+# En Acımasız 8 Açılış Tuzağı: konuşma metni (kanal sahibi onayladı, 30 Aralık 2026)
 
 Her bölümün biçimi farklıdır. Düşme oranları: gerçek Lichess maçları (Temmuz 2014) ya da Maia-2 tahmini; metinde
 "tahminimize göre" denen yerler modeldir. Hamleler ve sonuçlar Stockfish 16 ile sınandı.
