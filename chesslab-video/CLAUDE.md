@@ -101,9 +101,9 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
 - **17 Aralık 2026 – Uzun video standardı:** bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stilindedir
   (`chess-shorts/UZUN-VIDEO-STANDARDI.md`). Tek oyun anlatan videoda tek tema; birkaç farklı pozisyon ya da taktik
   işleyen videoda her yeni pozisyona tarama geçişiyle girilir ve tahta teması değişir (A → B → C → D).
-- **18 Aralık 2026 – Süre:** her uzun video **en az 8 dakika** (kesin kural, `chess-shorts/UZUN-VIDEO-STANDARDI.md`).
-  `tools/build_gf.py` taslakta sesle tahmini süreyi yazar (~8:30 hedeflenir); `--audio` ile 8:00'in altında hata verir.
-  Süre dolguyla değil, gerçek içerikle uzatılır.
+- **30 Aralık 2026 – Süre (18 Aralık'taki en az 8 dakika kuralının yerine geçer):** video, en iyi hâli ne kadarsa o
+  kadardır; 8 dakikanın çok altına düşmez, dolgu eklenmez (`chess-shorts/UZUN-VIDEO-STANDARDI.md`).
+  `tools/build_gf.py` sesle tahmini süreyi yazar, 7 dakikanın altında yalnızca uyarır.
 - **18 Aralık 2026 – Müzik:** kanal sahibi arka plan müziği istedi. Uzun videolarda (GPT videosu hariç) özgün,
   kodla bestelenmiş, telifsiz müzik çalar (`audio/music.py`): bölüm havası senaryodaki `MUSIC` sözlüğünden gelir,
   konuşmanın ~21 dB altında durur ve konuşurken kısılır (`tools/finish_gf.py`, `--no-music` ile kapanır). Shorts müziksiz.

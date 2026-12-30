@@ -6,11 +6,10 @@ ses ve zamanlama iş akışını ve kontrolü toplar.
 
 * **Senaryo ve kurgu (29 Aralık 2026):** ilk 30 saniye, bölüm sırası, dönüşler, köprü ve bitiş `SENARYO-VE-KURGU.md`'dedir
   (bölüm 4 ve 5) ve orada yazan geçerlidir. FORMATLAR.md'deki süre ve anlatım dili kuralları da geçerliliğini korur.
-* **Süre: her uzun video en az 8 dakikadır (18 Aralık 2026, kanal sahibinin kararı).** Senaryo taslağında
-  (`python3 tools/build_gf.py`, tahmini zamanlama) toplam süre ~8:30 hedeflenir; gerçek ses tahminden yaklaşık %19
-  kısa çıkar (GPT – Fable videosunda 9,1 dk tahmin, 7,4 dk ses), rapor bu yüzden "sesle tahmini" süreyi de yazar.
-  Taslak 8 dakikanın altındaysa seslendirme metni verilmez; `--audio` ile kurulan zaman çizelgesi 8:00'in altındaysa
-  `build_gf.py` hata verir ve video çizilmez. Süre dolgu cümleyle değil, gerçek içerikle (bölüm, pozisyon, açıklama) uzatılır.
+* **Süre: en az 8 dakika kuralı kalktı (30 Aralık 2026, kanal sahibinin kararı).** Video, en iyi hâli ne kadarsa o kadardır, ama
+  8 dakikanın çok altına düşmez; süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. Gerçek ses tahminden yaklaşık
+  %19 kısa çıkar (GPT – Fable videosunda 9,1 dk tahmin, 7,4 dk ses), `python3 tools/build_gf.py` bu yüzden "sesle
+  tahmini" süreyi de yazar. 7 dakikanın altında yalnızca uyarı verir, video yine çizilir.
 * FORMATLAR.md format 6'daki eski 2B yatay düzen yerine bu dosya geçerlidir: tahta solda ve bölüm listesi sağda olmaz.
 * Çelişen yerde bu dosya geçerlidir.
 
@@ -114,8 +113,7 @@ Motorun kodla yapılan geçişi şöyle işler:
    Hamleler ve pozisyonlar python-chess ile, değerlendirmeler Stockfish ile doğrulanır.
 2. **Dopamin kontrolü (24 Aralık 2026'dan beri, senaryonun son kontrolü):** metin kanal sahibine verilmeden önce `dopamin`
    skill'iyle taranır. Yöntem ve sınırlar `SHORTS-STANDARDI.md` bölüm 3, 2. adımdaki gibidir. Uzun videoda ayrıca ilk 30 saniye ve
-   her bölümün başı ile köprü cümlesi tek tek bakılır. Değişiklikten sonra hamleler yeniden doğrulanır ve taslak süre
-   8 dakikanın altına düşmemelidir.
+   her bölümün başı ile köprü cümlesi tek tek bakılır. Değişiklikten sonra hamleler yeniden doğrulanır.
 3. Seslendirme metni kanal sahibine verilir. Ses Batuhan Altınova – Warm, model `eleven_v4`. Kanal sahibi sesi tek
    dosya olarak gönderir: `senaryo/ses/tum.mp3`.
 4. `python3 tools/align_gf.py` sesi cümlelere böler. Bölme şu kurallarla yapılır:

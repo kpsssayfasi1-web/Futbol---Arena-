@@ -30,7 +30,7 @@ TIMING = P.TIMING
 DATA_OUT = P.SDATA if SHORT else P.DATA
 HOOK_PLY = getattr(SC, "HOOK_PLY", 120)
 MAX_WORDS = 14
-LONG_MIN = 8 * 60        # uzun video en az 8 dakika (kanal sahibinin kararı, 18 Aralık 2026)
+LONG_WARN = 7 * 60       # bunun altında yalnızca uyarı (kanal sahibinin kararı, 30 Aralık 2026)
 VOICE_RATIO = 0.81       # gerçek ses / tahmini süre (GPT – Fable videosu: 444 / 547 sn)
 BOOK_PLIES = getattr(SC, "BOOK_PLIES", 16)   # GPT videosu: 1–8. hamleler kitap (Kapalı İspanyol ana yolu)
 OVERRIDE = getattr(SC, "OVERRIDE", {35: "mistake", 44: "mistake", 45: "miss", 49: "mistake", 51: "mistake", 53: "mistake",
@@ -348,13 +348,11 @@ def write_out(data, chapters, total):
     words = sum(len(tts_text(L).split()) for ch in SC.CHAPTERS for L in ch["lines"])
     rep = [f"Toplam süre: {total/60:.1f} dk ({total:.0f} sn), kelime: {words}, zamanlama: {'ses' if data['audio'] else 'tahmin'}"]
     if not SHORT:
-        if data["audio"]:
-            if total < LONG_MIN and not P.OLD:   # 17 Aralık GPT – Fable videosu (7:24) kuraldan önce
-                errors.append(f"Uzun video {total/60:.1f} dk; en az 8 dakika olmalı (FORMATLAR.md, Uzun videolar kural 1)")
-        else:
-            est = total * VOICE_RATIO
-            rep.append(f"Sesle tahmini süre: {est/60:.1f} dk ({int(est)//60}:{int(est)%60:02d})"
-                       + ("" if est >= LONG_MIN else "  ← 8 dakikanın altında: seslendirmeye geçmeden içerik ekle"))
+        est = total if data["audio"] else total * VOICE_RATIO
+        if not data["audio"]:
+            rep.append(f"Sesle tahmini süre: {est/60:.1f} dk ({int(est)//60}:{int(est)%60:02d})")
+        if est < LONG_WARN:
+            rep.append(f"UYARI: {LONG_WARN // 60} dakikanın altında. Eksik kalan gerçek içerik yoksa böyle kalır; dolgu eklenmez")
     for C in chapters:
         rep.append(f"  {C['no']:02d} {C['id']:8s} {C['T']:7.1f} → {C['end']:7.1f} sn  ({C['end']-C['T']:.0f} sn)")
     rep += ["HATA: " + e for e in errors] or ["Hata yok"]

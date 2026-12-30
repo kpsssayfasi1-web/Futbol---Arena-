@@ -18,7 +18,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 | İlk kare | Oyunun **başladığı** tahta | İlk maddenin tahtası ya da en gergin sahne |
 | İlk olay | İlk 3 saniyede bir hamle | İlk madde 12. saniyeden önce |
 | Başa dönüş | Yok | Yalnız hikâyede, bir kez, duyurulmadan |
-| Süre | Kural yok, hikâye kadar | En az 8:00, dolgusuz |
+| Süre | Kural yok, hikâye kadar | En iyi hâli ne kadarsa, dolgusuz; 8:00'in çok altına düşmez |
 | Müzik | Var, konuya göre bestelenir (`muzik/README.md`) | Var, bölüm havasına göre değişir |
 | Bitiş | Doruk ve en çok bir kısa cümle | Son bölümün doruğu, özet yok |
 
@@ -115,7 +115,7 @@ Eski sürüm mat karesiyle açılıp ilk hamleye dönüyordu ve üç hazırlık 
 
 ## 4. Uzun video: bütün türlerin ortak iskeleti
 
-Yaklaşık 8:30'luk bir video için:
+Yaklaşık 8:30'luk bir video için örnek (süre hedef değildir, bölümler içeriğe göre kısalıp uzar):
 
 | Süre | Senaryo | Kurgu |
 |---|---|---|
@@ -138,7 +138,7 @@ Yaklaşık 8:30'luk bir video için:
    "Asıl sürpriz birazdan" gibi içi boş söz yazılmaz; ileri söz videoda en çok bir kez verilir ve tutulur.
 5. **"Başa dönelim", "ilk hamleye dönelim" denmez.** Zaman değişecekse yeni cümle doğrudan o andaki olayla başlar.
 6. **Süre dolguyla tutturulmaz.** Konu seçilirken bölüm sayısı hesaplanır. Ölçü: kendi videolarımızda dakikada
-   yaklaşık 115–130 kelime, yani 8:30 için **1.000–1.100 kelime**. Eksikse yeni bölüm eklenir.
+   yaklaşık 115–130 kelime, yani 8 dakika için **920–1.040 kelime**. Metin daha kısaysa ve anlatılacak gerçek bir şey kalmadıysa öyle kalır.
 7. **Bölüm sırası gücüne göre kurulur:** en iyi ikinci başta, en zayıf ortadan sonra, en iyi sonda.
 8. **Bölüm adları** açıklamada tam saatleriyle yazılır; ilki 0:00'dır ve "Giriş" diye boş bir bölüm açılmaz.
 
@@ -234,7 +234,7 @@ bu kalıp o düzene uyar.
 - [ ] Hiçbir pozisyonda bir dakikadan uzun kalınmıyor
 - [ ] "Başa dönelim", "asıl sürpriz birazdan", "özetle" yok
 - [ ] Deneyde genel sonuç sondan önce söylenmiyor
-- [ ] Taslak yaklaşık 1.000–1.100 kelime, tahmini süre 8:30 civarı
+- [ ] Süre en iyi hâli ne kadarsa o kadar: 8 dakikanın çok altında değil, dolgu yok
 - [ ] Son cümle doruğa ait; özet ve veda yok
 
 ## 8. Görsel stil çalışmasına bırakılanlar

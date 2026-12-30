@@ -17,7 +17,7 @@ const { alignScript } = require('./align');
 const ROOT = path.join(__dirname, '..');
 const MOVE_DUR = 0.34;
 const SHORTS_MAX = 180; // seconds: YouTube's own Shorts limit (3 min). Our Shorts have no duration rule (2026-12-18).
-const LONG_MIN = 8 * 60; // seconds; every long video is at least 8 min (channel owner's rule, 2026-12-18; FORMATLAR.md "Uzun videolar")
+const LONG_WARN = 7 * 60; // seconds; below this a long video only gets a warning (channel owner's rule, 2026-12-30; FORMATLAR.md "Uzun videolar")
 // olumlu işaretlerde kısa, hoş bir ses; olumsuz işaretlerde (?!, ?, ??) ses yok (kanal sahibi, 2026-12-14)
 const GLYPH_SFX = { '!!': 'brilliant', '!': 'good', '★': 'good', '!?': 'good' };
 
@@ -233,8 +233,8 @@ async function main() {
   }
   if (timeline.meta.layout === 'landscape' && audio.voice) {
     const min = (timeline.duration / 60).toFixed(1);
-    if (timeline.duration < LONG_MIN) {
-      throw new Error(`Uzun video ${min} dk; en az ${LONG_MIN / 60} dk olmalı (FORMATLAR.md, "Uzun videolar" kural 1). Dolgu değil, içerik ekle.`);
+    if (timeline.duration < LONG_WARN) {
+      console.warn(`UYARI: Uzun video ${min} dk, ${LONG_WARN / 60} dk'nın altında. Eksik kalan gerçek içerik yoksa böyle kalır; dolgu eklenmez.`);
     }
   }
 

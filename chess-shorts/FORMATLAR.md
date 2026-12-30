@@ -540,7 +540,7 @@ ve onun tutmadığı tek bir pozisyon.
 > Chesslab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
 
-## Uzun videolar (yatay, en az 8 dakika)
+## Uzun videolar (yatay)
 
 > **Uzun video görsel standardı (17 Aralık 2026):** her yeni uzun video `UZUN-VIDEO-STANDARDI.md`'deki görünümle
 > (`chesslab-video/` 3B motoru, referans: GPT-6.3 – Fable 5.2 videosu) üretilir. Tek oyunda tek tahta teması; farklı
@@ -558,13 +558,11 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
 
 ### YouTube kuralları (her uzun videoda)
 
-1. **Süre: her uzun video en az 8 dakikadır (18 Aralık 2026, kanal sahibinin kararı; kesin kural).** 8 dakika ve
-   üstündeki videolara YouTube ara reklam (mid-roll) koyabilir. Konu seçilirken ve bölümler planlanırken 8+ dakikayı
-   dolduracak içerik baştan planlanır (yeterli bölüm, yeterli pozisyon, gerçek bilgi). Süre dolgu cümleyle
-   uzatılmaz; içerik yetmiyorsa yeni bölüm, pozisyon ya da açıklama eklenir. Taslak (tahmini zamanlama) 8 dakikanın
-   altındaysa seslendirmeye geçilmez; gerçek ses tahminden kısa çıkabildiği için taslakta ~8:30 hedeflenir.
-   `render.js` (2B/eski düzen) ve `chesslab-video/tools/build_gf.py --audio` (3B uzun video) 8 dakikanın altındaki
-   seslendirilmiş uzun videoyu üretmez.
+1. **Süre: en az 8 dakika kuralı kalktı (30 Aralık 2026, kanal sahibinin kararı).** Video, en iyi hâli ne kadarsa o kadardır,
+   ama 8 dakikanın çok altına düşmez: konu ve bölümler buna yetecek zenginlikte seçilir. 8 dakika ve üstündeki
+   videolara YouTube ara reklam (mid-roll) koyabilir. Süreyi tutturmak için cümle, sahne ya da bölüm eklenmez.
+   `render.js` (2B/eski düzen) ve `chesslab-video/tools/build_gf.py` (3B uzun video) 7 dakikanın altında yalnızca
+   uyarır, videoyu yine üretir.
 2. **İlk 30 saniye (giriş):** YouTube'un elde tutma raporundaki "Giriş" ölçüsü 30. saniyedir. 29 Aralık 2026'dan beri
    giriş video türüne göre `SENARYO-VE-KURGU.md` bölüm 5'teki gibidir: sıralamada ilk madde 12. saniyeden önce başlar,
    deneyde yöntem 60. saniyeden sonra gelir, hikâye en gergin sahneyle açılır.
@@ -869,9 +867,8 @@ taşıyor." → … → "Siyah kalenin şah çekecek karesi kalmadı. Piyon vezi
    * `dogrulama/<id>.md` (hatasız doğrulama raporu)
    * `GECMIS.md`'ye yeni satır
    * `npm test` geçer; değişiklikler commit edilip `main`'e gönderilir.
-11. **Süre:** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. **Uzun video en az 8 dakika** (18 Aralık 2026, kanal sahibinin kararı; ara reklam açılsın diye):
-    konu ve bölümler 8+ dakikayı dolduracak zenginlikte seçilir, dolgu cümle eklenmez; içerik yetmiyorsa yeni bölüm,
-    pozisyon ya da açıklama eklenir. Ayrıntı "Uzun videolar" bölümünde, kural 1.
+11. **Süre:** Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz. **Uzun videoda en az 8 dakika kuralı kalktı** (30 Aralık 2026, kanal sahibinin kararı):
+    video, en iyi hâli ne kadarsa o kadardır; 8 dakikanın çok altına düşmez, dolgu eklenmez. Ayrıntı "Uzun videolar" bölümünde, kural 1.
 
 12. **Tahta teması, taş seti ve animasyonlar (2026-12-08'den beri):**
    * **Tema ve taş seti her videoda Claude seçer** (kanal sahibi bu seçimi Claude'a bıraktı). Format türüne ve videonun

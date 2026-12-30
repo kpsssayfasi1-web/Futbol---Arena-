@@ -20,8 +20,8 @@
 * Uzun videodan kesit artık zorunlu değil. Konusu Shorts'a uygunsa yapılır; o zaman uzun videodan sonra, 20:00'de
   çıkar ve **İlgili video** alanına o uzun video yazılır. Diğer Shorts'ta İlgili video, konusuna en yakın yayındaki
   uzun videodur.
-* **Uzun video en az 8 dakika (18 Aralık 2026, kanal sahibinin kararı).** Ara reklam 8:00'de açılır; dolgu eklenmez,
-  içerik baştan 8+ dakikaya göre planlanır.
+* **Uzun videoda en az 8 dakika kuralı kalktı (30 Aralık 2026, kanal sahibinin kararı).** Video, en iyi hâli ne kadarsa o kadardır;
+  8 dakikanın çok altına düşmez (ara reklam 8:00'de açılır), dolgu eklenmez.
 
 ## Tempo basamakları (29 Aralık 2026, kanal sahibinin onayıyla)
 
@@ -103,7 +103,7 @@ Her pazar kilitli filtrelerle arama yapılır (`claude/wonderful-pascal-4rwtr4` 
 | 22 Ara Sal | 18:00 | Ders | Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası | SEN DE YAPIYORSUN | |
 | 25 Ara Cum (24'ünden kaydı) | 18:00 | Deney | Stockfish'i Taş Taş Soyduk: Nerede Kırılıyor? | KAÇ TAŞTA KIRILIR? | Handikap serisinin 2. videosu. `tas-tas`: 100 maç oynandı (`maclar/soyma/`), video hazır (8:03), 25 Aralık'ta teslim edildi. |
 | 26 Ara Cmt | 13:00 | Deney | İki Fil mi, İki At mı? Asırlık Tartışmayı Stockfish Çözüyor | FİL Mİ, AT MI? | 13 Aralık'ta "8 At vs 8 Piyon" yerine geldi. |
-| 30 Ara Çar (29'undan kaydı) | 18:00 | Sıralama | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor | 10 SEVİYE MAT | Hazır yedek `kolaydan-imkansiza` (7:05; yayından önce gerçek içerikle 8 dakikanın üstüne çıkarılacak). Aynı gün tek Short çıkar (12:00); hafif Short atlanır. 5 Açılış Tuzağı'nın yerine; tuzak konusu 31 Aralık'a taşındı. |
+| 30 Ara Çar (29'undan kaydı) | 18:00 | Sıralama | Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor | 10 SEVİYE MAT | Hazır yedek `kolaydan-imkansiza` (7:05; uzatılmadan yayınlanır, 30 Aralık 2026, kanal sahibinin kararı). Aynı gün tek Short çıkar (12:00); hafif Short atlanır. 5 Açılış Tuzağı'nın yerine; tuzak konusu 31 Aralık'a taşındı. |
 | 31 Ara Per | **13:00** | Sıralama | En Acımasız 8 Açılış Tuzağı | EN ACIMASIZ 8 | Yağız Kaan – Topalov üretilmediği için yerine geldi. Lichess açılış istatistikleri kullanılabilir. Yılbaşı gecesi olduğu için 13:00. Topalov videosu bitmişse o çıkar. |
 | 2 Oca Cmt | 13:00 | Deney | Beyazla Başlamak Hile mi? 20 Maçlık Test | BEYAZ HİLE Mİ? | Tam güçte çoğu oyun berabere biter; deney farklı güç seviyeleriyle kurulur. |
 | 5 Oca Sal | 18:00 | Kural | Satrançta !! ? ?? İşaretleri Ne Demek? | !! NE DEMEK? | Beraberlikten Kurtaran 5 Oyun Sonu'nun yerine. Oyun sonları Shorts'a taşındı. |

@@ -93,11 +93,10 @@ Kullanıcı **"Chesslab için uzun video yapalım."** yazınca önce `chess-shor
 (6, 29–42) seç, FORMATLAR.md'deki "Uzun videolar" kurallarına ve senaryoda `chess-shorts/SENARYO-VE-KURGU.md` bölüm 4–5'e uy:
 selamlama ve yöntem anlatan giriş yok, sıralamada ilk madde 12. saniyeden önce, her bölümde bir dönüş, sonda özet yok.
 
-**Uzun video süresi (18 Aralık 2026, kanal sahibinin kararı): her uzun video en az 8 dakikadır (8:00 ve üstü), kesin kural.**
-Ara reklam 8 dakikada açılır. Bu yüzden konu ve bölümler baştan 8+ dakikayı dolduracak zenginlikte seçilir; içerik
-yetmiyorsa dolgu cümle değil, gerçek bilgi taşıyan yeni bölüm, pozisyon ya da açıklama eklenir. Senaryo taslağında
-(tahmini zamanlama) süre 8 dakikanın altına düşüyorsa seslendirmeye geçilmez; gerçek ses tahminden kısa çıkabildiği
-için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in altındaysa çizilmez.
+**Uzun video süresi (30 Aralık 2026, kanal sahibinin kararı): en az 8 dakika kuralı kalktı; video, en iyi hâli ne kadarsa o kadardır.**
+Süre 8 dakikanın çok altına da düşmesin: konu ve bölümler buna yetecek zenginlikte seçilir (ara reklam 8:00'de açılır),
+ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın altında araçlar yalnızca uyarır, video yine
+üretilir; uyarı çıkarsa eksik kalan gerçek içerik var mı diye bir kez bakılır.
 
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
@@ -110,7 +109,7 @@ için taslakta yaklaşık 8:30 hedeflenir. Video, ses geldikten sonra 8:00'in al
 - **Tekrar yok:** konu seçmeden önce `GECMIS.md`'deki konulara ve başlıklara bak; aynı konu, mat deseni ya da ana fikir
   başka kılıkta yeniden işlenmez. `verify.js` aynı başlangıç pozisyonunu, ekran başlığını ya da YouTube başlığını başka
   bir senaryoda bulursa hata verir (bilerek eski pozisyonları toplayan derleme videoda `"verify": { "allowRepeat": true }`).
-- **Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz.** Uzun video yatay, **en az 8 dakika** (18 Aralık 2026), dolgusuz. Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
+- **Shorts'ta süre kuralı yok (18 Aralık 2026, kanal sahibinin kararı): anlatım ne kadar sürüyorsa video o kadardır; süreyi tutturmak için cümle, sahne ya da duraklama eklenmez, çıkarılmaz.** Uzun video yatay, dolgusuz; süresi en iyi hâli ne kadarsa o kadar (30 Aralık 2026). Yayın takvimi ve kredi bütçesi `YAYIN-PLANI.md`'de.
 - Pozisyonlar özgün kurgulanır ve Stockfish ile (derinlik ≥ 24) doğrulanır; hamleler `chess.js` ile geçerli olmalı.
 - **Hata payı yok:** her video `node src/verify.js scripts/<id>.json` ile hamle hamle doğrulanır (hamleler, matlar,
   anlatımdaki "tek kare / çifte şah / d6'daki piyon" iddiaları, Stockfish'e göre en iyi hamleler). `render.js` bunu

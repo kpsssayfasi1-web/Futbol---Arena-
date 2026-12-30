@@ -18,4 +18,4 @@ Satrancı seven, daha iyi oynamak ya da iyi bir satranç hikâyesi izlemek istey
 Doğrulanmamış hamle, sonuç ya da sayı. Hamleler Stockfish ve `verify.js` ile, tarihî bilgiler kaynağıyla sınanır.
 
 ## Biçim
-Kanal adı Chesslab, ekranda CHESSLAB. Short'ta süre kuralı yok, uzun video en az 8 dakika.
+Kanal adı Chesslab, ekranda CHESSLAB. Short'ta da uzun videoda da süre kuralı yok: video en iyi hâli ne kadarsa o kadar; uzun video 8 dakikanın çok altına düşmez.
