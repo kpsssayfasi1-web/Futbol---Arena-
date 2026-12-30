@@ -118,7 +118,7 @@ def hamle_izi(b, t):
         son = ham[i + 1]['t0'] if i + 1 < len(ham) else 1e9; a = 1 - float(yum((t - son) / 0.30)); s = h['t1'] - h['t0']; r = R[h['deger']]; yon = _yon(h['nereden'], h['nereye'])
         if a <= 0: continue
         gelen = R['niyet']; q = float(yum((t - h['t1'] + 0.02) / 0.22)); ilk = gelen * (1 - q) + r * q         # taş havadayken nötr turkuaz; değer ancak inince belli olur
-        b.kare(h['nereden'], ilk, float(yum((t - h['t0'] - 0.10) / (0.75 * s))) * 1.0, yon, 0.42 * a, 0.97 * a, 0.45)
+        b.kare(h['nereden'], ilk, float(yum((t - h['t0'] - 0.10) / (0.75 * s))) * 1.0, yon, (0.42 + 0.34 * q * (h['deger'] == 'hata')) * a, 0.97 * a, 0.45)        # seyrek kırmızı mavi karede mora döner
         b.kose(h['nereye'], gelen, float(yum((t - h['t0'] - 0.05) / 0.25) * (1 - yum((t - h['t1'] + 0.03) / 0.16))), 0.43 + 0.17 * (1 - cik((t - h['t0']) / s)))
         b.kare(h['nereye'], r, float(yum((t - h['t1'] + 0.05) / 0.36)), yon, 0.80 * a, 0.92 * a)
 
@@ -136,7 +136,7 @@ def olay(b, t, tur, k, t0, t1):
         yon = _yon(k[-2], k[-1]); g = cik((q - 0.55) / 0.30); vur = max(0, 1 - abs(q - 0.95) / 0.14); b.kare(k[-1], R['tehdit'], float(yum((q - 0.42) / 0.38)), yon, (0.78 + 0.14 * nabiz(q, 2.1)) * a, (0.86 + 0.14 * nabiz(q, 2.1)) * a)
         c = float(yum((t - H.SAH_OKU_BITER) / 0.32)); b.ok(k, R['tehdit'], uz, dolu, a * (1 - c), max(cek, c), 0.50, isik); b.kose(k[-1], R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.28 * (1 - g) - 0.03 * vur, 0.030, 0.20, False)
     elif tur == 'kapali':        # şahın kaçabileceği kareler sırayla kapanır
-        for n, x in enumerate(k): g = float(yum((q - 0.16 * n) / 0.24)); b.kare(x, R['kapali'], g, _yon(x, 'e1'), 0.72 * a, 0.52 * a); b.kose(x, R['tehdit'], g * a, 0.43 + 0.12 * (1 - g), 0.020, 0.15)
+        for n, x in enumerate(k): g = float(yum((q - 0.16 * n) / 0.24)); b.kare(x, R['kapali'], g, _yon(x, 'e1'), 0.93 * a, 0.86 * a); b.kose(x, R['tehdit'], g * a, 0.43 + 0.12 * (1 - g), 0.020, 0.15)
     elif tur == 'engel':         # k: almak isteyen taş, almak istediği taş, araya giren. Yol taşların arkasında kaldığı için karelerle anlatılır
         yon = _yon(k[0], k[1]); b.kare(k[0], R['erik'], float(yum(q / 0.35)), yon, 0.62 * a, 0.90 * a); g = cik((q - 0.35) / 0.40); b.kare(k[1], R['erik'], float(yum((q - 0.35) / 0.35)), yon, 0.70 * a, 0.88 * a); b.halka(k[1], R['krem'], min(g * 2, 1) * a, 0.405 + 0.05 * (1 - g), yon=yon, acik=g)
         g = cik((q - 0.95) / 0.38); b.kare(k[2], R['altin'], float(yum((q - 0.90) / 0.30)), (-yon[0], -yon[1]), 0.92 * a, 0.97 * a); b.kose(k[2], R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.26 * (1 - g), 0.030, 0.20, False)
