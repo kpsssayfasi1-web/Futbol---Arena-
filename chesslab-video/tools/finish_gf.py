@@ -74,7 +74,9 @@ def static_loudness(wav, target=-15.0):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", wav, "-af", "ebur128", "-f", "null", "-"],
                        check=True, capture_output=True, text=True).stderr
     i = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-    return f"volume={target - i:.2f}dB,alimiter=limit=0.84:attack=4:release=60:level=disabled"
+    # sınırlayıcı 192 kHz'de çalışır: AAC'ye çevrilince tepeler 0 dB'yi aşmasın
+    return (f"volume={target - i:.2f}dB,aresample=192000,"
+            "alimiter=limit=0.76:attack=4:release=60:level=disabled,aresample=48000")
 
 
 def main():
