@@ -57,7 +57,7 @@ class Film:
         if tur == 'dur': g = isaretler(t, s.P, s.levha[i], s.bos, s.maske[i])
         elif tur == 'kamera': g = oku(ad)
         else:
-            x0, y0, x1, y1 = s.pen[i]; r = oku(ad); h, w = r.shape[:2]; y0 = min(y0, HH - h); x0 = min(x0, W - w); g = s.levha[i].copy(); n = 26       # pencerenin kenarı yumuşak karışır, dikiş görünmez
+            x0, y0, x1, y1 = s.pen[i]; r = oku(ad); h, w = r.shape[:2]; y0 = y1 - h; g = s.levha[i].copy(); n = 26       # pencerenin kenarı yumuşak karışır, dikiş görünmez; Blender yuvarlarken üstten satır eksiltir, alt kenar sabittir
             u = np.minimum(np.arange(w), np.arange(w)[::-1]) / n; v = np.minimum(np.arange(h), np.arange(h)[::-1]) / n; a = np.clip(np.minimum(*np.meshgrid(u, v)), 0, 1)[..., None]
             g[y0:y0 + h, x0:x0 + w] = g[y0:y0 + h, x0:x0 + w] * (1 - a) + r * a
         k = oku(f'{C}/yazi/{f:05d}.png', 'RGBA'); a = k[..., 3:] / 255; g = g * (1 - a) + k[..., :3] * a
