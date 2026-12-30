@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri — kopyaci-rakip
 
-Video: `output/kopyaci-rakip.mp4` (88 sn) · Kapak: `output/kopyaci-rakip_kapak.jpg`
+Video: `output/kopyaci-rakip.mp4` (96 sn) · Kapak: `output/kopyaci-rakip_kapak.jpg`
 
 ## Başlık önerileri
 
@@ -25,8 +25,6 @@ Videoda:
 Not: "Üç kişiden ikisi" oranı, insan hamlelerini tahmin eden Maia-2 modelinin sonucudur (1100-1900 puan arası, 11...Fxf3 yaklaşık %66). Ölçüm değil, tahmindir. Hamleler Stockfish ile doğrulandı.
 
 Chesslab: satrancın en ilginç anları. Abone ol!
-
-Satranç taşları: Colin M.L. Burnett (cburnett), GPLv2+
 
 #satranç #chess #chesslab #satrançtuzağı #açılış #dörtataçılışı #satrançtaktikleri
 ```

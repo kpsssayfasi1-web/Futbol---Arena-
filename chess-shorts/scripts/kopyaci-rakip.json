@@ -74,7 +74,7 @@
         ],
         "at": -0.2,
         "hold": 5.2,
-        "zoom": 0.95,
+        "zoom": 0.9,
         "wide": true
       }
     },
@@ -99,7 +99,7 @@
         ],
         "at": -0.2,
         "hold": 3.6,
-        "zoom": 0.95,
+        "zoom": 0.9,
         "wide": true
       }
     },
@@ -126,7 +126,7 @@
         ],
         "at": -0.2,
         "hold": 5.2,
-        "zoom": 0.95,
+        "zoom": 0.9,
         "wide": true
       }
     },
@@ -149,7 +149,7 @@
         ],
         "at": -0.2,
         "hold": 4,
-        "zoom": 0.95,
+        "zoom": 0.9,
         "wide": true
       }
     },
@@ -188,7 +188,7 @@
         ],
         "at": -0.2,
         "hold": 6.8,
-        "zoom": 0.95,
+        "zoom": 0.9,
         "wide": true
       }
     },
@@ -214,7 +214,17 @@
       ],
       "movesAt": [
         2.4
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 6.2,
+        "zoom": 0.9,
+        "wide": true
+      }
     },
     {
       "say": "Rakip kopyayı bırakıp atını yiyor. İlk kez kendi aklına uydu, keşke uymasaydı.",
@@ -232,7 +242,17 @@
       ],
       "ringsAt": [
         4.0
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 5.7,
+        "zoom": 0.95,
+        "wide": true
+      }
     },
     {
       "say": "Ayıplamak yok: tahminimize göre üç kişiden ikisi burada aynısını yapıyor.",
@@ -250,7 +270,17 @@
         1.2,
         3.0
       ],
-      "duygu": "warmly"
+      "duygu": "warmly",
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 4.9,
+        "zoom": 0.95,
+        "wide": true
+      }
     },
     {
       "say": "Sen de onun atını alıyorsun. Piyonuyla geri alıyor, ama şahının kapısı açık kaldı.",
@@ -305,7 +335,17 @@
       "tag": "Son çare",
       "movesAt": [
         0.45
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 2.4,
+        "zoom": 0.95,
+        "wide": true
+      }
     },
     {
       "say": "Filini veriyor bir şah, atını veriyor bir şah daha. İkisi de cebe.",
@@ -324,7 +364,17 @@
         2.3,
         3.05,
         3.8
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 5.1,
+        "zoom": 0.95,
+        "wide": true
+      }
     },
     {
       "say": "Şahını köşeye çekiyorsun. Bil bakalım rakip ne yapıyor? Kaleni getiriyorsun, onunki de hazır.",
@@ -431,7 +481,17 @@
       "duyguAt": 2,
       "movesAt": [
         0.6
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 3.7,
+        "zoom": 0.9,
+        "wide": true
+      }
     },
     {
       "say": "Çekemiyor, çünkü kalesinin geleceği yerde kendi veziri oturuyor.",
@@ -448,7 +508,17 @@
       "ringsAt": [
         1.2,
         2.5
-      ]
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 4.4,
+        "zoom": 0.9,
+        "wide": true
+      }
     },
     {
       "say": "Vezirini kaçırıyor.",
