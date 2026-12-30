@@ -6,13 +6,13 @@
   "board": "adacayi",
   "pieces": "klasik",
   "keywords": [
-    "kopyala",
-    "kopya"
+    "kopya",
+    "kopyasını"
   ],
   "source": "Dört At Açılışı, İspanyol simetrik yol. Hamleler gerçekçilik ölçümünden geçti: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 11...Fxf3 oyuncuların yaklaşık %66'sının, 12...gxf6 %91'inin seçimi (Maia-2, 1100-1900). 20.Vxf6+ yerine 20.Kg1 kazancı büyütür (Stockfish derinlik 20: +5,4 ve +1,4).",
   "scenes": [
     {
-      "say": "Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin?",
+      "say": "Rakip bütün hamlelerini kopyalıyor. Peki kendi kopyanı nasıl yeneceksin?",
       "moves": [
         "e4",
         "e5",
@@ -21,7 +21,7 @@
       ]
     },
     {
-      "say": "Bozma, bırak kopyalasın.",
+      "say": "Hiç bozma, bırak çeksin kopyasını.",
       "moves": [
         "Nc3",
         "Nc6",
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "say": "Rok atıyorsun, o da atıyor.",
+      "say": "Rok atıyorsun, o da atıyor. Filinle atını sıkıştırıyorsun, o da seninkini.",
       "moves": [
         "O-O",
         "O-O",
@@ -43,14 +43,14 @@
       "tag": "Ayna"
     },
     {
-      "say": "Atın ortada. Onunki de.",
+      "say": "Atın ortaya zıplıyor. Onunki de, hiç utanmadan.",
       "moves": [
         "Nd5",
         "Nd4"
       ]
     },
     {
-      "say": "Onun filini alıyorsun. O da seninkini. Atın geri dönüyor. Eh, onunki de.",
+      "say": "Filini alıyorsun, o da seninkini alıyor. Dönüyorsun, dönüyor. İnsanın kâğıdını koluyla kapatası geliyor.",
       "moves": [
         "Nxb4",
         "Nxb5",
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "say": "Şimdi vezirin tek bir adım öne. Sessizce.",
+      "say": "Elin hemen atı yemeye gidiyor, ama sen vezirini bir adım ileri alıyorsun. Öylesine bir hamle gibi.",
       "move": "Qd2",
       "tag": "Sessiz hamle",
       "arrows": [
@@ -74,13 +74,13 @@
       ]
     },
     {
-      "say": "Ve rakip ilk kez kopyalamıyor: Bu sefer ilk ben alayım!",
+      "say": "Rakip kopyayı bırakıp atını yiyor. İlk kez kendi aklına uydu, keşke uymasaydı.",
       "move": "Bxf3",
       "glyph": "?",
       "tag": "Ayna çatlıyor"
     },
     {
-      "say": "Al bakalım. Ama şahını kim koruyacak?",
+      "say": "Ayıplamak yok: tahminimize göre üç kişiden ikisi burada aynısını yapıyor.",
       "rings": [
         [
           "g8",
@@ -92,14 +92,14 @@
       ]
     },
     {
-      "say": "Sen de onun atını alıyorsun ve şahının önü açılıyor.",
+      "say": "Sen de onun atını alıyorsun. Piyonuyla geri alıyor, ama şahının kapısı açık kaldı.",
       "moves": [
         "Bxf6",
         "gxf6"
       ]
     },
     {
-      "say": "Vezirin hemen o boşluğa dalıyor.",
+      "say": "Hani şu öylesine oynadığın vezir vardı ya? Soluğu şahın dibinde alıyor.",
       "move": "Qh6",
       "focus": {
         "squares": [
@@ -112,13 +112,13 @@
       }
     },
     {
-      "say": "Rakip can havliyle şah çekiyor.",
+      "say": "Rakip panikle şah çekiyor.",
       "move": "Ne2+",
       "glyph": "?",
       "tag": "Son çare"
     },
     {
-      "say": "Bir daha! Bir daha! Korkma, taşlarını topla.",
+      "say": "Filini veriyor bir şah, atını veriyor bir şah daha. İkisi de cebe.",
       "moves": [
         "Kh1",
         "Bxg2+",
@@ -129,7 +129,7 @@
       ]
     },
     {
-      "say": "Şahını köşeye çek. O da çekiyor! Kaleni getir. O da getiriyor!",
+      "say": "Şahını köşeye çekiyorsun. Bil bakalım rakip ne yapıyor? Kaleni getiriyorsun, onunki de hazır.",
       "moves": [
         "Kh1",
         "Kh8",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "say": "Can çıkar, huy çıkmaz.",
+      "say": "Huylu huyundan vazgeçmez.",
       "rings": [
         [
           "h1",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "say": "Kaleler gidiyor. Sakın hemen piyonu alma, çünkü rakip vezirini araya koyup direnebilir.",
+      "say": "Kaleler gidiyor. Bedava piyonu sakın alma, çünkü rakip vezirini araya koyup işi uzatabilir.",
       "moves": [
         "Rxg8+",
         "Qxg8"
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "say": "Acele yok.",
+      "say": "Önce son bir soru.",
       "pause": 0.5,
       "rings": [
         [
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "say": "Son kaleni getir. Hadi, bunu da kopyala!",
+      "say": "Öbür kaleni de getiriyorsun. Buyursun, bunu da çeksin.",
       "move": "Rg1",
       "glyph": "!!",
       "beams": [
@@ -216,13 +216,10 @@
       ],
       "beamsAt": [
         0.9
-      ],
-      "lintOk": [
-        "tense"
       ]
     },
     {
-      "say": "Kopyalayamıyor, çünkü yolda kendi veziri var.",
+      "say": "Çekemiyor, çünkü kalesinin geleceği yerde kendi veziri oturuyor.",
       "rings": [
         [
           "a8",
@@ -239,23 +236,23 @@
       ]
     },
     {
-      "say": "Veziri kaçıyor.",
+      "say": "Vezirini kaçırıyor.",
       "move": "Qf8",
       "glyph": "??"
     },
     {
-      "say": "Piyon artık senin.",
+      "say": "O piyonu şimdi alabilirsin, hem de şah çekerek.",
       "move": "Qxf6+"
     },
     {
-      "say": "Araya giriyor, onu da alıyorsun. Şah mat.",
+      "say": "Vezirini araya koyuyor, ama artık arkanda kalen var. Onu da alıyorsun, şah mat.",
       "moves": [
         "Qg7",
         "Qxg7#"
       ]
     },
     {
-      "say": "Bunun kopyası yok.",
+      "say": "Kopya çekmek iyi hoş da, arada soruyu da okuyacaksın.",
       "rings": [
         [
           "h8",
