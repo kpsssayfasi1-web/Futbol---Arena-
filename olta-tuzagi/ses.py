@@ -4,7 +4,7 @@ import json, os, re, subprocess, sys, wave
 import numpy as np
 from ses_c import thud_c  # kanalın onaylı hamle sesi (main: chesslab-video/audio/sfx.py)
 SR, KOK = 48000, os.path.dirname(os.path.abspath(__file__)); CIKTI = os.path.join(KOK, 'cikti'); os.makedirs(CIKTI, exist_ok=True)
-Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,IGNELER:s.IGNELER,SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs'),n=await import('./not.mjs'),b=await import('./boya.mjs');console.log(JSON.stringify({OK_CIZ:b.OK_CIZ,NOTLAR:n.NOTLAR,T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,IGNELER:s.IGNELER,SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
 sys.path.insert(0, os.path.join(KOK, 'muzik'))  # kanalın bestecisi, main dalındaki muzik/ klasörünün kopyası
 from bestele import bestele
 T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
@@ -49,7 +49,14 @@ for m in MV:
     if m.get('takes'): te = m['land'] - m['temas']; ekle(fx, yanki(kirilma(0.85), 0.2)[:, :int(1.0 * SR)] * np.linspace(1, 0, int(1.0 * SR)) ** 0.7, te, 1, pan); ekle(fx, darbe(0.7, 66, 32, 0.9), te)
 ekle(fx, darbe(1.9, 62, 27, 1.9), MAT)
 for q in Y['RENKLER'][1:]: ekle(fx, akis(0.55, 180, 1500, 0.30, 0.35), q['at'])  # renk yayılırken kısık hava
-for q in Y['ISTEK']: ekle(fx, yanki(bant(gurultu(0.2), 900, 3800) * np.hanning(int(0.2 * SR)) * 0.16, 0.1), q['at'])  # ok çizilirken kalem
+for q in Y['ISTEK']:  # ok: kısık bir hışırtıyla uzanır, hedefe değince karesi dolar (tehdit pes, koruma tok ve yumuşak)
+    ekle(fx, akis(Y['OK_CIZ'], 500, 2600, 0.20, 0.7), q['at']); notalar = [(196, 0.5), (207.7, 0.4), (392, 0.12)] if q['tur'] == 'tehdit' else [(293.7, 0.5), (440, 0.35), (587.3, 0.15)]
+    ekle(fx, yanki(tini(notalar, 0.7, 6, 0.26, 0.006), 0.25), q['at'] + Y['OK_CIZ'] * 0.72)
+# değer ikonu: madalyon dönerek gelir (ince metal), sonra değerini söyler: iyi hamle yükselir, hata yarım ses iner, mat pes çan
+SES_NOT = {'!!': [587.3, 880, 1174.7], '!': [587.3, 880], '!?': [622.3, 830.6], '?!': [440, 415.3], '?': [349.2, 329.6], '??': [311.1, 220], '#': [146.8, 220]}
+for q in Y['NOTLAR']:
+    ekle(fx, yanki(bant(gurultu(0.3), 3500, 9000) * np.hanning(int(0.3 * SR)) * 0.10, 0.1), q['at'], 1, 0.4 * q['yan'])
+    for i, f in enumerate(SES_NOT[q['not']]): ekle(fx, yanki(tini([(f, 0.6), (2 * f, 0.2), (3.01 * f, 0.07)], 1.0, 4.2, 0.24, 0.004), 0.3), q['at'] + 0.16 + 0.11 * i)
 for q in Y['IGNELER']: ekle(fx, makara(q['in_'] - q['at'], 0.4), q['at']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), q['in_'] - 0.05)
 for h in Y['HATLAR']:  # hat kare kare aydınlanır: kısık, giderek yükselen cam sesi
     for i in range(8): ekle(fx, yanki(tini([(440 * 2 ** (i * 2 / 12), 0.4), (880 * 2 ** (i * 2 / 12), 0.15)], 0.5, 7, 0.16), 0.3), h['git'] + (h['son'] - h['git']) * (i + 0.5) / 8, 1, -0.2)

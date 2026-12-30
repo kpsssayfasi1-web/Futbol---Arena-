@@ -9,13 +9,17 @@ Kurallar (`npm test` denetler):
 - Her hamlenin kalkış ve varış karesi hamle boyunca kadrajdadır.
 - Her perdenin rengi vardır: safran (yem), kırmızı (hata), zümrüt (açık hat), kobalt (vezir), bordo (mat). Yeni renk, vuruşun olduğu kareden daire olarak yayılır.
 - Büyük sözler taşlara değmez. Karelerin içine yazı yazılmaz.
-- Son hamlenin kareleri setin kendi renginin açık tonudur. Oklar mattır: kırmızı tehdit, mavi koruma.
+- Kareler hamleyi anlatır (`boya.mjs`): taşın geçtiği kareler kısa süre aydınlanır, çıkış karesi boş köşebent olur, varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin açık tonudur.
+- Oklar (`ok.mjs`) hacimli ve mattır: kırmızı tehdit, mavi koruma. Hedefe değince hedef karesi okun renginde dolar. Yerleri python-chess ile hesaplanır.
+- Değer ikonları (`!! ! !? ?! ? ?? #`, `ikon.mjs`) her hamlede değil, `ikon` yazılan hamlede çıkar. Hangi ikon olduğunu Stockfish belirler (`deger.py`), elle yazılmaz.
+- Her taşın hareketi kendine özgüdür (`HAREKET`); inişte önce kenarı değer, sonra düz oturur.
 - Taşlar titremez, iz ya da silüet bırakmaz; şah devrilmez.
 
 Dosyalar:
 - `hikaye.mjs`: sahneler, renkler (`SETLER`, `RENKLER`), hamleler, kamera yolu (`YOL`)
 - `set.mjs`, `taslar.mjs`, `tepki.mjs`: stüdyo ve tahta, taşlar ve kırıklar, komşu taşların tepkisi
-- `esya.mjs`, `isaret.py`, `isaretler.mjs`: sözler ve olta iğnesi, oklar
+- `esya.mjs`: sözler ve olta iğnesi
+- `isaret.py` → `isaretler.mjs`, `deger.py` → `degerler.mjs`: konumdan hesaplanan oklar ve hamle değerleri; `not.mjs`: ikon ve renk eşlemesi
 - `katman.mjs`, `maskot.js`: konuşma balonu, hamle hapı, ilerleme çizgisi, maskot
 - `son.mjs`, `main.mjs`: son renk ve renk dairesi, kare çizimi
 - `ses.py`, `ses_c.py`, `muzik/`: ses kurgusu, onaylı "Ses C", kendi bestemiz
@@ -24,6 +28,7 @@ Dosyalar:
 ```
 npm install
 npm test
+python3 isaret.py && python3 deger.py   # hamleler değişince (gerek: python-chess, stockfish)
 python3 ses.py                    # cikti/ses.wav, cikti/zarf.json
 node ciz.cjs --kare 0,6.1,18.5    # kontrol kareleri
 node ciz.cjs --video --n 6        # cikti/olta-tuzagi.mp4 (4 çekirdekte yaklaşık 35 dakika; yarıda kalırsa sürer)

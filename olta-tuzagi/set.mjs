@@ -5,8 +5,10 @@ import { SETLER } from './hikaye.mjs';
 export const W = 1080, H = 1920, KAT = +(new URLSearchParams(globalThis.location?.search).get('kat') || 1), GW = Math.round(W * KAT), GH = Math.round(H * KAT); // W, H: tasarım ölçüsü; GW, GH: çizilen piksel
 export const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 export const zar = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const dogrusal = (h) => new THREE.Color(h);
 const RENK = Object.fromEntries(Object.entries(SETLER).map(([k, v]) => [k, v.map((h) => { const c = new THREE.Color(h); return new THREE.Vector3(c.r, c.g, c.b); })]));
-const kareDoku = () => { const t = new THREE.DataTexture(new Uint16Array(256), 8, 8, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.NearestFilter; t.needsUpdate = true; return t; };
+const KAT_SAYISI = 5; // kare dokusunun katları: durum [iz, odak, -, -], alt renk+dolum, alt yön+saydamlık+köşebent/çerçeve, üst renk+dolum, üst yön+saydamlık+çerçeve
+const kareDoku = () => { const t = new THREE.DataTexture(new Uint16Array(8 * 8 * KAT_SAYISI * 4), 8, 8 * KAT_SAYISI, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.NearestFilter; t.needsUpdate = true; return t; };
 export const U = { uFon: { value: new THREE.Vector3() }, uAcik: { value: new THREE.Vector3() }, uKoyu: { value: new THREE.Vector3() }, uDerin: { value: new THREE.Vector3() }, uKare: { value: kareDoku() }, uAyna: { value: null }, uOlcu: { value: new THREE.Vector2(GW, GH) }, uTit: { value: new THREE.Vector2() }, uHat: { value: new THREE.Vector3() }, uKis: { value: 0 }, uVur: { value: new THREE.Vector3() } };
 export const KREM = 'vec3(1.0,0.90,0.76)';
 const FON = `uniform vec3 uFon,uDerin; uniform vec2 uOlcu; vec3 fon(vec2 f){ vec2 p=(f/uOlcu-vec2(0.5,0.60))*vec2(0.92,1.05); float r=length(p); vec3 c=mix(uFon*1.22+0.015,uFon,smoothstep(0.0,0.34,r)); return mix(c,uDerin,smoothstep(0.26,0.86,r)); }`;
@@ -17,6 +19,16 @@ export function isikYamasi(sh, ao) {
     .replace('#include <aomap_fragment>', `reflectedLight.indirectDiffuse*=0.5*(${ao}); reflectedLight.directDiffuse*=mix(1.0,${ao},0.45); reflectedLight.indirectSpecular*=mix(0.25,1.0,${ao});`).replace('#include <common>', `#include <common>\nvarying vec3 vDw; ${FON}`);
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDw;').replace('#include <begin_vertex>', '#include <begin_vertex>\n{ vec4 dw=vec4(position,1.0);\n#ifdef USE_INSTANCING\n dw=instanceMatrix*dw;\n#endif\n vDw=(modelMatrix*dw).xyz; }');
 }
+// mine kakma kare. d: [renk, dolum ilerlemesi], e: [yön açısı, saydamlık, köşebent, çerçeve]. Işığı tahtayla birlikte alır, parlamaz
+const MINE = `float yuvar(vec2 p, float k, float r){ vec2 q=abs(p)-(k-r); return length(max(q,0.0))+min(max(q.x,q.y),0.0)-r; }
+void kat(inout vec3 kare, vec4 d, vec4 e, inout float mine){
+  if(e.y+e.z+e.w<=0.001) return; vec2 y=vec2(cos(e.x),sin(e.x)); float s=yuvar(yp,0.452,0.05), boy=abs(y.x)+abs(y.y), u=dot(yp,y)/boy+0.5, uc=d.a*1.16-0.08; vec3 renk=d.r<0.0?uVur:d.rgb, cizgi=vec3(1.0,0.965,0.90);
+  float dolu=smoothstep(0.004,-0.004,s)*smoothstep(uc+0.03,uc-0.03,u)*e.y;
+  float pah=smoothstep(-0.05,0.0,s); vec2 n=abs(yp.x)>abs(yp.y)?vec2(sign(yp.x),0.0):vec2(0.0,sign(yp.y)); vec3 ton=renk*(1.0+0.10*(0.5-length(yp))+pah*0.30*dot(n,vec2(-0.75,0.66))); /* ince pah: mine kareye oturur */
+  ton+=cizgi*0.35*smoothstep(0.10,0.0,abs(u-uc))*step(d.a,0.995); /* dolarken önünde giden aydınlık kenar */
+  kare=mix(kare,ton,dolu); mine=max(mine,dolu);
+  float bant=smoothstep(0.004,-0.002,abs(s+0.030)-0.0125), aci=fract(atan(yp.x,-yp.y)/6.28318+0.5), kose=step(0.20,min(abs(yp.x),abs(yp.y)));
+  float c=bant*max(kose*e.z,step(aci,e.w)*step(0.002,e.w)*e.y); kare=mix(kare,cizgi,c*0.92); mine=max(mine,c); }`;
 export function setKur(sahne, R) {
   // fon: zemin ile duvar dikişsiz; tek renk ışık geçişi
   const fon = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: 'void main(){ gl_Position=vec4(position.xy,1.0,1.0); }', fragmentShader: `${FON} void main(){ gl_FragColor=vec4(fon(gl_FragCoord.xy),1.0); }` })); fon.frustumCulled = false; fon.renderOrder = -10; sahne.add(fon);
@@ -25,13 +37,13 @@ export function setKur(sahne, R) {
   const m = new THREE.MeshStandardMaterial({ color: '#fff', roughness: 0.2, envMapIntensity: 0.5 });
   m.onBeforeCompile = (sh) => {
     isikYamasi(sh, '1.0');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uAcik,uKoyu,uHat,uVur; uniform float uKis; uniform sampler2D uKare,uAyna; uniform vec2 uTit; vec2 yp; vec4 kv; float ic,oluk;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec3 uAcik,uKoyu,uHat,uVur; uniform float uKis; uniform sampler2D uKare,uAyna; uniform vec2 uTit; vec2 yp; vec4 kv; float ic,oluk,mine; ${MINE}`)
       .replace('#include <color_fragment>', `vec2 g=vDw.xz+4.0, id=clamp(floor(g),0.0,7.0); yp=g-id-0.5; vec2 al=abs(vDw.xz); ic=step(max(al.x,al.y),4.0)*step(-0.004,vDw.y); float ke=max(abs(yp.x),abs(yp.y)); oluk=smoothstep(0.487,0.4955,ke)*ic; kv=texelFetch(uKare,ivec2(id),0);
-        vec3 kare=mix(uAcik,uKoyu,mod(id.x+id.y,2.0)); kare=mix(kare,uVur,kv.r*0.86);
-        kare=mix(kare,uVur*1.1,kv.b*smoothstep(0.40,0.41,ke)*smoothstep(0.482,0.472,ke));
+        vec3 kare=mix(uAcik,uKoyu,mod(id.x+id.y,2.0)); kare=mix(kare,uVur,kv.r*0.55);
+        mine=0.0; { ivec2 k=ivec2(id); kat(kare,texelFetch(uKare,k+ivec2(0,8),0),texelFetch(uKare,k+ivec2(0,16),0),mine); kat(kare,texelFetch(uKare,k+ivec2(0,24),0),texelFetch(uKare,k+ivec2(0,32),0),mine); }
         diffuseColor.rgb=mix(uKoyu*0.80,kare,ic); diffuseColor.rgb*=1.0-0.55*oluk; { float e=max(al.x,al.y), c=smoothstep(4.045,4.052,e)*smoothstep(4.082,4.075,e)*step(-0.004,vDw.y); diffuseColor.rgb=mix(diffuseColor.rgb,uVur,c*0.8); } /* tahtanın çevresinde ince kakma çizgi */`)
       .replace('#include <opaque_fragment>', `{ float u=step(0.9,normalize((vec4(normal,0.0)*viewMatrix).xyz).y); float fr=0.035+0.55*pow(1.0-clamp(normalize(cameraPosition-vDw).y,0.0,1.0),3.6); vec2 q=gl_FragCoord.xy/uOlcu; q.x=1.0-q.x; vec4 ay=texture2D(uAyna,q+uTit); outgoingLight=mix(outgoingLight,ay.rgb/max(ay.a,0.01),ay.a*fr*u);
-        float dx=vDw.x+3.5, on=uHat.z>0.5?smoothstep(uHat.x+0.15,uHat.x-0.5,vDw.z):smoothstep(uHat.x-0.15,uHat.x+0.5,vDw.z); outgoingLight+=mix(diffuseColor.rgb,uAcik,0.45)*${KREM}*uHat.y*on*ic*1.35*smoothstep(0.52,0.47,abs(dx))*(1.0-kv.r)*(1.0-0.75*smoothstep(0.3,0.8,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))); outgoingLight*=1.0-uKis*(1.0-kv.g*ic)*0.52; outgoingLight*=1.0-0.93*kv.a*ic; }\n#include <opaque_fragment>`);
+        float dx=vDw.x+3.5, on=uHat.z>0.5?smoothstep(uHat.x+0.15,uHat.x-0.5,vDw.z):smoothstep(uHat.x-0.15,uHat.x+0.5,vDw.z); outgoingLight+=mix(diffuseColor.rgb,uAcik,0.45)*${KREM}*uHat.y*on*ic*1.35*smoothstep(0.52,0.47,abs(dx))*(1.0-mine)*(1.0-0.75*smoothstep(0.3,0.8,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))); outgoingLight*=1.0-uKis*(1.0-kv.g*ic)*0.52; }\n#include <opaque_fragment>`);
   };
   const blok = new THREE.Mesh(new RoundedBoxGeometry(8.7, 0.5, 8.7, 5, 0.07), m); blok.position.y = -0.25; blok.receiveShadow = blok.castShadow = true; sahne.add(blok);
   const harf = (s, x, z) => { const c = tuval(96, 96), g = c.getContext('2d'); g.font = '700 74px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(s, 48, 53); const q = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, m: { value: new THREE.CanvasTexture(c) } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: 'varying vec2 u; uniform sampler2D m; uniform vec3 uAcik; void main(){ gl_FragColor=vec4(uAcik*0.9,texture2D(m,u).a*0.85); }' })); q.position.set(x, 0.003, z); sahne.add(q); return q; };
@@ -48,6 +60,9 @@ export function setKur(sahne, R) {
     renk(ad) { const [f, a, k, d, v] = RENK[ad]; U.uFon.value.copy(f); U.uAcik.value.copy(a); U.uKoyu.value.copy(k); U.uDerin.value.copy(d); U.uVur.value.copy(v); golge.material.color.setRGB(d.x * 0.35, d.y * 0.35, d.z * 0.35); sahne.environment = ORTAM[ad]; sahne.environmentIntensity = 0.95; dolgu.forEach((l) => l.color.setRGB(0.62 + 0.38 * f.x, 0.62 + 0.38 * f.y, 0.62 + 0.38 * f.z)); },
     isik(i, N, jx, jz, kaleK) { const a = 122 * Math.PI / 180, el = 0.80; ana.target.position.set(0, 0, 0); ana.position.set(Math.sin(a) * Math.cos(el) * 19 + jx, 19 * Math.sin(el), Math.cos(a) * Math.cos(el) * 19 + jz); /* ışık dünyada sabit: kamera gezerken gölgeler kaymaz */ kale.intensity = 5 * kaleK;
       dolgu.forEach((l, k) => { const j = i * 2 + k, y = Math.sqrt(1 - ((j + 0.5) / (2 * N)) * 0.93), q = Math.sqrt(1 - y * y), b = j * 2.399963 + 0.4; l.position.set(q * Math.cos(b) * 15, y * 15, q * Math.sin(b) * 15); }); },
-    kareler(sq, adlar) { adlar.forEach((n, i) => { D.image.data[i * 4] = h(sq[n][0]); D.image.data[i * 4 + 1] = h(sq[n][1]); D.image.data[i * 4 + 2] = h(sq[n][2]); D.image.data[i * 4 + 3] = h(sq[n][3]); }); D.needsUpdate = true; },
+    kareler(b, adlar, odakta) { // b: boya.mjs
+      const yaz = (kat, i, v) => v.forEach((x, j) => { D.image.data[(kat * 64 + i) * 4 + j] = h(x); }), YOK = [0, 0, 0, 0];
+      adlar.forEach((n, i) => { const q = b[n]; yaz(0, i, [q?.iz ?? 0, +odakta(n), 0, 0]); [q?.alt, q?.ust].forEach((k, j) => { if (!k) { yaz(1 + 2 * j, i, YOK); yaz(2 + 2 * j, i, YOK); return; } const c = k.renk ? dogrusal(k.renk) : null; yaz(1 + 2 * j, i, [...(c ? [c.r, c.g, c.b] : [-1, 0, 0]), k.sil]); yaz(2 + 2 * j, i, [Math.atan2(k.yon[1], k.yon[0]), k.dolu, k.kose, k.cerceve]); }); }); D.needsUpdate = true;
+    },
   };
 }

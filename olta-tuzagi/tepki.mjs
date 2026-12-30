@@ -1,9 +1,8 @@
 // Taşların tepkisi: oynanmayan taşlar da olan biteni gösterir. Her tepki tek bir ağır harekettir; taş titremez, kare kıpırdamaz.
 // yaklas: saldıran ya da koruyan taş hedefine doğru eğilir. cekil: hedefteki taş saldırana döner ve geriye yaslanır. egil: şah başını eğer ve öyle kalır; tabanı tahtada düz durur, devrilmez.
 // darbe: alınan taşın yakınındakiler ve matta köşedeki taşlar bir kez yaslanıp yerine oturur.
-import { MOVES, TEPKI, XZ, clamp, smooth, gidis, pose, squareAt } from './hikaye.mjs';
-const TABAN = { p: 0.25, r: 0.298, n: 0.298, b: 0.296, q: 0.318, k: 0.332 }; // taş bu yarıçaptaki kenarının üstünde devrilir gibi yatar
-const EGIM = { yaklas: 0.15, cekil: 0.19, egil: 0.36 }, DON_EN_COK = 1.0, DARBE = { menzil: 2.4, guc: 0.1, mat: 0 };
+import { MOVES, TABAN, TEPKI, XZ, clamp, smooth, gidis, pose, squareAt } from './hikaye.mjs';
+const EGIM = { yaklas: 0.12, cekil: 0.14, egil: 0.36 }, DON_EN_COK = 1.0, DARBE = { menzil: 2.4, guc: 0.1, mat: 0 };
 const birim = (x, z) => { const l = Math.hypot(x, z) || 1; return [x / l, z / l]; };
 const vur = (s, a, kalk, dur, otur) => smooth(s, a, a + kalk) * (1 - smooth(s, a + kalk + dur, a + kalk + dur + otur)); // bir kez yatar, durur, oturur
 const ACI_FARK = (a) => Math.atan2(Math.sin(a), Math.cos(a));
