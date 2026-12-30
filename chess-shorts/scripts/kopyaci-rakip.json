@@ -1,0 +1,225 @@
+{
+  "id": "kopyaci-rakip",
+  "title": "KOPYACI RAKİP",
+  "subtitle": "Açılış Tuzağı",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "kopyala",
+    "kopya"
+  ],
+  "source": "Dört At Açılışı, İspanyol simetrik yol. Hamleler gerçekçilik ölçümünden geçti: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 11...Fxf3 oyuncuların yaklaşık %66'sının, 12...gxf6 %91'inin seçimi (Maia-2, 1100-1900). 20.Vxf6+ yerine 20.Kg1 kazancı büyütür (Stockfish derinlik 20: +5,4 ve +1,4).",
+  "scenes": [
+    {
+      "say": "Rakibin her hamleni kopyalıyor. Peki onu nasıl yeneceksin?",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6"
+      ]
+    },
+    {
+      "say": "Kopyalayamayacağı tek bir an bularak.",
+      "moves": [
+        "Nc3",
+        "Nc6",
+        "Bb5",
+        "Bb4"
+      ]
+    },
+    {
+      "say": "Şahını saklıyorsun, o da saklıyor.",
+      "moves": [
+        "O-O",
+        "O-O",
+        "d3",
+        "d6",
+        "Bg5",
+        "Bg4"
+      ],
+      "glyph": "?",
+      "tag": "Ayna"
+    },
+    {
+      "say": "Atın ortaya sıçrıyor, onunki de.",
+      "moves": [
+        "Nd5",
+        "Nd4"
+      ]
+    },
+    {
+      "say": "Onun filini kapıyorsun, o da seninkini. Atın geri dönüyor, onunki de.",
+      "moves": [
+        "Nxb4",
+        "Nxb5",
+        "Nd5",
+        "Nd4"
+      ]
+    },
+    {
+      "say": "Şimdi vezirini sessizce bir adım öne alıyorsun.",
+      "moves": [
+        "Qd2"
+      ],
+      "arrows": [
+        [
+          "d2",
+          "h6",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        1.8
+      ]
+    },
+    {
+      "say": "Rakip sıkılıyor. Bu kez ilk ben alayım diyor, atını kapıyor.",
+      "moves": [
+        "Bxf3"
+      ],
+      "tag": "Kopya bitti",
+      "glyph": "?"
+    },
+    {
+      "say": "İyi de, şahını kim koruyacak? Filin onun atını kapıyor, şahının önü açılıyor.",
+      "moves": [
+        "Bxf6",
+        "gxf6"
+      ],
+      "rings": [
+        [
+          "g8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        1.2
+      ]
+    },
+    {
+      "say": "Vezirin açılan kapıya dayanıyor.",
+      "moves": [
+        "Qh6"
+      ],
+      "focus": {
+        "squares": [
+          "h6",
+          "g8"
+        ],
+        "at": 0.3,
+        "hold": 2.2,
+        "zoom": 1.2
+      }
+    },
+    {
+      "say": "Rakip direniyor.",
+      "move": "Ne2+",
+      "glyph": "?",
+      "tag": "Son çare"
+    },
+    {
+      "say": "Üç kez şah çekiyor, iki taşını veriyor.",
+      "moves": [
+        "Kh1",
+        "Bxg2+",
+        "Kxg2",
+        "Nf4+",
+        "Nxf4",
+        "exf4"
+      ]
+    },
+    {
+      "say": "Şahını köşeye saklıyorsun. O da saklıyor! Kaleni getiriyorsun. O da getiriyor!",
+      "moves": [
+        "Kh1",
+        "Kh8",
+        "Rg1",
+        "Rg8"
+      ],
+      "tag": "Yine kopya"
+    },
+    {
+      "say": "Kaleler gidiyor. Piyonu şahla almak cazip, ama rakip vezirini araya koyup oyunu uzatıyor.",
+      "moves": [
+        "Rxg8+",
+        "Qxg8"
+      ],
+      "arrows": [
+        [
+          "h6",
+          "f6",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        2.4
+      ],
+      "pause": 0.5
+    },
+    {
+      "say": "Sen son kaleni getiriyorsun.",
+      "move": "Rg1",
+      "glyph": "!!",
+      "beams": [
+        [
+          "g1",
+          "g8",
+          "blue"
+        ]
+      ],
+      "beamsAt": [
+        0.9
+      ]
+    },
+    {
+      "say": "Bunu kopyalayamıyor. Kendi veziri yolu kapatıyor.",
+      "rings": [
+        [
+          "a8",
+          "yellow"
+        ],
+        [
+          "g8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.3,
+        1.7
+      ]
+    },
+    {
+      "say": "Vezir kaçıyor.",
+      "move": "Qf8",
+      "glyph": "??"
+    },
+    {
+      "say": "Şimdi piyonu şahla kapıyorsun.",
+      "move": "Qxf6+"
+    },
+    {
+      "say": "Veziri araya giriyor. Vezirin onu da alıyor. Şah mat!",
+      "moves": [
+        "Qg7",
+        "Qxg7#"
+      ]
+    },
+    {
+      "say": "Hadi, bunu da kopyala.",
+      "rings": [
+        [
+          "h8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.2
+      ]
+    }
+  ],
+  "verify": {
+    "tolerance": 100
+  }
+}
