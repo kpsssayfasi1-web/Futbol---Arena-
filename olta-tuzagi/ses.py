@@ -1,0 +1,70 @@
+"""Olta Tuzağı'nın sesi: anlatım kesitleri + sentezlenmiş stüdyo sesleri (hazır ses dosyası kullanılmaz).
+python3 ses.py → cikti/ses.wav (-14 LUFS, stereo) ve cikti/zarf.json (maskotun dudak senkronu). Gerek: numpy, ffmpeg, node"""
+import json, os, re, subprocess, sys, wave
+import numpy as np
+from ses_c import thud_c  # kanalın onaylı hamle sesi (main: chesslab-video/audio/sfx.py)
+SR, KOK = 48000, os.path.dirname(os.path.abspath(__file__)); CIKTI = os.path.join(KOK, 'cikti'); os.makedirs(CIKTI, exist_ok=True)
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs');console.log(JSON.stringify({T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,IGNELER:s.IGNELER,SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
+sys.path.insert(0, os.path.join(KOK, 'muzik'))  # kanalın bestecisi, main dalındaki muzik/ klasörünün kopyası
+from bestele import bestele
+T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
+sn = lambda d: np.arange(int(d * SR)) / SR
+gurultu = lambda d: r.standard_normal(int(d * SR))
+def alt(x, fc): f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x) / np.sqrt(1 + (f / fc) ** 6), len(x))
+def bant(x, a, b): return alt(x, b) - alt(x, a)
+def yumusat(x, a=0.004, b=0.03):
+    n, m = max(1, int(a * SR)), max(1, int(b * SR)); x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); return x
+def ir(d, fc, tohum): q = np.random.default_rng(tohum).standard_normal(int(d * SR)); q = alt(q, fc) * np.exp(-sn(d) * 6.9 / d); return q / np.sqrt((q ** 2).sum())
+IR = [ir(1.5, 5200, 1), ir(1.5, 5200, 2)]  # stüdyo, sol ve sağ
+def yanki(x, g):  # tek kanal → stereo yankı
+    n = len(x) + len(IR[0]); X = np.fft.rfft(x, n); y = np.stack([np.fft.irfft(X * np.fft.rfft(k, n), n) * g for k in IR]); y[:, :len(x)] += x; return y
+def ekle(hedef, x, at, g=1.0, pan=0.0):
+    x = np.stack([x, x]) if x.ndim == 1 else x; i = int(at * SR); a, b = max(0, i), min(N, i + x.shape[1])
+    if b > a: hedef[:, a:b] += x[:, a - i:b - i] * g * np.array([[min(1, 1 - pan)], [min(1, 1 + pan)]])
+def darbe(g, f0=95, f1=38, d=1.0): t = sn(d); return yumusat(np.sin(2 * np.pi * np.cumsum(f1 + (f0 - f1) * np.exp(-t * 16)) / SR) * np.exp(-t * 4.6) * g, 0.002, 0.1)
+def kirilma(g=1.0):  # porselen ve lake kırılması: çatırtı + tahtada seken parçalar
+    d = 1.5; t = sn(d); x = bant(gurultu(d), 500, 6500) * (np.exp(-t * 34) * 1.6 + 0.22 * np.exp(-t * 7))
+    for _ in range(46):
+        at, f = 0.004 + 1.0 * r.random() ** 2.2, 700 + 3600 * r.random(); q = sn(0.13); i = int(at * SR); k = (np.sin(2 * np.pi * f * q) + 0.5 * np.sin(2 * np.pi * f * 2.71 * q)) * np.exp(-q * (38 + 60 * r.random())); x[i:i + len(k)] += yumusat(k, 0.0006) * 0.42 * r.random() * np.exp(-at * 1.6)
+    return yumusat(alt(x, 9000) * g, 0.0006, 0.2)
+def akis(d, a, b, g, tepe=0.6):  # hava akışı
+    x = gurultu(d); k = np.linspace(0, 1, len(x)); zarf = np.where(k < tepe, (k / tepe) ** 1.8, ((1 - k) / (1 - tepe)) ** 1.3); return yumusat((bant(x, a * 0.4, a) * (1 - k) + bant(x, a, b) * k) * zarf * g, 0.01, 0.04)
+def tel(f, d, g):  # gerilen misina: çekilmiş tel
+    n = int(d * SR); p = int(SR / f); y = np.zeros(n + p); y[:p] = alt(r.standard_normal(p), 5000)
+    for i in range(p, n, p): b = min(p, n - i); q = y[i - p:i]; y[i:i + b] = (0.5 * (q + np.roll(q, 1)) * 0.994)[:b]
+    return yumusat(y[:n] * g, 0.0005, 0.1)
+def tini(notalar, d, sonum, g, atak=0.004): t = sn(d); return yumusat(sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * sonum * (1 + f / 2500)) for f, a in notalar) * g, atak, 0.2)
+
+def makara(d, g):  # misina makarasının tıkırtısı
+    x, i = np.zeros(int(d * SR)), 0
+    while i < len(x) - 600: k = r.standard_normal(260) * np.exp(-np.arange(260) / 38); x[i:i + 260] += k * (0.6 + 0.4 * r.random()); i += int(SR * (0.012 + 0.030 * (i / len(x)) ** 2))
+    return yumusat(bant(x, 1800, 9000) * g, 0.004, 0.02)
+
+ses, fx = np.zeros((2, N)), np.zeros((2, N))
+for l in Y['LINES']:
+    f, a, d = l['src']; x = np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(a), '-t', str(d), '-i', os.path.join(KOK, 'ses', f), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-']), np.float32).astype(float); ekle(ses, yumusat(x, 0.012, 0.06), l['at'])
+MV = Y['MOVES']; MAT = MV[-1]['land']; ILK = next(m for m in MV if m.get('takes'))
+for m in MV:
+    pan = -0.2 if m['to'][0] in 'gh' else 0.15; ekle(fx, thud_c(1.0, 0.8 if m.get('mate') else 0.6 if m.get('takes') else 0.0), m['land'], 1.9, pan)  # Ses C: taş inince tek vuruş
+    if m.get('takes'): te = m['land'] - m['temas']; ekle(fx, yanki(kirilma(0.85), 0.2)[:, :int(1.0 * SR)] * np.linspace(1, 0, int(1.0 * SR)) ** 0.7, te, 1, pan); ekle(fx, darbe(0.7, 66, 32, 0.9), te)
+ekle(fx, darbe(1.9, 62, 27, 1.9), MAT)
+for q in Y['RENKLER'][1:]: ekle(fx, akis(0.55, 180, 1500, 0.30, 0.35), q['at'])  # renk yayılırken kısık hava
+for q in Y['ISTEK']: ekle(fx, yanki(bant(gurultu(0.2), 900, 3800) * np.hanning(int(0.2 * SR)) * 0.16, 0.1), q['at'])  # ok çizilirken kalem
+for q in Y['IGNELER']: ekle(fx, makara(q['in_'] - q['at'], 0.4), q['at']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), q['in_'] - 0.05)
+for h in Y['HATLAR']:  # hat kare kare aydınlanır: kısık, giderek yükselen cam sesi
+    for i in range(8): ekle(fx, yanki(tini([(440 * 2 ** (i * 2 / 12), 0.4), (880 * 2 ** (i * 2 / 12), 0.15)], 0.5, 7, 0.16), 0.3), h['git'] + (h['son'] - h['git']) * (i + 0.5) / 8, 1, -0.2)
+ekle(fx, tel(110, 1.0, 0.5), next(q['at'] for q in Y['SOZLER'] if q['soz'] == 'HATA'))
+t = np.arange(N) / SR
+e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= np.percentile(e, 97); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
+rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.03, 0, 1)
+# müzik: konuşurken sesin 24 dB altında, aralarda 18; ilk alıştan ve mattan hemen önce susar
+VUR = [ILK['land'] - ILK['temas'], MAT]; mz = np.zeros((2, N)); x = bestele('sinsi', T, 'olta-tuzagi-film', VUR).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
+for v in VUR: mz *= np.interp(t, [v - 0.55, v - 0.35, v - 0.02, v], [1, 0.04, 0.04, 1])
+SES = 0.17; mix = ses / rms(ses) * SES + fx * 0.27 * (1 - 0.35 * konus) + mz * SES * 10 ** ((-18 - 6 * konus) / 20); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
+def yaz(p, x):
+    with wave.open(p, 'wb') as d_: d_.setnchannels(2); d_.setsampwidth(2); d_.setframerate(SR); d_.writeframes((np.clip(x.T, -1, 1) * 32767).astype('<i2').tobytes())
+ham, son = os.path.join(CIKTI, 'ham.wav'), os.path.join(CIKTI, 'ses.wav'); yaz(ham, mix * min(1, 0.95 / np.abs(mix).max()))
+olc = lambda p: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
+db = -14 - olc(ham)
+for _ in range(3): subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', ham, '-af', f'volume={db}dB,alimiter=limit=0.8:level=false:latency=true', '-ar', str(SR), son]); db += -14 - olc(son)
+os.remove(ham); print('LUFS', olc(son), 'süre', N / SR)
