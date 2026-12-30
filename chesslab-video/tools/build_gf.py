@@ -298,11 +298,11 @@ def timeline(durs):
 
 
 def main():
+    check_duygu()
     if MULTI:
         import multi
         plies, segs, prices = multi.build(SC, EVAL, errors)
-        check_duygu()
-    check_words()
+        check_words()
     else:
         plies = build_plies()
         check_lines()
