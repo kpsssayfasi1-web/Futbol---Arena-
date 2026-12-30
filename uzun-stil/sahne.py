@@ -153,7 +153,7 @@ class Sahne:
         """renkler: {kare: ('son'|'kirmizi', güç)}; adı geçmeyen kare kendi rengine döner."""
         for i, (k, o) in enumerate(self.kare.items()):
             koyu = ('abcdefgh'.index(k[0]) + int(k[1])) % 2; a = np.array(srgb(self.r['koyu' if koyu else 'acik'])); tur, g = renkler.get(k, ('son', 0))
-            b = np.array(srgb('#b3261c' if tur == 'kirmizi' else '#7fa3cf' if koyu else '#f1dfae'))
+            b = np.array(srgb('#b3261c' if tur == 'kirmizi' else '#7fa3cf' if koyu else '#a6c2e6'))
             o.data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = tuple(a + (b - a) * g)
 
     def pencere(self, kutu):

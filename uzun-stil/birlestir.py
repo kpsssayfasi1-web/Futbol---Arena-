@@ -23,7 +23,7 @@ yer = lambda k: ('abcdefgh'.index(k[0]) - 3.5, int(k[1]) - 4.5)
 
 def ok_sekli(a, b, u):
     """Dipten uca incelmeyen, başı yuvarlak ok; u: çizilme oranı."""
-    (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 - y0); d = ((x1 - x0) / l, (y1 - y0) / l); n = (-d[1], d[0]); s, e = 0.40, 0.40 + (l - 0.40 - 0.10) * u; bas = min(0.40, e - s)
+    (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 - y0); d = ((x1 - x0) / l, (y1 - y0) / l); n = (-d[1], d[0]); s, e = 0.40, 0.40 + (l - 0.40 - 0.30) * u; bas = min(0.40, e - s)
     q = lambda r, w: (x0 + d[0] * r + n[0] * w, y0 + d[1] * r + n[1] * w); g = 0.085
     yay = [q(s - g * math.sin(i * math.pi / 10), g * math.cos(i * math.pi / 10)) for i in range(11)]
     return [q(e - bas, g), *yay, q(e - bas, -g), q(e - bas - 0.03, -0.235), q(e, 0), q(e - bas - 0.03, 0.235)]
