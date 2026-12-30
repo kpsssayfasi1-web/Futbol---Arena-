@@ -52,6 +52,17 @@ test('rejects an illegal move with the scene number', async () => {
   }
 });
 
+test('a script without "fen" starts from the initial position', async () => {
+  const tmp = path.join(require('os').tmpdir(), `fensiz-${process.pid}.json`);
+  require('fs').writeFileSync(tmp, JSON.stringify({ id: 'fensiz-deneme', title: 'X', scenes: [{ say: 'Piyon ilerliyor.', move: 'e4' }] }));
+  try {
+    const tl = await build(tmp, { depth: 8 });
+    assert.match(tl.meta.startFen || tl.startFen, /^rnbqkbnr\/pppppppp/);
+  } finally {
+    require('fs').unlinkSync(tmp);
+  }
+});
+
 test('builds the Saavedra timeline with a rewind back to the trap', async () => {
   const tl = await build(path.join(__dirname, '..', 'scripts', 'saavedra.json'), { depth: 12 });
   const rewind = tl.steps.find((s) => s.transition === 'rewind');

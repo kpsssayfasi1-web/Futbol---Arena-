@@ -1,6 +1,6 @@
 # Doğrulama — kopyaci-rakip
 
-Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
+Stockfish derinlik 24 · mod: mate · hata yok · 5 uyarı
 
 ## Hamleler
 
@@ -12,15 +12,15 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 - Ac6: en iyi b8c6 (-0.10), oynanan -0.10
 - Fb5: en iyi d2d4 (0.12), oynanan 0.06
 - Fb4: en iyi c6d4 (-0.07), oynanan -0.19
-- O-O: en iyi e1g1 (0.24), oynanan 0.24
-- O-O: en iyi e8g8 (-0.18), oynanan -0.18
-- d3: en iyi d2d3 (0.19), oynanan 0.19
-- d6: en iyi b4c3 (-0.16), oynanan -0.19
-- Fg5: en iyi c3e2 (0.25), oynanan 0.04
-- Fg4?!: en iyi c6e7 (-0.04), oynanan ilk 3 dışında
-- Ad5: en iyi g5f6 (1.25), oynanan 0.71
-- Ad4: en iyi c6d4 (-0.80), oynanan -0.80
-- Axb4: en iyi c2c3 (0.88), oynanan ilk 3 dışında
+- d3: en iyi e1g1 (0.24), oynanan ilk 3 dışında
+- d6: en iyi c6d4 (-0.06), oynanan ilk 3 dışında
+- O-O: en iyi e1g1 (0.19), oynanan 0.19
+- O-O: en iyi b4c3 (-0.12), oynanan -0.22
+- Fg5: en iyi c3e2 (0.14), oynanan 0.06
+- Fg4?!: en iyi c6e7 (-0.05), oynanan ilk 3 dışında
+- Ad5: en iyi g5f6 (1.30), oynanan 0.80
+- Ad4: en iyi c6d4 (-0.77), oynanan -0.77
+- Axb4: en iyi c2c3 (0.75), oynanan ilk 3 dışında
 - Axb5: en iyi c7c6 (0.00), oynanan -0.58
 - Ad5: en iyi b4d5 (0.54), oynanan 0.54
 - Ad4: en iyi b5d4 (-0.43), oynanan -0.43
@@ -54,8 +54,8 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 - Af3: 3 puan (derinlik 13, sessiz)
 - Ac3: 0 puan (motorun ilk seçimi değil, sessiz)
 - Fb5: 3 puan (derinlik 13, sessiz)
-- O-O: 3 puan (derinlik 15, sessiz)
-- d3: 3 puan (derinlik 11, sessiz)
+- d3: 0 puan (motorun ilk seçimi değil, sessiz)
+- O-O: 2 puan (derinlik 8, sessiz)
 - Fg5: 0 puan (motorun ilk seçimi değil, sessiz)
 - Ad5: 0 puan (motorun ilk seçimi değil, sessiz)
 - Axb4: 2 puan (motorun ilk seçimi değil, yem: Ae7+)
@@ -83,12 +83,12 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 - siyah Ac6: 10/10 (oynayan %40, 4945 gerçek maçta)
 - beyaz Fb5: 10/10 (oynayan %23, 6056 gerçek maçta)
 - siyah Fb4: 10/10 (oynayan %14, 1567 gerçek maçta)
-- beyaz O-O: 10/10 (oynayan %25, 177 gerçek maçta)
-- siyah O-O: 10/10 (oynayan %34, Maia tahmini)
-- beyaz d3: 10/10 (oynayan %55, Maia tahmini)
-- siyah d6: 10/10 (oynayan %51, Maia tahmini)
+- beyaz d3: 10/10 (oynayan %27, 177 gerçek maçta)
+- siyah d6: 10/10 (oynayan %47, Maia tahmini)
+- beyaz O-O: 10/10 (oynayan %18, Maia tahmini)
+- siyah O-O: 10/10 (oynayan %22, Maia tahmini)
 - beyaz Fg5: 10/10 (oynayan %65, Maia tahmini)
-- siyah Fg4: 10/10 (oynayan %72, Maia tahmini; kazanma şansı −5)
+- siyah Fg4: 10/10 (oynayan %72, Maia tahmini; kazanma şansı −7)
 - beyaz Ad5: 10/10 (oynayan %59, Maia tahmini)
 - siyah Ad4: 10/10 (oynayan %59, Maia tahmini)
 - beyaz Axb4: 10/10 (oynayan %45, Maia tahmini; kazanma şansı −4)
@@ -122,5 +122,7 @@ Stockfish derinlik 24 · mod: mate · hata yok · 3 uyarı
 ## Uyarılar
 
 - siyah Af6: çoğu oyuncu burada Ac6 oynar (%59); neden oynanmadığı anlatımda ya da ekranda belli olmalı
+- beyaz O-O: çoğu oyuncu burada Fg5 oynar (%50); neden oynanmadığı anlatımda ya da ekranda belli olmalı
+- siyah O-O: çoğu oyuncu burada Fg4 oynar (%56); neden oynanmadığı anlatımda ya da ekranda belli olmalı
 - beyaz Vd2: çoğu oyuncu burada Axf6+ oynar (%72); neden oynanmadığı anlatımda ya da ekranda belli olmalı
 - beyaz Kg1: çoğu oyuncu burada Vxf6+ oynar (%92); neden oynanmadığı anlatımda ya da ekranda belli olmalı

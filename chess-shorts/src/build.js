@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { Chess } = require('chess.js');
+const { Chess, DEFAULT_POSITION } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { styleOf, wordTimings, chunkWords } = require('./narration');
@@ -170,7 +170,8 @@ function sceneDuration(scene, speech, moveCount, pace, lead = 0) {
 }
 
 async function build(scriptPath, opts = {}) {
-  const script = JSON.parse(fs.readFileSync(scriptPath, 'utf8'));
+  // "fen" yazılmamışsa oyun baştan başlar
+  const script = { fen: DEFAULT_POSITION, ...JSON.parse(fs.readFileSync(scriptPath, 'utf8')) };
   const id = script.id || path.basename(scriptPath, '.json');
   const voDir = path.join(ROOT, 'vo', id);
   const chess = new Chess(script.fen);
