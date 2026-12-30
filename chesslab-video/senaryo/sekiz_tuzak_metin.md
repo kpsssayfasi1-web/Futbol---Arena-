@@ -37,9 +37,7 @@ Atın kıpırdıyor. Hem de onun atını alarak. Rakip sevinçle vezirini kapıy
 
 Ama şimdi filin şah çekiyor. Rakibin yasal tek hamlesi var: kendi vezirini araya koymak. Veziri alıyorsun, sonra şahın da o obur fili.
 
-Toz dağılınca bir taş öndesin. Rakibin elinde ise yalnızca bir piyon var.
-
-Bu oranlar nereden geliyor? Bir milyon gerçek maçtan ve insan gibi oynayan bir modelden.
+Toz dağılınca bir taş öndesin. Rakibin avuntusu yalnızca bir piyon.
 
 ## 3. CİMRİNİN PİYONU
 sen: beyaz · biçim: kısa fıkra, tek vuruş · 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5 6.Qf3
@@ -82,7 +80,7 @@ Kendine gel, sıra yine sende. Ve bu kez taşı sen feda ediyorsun.
 
 Atın ve filin aynı piyona bakıyor: şahın yanındaki piyona. Rakip merkezden cevap veriyor. Sen piyonunu alıyorsun, o da atıyla geri alıyor.
 
-Çok doğal. Gerçek maçlarda yeni başlayanların üçte ikisi böyle oynuyor.
+Çok doğal. Gerçek maçlarda her üç oyuncudan ikisi böyle oynuyor.
 
 Bam! Atın o piyonun yerinde. Bir yanında vezir, öbür yanında kale. Rakip onu şahıyla alıyor.
 
@@ -137,11 +135,11 @@ Sona tek bir piyon kaldı. Gözünü ondan ayırma.
 
 Bir adım, bir adım daha. İşte rakibin bahçesinde. Rakip onu söküp atmak istiyor. Ama önce filin şah çekiyor, rakip de kendi filini araya koyuyor.
 
-Piyon yoluna devam. Filin ise arkada, bedava. Gerçek maçlarda neredeyse yarısı o fili alıyor.
+Piyon yoluna devam. Filin ise arkada, bedava. Gerçek maçlarda on oyuncudan dördü o fili alıyor.
 
-Piyon bir taş daha alıyor. Şah! Rakip onu alsa vezirini kaybediyor, bu yüzden şahı kenara çekiliyor.
+Yoluna çıkan bir piyonu daha alıyor. Şah! Rakip onu alsa vezirini kaybediyor, bu yüzden şahını çekiyor.
 
-Bir at daha alıyor ve yolun sonu. Piyonun vezir olabilir. Kim vezir yapmaz?
+Sonra bir de at alıyor ve yolun sonu. Piyonun vezir olabilir. Kim vezir yapmaz?
 
 Sen yapma.
 

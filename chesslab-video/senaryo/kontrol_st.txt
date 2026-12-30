@@ -1,0 +1,13 @@
+Toplam süre: 8.0 dk (482 sn), kelime: 871, zamanlama: tahmin
+Sesle tahmini süre: 6.5 dk (6:30)
+UYARI: 7 dakikanın altında. Eksik kalan gerçek içerik yoksa böyle kalır; dolgu eklenmez
+  00 giris        0.4 →     9.2 sn  (9 sn)
+  01 budapeste     9.3 →    74.6 sn  (65 sn)
+  02 fil         74.7 →   130.1 sn  (55 sn)
+  03 cimri      130.2 →   174.9 sn  (45 sn)
+  04 sibirya    175.0 →   242.4 sn  (67 sn)
+  05 ciger      242.6 →   304.9 sn  (62 sn)
+  06 nuh        305.0 →   372.9 sn  (68 sn)
+  07 vezir      373.0 →   415.5 sn  (42 sn)
+  08 lasker     415.6 →   480.0 sn  (64 sn)
+Hata yok

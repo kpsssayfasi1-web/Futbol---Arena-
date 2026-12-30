@@ -139,6 +139,15 @@ def position_list(board):
     return sorted(pos)
 
 
+BANNED = ("efsane", "şok", "inanılmaz", "abone", "yorum")
+
+
+def banned_words(text):
+    """Yasak kelimeler, yalnız kelime başında aranır: "yorumlara" yakalanır, "alıyorum" yakalanmaz."""
+    low = text.replace("İ", "i").replace("I", "ı").lower()
+    return [b for b in BANNED if re.search(rf"\b{b}", low)]
+
+
 def check_words():
     """Her cümle: en fazla 14 kelime, vurgu kelimeleri cümlede var, yasak kelime yok."""
     for ch in SC.CHAPTERS:
@@ -149,9 +158,8 @@ def check_words():
             for h in L.get("hi", []):
                 if h not in words:
                     errors.append(f"{ch['id']} {k+1}: vurgu kelimesi yok: {h}")
-            for bad in ["efsane", "şok", "inanılmaz", "abone", "yorum"]:
-                if bad in L["s"].lower():
-                    errors.append(f"{ch['id']} {k+1}: yasak kelime: {bad}")
+            for bad in banned_words(L["s"]):
+                errors.append(f"{ch['id']} {k+1}: yasak kelime: {bad}")
 
 
 def check_lines():
