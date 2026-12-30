@@ -45,9 +45,9 @@ test('"çifte şah" needs a real double check', async () => {
   assert.match(res.errors.join('\n'), /çifte şah/);
 });
 
-test('questions to the viewer are warned', async () => {
-  const res = await check(base([{ say: 'Sence en iyi hamle ne?' }]));
-  assert.ok(res.warnings.some((w) => /soru/.test(w)));
+test('questions to the viewer are allowed (2026-12-30)', async () => {
+  const res = await check(base([{ say: 'Sence bu oyunu kim kazanıyor? Kalen son yataya iniyor.' }]));
+  assert.deepStrictEqual([...res.errors, ...res.warnings].filter((w) => /soru/.test(w)), []);
 });
 
 test('old spellings of the channel name are warned, "Chesslab" is not', async () => {
@@ -195,14 +195,16 @@ test('narration rules: long sentences, hype words, spoken subscribe call and too
   assert.match(e, /4 kare adı/);
 });
 
-test('narration rules: one answered objection question passes, an unanswered or second one fails', async () => {
-  const ok = await check(base([{ say: 'Peki siyah kaleyi almazsa? O zaman beyaz kale sekizinci yataya iniyor.' }]));
-  assert.deepStrictEqual(ok.errors, []);
-  assert.deepStrictEqual(ok.warnings.filter((w) => /soru/.test(w)), []);
-  const open = await check(base([{ say: 'Peki siyah ne yapacak?' }]));
-  assert.match(open.errors.join('\n'), /hemen cevaplanmalı/);
+test('narration rules: several questions pass, but the video never ends on a question', async () => {
   const two = await check(base([{ say: 'Peki kaleyi alırsa? Mat geliyor. Peki almazsa? Yine mat geliyor.' }]));
-  assert.match(two.errors.join('\n'), /2 soru var/);
+  assert.deepStrictEqual(two.errors, []);
+  const open = await check(base([{ say: 'Peki rakip ne yapacak?' }]));
+  assert.match(open.errors.join('\n'), /video soruyla bitmez/);
+});
+
+test('narration rules: calling viewers to the comments is still an error', async () => {
+  const res = await check(base([{ say: 'Sence kim kazanıyor? Yorumlara yaz.' }]));
+  assert.match(res.errors.join('\n'), /yorum çağrısı yok/);
 });
 
 test('narration rules: old videos (before 2026-12-14 in GECMIS.md) only get warnings', async () => {

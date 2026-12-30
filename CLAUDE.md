@@ -78,8 +78,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
-   formatı, gerisi normal formatlar (hikâye, sürpriz, gerilim; tür FORMATLAR.md tablosunda). İzleyiciye soru ve
-   "DÜŞÜN" sayacı yok. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
+   formatı, gerisi normal formatlar (hikâye, sürpriz, gerilim; tür FORMATLAR.md tablosunda). İzleyiciye soru
+   sorulabilir, "DÜŞÜN" sayacı yok. Son 3 videonun formatını ve işlenmiş konuları tekrar etme. Toplu üretimde en az 2 Shorts
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
@@ -117,7 +117,7 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   kendisi çalıştırır ve tek hata varsa video üretmez. Seslendirmeden önce doğrula; kontrol karelerine gözle de bak.
 - **Senaryonun son kontrolü Dopamin (24 Aralık 2026, kanal sahibinin kararı):** Shorts ve uzun video senaryosu doğrulamadan
   geçince, seslendirmeden hemen önce `dopamin` skill'iyle (`.claude/skills/dopamin`) taranır: izleyicinin sıkılıp
-  kaydırabileceği yerler zaman koduyla bulunur ve düzeltilir. **Çelişen yerde kanal kuralları geçerlidir:** izleyiciye soru,
+  kaydırabileceği yerler zaman koduyla bulunur ve düzeltilir. **Çelişen yerde kanal kuralları geçerlidir:**
   abartı kelimesi, "görsel şok", dolgu cümle ve süreyi uzatmak için ekleme yapılmaz. Metin ya da hamle değiştiyse `verify`
   yeniden çalıştırılır. Adımlar: `SHORTS-STANDARDI.md` bölüm 3, `UZUN-VIDEO-STANDARDI.md` bölüm 4.
 - Anlatım ders formatlarında eğitici ve adım adım, normal formatlarda hikâye gibi ("ders" sözü yok); ikisinde de sakin; dolgu cümle, malzeme sayımı, "bu pozisyonu ben kurdum" ve mat sonrası özet yok.
@@ -125,8 +125,8 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   kelimelik cümle, sesli hamle listesi yok (Short'ta en fazla 3 kare adı), taşın rengi söylenir, hamlenin amacı söylenir,
   tek ana benzetme, abartı kelimesi yok (efsane, şok, inanılmaz…). İlk cümle sonucu/çelişkiyi söyler, ilk kare oyunun başladığı dolu tahtadır (başa sarma yok);
   %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
-  video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İtirazı kapatan, hemen cevaplanan
-  tek bir soru izinlidir.
+  video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İzleyiciye soru
+  serbesttir, cevabı videoda verilir.
   Program bunları uygular (`src/narration.js`): `verify.js` kural dışı anlatımı hata sayar (geniş zaman uyarıdır,
   bilerek kullanılırsa sahneye `"lintOk": ["tense"]`), `render.js` 4 sn'den uzun durgunluk varsa video üretmez.
   Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime ve **tek satırda** gösterir (17 Aralık 2026: ikinci
@@ -136,9 +136,9 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 - **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
   akar (`vo/<id>/NN.words.json`, depoya girer) ve ses metinden saparsa (kelimelerin %85'inden azı duyulursa) uyarı
   çıkar; o sahnenin sesi yeniden üretilmeden video yayınlanmaz.
-- **Yorum sorusu yok (14 Aralık, DEVIR-NOTU ve YAYIN-PLANI'ndaki eski kuralın yerine):** hiçbir videoda izleyici yoruma
-  çağrılmaz, uzun videolar da soruyla bitmez. Videoda sorulan tek soru, anlatıcının o an kendisinin cevapladığı itiraz
-  sorusudur (bulmaca ve "Sen olsan?" Short'larında da cevap videoda hemen gelir).
+- **İzleyiciye soru serbest (30 Aralık 2026, kanal sahibinin kararı; 14 Aralık'taki yasağın yerine):** "Sence kim kazanıyor?" gibi
+  sorular sorulabilir. Cevap videoda verilir, video soruyla bitmez. "Yorumlara yaz" gibi yoruma çağrı ve "DÜŞÜN" sayacı
+  yine yoktur.
 - **Sen dili (14 Aralık'tan beri):** anlatıcı izleyiciye "sen" der: izleyicinin tarafı "sen/senin", karşı taraf "rakip".
   Tarihi oyunlarda bilerek üçüncü kişi anlatım seçilirse senaryoya `"anlatim": "ucuncu"` (FORMATLAR.md, anlatım kuralı 4).
 - Seslendirme: ElevenLabs, ses **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`; 17 Aralık 2026'da kanal sahibi kalıcı yaptı,

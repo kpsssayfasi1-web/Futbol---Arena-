@@ -12,7 +12,7 @@ Satrancı seven, daha iyi oynamak ya da iyi bir satranç hikâyesi izlemek istey
 
 ## Kullanmadığımız sözler ve kalıplar
 - Efsane, şok, inanılmaz gibi abartı sözleri; dolgu cümleler; malzeme sayımı; "bu pozisyonu ben kurdum".
-- Selamlama, sesli "abone ol", mat sonrası özet, yoruma çağıran soru, "düşün" sayacı.
+- Selamlama, sesli "abone ol", mat sonrası özet, yoruma çağrı, "düşün" sayacı. (İzleyiciye soru serbest, cevabı videoda.)
 
 ## Söylemeyeceğimiz şeyler
 Doğrulanmamış hamle, sonuç ya da sayı. Hamleler Stockfish ve `verify.js` ile, tarihî bilgiler kaynağıyla sınanır.

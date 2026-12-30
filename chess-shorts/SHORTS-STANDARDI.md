@@ -55,8 +55,8 @@ dosya geçerlidir.
      mu, kıvrım (~%60) yerinde mi, tekdüze ya da gereksiz cümle var mı.
    * Bulunan her zayıf yer zaman koduyla yazılır ve düzeltilir: cümle sıkılaştırılır, sırası değişir, çıkarılır ya da
      ekrandaki olay öne alınır.
-   * Kanal kuralları skill'den önce gelir: "Büyük Soru" ve "Re-Hook" soruyla değil düz cümleyle kurulur (hemen cevaplanan
-     tek itiraz sorusu dışında), abartı kelimesi ve "görsel şok" yok, süre için ekleme yok, doğru olmayan iddia yok.
+   * Kanal kuralları skill'den önce gelir: "Büyük Soru" ve "Re-Hook" soruyla da düz cümleyle de kurulabilir, cevabı videoda
+     verilir; abartı kelimesi ve "görsel şok" yok, süre için ekleme yok, doğru olmayan iddia yok.
      Skill'in kamera ve müzik önerileri bölüm 1 ve 2'ye uyuyorsa alınır.
    * Bir şey değiştiyse 1. adım yeniden çalıştırılır; hatasız geçmeden sese geçilmez.
    * Sonuç kanal sahibine teslimde 1–3 satırla söylenir (ne bulundu, ne düzeltildi; sorun yoksa "sorun yok").

@@ -17,15 +17,13 @@ const LIMITS = {
   sentenceWords: 14, // kural 2
   firstSentenceWords: 12, // kural 8
   spokenSquares: 3, // kural 3 (Shorts)
-  questions: 1, // itirazı kapatan soru
   staticGap: 4, // kural 10, saniye
 };
 
 // kural 7: abartı kelimeleri (ekleriyle: "efsanevi", "şoke", "inanılmazdı" ...)
 const HYPE = /(^|[^\p{L}])(efsane\p{L}*|şok\p{L}*|inanılmaz\p{L}*|muhteşem\p{L}*|çılgın\p{L}*)/iu;
 const SQUARE = /(^|[^\p{L}\p{N}])([a-h][1-8])(?![\p{N}])/gu;
-const VIEWER = /(^|[^\p{L}])(sence|sizce|sen olsan|siz olsanız|ne oynardın|ne oynardınız|yorumlara|yoruma yaz|düşün)/iu;
-// yorum sorusu yok (2026-12-14): izleyiciyi yoruma çağıran hiçbir cümle olmaz, soru olmasa da
+// izleyiciye soru serbest (2026-12-30), yoruma çağrı değil (2026-12-14): "yorumlara yaz" gibi cümle olmaz
 const COMMENT_BAIT = /(^|[^\p{L}])(yorum(lara|a|da|larda|unu|unuzu)?\s*(yaz|bırak|belirt|söyle)\p{L}*|yorumlara|yorumlarda|yorumda)/iu;
 // sen dili: anlatıcı izleyiciye "sen" diye seslenir; "Beyaz/Siyah ..." ile başlayan özne cümlesi yerine "senin/rakibin"
 const COLOR_SUBJECT = /^(beyaz|siyah)(\s|,|$)/iu;
@@ -72,7 +70,6 @@ function isAorist(sentence) {
 function narrationChecks(script, out) {
   const style = styleOf(script);
   const portrait = script.layout !== 'landscape';
-  const allowQuestions = !!(script.verify && script.verify.allowQuestions);
   const report = (i, msg) => {
     const text = `${i === null ? '' : `Sahne ${i + 1}: `}${msg} (anlatım kuralı)`;
     if (style >= 2) out.errors.push(text);
@@ -80,7 +77,6 @@ function narrationChecks(script, out) {
   };
   const scenes = script.scenes || [];
   let squares = 0;
-  const questions = [];
 
   scenes.forEach((scene, i) => {
     const say = scene.say || '';
@@ -91,7 +87,6 @@ function narrationChecks(script, out) {
       if (portrait && i === 0 && k === 0 && n > LIMITS.firstSentenceWords) {
         report(i, `ilk cümle ${n} kelime, en fazla ${LIMITS.firstSentenceWords} (sonucu ya da çelişkiyi kısa söyle)`);
       }
-      if (/\?/.test(s)) questions.push({ i, k, s });
       if (!skip.has('tense') && isAorist(s)) {
         out.warnings.push(`Sahne ${i + 1}: cümle geniş zamanla bitiyor, şimdiki zaman kullan ("geçer" değil "geçiyor"): "${s}" (doğruysa sahneye "lintOk": ["tense"])`);
       }
@@ -99,7 +94,7 @@ function narrationChecks(script, out) {
     const hype = say.match(HYPE);
     if (hype) report(i, `abartı kelimesi "${hype[2]}" (efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz)`);
     const bait = say.match(COMMENT_BAIT);
-    if (bait) report(i, `yorum çağrısı yok ("${bait[2]}"); izleyiciye yorum sorusu sorulmaz`);
+    if (bait) report(i, `yorum çağrısı yok ("${bait[2]}"); izleyici yoruma çağrılmaz`);
     if (style >= 2 && script.anlatim !== 'ucuncu') {
       sentences(say).filter((s) => COLOR_SUBJECT.test(s.trim())).forEach((s) => {
         out.warnings.push(`Sahne ${i + 1}: sen dili: "${s}" yerine izleyicinin tarafı "sen", karşı taraf "rakip" (bilerek üçüncü kişi anlatımsa senaryoya "anlatim": "ucuncu")`);
@@ -113,17 +108,10 @@ function narrationChecks(script, out) {
   if (portrait && squares > LIMITS.spokenSquares) {
     report(null, `anlatımda ${squares} kare adı sesli okunuyor, Short'ta en fazla ${LIMITS.spokenSquares} (notasyon zaten ekranda)`);
   }
-  if (!allowQuestions) {
-    if (questions.length > LIMITS.questions) {
-      report(questions[1].i, `${questions.length} soru var; yalnızca itirazı kapatan tek bir soru olur`);
-    }
-    questions.forEach(({ i, k, s }) => {
-      const rest = sentences(scenes[i].say).slice(k + 1);
-      const next = rest.length ? rest[0] : sentences((scenes[i + 1] || {}).say)[0];
-      if (!next || /\?/.test(next)) report(i, `soru hemen cevaplanmalı (aynı ya da sonraki cümlede): "${s}"`);
-      if (VIEWER.test(s)) report(i, `soru izleyiciye yöneliyor; yalnızca anlatıcının kendi cevapladığı itiraz sorusu olur: "${s}"`);
-    });
-  }
+  // sorunun cevabı videoda gelir: son cümle soru olamaz
+  const spoken = scenes.flatMap((scene, i) => sentences(scene.say).map((s) => ({ i, s })));
+  const last = spoken[spoken.length - 1];
+  if (last && /\?/.test(last.s)) report(last.i, `video soruyla bitmez, cevabı videoda verilir: "${last.s}"`);
   return style;
 }
 
@@ -295,4 +283,4 @@ function chunkWords(words, maxChars = 30, maxLines = 2) {
   return chunks;
 }
 
-module.exports = { legacyIds, VIEWER, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
+module.exports = { legacyIds, COMMENT_BAIT, styleOf, narrationChecks, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };

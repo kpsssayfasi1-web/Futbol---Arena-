@@ -27,7 +27,7 @@
 //     must not appear in any other script in scripts/.
 //
 // Per-script options: "verify": { "mode": "mate" | "eval" | "result" (endgames: every move keeps win/draw), "unique": true, "tolerance": 50,
-//   "historical": true (a real game or study: engine findings are warnings), "allowQuestions": true (Bulmaca),
+//   "historical": true (a real game or study: engine findings are warnings),
 //   "allowRepeat": true (a compilation that reuses earlier positions on purpose: repeats become warnings) }
 // Per-scene: "only": true (the scene's last move is the only good one: checked against the engine's next best),
 //   "good": true (a good but not the best move, shown on purpose, e.g. the middle level in "Acemi, Orta, Usta":
@@ -39,7 +39,7 @@ const { Chess } = require('chess.js');
 const { Engine } = require('./engine');
 const { toTurkishSan } = require('./notation');
 const { repeatChecks } = require('./repeats');
-const { narrationChecks, VIEWER } = require('./narration');
+const { narrationChecks } = require('./narration');
 const { channelRuleProblems, isPublishedBefore } = require('./publish');
 const GLYPHS = ['!!', '!', '★', '!?', '?!', '?', '??'];
 
@@ -323,11 +323,6 @@ function staticChecks(script, scenes, out) {
       if (!type) continue;
       const ok = positions.some((fen) => { const p = new Chess(fen).get(m[1]); return p && p.type === type; });
       if (!ok) err(i, `"${m[0]}" denmiş ama ${m[1]} karesinde o taş yok`);
-    }
-
-    // eski videolarda her soru uyarı; yeni kurallarda itirazı kapatan tek soru izinli (narration.js), izleyiciye soru uyarı
-    if (/\?/.test(scene.say || '') && !(script.verify && script.verify.allowQuestions) && (style < 2 || VIEWER.test(scene.say || ''))) {
-      warn(i, 'anlatımda soru işareti var (izleyiciye soru sorulmaz)');
     }
   });
   // since 2026-12-06: no lesson numbers ("Ders 2", "birinci ders") anywhere; the subtitle is the format's name

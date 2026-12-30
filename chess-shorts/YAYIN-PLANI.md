@@ -118,8 +118,8 @@ Hepsi tek tek video olmak yerine, puan tablosu olan bir **"Ordu Turnuvası"** se
 
 ## Her uzun videonun sonu
 
-~~"Sıradaki deney ne olsun?" sorusu.~~ 14 Aralık'tan beri yorum sorusu yok: video doruk anında biter, izleyici yoruma
-çağrılmaz.
+~~"Sıradaki deney ne olsun?" sorusu.~~ Video doruk anında biter: soruyla kapanmaz, izleyici yoruma çağrılmaz.
+Videonun içinde izleyiciye soru sorulabilir (30 Aralık 2026).
 
 ## Para kazanma hedefi
 

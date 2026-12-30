@@ -34,7 +34,8 @@ Chesslab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç.
     (2026-12-07'den sonraki ilk video) başlar; yeni videolar son 4 Shorts'la birlikte sayılır.
   * Tek video istenince: son 4 Shorts'ta ders varsa normal format seçilir.
   * Toplu üretimde: 5 videoda 1 ders + 4 normal; 10 videoda 2 ders + 8 normal.
-* İzleyiciye soru sorulmaz, düşünme süresi ("DÜŞÜN" sayacı) verilmez; bu her iki tür için de geçerli.
+* İzleyiciye soru sorulabilir (30 Aralık 2026, kanal sahibinin kararı), cevabı videoda verilir. Düşünme süresi ("DÜŞÜN" sayacı)
+  verilmez; bu her iki tür için de geçerli.
 * Otomatik seçim havuzu: **1, 2, 4, 5, 7–28**. Format 5 sayaçsız yapılır.
 * **3 (Bulmaca)** otomatik seçilmez; yalnızca kullanıcı adını söylerse yapılır.
 * **Uzun video formatları (6, 29–42)** Shorts oturumunda seçilmez; "Chesslab için uzun video yapalım." denince
@@ -220,7 +221,7 @@ Bir taktik motifini öğretir: çatal, şiş, açarak şah, saptırma, aşırı 
   2. özgün pozisyon
   3. motifin hamlesi (`!`/`!!` rozeti)
   4. kazanç: MAT ya da malzeme
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Taktik Motif Dersi. Konu: sen seç (ya da: "çatal", "açarak şah").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -234,7 +235,7 @@ Bilinmesi gereken bir oyunsonu tekniği: vezir + şah ile mat, kale + şah ile m
   2. adım adım teknik; uzun kısımlar `fast` ile hızlı
   3. MAT ya da terfi
 * Her adım Stockfish'in en iyi hamlesiyle uyumlu olur; savunan taraf en uzun direnişi seçer (`node src/mateline.js`).
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Oyunsonu Tekniği. Konu: sen seç (ya da: "kale ve şahla mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -247,7 +248,7 @@ Bir taşın en iyi işini gösterir: açık dosyadaki kale, merkezdeki at, fil �
   1. taşın kuralı ("kale açık dosyayı sever")
   2. özgün pozisyon
   3. taşın etkisiyle kazanç
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Taşın Gücü. Konu: sen seç (ya da: "yedinci yataydaki kale").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -261,7 +262,7 @@ Stockfish'in kendine karşı oynadığı özgün bir oyun; ünlü bir oyun deği
   2. 2–3 kritik an, her biri ayrı sahnede
   3. sonuç: MAT ya da kesin kazanç
 * Oyun `src/puzzlegen.js` ya da `src/mateline.js` ile üretilir; açılışın adı söylenebilir, oyuncu adı yoktur.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Hamle Hamle Bir Oyun. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -275,7 +276,7 @@ Orta oyunda tek bir plan: zayıf kareye at yerleştirmek, piyon çoğunluğunu i
   2. planı tek cümleyle söyle
   3. planın uygulanması
   4. kazanç
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Plan Dersi. Konu: sen seç (ya da: "zayıf kareye at").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -291,7 +292,7 @@ Saldırı değil savunma: mat tehdidine karşı tek kurtaran hamle.
   4. doğru savunma
   5. sonuç
 * Stockfish'e göre tek kurtaran hamle olur; diğer savunmalar kaybeder.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Savunma Dersi. Konu: sen seç (ya da: "arka yatay matına karşı savunma").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -305,7 +306,7 @@ Bilinen bir kural ("atı kenara koyma", "vezirini erken çıkarma") ve kuralın 
   2. kuralın neden çoğu zaman doğru olduğunu tek cümleyle anlat
   3. istisna pozisyonu
   4. kuralı bozan hamleyle kazanç
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Kural ve İstisna. Konu: sen seç (ya da: "atı kenara koyma").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -318,7 +319,7 @@ Tek bir karenin hikâyesi: f7, h7, arka yatay, zayıf renkli kareler.
   1. karenin neden zayıf olduğunu göster
   2. o kareye saldırı
   3. MAT ya da kazanç
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Zayıf Kare. Konu: sen seç (ya da: "f7 karesi").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -332,7 +333,7 @@ Tuzak değil, bir açılışın ana fikri: piyon yapısı, taşların gideceği 
   2. ana fikir (oklar ve kare vurgularıyla)
   3. tipik plan
 * Açılış hamleleri kaynağa göre doğrulanır; MAT şart değildir.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Açılış Fikri. Konu: sen seç (ya da: "İtalyan açılışı").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -348,7 +349,7 @@ Doğal görünen tek bir hamlenin neden kaybettiği.
   4. `goto` ile geri sar
   5. doğru hamle
 * Hata, Stockfish değerlendirmesinde açık bir düşüş yaratır.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Tek Hata. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -364,7 +365,7 @@ ya da kaybeden tarafın kurtuluşu.
   3. ters köşe: sürpriz hamle ve sonuç (MAT, PAT ya da beraberlik)
   4. gerekirse `goto` ile doğru yol, tek sahnede
 * Pozisyon özgündür; sürpriz Stockfish ile doğrulanır.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Ters Köşe. Konu: sen seç (ya da: "pat kurtarışı").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -380,7 +381,7 @@ tahtadaki kilit anı.
   3. tahtadaki kilit an (`fast` ile oraya varılır)
   4. sonuç ve olayın ardından olan tek cümle
 * Tarih, isim, hamle ve olaylar kaynağa göre doğrulanır; `"verify": {"historical": true}`.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Satranç Hikâyesi. Konu: sen seç (ya da: "Deep Blue ve Kasparov").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -396,7 +397,7 @@ geri çekilme, sessiz hamle, taş verme.
   3. hamlenin işe yaradığı devam
   4. sonuç: MAT ya da kesin kazanç
 * Pozisyon özgündür; hamle Stockfish'e göre tek çözümdür (`"verify": {"unique": true}` ya da `"only": true`).
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Motorun Hamlesi. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -411,7 +412,7 @@ Normal video. İki tarafın da mat tehdidi vardır; bir tempo kimin kazanacağı
   3. yarış: zorlayıcı hamlelerle (şah, alma, tehdit) tempo kazanılır
   4. MAT
 * Pozisyon özgündür; Stockfish ile doğrulanır (`node src/mateline.js`).
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Kıl Payı. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -427,7 +428,7 @@ terfiyle kazanılan oyunlar), tahtada gösterilerek.
   3. bilginin arkasındaki kısa açıklama
 * Her bilgi kaynağa göre doğrulanır; sayılar ve tarihler `source` alanına kaynağıyla yazılır.
   Başlık soru olmaz ("Biliyor muydun?" yerine "Satrançtaki en kısa mat").
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: İlginç Bilgiler. Konu: sen seç (ya da: "en kısa mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -442,7 +443,7 @@ Normal video. Bir taraf çılgın görünen bir feda oynar; video, fedanın sonu
   3. rakibin en iyi cevabı ve gerilim
   4. sonuç: MAT (zafer) ya da çöküş (felaket); felakette `goto` ile doğru hamle tek sahnede
 * Pozisyon özgündür; fedanın sonucu Stockfish ile doğrulanır. Kanca soru değil, düz cümledir.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Ya Zafer Ya Felaket. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -460,7 +461,7 @@ Normal video. Aynı pozisyonda üç seviyenin hamlesi art arda gösterilir.
   farkı Stockfish değerlendirmesiyle gösterilir. Usta hamlesi Stockfish'in en iyi hamlesidir.
 * Orta seviye hamlesinin sahnesine `"good": true` yazılır: `verify.js` bu hamlenin en iyi hamle olmasını
   beklemez ama kazancı (mat ya da +2) koruduğunu denetler.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Acemi, Orta, Usta. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -477,7 +478,7 @@ Deep Fritz karşısında 1 hamlelik matı görmemesi).
   4. `goto` ile doğru hamle
 * Oyun, tarih, isimler ve hamleler kaynağa göre doğrulanır; `"verify": {"historical": true}`. Kişiyle alay
   edilmez, anlatım saygılıdır.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Şampiyonların Gafları. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -492,7 +493,7 @@ terfisiyle mat, piyonla mat.
   2. özgün pozisyon
   3. nadir hamle ve MAT
 * Pozisyon özgündür, Stockfish ile doğrulanır; nadir hamle tek mat yolu olur (`"verify": {"unique": true}`).
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Nadir Matlar. Konu: sen seç (ya da: "rokla mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -506,7 +507,7 @@ Normal video. Bir konuda geri sayımlı sıralama: "en güzel 5 feda", "en hızl
   2. 5'ten 2'ye: her biri kısa, her biri ayrı pozisyon (`fen` ile yeni sahne)
   3. 1 numara: en uzun ve en etkileyici sahne
 * Her pozisyon ayrı ayrı doğrulanır; tarihî oyunlarda kaynak, özgün pozisyonlarda Stockfish.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: İlk 5. Konu: sen seç (ya da: "en hızlı 5 mat").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -520,7 +521,7 @@ Normal video. Aynı fikirle (ör. arka yatay, vezir fedası, boğulmuş mat) art
   2. beş pozisyon, her biri `fen` ile yeni sahne, her biri MAT
   3. kapanış
 * Her pozisyon özgündür ve ayrı ayrı Stockfish ile doğrulanır; tempo hızlıdır, açıklama kısadır.
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Seri Matlar. Konu: sen seç (ya da: "arka yatay").
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -535,7 +536,7 @@ ve onun tutmadığı tek bir pozisyon.
   2. sözün tutmadığı özgün pozisyon
   3. sözü bozan hamle ve kazanç
 * Format 13 (Kural ve İstisna) ile aynı konu seçilmez. Ders formatı sayılır (%20 kuralına girer).
-* Sayaç yok, izleyiciye soru yok.
+* Sayaç yok.
 
 > Chesslab için shorts videosu yapalım. Format: Yanlış Bilinenler. Konu: sen seç.
 > chess-shorts/FORMATLAR.md'deki kurallara uy.
@@ -567,7 +568,7 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    giriş video türüne göre `SENARYO-VE-KURGU.md` bölüm 5'teki gibidir: sıralamada ilk madde 12. saniyeden önce başlar,
    deneyde yöntem 60. saniyeden sonra gelir, hikâye en gergin sahneyle açılır.
    * **Yasak:** "Merhaba arkadaşlar", "kanalıma hoş geldiniz", girişte abone çağrısı, uzun kendini tanıtma, logo
-     animasyonu, izleyiciye soru.
+     animasyonu.
 3. **Bölüm geçişi:** köprü cümlesi bilgi taşır ("Bu tuzakta fil gerekiyordu. Sıradakinde yalnız piyon var.").
    "Asıl sürpriz bir sonraki oyunda" gibi içi boş söz yazılmaz; ileri söz videoda en çok bir kez verilir ve tutulur.
 4. **Tempo:** her 60–90 saniyede yeni bir olay olur: yeni pozisyon, feda, kamera yakınlaşması, bölüm kartı. Uzun
@@ -576,7 +577,7 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    az 10 sn). Bölüm adları merak uyandırır ama yanıltmaz.
 6. **Abone çağrısı:** sesli çağrı yok; videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir
    (`UZUN-VIDEO-STANDARDI.md`).
-7. **Kapanış:** video son bölümün doruğuyla ve en çok bir cümleyle biter. Özet, veda ve soru yoktur. İlgili videoya
+7. **Kapanış:** video son bölümün doruğuyla ve en çok bir cümleyle biter. Özet ve veda yoktur, video soruyla bitmez. İlgili videoya
    YouTube'un bitiş ekranı öğeleriyle yönlendirilir; bunlar Studio'da eklenir, videoya çizilmez.
 8. **Başlık:** en fazla 60 karakter, merak + aranan kelime ("satranç", oyuncu ya da açılış adı). 3 başlık önerilir.
    Başlık ve kapak yazısı aynı şeyi tekrar etmez, birbirini tamamlar.
@@ -626,7 +627,7 @@ Normal. Geri sayımlı büyük sıralama: "en güzel 10 vezir fedası", "en büy
 
 ### 33. Kolaydan İmkânsıza
 
-Normal. Giderek zorlaşan 8–10 pozisyon; her biri gösterilir ve çözülür. İzleyiciye soru sorulmaz, sayaç verilmez.
+Normal. Giderek zorlaşan 8–10 pozisyon; her biri gösterilir ve çözülür. Sayaç verilmez.
 
 * Her pozisyon bir bölümdür ("Seviye 1" … "Seviye 10"); zorluk Stockfish'in çözüm derinliğiyle sıralanır.
 * Son pozisyon girişte gösterilir: "Sonuncusunu çok az oyuncu bulur."
@@ -744,11 +745,10 @@ Amaç: satranç bilmeyen biri de takip edebilsin, bilen biri hata bulamasın. Bu
 7. **Abartı kelimesi yok:** efsane, şok, inanılmaz, muhteşem, çılgın kullanılmaz. Duygu kelimeyle değil, olayın
    kendisiyle ve duraklamayla verilir (minimal duygu kuralına uygun).
 
-**İtirazı kapatan soru (izinli):** anlatıcı izleyicinin aklına gelecek itirazı kendisi sorup hemen cevaplayabilir:
-"Peki siyah atı almazsa? Bu kez beyaz at h8'deki kaleyi alıyor." Videoda en fazla bir tane olur; cevap hemen aynı
-ya da bir sonraki cümlede gelir. İzleyiciye düşünme süresi, "sen ne oynardın?" ya da "yorumlara yaz" gibi sorular
-bu izne girmez. **Yorum sorusu yok (2026-12-14, kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da,
-izleyici yoruma çağrılmaz; `verify.js` "yorumlara yaz", "yorumda" gibi çağrıları hata sayar.
+**Sorular (2026-12-30, kanal sahibinin kararı; eski yasağın yerine):** izleyiciye soru sorulabilir ("Sence kim
+kazanıyor?"), itiraz sorusu da ("Peki siyah atı almazsa? Bu kez beyaz at h8'deki kaleyi alıyor."). Sayı sınırı yoktur.
+Cevap videoda verilir; video soruyla bitmez. Düşünme süresi ("DÜŞÜN" sayacı) verilmez. **Yoruma çağrı yok (2026-12-14,
+kanal sahibinin kararı):** hiçbir videoda, uzun videoların sonunda da, izleyici yoruma çağrılmaz; `verify.js` "yorumlara yaz", "yorumda" gibi çağrıları hata sayar.
 
 ## Shorts kuralları (2026-12-14'ten beri)
 

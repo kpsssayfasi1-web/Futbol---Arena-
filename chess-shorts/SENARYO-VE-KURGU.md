@@ -44,6 +44,7 @@ aynen geçerlidir. Onlara şunlar eklenir:
    * izleyicinin hatası: "Bir kale öndesin, ama matı bir türlü bulamıyorsun."
    * yanlış inanış: "Bu piyonu herkes almak istiyor. Alan kaybediyor."
    * sınır: "Kazanmak için tek hamlen var."
+   * soru: "Bir vezire karşı sekiz piyon. Sence kim kazanıyor?"
 
    Örnekler yalnız yapıyı gösterir; söylenen her iddia o videonun pozisyonunda doğrulanır.
 
@@ -72,7 +73,8 @@ Saniyeler 45–60 saniyelik bir Short için yol göstericidir, süre hedefi değ
 6. **Sessizlik bir araçtır.** Yalnız dönüş ve doruktan önce kullanılır; o anda arka plan müziği de susar ve
    yalnız taş sesi duyulur.
 7. **Son cümle ilk cümleye bağlanır.** Aynı nesneye döner ("uyuyan kale"), aynı cümleyi tekrarlamaz.
-8. Selam, kanal tanıtımı, özet, izleyiciye soru ve sesli abone çağrısı yok.
+8. Selam, kanal tanıtımı, özet ve sesli abone çağrısı yok. İzleyiciye soru serbesttir (30 Aralık 2026, kanal sahibinin kararı);
+   cevabı videoda verilir, video soruyla bitmez.
 
 ### Dört Short kalıbı
 
