@@ -1,6 +1,7 @@
-"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya) ve kazanma barı. python sus.py [bar rozet kadran lamel] -> sus/*.png (bir kez)"""
+"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya), kazanma şeridi ve listedeki küçük taşlar. python sus.py [rozet lamel tas] -> sus/*.png (bir kez)"""
 import math, os
 import bpy
+import numpy as np
 from mathutils import Vector
 from sahne import KOK, GORUNUM, _malzeme, srgb
 
@@ -28,9 +29,6 @@ def egri(noktalar, mal, kal, pah, z, kapali=True, kalinlik=0.0):
     o = bpy.data.objects.new('e', c); o.location.z = z; o.data.materials.append(mal); bpy.context.scene.collection.objects.link(o); return o
 
 
-def hap(en, boy, n=24): r = en / 2; y = boy / 2 - r; return [(r * math.cos(a), y + r * math.sin(a)) for a in (math.pi * i / n for i in range(n + 1))] + [(r * math.cos(a), -y + r * math.sin(a)) for a in (math.pi + math.pi * i / n for i in range(n + 1))]
-
-
 def yuvarlak(en, boy, r, n=10):
     c = []
     for cx, cy, b in ((en / 2 - r, boy / 2 - r, 0), (-en / 2 + r, boy / 2 - r, 90), (-en / 2 + r, -boy / 2 + r, 180), (en / 2 - r, -boy / 2 + r, 270)): c += [(cx + r * math.cos(math.radians(b + 90 * i / n)), cy + r * math.sin(math.radians(b + 90 * i / n))) for i in range(n + 1)]
@@ -52,37 +50,6 @@ def rozetler():
             kok.rotation_euler.y = math.radians(-88 * (1 - i / (ADIM - 1))); ciz(s, f'rozet-{ad}-{i:02d}')
 
 
-def bar():
-    """Piksel ölçüsü: 1 birim = 100 piksel. Taban, iki dolu boru (porselen, siyah lake) ve kesim halkası ayrı ayrı."""
-    en, boy = 104, 536; al = lambda: kur(en, boy, max(en, boy) / 100)
-    s = al(); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
-    egri(yuvarlak(0.92, 5.24, 0.30), pir, 0.08, 0.03, 0.0); egri(yuvarlak(0.85, 5.17, 0.27), lak, 0.08, 0.03, 0.03); egri(hap(0.54, 4.74), pir, 0.02, 0.02, 0.12); egri(hap(0.49, 4.69), koyu, 0.01, 0.0, 0.151)
-    for i in (1, 2, 3):
-        for x in (-0.345, 0.345): egri(yuvarlak(0.085 if i == 2 else 0.055, 0.022, 0.01, 3), pir, 0.01, 0.004, 0.15).location.xy = (x, -2.3 + 4.6 * i / 4)
-    ciz(s, 'bar-taban')
-    for ad, m in (('beyaz', dict(renk=G['beyaz'], pur=0.24, kat=0.7, sss=0.2)), ('siyah', dict(renk=G['siyah'], pur=0.2, kat=0.9))):
-        s = al(); mal = _malzeme(ad, m.pop('renk'), m.pop('pur'), **m); bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=96, radius=0.22, rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; bpy.ops.object.transform_apply(rotation=True); bpy.ops.object.shade_smooth(); o.data.materials.append(mal); o.location.z = 0.2
-        for q in o.data.vertices: q.co.y += 2.08 if q.co.y > 0.003 else -2.08
-        if ad == 'beyaz': b = mal.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb('#fff6e8'); b.inputs['Emission Strength'].default_value = 0.12
-        ciz(s, f'bar-{ad}')
-    s = kur(104, 60, 1.04); pir = _malzeme('p', G['metal'], 0.18, metal=1.0, benek=0.04)
-    for y, r, k in ((0, 0.235, 0.036), (0.052, 0.228, 0.018), (-0.052, 0.228, 0.018)): bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=k, major_segments=96, minor_segments=24, location=(0, y, 0.2), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(pir); bpy.ops.object.shade_smooth()
-    ciz(s, 'bar-halka')
-
-
-def kadran():
-    """Yarım daire kazanma göstergesi (240x150, dönme merkezi 120,122): taban, iki dolu yay (porselen, lake) ve ibre."""
-    en, boy, my = 240, 150, -0.47; yay = lambda r0, r1, a=0, b=180, n=60: [(r1 * math.cos(math.radians(a + (b - a) * i / n)), my + r1 * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)] + [(r0 * math.cos(math.radians(b + (a - b) * i / n)), my + r0 * math.sin(math.radians(b + (a - b) * i / n))) for i in range(n + 1)]
-    def govde(r, dip): return [(r * math.cos(math.radians(i * 3)), my + r * math.sin(math.radians(i * 3))) for i in range(61)] + [(-r, my - dip), (r, my - dip)]
-    s = kur(en, boy, 2.4); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
-    egri(govde(1.13, 0.22), pir, 0.06, 0.03, 0); egri(govde(1.09, 0.18), lak, 0.06, 0.03, 0.03); egri(yay(0.55, 0.99), pir, 0.02, 0.02, 0.11); egri(yay(0.575, 0.965), koyu, 0.01, 0, 0.142); ciz(s, 'kadran-taban')
-    for ad, m in (('beyaz', dict(renk=G['beyaz'], pur=0.24, kat=0.7, sss=0.2)), ('siyah', dict(renk=G['siyah'], pur=0.2, kat=0.9))):
-        s = kur(en, boy, 2.4); mal = _malzeme(ad, m.pop('renk'), m.pop('pur'), **m); ad == 'beyaz' and _aydin(mal); egri(yay(0.625, 0.915), mal, 0.03, 0.05, 0.17); ciz(s, f'kadran-{ad}')
-    s = kur(220, 220, 2.2); pir = _malzeme('p', G['metal'], 0.18, metal=1.0, benek=0.04); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.8); egri([(-0.055, 0), (0.055, 0), (0.016, 0.90), (-0.016, 0.90)], pir, 0.02, 0.018, 0.3)
-    for r, z, m in ((0.17, 0.3, pir), (0.10, 0.36, lak)): bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r, depth=0.12, location=(0, 0, z)); o = bpy.context.object; o.data.materials.append(m); b = o.modifiers.new('b', 'BEVEL'); b.width = 0.03; b.segments = 4; bpy.ops.object.shade_smooth_by_angle(angle=0.6)
-    ciz(s, 'kadran-ibre')
-
-
 def _aydin(m, guc=0.30): b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb('#fff6e8'); b.inputs['Emission Strength'].default_value = guc; return m
 
 
@@ -97,6 +64,18 @@ def lamel():
         ciz(s, f'lamel-{ad}')
 
 
+def taslar():
+    """Hamle listesindeki küçük taş resimleri: tahtadaki takımın aynısı, hafif yukarıdan."""
+    from sahne import FIL_YONU, AT_YONU, _tas_agi, _tas_malzemesi
+    takim = np.load(f'{KOK}/model/takim.npz')
+    for renk, ad in (('w', 'beyaz'), ('b', 'siyah')):
+        for tur in 'pnbrqk':
+            s = kur(120, 120, 2.0); m = _tas_malzemesi('t', G[ad], G['metal'], pur=0.24, kat=0.8); g = _tas_agi(tur, takim); g.materials.append(m); o = bpy.data.objects.new('t', g); s.collection.objects.link(o); boy = max(v.co.z for v in g.vertices); o.scale = (1.72 / max(boy, 1.24),) * 3
+            o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0); k = s.camera; e = math.radians(28); k.location = (0, 20 * math.cos(e), 0.86 * max(min(boy, 1.05) / 1.05, 0.72) + 20 * math.sin(e)); k.rotation_euler = (math.radians(62), 0, math.pi)
+            for l in [q for q in s.collection.objects if q.type == 'LIGHT']: l.location = (-l.location.x, l.location.z, abs(l.location.y) + 3); l.rotation_euler = (-l.location).to_track_quat('-Z', 'Y').to_euler()
+            ciz(s, f'tas-{renk}{tur}')
+
+
 if __name__ == '__main__':
-    import sys; os.makedirs(C, exist_ok=True); IS = dict(bar=bar, rozet=rozetler, kadran=kadran, lamel=lamel)
+    import sys; os.makedirs(C, exist_ok=True); IS = dict(rozet=rozetler, lamel=lamel, tas=taslar)
     for ad in sys.argv[1:] or IS: IS[ad]()

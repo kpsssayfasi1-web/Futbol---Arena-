@@ -111,22 +111,18 @@ def _yon(a, b): (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 
 def nabiz(t, sure=1.7): return 0.5 - 0.5 * math.cos(2 * math.pi * t / sure)
 
 
-KARE_STILI = 'kakma'      # geride kalan karenin görünüşü: kareler.STIL
-
-
 def hamle_izi(b, t):
-    """Geride kalan kare KARE_STILI'ne göre canlanır; varılan kare köşelerle bekler, taş inince aynı biçimde dolar. Rengi hamlenin değeridir. Sıradaki hamle kalkarken renk hamle yönüne çekilip kaybolur."""
+    """Geride kalan karede soluk pirinç yıldız kalır; varılan kare köşelerle bekler, taş inince tam renk dolar. Rengi hamlenin değeridir. Sıradaki hamle kalkarken ikisi de hamle yönüne çekilip kaybolur."""
     ham = H.konumlar()[1]
     for i, h in enumerate(ham):
         if t <= h['t0']: break
         son = ham[i + 1]['t0'] if i + 1 < len(ham) else 1e9; bos = float(yum((t - son) / 0.42)); s = h['t1'] - h['t0']; r = R[h['deger']]; yon = _yon(h['nereden'], h['nereye']); q = t - h['t0'] - 0.12
         if bos >= 1: continue
         gelen = R['niyet']; m = float(yum((t - h['t1'] + 0.02) / 0.26)); ilk = gelen * (1 - m) + r * m         # taş havadayken nötr turkuaz; değer ancak inince belli olur
-        ciz = kareler.STIL[KARE_STILI]
-        if q > 0: ciz(b, h['nereden'], ilk, yon, float(yum(q / (0.80 * s))), bos, q)
+        if q > 0: kareler.kakma(b, h['nereden'], ilk, yon, float(yum(q / (0.80 * s))), bos, geride=True)
         b.kose(h['nereye'], gelen, float(yum((t - h['t0'] - 0.05) / 0.25) * (1 - yum((t - h['t1'] + 0.03) / 0.16))), 0.43 + 0.17 * (1 - cik((t - h['t0']) / s)))
         q = t - h['t1'] + 0.05
-        if q > 0: ciz(b, h['nereye'], r, yon, float(yum(q / 0.42)), bos, q)
+        if q > 0: kareler.kakma(b, h['nereye'], r, yon, float(yum(q / 0.42)), bos)
 
 
 def olay(b, t, tur, k, t0, t1):

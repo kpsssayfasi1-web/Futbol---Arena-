@@ -17,7 +17,7 @@ SOZ = [
     (7.50, 9.50, 'ortadaki piyonu cebe atıyorsun.', ['cebe'], 'smile'),
     (9.80, 12.10, 'Rakip hiç uzatmadan fili yiyor.', ['yiyor.'], 'neutral'),
     (12.35, 14.60, 'Ama o fil bayağı yem.', ['yem.'], 'smug'),
-    (14.80, 17.90, 'Atın şahın dibine çöküyor. Şah mat.', ['Şah', 'mat.'], 'excited'),
+    (14.80, 16.25, 'Atın şahın dibine çöküyor.', ['dibine'], 'excited'),
     (18.90, 21.70, 'Vezirle alayım dese, önü tıkalı.', ['tıkalı.'], 'smile'),
     (22.00, 25.70, 'Piyonla alayım dese, karşısında vezirin var.', ['vezirin'], 'smug'),
 ]
@@ -33,17 +33,21 @@ OLAY = [
     ('red', ('e2', 'd3'), 22.20, 23.55),
     ('bag', ('e7', 'e2', 'e1'), 23.20, 99),
 ]
-BAR_STILI = 'lamel'       # kazanma göstergesi: 'boru', 'kadran', 'lamel' (katman.html)
-SOL = 'liste'             # başlığın altı: 'liste' (hamle listesi), 'kart' (neden kartı), 'bos'
-MAT_YAZISI = (16.30, 17.95)
-BASLIK_PENCERE = (0, 60, 760, 600)      # ŞAH MAT harflerinin çizildiği bölge
-SAH_OKU_BITER = 18.95     # geniş görünüşe dönünce şah oku çekilir; açıklama okları temiz okunsun, kilit kalır
-KART = [
-    (2.60, 5.80, 'NEDEN a3?', [('kirmizi', 'File saldırıyor'), ('gri', 'Fil kaçsın istiyor')]),
-    (7.55, 9.75, 'NEDEN AT e5?', [('altin', 'Bir piyon aldın'), ('altin', 'At artık d3 karesini görüyor')]),
-    (11.05, 14.40, 'NEDEN HATA?', [('kirmizi', 'd3 karesini unuttu')]),
-    (18.80, 25.85, 'NEDEN MAT?', [('altin', 'Vezirin önünü d2 atı kapatıyor'), ('altin', 'e2 piyonu şahına bağlı')]),
+BASLIK = 'buyuk'          # bölüm başlığı: 'buyuk' (BUDAPEŞTE TUZAĞI) ya da 'kucuk' (Budapeşte Tuzağı)
+MAT_STILI = 'dev'         # 'dev' (tahtanın arkasında dev yazı), 'bant' (yayın bandı), 'zarif' (altın varak)
+MAT_YAZISI = (16.20, 18.05)
+# Taş adları: (kare, ad, siyah mı, yer, başlangıç, bitiş). yer: 'on' karenin ön kenarı, 'sag' yanındaki boş kare, 'ust' taşın üstü
+AD = [
+    ('a2', 'PİYON', False, 'on', 0.20, 1.40),
+    ('b4', 'FİL', True, 'on', 0.80, 5.30),
+    ('g4', 'AT', True, 'on', 5.40, 6.30),
+    ('e5', 'AT', True, 'on', 7.50, 9.65),
+    ('b4', 'PİYON', False, 'on', 10.95, 14.50),
+    ('d1', 'VEZİR', False, 'sag', 19.00, 21.75),
+    ('e2', 'PİYON', False, 'on', 22.00, 25.80),
+    ('e7', 'VEZİR', True, 'ust', 23.30, 25.80),
 ]
+SAH_OKU_BITER = 18.95     # geniş görünüşe dönünce şah oku çekilir; açıklama okları temiz okunsun, kilit kalır
 # kamera: geniş görünüş sabit; yalnız matta süzülerek yaklaşır ve geri çekilir
 GENIS = dict(egim=55, uzak=39.6, yan=0, hedef=(0, 0, 0), kay=(-0.070, 0.033), aciklik=0)
 YAKIN = dict(egim=31, uzak=17.5, yan=22, hedef=(-0.1, -2.6, 0.5), kay=(0, 0.015), aciklik=0.4)

@@ -7,7 +7,7 @@ def srgb(h, a=1.0):
 
 
 GORUNUM = {
-    'porselen': dict(fon='#d8cdbd', acik='#d6c6a8', koyu='#234a7e', cerceve='#122a52', metal='#dfc08a', beyaz='#fbf7ef', siyah='#0a0d16'),
+    'porselen': dict(fon='#d8cdbd', acik='#d1bf9d', koyu='#3b689c', cerceve='#122a52', metal='#dfc08a', beyaz='#fbf7ef', siyah='#0a0d16'),
 }
 
 

@@ -16,5 +16,5 @@ assert y('0-1', 0, True) == '0-1'
 import json, birlestir as B, hikaye as H
 os.makedirs(B.C, exist_ok=True); B.veri(); v = json.load(open(f'{B.C}/veri.json')); d = json.load(open(f'{B.K}/deger.json'))
 assert [q['t'] for q in v['bar'][1:]] == [h[1] for h in H.HAMLE] and [q['deger'] for q in v['bar'][1:]] == [h[4] for h in H.HAMLE]
-assert all(abs(q['sen'] - (100 - p['sans'])) < 1e-9 for q, p in zip(v['bar'], [d['ilk']] + d['hamle'])) and v['bar_stil'] in ('lamel', 'kadran', 'boru')
+assert all(abs(q['sen'] - (100 - p['sans'])) < 1e-9 for q, p in zip(v['bar'], [d['ilk']] + d['hamle']))
 print('OK')

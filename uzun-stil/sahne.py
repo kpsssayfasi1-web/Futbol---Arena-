@@ -1,13 +1,13 @@
 """Uzun video görünümü: tahta, taşlar, ışık ve kamera (Blender Cycles, bpy)."""
-import json, math, os
+import math, os
 import bpy, numpy as np
 from mathutils import Matrix, Vector
 from sahne_renk import GORUNUM, srgb, yer
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 TUR = {'p': 'p', 'r': 'r', 'n': 'n', 'b': 'b', 'q': 'q', 'k': 'k'}
-AT_YONU = {'w': 0.45, 'b': 2.75}          # atlar yandan görünür
-FIL_YONU = {'w': -2.4, 'b': -0.7}
+AT_YONU = {'w': 0.18, 'b': 2.96}          # atlar tam yandan görünür
+FIL_YONU = {'w': 0.30, 'b': 0.30}         # yarık izleyiciye bakar
 
 
 def _malzeme(ad, renk, pur, metal=0.0, kat=0.0, sss=0.0, benek=0.0, parlak=0.5):
@@ -46,17 +46,11 @@ def _tas_malzemesi(ad, renk, metal, **ozellik):
     return m
 
 
-def _tas_agi(tur, meta, ham):
-    d = meta[tur]; v = np.frombuffer(ham, np.float32, d['v'][1] * 8, d['v'][0]).reshape(-1, 8)
-    i = np.frombuffer(ham, np.uint32, d['i'][1], d['i'][0]).astype(np.int32)
-    cevir = lambda a: np.stack([a[:, 0], -a[:, 2], a[:, 1]], 1)
-    g = bpy.data.meshes.new('tas-' + tur); g.vertices.add(len(v)); g.vertices.foreach_set('co', cevir(v[:, :3]).ravel())
-    g.loops.add(len(i)); g.loops.foreach_set('vertex_index', i); g.polygons.add(len(i) // 3)
-    g.polygons.foreach_set('loop_start', np.arange(0, len(i), 3, dtype=np.int32)); g.update(calc_edges=True); g.validate()
-    g.polygons.foreach_set('use_smooth', np.ones(len(g.polygons), bool))
-    g.normals_split_custom_set_from_vertices(cevir(v[:, 3:6]).tolist())
-    q = g.attributes.new('aG', 'FLOAT', 'POINT'); q.data.foreach_set('value', v[:, 6].copy())
-    return g
+def _tas_agi(tur, takim):
+    """model/takim.npz (takim.py): köşeler, üçgenler, pirinç payı."""
+    v, f, p = (takim[f'{tur}_{a}'] for a in 'vfg'); g = bpy.data.meshes.new('tas-' + tur); g.vertices.add(len(v)); g.vertices.foreach_set('co', v.ravel()); g.loops.add(f.size); g.loops.foreach_set('vertex_index', f.ravel()); g.polygons.add(len(f))
+    g.polygons.foreach_set('loop_start', np.arange(0, f.size, 3, dtype=np.int32)); g.update(calc_edges=True); g.validate(); g.polygons.foreach_set('use_smooth', np.ones(len(g.polygons), bool)); g.set_sharp_from_angle(angle=math.radians(38))
+    q = g.attributes.new('aG', 'FLOAT', 'POINT'); q.data.foreach_set('value', p); return g
 
 
 def _kutu(ad, olcu, konum, mal, pah, adim=3):
@@ -79,8 +73,7 @@ class Sahne:
         s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
         v = s.view_layers[0]; v.use_pass_diffuse_color = v.use_pass_diffuse_direct = v.use_pass_diffuse_indirect = True; v.cycles.denoising_store_passes = True; a = v.aovs.add(); a.name = 'kare'; a.type = 'VALUE'
         i = s.render.image_settings; i.media_type = 'MULTI_LAYER_IMAGE'; i.file_format = 'OPEN_EXR_MULTILAYER'; i.color_depth = '16'; i.exr_codec = 'ZIP'        # ham ışık kaydedilir, renk renk.py'de çevrilir
-        self.meta = json.load(open(f'{KOK}/model/taslar.json')); self.ham = open(f'{KOK}/model/taslar.bin', 'rb').read()
-        self.ag = {t: _tas_agi(t, self.meta, self.ham) for t in TUR}
+        takim = np.load(f'{KOK}/model/takim.npz'); self.ag = {t: _tas_agi(t, takim) for t in TUR}
         r = self.r
         self.mal = {'w': _tas_malzemesi('beyaz', r['beyaz'], r['metal'], pur=0.24, kat=0.7, sss=0.25, benek=0.05),
                     'b': _tas_malzemesi('siyah', r['siyah'], r['metal'], pur=0.26, kat=0.9, benek=0.06)}
@@ -141,7 +134,7 @@ class Sahne:
         renk, tur = t[0], t[1].lower(); o = bpy.data.objects.new(t + kare, self.ag[tur]); self.s.collection.objects.link(o)
         if not self.ag[tur].materials: self.ag[tur].materials.append(None)
         o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = self.mal[renk]
-        x, y = yer(kare); o.location = (x, y, 0); o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0); return o
+        x, y = yer(kare); o.location = (x, y, 0); o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0) + (0 if self.taraf == 'b' else math.pi); return o
 
     def toz_kur(self, o, yon, tohum):
         """Alınan taşı toza hazırlar: yüzeyinden taneler seçilir, taşın kendi malzemesi cephe geçtikçe silinir."""

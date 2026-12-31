@@ -1,4 +1,4 @@
-"""Kare görünüşlerinin hepsi yerinde, sıçramadan başlayıp bitiyor mu? python test/test_kareler.py"""
+"""Hamle karelerinin pirinç kakması: yerinde mi, sıçramıyor mu, geride kalan kare soluk mu? python test/test_kareler.py"""
 import os, sys, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 import numpy as np
@@ -9,24 +9,30 @@ class Kareler(unittest.TestCase):
     @classmethod
     def setUpClass(c): c.d = I.Duzlem(H.GENIS); c.yon = I._yon('a2', 'a3')
 
-    def ciz(s, ad, dolu, bos, q): b = I.Boya(s.d); K.STIL[ad](b, 'a2', I.R['iyi'], s.yon, dolu, bos, q); return b
+    def ciz(s, geride, dolu, bos, renk='iyi', kare='a2'): b = I.Boya(s.d); K.kakma(b, kare, I.R[renk], s.yon, dolu, bos, geride=geride); return b
 
     def test_yalniz_kendi_karesini_boyar(self):
         x, y = I.yer('a2')
-        for ad in K.STIL:
-            b = self.ciz(ad, 1.0, 0.0, 2.0); i = np.flatnonzero(b.degen); self.assertGreater(len(i), 5000, ad); self.assertTrue((np.abs(self.d.u[i] - x) <= 0.5).all() and (np.abs(self.d.v[i] - y) <= 0.5).all(), ad)
+        for g in (False, True):
+            b = self.ciz(g, 1.0, 0.0); i = np.flatnonzero(b.degen); self.assertGreater(len(i), 5000); self.assertTrue((np.abs(self.d.u[i] - x) <= 0.5).all() and (np.abs(self.d.v[i] - y) <= 0.5).all())
 
     def test_bitince_kare_eski_hâline_doner(self):
-        for ad in K.STIL: b = self.ciz(ad, 1.0, 1.0, 3.0); self.assertLess(np.abs(b.zemin - self.d.kare).max(), 0.02, ad); self.assertLess(b.ortu.max(), 0.02, ad)
+        for g in (False, True): b = self.ciz(g, 1.0, 1.0); self.assertLess(np.abs(b.zemin - self.d.kare).max(), 0.02); self.assertLess(b.ortu.max(), 0.02)
+
+    def test_geride_kalan_kare_odagi_almaz(self):
+        """Geride kalan karedeki değişim, varılan karedekinin yarısından az."""
+        for renk in ('iyi', 'harika', 'hata', 'mat'):
+            for kare in ('a2', 'a3'): e = [np.abs(self.ciz(g, 1.0, 0.0, renk, kare).zemin - self.d.kare).sum() for g in (True, False)]; self.assertLess(e[0] / e[1], 0.5, f'{renk} {kare}')
+
+    def test_kirmizi_mavi_karede_mora_kacmaz(self):
+        b = self.ciz(True, 1.0, 0.0, 'hata', 'a3'); x, y = I.yer('a3'); i = np.flatnonzero((np.abs(self.d.u - x) < 0.12) & (np.abs(self.d.v - y) < 0.12)); r = b.zemin[i].mean(0); self.assertGreater(r[0], 1.3 * r[2])
 
     def test_ani_sicramaz(self):
         """Saniyede 30 karede dolarken ve boşalırken iki kare arasındaki değişim, bütün değişimin küçük bir payıdır."""
-        for ad in K.STIL:
-            o, enb = None, np.abs(self.ciz(ad, 1.0, 0.0, 2.0).zemin - self.d.kare).sum()
-            for dolu, bos, q in [(I.yum(f / 17), 0, f / 30) for f in range(20)] + [(1.0, I.yum(f / 13), 2 + f / 30) for f in range(14)]:
-                b = self.ciz(ad, float(dolu), float(bos), q); z = b.zemin.copy()
-                if o is not None: self.assertLess(np.abs(z - o).sum() / enb, 0.30, f'{ad} {q:.2f}')
-                o = z if q < 0.6 or q > 1.99 else None
+        for g in (False, True):
+            enb = np.abs(self.ciz(g, 1.0, 0.0).zemin - self.d.kare).sum()
+            for dizi in ([(I.yum(f / 17), 0) for f in range(20)], [(1.0, I.yum(f / 13)) for f in range(14)]):
+                z = [self.ciz(g, float(a), float(b)).zemin.copy() for a, b in dizi]; self.assertLess(max(np.abs(p - q).sum() for p, q in zip(z, z[1:])) / enb, 0.30)
 
 
 if __name__ == '__main__': unittest.main()
