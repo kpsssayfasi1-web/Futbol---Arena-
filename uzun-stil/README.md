@@ -6,7 +6,9 @@ Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel
 
 - `hikaye.py`: hamleler, sözler, kamera, taş hareketi, tozlaşma ve `OLAY` listesi (tehdit, niyet, sah, kapali, engel, red, bag).
 - `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
-- `sus.py`: hamle rozetleri ve bar (`sus/*.png`, bir kez). `katman.html`, `katman.cjs`: yazılar, bar, rozetler, maskot. `birlestir.py`: video. `sfx.py`: onaylı tok ses (Ses C).
+- `sus.py`: hamle rozetleri, ŞAH MAT harfleri ve üç kazanma göstergesi (`sus/*.png`, bir kez).
+- Seçenekler: geride kalan kare `isaret.py` `KARE_STILI` (`mine`, `yon`, `donen`); gösterge `hikaye.py` `BAR_STILI` (`lamel`, `kadran`, `boru`).
+- `katman.html`, `katman.cjs`: yazılar, bar, rozetler, maskot. `birlestir.py`: video. `sfx.py`: onaylı tok ses (Ses C).
 - `degerle.py`: Stockfish değerleri ve hamle hükümleri (`deger.json`). "Harika hamle" (!!): motorun birinci tercihi ve gerçekten taş yemliyor.
 
 ```

@@ -33,6 +33,8 @@ OLAY = [
     ('red', ('e2', 'd3'), 22.20, 23.55),
     ('bag', ('e7', 'e2', 'e1'), 23.20, 99),
 ]
+BAR_STILI = 'lamel'       # kazanma göstergesi: 'boru', 'kadran', 'lamel' (katman.html)
+MAT_YAZISI = (16.35, 18.10)
 SAH_OKU_BITER = 18.95     # geniş görünüşe dönünce şah oku çekilir; açıklama okları temiz okunsun, kilit kalır
 KART = [
     (2.60, 5.80, 'NEDEN a3?', [('kirmizi', 'File saldırıyor'), ('gri', 'Fil kaçsın istiyor')]),

@@ -1,4 +1,4 @@
-"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya) ve kazanma barı. python sus.py [bar|rozet] -> sus/*.png (bir kez)"""
+"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya) ve kazanma barı. python sus.py [bar rozet mat kadran lamel] -> sus/*.png (bir kez)"""
 import math, os
 import bpy
 from mathutils import Vector
@@ -69,7 +69,47 @@ def bar():
     ciz(s, 'bar-halka')
 
 
+def mat(kare=30, yalniz=None, SIS=(-0.012, -0.040)):
+    """Üç boyutlu ŞAH / MAT: lacivert lake yüz, pirinç kenar. Harfler sırayla ayağa kalkar (mat-00..29)."""
+    en, boy = 440, 340; s = kur(en, boy, en / 100); pir = _malzeme('p', '#e0ab4c', 0.24, metal=1.0, benek=0.03); lak = _malzeme('l', '#17316b', 0.22, kat=1.0, benek=0.02); f = bpy.data.fonts.load(f'{KOK}/yazi/Poppins-Bold.ttf'); kok = []; PIR_SIS, LAK_SIS = SIS
+    def harf(h, m, sis, z, kal, pah):
+        c = bpy.data.curves.new('h', 'FONT'); c.body = h; c.font = f; c.size = 2.34; c.extrude = kal; c.bevel_depth = pah; c.bevel_resolution = 4; c.offset = sis; o = bpy.data.objects.new('h', c); o.data.materials.append(m); s.collection.objects.link(o); o.location.z = z; return o
+    for ad, y in (('ŞAH', 0.32), ('MAT', -1.22)):
+        x = -1.85
+        for h in ad:
+            k = bpy.data.objects.new('k', None); s.collection.objects.link(k); a, b = harf(h, pir, PIR_SIS, 0, 0.10, 0.030), harf(h, lak, LAK_SIS, 0.115, 0.04, 0.014); bpy.context.view_layer.update(); g = max(q[0] for q in a.bound_box); s0 = min(q[0] for q in a.bound_box); a.parent = b.parent = k; a.location.x = b.location.x = -s0; k.location.xy = (x, y); x += g - s0 + 0.085; kok.append(k)
+    for i in yalniz or range(kare):
+        for n, k in enumerate(kok):
+            p = min(max((i / (kare - 1) - 0.085 * n) / 0.56, 0), 1); e = 1 + 1.9 * (p - 1) ** 3 + 0.9 * (p - 1) ** 2; k.rotation_euler.x = math.radians(-96 * (1 - e))
+            for o in k.children: o.hide_render = p <= 0.02
+        ciz(s, f'mat-{i:02d}')
+
+
+def kadran():
+    """Yarım daire kazanma göstergesi (240x150, dönme merkezi 120,122): taban, iki dolu yay (porselen, lake) ve ibre."""
+    en, boy, my = 240, 150, -0.47; yay = lambda r0, r1, a=0, b=180, n=60: [(r1 * math.cos(math.radians(a + (b - a) * i / n)), my + r1 * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)] + [(r0 * math.cos(math.radians(b + (a - b) * i / n)), my + r0 * math.sin(math.radians(b + (a - b) * i / n))) for i in range(n + 1)]
+    def govde(r, dip): return [(r * math.cos(math.radians(i * 3)), my + r * math.sin(math.radians(i * 3))) for i in range(61)] + [(-r, my - dip), (r, my - dip)]
+    s = kur(en, boy, 2.4); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
+    egri(govde(1.13, 0.22), pir, 0.06, 0.03, 0); egri(govde(1.09, 0.18), lak, 0.06, 0.03, 0.03); egri(yay(0.55, 0.99), pir, 0.02, 0.02, 0.11); egri(yay(0.575, 0.965), koyu, 0.01, 0, 0.142); ciz(s, 'kadran-taban')
+    for ad, m in (('beyaz', dict(renk=G['beyaz'], pur=0.24, kat=0.7, sss=0.2)), ('siyah', dict(renk=G['siyah'], pur=0.2, kat=0.9))):
+        s = kur(en, boy, 2.4); mal = _malzeme(ad, m.pop('renk'), m.pop('pur'), **m); ad == 'beyaz' and _aydin(mal); egri(yay(0.625, 0.915), mal, 0.03, 0.05, 0.17); ciz(s, f'kadran-{ad}')
+    s = kur(220, 220, 2.2); pir = _malzeme('p', G['metal'], 0.18, metal=1.0, benek=0.04); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.8); egri([(-0.055, 0), (0.055, 0), (0.016, 0.90), (-0.016, 0.90)], pir, 0.02, 0.018, 0.3)
+    for r, z, m in ((0.17, 0.3, pir), (0.10, 0.36, lak)): bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=r, depth=0.12, location=(0, 0, z)); o = bpy.context.object; o.data.materials.append(m); b = o.modifiers.new('b', 'BEVEL'); b.width = 0.03; b.segments = 4; bpy.ops.object.shade_smooth_by_angle(angle=0.6)
+    ciz(s, 'kadran-ibre')
+
+
+def _aydin(m, guc=0.30): b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb('#fff6e8'); b.inputs['Emission Strength'].default_value = guc; return m
+
+
+def lamel(kare=14):
+    """On şeritli gösterge: her şeridin bir yüzü porselen, bir yüzü lake; pay değişince şeritler dönüp renk değiştirir (lamel-00 beyaz .. lamel-13 siyah)."""
+    s = kur(104, 536, 5.36); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
+    egri(yuvarlak(0.98, 5.28, 0.16), pir, 0.08, 0.03, 0.0); egri(yuvarlak(0.92, 5.22, 0.14), lak, 0.08, 0.03, 0.03); egri(yuvarlak(0.76, 5.04, 0.08), pir, 0.02, 0.015, 0.12); egri(yuvarlak(0.73, 5.01, 0.07), koyu, 0.01, 0.0, 0.151); ciz(s, 'lamel-taban')
+    s = kur(100, 70, 1.0); pir = _malzeme('p', G['metal'], 0.2, metal=1.0); by = _aydin(_malzeme('b', G['beyaz'], 0.24, kat=0.7, sss=0.2)); sy = _malzeme('s', G['siyah'], 0.2, kat=0.9); kok = bpy.data.objects.new('k', None); s.collection.objects.link(kok); kok.location.z = 0.3
+    for m, z in ((pir, 0), (by, 0.035), (sy, -0.035)): o = egri(yuvarlak(0.66 if m != pir else 0.69, 0.42 if m != pir else 0.45, 0.07), m, 0.02, 0.018, z); o.parent = kok
+    for i in range(kare): kok.rotation_euler.x = math.pi * i / (kare - 1); ciz(s, f'lamel-{i:02d}')
+
+
 if __name__ == '__main__':
-    import sys; os.makedirs(C, exist_ok=True)
-    if 'rozet' not in sys.argv: bar()
-    if 'bar' not in sys.argv: rozetler()
+    import sys; os.makedirs(C, exist_ok=True); IS = dict(bar=bar, rozet=rozetler, mat=mat, kadran=kadran, lamel=lamel)
+    for ad in sys.argv[1:] or IS: IS[ad]()
