@@ -124,7 +124,8 @@ tam render al. Pozisyonların ve hamlelerin kurallara uygun olduğunu doğrula (
   d3'e -> de üçe, Ediz'e -> Edize). Ses tek dosya (ya da sırayla `parca1.mp3`, `parca2.mp3` ...) gelir; `align_gf.py` böler.
 - **17 Aralık 2026 – Ses:** ElevenLabs **Batuhan Altınova – Warm** (`vwmWyMlmlJtiiXeCVRKn`, `eleven_v4`),
   kanal sahibi kendi sesini klonlayana kadar kalıcı.
-- **Shorts (dikey 1080x1920):** uzun videonun kesiti aynı (three.js) motorla dikey çizilir: maskot ve tek satır balon üstte,
+- **Shorts:** 31 Aralık 2026'dan beri kesitler de film tarzında çizilir (`../chess-shorts/SHORTS-STANDARDI.md`). Aşağısı eski kesitler içindir.
+- **Eski Shorts (dikey 1080x1920):** uzun videonun kesiti aynı (three.js) motorla dikey çizilir: maskot ve tek satır balon üstte,
   tahta ortada, kartlar ve ŞAH MAT bandı tahtanın altında; ilk kare dolu (siyahtan açılma yok), video matta biter,
   son 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı. Örnek: `senaryo/gf_short.py`
   (`python3 tools/build_gf.py --short --audio`, `node render/run_gf.js --vertical --data gfs_data.js --name gfs --range a,b`,

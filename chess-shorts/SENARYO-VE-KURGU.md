@@ -5,7 +5,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 
 * **Kapsam:** ilk cümle, sahne sırası, cümle yapısı, tempo, sessizlik ve bitiş. Senaryo yazmadan önce okunur.
 * **Kapsam dışı:** tahta, taş, renk, ışık, kamera açısı, yazı stili ve kapak. Onlar `SHORTS-STANDARDI.md`,
-  `UZUN-VIDEO-STANDARDI.md` ve `KAPAK-STILI.md`'dedir; görsel stil ayrı bir çalışmada netleşecek (bölüm 8).
+  `UZUN-VIDEO-STANDARDI.md` ve `KAPAK-STILI.md`'dedir. Shorts'un görsel stili 31 Aralık 2026'da seçildi (film tarzı).
 * **Öncelik:** senaryo ve kurguda diğer dosyalarla çelişen yerde bu dosya geçerlidir.
 * Yayınlanmış videolar değiştirilmez. Kurallar bundan sonra yazılan senaryolar içindir.
 
@@ -354,6 +354,7 @@ bu kalıp o düzene uyar.
 - [ ] Her cümlenin ekranda bir karşılığı var
 - [ ] Çıkarma testinden geçmeyen cümle kalmadı
 - [ ] Son cümle ilk cümledeki nesneye bağlanıyor; mattan sonra açıklama yok
+- [ ] Görsel işaret seçildi: konudan çıkıyor, daha önce kullanılmadı, ilk yarıda ve sonda yeri var (`SHORTS-STANDARDI.md` bölüm 1)
 
 **Uzun video**
 
@@ -374,7 +375,7 @@ bu kalıp o düzene uyar.
 ## 8. Görsel stil çalışmasına bırakılanlar
 
 Sonraki sohbetlerde Shorts ve uzun video için ayrı ayrı görünüm belirlenirken bu dosyanın sırası ve cümle kuralları
-değişmez. Stil çalışması şu sorulara cevap verir:
+değişmez. Shorts'un cevabı 31 Aralık 2026'da verildi (`SHORTS-STANDARDI.md` bölüm 1); uzun video için açık kalan sorular:
 
 1. Short'ta ilk kare, mat pozisyonu gösterilmeden nasıl dolu ve dikkat çekici olur?
 2. İpucu ("köşede uyuyan kale") nasıl işaretlenir?

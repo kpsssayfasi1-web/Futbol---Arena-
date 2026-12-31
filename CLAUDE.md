@@ -66,9 +66,10 @@ kayıtlar Lichess yayınlarından (`https://lichess.org/api/broadcast/<id>.pgn`)
 
 Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazınca soru sorma, doğrudan başla:
 
-0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (17 Aralık 2026, kanal sahibinin kararı):** her yeni Short
-   `vezir-sekiz-piyon` kalitesinde ve görünümünde üretilir (3B lab, tahta `adacayi` + taşlar `klasik`, tek satır balon,
-   kelimeye oturan hamleler, tek doruk, A/B kapak promptları `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla).
+0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (31 Aralık 2026, kanal sahibinin kararı):** her yeni Short **film tarzında**
+   üretilir: `chess-shorts/film/` motoru, referans `film/videolar/olta-tuzagi/`. Her bölüm ayrı renk, koyu kırmızı yalnız matta;
+   tek satır balon, kelimeye oturan hamleler. **Her Short'un konudan çıkan, daha önce kullanılmamış bir görsel işareti olur**
+   (Olta Tuzağı'nda olta iğnesi). Eski krem masalı görünüm yeni Short'ta kullanılmaz. Kapaklar: `KAPAK-STILI.md` bölüm 3.1.
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
    **Anlatım dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video; kanalın tek anlatım dili):** tek anlatıcı
@@ -109,7 +110,7 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
 - **Motor: three.js (19 Aralık 2026, kanal sahibinin kararı, kesin kural):** Shorts ve uzun videoların hepsi three.js ile
-  çizilir. Masa görünümlü Shorts `chess-shorts/renderer3d/` (three.js); uzun videolar ve uzun videodan kesilen Shorts
+  çizilir. Shorts, uzun videodan kesilenler dahil, `chess-shorts/film/` ile (31 Aralık 2026); uzun videolar
   `chesslab-video/` three.js motoru (`src/engine3.js`, varsayılan; eski WebGL2 motoru yalnızca `--engine old` ile eski bir
   videoyu yeniden üretmek için). Yeni videoda 2B ya da eski WebGL2 motoru kullanılmaz.
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap; toplu üretimde her
@@ -131,13 +132,13 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 - **Kurgu kuralları (FORMATLAR.md, "Shorts kuralları"):** ilk cümle Shorts'ta soru/çelişki kurar (sonuç söylenmez), uzun
   videoda sonucu/çelişkiyi söyler; ilk kare oyunun başladığı dolu tahtadır (başa sarma yok);
   %60 civarında kıvrım; her cümle ekranda bir değişiklik, 3–4 sn'den uzun durgunluk yok; vurgudan önce 0,5 sn sessizlik;
-  video doruk anında biter, sesli "abone ol" ve özet yok (en fazla 1,5 sn yazı). İzleyiciye soru
+  video doruk anında biter, sesli "abone ol" ve özet yok. İzleyiciye soru
   serbesttir, cevabı videoda verilir.
   Program bunları uygular (`src/narration.js`): `verify.js` kural dışı anlatımı hata sayar (geniş zaman uyarıdır,
   bilerek kullanılırsa sahneye `"lintOk": ["tense"]`), `render.js` 4 sn'den uzun durgunluk varsa video üretmez.
   Yeni Shorts'ta ilk kare dolu, balon söylenen cümleyi kelime kelime ve **tek satırda** gösterir (17 Aralık 2026: ikinci
-  satıra taşmaz; parça karta sığdığı kadar kelime alır, kelime hızı seslendirmenin gerçek zamanlarıdır), video doruk anında biter ve 1,5 sn
-  sessiz "CHESSLAB · ABONE OL" yazısıyla kapanır; `"cta"` sahnesi yazılmaz. 14 Aralık'tan önceki videolar eski
+  satıra taşmaz; parça karta sığdığı kadar kelime alır, kelime hızı seslendirmenin gerçek zamanlarıdır), video doruk anında biter (film tarzında
+  kapanış yazısı da yok); `"cta"` sahnesi yazılmaz. 14 Aralık'tan önceki videolar eski
   görünümüyle kalır.
 - **Whisper (`src/align.js`):** `render.js` her seslendirmeyi Whisper'dan geçirir: altyazı gerçek kelime zamanlarıyla
   akar (`vo/<id>/NN.words.json`, depoya girer) ve ses metinden saparsa (kelimelerin %85'inden azı duyulursa) uyarı
@@ -159,7 +160,7 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   (`vo/`) depoda olduğu için video kredi harcamadan yeniden üretilebilir.
 - Görsel değişiklikleri kanal sahibi kısa bir demo videodan ya da örnek görsellerden seçer; büyük görsel değişikliği
   uygulamadan önce demo göster.
-- **3B masa görünümü (14 Aralık'tan beri yeni Shorts'ta varsayılan, FORMATLAR.md ev kuralı 16):** referans Short'taki
+- **Eski Shorts görünümü (14–31 Aralık 2026 arasındaki videolar, FORMATLAR.md ev kuralı 16; yeni Short'ta `SHORTS-STANDARDI.md` geçerli):** referans Short'taki
   masa düzeni, kanalın kendi "lab" stiliyle: üstte mavi-gri duvar bandında buzlu cam altyazı (söylenen kelime altın),
   krem masa, tahta ekranı doldurur, taşlar gerçek oranlarda. Kamera **orta hareketli** (her hamlede biraz farklı açı,
   yaylı ve yumuşak, sert kesme yok; bundan fazla artırılmaz), hamleler yavaş (taş 0,56 sn'de gider). Senin hamlen mavi,
@@ -181,14 +182,14 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 - **YouTube bilgileri (25 Aralık 2026, kanal sahibinin kararı; Shorts ve uzun videoların hepsinde):** hashtag'lerde `#short` ve
   `#shorts` olmaz; etiketlerde her zaman "satranç nasıl oynanır" bulunur; açıklamada piyon emojisi (♟️) ve font satırı olmaz.
   `verify.js` ve `npm test` denetler (FORMATLAR.md, ev kuralı 8).
-- Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,
+- (Eski Shorts görünümü) Tahta teması ve taş seti her videoda Claude seçer (formata ve havaya uygun; temalar: ceviz, mermer, bordo, lavanta, neon,
   kitap diyagramı, mercan karo, arduvaz, lacivert-altın, zümrüt, okyanus; taşlar: cburnett, merida, mpchess, celtic).
   Son hamle rengi tahtaya göre otomatik değişir; önemli tehditlerde `"threat"` ile taş kısa titrer (FORMATLAR.md, ev kuralı 12).
-- Ok renklerinin sabit anlamı var: kırmızı saldırı/tehdit, yeşil iyi hamle/koruma, mavi plan, sarı dikkat; oklar anlatımla
+- (Eski Shorts görünümü ve uzun video) Ok renklerinin sabit anlamı var: kırmızı saldırı/tehdit, yeşil iyi hamle/koruma, mavi plan, sarı dikkat; oklar anlatımla
   aynı anda çizilir (`arrowsAt`). `verify.js` denetler (FORMATLAR.md, ev kuralı 13).
-- Hamle animasyonları: asıl anlarda ışık hüzmesi (`beams`), parlayan hat (`lanes`) ve spot ışığı (`spotlight`), okların
+- (Eski Shorts görünümü) Hamle animasyonları: asıl anlarda ışık hüzmesi (`beams`), parlayan hat (`lanes`) ve spot ışığı (`spotlight`), okların
   renk anlamıyla; bir videoda 3–5 an. 2B'de kamera eğilmez; 3B'de aynı ışıklar tahta yüzeyinde (FORMATLAR.md, ev kuralı 14).
-- Yeni Shorts'ta kamera ve etiketler (FORMATLAR.md, ev kuralı 15): önemli anda yaklaşma (`focus`), yeni pozisyona
+- (Eski Shorts görünümü) Kamera ve etiketler (FORMATLAR.md, ev kuralı 15): önemli anda yaklaşma (`focus`), yeni pozisyona
   kareye dalarak geçiş (`dive`), tahtanın üstünde bölüm etiketi (`tag`) ve altyazıda yeşil anahtar kelime (`keywords`).
 
 ## Kurulum (her yeni oturumda bir kez)
@@ -198,6 +199,7 @@ cd chess-shorts
 npm install
 sudo apt-get install -y stockfish   # ffmpeg ve Chromium ortamda hazır
 python3 -m venv .venv && .venv/bin/pip install faster-whisper chess   # Whisper: altyazı ve ses kontrolü; chess: gerçekçilik ölçümü
+python3 -m pip install numpy chess   # film motoru: ses, oklar, hamle değerleri
 ```
 
 Gerçekçilik ölçümünün Maia-2 modeli (93 MB) ilk kullanımda indirilir ve imzası denetlenir. Whisper modeli (medium, ~1,5 GB) ilk kullanımda indirilir; ortamın ağında xethub kapalı olduğu için `src/align.py`

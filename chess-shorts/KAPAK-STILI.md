@@ -101,8 +101,9 @@ Short'ta `yayin/<id>.md`'ye bu iki promptun **aynı yapısıyla** iki kapak yaz�
 * **B kapağı = karşılaştırma / merak:** "X vs Y" ya da iki taraflı bir ifade ("VEZİR / vs / 8 PİYON"); "vs" küçük, vurgu
   satırı en büyük, altın-sarı degrade. Maskot **solda**, tek kaşı kalkık, meraklı yarım gülüş, kollar kavuşturulmuş, gözü
   tahtada, eller boş. Başlık üst orta-sağda, sahne **sağ altta**, logo **sağ altta**.
-* **Kahraman sahne videodaki tahtayla aynıdır:** 3B Shorts'un tahtası (`adacayi`: adaçayı yeşili ve krem kareler, koyu
-  çerçeve), alçak yan açı, ön kenar hafif bulanık. Videonun ana fikrini tek bakışta anlatan az taş: A'da doruk anı
+* **Kahraman sahne videodaki tahtayla aynıdır (31 Aralık 2026'dan beri film tarzı):** kareler videonun renklerinden birinin açık ve
+  koyu tonu (ör. zümrüt yeşili), taşlar siyah lake ve porselen, ince krom bilezikli; **videonun görsel işareti** (ör. krom olta iğnesi)
+  kahraman taşın yanında görünür ve üç ana öğeden biri sayılır. Aşağıdaki referans promptlarda tahta ve taş cümlesi buna göre değişir. Alçak yan açı, ön kenar hafif bulanık. Videonun ana fikrini tek bakışta anlatan az taş: A'da doruk anı
   (ör. kırmızı karede şah ve önünde duvar gibi piyonlar), B'de iki tarafın karşı karşıya duruşu (ör. tek büyük vezir ve
   karşısında sıra hâlinde 8 piyon). Altın kenar ışığı kahraman taşın arkasında.
 * Her iki promptta 9:16 dikey yerleşim cümlesi, maskot kimliği, logo paragrafı ve "en fazla üç ana öğe" kapanışı

@@ -10,8 +10,8 @@ YouTube bilgilerini çıkarır, sonra commit edip `main`'e gönderir.
 
 ## Yeni oturum: "Chesslab için shorts videosu yapalım."
 
-> **Shorts kalite standardı (17 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki görünüm, kurgu, zamanlama ve
-> kapak promptu standardıyla üretilir (referans: `scripts/vezir-sekiz-piyon.json`). Çelişen yerde o dosya geçerlidir.
+> **Shorts standardı (31 Aralık 2026):** her yeni Short `SHORTS-STANDARDI.md`'deki film tarzıyla üretilir (motor `film/`,
+> referans `film/videolar/olta-tuzagi/`) ve kendine özgü bir görsel işareti olur. Görünümle ilgili ev kuralları (12–16) eski videolar içindir. Çelişen yerde o dosya geçerlidir.
 
 Kullanıcı yeni oturumu bu cümleyle (ya da benzeriyle) açınca Claude **soru sormadan** şunları yapar:
 
@@ -762,7 +762,7 @@ Kanalın tek anlatım dili `SENARYO-VE-KURGU.md` **bölüm 1A**'dadır (30 Aral�
   olarak depoya girer). Whisper kurulu değilse zamanlar sesteki duraklamalara ve hece sayısına göre tahmin edilir.
 * **Seslendirme kontrolü (Whisper):** ses, metindeki kelimelerin %85'inden azını söylüyorsa (ElevenLabs kelime atladı
   ya da yanlış okudu) uyarı çıkar; duyulmayan kelimeler listelenir. Uyarı giderilmeden video yayınlanmaz.
-  Video doruk anında biter; ardından balonda 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı çıkar.
+  Video doruk anında biter (31 Aralık 2026'dan beri kapanış yazısı da yok).
 * **Eski videolar:** `GECMIS.md`'de 14 Aralık'tan önce yer alan videolar yeniden üretilirse eski görünümüyle çıkar
   ve yeni anlatım kuralları onlara yalnızca uyarı olarak yazılır. Bir senaryoyu elle seçmek için `"legacy": true/false`.
 * Uzun videolarda (yatay) anlatım dili aynen denetlenir; altyazı, dolu ilk kare ve kapanış yazısı
@@ -908,7 +908,7 @@ Kanalın tek anlatım dili `SENARYO-VE-KURGU.md` **bölüm 1A**'dadır (30 Aral�
    * `"keywords": ["köprü"]` (senaryonun üstünde, en fazla 3): altyazıda bu kelimeyle başlayan kelimeler yeşil yanar.
      Videonun ana fikrini taşıyan kelime; kare adı ya da taş adı değil.
    * `verify.js` kareleri, yakınlaşma oranını, etiket uzunluğunu ve dive'ın yeni pozisyonlu sahnede olduğunu denetler.
-16. **3B masa görünümü (2026-12-14'ten beri, yeni Shorts'ta varsayılan):** kanal sahibi beyaz masada oynanan referans
+16. **3B masa görünümü (14–31 Aralık 2026 arasındaki Shorts; yeni Short'ta yerini film tarzı aldı, `SHORTS-STANDARDI.md`):** kanal sahibi beyaz masada oynanan referans
    Short'u seçti, sonra kanalın kendi "lab" stilini demolardan (demo-c, demo-d, demo-e) onayladı. `renderer3d/` çizer.
    * **Sahne:** üstte mavi-gri duvar bandı (altyazı burada), krem masa, tahta ekranı neredeyse boydan boya doldurur.
      Ekranda başlık yazısı yok; sol üstte saydam logo. Taşlar gerçek oranlarda (FIDE ölçüleri, kare 5,7 cm'ye göre).

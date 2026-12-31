@@ -1,37 +1,65 @@
-# Chesslab Shorts kalite standardı (17 Aralık 2026'dan beri)
+# Chesslab Shorts standardı: film tarzı (31 Aralık 2026'dan beri)
 
-Kanal sahibi `vezir-sekiz-piyon` Short'unu ("Tek Vezir, Sekiz Piyon") onayladı ve bundan sonraki bütün Shorts'un
-**bu kalitede ve bu görünümde** üretilmesini istedi. Bu dosya o videoda uygulanan her şeyi toplar. FORMATLAR.md'deki
-kurallar geçerliliğini korur; bu dosya onların üstüne bu videonun ayarlarını ve iş akışını ekler. Çelişen yerde bu
-dosya geçerlidir.
+Kanal sahibi "Olta Tuzağı" filminin renkli sürümünü (demo 1) seçti: **bundan sonraki bütün Shorts bu tarzda üretilir** ve
+**her Short'un kendine özgü bir görsel işareti olur** (Olta Tuzağı'ndaki olta iğnesi gibi). Uzun videodan kesilen Shorts da
+buna girer. FORMATLAR.md ve eski notlarla çelişen yerde bu dosya geçerlidir.
 
-* **Referans senaryo:** `scripts/vezir-sekiz-piyon.json` (görünüm ve teknik alanlar için şablon; anlatım sırası `SENARYO-VE-KURGU.md` bölüm 3'ten)
-* **Referans kareler:** `branding/shorts-video-referans-1.jpg` (tek satır balon, ok, maskot kartı), `branding/shorts-video-referans-2.jpg` (doruk matı)
+* **Motor:** `film/` (three.js). Alanların anlamı ve komutlar: `film/README.md`
+* **Referans video:** `film/videolar/olta-tuzagi/`; kareleri `branding/shorts-film-referans.jpg`
+* **İkinci örnek (beyazın tarafı, kafes işareti):** `film/videolar/ornek-kafes/`
 * **Referans kapak promptları:** `KAPAK-STILI.md`, bölüm 3.1
+* Senaryo, cümle ve sahne sırası: `SENARYO-VE-KURGU.md`. Bu dosya görünümü, sesi, zamanlamayı ve teslimi anlatır.
 
-> **Senaryo ve kurgu (29 Aralık 2026):** ilk cümle, sahne sırası, dönüş ve bitiş `SENARYO-VE-KURGU.md`'dedir ve orada
-> yazan geçerlidir. Bu dosya görünümü, seslendirmeyi, zamanlamayı ve teslimi anlatır. Referans senaryo görünüm için
-> örnektir; açılışı (doruk karesiyle başlayıp başa dönmesi) artık örnek alınmaz.
+Eski krem masalı görünüm (`renderer3d/`, `src/render.js`, FORMATLAR.md ev kuralı 16) yalnız eski videoları yeniden üretmek
+içindir. Yayınlanmış videolar değiştirilmez.
 
-## 1. Video görünümü
+## 1. Görünüm
 
-* **Motor three.js (19 Aralık 2026, kanal sahibinin kararı):** bütün Shorts three.js ile çizilir. Masa görünümlü Shorts
-  `renderer3d/` (three.js) ile; uzun videodan kesilen Shorts `chesslab-video/` three.js motoruyla (`src/engine3.js`,
-  uzun videonun stiliyle, örnek `senaryo/gurel_gukesh_short.py`). Eski 2B ve WebGL2 motorları yeni videoda kullanılmaz.
-* 3B "lab" masa görünümü (FORMATLAR.md ev kuralı 16), dikey 1080x1920.
-* **Tahta `adacayi`, taşlar `klasik`** (Staunton, fildişi–siyah). Bu kombinasyon Shorts'un standardıdır. `ahsap` sette şah
-  ile vezir birbirine çok benzedi; klasik sette şahın haçı onu vezirden açıkça ayırır. Başka bir kombinasyon yalnızca
-  kanal sahibi isterse kullanılır.
-* Sol üstte saydam logo, sağ üstte sunucu maskot kartı. Ekranda başlık yazısı yok.
-* **Konuşma balonu tek satır** (kanal sahibinin kuralı): bir parçaya balona sığdığı kadar kelime girer, ikinci satıra
-  asla taşmaz. Kelimeler seslendirmenin gerçek kelime zamanlarıyla (Whisper) ilerler. Söylenen kelime altın, tehlike
-  kelimeleri mercan, kare ve taş adları mavi, `keywords` yeşil.
-* Yeni pozisyona geçiş (yalnız ilk deneme ya da ilk madde bittikten sonra) **kareye dalış** (`dive`): sahne, yeni pozisyonun asıl taşının karesine dalarak açılır.
-* Her bölümün ilk sahnesinde tahtanın üstünde koyu **bölüm etiketi** (`tag`, en fazla 22 harf): Shorts'ta 3–5 tane.
-* Önemli kareler **halka** (`rings` + `ringsAt`), hatlar `lanes`, oklar `arrows`; renklerin anlamı sabit (ev kuralı 13).
-* **Tek doruk:** büyük "ŞAH MAT" amblemi yalnızca videonun sonundaki matta çıkar. Videonun ortasındaki ara matlarda
-  sahneye `"banner": false` ve onun yerine kısa bir `"label"` ("Vezir kazandı", "Berabere") yazılır.
-* Video doruk anında biter, ardından 1,5 sn sessiz "CHESSLAB · ABONE OL" yazısı.
+**Renk**
+
+* Her bölüm ayrı renktedir: safran, mor, zümrüt, kobalt. Sırası ve sayısı hikâyeye göre değişir; 20 saniyeden uzun Short'ta
+  mat dahil en az 4 renk olur. Yeni renk, o anki hamlenin indiği kareden daire biçiminde yayılır.
+* **Koyu kırmızı yalnızca matta gelir.** Matla bitmeyen Short'ta koyu kırmızı hiç kullanılmaz, son bölüm başka bir renk alır.
+
+**Görsel işaret (her Short'ta zorunlu)**
+
+* Videonun ana fikrini tek bakışta anlatan **tek** 3B nesnedir. Konudan çıkar, süs değildir: at yemse olta, şah kendi
+  taşlarına sıkıştıysa kafes.
+* 2–4 kez görünür: fikir ilk söylendiğinde, istenirse dönüşte ve **mutlaka sonda**, son hamleden sonra. Sondaki yeri hikâyeyi
+  tamamlar: olta başta atın, sonda şahın yanındadır.
+* Yukarıdan iner, işini görünce yukarı çekilir. Hamle oynanırken ekranda olmaz, taşların okunmasını engellemez.
+* Krom ya da mat metal gibi yetişkin bir malzemedendir; oyuncak, çizgi film ya da parlak renkli nesne olmaz.
+* Biz modelleriz (`simge.mjs`); hazır model kullanılmaz. **Aynı işaret iki videoda kullanılmaz**, `npm test` denetler.
+* Nesneyi Claude seçer, kanal sahibine sormaz; teslimde adını ve nedenini tek cümleyle söyler.
+
+| Konu | İşaret fikri |
+|---|---|
+| Yem, açılış tuzağı | olta iğnesi (kullanıldı), kapan, örümcek ağı |
+| Boğulmuş mat, sıkışan taş | kafes, mengene, kilit |
+| Açmaz, bağlı taş | zincir, kelepçe |
+| Çatal, çifte tehdit | terazi, iki ağızlı kanca |
+| Terfi | taç, anahtar |
+| Pat, son an kurtuluşu | can simidi, fren kolu |
+| Süre, yarış, tempo | kum saati, kronometre |
+
+**Taşlar ve hamleler**
+
+* Taşlar siyah lake ve porselen, krom bileziklidir. Hep dimdik durur: eğilmez, gerilmez, titremez, iz bırakmaz. Mat olan şah devrilmez.
+* Alınan taş ince toza dönüşüp boş karelere doğru akar.
+* Taşın boşalttığı karenin çevresinde çerçeve kendini çizer, içi hamlenin yönüne doğru dolar. İndiği kare geldiği yönden dolar.
+* Oklar tahtaya boyalı ve mattır: **kırmızı tehdit, mavi koruma**; hedef taşın çevresinde halka kapanır. Yerleri konumdan hesaplanır.
+* Hamle ikonları (`!!`, `!`, `!?`, `?`, `??`, `#`) yalnız önemli hamlelerdedir, her hamlede değil. Değeri Stockfish verir. "HATA" yazısı da yalnız
+  Stockfish'in `??` verdiği hamlede çıkar.
+* Karelerin içine harf ya da sayı yazılmaz, sarı kare ve parlama olmaz.
+
+**Ekran**
+
+* Solda ince dikey üstünlük çubuğu, küçük yüzde kutusuyla. Matta sola çekilip kaybolur.
+* Sağ üstte maskot kartı, yanında **tek satır** konuşma balonu; altında kimin hangi hamleyi oynadığı.
+* Duvarda büyük, kısa sözler (1–2 kelime: YEM, TEHDİT, FEDA). Taşlara değmez. Matta son söz "ŞAH MAT".
+* Arka plan sahnesi, dekor ya da düz siyah fon yok.
+* Kamera hep izleyicinin tarafında ve orta hareketlidir; süzülür, kesmez. Her hamle, iki karesi de görünürken oynanır.
+* Video matta ya da doruk anında biter: başa sarma, özet ve kapanış yazısı yok.
 
 ## 2. Kurgu ve anlatım
 
@@ -43,7 +71,7 @@ dosya geçerlidir.
 * **İlk cümle soru ya da çelişki kurar, sonucu söylemez; ekranda oyunun başladığı tahta durur.** Doruk
   pozisyonu başta gösterilmez, başa sarılmaz. Son cümle ilk cümledeki nesneye bağlanır. Ayrıntı ve dört kalıp:
   `SENARYO-VE-KURGU.md` bölüm 3.
-* **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önceki sahneye `"pause": 0.5`.
+* **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önce 0,5 sn sessizlik.
 * **Arka plan müziği her Short'ta var (29 Aralık 2026, kanal sahibinin kararı):** konuya göre Claude seçer, orkestra ve
   opera havası olmaz. Seçim tablosu, üretim ve telif: `../muzik/README.md`.
 * **Deney videolarında** maçlar gerçekten oynatılır ve bir kez oynanır: kayıtlar `maclar/<ad>-*.json`, ayarlar
@@ -67,25 +95,25 @@ dosya geçerlidir.
    metin** verilir (ses Batuhan Altınova – Warm, `eleven_v4`); gelen dosya `node src/splitvo.js scripts/<id>.json <ses>.mp3`
    ile sahnelere bölünür.
 4. `node src/align.js scripts/<id>.json` ile her sahnenin kelime zamanları çıkarılır (`vo/<id>/NN.words.json`).
-5. **Hamleler, halkalar, oklar ve etiketler anlatıldıkları kelimeye oturtulur** (`movesAt`, `ringsAt`, `arrowsAt`,
-   `lanesAt`, `label.at`; sahne başından saniye). Hamleler arası en az ~0,95 sn.
-6. **Yeni pozisyonla açılan (geçişli) sahnede hamleler 0,9 sn geç başlar:** o sahnelerde `movesAt` = istenen an − 0,9.
-   Halka, ok ve etiket zamanları kaydırılmaz.
-7. Müzik: `render.js` konuya göre kendiliğinden besteler (`muzik/bestele.py`). Formatın havası konuya uymuyorsa senaryoya
-   `"muzik": "gerilim"` gibi yazılır.
+5. `film/videolar/<id>/` açılır (`olta-tuzagi` ya da `ornek-kafes` kopyalanır): `senaryo.mjs` sahneleri, kamerayı ve renkleri, `simge.mjs`
+   görsel işareti taşır.
+6. **Hamleler, oklar, sözler ve işaret, anlatıldıkları kelimeye oturtulur** (sahne başından saniye, kaynak `NN.words.json`). Hamle en az
+   0,45 sn sürer; iki hamlenin arasında en az 0,9 sn vardır.
+7. Müzik: `senaryo.mjs`'de `MUZIK = { hava: 'sinsi' }` gibi yazılır, `ses.py` besteler. Müzik ve efektler konuşmanın çok gerisindedir;
+   ilk alıştan ve son hamleden hemen önce müzik susar.
 8. Whisper uyarısı: sayılar rakamla duyulursa ("yirmi beşinci" → "25.") uyarı yanlış alarmdır; kelime zamanlarında
    o yer görünüyorsa ses yeniden üretilmez.
 
 ## 4. Kontrol (teslimden önce)
 
-* `node src/render.js scripts/<id>.json --stills ...` ile kontrol kareleri; sonra tam render. `render.js` 4 sn'den uzun
-  durgunluk bulursa video üretmez: o aralığa halka, ok ya da hamle eklenir.
-* Bitmiş videodan kareler çıkarılıp gözle bakılır: balon tek satır, taşlar ayırt ediliyor, her hamle dalıştan önce
-  yerine iniyor, ara matlarda amblem yok, doruk matında amblem var, kapanış yazısı var.
-* `npm test` geçer.
+* `node film/uret.mjs <id> --hazirla`: doğrulama, kurallar, ses ve kontrol kareleri. Kareler gözle incelenir: balon tek satır, taşlar ayırt
+  ediliyor, işaret anlaşılıyor ve hamleyi örtmüyor.
+* `node film/uret.mjs <id>`: tam video, `output/<id>.mp4`. Tek kural bozuksa video üretilmez.
+* Bitmiş videonun başına, dönüşüne ve sonuna bir kez daha bakılır; `npm test` geçer.
 
 ## 5. Teslim
 
+* Görsel işaretin ne olduğu ve neden seçildiği tek cümleyle söylenir.
 * Video `output/<id>.mp4` ve `yayin/<id>.md` kanal sahibine dosya olarak gönderilir.
 * `yayin/<id>.md`: 3 başlık, açıklama ("Videoda" listesinde yalnızca gösterilenler), hashtag'ler (`#short`/`#shorts` yok), etiketler
   ("satranç nasıl oynanır" her zaman var), açıklamada piyon emojisi ve font satırı yok, sabit yorum (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve **iki kapak promptu

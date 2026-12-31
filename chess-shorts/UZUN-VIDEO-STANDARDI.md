@@ -161,5 +161,5 @@ Motorun kodla yapılan geçişi şöyle işler:
   * sabit yorum (düz cümle, soru değil)
   * `KAPAK-STILI.md` şablonuyla iki ChatGPT kapak promptu (A/B)
 * `GECMIS.md`'ye satır eklenir; değişiklikler commit edilip `main`'e gönderilir.
-* Uzun videodan Short kesilecekse `chesslab-video/CLAUDE.md`'deki "Shorts" maddesine uyulur. Kesit dikey çizilir ve
-  uzun videonun sesi kullanılır.
+* Uzun videodan Short kesilecekse uzun videonun sesi kullanılır, görüntü film tarzında yeniden çizilir
+  (`SHORTS-STANDARDI.md`, 31 Aralık 2026).

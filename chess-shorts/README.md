@@ -1,5 +1,8 @@
 # Satranç Shorts Üretici
 
+> 31 Aralık 2026'dan beri yeni Shorts `film/` motoruyla üretilir (`film/README.md`, `SHORTS-STANDARDI.md`). Aşağısı eski görünümün çizimini ve
+> hâlâ kullanılan doğrulama, ses ve altyazı araçlarını anlatır.
+
 Senaryo dosyasından (JSON) 1080x1920, 60 fps, seslendirmeli YouTube Shorts videosu, Shorts kapak görseli ve
 YouTube yükleme bilgileri (3 başlık, açıklama, hashtag, etiket) üretir.
 

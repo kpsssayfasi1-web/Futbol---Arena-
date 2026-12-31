@@ -303,4 +303,5 @@ function chunkWords(words, maxChars = 30, maxLines = 2) {
   return chunks;
 }
 
-module.exports = { legacyIds, COMMENT_BAIT, styleOf, narrationChecks, rhythm, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
+module.exports = {
+  syllables, legacyIds, COMMENT_BAIT, styleOf, narrationChecks, rhythm, staticGaps, wordTimings, chunkWords, sentences, isAorist, LIMITS, RULES_SINCE };
