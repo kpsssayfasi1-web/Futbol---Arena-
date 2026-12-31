@@ -9,7 +9,7 @@ import marka
 from sahne_renk import yer
 
 K = os.path.dirname(os.path.abspath(__file__)); C = f'{K}/cikti'; W, HH = 1920, 1080
-MAT_YERI = 5.1, -0.56, (150, 1105)      # dev yazı: tahtanın ortasından uzaklığı, tabanı, iki kelimenin ekrandaki sol ucu (şah ile vezir aralarında kalır)
+MAT_YERI = 5.1, -0.56, (150, 1098)      # dev yazı: tahtanın ortasından uzaklığı, tabanı, iki kelimenin ekrandaki sol ucu (şah ile vezir aralarında kalır); perspektif sağdakini büyüttüğü için MAT katmanda küçük yazılır
 DIZ, HAM, _ = H.konumlar(); BOY = dict(P=0.88, N=1.42, B=1.40, R=1.14, Q=1.55, K=2.05)
 
 
