@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image
 import hikaye as H
 import isaret as I
+import abone_ses
 import marka
 from sahne_renk import yer
 
@@ -74,7 +75,7 @@ def adlar(f):
 
 def izleyici_yazi(yazi, sans, siyah):
     """Motorun beyaza göre yazdığı değeri izleyiciye göre yazar: '-0.4' senin 0.4 geride olduğundur, '-M1' rakibin matı."""
-    if yazi in ('1-0', '0-1'): return yazi
+    if yazi in ('1-0', '0-1'): return 'MAT'
     if yazi[0] == 'M': return yazi if (sans < 50) == siyah else '\u2212' + yazi
     d = float(yazi) * (-1 if siyah else 1)
     return f'{d:+.1f}'.replace('-', '\u2212') if round(d, 1) else '0.0'
@@ -83,7 +84,7 @@ def izleyici_yazi(yazi, sans, siyah):
 def veri():
     n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''), deger=H.HUKUM.get(q.get('hukum'), ''))      # bar izleyicinin gözünden
-    json.dump(dict(fps=H.FPS, taraf=H.TARAF, baslik=H.BASLIK, mat=H.MAT_YAZISI, mat_alt=f'{H.AD_ACILIS} · {HAM[-1]["no"]} HAMLE', ad=[adlar(f) for f in range(n)], bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, ham=[dict(h, hukum=q.get('hukum', ''), tas=h['renk'] + DIZ[i][h['nereden']][1].lower()) for i, (h, q) in enumerate(zip(HAM, D['hamle']))], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    json.dump(dict(fps=H.FPS, taraf=H.TARAF, baslik=H.BASLIK, mat=H.MAT_YAZISI, mat_alt=f'{H.AD_ACILIS} · {HAM[-1]["no"]} HAMLE', ad=[adlar(f) for f in range(n)], bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, abone=H.ABONE, ham=[dict(h, hukum=q.get('hukum', ''), tas=h['renk'] + DIZ[i][h['nereden']][1].lower()) for i, (h, q) in enumerate(zip(HAM, D['hamle']))], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':
@@ -91,7 +92,7 @@ if __name__ == '__main__':
     elif '--kare' in sys.argv:
         F = Film(); [Image.fromarray(F.kare(round(float(t) * H.FPS))).save(f'{C}/son-{t}.png') for t in sys.argv[-1].split(',')]
     else:
-        json.dump(dict(dur=H.SURE, events=[dict(t=h['t1'], v=1.0, heavy=0.8 if h['deger'] == 'mat' else 0.6 if h['alma'] else 0, pan=0) for h in HAM]), open(f'{C}/olay.json', 'w')); subprocess.run([sys.executable, f'{K}/sfx.py', f'{C}/olay.json', f'{C}/ses.wav'], check=True)
+        json.dump(dict(dur=H.SURE, events=[dict(t=h['t1'], v=1.0, heavy=0.8 if h['deger'] == 'mat' else 0.6 if h['alma'] else 0, pan=0) for h in HAM]), open(f'{C}/olay.json', 'w')); subprocess.run([sys.executable, f'{K}/sfx.py', f'{C}/olay.json', f'{C}/ses.wav'], check=True); abone_ses.ekle(f'{C}/ses.wav', [q[1] for q in H.ABONE])
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(H.FPS), '-i', '-', '-i', f'{C}/ses.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{C}/uzun-stil-demo.mp4'], stdin=subprocess.PIPE)
         with multiprocessing.Pool(3) as h:
             for b in h.imap(_isci, range(int(H.SURE * H.FPS)), chunksize=13): p.stdin.write(b)

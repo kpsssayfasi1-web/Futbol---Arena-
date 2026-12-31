@@ -37,6 +37,8 @@ TAKIM = 'porselen'        # taş takımı (sahne_renk.TAKIM); her takımın kare
 BASLIK = 'buyuk'          # bölüm başlığı: 'buyuk' (BUDAPEŞTE TUZAĞI) ya da 'kucuk' (Budapeşte Tuzağı)
 AD_ACILIS = 'BUDAPEŞTE TUZAĞI'       # ŞAH MAT bandının alt satırı; hamle sayısını birlestir.py ekler
 MAT_YAZISI = (16.20, 18.05)
+# ABONE OL kartı: (açılış, düğmeye basılan an, kapanış, söz). Demoda bir kez, tam videoda birkaç yerde (README). Hamle oynanırken ve matta görünmez.
+ABONE = [(11.95, 13.00, 14.55, 'Yeni tuzakları kaçırma')]
 # Taş adları: her tür bölümde bir kez, söz onu ilk andığında, yaklaşık iki saniye. (kare, ad, siyah mı, yer, başlangıç, bitiş). yer: 'on' karenin ön kenarı, 'sag' yanındaki boş kare, 'ust' taşın üstü
 AD = [
     ('a2', 'PİYON', False, 'on', 0.20, 1.40),

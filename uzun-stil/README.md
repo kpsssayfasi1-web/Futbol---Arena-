@@ -2,6 +2,10 @@
 
 Kullanıcının seçtikleri (2026-12-31): porselen taş takımı, pirinç kakma ve soluk geride kalan kare, onlu kazanma şeridi, solda hamle listesi, ŞAH MAT yayın bandı, hepsi büyük harf bölüm başlığı, her taş adı bir kez ve kısa. Klasik ahşap, figür ve siluet takımları denendi, seçilmedi (geçmişte: 24a5e1d). Uzun video standardı yapılması henüz onaylanmadı.
 
+**ABONE OL kartı** (`abone.js`, `abone_ses.py`; veri `hikaye.ABONE`): hamle listesinin altında yaklaşık 2,5 sn; Shorts'taki onaylı düğme, tık ve zil. Demoda bir kez. Tam videoda birkaç yerde: ilk tuzak bittiğinde, ortada ve son tuzaktan önce; hep tahtada hamle oynanmayan merak anında, her birinde sözü farklı. Sesli söylenmez.
+
+**Kazanma şeridi künyeleri**: üstte RAKİP, altta SEN; her biri kendi şahı ve taş rengiyle. %8'den fazla ayrılınca önde olanda ÖNDE, matta KAZANDI yazar. Ortadaki pirinç çentik denkliktir.
+
 Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 fps. Tahta ve taşlar Blender Cycles ile (bpy) çizilir. Uzun videoların three.js kuralının dışındadır; standart değişmedi.
 
 Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel sonradan boyanır. Bu yüzden renk, ok ya da zaman değişince **yeniden çizim gerekmez**: yalnız son satır çalıştırılır (birkaç dakika). Yeniden çizim yalnız taş hareketi, diziliş, ışık veya kamera değişince gerekir.

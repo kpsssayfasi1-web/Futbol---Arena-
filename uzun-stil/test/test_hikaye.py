@@ -50,4 +50,13 @@ class Hikaye(unittest.TestCase):
             for h in ham: self.assertFalse(t0 < h['t0'] < t1 - 0.4, f"{tur} olayı {h['san']} başlarken sürüyor")
 
 
+    def test_abone_karti(self):
+        """En az bir kez; mattan önce kapanır, hamle oynanırken görünmez, basıldıktan sonra okunacak kadar kalır, sözü karta sığar."""
+        ham = H.konumlar()[1]; self.assertTrue(H.ABONE)
+        for a, bas, b, soz in H.ABONE:
+            self.assertTrue(0.9 <= bas - a <= 1.3 and 1.3 <= b - bas <= 2.0); self.assertLessEqual(b, ham[-1]['t0']); self.assertLessEqual(len(soz), 24)
+            for h in ham: self.assertFalse(a < h['t1'] and h['t0'] < b, h['san'])
+        for p, q in zip(H.ABONE, H.ABONE[1:]): self.assertGreater(q[0] - p[2], 60)
+
+
 if __name__ == '__main__': unittest.main()

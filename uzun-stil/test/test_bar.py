@@ -10,7 +10,7 @@ assert y('+0.4', 52.3, False) == '+0.4'
 assert y('+0.0', 50, True) == y('-0.0', 50, False) == '0.0'
 assert y('M1', 0, True) == 'M1' and y('M1', 0, False) == EKSI + 'M1'
 assert y('M2', 100, True) == EKSI + 'M2' and y('M2', 100, False) == 'M2'
-assert y('0-1', 0, True) == '0-1'
+assert y('0-1', 0, True) == y('1-0', 100, True) == 'MAT'
 
 # katmana giden veri: her hamlenin bar değeri, hükmü ve inişi eksiksiz; pay siyahın (izleyicinin) gözünden
 import json, birlestir as B, hikaye as H
