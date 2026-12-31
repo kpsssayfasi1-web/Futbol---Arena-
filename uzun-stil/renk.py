@@ -7,17 +7,17 @@ import pyoidn
 from scipy import ndimage
 from sahne_renk import GORUNUM, srgb
 
-CERCEVE, MASA = (np.array(srgb(GORUNUM['porselen'][a])[:3], np.float32) for a in ('cerceve', 'fon'))
+CERCEVE = np.array(srgb(GORUNUM['porselen']['cerceve'])[:3], np.float32)
 
 
 def ham_kare(yol):
-    """EXR -> (görüntü, tahtanın yayınık ışığı, tahta payı 0-1, çerçevenin ışığı ve payı, boş masanın payı); hepsi doğrusal ışık. Işık, görüntü gibi gürültüden arındırılır."""
+    """EXR -> (görüntü, tahtanın yayınık ışığı, tahta payı 0-1, çerçevenin ışığı ve payı); hepsi doğrusal ışık. Işık, görüntü gibi gürültüden arındırılır."""
     p = {q.name().split('.', 1)[1]: next(iter(q.channels.values())).pixels if len(q.channels) == 1 else np.stack([k.pixels for k in q.channels.values()], -1) for q in OpenEXR.File(yol).parts}
     al = lambda ad: np.ascontiguousarray(p[ad][..., :3], np.float32)
     renk = al('Diffuse Color'); isik = al('Diffuse Direct') + al('Diffuse Indirect')
     isik = pyoidn.denoise(isik, albedo=np.clip(renk, 0, 1), normal=al('Denoising Normal'), hdr=True)
     cer = np.clip(1.5 - 60 * np.abs(renk - CERCEVE).max(-1, keepdims=True), 0, 1)
-    return al('Combined'), np.asarray(renk * isik, np.float32), np.clip(np.asarray(p['kare'], np.float32), 0, 1), np.concatenate([isik, cer], -1).astype(np.float32), (np.clip(1.6 - 12 * np.abs(renk - MASA).max(-1), 0, 1) * np.clip((0.825 - renk[..., 2] / np.maximum(renk[..., 0], 1e-3)) / 0.05, 0, 1)).astype(np.float32)
+    return al('Combined'), np.asarray(renk * isik, np.float32), np.clip(np.asarray(p['kare'], np.float32), 0, 1), np.concatenate([isik, cer], -1).astype(np.float32)
 
 
 @functools.lru_cache(maxsize=1)

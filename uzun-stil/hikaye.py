@@ -1,5 +1,5 @@
 """Demo: Budapeşte Tuzağı'nın sonu. Hamleler, zamanlar, sözler, işaretler ve kamera (çizimden bağımsız, saf veri)."""
-import functools, hashlib, math
+import functools, hashlib, math, os
 import chess
 
 FPS, SURE = 30, 26.0
@@ -33,25 +33,26 @@ OLAY = [
     ('red', ('e2', 'd3'), 22.20, 23.55),
     ('bag', ('e7', 'e2', 'e1'), 23.20, 99),
 ]
+TAKIM = 'porselen'        # taş takımı (sahne_renk.TAKIM); her takımın kareleri ayrı klasörde durur
 BASLIK = 'buyuk'          # bölüm başlığı: 'buyuk' (BUDAPEŞTE TUZAĞI) ya da 'kucuk' (Budapeşte Tuzağı)
-MAT_STILI = 'dev'         # 'dev' (tahtanın arkasında dev yazı), 'bant' (yayın bandı), 'zarif' (altın varak)
+AD_ACILIS = 'BUDAPEŞTE TUZAĞI'       # ŞAH MAT bandının alt satırı; hamle sayısını birlestir.py ekler
 MAT_YAZISI = (16.20, 18.05)
-# Taş adları: (kare, ad, siyah mı, yer, başlangıç, bitiş). yer: 'on' karenin ön kenarı, 'sag' yanındaki boş kare, 'ust' taşın üstü
+# Taş adları: her tür bölümde bir kez, söz onu ilk andığında, yaklaşık iki saniye. (kare, ad, siyah mı, yer, başlangıç, bitiş). yer: 'on' karenin ön kenarı, 'sag' yanındaki boş kare, 'ust' taşın üstü
 AD = [
     ('a2', 'PİYON', False, 'on', 0.20, 1.40),
-    ('b4', 'FİL', True, 'on', 0.80, 5.30),
-    ('g4', 'AT', True, 'on', 5.40, 6.30),
-    ('e5', 'AT', True, 'on', 7.50, 9.65),
-    ('b4', 'PİYON', False, 'on', 10.95, 14.50),
-    ('d1', 'VEZİR', False, 'sag', 19.00, 21.75),
-    ('e2', 'PİYON', False, 'on', 22.00, 25.80),
-    ('e7', 'VEZİR', True, 'ust', 23.30, 25.80),
+    ('b4', 'FİL', True, 'on', 0.95, 3.10),
+    ('g4', 'AT', True, 'on', 3.90, 6.20),
+    ('d1', 'VEZİR', False, 'sag', 19.00, 21.20),
 ]
 SAH_OKU_BITER = 18.95     # geniş görünüşe dönünce şah oku çekilir; açıklama okları temiz okunsun, kilit kalır
 # kamera: geniş görünüş sabit; yalnız matta süzülerek yaklaşır ve geri çekilir
 GENIS = dict(egim=55, uzak=39.6, yan=0, hedef=(0, 0, 0), kay=(-0.070, 0.033), aciklik=0)
 YAKIN = dict(egim=31, uzak=17.5, yan=22, hedef=(-0.1, -2.6, 0.5), kay=(0, 0.015), aciklik=0.4)
 YAKLAS = (15.62, 16.75, 17.75, 18.70)
+
+
+def cikti(takim=None):
+    k = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cikti'); return k if (takim or TAKIM) == 'porselen' else os.path.join(k, takim or TAKIM)
 
 
 def kis(x, a=0.0, b=1.0): return max(a, min(b, x))

@@ -2,12 +2,10 @@
 import math, os
 import bpy, numpy as np
 from mathutils import Matrix, Vector
-from sahne_renk import GORUNUM, srgb, yer
+from sahne_renk import GORUNUM, TAKIM, srgb, yer
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 TUR = {'p': 'p', 'r': 'r', 'n': 'n', 'b': 'b', 'q': 'q', 'k': 'k'}
-AT_YONU = {'w': 0.18, 'b': 2.96}          # atlar tam yandan görünür
-FIL_YONU = {'w': 0.30, 'b': 0.30}         # yarık izleyiciye bakar
 
 
 def _malzeme(ad, renk, pur, metal=0.0, kat=0.0, sss=0.0, benek=0.0, parlak=0.5):
@@ -46,6 +44,12 @@ def _tas_malzemesi(ad, renk, metal, **ozellik):
     return m
 
 
+def _ahsap(m, damar):
+    """Gövde rengine boyuna ince ağaç damarı işler."""
+    n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']; k = n.new('ShaderNodeTexCoord'); e = n.new('ShaderNodeMapping'); e.inputs['Scale'].default_value = (1, 1, 0.10); l.new(k.outputs['Object'], e.inputs['Vector']); t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 26; t.inputs['Detail'].default_value = 5; t.inputs['Distortion'].default_value = 0.7; l.new(e.outputs[0], t.inputs['Vector'])
+    r = n.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0.42; r.inputs['From Max'].default_value = 0.74; r.inputs['To Max'].default_value = 0.62; l.new(t.outputs['Fac'], r.inputs['Value']); x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[6].default_value = b.inputs['Base Color'].default_value; x.inputs[7].default_value = srgb(damar); l.new(r.outputs['Result'], x.inputs[0]); l.new(x.outputs[2], b.inputs['Base Color'])
+
+
 def _tas_agi(tur, takim):
     """model/takim.npz (takim.py): köşeler, üçgenler, pirinç payı."""
     v, f, p = (takim[f'{tur}_{a}'] for a in 'vfg'); g = bpy.data.meshes.new('tas-' + tur); g.vertices.add(len(v)); g.vertices.foreach_set('co', v.ravel()); g.loops.add(f.size); g.loops.foreach_set('vertex_index', f.ravel()); g.polygons.add(len(f))
@@ -61,10 +65,10 @@ def _kutu(ad, olcu, konum, mal, pah, adim=3):
 
 
 class Sahne:
-    def __init__(self, gorunum='porselen', taraf='b', en=1920, boy=1080, ornek=48, cekirdek=4, isik=(2700, 900, 420), dunya=0.24):
+    def __init__(self, gorunum='porselen', takim='porselen', taraf='b', en=1920, boy=1080, ornek=48, cekirdek=4, isik=(2700, 900, 420), dunya=0.24):
         self.isik, self.dunya = isik, dunya
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        self.r = GORUNUM[gorunum]; self.taraf = taraf; s = self.s = bpy.context.scene
+        self.takim = TAKIM[takim]; self.r = {**GORUNUM[gorunum], **self.takim}; self.taraf = taraf; s = self.s = bpy.context.scene
         s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = ornek
         c.use_adaptive_sampling = True; c.adaptive_threshold = 0.03; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
         c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 4; c.transmission_bounces = 2; c.caustics_reflective = False
@@ -73,10 +77,12 @@ class Sahne:
         s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
         v = s.view_layers[0]; v.use_pass_diffuse_color = v.use_pass_diffuse_direct = v.use_pass_diffuse_indirect = True; v.cycles.denoising_store_passes = True; a = v.aovs.add(); a.name = 'kare'; a.type = 'VALUE'
         i = s.render.image_settings; i.media_type = 'MULTI_LAYER_IMAGE'; i.file_format = 'OPEN_EXR_MULTILAYER'; i.color_depth = '16'; i.exr_codec = 'ZIP'        # ham ışık kaydedilir, renk renk.py'de çevrilir
-        takim = np.load(f'{KOK}/model/takim.npz'); self.ag = {t: _tas_agi(t, takim) for t in TUR}
+        model = np.load(f'{KOK}/model/{self.takim["dosya"]}.npz'); self.ag = {t: _tas_agi(t, model) for t in TUR}
         r = self.r
         self.mal = {'w': _tas_malzemesi('beyaz', r['beyaz'], r['metal'], pur=0.24, kat=0.7, sss=0.25, benek=0.05),
                     'b': _tas_malzemesi('siyah', r['siyah'], r['metal'], pur=0.26, kat=0.9, benek=0.06)}
+        if r.get('ahsap'):
+            for k, c in (('w', '#d6ab6c'), ('b', '#4a2716')): _ahsap(self.mal[k], c)
         for k, c in (('w', r['beyaz']), ('b', '#1a2233')): self.mal['toz_' + k] = _malzeme('toz-' + k, c, 0.5)
         self._tahta(); self._isik(); self._kamera(); self.taslar, self.toz = {}, None
 
@@ -134,7 +140,7 @@ class Sahne:
         renk, tur = t[0], t[1].lower(); o = bpy.data.objects.new(t + kare, self.ag[tur]); self.s.collection.objects.link(o)
         if not self.ag[tur].materials: self.ag[tur].materials.append(None)
         o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = self.mal[renk]
-        x, y = yer(kare); o.location = (x, y, 0); o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0) + (0 if self.taraf == 'b' else math.pi); return o
+        x, y = yer(kare); o.location = (x, y, 0); o.rotation_euler.z = self.takim['aci'].get(tur, (0, 0))[renk == 'b'] + (0 if self.taraf == 'b' else math.pi); return o
 
     def toz_kur(self, o, yon, tohum):
         """Alınan taşı toza hazırlar: yüzeyinden taneler seçilir, taşın kendi malzemesi cephe geçtikçe silinir."""

@@ -14,6 +14,10 @@ class Ad(unittest.TestCase):
                 self.assertFalse(any(h['t0'] < t < h['t1'] and kare in (h['nereden'], h['nereye']) for h in ham), f'{kare} {t}')
                 tas = diz[sum(h['t1'] <= t for h in ham)][kare]; self.assertEqual((TUR[tas[1]], tas[0] == 'b'), (ad, siyah), f'{kare} {t}')
 
+    def test_her_tur_bir_kez(self):
+        adlar = [q[1] for q in H.AD]; self.assertEqual(len(adlar), len(set(adlar)))
+        for q in H.AD: self.assertTrue(1.0 <= q[5] - q[4] <= 2.5, q)
+
     def test_etiketler_ekranda_ve_ayri(self):
         for f in range(0, round(26 * H.FPS), 5):
             c = B.adlar(f)

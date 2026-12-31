@@ -66,12 +66,12 @@ def lamel():
 
 def taslar():
     """Hamle listesindeki küçük taş resimleri: tahtadaki takımın aynısı, hafif yukarıdan."""
-    from sahne import FIL_YONU, AT_YONU, _tas_agi, _tas_malzemesi
-    takim = np.load(f'{KOK}/model/takim.npz')
+    import hikaye; from sahne import _tas_agi, _tas_malzemesi; from sahne_renk import TAKIM
+    T = TAKIM[hikaye.TAKIM]; takim = np.load(f'{KOK}/model/{T["dosya"]}.npz')
     for renk, ad in (('w', 'beyaz'), ('b', 'siyah')):
         for tur in 'pnbrqk':
             s = kur(120, 120, 2.0); m = _tas_malzemesi('t', G[ad], G['metal'], pur=0.24, kat=0.8); g = _tas_agi(tur, takim); g.materials.append(m); o = bpy.data.objects.new('t', g); s.collection.objects.link(o); boy = max(v.co.z for v in g.vertices); o.scale = (1.72 / max(boy, 1.24),) * 3
-            o.rotation_euler.z = {'n': AT_YONU, 'b': FIL_YONU}.get(tur, {}).get(renk, 0); k = s.camera; e = math.radians(28); k.location = (0, 20 * math.cos(e), 0.86 * max(min(boy, 1.05) / 1.05, 0.72) + 20 * math.sin(e)); k.rotation_euler = (math.radians(62), 0, math.pi)
+            o.rotation_euler.z = T['aci'].get(tur, (0, 0))[renk == 'b']; k = s.camera; e = math.radians(28); k.location = (0, 20 * math.cos(e), 0.86 * max(min(boy, 1.05) / 1.05, 0.72) + 20 * math.sin(e)); k.rotation_euler = (math.radians(62), 0, math.pi)
             for l in [q for q in s.collection.objects if q.type == 'LIGHT']: l.location = (-l.location.x, l.location.z, abs(l.location.y) + 3); l.rotation_euler = (-l.location).to_track_quat('-Z', 'Y').to_euler()
             ciz(s, f'tas-{renk}{tur}')
 

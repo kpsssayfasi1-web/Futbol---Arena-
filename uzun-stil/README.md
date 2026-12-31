@@ -7,14 +7,15 @@ Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel
 - `hikaye.py`: hamleler, sözler, kamera, taş hareketi, tozlaşma ve `OLAY` listesi (tehdit, niyet, sah, kapali, engel, red, bag).
 - `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
 - `takim.py`: satranç takımı (`model/takim.npz`). Her taşın tek bakışta tanınan bir işareti var: kalede burç, atta yandan profil, filde pirinç yarık, vezirde boncuklu taç, şahta haç, piyonda sade top.
+- `takimlar.py`: seçenek takımları (`klasik`, `figur`: fil gerçekten fil, `siluet`: satranç uygulamalarındaki simgeler). Hangi takımın çizileceği `hikaye.TAKIM`, renkleri ve yönleri `sahne_renk.TAKIM`. Porselen dışındakilerin kareleri `cikti/<takım>/` içindedir.
 - `sus.py`: hamle rozetleri, kazanma şeridi, listedeki küçük taşlar (`sus/*.png`, bir kez).
 - `marka.py`: tahtanın sağ çerçevesindeki CHESSLAB. `kareler.py`: hamle karelerinin pirinç kakması; geride kalan kare soluktur (`SOLUK`).
-- Seçenekler (`hikaye.py`): `MAT_STILI` (`dev`: tahtanın arkasında dev yazı, `bant`: yayın bandı, `zarif`: altın varak), `BASLIK` (`buyuk`, `kucuk`). `AD`: anlatımda geçen taşın karesinde adı yazar.
+- ŞAH MAT yazısı yayın bandıdır (`katman.html` `matBant`; alt satırı açılışın adı ve hamle sayısı). Bölüm başlığı hepsi büyük harf (`BASLIK`). `AD`: taş adı etiketleri; her taş türü bölümde bir kez, söz onu ilk andığında, en çok 2,5 saniye.
 - `katman.html`, `katman.cjs`: yazılar, bar, rozetler, maskot. `birlestir.py`: video. `sfx.py`: onaylı tok ses (Ses C).
 - `degerle.py`: Stockfish değerleri ve hamle hükümleri (`deger.json`). "Harika hamle" (!!): motorun birinci tercihi ve gerçekten taş yemliyor.
 
 ```
-pip install bpy numpy pillow scipy python-chess opencolorio OpenEXR pyoidn; apt-get install stockfish
+pip install bpy numpy pillow scipy scikit-image python-chess opencolorio OpenEXR pyoidn; apt-get install stockfish
 for t in hikaye isaret kareler kamera bar ad; do python test/test_$t.py; done; node test/test_serit.cjs
 python degerle.py                                      # yalnız hamleler değişirse
 python uret.py levha && python uret.py kareler         # yarıda kalırsa kaldığı yerden sürer

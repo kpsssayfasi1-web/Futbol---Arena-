@@ -9,7 +9,6 @@ import marka
 from sahne_renk import yer
 
 K = os.path.dirname(os.path.abspath(__file__)); C = f'{K}/cikti'; W, HH = 1920, 1080
-MAT_YERI = 5.1, -0.56, (150, 1098)      # dev yazı: tahtanın ortasından uzaklığı, tabanı, iki kelimenin ekrandaki sol ucu (şah ile vezir aralarında kalır); perspektif sağdakini büyüttüğü için MAT katmanda küçük yazılır
 DIZ, HAM, _ = H.konumlar(); BOY = dict(P=0.88, N=1.42, B=1.40, R=1.14, Q=1.55, K=2.05)
 
 
@@ -30,19 +29,13 @@ class Film:
         for g, q in zip(s.levha(i)[0], r): g = g.copy(); m = a[..., None] if g.ndim == 3 else a; g[kes] = g[kes] * (1 - m) + q * m; c.append(g)
         c[0] = marka.koy(c[0], c, H.GENIS); return tuple(c), kes
 
-    def dev_yazi(s, g, masa, f):
-        """Tahtanın arkasında duran yazı: yalnız boş masanın göründüğü yere, masanın ışığı ve gölgesiyle basılır; taşlar önünde kalır."""
-        ad = f'{C}/yazi/arka-{f:05d}.png'
-        if H.MAT_STILI != 'dev' or not H.MAT_YAZISI[0] <= f / H.FPS <= H.MAT_YAZISI[1]: return g
-        k = np.asarray(Image.open(ad).convert('RGBA'), np.float32); a = k[..., 3:] / 255 * masa[..., None]; isik = np.clip(g.mean(-1, keepdims=True) / 196, 0.35, 1.12); return g * (1 - a) + k[..., :3] * isik * a
-
     def tahta(s, f):
         from renk import Isik, ekrana, ham_kare
         t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.exr'
         if tur == 'kamera':
             h = ham_kare(ad); g = h[0].copy(); a = [t + q / H.FPS for q in ((-0.18, 0, 0.18) if H.kamera(t - 0.01) != H.kamera(t + 0.01) else (0,))]; top = np.zeros_like(g)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
             for q in a: d = I.Duzlem(H.kamera(q)); y, r = Isik(h, d).boya(I.tahta(d, t)); k = g.reshape(-1, 3).copy(); k[y] = r; top += k.reshape(g.shape) / len(a)
-            return s.dev_yazi(ekrana(marka.koy(top, h, H.kamera(t))), h[4], f)
+            return ekrana(marka.koy(top, h, H.kamera(t)))
         if tur == 'hamle': h, kes = s.pencere(i, ad); g = s.levha(i)[2].copy(); g[kes] = ekrana(h[0][kes]); isik = Isik(h, s.genis)
         else: _, isik, g = s.levha(i); g = g.copy()
         y, r = isik.boya(I.tahta(s.genis, t)); g = g.reshape(-1, 3)
@@ -79,22 +72,6 @@ def adlar(f):
     return c
 
 
-def mat_duzlemi(f):
-    """Dev yazının durduğu dikey yüzey (tahtanın arkası): her kelimenin sol alt köşesi ile 1/100 birimlik yatay ve dikey adımların ekran karşılığı."""
-    yon = 1 if H.TARAF == 'b' else -1; k = H.kamera(f / H.FPS); c = []
-    for x in _mat_solu(): p = _arka(k, x); c.append([p.tolist(), ((_arka(k, x - yon * 3) - p) / 300).tolist(), ((p - _arka(k, x, 2)) / 200).tolist()])
-    return c
-
-
-def _arka(k, x, boy=0): return np.array(I.izdusum(k, (x, (-1 if H.TARAF == 'b' else 1) * MAT_YERI[0], MAT_YERI[1] + boy)))
-
-
-@functools.lru_cache(maxsize=1)
-def _mat_solu():
-    """Kelimelerin sol ucunun tahtadaki karşılığı: yakın çekimin ortasında istenen ekran sütununa denk gelir."""
-    k = H.kamera(17.3); x = np.linspace(-8, 8, 1601); e = np.array([_arka(k, q)[0] for q in x]); return [float(x[np.argmin(np.abs(e - px))]) for px in MAT_YERI[2]]
-
-
 def izleyici_yazi(yazi, sans, siyah):
     """Motorun beyaza göre yazdığı değeri izleyiciye göre yazar: '-0.4' senin 0.4 geride olduğundur, '-M1' rakibin matı."""
     if yazi in ('1-0', '0-1'): return yazi
@@ -106,7 +83,7 @@ def izleyici_yazi(yazi, sans, siyah):
 def veri():
     n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''), deger=H.HUKUM.get(q.get('hukum'), ''))      # bar izleyicinin gözünden
-    json.dump(dict(fps=H.FPS, taraf=H.TARAF, baslik=H.BASLIK, mat=H.MAT_YAZISI, mat_stil=H.MAT_STILI, mat_duz=[mat_duzlemi(f) for f in range(n + 1)], ad=[adlar(f) for f in range(n)], bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, ham=[dict(h, hukum=q.get('hukum', ''), tas=h['renk'] + DIZ[i][h['nereden']][1].lower()) for i, (h, q) in enumerate(zip(HAM, D['hamle']))], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    json.dump(dict(fps=H.FPS, taraf=H.TARAF, baslik=H.BASLIK, mat=H.MAT_YAZISI, mat_alt=f'{H.AD_ACILIS} · {HAM[-1]["no"]} HAMLE', ad=[adlar(f) for f in range(n)], bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, ham=[dict(h, hukum=q.get('hukum', ''), tas=h['renk'] + DIZ[i][h['nereden']][1].lower()) for i, (h, q) in enumerate(zip(HAM, D['hamle']))], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

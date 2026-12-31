@@ -1,11 +1,11 @@
-"""Cycles kareleri: python uret.py levha|kareler [--isci i/n] [--cekirdek k] [--yalniz t1,t2]. Var olan kare yeniden çizilmez."""
+"""Cycles kareleri: python uret.py levha|kareler [--isci i/n] [--cekirdek k] [--yalniz t1,t2] [--takim ad] [--diz 1,2]. Var olan kare yeniden çizilmez."""
 import json, math, os, sys, time
 import hikaye as H
 import numpy as np
 from sahne import Sahne, yer
 
-C = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cikti'); W, HH = 1920, 1080
 arg = lambda n, d: sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
+TAKIM = arg('takim', H.TAKIM); C = H.cikti(TAKIM); W, HH = 1920, 1080
 DIZ, HAM, _ = H.konumlar()
 
 
@@ -45,8 +45,8 @@ def temizle(nesneler):
 def levhalar(s):
     s.bak(**H.GENIS); json.dump([s.nokta(x, y) for x, y in ((-4, -4), (4, -4), (4, 4), (-4, 4))], open(f'{C}/duzlem.json', 'w'))
     json.dump([pencere_kutusu(s, i) for i in range(len(HAM))], open(f'{C}/pencere.json', 'w'))
-    is_, n = map(int, arg('isci', '0/1').split('/'))
-    for i in range(is_, len(DIZ), n):
+    is_, n = map(int, arg('isci', '0/1').split('/')); sec = [int(q) for q in arg('diz', '').split(',') if q] or range(len(DIZ))
+    for i in list(sec)[is_::n]:
         ad = f'{C}/levha-{i}.exr'
         if os.path.exists(ad): continue
         s.diz(DIZ[i]); t = time.time(); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad); print(ad[-12:], round(time.time() - t), 'sn', flush=True)
@@ -73,7 +73,7 @@ def kareler(s, liste):
 if __name__ == '__main__':
     os.makedirs(f'{C}/kare', exist_ok=True)
     k = int(arg('cekirdek', 4)); y = arg('yalniz', None); an = [round(float(q) * H.FPS) for q in y.split(',')] if y else None
-    kur = lambda ornek: (lambda s: (setattr(s.s.render, 'resolution_percentage', int(arg('yuzde', 100))), s)[1])(Sahne(ornek=int(arg('ornek', ornek)), cekirdek=k))      # --yuzde 40: hızlı deneme
+    kur = lambda ornek: (lambda s: (setattr(s.s.render, 'resolution_percentage', int(arg('yuzde', 100))), s)[1])(Sahne(takim=TAKIM, ornek=int(arg('ornek', ornek)), cekirdek=k))      # --yuzde 40: hızlı deneme
     if sys.argv[1] == 'levha': levhalar(kur(40))
     else:
         i, n = map(int, arg('isci', '0/1').split('/'))

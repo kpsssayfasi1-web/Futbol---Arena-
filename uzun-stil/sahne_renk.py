@@ -11,6 +11,15 @@ GORUNUM = {
 }
 
 
+# Taş takımları: model dosyası, taş renkleri, malzemesi ve hangi taşın hangi yöne baktığı (radyan; beyaz, siyah). aci yoksa taş izleyiciye düz bakar.
+TAKIM = {
+    'porselen': dict(dosya='takim', aci={'n': (0.18, 2.96), 'b': (0.30, 0.30)}),          # atlar tam yandan görünür, filin yarığı izleyiciye bakar
+    'klasik': dict(dosya='takim-klasik', beyaz='#f6e3bd', siyah='#1f0f09', ahsap=True, aci={'n': (0.18, 2.96), 'b': (0.95, 0.95)}),
+    'figur': dict(dosya='takim-figur', aci={'n': (0.18, 2.96), 'b': (0.42, -0.42)}),
+    'siluet': dict(dosya='takim-siluet', aci={}),
+}
+
+
 def yer(kare):
     """Kare adı -> dünya konumu (a1 sol alt, beyaz -y yönünde)."""
     return 'abcdefgh'.index(kare[0]) - 3.5, int(kare[1]) - 4.5

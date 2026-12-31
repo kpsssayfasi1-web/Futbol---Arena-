@@ -97,13 +97,13 @@ def at():
 TAKIM = dict(p=piyon, n=at, b=fil, r=kale, q=vezir, k=sah)
 
 
-def uret():
+def uret(takim=TAKIM, dosya='takim'):
     c = {}
-    for ad, yap in TAKIM.items():
+    for ad, yap in takim.items():
         bpy.ops.wm.read_factory_settings(use_empty=True); V, F, G, n = [], [], [], 0; parca = yap(); bpy.context.view_layer.update()
         for o, pirinc in parca: v, f = _ag(o); V.append(v); F.append(f + n); G.append(np.full(len(v), pirinc, np.float32)); n += len(v)
         c[ad + '_v'], c[ad + '_f'], c[ad + '_g'] = np.concatenate(V).astype(np.float32), np.concatenate(F).astype(np.int32), np.concatenate(G); print(ad, n, 'köşe, boy', round(float(c[ad + '_v'][:, 2].max()), 2), 'en', round(float(np.hypot(*c[ad + '_v'][:, :2].T).max()), 2))
-    np.savez_compressed(f'{KOK}/model/takim.npz', **c)
+    np.savez_compressed(f'{KOK}/model/{dosya}.npz', **c)
 
 
 if __name__ == '__main__': uret()
