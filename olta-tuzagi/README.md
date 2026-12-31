@@ -7,13 +7,13 @@ Oyun: `4...Ag4 5.h3 h5 6.hxg4 hxg4 7.Ae1 Vh4 8.Fxc6 Vh1#`. Hiçbir hamle atlanma
 Kurallar (`npm test` denetler):
 - Film tek, kesintisiz çekimdir. Kamera hep siyahın tarafında kalır; tahtanın yönü değişmez.
 - Her hamlenin kalkış ve varış karesi hamle boyunca kadrajdadır.
-- Her perdenin rengi vardır: safran (yem), kırmızı (hata), zümrüt (açık hat), kobalt (vezir), bordo (mat). Yeni renk, vuruşun olduğu kareden daire olarak yayılır.
+- Renk düzeni: her videonun tek ana rengi vardır (`ANA_RENK`, burada zümrüt; safran ve kobalt başka videolar için hazırdır). Kırmızı yalnızca hatada (`??`), bordo yalnızca matta gelir. Yeni renk, hamlenin indiği kareden daire olarak yayılır. Koruma oku mavi olduğu için, ok kullanan videoda kobalt ana renk seçilmez.
 - Büyük sözler taşlara değmez. Karelerin içine yazı yazılmaz.
-- Kareler hamleyi anlatır (`boya.mjs`): çıkış karesinin rengi taşın gittiği yöne doğru koyulaşır, varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin vurgu rengidir (`set.mjs`).
+- Kareler hamleyi anlatır (`boya.mjs`): çıkış karesinin kenarında iki çizgi koşup taşın gittiği yanda birleşir, sonra içi o yandan dolar; varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin vurgu rengidir (`set.mjs`).
 - Oklar (`ok.mjs`) tahtaya boyalı ve mattır, kuyruğu siliktir: kırmızı tehdit, mavi koruma. Hedef taşın çevresinde aynı renkte halka kapanır. Matta kaçış kareleri kırmızıya döner. Yerleri python-chess ile hesaplanır.
 - Değer ikonları (`!! ! !? ?! ? ?? #`, `ikon.mjs`) her hamlede değil, `ikon` yazılan hamlede çıkar. Hangi ikon olduğunu Stockfish belirler (`deger.py`), elle yazılmaz.
 - Her taşın hareketi kendine özgüdür (`HAREKET`); taşlar her zaman dimdik durur, eğilmez ve gerilmez. Alınan taş ince toza dönüşür, toz `ruzgar` karesine doğru akar (`alis.mjs`).
-- Üstünlük çubuğu (`katman.mjs`) "sen" tarafının Stockfish kazanma ihtimalidir.
+- Üstünlük çubuğu (`katman.mjs`, yeri `not.mjs`): solda dikey, üstte rakibin, altta "sen" tarafının Stockfish kazanma ihtimali. 8 puandan büyük değişimde fark (+39) kısa süre görünür. Matta sola çekilir.
 - Ses katmanları konuşmaya göre ayarlanır (`ses.py`): müzik 27, efektler 17, taş sesi 13 LU geride.
 - Taşlar titremez, iz ya da silüet bırakmaz; şah devrilmez.
 

@@ -8,3 +8,9 @@ export const NOTLAR = MOVES.flatMap((m, i) => (m.ikon ? [{ no: i, not: DEGERLER[
 const senin = MOVES.map((m, i) => (m.side === 'b' ? DEGERLER[i].sans : 100 - DEGERLER[i].sans)), KAYMA = 0.7;
 export function ustunluk(t) { const no = MOVES.findLastIndex((m) => t >= m.land), once = senin[Math.max(0, no - 1)] ?? senin[0], simdi = senin[Math.max(0, no)], u = no < 0 ? 1 : Math.min(1, (t - MOVES[no].land) / KAYMA); return once + (simdi - once) * (1 - (1 - u) ** 3); }
 export const hamleNotu = (no) => NOTLAR.find((n) => n.no === no)?.not ?? '';
+// üstünlük çubuğunun yeri: solda dikey, alttan senin payın yükselir. sinir: iki rengin buluştuğu yükseklik, rozet: yüzdenin yazdığı kutunun ortası. Matta oyun biter, çubuk sola çekilir
+export const CUBUK = { x: 20, y: 640, w: 20, h: 860, rozet: { w: 112, h: 92 } }, CEKIL = 0.35, FARK_ESIK = 8;
+export function cubukYeri(t) {
+  const { y, h, rozet } = CUBUK, sinir = y + h * (1 - ustunluk(t) / 100), mat = MOVES.at(-1).land, kay = Math.min(1, Math.max(0, (t - mat + CEKIL) / CEKIL)) ** 2, no = MOVES.findLastIndex((m) => t >= m.land);
+  return { sinir, kay, rozet: Math.min(y + h - rozet.h / 2, Math.max(y + rozet.h / 2, sinir)), fark: no > 0 ? Math.round(senin[no] - senin[no - 1]) : 0, yas: no < 0 ? 99 : t - MOVES[no].land };
+}

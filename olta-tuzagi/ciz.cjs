@@ -8,7 +8,7 @@ const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/java
 async function ac() {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); let hata = null; p.on('pageerror', (e) => { hata = e; console.error('HATA', e.message); }); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) console.error(m.text().slice(0, 900)); });
   await p.route('http://yerel.test/**', (r) => { const f = path.join(KOK, decodeURIComponent(new URL(r.request().url()).pathname)); if (!f.startsWith(KOK) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: TUR[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
-  await p.goto('http://yerel.test/index.html' + `?kat=${KAT}&${arg('deneme', '')}`); await p.waitForFunction(() => window.OLTA, null, { timeout: 45000 }).catch((e) => { throw hata || e; }); return { b, p, T: await p.evaluate(() => window.OLTA.T) };
+  await p.goto('http://yerel.test/index.html' + (KAT > 1 ? `?kat=${KAT}` : '')); await p.waitForFunction(() => window.OLTA, null, { timeout: 45000 }).catch((e) => { throw hata || e; }); return { b, p, T: await p.evaluate(() => window.OLTA.T) };
 }
 const kare = (p, t) => p.evaluate(([a, n]) => { window.OLTA.kare(a, n); return document.getElementById('c').toDataURL('image/jpeg', 0.97).split(',')[1]; }, [t, N]).then((d) => Buffer.from(d, 'base64'));
 const ff = (a) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); if (r.status) throw new Error('ffmpeg'); };
