@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SETLER, clamp } from './hikaye.mjs';
-const VURGU = Object.fromEntries(Object.entries({ safran: '#17868f', kirmizi: '#5b0d2a', zumrut: '#35b6cc', kobalt: '#45cfe8', bordo: '#f3e6d6' }).map(([k, h]) => [k, new THREE.Color(h)])); // sıradan hamlenin kare rengi
+const VURGU = Object.fromEntries(Object.entries({ safran: '#17868f', kirmizi: '#5b0d2a', zumrut: '#35b6cc', kobalt: '#45cfe8', mor: '#3fc1c9', bordo: '#f3e6d6' }).map(([k, h]) => [k, new THREE.Color(h)])); // sıradan hamlenin kare rengi
 export const W = 1080, H = 1920, KAT = +(new URLSearchParams(globalThis.location?.search).get('kat') || 1), GW = Math.round(W * KAT), GH = Math.round(H * KAT); // W, H: tasarım ölçüsü; GW, GH: çizilen piksel
 export const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 export const zar = (seed) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };

@@ -7,7 +7,7 @@ Oyun: `4...Ag4 5.h3 h5 6.hxg4 hxg4 7.Ae1 Vh4 8.Fxc6 Vh1#`. Hiçbir hamle atlanma
 Kurallar (`npm test` denetler):
 - Film tek, kesintisiz çekimdir. Kamera hep siyahın tarafında kalır; tahtanın yönü değişmez.
 - Her hamlenin kalkış ve varış karesi hamle boyunca kadrajdadır.
-- Renk düzeni: her videonun tek ana rengi vardır (`ANA_RENK`, burada zümrüt; safran ve kobalt başka videolar için hazırdır). Kırmızı yalnızca hatada (`??`), bordo yalnızca matta gelir. Yeni renk, hamlenin indiği kareden daire olarak yayılır. Koruma oku mavi olduğu için, ok kullanan videoda kobalt ana renk seçilmez.
+- Renk düzeni (iki deneme, seçim bekliyor): `RENK=cok` her perdeye ayrı renk verir (safran, mor, zümrüt, kobalt), `RENK=tek` mata kadar zümrüttür. İkisinde de koyu kırmızı (bordo) yalnızca matta gelir. Yeni renk, hamlenin indiği kareden daire olarak yayılır. `RENK` hem `ses.py` hem `ciz.cjs` için verilir.
 - Büyük sözler taşlara değmez. Karelerin içine yazı yazılmaz.
 - Kareler hamleyi anlatır (`boya.mjs`): çıkış karesinin kenarında iki çizgi koşup taşın gittiği yanda birleşir, sonra içi o yandan dolar; varış karesi taşın geldiği yönden dolar. Dolan renk hamlenin değeridir; sıradan hamlede setin vurgu rengidir (`set.mjs`).
 - Oklar (`ok.mjs`) tahtaya boyalı ve mattır, kuyruğu siliktir: kırmızı tehdit, mavi koruma. Hedef taşın çevresinde aynı renkte halka kapanır. Matta kaçış kareleri kırmızıya döner. Yerleri python-chess ile hesaplanır.

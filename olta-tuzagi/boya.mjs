@@ -3,7 +3,7 @@
 import { MOVES, MATE, SOZLER, XZ, clamp, smooth, buildPieces, FEN, squareAt } from './hikaye.mjs';
 import { ISARETLER } from './isaretler.mjs';
 import { NOT_RENK, hamleNotu } from './not.mjs';
-export const ISARET_RENK = { tehdit: '#d81f2e', koruma: '#1f6fe0' }, KARE_RENK = { ...NOT_RENK, '#': '#f3e6d6', '??': '#6a0626' }, OK_CIZ = 0.42, OK_SIL = 0.26;
+export const ISARET_RENK = { tehdit: '#d81f2e', koruma: '#1f6fe0' }, KARE_RENK = { ...NOT_RENK, '#': '#f3e6d6' }, OK_CIZ = 0.42, OK_SIL = 0.26;
 const VARMA = 0.62, DOLGU = 0.9; // VARMA: okun, hedef halkasına değdiği an (OK_CIZ payı)
 const yon = (a, b) => { const A = XZ(a), B = XZ(b), l = Math.hypot(B.x - A.x, B.z - A.z) || 1; return [(B.x - A.x) / l, (B.z - A.z) / l]; };
 const TASLAR = buildPieces(FEN), bos = () => ({ renk: null, sil: 0, yon: [0, 1], dolu: 0, halka: 0 });
