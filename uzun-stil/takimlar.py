@@ -147,9 +147,9 @@ def _yuvar(d, x, z, r, r2=None): d.ellipse([(x - r + KX) * PX, (KZ - z - (r2 or 
 
 def yastik(g, kal=0.148, pah=0.085, yumusat=3.0, z0=0.12, ileri=0.0):
     """Siyah beyaz çizimi kenarı yuvarlak, dolgun bir levhaya çevirir; ayağın üstünde izleyiciye doğru hafif yatar."""
-    a = gaussian_filter(np.asarray(g, np.float32) / 255, yumusat) > 0.5; d = (distance_transform_edt(a) - distance_transform_edt(~a)) / PX
+    a = gaussian_filter(np.asarray(g, np.float32) / 255, yumusat) > 0.5; d = gaussian_filter(distance_transform_edt(a) - distance_transform_edt(~a), 2.0) / PX
     def alan(x, y, z):
-        e = map_coordinates(d, [np.broadcast_to((KZ - z) * PX, np.broadcast_shapes(x.shape, z.shape)), np.broadcast_to((x + KX) * PX, np.broadcast_shapes(x.shape, z.shape))], order=1, mode='nearest'); u = np.clip(e / pah, 0, 1); k = kal * np.sqrt(np.maximum(1 - (1 - u) ** 2, 0)); return np.where(e > 0, np.abs(y - ileri) - k, np.sqrt(e * e + (y - ileri) ** 2))
+        e = map_coordinates(d, [np.broadcast_to((KZ - z) * PX, np.broadcast_shapes(x.shape, z.shape)), np.broadcast_to((x + KX) * PX, np.broadcast_shapes(x.shape, z.shape))], order=1, mode='nearest'); return np.sqrt((np.maximum(pah - e, 0) / pah) ** 2 + ((y - ileri) / kal) ** 2) - 1          # kenarı çeyrek elips: pürüzsüz
     zz = np.where(a.any(1))[0]; o = yont(alan, ((-KX + 0.02, KX - 0.02), (ileri - kal - 0.03, ileri + kal + 0.03), (z0 - 0.02, KZ - zz[0] / PX + 0.04))); return o
 
 
@@ -194,14 +194,14 @@ def s_sah():
     return _dik(0.390, (yastik(g, pah=0.090), 0), (yastik(c, 0.164, 0.026, 1.5), 1), (yastik(t, 0.080, 0.050, 2.0), 1))
 
 
-GOZ, YELE = (0.055, 1.015), [(-0.075, 1.11), (-0.185, 0.96), (-0.245, 0.78), (-0.250, 0.56)]          # atın gözü ve yele çizgisi
+GOZ, YELE = (0.055, 1.015), [(0.075, 1.11), (0.185, 0.96), (0.245, 0.78), (0.250, 0.56)]          # atın gözü ve yele çizgisi
 
 
 def s_at():
     """Atın yandan görünüşü: hazır at başının izdüşümü dolgun levhaya çevrilir."""
     v, f = T._ag(T.at()[3][0]); g, d = _tuval(); k = 1.06
     for q in v[f][:, :, [0, 2]]: d.polygon(_n([(x * k, 0.12 + (z - 0.20) * k) for x, z in q]), 255)
-    _etek(d, 0.20, 0.34, 0.275); c, e = _tuval(); _yuvar(e, *GOZ, 0.036); [_yuvar(e, x, z, 0.021) for x, z in egri(YELE, 60)]; return _dik(0.345, (yastik(g, pah=0.075), 0), (yastik(c, 0.166, 0.014, 1.0), 1))
+    _etek(d, 0.20, 0.34, 0.275); c, e = _tuval(); _yuvar(e, *GOZ, 0.036); [_yuvar(e, -x, z, 0.021) for x, z in egri(YELE, 60)]; return _dik(0.345, (yastik(g, pah=0.075), 0), (yastik(c, 0.166, 0.014, 1.0), 1))
 
 
 TAKIMLAR = dict(klasik=dict(p=k_piyon, n=k_at, b=k_fil, r=k_kale, q=k_vezir, k=k_sah), figur=FIGUR, siluet=dict(p=s_piyon, n=s_at, b=s_fil, r=s_kale, q=s_vezir, k=s_sah))
