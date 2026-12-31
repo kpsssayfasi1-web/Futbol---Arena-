@@ -3,6 +3,7 @@ Koordinat: kare birimi, tahtanın ortası (0, 0), a1 (-3.5, -3.5)."""
 import math
 import numpy as np
 import hikaye as H
+import kareler
 from sahne_renk import GORUNUM, srgb, yer
 
 W, HH = 1920, 1080
@@ -110,69 +111,22 @@ def _yon(a, b): (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 
 def nabiz(t, sure=1.7): return 0.5 - 0.5 * math.cos(2 * math.pi * t / sure)
 
 
-KARE_STILI = 'mine'      # geride kalan kare: 'mine' (kakma karo), 'yon' (yöne akan çentikler), 'donen' (dönüp renkli yüzü gelen karo)
-
-
-def _tonlar(renk): return renk * 1.02 + R['krem'] * 0.085, renk * 0.60        # geride açık, gidiş yönünde koyu; ikisi de örtücü, altındaki kareyle karışıp kirlenmez
-
-
-def _kutu(p, q, en, boy, c): p, q = np.abs(p) - en + c, np.abs(q) - boy + c; return np.hypot(np.maximum(p, 0), np.maximum(q, 0)) + np.minimum(np.maximum(p, q), 0) - c
-
-
-def _yerel(b, k, yon):
-    """Karenin pikselleri: yerel koordinat ve hamle yönünde 0-1 ilerleme."""
-    x, y = yer(k); i = b.alan(x, y, 0.5); u, v = b.d.u[i] - x, b.d.v[i] - y; return i, u, v, (u * yon[0] + v * yon[1]) / (abs(yon[0]) + abs(yon[1])) + 0.5
-
-
-def _cephe(p, dolu, bos, y=0.35): return yum((dolu * (1 + y) - p) / y) * (1 - yum((bos * (1 + y) - p) / y))
-
-
-def mine(b, k, renk, yon, dolu, bos, cizgi):
-    """Karenin içine oturan mine karo: renk taşın ardından akar, ince krem çizgi arkadan öne iki koldan çizilir; giderken renk yine hamle yönüne çekilir."""
-    if dolu <= 0 or bos >= 1: return
-    i, u, v, p = _yerel(b, k, yon); acik, koyu = _tonlar(renk); px = b.d.px[i]; c = _cephe(p, dolu, bos); sd = _kutu(u, v, 0.462, 0.462, 0.055); g = yum(p)[:, None]
-    ton = (acik * (1 - g) + koyu * g) * (1 - 0.22 * np.clip(1 + sd / 0.035, 0, 1) ** 2)[:, None]; b.doldur(i, ton, (np.clip(0.5 - sd / px, 0, 1) * c).astype(np.float32))
-    aci = np.arccos(np.clip(-(u * yon[0] + v * yon[1]) / np.maximum(np.hypot(u, v), 1e-4), -1, 1)) / math.pi; hat = np.abs(_kutu(u, v, 0.408, 0.408, 0.045)) - 0.0085
-    b.koy(i, hat, R['krem'], (0.92 * yum((cizgi * 1.12 - aci) / 0.12) * (1 - yum((bos * 1.35 - p) / 0.35))).astype(np.float32), kabart=0, golge=0.22)
-
-
-def yon_centik(b, k, renk, yon, dolu, bos, q):
-    """Kare tek renge döner; üç çentik sırayla gidiş yönüne akar, en öndeki en koyu kalır."""
-    if dolu <= 0 or bos >= 1: return
-    i, u, v, p = _yerel(b, k, yon); acik, koyu = _tonlar(renk); c = _cephe(p, dolu, bos); b.doldur(i, np.broadcast_to(renk * 0.95 + R['krem'] * 0.03, (len(i), 3)), (0.95 * c).astype(np.float32))
-    e, n = u * yon[0] + v * yon[1], np.abs(-u * yon[1] + v * yon[0])
-    for j in range(3):
-        g = cik((q - 0.10 - 0.13 * j) / 0.34)
-        if g <= 0: continue
-        uc = -0.13 + 0.19 * j - 0.16 * (1 - g); d = (uc - e - n) / math.sqrt(2); sd = np.maximum(np.abs(d + 0.0) - 0.030, n - 0.215); b.koy(i, sd, R['krem'], (g * (0.38 + 0.30 * j) * c).astype(np.float32), kabart=0, golge=0.18)
-
-
-def donen(b, k, renk, yon, q, bos):
-    """Karo kendi ekseninde döner, alttaki renkli yüzü gelir; hamle yönüne doğru koyulaşır."""
-    if q <= 0 or bos >= 1: return
-    i, u, v, p = _yerel(b, k, yon); yat = abs(yon[0]) > abs(yon[1]); e, n = (u, v) if yat else (v, u); aci = math.pi * float(yum(q)); w = max(abs(math.cos(aci)), 0.02); px = b.d.px[i]; acik, koyu = _tonlar(renk); on = aci > math.pi / 2
-    if q < 1: b.doldur(i, np.broadcast_to(R['koyu_yazi'] * 0.35, (len(i), 3)), np.ones(len(i), np.float32))
-    pp = np.clip((e / w * (yon[0] if yat else yon[1]) / max(abs(yon[0]), abs(yon[1])) + 0.5), 0, 1); g = yum(pp)[:, None]; ton = acik * (1 - g) + koyu * g if on else b.d.kare[i]
-    egik = math.sin(aci); isik = 1 - 0.55 * egik * (0.5 + 0.5 * np.sign(e) * (1 if on else -1)); sd = np.abs(e) - 0.5 * w * (1 - 0.03 * (q >= 1)); sd = np.maximum(sd, np.abs(n) - (0.5 if q >= 1 else 0.485))
-    b.doldur(i, ton * isik[:, None], (np.clip(0.5 - sd / px, 0, 1) * (1 - yum((bos * 1.35 - p) / 0.35) if on else np.clip(0.5 - sd / px, 0, 1))).astype(np.float32))
+KARE_STILI = 'kakma'      # geride kalan karenin görünüşü: kareler.STIL
 
 
 def hamle_izi(b, t):
-    """Geride kalan kare KARE_STILI'ne göre canlanır; varılan kare köşelerle bekler, taş inince geliş yönünden dolar. Rengi hamlenin değeridir. Sıradaki hamle kalkarken renk hamle yönüne çekilip kaybolur."""
+    """Geride kalan kare KARE_STILI'ne göre canlanır; varılan kare köşelerle bekler, taş inince aynı biçimde dolar. Rengi hamlenin değeridir. Sıradaki hamle kalkarken renk hamle yönüne çekilip kaybolur."""
     ham = H.konumlar()[1]
     for i, h in enumerate(ham):
         if t <= h['t0']: break
         son = ham[i + 1]['t0'] if i + 1 < len(ham) else 1e9; bos = float(yum((t - son) / 0.42)); s = h['t1'] - h['t0']; r = R[h['deger']]; yon = _yon(h['nereden'], h['nereye']); q = t - h['t0'] - 0.12
         if bos >= 1: continue
         gelen = R['niyet']; m = float(yum((t - h['t1'] + 0.02) / 0.26)); ilk = gelen * (1 - m) + r * m         # taş havadayken nötr turkuaz; değer ancak inince belli olur
-        dolu = float(yum(q / (0.72 * s)))
-        if KARE_STILI == 'mine': mine(b, h['nereden'], ilk, yon, dolu, bos, float(yum((q - 0.12) / (0.80 * s))))
-        elif KARE_STILI == 'yon': yon_centik(b, h['nereden'], ilk, yon, dolu, bos, q)
-        else: donen(b, h['nereden'], ilk, yon, q / 0.52, bos)
+        ciz = kareler.STIL[KARE_STILI]
+        if q > 0: ciz(b, h['nereden'], ilk, yon, float(yum(q / (0.80 * s))), bos, q)
         b.kose(h['nereye'], gelen, float(yum((t - h['t0'] - 0.05) / 0.25) * (1 - yum((t - h['t1'] + 0.03) / 0.16))), 0.43 + 0.17 * (1 - cik((t - h['t0']) / s)))
-        inis = float(yum((t - h['t1'] + 0.05) / 0.36))
-        if KARE_STILI == 'mine': mine(b, h['nereye'], r, yon, inis, bos, float(yum((t - h['t1'] - 0.04) / 0.42)))
-        else: b.kare(h['nereye'], r, inis, yon, 0.86 * (1 - bos), 0.92 * (1 - bos))
+        q = t - h['t1'] + 0.05
+        if q > 0: ciz(b, h['nereye'], r, yon, float(yum(q / 0.42)), bos, q)
 
 
 def olay(b, t, tur, k, t0, t1):

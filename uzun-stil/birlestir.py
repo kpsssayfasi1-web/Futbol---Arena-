@@ -5,10 +5,11 @@ import numpy as np
 from PIL import Image
 import hikaye as H
 import isaret as I
+import marka
 from sahne_renk import yer
 
 K = os.path.dirname(os.path.abspath(__file__)); C = f'{K}/cikti'; W, HH = 1920, 1080
-MAT_UST = 134      # ŞAH MAT yazısının üst kenarı
+BASLIK_BAS, BASLIK_SON = H.MAT_YAZISI[0] + 0.05, H.MAT_YAZISI[1]
 DIZ, HAM, _ = H.konumlar(); BOY = dict(P=1.02, N=1.42, B=1.62, R=1.18, Q=1.95, K=2.2)
 
 
@@ -17,7 +18,7 @@ class Film:
 
     def levha(s, i):
         from renk import Isik, ekrana, ham_kare
-        if s.durgun[0] != i: h = ham_kare(f'{C}/levha-{i}.exr'); s.durgun = (i, h, Isik(h, s.genis), ekrana(h[0]))
+        if s.durgun[0] != i: h = ham_kare(f'{C}/levha-{i}.exr'); s.durgun = (i, h, Isik(h, s.genis), ekrana(marka.koy(h[0], h, H.GENIS)))
         return s.durgun[1:]
 
     def pencere(s, i, ad):
@@ -27,7 +28,16 @@ class Film:
         u = np.minimum(np.arange(w) + (n if x0 == 0 else 0), np.arange(w)[::-1] + (n if x0 + w == W else 0)) / n; v = np.minimum(np.arange(h) + (n if y0 == 0 else 0), np.arange(h)[::-1] + (n if y1 == HH else 0)) / n
         a = np.clip(np.minimum(*np.meshgrid(u, v)), 0, 1).astype(np.float32); c = []
         for g, q in zip(s.levha(i)[0], r): g = g.copy(); m = a[..., None] if g.ndim == 3 else a; g[kes] = g[kes] * (1 - m) + q * m; c.append(g)
-        return tuple(c), kes
+        c[0] = marka.koy(c[0], c, H.GENIS); return tuple(c), kes
+
+    def baslik(s, g, f):
+        """Masadaki ŞAH MAT harfleri (baslik.py): önden çarpılmış renk + örtü."""
+        ad = f'{C}/baslik/{f:05d}.exr'
+        if not os.path.exists(ad):
+            if BASLIK_BAS <= f / H.FPS <= BASLIK_SON: raise FileNotFoundError(f'{ad}: önce python baslik.py')
+            return g
+        import OpenEXR
+        c = next(next(iter(q.channels.values())).pixels for q in OpenEXR.File(ad).parts if q.name().endswith('Combined')).astype(np.float32); h, w = c.shape[:2]; x0, _, _, y1 = H.BASLIK_PENCERE; g = g.copy(); k = (slice(y1 - h, y1), slice(x0, x0 + w)); g[k] = g[k] * (1 - c[..., 3:]) + c[..., :3]; return g
 
     def tahta(s, f):
         from renk import Isik, ekrana, ham_kare
@@ -35,7 +45,7 @@ class Film:
         if tur == 'kamera':
             h = ham_kare(ad); g = h[0].copy(); a = [t + q / H.FPS for q in ((-0.18, 0, 0.18) if H.kamera(t - 0.01) != H.kamera(t + 0.01) else (0,))]; top = np.zeros_like(g)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
             for q in a: d = I.Duzlem(H.kamera(q)); y, r = Isik(h, d).boya(I.tahta(d, t)); k = g.reshape(-1, 3).copy(); k[y] = r; top += k.reshape(g.shape) / len(a)
-            return ekrana(top)
+            return ekrana(s.baslik(marka.koy(top, h, H.kamera(t)), f))
         if tur == 'hamle': h, kes = s.pencere(i, ad); g = s.levha(i)[2].copy(); g[kes] = ekrana(h[0][kes]); isik = Isik(h, s.genis)
         else: _, isik, g = s.levha(i); g = g.copy()
         y, r = isik.boya(I.tahta(s.genis, t)); g = g.reshape(-1, 3)
@@ -74,7 +84,7 @@ def izleyici_yazi(yazi, sans, siyah):
 def veri():
     n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''), deger=H.HUKUM.get(q.get('hukum'), ''))      # bar izleyicinin gözünden
-    mat = np.asarray(Image.open(f'{K}/sus/mat-29.png'))[..., 3] > 128; x, y = np.flatnonzero(mat.any(0)), np.flatnonzero(mat.any(1)); json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar_stil=H.BAR_STILI, mat=H.MAT_YAZISI, mat_bas=int(x[0]), mat_en=int(x[-1] - x[0]), mat_y=int(MAT_UST - y[0]), mat_alt=int(MAT_UST + y[-1] - y[0]), bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, kart=H.KART, ham=HAM, rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar_stil=H.BAR_STILI, sol=H.SOL, bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, kart=H.KART, ham=[dict(h, hukum=q.get('hukum', '')) for h, q in zip(HAM, D['hamle'])], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

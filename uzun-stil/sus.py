@@ -1,10 +1,11 @@
-"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya) ve kazanma barı. python sus.py [bar rozet mat kadran lamel] -> sus/*.png (bir kez)"""
+"""Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya) ve kazanma barı. python sus.py [bar rozet kadran lamel] -> sus/*.png (bir kez)"""
 import math, os
 import bpy
 from mathutils import Vector
 from sahne import KOK, GORUNUM, _malzeme, srgb
 
 C = f'{KOK}/sus'; G = GORUNUM['porselen']; ADIM = 14
+KUTU, ADIM_Y = 0.43, 0.50      # kazanma şeridi: bir kutunun boyu ve kutu aralığı (100 piksel = 1 birim); katman.html ile aynı
 ROZET = {'iyi': ('ok', '#2f8f86'), 'harika': ('!!', '#0f93b8'), 'hata': ('??', '#c22c17'), 'mat': ('#', '#1b9159')}
 
 
@@ -69,22 +70,6 @@ def bar():
     ciz(s, 'bar-halka')
 
 
-def mat(kare=30, yalniz=None, SIS=(-0.012, -0.040)):
-    """Üç boyutlu ŞAH / MAT: lacivert lake yüz, pirinç kenar. Harfler sırayla ayağa kalkar (mat-00..29)."""
-    en, boy = 440, 340; s = kur(en, boy, en / 100); pir = _malzeme('p', '#e0ab4c', 0.24, metal=1.0, benek=0.03); lak = _malzeme('l', '#17316b', 0.22, kat=1.0, benek=0.02); f = bpy.data.fonts.load(f'{KOK}/yazi/Poppins-Bold.ttf'); kok = []; PIR_SIS, LAK_SIS = SIS
-    def harf(h, m, sis, z, kal, pah):
-        c = bpy.data.curves.new('h', 'FONT'); c.body = h; c.font = f; c.size = 2.34; c.extrude = kal; c.bevel_depth = pah; c.bevel_resolution = 4; c.offset = sis; o = bpy.data.objects.new('h', c); o.data.materials.append(m); s.collection.objects.link(o); o.location.z = z; return o
-    for ad, y in (('ŞAH', 0.32), ('MAT', -1.22)):
-        x = -1.85
-        for h in ad:
-            k = bpy.data.objects.new('k', None); s.collection.objects.link(k); a, b = harf(h, pir, PIR_SIS, 0, 0.10, 0.030), harf(h, lak, LAK_SIS, 0.115, 0.04, 0.014); bpy.context.view_layer.update(); g = max(q[0] for q in a.bound_box); s0 = min(q[0] for q in a.bound_box); a.parent = b.parent = k; a.location.x = b.location.x = -s0; k.location.xy = (x, y); x += g - s0 + 0.085; kok.append(k)
-    for i in yalniz or range(kare):
-        for n, k in enumerate(kok):
-            p = min(max((i / (kare - 1) - 0.085 * n) / 0.56, 0), 1); e = 1 + 1.9 * (p - 1) ** 3 + 0.9 * (p - 1) ** 2; k.rotation_euler.x = math.radians(-96 * (1 - e))
-            for o in k.children: o.hide_render = p <= 0.02
-        ciz(s, f'mat-{i:02d}')
-
-
 def kadran():
     """Yarım daire kazanma göstergesi (240x150, dönme merkezi 120,122): taban, iki dolu yay (porselen, lake) ve ibre."""
     en, boy, my = 240, 150, -0.47; yay = lambda r0, r1, a=0, b=180, n=60: [(r1 * math.cos(math.radians(a + (b - a) * i / n)), my + r1 * math.sin(math.radians(a + (b - a) * i / n))) for i in range(n + 1)] + [(r0 * math.cos(math.radians(b + (a - b) * i / n)), my + r0 * math.sin(math.radians(b + (a - b) * i / n))) for i in range(n + 1)]
@@ -101,15 +86,17 @@ def kadran():
 def _aydin(m, guc=0.30): b = m.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb('#fff6e8'); b.inputs['Emission Strength'].default_value = guc; return m
 
 
-def lamel(kare=14):
-    """On şeritli gösterge: her şeridin bir yüzü porselen, bir yüzü lake; pay değişince şeritler dönüp renk değiştirir (lamel-00 beyaz .. lamel-13 siyah)."""
-    s = kur(104, 536, 5.36); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
-    egri(yuvarlak(0.98, 5.28, 0.16), pir, 0.08, 0.03, 0.0); egri(yuvarlak(0.92, 5.22, 0.14), lak, 0.08, 0.03, 0.03); egri(yuvarlak(0.76, 5.04, 0.08), pir, 0.02, 0.015, 0.12); egri(yuvarlak(0.73, 5.01, 0.07), koyu, 0.01, 0.0, 0.151); ciz(s, 'lamel-taban')
-    s = kur(100, 70, 1.0); pir = _malzeme('p', G['metal'], 0.2, metal=1.0); by = _aydin(_malzeme('b', G['beyaz'], 0.24, kat=0.7, sss=0.2)); sy = _malzeme('s', G['siyah'], 0.2, kat=0.9); kok = bpy.data.objects.new('k', None); s.collection.objects.link(kok); kok.location.z = 0.3
-    for m, z in ((pir, 0), (by, 0.035), (sy, -0.035)): o = egri(yuvarlak(0.66 if m != pir else 0.69, 0.42 if m != pir else 0.45, 0.07), m, 0.02, 0.018, z); o.parent = kok
-    for i in range(kare): kok.rotation_euler.x = math.pi * i / (kare - 1); ciz(s, f'lamel-{i:02d}')
+def lamel():
+    """On kutulu kazanma şeridi (104x536 ölçü, iki kat çözünürlük): taban ile boydan boya dolu iki hâli. Kutular %10'luktur; katman ikisini tam yüzdede keser."""
+    iki = lambda: setattr(bpy.context.scene.render, 'resolution_percentage', 200)
+    s = kur(104, 536, 5.36); iki(); lak = _malzeme('l', G['cerceve'], 0.3, kat=0.7, benek=0.05); pir = _malzeme('p', G['metal'], 0.22, metal=1.0, benek=0.05); koyu = _malzeme('k', '#0b1730', 0.5)
+    egri(yuvarlak(0.98, 5.28, 0.16), pir, 0.08, 0.03, 0.0); egri(yuvarlak(0.92, 5.22, 0.14), lak, 0.08, 0.03, 0.03); egri(yuvarlak(0.76, 5.08, 0.08), pir, 0.02, 0.015, 0.12); egri(yuvarlak(0.73, 5.05, 0.07), koyu, 0.01, 0.0, 0.151); ciz(s, 'lamel-taban')
+    for ad, m in (('beyaz', _aydin), ('siyah', lambda m: m)):
+        s = kur(104, 536, 5.36); iki(); mal = m(_malzeme(ad, G[ad], 0.24, kat=0.8))
+        for i in range(10): egri(yuvarlak(0.68, KUTU, 0.05), mal, 0.02, 0.018, 0.2).location.y = (i - 4.5) * ADIM_Y
+        ciz(s, f'lamel-{ad}')
 
 
 if __name__ == '__main__':
-    import sys; os.makedirs(C, exist_ok=True); IS = dict(bar=bar, rozet=rozetler, mat=mat, kadran=kadran, lamel=lamel)
+    import sys; os.makedirs(C, exist_ok=True); IS = dict(bar=bar, rozet=rozetler, kadran=kadran, lamel=lamel)
     for ad in sys.argv[1:] or IS: IS[ad]()

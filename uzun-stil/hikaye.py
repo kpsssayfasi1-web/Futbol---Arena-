@@ -34,7 +34,9 @@ OLAY = [
     ('bag', ('e7', 'e2', 'e1'), 23.20, 99),
 ]
 BAR_STILI = 'lamel'       # kazanma göstergesi: 'boru', 'kadran', 'lamel' (katman.html)
-MAT_YAZISI = (16.35, 18.10)
+SOL = 'liste'             # başlığın altı: 'liste' (hamle listesi), 'kart' (neden kartı), 'bos'
+MAT_YAZISI = (16.30, 17.95)
+BASLIK_PENCERE = (0, 60, 760, 600)      # ŞAH MAT harflerinin çizildiği bölge
 SAH_OKU_BITER = 18.95     # geniş görünüşe dönünce şah oku çekilir; açıklama okları temiz okunsun, kilit kalır
 KART = [
     (2.60, 5.80, 'NEDEN a3?', [('kirmizi', 'File saldırıyor'), ('gri', 'Fil kaçsın istiyor')]),
