@@ -93,8 +93,16 @@ Dil bölüm 1A'dadır. Bu bölüm hikâyenin nasıl kurulduğunu söyler:
    * yanlış inanış: "Bu piyonu herkes almak istiyor. Alan kaybediyor."
    * sınır: "Kazanmak için tek hamlen var."
    * soru: "Bir vezire karşı sekiz piyon. Sence kim kazanıyor?"
+   * izleyicinin sorunu: "Rakip hep aynı açılışı oynuyor, sen de ne yapacağını bilmiyorsun." En çok açılış tuzağında
+     kullanılır (31 Aralık 2026, kanal sahibinin onayı). Video o soruna gerçekten çare göstermelidir.
 
    Örnekler yalnız yapıyı gösterir; söylenen her iddia o videonun pozisyonunda doğrulanır.
+8. **"Ya almazsa?" cevapsız kalmaz (31 Aralık 2026, kanal sahibinin onayı).** Her tuzakta, rakip yemi almazsa ya da tuzağa
+   girmezse ne olacağı **tek cümleyle** söylenir: "Almazsa da bir piyon öndesin." Sıralamada her tuzak için bir kez.
+   * Cevap Stockfish ile denetlenir. Tuzak tutmayınca durum kötüleşiyorsa bu da saklanmaz: "Almazsa oyun eşit, yani
+     denemenin bir bedeli yok." ya da "Almazsa bir piyon geridesin, bunu bilerek oyna."
+   * Yeri: yem ortaya konduktan sonra, rakip oynamadan önce; ritmi bozuyorsa cezadan hemen sonra. Mattan sonra söylenmez.
+   * Sonucu ele vermez: "Alırsa mat, almazsa…" yazılmaz. Yan varyant gösterilmez, tek cümlede kalır.
 
 ## 2A. Yalnız Shorts'ta geçerli anlatım kuralları
 
@@ -193,7 +201,7 @@ Haftalık dağılım `YAYIN-PLANI.md`'dedir. Sıradaki Short'un formatı şu dö
 
 | Kalıp | Formatlar | Akış |
 |---|---|---|
-| **A. Tuzak** | 4, 15, 16, 22, 28 | söz → yem → rakip rahat → yemi alıyor → ceza → rakibin son çaresi (dönüş) → mat ya da kazanç |
+| **A. Tuzak** | 4, 15, 16, 22, 28 | söz → yem → rakip rahat → "ya almazsa?" (tek cümle) → yemi alıyor → ceza → rakibin son çaresi (dönüş) → mat ya da kazanç |
 | **B. Son an** (mat, pat, terfi) | 1, 2, 3, 5, 7–9, 11–14, 17, 19, 20, 25 | söz → doğal hamle neden yetmiyor → şaşırtan hamle → rakibin tek cevabı (dönüş) → sonuç |
 | **C. Kim kazanır** | 10, 21, 23, deneyler | iki taraf ve iddia → 1. deneme → sonuç → tek şey değişiyor (dönüş) → 2. deneme → sonuç |
 | **D. Gerçek olay** | 18, 24, bazen 5 | en gergin an → kim, neden önemli → görünen yol → gerçekte oynanan (dönüş) → sonuç |
@@ -335,6 +343,7 @@ bu kalıp o düzene uyar.
 - [ ] Her hamlenin mantık puanı en az 6 ve "çoğu oyuncu … oynar" uyarılarının cevabı videoda var (bölüm 2C)
 - [ ] Dil bölüm 1A'ya uyuyor: maskot tek başına, gündelik dille anlatıyor; konuşan taş ya da rakip yok
 - [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor ("ya yapmazsa?" sorusu, bölüm 1A madde 15)
+- [ ] Tuzak varsa, rakip almazsa ne olacağı tek cümleyle söyleniyor ve Stockfish ile denetlendi (bölüm 2 madde 8)
 - [ ] İlk cümle en fazla 12 kelime, soru ya da çelişki kuruyor ve sonucu söylemiyor
 - [ ] İlk kare oyunun başladığı tahta, ilk hamle ilk 3 saniyede
 - [ ] 2. sahnede tahta başka pozisyona atlamıyor
@@ -350,6 +359,7 @@ bu kalıp o düzene uyar.
 
 - [ ] Dil bölüm 1A'ya uyuyor ve art arda iki bölüm aynı biçimde anlatılmıyor (bölüm 4A)
 - [ ] Rakibin hiçbir hamlesi kesinmiş gibi önceden söylenmiyor
+- [ ] Her tuzakta, rakip almazsa ne olacağı bir cümleyle söyleniyor (bölüm 2 madde 8)
 - [ ] İlk 12 saniyede başlığın sözü karşılanıyor ve olay başlıyor
 - [ ] İlk 60 saniyede yöntem, liste ve tanıtım yok
 - [ ] En iyi ikinci bölüm ilk 3 dakikada, en iyi bölüm sonda
