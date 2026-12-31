@@ -69,7 +69,8 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
 0. **Önce `chess-shorts/SHORTS-STANDARDI.md`'yi oku (31 Aralık 2026, kanal sahibinin kararı):** her yeni Short **film tarzında**
    üretilir: `chess-shorts/film/` motoru, referans `film/videolar/olta-tuzagi/`. Her bölüm ayrı renk, koyu kırmızı yalnız matta;
    tek satır balon, kelimeye oturan hamleler. **Her Short'un konudan çıkan, daha önce kullanılmamış bir görsel işareti olur**
-   (Olta Tuzağı'nda olta iğnesi). Videonun içinde bir kez, maskotun kartından açılan sessiz, animasyonlu ABONE OL düğmesi çıkar. Eski krem masalı görünüm yeni Short'ta kullanılmaz. Kapaklar: `KAPAK-STILI.md` bölüm 3.1.
+   (Olta Tuzağı'nda olta iğnesi). Videonun içinde bir kez, maskotun kartından açılan sessiz, animasyonlu ABONE OL düğmesi çıkar. Eski krem masalı görünüm **silinmez** (31 Aralık 2026, kanal sahibinin kararı): iki stil
+   izleyicilere oylatılacak, sonuca göre geri dönülebilir (`SHORTS-STANDARDI-ESKI.md`); o zamana kadar yalnız kanal sahibi isterse kullanılır. Kapaklar: `KAPAK-STILI.md` bölüm 3.1.
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
    **Anlatım dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video; kanalın tek anlatım dili):** tek anlatıcı

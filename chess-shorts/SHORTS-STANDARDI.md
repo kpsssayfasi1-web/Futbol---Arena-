@@ -10,8 +10,13 @@ buna girer. FORMATLAR.md ve eski notlarla çelişen yerde bu dosya geçerlidir.
 * **Referans kapak promptları:** `KAPAK-STILI.md`, bölüm 3.1
 * Senaryo, cümle ve sahne sırası: `SENARYO-VE-KURGU.md`. Bu dosya görünümü, sesi, zamanlamayı ve teslimi anlatır.
 
-Eski krem masalı görünüm (`renderer3d/`, `src/render.js`, FORMATLAR.md ev kuralı 16) yalnız eski videoları yeniden üretmek
-içindir. Yayınlanmış videolar değiştirilmez.
+**Eski stil silinmez (31 Aralık 2026, kanal sahibinin kararı).** Bu tarzdaki ilk Short yayınlanınca kanal sahibi iki stili YouTube'da
+oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu belli olana ve kanal sahibi karar verene kadar:
+
+* Yeni Shorts film tarzındadır; eski stil yalnız kanal sahibi isterse kullanılır. Kuralları `SHORTS-STANDARDI-ESKI.md`'dedir.
+* Eski stilin dosyaları (`renderer3d/`, `src/render.js` ve kullandıkları, FORMATLAR.md ev kuralı 12–16) silinmez, bozulmaz.
+  `npm test` yerlerinde durduklarını denetler.
+* Yayınlanmış videolar değiştirilmez.
 
 ## 1. Görünüm
 
