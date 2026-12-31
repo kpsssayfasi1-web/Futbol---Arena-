@@ -30,6 +30,7 @@ function tozKur(sahne, r) {
   return { guncelle(s) { const h = MOVES.filter((m) => (m.mate || m.san.includes('=')) && s >= m.land && s < m.land + SURE).at(-1), u = h ? (s - h.land) / SURE : 1, k = 1 - (1 - u) ** 3, B = h && XZ(h.to), guc = h ? 0.7 + 0.5 * h.amp : 0;
     l.forEach((q) => { q.m.visible = !!h; if (!h) return; const uz = 0.24 + 0.62 * k * q.h * guc; q.m.position.set(B.x + Math.cos(q.a) * uz, 0.04 + q.y * k, B.z + Math.sin(q.a) * uz); q.m.scale.setScalar(q.b * (0.5 + 1.1 * k) * guc); q.m.material.opacity = 0.34 * (1 - u) ** 1.6 * smooth(u, 0, 0.06); q.m.material.color.setRGB(U.uAcik.value.x * 0.5 + 0.5, U.uAcik.value.y * 0.5 + 0.5, U.uAcik.value.z * 0.5 + 0.5); }); } };
 }
+export const tekTas = (tur, renk) => new THREE.Mesh(sekil(META[tur]), malzeme(renk)); // tahta dışında tek taş (abone.mjs)
 export function taslarKur(sahne) {
   const taslar = Y.buildPieces(Y.FEN); taslar.forEach((p) => { p.yaw = bakis(p); }); const golgeM = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const aynaM = Object.fromEntries(['w', 'b'].map((c) => { const m = new THREE.MeshStandardMaterial({ ...GOVDE[c], roughness: 0.3 }); m.onBeforeCompile = (sh) => { isikYamasi(sh, '1.0'); // havalanan taşın yansıması söner; tahtada silüet gezmez

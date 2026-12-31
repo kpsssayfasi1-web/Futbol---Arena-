@@ -1,4 +1,5 @@
 // Görsel işaret: krom olta iğnesi, misinası yukarı uzanır. Ölçü birimi kare enidir; (0, 0, 0) işaretin asıldığı noktadır.
+export const ASKI = [-0.235, -0.985]; // tabelanın asıldığı nokta
 export function kur({ THREE, ekle }) {
   const egri = new THREE.CatmullRomCurve3([[0, 0], [0, -0.3], [0, -0.62], [-0.03, -0.82], [-0.15, -0.97], [-0.32, -0.97], [-0.44, -0.83], [-0.46, -0.62], [-0.455, -0.52]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
   ekle(new THREE.TubeGeometry(egri, 90, 0.034, 18)); ekle(new THREE.TorusGeometry(0.066, 0.022, 14, 36), { y: 0.075 }); // gövde, halka
