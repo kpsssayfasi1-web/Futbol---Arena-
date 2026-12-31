@@ -1,0 +1,602 @@
+{
+  "id": "opera-oyunu",
+  "layout": "landscape",
+  "title": "OPERA OYUNU",
+  "subtitle": "Ölümsüz Oyun",
+  "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+  "orientation": "white",
+  "theme": "paper",
+  "pieceSet": "merida",
+  "verify": {
+    "historical": true
+  },
+  "source": "Paul Morphy – Brunswick Dükü II. Karl ve Kont Isouard (danışma oyunu), Paris, Ekim ya da Kasım 1858, Salle Ventadour (İtalyan Operası). Hamleler: 1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3 Qe7 8.Nc3 c6 9.Bg5 b5 10.Nxb5 cxb5 11.Bxb5+ Nbd7 12.O-O-O Rd8 13.Rxd7 Rxd7 14.Rd1 Qe6 15.Bxd7+ Nxd7 16.Qb8+ Nxb8 17.Rd8# 1-0. Kaynak: Wikipedia 'Opera Game' (Edge'in tanıklığı: Morphy sırtı sahneye dönük; Norma; Lange: Sevil Berberi; tarih ve opera tartışmalı), 'Paul Morphy' (1857 Birinci Amerikan Satranç Kongresi, Anderssen maçı 20–28 Aralık 1858, doğum 22 Haziran 1837). Fischer 3...Bg4'e zayıf dedi; Steinitz 10.Nxb5 için 'çok güzel bir kombinasyonun ilk halkası' dedi. Yan varyantlar (4...dxe5 5.Qxd8+ Kxd8 6.Nxe5; 7...Nc6 8.Bxf7+ Ke7 9.Qe6#; 12...O-O-O 13.Ba6+ Kc7 14.Qb7#; 15...Kd8 16.Qb8+ Ke7 17.Qe8#) aynı kaynaktan, chess.js ile doğrulandı.",
+  "scenes": [
+    {
+      "say": "Paris, 1858. Bir opera locasında, sahnede şarkı söylenirken bu pozisyon tahtaya geldi. Beyazın bir sonraki hamlesi, satranç tarihinin en ünlü hamlelerinden biri oldu.",
+      "caption": "PARİS, 1858: *OPERA LOCASI*",
+      "mood": "think",
+      "highlights": [
+        [
+          "b3",
+          "yellow"
+        ],
+        [
+          "e8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "say": "Bu videoda o geceki oyunu baştan sona izliyoruz. Yirmi bir yaşında bir Amerikalı, iki soyluya karşı yalnızca on yedi hamle oynadı. Önce açılıştaki çatlağı, sonra iki fedayı, en sonda da o ünlü hamleyi göreceğiz.",
+      "caption": "17 HAMLE, *İKİ FEDA*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Locadaki oyun",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "say": "Beyazda Paul Morphy var. New Orleans'lı bu genç, bir yıl önce Birinci Amerikan Satranç Kongresi'ni kazanmış ve Avrupa'nın en iyi oyuncularıyla oynamak için okyanusu geçmişti.",
+      "caption": "BEYAZ: *PAUL MORPHY*",
+      "mood": "smile"
+    },
+    {
+      "say": "Siyahta iki kişi oturuyor: Brunswick Dükü İkinci Karl ve Fransız soylu Kont Isouard. Bu bir danışma oyunu; ikisi her hamleye birlikte karar veriyor, Morphy ise tek başına oynuyor.",
+      "caption": "SİYAH: *DÜK VE KONT*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Oyun, Paris'teki İtalyan Operası'nda, Dük'ün sahneye bitişik locasında oynanıyor. Dönemin bir tanığı, Morphy'nin bu locada sırtı sahneye dönük oynadığını anlatır. Oysa Morphy müziği çok severdi.",
+      "caption": "SIRTI *SAHNEYE DÖNÜK*",
+      "mood": "neutral"
+    },
+    {
+      "say": "O gece hangi operanın sahnelendiği bile tartışmalı. Bir kaynak Norma der, bir başkası Sevil Berberi. Kesin olan şu: tahtadaki oyun, o geceki operadan çok daha ünlü oldu. Ve ilk çatlak, siyahın üçüncü hamlesinde geliyor.",
+      "caption": "NORMA YA DA *SEVİL BERBERİ*",
+      "mood": "think"
+    },
+    {
+      "chapter": "Açılıştaki çatlak",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6"
+      ],
+      "say": "Oyun e4 ve e5 ile başlıyor. Beyazın atı f3'e çıkıyor, siyah d6 ile e5'teki piyonunu koruyor. Bu açılışın adı Philidor savunması.",
+      "caption": "PHILIDOR *SAVUNMASI*",
+      "mood": "neutral"
+    },
+    {
+      "moves": [
+        "d4",
+        "Bg4"
+      ],
+      "glyph": "?",
+      "say": "Beyaz d4 ile merkeze giriyor. Siyah filini g4'e çıkarıyor ve f3'teki atı açmaza alıyor. Bu hamle uzun zamandır zayıf sayılır. Bobby Fischer da bu oyunu incelerken zayıf bir hamle demişti.",
+      "caption": "Fg4? *ZAYIF HAMLE*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "g4",
+          "d1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.5
+      ]
+    },
+    {
+      "move": "dxe5",
+      "mark": "dxe5",
+      "say": "Beyaz e5'teki piyonu alıyor. Siyah piyonu hemen geri alamaz.",
+      "caption": "dxe5: *PİYON GİTTİ*",
+      "mood": "neutral"
+    },
+    {
+      "goto": "dxe5",
+      "alt": true,
+      "moves": [
+        "dxe5",
+        "Qxd8+",
+        "Kxd8",
+        "Nxe5"
+      ],
+      "say": "Siyah d6'dan geri alsaydı vezirler değişirdi. Şah d8'e gelir ve rok hakkını kaybeder, at da e5'teki piyonu alıp f7'ye saldırırdı.",
+      "caption": "dxe5 OLSAYDI: *AT İÇERİDE*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "e5",
+          "f7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        7.6
+      ]
+    },
+    {
+      "goto": "dxe5",
+      "moves": [
+        "Bxf3",
+        "Qxf3",
+        "dxe5"
+      ],
+      "say": "Bu yüzden siyah önce f3'teki atı alıyor. Beyazın veziri geri alıyor, siyah da piyonunu geri kazanıyor. Ama bunun bedeli büyük: siyah, beyaz kareleri koruyan filini verdi ve beyaz vezir oyuna erken girdi.",
+      "caption": "Fxf3: *FİL GİTTİ*",
+      "mood": "neutral"
+    },
+    {
+      "moves": [
+        "Bc4",
+        "Nf6"
+      ],
+      "glyph": "?",
+      "say": "Beyazın fili c4'e geliyor ve f7'ye bakıyor. Siyah atını f6'ya çıkarıyor. Doğal bir gelişme hamlesi gibi görünüyor; ama beyazın bir sonraki hamlesini görmüyor.",
+      "caption": "Af6? *GÖZDEN KAÇAN*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "c4",
+          "f7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.0
+      ]
+    },
+    {
+      "move": "Qb3",
+      "glyph": "!",
+      "mark": "qb3",
+      "say": "Vezir b3'e geliyor. Şimdi iki piyon birden tehdit altında: b7'deki piyon ve f7'deki piyon. f7 düşerse siyah şah açıkta kalır.",
+      "caption": "Vb3! *ÇİFTE TEHDİT*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "b3",
+          "b7",
+          "red"
+        ],
+        [
+          "c4",
+          "f7",
+          "red"
+        ]
+      ],
+      "threat": [
+        "b7",
+        "f7"
+      ],
+      "arrowsAt": [
+        3.0,
+        4.0
+      ],
+      "threatAt": 1.9
+    },
+    {
+      "goto": "qb3",
+      "alt": true,
+      "moves": [
+        "Nc6",
+        "Bxf7+",
+        "Ke7",
+        "Qe6#"
+      ],
+      "say": "Siyah sıradan bir gelişme hamlesiyle atını c6'ya çıkarsaydı, fil f7'yi alıp şah çekerdi. Şah e7'ye kaçar ve vezir e6'dan mat ederdi.",
+      "caption": "Ac6 OLSAYDI: *MAT*",
+      "mood": "shock",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "qb3",
+      "move": "Qe7",
+      "say": "Siyah doğru savunmayı buluyor: vezir e7'ye geliyor ve f7'yi koruyor. Ama vezir, f8'deki filin önünü kapattı. Siyah hemen rok yapamıyor.",
+      "caption": "Ve7: *FİL HAPİS*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "e7",
+          "f7",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        1.2
+      ]
+    },
+    {
+      "moves": [
+        "Nc3",
+        "c6"
+      ],
+      "say": "Morphy b7'deki piyonu alabilirdi. Ama piyon peşine düşmüyor; atını oyuna sokuyor. Siyah c6 oynuyor; c7 boşalınca e7'deki vezir b7'yi koruyor. Siyah toparlanıyor gibi görünüyor. Ama Morphy bir açmaz daha kuracak, sonra da bir at feda edecek.",
+      "caption": "Ac3: *ÖNCE GELİŞME*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "e7",
+          "b7",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        8.3
+      ]
+    },
+    {
+      "chapter": "At fedası",
+      "fen": "rn2kb1r/pp2qppp/2p2n2/4p3/2B1P3/1QN5/PPP2PPP/R1B1K2R w KQkq - 0 9",
+      "move": "Bg5",
+      "say": "Fil g5'e geliyor ve f6'daki atı açmaza alıyor. At yerinden oynarsa e7'deki vezir gider.",
+      "caption": "Fg5: *İKİNCİ AÇMAZ*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "g5",
+          "e7",
+          "red"
+        ]
+      ],
+      "threat": [
+        "f6"
+      ],
+      "arrowsAt": [
+        1.5
+      ],
+      "threatAt": 2.0
+    },
+    {
+      "move": "b5",
+      "glyph": "?",
+      "say": "Siyah b5 ile c4'teki fili kovalamak istiyor. Zaman kazanmaya çalışıyor; ama bu hamle Morphy'ye bir feda fırsatı veriyor.",
+      "caption": "b5? *FİLE SALDIRI*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "b5",
+          "c4",
+          "red"
+        ]
+      ],
+      "threat": [
+        "c4"
+      ],
+      "arrowsAt": [
+        0.6
+      ],
+      "threatAt": 1.6
+    },
+    {
+      "move": "Nxb5",
+      "glyph": "!",
+      "say": "Morphy fili kaçırmıyor. At b5'teki piyonu alıyor ve kendini feda ediyor. Wilhelm Steinitz bu hamleyi, çok güzel bir kombinasyonun ilk halkası diye anlatır.",
+      "caption": "Axb5! *AT FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "cxb5",
+      "say": "Siyah atı alıyor. Ama c6'daki piyon gidince b5'ten e8'e uzanan çapraz açıldı.",
+      "caption": "cxb5: *ÇAPRAZ AÇIK*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Bxb5+",
+      "say": "Fil b5'teki piyonu alıp şah çekiyor.",
+      "caption": "Fxb5+ *ŞAH!*",
+      "mood": "excited"
+    },
+    {
+      "say": "Böyle oyunları adım adım görmek için ChessLab'e abone ol.",
+      "caption": "*ABONE OL*",
+      "mood": "smile"
+    },
+    {
+      "move": "Nbd7",
+      "say": "Siyah b8'deki atı d7'ye getirip araya koyuyor. Şimdi iki siyah at da açmazda: f6'daki at vezirin önünde, d7'deki at şahın önünde.",
+      "caption": "Abd7: *İKİ AT AÇMAZDA*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "g5",
+          "e7",
+          "red"
+        ],
+        [
+          "b5",
+          "e8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        6.2,
+        8.3
+      ]
+    },
+    {
+      "move": "O-O-O",
+      "mark": "uzun",
+      "say": "Morphy uzun rok yapıyor. Şahı güvenliğe gidiyor, kale de tek hamlede d dosyasına geliyor; tam d7'deki atın karşısına.",
+      "caption": "O-O-O: *KALE d DOSYASINDA*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "d1",
+          "d7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        6.0
+      ]
+    },
+    {
+      "goto": "uzun",
+      "alt": true,
+      "moves": [
+        "O-O-O",
+        "Ba6+",
+        "Kc7",
+        "Qb7#"
+      ],
+      "say": "Siyah da uzun rok yapsaydı, fil a6'dan şah çeker, şah c7'ye çıkar ve vezir b7'de mat ederdi.",
+      "caption": "O-O-O OLSAYDI: *MAT*",
+      "mood": "shock",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "uzun",
+      "move": "Rd8",
+      "say": "Bu yüzden siyah kalesini d8'e getiriyor ve d7'deki atı ikinci kez koruyor. Siyah her şeyi koruduğunu düşünüyor. Morphy ise şimdi bir kale feda edecek.",
+      "caption": "Kd8: *ATI KORU*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "d8",
+          "d7",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        1.5
+      ]
+    },
+    {
+      "chapter": "Kale fedası",
+      "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+      "move": "Rxd7",
+      "glyph": "!",
+      "say": "Kale d7'deki atı alıyor. Bu da bir feda: siyah kaleyi geri alabilir.",
+      "caption": "Kxd7! *KALE FEDASI*",
+      "mood": "excited"
+    },
+    {
+      "move": "Rxd7",
+      "say": "Siyah kaleyle alıyor. Şimdi d7'de siyah kale duruyor ve o da açmazda; arkasında şah var.",
+      "caption": "Kxd7: *YİNE AÇMAZ*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "b5",
+          "e8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.5
+      ]
+    },
+    {
+      "move": "Rd1",
+      "say": "Diğer kale d1'e geliyor. d7'deki kale hem açmazda hem de iki kez saldırı altında. Onu koruyan f6'daki at da açmazda; at kıpırdarsa e7'deki vezir gider.",
+      "caption": "Kd1: *BASKI*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "d1",
+          "d7",
+          "red"
+        ],
+        [
+          "g5",
+          "e7",
+          "red"
+        ]
+      ],
+      "threat": [
+        "d7"
+      ],
+      "arrowsAt": [
+        2.0,
+        6.6
+      ],
+      "threatAt": 2.2
+    },
+    {
+      "move": "Qe6",
+      "say": "Siyah vezirini e6'ya getiriyor. Böylece f6'daki atın açmazı çözülüyor ve vezir, b3'teki beyaz veziri değişmeye çağırıyor.",
+      "caption": "Ve6: *VEZİR DEĞİŞİMİ TEKLİFİ*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "e6",
+          "b3",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        6.6
+      ]
+    },
+    {
+      "move": "Bxd7+",
+      "mark": "fil",
+      "say": "Fil d7'deki kaleyi alıp şah çekiyor.",
+      "caption": "Fxd7+ *ŞAH!*",
+      "mood": "excited"
+    },
+    {
+      "goto": "fil",
+      "alt": true,
+      "moves": [
+        "Kd8",
+        "Qb8+",
+        "Ke7",
+        "Qe8#"
+      ],
+      "say": "Siyah şahını d8'e kaçırsaydı, vezir b8'den şah çeker, şah e7'ye çıkar ve vezir e8'de mat ederdi.",
+      "caption": "Şd8 OLSAYDI: *MAT*",
+      "mood": "shock",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      }
+    },
+    {
+      "goto": "fil",
+      "move": "Nxd7",
+      "say": "Siyah f6'daki atla alıyor. At d7'de duruyor ve d dosyasını kapatıyor. Şimdi oyunun en ünlü anı geliyor.",
+      "caption": "Axd7: *SON SAVUNMA*",
+      "mood": "worried"
+    },
+    {
+      "chapter": "Opera matı",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "say": "Videonun başındaki pozisyona geri döndük. Sıra beyazda.",
+      "caption": "BAŞTAKİ *POZİSYON*",
+      "mood": "think"
+    },
+    {
+      "move": "Qb8+",
+      "glyph": "!!",
+      "say": "Vezir b8'e gidiyor ve şah çekiyor. Morphy vezirini veriyor; b8 karesini d7'deki at koruyor.",
+      "caption": "Vb8+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Nxb8",
+      "say": "Siyahın başka yasal hamlesi yok. At veziri alıyor ve d dosyasından ayrılıyor.",
+      "caption": "Axb8: *DOSYA AÇILDI*",
+      "mood": "shock"
+    },
+    {
+      "move": "Rd8#",
+      "glyph": "!",
+      "say": "Kale d8'e geçiyor ve şah çekiyor. g5'teki fil kaleyi koruyor ve e7 karesini tutuyor, kale de d7'yi kapatıyor. Bu mat. Bu desen bugün opera matı diye anılıyor.",
+      "caption": "Kd8# *OPERA MATI*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "g5",
+          "d8",
+          "green"
+        ],
+        [
+          "g5",
+          "e7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.2,
+        5.2
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chaptersDone": true,
+      "cta": true,
+      "say": "Birkaç hafta sonra Morphy, Avrupa'nın en güçlü oyuncusu sayılan Adolf Anderssen'i de yendi. Daha fazlası için ChessLab'e abone ol. Mat desenlerinin hepsini kanaldaki yedi temel mat deseni videosunda bulabilirsin.",
+      "caption": "DAHA FAZLASI: *ABONE OL*",
+      "mood": "smile"
+    }
+  ],
+  "cover": {
+    "scene": 33,
+    "lines": [
+      "17 HAMLEDE",
+      "*OPERA MATI*"
+    ],
+    "chip": "Ölümsüz Oyun",
+    "arrows": [
+      [
+        "b3",
+        "b8",
+        "green"
+      ]
+    ],
+    "highlights": [
+      [
+        "e8",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "1858",
+      "color": "gold"
+    },
+    "mascot": {
+      "mood": "shock"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Opera Oyunu: Morphy'nin 17 hamlelik efsane satranç oyunu",
+      "Bir opera locasında oynanan en ünlü satranç oyunu",
+      "Morphy vezirini verdi: Opera Oyunu (1858) | ChessLab"
+    ],
+    "description": "Paris, 1858. Paul Morphy, İtalyan Operası'ndaki bir locada Brunswick Dükü ve Kont Isouard'a karşı oynadı. On yedi hamle süren bu oyun, satranç tarihinin en çok gösterilen oyunlarından biri oldu.\n\nBu videoda:\n• Açılıştaki çatlak: Philidor savunması ve 3...Fg4\n• Çifte tehdit: Vb3!\n• At fedası: Axb5!\n• Kale fedası ve açmazlar\n• Vezir fedası ve opera matı\n\nHamleler ve yan varyantlar chess.js ile, pozisyonlar Stockfish ile kontrol edildi. Oyunun tarihi ve sahnelenen opera kaynaklarda tartışmalıdır.",
+    "chapterIntro": "Giriş",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#morphy",
+      "#operaoyunu",
+      "#satrançtarihi",
+      "#checkmate"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "opera oyunu",
+      "paul morphy",
+      "morphy",
+      "ölümsüz oyun",
+      "opera matı",
+      "satranç tarihi",
+      "ünlü satranç oyunları",
+      "vezir fedası",
+      "philidor savunması",
+      "açmaz",
+      "chess",
+      "opera game",
+      "morphy opera game",
+      "famous chess games"
+    ],
+    "pinnedComment": "Oyunun tamamı: 1.e4 e5 2.Af3 d6 3.d4 Fg4 4.dxe5 Fxf3 5.Vxf3 dxe5 6.Fc4 Af6 7.Vb3 Ve7 8.Ac3 c6 9.Fg5 b5 10.Axb5 cxb5 11.Fxb5+ Abd7 12.O-O-O Kd8 13.Kxd7 Kxd7 14.Kd1 Ve6 15.Fxd7+ Axd7 16.Vb8+ Axb8 17.Kd8# ♟️"
+  }
+}

@@ -1,0 +1,290 @@
+{
+ "name": "vezir8-r5w",
+ "playedAt": "2026-12-17T17:20:35.760Z",
+ "startFen": "4k3/8/8/pppppppp/8/8/8/3QK3 w - - 0 1",
+ "settings": {
+  "both": "Stockfish 16+, derinlik 18, tam güç"
+ },
+ "moves": [
+  "Qxd5",
+  "a4",
+  "Qe6+",
+  "Kd8",
+  "Qd6+",
+  "Ke8",
+  "Qe6+",
+  "Kd8",
+  "Qxf5",
+  "b4",
+  "Qf8+",
+  "Kd7",
+  "Qxc5",
+  "a3",
+  "Qxb4",
+  "a2",
+  "Qa4+",
+  "Ke7",
+  "Qxa2",
+  "Kf6",
+  "Qf2+",
+  "Kg6",
+  "Qc2+",
+  "Kf6",
+  "Qh7",
+  "h4",
+  "Qe4",
+  "h3",
+  "Qf3+",
+  "Ke7",
+  "Qxh3",
+  "e4",
+  "Qf5",
+  "Ke8",
+  "Qxg5",
+  "Kd7",
+  "Qd5+",
+  "Kc7",
+  "Qxe4",
+  "Kd6",
+  "Ke2",
+  "Kc5",
+  "Kd3",
+  "Kd6",
+  "Kc4",
+  "Kc7",
+  "Kc5",
+  "Kd7",
+  "Qe1",
+  "Kc7",
+  "Qe7+",
+  "Kc8",
+  "Kc6",
+  "Kb8",
+  "Qb7#"
+ ],
+ "evals": [
+  {
+   "cp": 530,
+   "mate": null
+  },
+  {
+   "cp": 524,
+   "mate": null
+  },
+  {
+   "cp": 525,
+   "mate": null
+  },
+  {
+   "cp": 530,
+   "mate": null
+  },
+  {
+   "cp": 526,
+   "mate": null
+  },
+  {
+   "cp": 523,
+   "mate": null
+  },
+  {
+   "cp": 531,
+   "mate": null
+  },
+  {
+   "cp": 534,
+   "mate": null
+  },
+  {
+   "cp": 528,
+   "mate": null
+  },
+  {
+   "cp": 527,
+   "mate": null
+  },
+  {
+   "cp": 524,
+   "mate": null
+  },
+  {
+   "cp": 529,
+   "mate": null
+  },
+  {
+   "cp": 531,
+   "mate": null
+  },
+  {
+   "cp": 527,
+   "mate": null
+  },
+  {
+   "cp": 537,
+   "mate": null
+  },
+  {
+   "cp": 596,
+   "mate": null
+  },
+  {
+   "cp": 576,
+   "mate": null
+  },
+  {
+   "cp": 583,
+   "mate": null
+  },
+  {
+   "cp": 575,
+   "mate": null
+  },
+  {
+   "cp": 573,
+   "mate": null
+  },
+  {
+   "cp": 600,
+   "mate": null
+  },
+  {
+   "cp": 573,
+   "mate": null
+  },
+  {
+   "cp": 591,
+   "mate": null
+  },
+  {
+   "cp": 574,
+   "mate": null
+  },
+  {
+   "cp": 554,
+   "mate": null
+  },
+  {
+   "cp": 596,
+   "mate": null
+  },
+  {
+   "cp": 610,
+   "mate": null
+  },
+  {
+   "cp": 707,
+   "mate": null
+  },
+  {
+   "cp": 712,
+   "mate": null
+  },
+  {
+   "cp": 703,
+   "mate": null
+  },
+  {
+   "cp": 727,
+   "mate": null
+  },
+  {
+   "cp": 3404,
+   "mate": null
+  },
+  {
+   "cp": 3463,
+   "mate": null
+  },
+  {
+   "cp": 3437,
+   "mate": null
+  },
+  {
+   "cp": 3412,
+   "mate": null
+  },
+  {
+   "cp": 3484,
+   "mate": null
+  },
+  {
+   "cp": 3412,
+   "mate": null
+  },
+  {
+   "cp": 20000,
+   "mate": null
+  },
+  {
+   "cp": 3395,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 8
+  },
+  {
+   "cp": 3340,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 10
+  },
+  {
+   "cp": null,
+   "mate": 6
+  },
+  {
+   "cp": null,
+   "mate": 6
+  },
+  {
+   "cp": null,
+   "mate": 5
+  },
+  {
+   "cp": null,
+   "mate": 5
+  },
+  {
+   "cp": null,
+   "mate": 4
+  },
+  {
+   "cp": null,
+   "mate": 4
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "1-0",
+ "reason": "mat",
+ "finalFen": "1k6/1Q6/2K5/8/8/8/8/8 b - - 16 28"
+}

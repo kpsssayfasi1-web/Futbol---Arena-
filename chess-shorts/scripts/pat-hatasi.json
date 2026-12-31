@@ -1,0 +1,82 @@
+{
+  "id": "pat-hatasi",
+  "title": "KAZANIRKEN BERABERE",
+  "subtitle": "Tek hata · Pat",
+  "fen": "1k6/8/2K5/3Q4/8/8/8/8 w - - 0 1",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "source": "Temel vezir oyunsonu. Stockfish derinlik 24: 1.Vd7 Şa8 (tek yasal hamle) 2.Vb7# ile 2 hamlede mat; 2.Vc7?? pat, berabere.",
+  "scenes": [
+    {
+      "say": "Tek hata dersi: pat. Beyazın veziri var, siyahın sadece şahı. Mat iki hamle uzakta. Ama tek bir dikkatsiz hamle, kazanılmış oyunu beraberliğe çevirebilir.",
+      "caption": "VEZİR VAR, *MAT YAKIN*",
+      "mood": "smile"
+    },
+    {
+      "move": "Qd7",
+      "say": "Vezir d7'ye gelip şahı köşeye sıkıştırıyor. Siyah şahın gidebileceği tek kare a8.",
+      "caption": "Vd7: *TEK KARE: a8*",
+      "mood": "neutral",
+      "highlights": [["a8", "yellow"]]
+    },
+    {
+      "move": "Ka8",
+      "mark": "corner",
+      "say": "Şah a8'e gidiyor.",
+      "caption": "Şa8: *KÖŞEDE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qc7",
+      "glyph": "??",
+      "say": "Beyaz, şahı tamamen kapatmak için veziri c7'ye getiriyor. Bu, büyük bir hata.",
+      "caption": "Vc7?? *BÜYÜK HATA*",
+      "mood": "shock"
+    },
+    {
+      "say": "Siyah şahın gidebileceği kare kalmadı: a7, b7 ve b8'i vezir tutuyor. Ama şah, şah altında değil. Buna pat denir ve oyun berabere biter.",
+      "caption": "PAT: *OYUN BERABERE*",
+      "mood": "sad",
+      "highlights": [["a7", "red"], ["b7", "red"], ["b8", "red"], ["a8", "yellow"]],
+      "banner": { "text": "PAT!", "color": "red" }
+    },
+    {
+      "goto": "corner",
+      "move": "Qb7#",
+      "glyph": "!",
+      "say": "Geri saralım. Doğrusu vezirle b7'ye gelmek. Vezir şah çekiyor ve c6'daki şah veziri koruyor. Bu mat.",
+      "caption": "Vb7# *MAT*",
+      "mood": "excited",
+      "highlights": [["c6", "green"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Kural şu: rakibin şahını sıkıştırırken her hamlede, ona yasal bir hamle kalıp kalmadığına bak. Yeni dersler için abone ol.",
+      "caption": "KURAL: *PATA DİKKAT*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": ["KAZANIRKEN", "*BERABERE!*"],
+    "chip": "Tek hata · Pat",
+    "highlights": [["a8", "yellow"], ["a7", "red"], ["b7", "red"], ["b8", "red"]],
+    "arrows": [],
+    "sticker": { "text": "PAT!", "color": "red" },
+    "mascot": { "mood": "shock", "side": "right" }
+  },
+  "youtube": {
+    "titles": [
+      "Kazanırken berabere: pat hatası! ♟️",
+      "Vezir varken berabere kalmak | Tek hata",
+      "Pat nedir? Mat yerine pat yapma | ChessLab"
+    ],
+    "description": "Beyazın veziri var, siyahın sadece şahı; mat iki hamle uzakta. Vd7 Şa8 sonrası Vc7?? şaha hiç kare bırakmıyor ama şah çekmiyor: pat, oyun berabere. Doğrusu Vb7#.\n\nBu derste öğrenecekler:\n• Pat nedir\n• Şahı köşeye sıkıştırmak\n• Pat hatası: Vc7??\n• Doğru bitiriş: Vb7#\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#pat", "#oyunsonu", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "pat", "pat nedir", "vezirle mat", "oyunsonu", "yeni başlayanlar için satranç", "chess", "chess shorts", "stalemate", "queen checkmate"],
+    "pinnedComment": "Rakibin şahını sıkıştırırken her hamlede ona yasal bir hamle kalıp kalmadığına bak ♟️"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "bulmaca-01",
+  "title": "BULMACA #1",
+  "subtitle": "Beyaz oynar · 3 hamlede mat · Zor",
+  "fen": "4r3/P2Rbk2/5pNQ/4p3/7P/4P3/5PK1/8 w - - 0 43",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Kendi bulmacamız: Stockfish oyunlarından üretildi, tek çözümü derin analizle doğrulandı.",
+  "scenes": [
+    {
+      "say": "Beyaz oynar ve üç hamlede mat eder. Bakalım ilk hamleyi bulabilecek misin?",
+      "caption": "BEYAZ OYNAR: *3 HAMLEDE MAT*",
+      "mood": "smile"
+    },
+    {
+      "say": "Süren başladı. Küçük bir ipucu: e8'deki kale aynı anda iki işi birden yapıyor.",
+      "caption": "İPUCU: *e8'DEKİ KALE* ÇOK MEŞGUL",
+      "mood": "think",
+      "timer": 7,
+      "highlights": [
+        [
+          "e8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "a8=Q",
+      "glyph": "!!",
+      "say": "Cevap: piyon a8'de vezir oluyor. Kale onu alabilir, ama bu bir tuzak.",
+      "caption": "a8=V!! KALE ALABİLİR... *AMA TUZAK!*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ],
+      "arrows": [
+        [
+          "a8",
+          "e8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rxa8",
+      "say": "Kale veziri alıyor. Fakat artık e7'deki fili koruyan kimse yok.",
+      "caption": "Kxa8. *e7 KORUMASIZ*",
+      "mood": "smug",
+      "highlights": [
+        [
+          "e7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rxe7+",
+      "glyph": "!",
+      "say": "Kale e7'yi alıyor ve şah çekiyor. Siyah şahın gidebileceği tek kare g8.",
+      "caption": "Kxe7+! TEK KAÇIŞ: *g8*",
+      "mood": "think",
+      "highlights": [
+        [
+          "g8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "Kg8",
+        "Qh7#"
+      ],
+      "say": "Şah g8'e kaçıyor. Vezir h7'ye geliyor ve bu mat.",
+      "caption": "Şg8 Vh7# *MAT!*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ],
+      "highlights": [
+        [
+          "h7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "say": "Kaç saniyede buldun? Cevabını yorumlara yaz. Daha fazla bulmaca için takipte kal.",
+      "caption": "KAÇ SANİYEDE BULDUN? *YORUMLARA YAZ!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "3 HAMLEDE MAT",
+      "*BULABİLİR MİSİN?*"
+    ],
+    "chip": "Beyaz oynar · Bulmaca #1",
+    "sticker": {
+      "text": "ZOR",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "think",
+      "side": "left"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "3 hamlede mat! Bu bulmacayı çözebilir misin? ♟️",
+      "Piyonu vezir yap... ve feda et! | Satranç Bulmacası #1",
+      "İlk hamle çok şaşırtıcı! | 3 hamlede mat bulmacası"
+    ],
+    "description": "Beyaz oynar ve 3 hamlede mat eder. İlk hamleyi bulabilecek misin?\n\nVideoyu durdur, düşün ve cevabını yorumlara yaz! İpucu: e8'deki kale aynı anda iki işi birden yapıyor.\n\nBu bulmaca kanalımıza özel olarak üretildi: Stockfish ile oynatılan oyunlardan seçildi ve tek çözümü derin analizle doğrulandı.",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#satrançbulmacası",
+      "#mat",
+      "#satrançtaktikleri",
+      "#chesspuzzle"
+    ],
+    "tags": [
+      "satranç",
+      "satranç bulmacası",
+      "satranç shorts",
+      "3 hamlede mat",
+      "mat bulmacası",
+      "satranç taktikleri",
+      "satranç soruları",
+      "terfi",
+      "vezir fedası",
+      "saptırma taktiği",
+      "satranç öğren",
+      "satranç dersi",
+      "chess",
+      "chess puzzle",
+      "mate in 3",
+      "chess tactics",
+      "chess shorts"
+    ],
+    "pinnedComment": "İlk hamleyi kaç saniyede buldun? ⏱️👇"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "bulmaca-02",
+  "title": "BULMACA #2",
+  "subtitle": "Beyaz oynar · 2 hamlede mat · Orta",
+  "fen": "7k/5Qp1/1p3p2/1p1p4/1B5P/P3p3/4N1PR/6K1 w - - 3 49",
+  "orientation": "white",
+  "theme": "walnut",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Kendi bulmacamız: Stockfish oyunlarından üretildi, tek çözümü derin analizle doğrulandı.",
+  "scenes": [
+    {
+      "say": "Beyaz oynar ve iki hamlede mat eder. Üstelik ilk hamle şah bile çekmiyor. Bulabilir misin?",
+      "caption": "BEYAZ OYNAR: *2 HAMLEDE MAT*",
+      "mood": "smile"
+    },
+    {
+      "say": "Süren başladı. İpucu: siyah şahın yanındaki g7 piyonuna dikkat et.",
+      "caption": "İPUCU: *g7* KARESİNE BAK",
+      "mood": "think",
+      "timer": 7,
+      "highlights": [
+        [
+          "g7",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Bf8",
+      "glyph": "!!",
+      "say": "Cevap: fil f8. Şah çekmeyen, sessiz ama çok güçlü bir hamle.",
+      "caption": "Ff8!! *SESSİZ AMA ÖLÜMCÜL*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ],
+      "arrows": [
+        [
+          "f8",
+          "g7",
+          "red"
+        ],
+        [
+          "f7",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Tehdit çok açık: vezir g7'yi alırsa fil onu koruyor ve bu mat. Siyahın bunu engelleyecek hiçbir hamlesi yok.",
+      "caption": "TEHDİT: *Vxg7 MAT*. SAVUNMA YOK!",
+      "mood": "smug",
+      "highlights": [
+        [
+          "g7",
+          "red"
+        ],
+        [
+          "h8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "b4",
+        "Qxg7#"
+      ],
+      "say": "Siyah bir piyon sürüyor ama artık çok geç. Vezir g7'yi alıyor ve bu mat.",
+      "caption": "b4 Vxg7# *MAT!*",
+      "mood": "excited",
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Kaç saniyede buldun? Cevabını yorumlara yaz. Daha fazla bulmaca için takipte kal.",
+      "caption": "KAÇ SANİYEDE BULDUN? *YORUMLARA YAZ!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 1,
+    "lines": [
+      "2 HAMLEDE MAT",
+      "*ŞAH ÇEKMEDEN!*"
+    ],
+    "chip": "Beyaz oynar · Bulmaca #2",
+    "sticker": {
+      "text": "ORTA",
+      "color": "gold",
+      "side": "left"
+    },
+    "mascot": {
+      "mood": "think",
+      "side": "left"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Şah çekmeden 2 hamlede mat! Bulabilir misin? ♟️",
+      "Sessiz ama ölümcül hamle | Satranç Bulmacası #2",
+      "Bu fil hamlesini görebilir misin? 2 hamlede mat"
+    ],
+    "description": "Beyaz oynar ve 2 hamlede mat eder. Üstelik ilk hamle şah bile çekmiyor!\n\nVideoyu durdur, düşün ve cevabını yorumlara yaz. İpucu: siyah şahın yanındaki g7 piyonuna dikkat et.\n\nBu bulmaca kanalımıza özel olarak üretildi: Stockfish ile oynatılan oyunlardan seçildi ve tek çözümü derin analizle doğrulandı.",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#satrançbulmacası",
+      "#mat",
+      "#satrançtaktikleri",
+      "#chesspuzzle"
+    ],
+    "tags": [
+      "satranç",
+      "satranç bulmacası",
+      "satranç shorts",
+      "2 hamlede mat",
+      "mat bulmacası",
+      "sessiz hamle",
+      "satranç taktikleri",
+      "satranç soruları",
+      "satranç öğren",
+      "satranç dersi",
+      "chess",
+      "chess puzzle",
+      "mate in 2",
+      "quiet move",
+      "chess tactics",
+      "chess shorts"
+    ],
+    "pinnedComment": "Ff8'i kaç saniyede buldun? ⏱️👇"
+  }
+}

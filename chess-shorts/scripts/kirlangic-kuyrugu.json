@@ -1,0 +1,285 @@
+{
+  "id": "kirlangic-kuyrugu",
+  "title": "KENDİ KALELERİNİN ARASINDA",
+  "subtitle": "Mat Deseni Dersi",
+  "fen": "q2rkr2/pp2b1pp/8/3P4/8/7Q/PPP2PPP/4R1K1 w - - 0 1",
+  "orientation": "white",
+  "board": "arduvaz",
+  "pieces": "klasik",
+  "keywords": [
+    "kuyruk"
+  ],
+  "verify": {
+    "allowRepeat": true
+  },
+  "source": "15 Aralık 2026 uzun videosu \"7 Mat Deseni Daha\"nın son bölümünden kesit (aynı pozisyon, Shorts için yeniden anlatıldı). Desen: kırlangıç kuyruğu (swallow's tail), diğer adı guéridon matı; guéridon Fransızcada küçük, yuvarlak bir masa. Kaynak: Wikipedia, Checkmate pattern. Stockfish derinlik 24: 1.Kxe7+ Şxe7 2.Ve6# tek mat; 1.Ve6? Kd7! sonrası siyah yaklaşık 5 puan önde.",
+  "scenes": [
+    {
+      "say": "Rakibin şahı iki hamle sonra kendi kalelerinin arasında mat oluyor.",
+      "tag": "Kırlangıç kuyruğu",
+      "focus": {
+        "squares": [
+          "d8",
+          "e8",
+          "f8"
+        ],
+        "at": 2.3,
+        "hold": 2.0,
+        "zoom": 1.5
+      },
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.4,
+        2.7
+      ]
+    },
+    {
+      "say": "Bu desenin adı kırlangıç kuyruğu. Diğer adı guéridon. Fransızcada küçük, yuvarlak bir masa demek.",
+      "tts": "Bu desenin adı kırlangıç kuyruğu. Diğer adı geridon. Fransızcada küçük, yuvarlak bir masa demek.",
+      "lanes": [
+        [
+          "d8",
+          "f8",
+          "blue"
+        ]
+      ],
+      "lanesAt": [
+        1.0
+      ],
+      "label": {
+        "text": "Guéridon",
+        "square": "e8",
+        "at": 2.8
+      },
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ],
+        [
+          "e8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.8,
+        3.0,
+        5.7
+      ]
+    },
+    {
+      "say": "Şah bir kare öne çıkarsa kaleleri arkasında kuyruk gibi kalıyor.",
+      "arrows": [
+        [
+          "e8",
+          "e7",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        0.9
+      ],
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ],
+        [
+          "e7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.9,
+        2.2,
+        3.0
+      ]
+    },
+    {
+      "say": "Şahın öne çıkacağı karenin önünü senin piyonun koruyor. Vezirinin hedefi orası.",
+      "arrows": [
+        [
+          "d5",
+          "e6",
+          "green"
+        ],
+        [
+          "h3",
+          "e6",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        2.3,
+        3.7
+      ],
+      "mark": "kapan",
+      "pause": 0.4,
+      "rings": [
+        [
+          "e6",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.3
+      ]
+    },
+    {
+      "move": "Qe6",
+      "alt": true,
+      "glyph": "?",
+      "movesAt": [
+        1.1
+      ],
+      "say": "Ama vezir hemen inerse kapan kapanmıyor.",
+      "icon": false
+    },
+    {
+      "move": "Rd7",
+      "alt": true,
+      "movesAt": [
+        0.5
+      ],
+      "say": "Rakip kalesini bir kare öne çekiyor. Şaha kaçış yolu açılıyor.",
+      "rings": [
+        [
+          "d8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.8
+      ],
+      "pause": 0.6
+    },
+    {
+      "goto": "kapan",
+      "move": "Rxe7+",
+      "glyph": "!!",
+      "only": true,
+      "movesAt": [
+        1.5
+      ],
+      "say": "Doğrusu önce kaleyi vermek. Kalen fili alıp şah çekiyor.",
+      "label": "Feda"
+    },
+    {
+      "move": "Kxe7",
+      "movesAt": [
+        0.4
+      ],
+      "say": "Rakip kaleyi almak zorunda. Şah öne çıktı, kaleler arkasında kaldı.",
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.1,
+        3.4
+      ],
+      "pause": 0.6
+    },
+    {
+      "move": "Qe6#",
+      "movesAt": [
+        0.4
+      ],
+      "say": "Vezirin e6'ya iniyor. Şahın geri döneceği iki kareyi kendi kaleleri kapatıyor.",
+      "banner": {
+        "text": "Şah mat",
+        "color": "red"
+      },
+      "arrows": [
+        [
+          "d5",
+          "e6",
+          "green"
+        ]
+      ],
+      "arrowsAt": [
+        1.4
+      ],
+      "spotlight": [
+        "d8",
+        "e7",
+        "f8",
+        "e6"
+      ],
+      "pause": 1.0,
+      "rings": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        3.7,
+        4.0
+      ]
+    }
+  ],
+  "youtube": {
+    "titles": [
+      "Şahı kendi kaleleri hapsediyor: kırlangıç kuyruğu ♟️",
+      "Kale fedası ve 2 hamlede mat | Kırlangıç kuyruğu matı",
+      "Kendi kalelerinin arasında mat olan şah | ChessLab"
+    ],
+    "description": "Rakibin şahı ortada, iki kalesinin arasında. Kalen fili alıp şah çekiyor, şah bir kare öne çıkıyor ve vezirin e6'ya inince kaleler şahın geri dönüş yolunu kapatıyor. Bu desenin adı kırlangıç kuyruğu, diğer adı guéridon matı.\n\nVideoda:\n• Desenin koşulu: şah merkezde, önündeki kareyi senin piyonun koruyor\n• 1.Ve6? acele: rakip kaleyi d7'ye çekip kaçış yolu açıyor\n• 1.Kxe7+!! Şxe7 2.Ve6#\n\nYedi mat deseninin tamamı kanaldaki \"7 Mat Deseni Daha\" videosunda.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#matdeseni",
+      "#kırlangıçkuyruğu",
+      "#şahmat",
+      "#satrançdersi"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "mat deseni",
+      "kırlangıç kuyruğu",
+      "guéridon matı",
+      "swallow's tail mate",
+      "kale fedası",
+      "2 hamlede mat",
+      "satranç dersi",
+      "chess",
+      "chess shorts",
+      "checkmate pattern"
+    ],
+    "pinnedComment": "Vezir hemen e6'ya inerse rakip kaleyi d7'ye çekiyor ve şah kaçıyor. Önce kale fedası, sonra vezir ♟️",
+    "relatedVideo": "Damiano'dan Kırlangıç Kuyruğuna: 7 Mat Deseni Daha"
+  }
+}

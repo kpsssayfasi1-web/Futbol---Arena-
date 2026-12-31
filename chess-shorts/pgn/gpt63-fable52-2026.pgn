@@ -1,0 +1,13 @@
+[Event "GPT-6.3 vs Fable 5.2, max reasoning"]
+[Site "X, @imjustnewatai (video, 85 sn)"]
+[Date "2026.12.16"]
+[White "GPT-6.3 Astra (OpenAI)"]
+[Black "Claude Fable 5.2 (Anthropic)"]
+[Result "0-1"]
+[ECO "C88"]
+[Opening "Ruy Lopez: Closed, Anti-Marshall 8.a4"]
+[PlyCount "122"]
+[Annotator "ChessLab: python-chess ile geçerlilik, Stockfish 16 (derinlik 20, kritik anlar 24). Yorumlardaki hamleler Türkçe gösterimde (Ş V K F A)"]
+[Source "Hamleler: pasqualepillitteri.it, 16.12.2026 (videodaki etiketlerden kopyalanmış)"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O 8. a4 Bb7 9. d3 d6 10. Nbd2 Na5 11. Ba2 c5 12. Nf1 b4 13. Ng3 Bc8 14. c3 Rb8 15. d4 b3 16. Bb1 Qc7 17. Nf5 Bxf5 18. exf5 $2 {18.dxe5 -0.37; oyundaki hamleden sonra -1.96} exd4 19. cxd4 c4 20. Bf4 Rbd8 $6 {20...Rfe8 -2.14} 21. Bd2 $6 {21.Fe4 -1.08} Nc6 22. d5 Ne5 $2 {22...Axd5 -1.60; oyundaki hamleden sonra -0.32, GPT'ye geri dönüş şansı} 23. Bc3 $6 {23.Fe4 -0.42} Rfe8 $6 {23...Axf3+ -1.03} 24. Nxe5 $6 {24.Fe4 -0.46} dxe5 25. Bxe5 $2 {25.Fe4 -1.09; oyundaki hamleden sonra -3.34} Qc5 26. d6 $2 {26.Fc3 -3.77; oyundaki hamleden sonra -4.73} Bxd6 27. Bxd6 $2 {27.Fxf6 -4.92; oyundaki hamleden sonra -5.87} Rxe1+ 28. Qxe1 Qxd6 29. h3 Qd1 30. Qxd1 Rxd1+ 31. Kh2 c3 32. Ra3 Rxb1 33. Rxb3 Rxb2 34. Rxc3 h5 35. Rc6 Rxf2 36. Rxa6 Rxf5 37. Ra8+ Kh7 38. a5 Rc5 39. a6 Ra5 40. a7 Kg6 41. Kg3 Nd5 42. Rd8 Nc7 43. Rd7 Rxa7 44. Rd6+ Ne6 45. h4 Ra3+ 46. Kf2 Kf5 47. Rd5+ Kg4 48. Rd7 Ra2+ 49. Ke3 Rxg2 50. Rxf7 Kxh4 51. Kf3 $4 {çatala yürüdü; 51.Ke7 (kale e7) gerekiyordu} Ng5+ $1 {şah çekip f7'deki kaleye saldırır} 52. Kxg2 Nxf7 53. Kf3 g5 54. Kg2 Kg4 55. Kh2 Kf3 56. Kg1 g4 57. Kf1 g3 58. Kg1 g2 59. Kh2 Kf2 60. Kh3 g1=Q 61. Kh4 Qg4# 0-1

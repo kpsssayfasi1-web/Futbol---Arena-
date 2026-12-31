@@ -1,0 +1,525 @@
+{
+  "id": "coban-avi",
+  "title": "VEZİR AVI",
+  "subtitle": "Açılış Tuzağı",
+  "fen": "r2qk2r/ppp2p1p/6p1/3Ppb2/1Q1n4/3P4/PPP2PPP/RNB1K1NR b KQkq - 0 10",
+  "orientation": "black",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "av",
+    "kapan"
+  ],
+  "verify": {
+    "tolerance": 80
+  },
+  "source": "Çoban matı denemesine karşı bilinen açılış kuramı: 1.e4 e5 2.Fc4 Ac6 3.Vh5 g6 4.Vf3 Af6 5.Vb3?? Ad4 6.Vc3? d5 7.Fxd5? Axd5 8.exd5 Ff5 9.d3 Fb4! 10.Vxb4? Axc2+ 11.Şf1 Axb4. Stockfish 16, derinlik 24: 4...Af6 sonrası beyazın en iyisi 5.Ae2 (-0,2); 5.Vb3 Ad4 sonrası siyah +3,9; 6.Vc3 sonrası +5,0; 9...Fb4 en iyi hamle (+6,3). 9...Fb4 sonrası vezir açmazda: yasal hamleleri yalnızca Vxb4 ve Vd2, ikisinde de kaybediliyor; 10.Şd1 oynanırsa 10...Fxc3 veziri alıyor.",
+  "scenes": [
+    {
+      "say": "Çoban matını deneyen rakip, on birinci hamlede vezirini kaybediyor. Üstelik ona bir fil hediye ediyorsun.",
+      "move": "Nxc2+",
+      "movesAt": [
+        0
+      ],
+      "banner": false,
+      "rings": [
+        [
+          "b4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        4.6
+      ],
+      "focus": {
+        "squares": [
+          "c2",
+          "b4",
+          "e1"
+        ],
+        "at": -0.2,
+        "hold": 3,
+        "zoom": 1.2
+      },
+      "arrows": [
+        [
+          "c2",
+          "e1",
+          "red"
+        ],
+        [
+          "c2",
+          "b4",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.1,
+        2.9
+      ]
+    },
+    {
+      "fen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+      "dive": "c4",
+      "tag": "Çoban matı",
+      "say": "Rakip önce filini, sonra vezirini çıkarıyor. İkisi de senin şahının yanındaki piyona bakıyor.",
+      "moves": [
+        "Nc6",
+        "Qh5"
+      ],
+      "movesAt": [
+        0.0,
+        1.1
+      ],
+      "arrows": [
+        [
+          "c4",
+          "f7",
+          "red"
+        ],
+        [
+          "h5",
+          "f7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.5,
+        3.9
+      ],
+      "rings": [
+        [
+          "f7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        4.8
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "f5"
+        ],
+        "at": -0.2,
+        "hold": 5.4,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Mata tek hamle var. Piyonun araya girip veziri kovalıyor.",
+      "move": "g6",
+      "movesAt": [
+        2.2
+      ],
+      "rings": [
+        [
+          "f7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.7
+      ],
+      "arrows": [
+        [
+          "g6",
+          "h5",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.1
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": 0.2,
+        "hold": 3.2,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Vezir geri çekiliyor ama aynı matı yeniden tehdit ediyor.",
+      "move": "Qf3",
+      "movesAt": [
+        0.6
+      ],
+      "arrows": [
+        [
+          "f3",
+          "f7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.1
+      ]
+    },
+    {
+      "say": "Atın yolu kapatıyor. Savunma bitti, şimdi av başlıyor.",
+      "move": "Nf6",
+      "movesAt": [
+        0.3
+      ],
+      "tag": "Av başlıyor",
+      "rings": [
+        [
+          "f3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.9
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.3,
+        "hold": 3.9,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip vazgeçmiyor. Vezirini filinin arkasına geçirip aynı piyona yükleniyor.",
+      "move": "Qb3",
+      "movesAt": [
+        2.0
+      ],
+      "glyph": "??",
+      "arrows": [
+        [
+          "b3",
+          "f7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        3.5
+      ]
+    },
+    {
+      "say": "Piyonu korumuyorsun. Atın merkeze atlayıp vezire saldırıyor.",
+      "move": "Nd4",
+      "movesAt": [
+        1.6
+      ],
+      "arrows": [
+        [
+          "d4",
+          "b3",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.6
+      ],
+      "rings": [
+        [
+          "f7",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.2
+      ]
+    },
+    {
+      "say": "Vezir bir kare yana kaçıyor. Şimdi o da atına bakıyor.",
+      "move": "Qc3",
+      "movesAt": [
+        0.8
+      ],
+      "glyph": "?",
+      "arrows": [
+        [
+          "c3",
+          "d4",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.3
+      ]
+    },
+    {
+      "say": "Bir piyon veriyorsun, çünkü evdeki filine yol lazım.",
+      "move": "d5",
+      "movesAt": [
+        0.5
+      ],
+      "lanes": [
+        [
+          "c8",
+          "f5",
+          "blue"
+        ]
+      ],
+      "lanesAt": [
+        1.6
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": 0.2,
+        "hold": 2.4,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip piyonu filiyle alıyor.",
+      "move": "Bxd5",
+      "movesAt": [
+        0.8
+      ],
+      "glyph": "?"
+    },
+    {
+      "say": "Atın fili alıyor, onun piyonu da atını.",
+      "moves": [
+        "Nxd5",
+        "exd5"
+      ],
+      "movesAt": [
+        0.2,
+        1.4
+      ]
+    },
+    {
+      "say": "Filin de çıkıyor ve atınla birlikte kapanı kuruyor.",
+      "move": "Bf5",
+      "movesAt": [
+        0.6
+      ],
+      "tag": "Kapan",
+      "lanes": [
+        [
+          "f5",
+          "c2",
+          "red"
+        ]
+      ],
+      "lanesAt": [
+        1.4
+      ],
+      "rings": [
+        [
+          "c2",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        2.1
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": 0.1,
+        "hold": 2.8,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip piyonunu sürüp filinin yolunu kesiyor. Mantıklı görünüyor.",
+      "move": "d3",
+      "movesAt": [
+        0.7
+      ],
+      "pause": 0.5,
+      "rings": [
+        [
+          "d3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.9
+      ]
+    },
+    {
+      "say": "Ama o piyon artık şahla vezirin arasında durmuyor.",
+      "lanes": [
+        [
+          "c3",
+          "e1",
+          "yellow"
+        ]
+      ],
+      "lanesAt": [
+        1.2
+      ],
+      "focus": {
+        "squares": [
+          "c3",
+          "d2",
+          "e1"
+        ],
+        "at": 0.6,
+        "hold": 2.2,
+        "zoom": 1.25
+      }
+    },
+    {
+      "say": "Öteki filini bedava bırakıyorsun. Vezir kaçamıyor, çünkü arkasında şah var.",
+      "move": "Bb4",
+      "movesAt": [
+        0.7
+      ],
+      "beams": [
+        [
+          "b4",
+          "c3",
+          "red"
+        ]
+      ],
+      "beamsAt": [
+        2.5
+      ],
+      "rings": [
+        [
+          "e1",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        4.0
+      ]
+    },
+    {
+      "say": "Rakip fili alıyor. Vezir kurtulmuş görünüyor.",
+      "move": "Qxb4",
+      "movesAt": [
+        0.6
+      ],
+      "pause": 0.5,
+      "glyph": "?",
+      "rings": [
+        [
+          "b4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.0
+      ],
+      "icon": false
+    },
+    {
+      "say": "Atın aynı anda şaha ve vezire saldırıyor.",
+      "move": "Nxc2+",
+      "movesAt": [
+        0.3
+      ],
+      "label": "Çatal",
+      "arrows": [
+        [
+          "c2",
+          "e1",
+          "red"
+        ],
+        [
+          "c2",
+          "b4",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.4,
+        1.9
+      ]
+    },
+    {
+      "say": "Şah kaçmak zorunda. Dört hamlede mat isteyen rakibin veziri artık senin.",
+      "moves": [
+        "Kf1",
+        "Nxb4"
+      ],
+      "movesAt": [
+        0.4,
+        3.3
+      ],
+      "pause": 0.8,
+      "rings": [
+        [
+          "b4",
+          "green"
+        ]
+      ],
+      "ringsAt": [
+        4.3
+      ],
+      "focus": {
+        "squares": [
+          "e2",
+          "b4"
+        ],
+        "at": -0.2,
+        "hold": 3.6,
+        "zoom": 1.0,
+        "wide": true
+      }
+    }
+  ],
+  "cover": {
+    "scene": 17,
+    "lines": [
+      "4 HAMLEDE MAT",
+      "*VEZİR GİTTİ*"
+    ],
+    "chip": "Açılış Tuzağı",
+    "mascot": {
+      "mood": "smug",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Çoban matını durdur, 11. hamlede veziri al",
+      "4 hamlede mat istedi, 11. hamlede vezirini kaybetti",
+      "Çoban matı nasıl engellenir? Vezirini alarak"
+    ],
+    "description": "Çoban matına karşı savunma ve ceza: iki hamleyle matı durduruyor, sonra rakibin vezirini alıyorsun. Bir fil fedası ve bir at çatalı yetiyor.\n\nVideoda:\n• 3...g6 ve 4...Af6: çoban matı duruyor\n• 5.Vb3?? Ad4: av başlıyor\n• 6.Vc3 d5: filin yolu açılıyor\n• 9.d3 Fb4: fil feda, vezir açmazda\n• 10.Vxb4 Axc2+: şaha ve vezire çatal\n\nNot: Rakip 5.Ae2 oynarsa oyun aşağı yukarı eşit kalıyor. Vezir b3'e giderse siyah her durumda net üstün; videodaki av, 6.Vc3 ve 7.Fxd5 hatalarıyla tamamlanıyor. 9...Fb4 hamlesinden sonra rakip fili almasa da vezir kaybediliyor. Bütün hamleler Stockfish ile doğrulandı.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#çobanmatı",
+      "#satrançtuzağı",
+      "#açılış",
+      "#vezir",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "chess lab",
+      "satranç nasıl oynanır",
+      "satranç",
+      "çoban matı",
+      "çoban matı nasıl engellenir",
+      "çoban matına karşı",
+      "satranç tuzakları",
+      "açılış tuzağı",
+      "satranç açılışları",
+      "vezir nasıl kazanılır",
+      "çatal",
+      "satranç taktikleri",
+      "scholars mate defense"
+    ],
+    "pinnedComment": "Çoban matına karşı ilk iş: piyonunla veziri kovala, sonra atını araya koy.",
+    "relatedVideo": "Stockfish Puanladı: Yeni Başlayanların En Pahalı 7 Hatası"
+  }
+}

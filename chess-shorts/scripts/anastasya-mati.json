@@ -1,0 +1,106 @@
+{
+  "id": "anastasya-mati",
+  "title": "ANASTASYA MATI",
+  "subtitle": "Mat Deseni Dersi",
+  "fen": "r4rk1/pb3ppp/1p6/q2Np3/8/3Q1R2/PPP2PPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "emerald",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Ae7+! Şh8 2.Vxh7+!! Şxh7 3.Kh3# ile 3 hamlede mat; her beyaz hamle tek çözüm, siyahın hamleleri tek yasal hamle. Yanlış sıra 1.Vxh7+? Şxh7 2.Kh3+ Şg6 ile şah kaçar (ikinci en iyi ilk hamle -7,2).",
+  "verify": { "unique": true },
+  "scenes": [
+    {
+      "say": "Anastasya matı. At e7'den g8 ve g6 karelerini tutar. Şahın yanındaki g7 piyonu onun yolunu kapatır, kale de h dosyasından mat eder.",
+      "caption": "ANASTASYA: *AT, KALE, PİYON*",
+      "mood": "smile",
+      "highlights": [["e7", "green"], ["g8", "yellow"], ["g6", "yellow"], ["g7", "red"]]
+    },
+    {
+      "say": "d5'teki at e7'ye sıçrayabilir, f3'teki kale h dosyasına geçebilir, vezir de h7'yi görüyor.",
+      "caption": "KOŞULLAR: *ÜÇ PARÇA HAZIR*",
+      "mood": "think",
+      "mark": "start",
+      "arrows": [["d5", "e7", "green"], ["f3", "h3", "green"], ["d3", "h7", "green"]]
+    },
+    {
+      "move": "Qxh7+",
+      "glyph": "?",
+      "say": "Vezirle hemen h7'yi almak yanlış sıra.",
+      "caption": "Vxh7+? *YANLIŞ SIRA*",
+      "mood": "worried"
+    },
+    {
+      "move": "Kxh7",
+      "say": "Kale h3'ten şah çekse bile, at e7'de olmadığı için şah g6'ya kaçar.",
+      "caption": "Şxh7: *g6 AÇIK*",
+      "mood": "worried",
+      "arrows": [["h7", "g6", "red"]],
+      "highlights": [["g6", "red"]]
+    },
+    {
+      "goto": "start",
+      "move": "Ne7+",
+      "glyph": "!",
+      "say": "Doğru sıra önce at: e7'ye sıçrayıp şah çekiyor.",
+      "caption": "Ae7+! *ÖNCE AT*",
+      "mood": "smile",
+      "highlights": [["g8", "yellow"], ["g6", "yellow"]]
+    },
+    {
+      "move": "Kh8",
+      "say": "Şahın tek karesi h8.",
+      "caption": "Şh8: *TEK KARE: h8*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qxh7+",
+      "glyph": "!!",
+      "say": "Şimdi vezir h7'deki piyonu alıp şah çekiyor.",
+      "caption": "Vxh7+!! *VEZİR FEDASI*",
+      "mood": "excited"
+    },
+    {
+      "move": "Kxh7",
+      "say": "Siyahın başka yasal hamlesi yok; şah veziri alıyor.",
+      "caption": "Şxh7: *h DOSYASI AÇIK*",
+      "mood": "neutral",
+      "arrows": [["f3", "h3", "green"]]
+    },
+    {
+      "move": "Rh3#",
+      "say": "Kale h3'e geçiyor ve bu mat. At g8 ve g6'yı tutuyor, g7'deki piyon da şahın önünü kapatıyor.",
+      "caption": "Kh3# *ANASTASYA MATI*",
+      "mood": "excited",
+      "highlights": [["g8", "red"], ["g6", "red"], ["g7", "red"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 6,
+    "lines": ["ANASTASYA MATI:", "*SIRA ÖNEMLİ!*"],
+    "chip": "Mat Deseni Dersi",
+    "highlights": [["g8", "yellow"], ["g6", "yellow"], ["h7", "red"]],
+    "arrows": [["d3", "h7", "red"], ["f3", "h3", "green"]],
+    "sticker": { "text": "3 HAMLEDE MAT", "color": "red", "side": "left", "x": 422, "y": 640 },
+    "mascot": { "mood": "think", "side": "right", "dy": 235 }
+  },
+  "youtube": {
+    "titles": [
+      "Anastasya matı: önce at, sonra vezir fedası ♟️",
+      "Sıra önemli: Ae7+! Vxh7+!! Kh3# | Mat Deseni Dersi",
+      "Anastasya matı nedir? 3 hamlede mat | ChessLab"
+    ],
+    "description": "Anastasya matında at e7'den g8 ve g6 karelerini tutar, g7 piyonu şahın yolunu kapatır, kale h dosyasından mat eder. Bu pozisyonda sıra her şeydir: önce vezirle h7'yi almak yanlış, şah g6'dan kaçar. Doğrusu önce Ae7+!, sonra Vxh7+!! ve Kh3#.\n\nBu derste öğrenecekler:\n• Anastasya matının üç parçası\n• Yanlış sıra: Vxh7+? neden olmaz\n• Doğru sıra: Ae7+! Şh8 Vxh7+!! Şxh7 Kh3#\n• h dosyasını açan vezir fedası\n\nAnastasya matı ve diğer altı mat desenini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#anastasyamatı", "#matdeseni", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "anastasya matı", "mat desenleri", "vezir fedası", "3 hamlede mat", "yeni başlayanlar için satranç", "chess", "chess shorts", "anastasia mate", "checkmate pattern"],
+    "pinnedComment": "Anastasya matında sıra her şeydir: önce at e7'ye, sonra vezir fedası, en son kale ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}

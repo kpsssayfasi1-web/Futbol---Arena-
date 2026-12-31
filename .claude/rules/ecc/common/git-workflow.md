@@ -9,7 +9,7 @@
 
 Types: feat, fix, refactor, docs, test, chore, perf, ci
 
-Note: ECC-managed installs set `"includeCoAuthoredBy": false` in `~/.claude/settings.json`, so commits carry no `Co-Authored-By` trailer by default. To keep Claude attribution, set `"includeCoAuthoredBy": true` or configure `attribution`; ECC never overwrites an explicit choice.
+Commits made with Claude keep the Claude attribution lines (`Co-Authored-By` and `Claude-Session`) at the end of the message. This is the repository owner's choice (30 December 2026).
 
 ## Pull Request Workflow
 

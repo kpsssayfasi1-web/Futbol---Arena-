@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chess Lab — logo konseptleri</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; src: url(../assets/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(../assets/fonts/Poppins-ExtraBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 900; src: url(../assets/fonts/Poppins-Black.ttf); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="sheet" width="2400" height="1720"></canvas>
+<script>
+// Six quick logo directions for Chess Lab, shown as YouTube-style circles on one sheet.
+// Rendered by branding/render-concepts.js.
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+const NAVY = '#1b1f3b';
+
+function tile() { const c = document.createElement('canvas'); c.width = c.height = 800; return c; }
+function silhouette(img, size, color) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, size, size);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, size, size); return c;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function bubbles(ctx, list, color) { ctx.fillStyle = color; list.forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }); }
+
+// 1) Pawn-flask: the pawn's body is a glass flask, its head the stopper.
+function pawnFlaskPath(ctx) {
+  ctx.beginPath();
+  ctx.moveTo(352, 330);
+  ctx.bezierCurveTo(352, 420, 250, 500, 236, 610);
+  ctx.lineTo(564, 610);
+  ctx.bezierCurveTo(550, 500, 448, 420, 448, 330);
+  ctx.closePath();
+}
+function conceptPawnFlask(ctx) {
+  ctx.fillStyle = '#fff1df'; ctx.fillRect(0, 0, 800, 800);
+  ctx.save(); pawnFlaskPath(ctx); ctx.clip();
+  ctx.fillStyle = 'rgba(27,31,59,0.06)'; ctx.fillRect(0, 0, 800, 800);
+  ctx.beginPath(); ctx.moveTo(150, 470); for (let x = 150; x <= 650; x += 10) ctx.lineTo(x, 470 + Math.sin(x / 30) * 9); ctx.lineTo(650, 700); ctx.lineTo(150, 700); ctx.closePath();
+  ctx.fillStyle = '#ff5a4e'; ctx.fill();
+  bubbles(ctx, [[330, 560, 14], [420, 520, 10], [470, 575, 8], [380, 500, 6]], 'rgba(255,255,255,0.7)');
+  ctx.restore();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 26; ctx.strokeStyle = NAVY; pawnFlaskPath(ctx); ctx.stroke();
+  roundRect(ctx, 210, 606, 380, 70, 30); ctx.fillStyle = NAVY; ctx.fill();          // base
+  roundRect(ctx, 318, 300, 164, 46, 20); ctx.fill();                                 // collar
+  ctx.beginPath(); ctx.arc(400, 222, 92, 0, Math.PI * 2); ctx.fillStyle = '#ffb627'; ctx.fill();  // stopper head
+  ctx.lineWidth = 22; ctx.stroke();
+  bubbles(ctx, [[470, 120, 16], [512, 78, 10]], '#ff5a4e');
+}
+
+// 2) Professor pawn: a pawn character with lab goggles.
+function conceptProfessor(ctx) {
+  ctx.fillStyle = '#ffd23f'; ctx.fillRect(0, 0, 800, 800);
+  ctx.fillStyle = NAVY;
+  ctx.beginPath(); ctx.moveTo(330, 420); ctx.bezierCurveTo(330, 500, 240, 560, 230, 640); ctx.lineTo(570, 640); ctx.bezierCurveTo(560, 560, 470, 500, 470, 420); ctx.closePath(); ctx.fill();
+  roundRect(ctx, 200, 630, 400, 80, 34); ctx.fill();
+  roundRect(ctx, 290, 395, 220, 54, 24); ctx.fill();
+  ctx.beginPath(); ctx.arc(400, 270, 150, 0, Math.PI * 2); ctx.fill();
+  // goggles
+  ctx.fillStyle = '#2b2f55'; ctx.fillRect(250, 232, 300, 40);
+  [[335, 252], [465, 252]].forEach(([x, y]) => {
+    ctx.beginPath(); ctx.arc(x, y, 62, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 46, 0, Math.PI * 2); ctx.fillStyle = '#7cf2c2'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 6, y + 4, 16, 0, Math.PI * 2); ctx.fillStyle = NAVY; ctx.fill();
+    ctx.beginPath(); ctx.arc(x - 14, y - 16, 10, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+  });
+  // smile
+  ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(400, 330, 44, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke();
+}
+
+// 3) Neon sign: glowing knight-move L and the letters CL.
+function neonStroke(ctx, color, width, draw) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  [40, 18].forEach((b) => { ctx.shadowColor = color; ctx.shadowBlur = b; draw(); ctx.stroke(); });
+  ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = width * 0.35; draw(); ctx.stroke(); ctx.restore();
+}
+function conceptNeon(ctx) {
+  const g = ctx.createRadialGradient(400, 400, 50, 400, 400, 560); g.addColorStop(0, '#2a1235'); g.addColorStop(1, '#0b0610');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 800);
+  neonStroke(ctx, '#29e7ff', 16, () => { ctx.beginPath(); ctx.arc(400, 400, 330, 0, Math.PI * 2); });
+  ctx.font = '900 330px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.lineWidth = 14; ctx.strokeStyle = '#ff3df0'; ctx.lineJoin = 'round';
+  [44, 20].forEach((b) => { ctx.shadowColor = '#ff3df0'; ctx.shadowBlur = b; ctx.strokeText('CL', 400, 430); });
+  ctx.shadowBlur = 0; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.strokeText('CL', 400, 430); ctx.restore();
+  ctx.font = '800 54px Poppins'; ctx.fillStyle = '#29e7ff'; ctx.shadowColor = '#29e7ff'; ctx.shadowBlur = 20;
+  ctx.fillText('CHESS LAB', 400, 640); ctx.shadowBlur = 0;
+}
+
+// 4) Magnifier: a lens zooms into the board and finds the knight.
+function conceptMagnifier(ctx, pieces) {
+  ctx.fillStyle = '#0f3d2e'; ctx.fillRect(0, 0, 800, 800);
+  const sq = 100;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 0) { ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fillRect(c * sq, r * sq, sq, sq); }
+  const cx = 350, cy = 340, R = 220;
+  // handle
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
+  roundRect(ctx, R - 10, -38, 260, 76, 36); ctx.fillStyle = '#ffb627'; ctx.fill(); ctx.restore();
+  // lens content: zoomed board + knight
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  const zs = 180;
+  for (let r = -2; r < 3; r++) for (let c = -2; c < 3; c++) { ctx.fillStyle = (r + c) % 2 === 0 ? '#eeeed2' : '#769656'; ctx.fillRect(cx - zs / 2 + c * zs, cy - zs / 2 + r * zs, zs, zs); }
+  ctx.drawImage(pieces.wN, cx - 150, cy - 160, 300, 300);
+  ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.ellipse(cx - 80, cy - 110, 90, 40, -0.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.lineWidth = 30; ctx.strokeStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+}
+
+// 5) Monogram: bold C and L cut out of a chessboard.
+function conceptMonogram(ctx) {
+  ctx.fillStyle = NAVY; ctx.fillRect(0, 0, 800, 800);
+  const t = tile(); const x = t.getContext('2d');
+  x.font = '900 470px Poppins'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#000'; x.fillText('CL', 400, 570);
+  // checker pattern drawn once, then kept only where the letters are
+  const pat = tile(); const px = pat.getContext('2d'); const sq = 70;
+  for (let r = 0; r < 12; r++) for (let c = 0; c < 12; c++) { px.fillStyle = (r + c) % 2 ? '#ffffff' : '#ffb627'; px.fillRect(c * sq - 20, r * sq - 20, sq, sq); }
+  x.globalCompositeOperation = 'source-in'; x.drawImage(pat, 0, 0);
+  ctx.drawImage(t, 0, 0);
+  ctx.font = '800 50px Poppins'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff'; ctx.fillText('CHESS LAB', 400, 690);
+}
+
+// 6) Test-tube rack: three tubes, each holding a piece.
+function conceptTubes(ctx, pieces) {
+  ctx.fillStyle = '#e6f1ff'; ctx.fillRect(0, 0, 800, 800);
+  const tubes = [[230, '#ff5a4e', 380, 'wP'], [400, '#17b39a', 330, 'wN'], [570, '#ffb627', 420, 'wQ']];
+  tubes.forEach(([x, col, level, p]) => {
+    ctx.drawImage(pieces[p], x - 70, 112, 140, 140);
+    ctx.save(); roundRect(ctx, x - 62, 230, 124, 400, 62); ctx.clip();
+    ctx.fillStyle = 'rgba(27,31,59,0.06)'; ctx.fillRect(x - 62, 230, 124, 400);
+    ctx.fillStyle = col; ctx.fillRect(x - 62, level, 124, 400);
+    bubbles(ctx, [[x - 20, level + 80, 10], [x + 18, level + 140, 7], [x - 5, level + 200, 12]], 'rgba(255,255,255,0.6)');
+    ctx.restore();
+    ctx.lineWidth = 18; ctx.strokeStyle = NAVY; roundRect(ctx, x - 62, 230, 124, 400, 62); ctx.stroke();
+  });
+  roundRect(ctx, 110, 500, 580, 50, 18); ctx.fillStyle = NAVY; ctx.fill();
+  roundRect(ctx, 130, 660, 540, 40, 18); ctx.fill();
+  ctx.fillRect(140, 540, 26, 130); ctx.fillRect(634, 540, 26, 130);
+}
+
+window.renderConcepts = async function () {
+  await document.fonts.load('900 330px Poppins'); await document.fonts.load('800 54px Poppins');
+  const pieces = {};
+  for (const n of ['wN', 'wP', 'wQ']) pieces[n] = await loadImg('../assets/pieces/cburnett/' + n + '.svg');
+  const list = [
+    ['1 · PİYON ŞİŞE', conceptPawnFlask], ['2 · PROFESÖR PİYON', conceptProfessor], ['3 · NEON TABELA', conceptNeon],
+    ['4 · BÜYÜTEÇ', conceptMagnifier], ['5 · DAMALI MONOGRAM', conceptMonogram], ['6 · DENEY TÜPLERİ', conceptTubes],
+  ];
+  const sheet = document.getElementById('sheet').getContext('2d');
+  sheet.fillStyle = '#2a2d36'; sheet.fillRect(0, 0, 2400, 1720);
+  list.forEach(([label, fn], i) => {
+    const t = tile(); fn(t.getContext('2d'), pieces);
+    const col = i % 3, row = Math.floor(i / 3), size = 640;
+    const x = 80 + col * 780, y = 60 + row * 840;
+    sheet.save(); sheet.beginPath(); sheet.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); sheet.clip();
+    sheet.drawImage(t, x, y, size, size); sheet.restore();
+    sheet.font = '800 44px Poppins'; sheet.textAlign = 'center'; sheet.fillStyle = '#ffffff';
+    sheet.fillText(label, x + size / 2, y + size + 70);
+  });
+  return true;
+};
+</script>
+</body>
+</html>

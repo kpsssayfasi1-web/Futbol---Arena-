@@ -1,0 +1,209 @@
+{
+  "id": "terfi-karesi",
+  "title": "PİYON VEZİR OLDU, MAT!",
+  "subtitle": "Satranç dersi · Terfi karesi",
+  "fen": "3r2k1/pp1P1ppp/1q6/8/3bQ3/8/P4PPP/R5K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "style": "calm",
+  "source": "Özgün, kurgulanmış pozisyon (açılış veya bilinen bir oyun değil). Stockfish 16 derinlik 24: 1.Ve8+! Kxe8 (tek yasal hamle) 2.dxe8=V# ile 2 hamlede mat; beyazın diğer tüm hamleleri -3.8 ve kötüsü. Siyah tehdidi: Fxf2+.",
+  "scenes": [
+    {
+      "say": "Beyazın d7'deki piyonu, vezir olmaya tek adım uzakta. Ama yolda bir kale var. Bu kaleyi iki hamlede nasıl aşacağımıza adım adım bakalım.",
+      "caption": "PİYON VEZİR OLMAK *İSTİYOR*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "d7",
+          "green"
+        ],
+        [
+          "d8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Önce siyahın tehdidine bakalım. Fil f2'yi alırsa şah çeker ve beyazın savunması dağılır. Yani beyazın beklemeye vakti yok.",
+      "caption": "TEHDİT: *Fxf2+*",
+      "mood": "worried",
+      "highlights": [
+        [
+          "f2",
+          "red"
+        ]
+      ],
+      "arrows": [
+        [
+          "d4",
+          "f2",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Piyon ileri gidemiyor, çünkü d8'de kale duruyor. Bu kale, terfi karesinin bekçisi. Kuralımız şu: bekçiyi oradan uzaklaştır. Bunun yolu, vezirle e8'den şah çekmek.",
+      "caption": "KURAL: *BEKÇİYİ UZAKLAŞTIR*",
+      "mood": "smile",
+      "highlights": [
+        [
+          "d8",
+          "yellow"
+        ]
+      ],
+      "arrows": [
+        [
+          "e4",
+          "e8",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Qe8+",
+      "glyph": "!!",
+      "say": "Vezir e8'e gelip şah çekiyor. Kaçış karelerini sayalım. f8 ve h8 vezirin hattında, önünde de kendi piyonları var. Siyahın tek yasal hamlesi, veziri kaleyle almak.",
+      "caption": "Ve8+!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "f8",
+          "red"
+        ],
+        [
+          "h8",
+          "red"
+        ]
+      ],
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Rxe8",
+      "say": "Kale veziri alıyor. Ama dikkat et: kale d8'den ayrıldı. Piyon şimdi e8'deki kaleyi alarak terfi edebilir.",
+      "caption": "Kxe8: *BEKÇİ GİTTİ*",
+      "mood": "smug",
+      "highlights": [
+        [
+          "d8",
+          "green"
+        ]
+      ],
+      "arrows": [
+        [
+          "d7",
+          "e8",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "dxe8=Q#",
+      "glyph": "!",
+      "say": "Piyon kaleyi alıp vezir oluyor ve bu mat. Yeni vezir sekizinci yatayda şah çekiyor, şahın önü ise kendi piyonlarıyla kapalı.",
+      "caption": "dxe8=V# *MAT!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "f8",
+          "red"
+        ],
+        [
+          "h8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Yeni dersler için takipte kal.",
+      "caption": "YENİ DERSLER: *TAKİPTE KAL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 4,
+    "lines": [
+      "VEZİRİNİ VER,",
+      "*PİYONLA MAT ET!*"
+    ],
+    "chip": "Satranç dersi · Terfi karesi",
+    "highlights": [
+      [
+        "d7",
+        "green"
+      ],
+      [
+        "d8",
+        "yellow"
+      ]
+    ],
+    "arrows": [
+      [
+        "d7",
+        "e8",
+        "green"
+      ]
+    ],
+    "sticker": {
+      "text": "!!",
+      "color": "red",
+      "side": "left"
+    },
+    "mascot": {
+      "mood": "shock",
+      "side": "right"
+    },
+    "lastMove": [
+      "e4",
+      "e8"
+    ]
+  },
+  "youtube": {
+    "titles": [
+      "Vezirini ver, piyonla mat et! ♟️",
+      "Piyon vezir oldu... ve mat! | Terfi karesi satranç dersi",
+      "Terfi karesinin bekçisini uzaklaştır! 2 hamlede mat | Chess Lab"
+    ],
+    "description": "Beyazın d7'deki piyonu vezir olmaya tek adım uzakta, ama d8'deki kale yolu tutuyor. Üstelik siyah Fxf2+ tehdit ediyor. Beyaz iki hamlede mat ediyor.\n\nBu derste öğrenecekler:\n• Rakibin tehdidini görmek (Fxf2+)\n• Terfi karesinin bekçisi: d8'deki kale\n• Kural: bekçiyi uzaklaştır\n• Ve8+!! vezir fedası ve dxe8=V# ile mat\n\n♟️ Chess Lab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#satrançdersi",
+      "#terfi",
+      "#vezirfedası",
+      "#satrançöğren"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "satranç shorts",
+      "satranç dersi",
+      "satranç öğren",
+      "piyon terfisi",
+      "terfi karesi",
+      "vezir fedası",
+      "2 hamlede mat",
+      "satranç taktikleri",
+      "yeni başlayanlar için satranç",
+      "chess",
+      "chess shorts",
+      "pawn promotion",
+      "queen sacrifice",
+      "deflection",
+      "chess tactics"
+    ],
+    "pinnedComment": "Terfi karesini tutan taşı uzaklaştır, piyon kendiliğinden vezir olur ♟️"
+  }
+}

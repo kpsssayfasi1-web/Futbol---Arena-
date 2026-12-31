@@ -1,0 +1,10 @@
+Toplam süre: 9.9 dk (593 sn), kelime: 1229, zamanlama: ses
+  00 giris        0.4 →    41.7 sn  (41 sn)
+  01 vezir       42.0 →   119.2 sn  (77 sn)
+  02 kapi       119.5 →   200.3 sn  (81 sn)
+  03 bakma      200.6 →   281.8 sn  (81 sn)
+  04 sah        282.1 →   364.6 sn  (83 sn)
+  05 bagli      364.9 →   442.0 sn  (77 sn)
+  06 degisim    442.3 →   523.4 sn  (81 sn)
+  07 kale       523.7 →   590.3 sn  (67 sn)
+Hata yok

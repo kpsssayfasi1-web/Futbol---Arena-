@@ -1,0 +1,85 @@
+{
+  "id": "yedinci-yatay",
+  "title": "YEDİNCİ YATAYDA İKİ KALE",
+  "subtitle": "Taşın gücü · Kale",
+  "fen": "r4rk1/1RR3pp/8/8/8/8/5PPP/6K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "ocean",
+  "pieceSet": "cburnett",
+  "source": "Eğitim için kurgulanmış pozisyon. Stockfish derinlik 24: 1.Kxg7+!! Şh8 2.Kxh7+ Şg8 3.Kbg7# (3 hamlede mat, tek çözüm; ikinci en iyi hamle mat etmiyor).",
+  "verify": { "unique": true },
+  "scenes": [
+    {
+      "say": "Taşın gücü: yedinci yataydaki kale. Bu yatayda kale hem piyonlara saldırır hem de şahı arka yataya hapseder.",
+      "caption": "KALE *YEDİNCİ YATAYI* SEVER",
+      "mood": "smile"
+    },
+    {
+      "pause": 0.8,
+      "say": "Burada beyazın iki kalesi birden yedinci yatayda. Bunlara domuz kaleler denir.",
+      "caption": "İKİ KALE: *DOMUZLAR*",
+      "mood": "neutral",
+      "highlights": [["b7", "green"], ["c7", "green"], ["g7", "red"], ["h7", "red"]]
+    },
+    {
+      "move": "Rxg7+",
+      "glyph": "!!",
+      "pause": 1.0,
+      "say": "c7'deki kale g7'deki piyonu alıp şah çekiyor. b7'deki kale onu koruyor ve şahın gidebileceği tek kare h8.",
+      "caption": "Kxg7+!! *TEK KARE: h8*",
+      "mood": "excited",
+      "highlights": [["h8", "yellow"], ["f8", "red"]],
+      "arrows": [["b7", "g7", "green"]]
+    },
+    {
+      "moves": ["Kh8", "Rxh7+"],
+      "say": "Şah h8'de. Kale h7'deki piyonu da alıp yine şah çekiyor.",
+      "caption": "Kxh7+ *YİNE ŞAH*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Kg8",
+      "say": "Şah g8'e dönmek zorunda, çünkü g7'yi b7'deki kale tutuyor.",
+      "caption": "Şg8: *GERİ DÖNÜŞ*",
+      "mood": "neutral",
+      "arrows": [["b7", "g7", "red"]]
+    },
+    {
+      "move": "Rbg7#",
+      "pause": 1.2,
+      "say": "Ve b7'deki kale g7'ye geliyor. Kaleler birbirini koruyor ve şahın kaçacak karesi kalmadı. Bu mat.",
+      "caption": "Kbg7# *DOMUZLAR MAT ETTİ*",
+      "mood": "excited",
+      "highlights": [["f7", "red"], ["h8", "red"], ["f8", "yellow"]],
+      "banner": { "text": "MAT!", "color": "gold" },
+      "fx": ["confetti"]
+    },
+    {
+      "say": "Kural şu: yedinci yataya giren kale, rakibin en zayıf yerine girer. Mat desenlerinin uzun dersi kanalda. Yeni dersler için abone ol.",
+      "caption": "YENİ DERSLER: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 2,
+    "lines": ["YEDİNCİ YATAYDA", "*İKİ KALE!*"],
+    "chip": "Taşın gücü · Kale",
+    "highlights": [["b7", "green"], ["c7", "green"], ["g8", "red"]],
+    "arrows": [["c7", "g7", "red"]],
+    "sticker": { "text": "3 hamlede mat", "color": "red", "side": "left" },
+    "mascot": { "mood": "excited", "side": "left" }
+  },
+  "youtube": {
+    "titles": [
+      "Yedinci yatayda iki kale: domuzlar mat ediyor! ♟️",
+      "Kale yedinci yatayı sever | 3 hamlede mat",
+      "Domuz kaleler nedir? Taşın gücü dersi | ChessLab"
+    ],
+    "description": "Kale, rakibin piyonlarının durduğu yedinci yataya girince hem piyonlara saldırır hem de şahı arka yataya hapseder. Bu pozisyonda beyazın iki kalesi yedinci yatayda: Kxg7+!! Şh8 Kxh7+ Şg8 Kbg7# ile üç hamlede mat.\n\nBu derste öğrenecekler:\n• Yedinci yatayın gücü\n• Domuz kaleler: iki kale birbirini korur\n• Şahın kaçış karelerini kesmek\n\nMat desenlerini kanaldaki uzun derste adım adım anlattık.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "hashtags": ["#satranç", "#shorts", "#chess", "#chesslab", "#satrançdersi", "#matdeseni", "#kale", "#satrançöğren"],
+    "tags": ["chess lab", "chesslab", "satranç", "satranç shorts", "satranç dersi", "satranç öğren", "yedinci yatay", "domuz kaleler", "kale oyunu", "mat desenleri", "3 hamlede mat", "chess", "chess shorts", "rooks on the seventh", "checkmate pattern"],
+    "pinnedComment": "Yedinci yataya giren iki kale birbirini korur ve şahı arka yataya hapseder ♟️",
+    "relatedVideo": "7 temel mat deseni"
+  }
+}
