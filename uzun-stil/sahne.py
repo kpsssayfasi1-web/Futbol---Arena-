@@ -44,12 +44,6 @@ def _tas_malzemesi(ad, renk, metal, **ozellik):
     return m
 
 
-def _ahsap(m, damar):
-    """Gövde rengine boyuna ince ağaç damarı işler."""
-    n, l = m.node_tree.nodes, m.node_tree.links; b = n['Principled BSDF']; k = n.new('ShaderNodeTexCoord'); e = n.new('ShaderNodeMapping'); e.inputs['Scale'].default_value = (1, 1, 0.10); l.new(k.outputs['Object'], e.inputs['Vector']); t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 26; t.inputs['Detail'].default_value = 5; t.inputs['Distortion'].default_value = 0.7; l.new(e.outputs[0], t.inputs['Vector'])
-    r = n.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0.42; r.inputs['From Max'].default_value = 0.74; r.inputs['To Max'].default_value = 0.62; l.new(t.outputs['Fac'], r.inputs['Value']); x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[6].default_value = b.inputs['Base Color'].default_value; x.inputs[7].default_value = srgb(damar); l.new(r.outputs['Result'], x.inputs[0]); l.new(x.outputs[2], b.inputs['Base Color'])
-
-
 def _tas_agi(tur, takim):
     """model/takim.npz (takim.py): köşeler, üçgenler, pirinç payı."""
     v, f, p = (takim[f'{tur}_{a}'] for a in 'vfg'); g = bpy.data.meshes.new('tas-' + tur); g.vertices.add(len(v)); g.vertices.foreach_set('co', v.ravel()); g.loops.add(f.size); g.loops.foreach_set('vertex_index', f.ravel()); g.polygons.add(len(f))
@@ -81,8 +75,6 @@ class Sahne:
         r = self.r
         self.mal = {'w': _tas_malzemesi('beyaz', r['beyaz'], r['metal'], pur=0.24, kat=0.7, sss=0.25, benek=0.05),
                     'b': _tas_malzemesi('siyah', r['siyah'], r['metal'], pur=0.26, kat=0.9, benek=0.06)}
-        if r.get('ahsap'):
-            for k, c in (('w', '#d6ab6c'), ('b', '#4a2716')): _ahsap(self.mal[k], c)
         for k, c in (('w', r['beyaz']), ('b', '#1a2233')): self.mal['toz_' + k] = _malzeme('toz-' + k, c, 0.5)
         self._tahta(); self._isik(); self._kamera(); self.taslar, self.toz = {}, None
 
