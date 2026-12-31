@@ -61,7 +61,7 @@ for q in Y['NOTLAR']:
 INIS = {'misina': lambda d: makara(d, 0.4), 'metal': lambda d: akis(d, 300, 1800, 0.22, 0.8)}
 for q in Y['SIMGELER']: ekle(fx, INIS[Y['SIMGE']['ses']](q['in_'] - q['at']), q['at']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), q['in_'] - 0.05)
 for q in Y['ABONE']:  # ABONE OL: kısık bir hava sesiyle açılır, basılınca tık, ardından iki notalı zil
-    ekle(fx, akis(0.4, 300, 1800, 0.22, 0.7), q['at']); ekle(fx, yumusat(bant(gurultu(0.05), 900, 4200) * np.exp(-sn(0.05) * 90) * 0.5, 0.001, 0.01), q['bas'])
+    ekle(fx, akis(0.4, 300, 1800, 0.22, 0.7), q['at']); ekle(fx, yumusat(bant(gurultu(0.05), 900, 4200) * np.exp(-sn(0.05) * 90) * 0.8, 0.001, 0.01), q['bas']); ekle(fx, yumusat(bant(gurultu(0.04), 1400, 5200) * np.exp(-sn(0.04) * 120) * 0.35, 0.001, 0.01), q['bas'] + 0.09)
     for i, f in enumerate((880, 1318.5)): ekle(fx, yanki(tini([(f, 0.6), (2 * f, 0.25), (3.01 * f, 0.1)], 1.0, 4.5, 0.22), 0.3), q['bas'] + 0.06 + 0.12 * i)
 for h in Y['HATLAR']:  # hat kare kare aydınlanır: kısık, giderek yükselen cam sesi
     for i in range(8): ekle(fx, yanki(tini([(440 * 2 ** (i * 2 / 12), 0.4), (880 * 2 ** (i * 2 / 12), 0.15)], 0.5, 7, 0.16), 0.3), h['git'] + (h['son'] - h['git']) * (i + 0.5) / 8, 1, float(np.clip(h['x'] * 0.057, -0.2, 0.2)))

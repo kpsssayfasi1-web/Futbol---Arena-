@@ -34,5 +34,5 @@ function cubuk(g, t) {
 }
 export function katman(g, t, no, set, logo, zarf) {
   const n = MOVES.length, x0 = 48, en = W - 96, b = 8, w = (en - b * (n - 1)) / n; for (let i = 0; i < n; i++) { g.fillStyle = i < no ? '#fff6e8' : 'rgba(255,246,232,0.28)'; g.beginPath(); g.roundRect(x0 + i * (w + b), 46, w, 8, 4); g.fill(); }
-  aboneCiz(g, t, SETLER[set][1]); hap(g, t); balon(g, t, set); cubuk(g, t); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
+  aboneCiz(g, t); hap(g, t); balon(g, t, set); cubuk(g, t); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
 }

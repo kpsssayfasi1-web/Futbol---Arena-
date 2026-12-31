@@ -54,11 +54,12 @@ içindir. Yayınlanmış videolar değiştirilmez.
 
 **Abone ol (31 Aralık 2026, kanal sahibinin seçimi; her Short'ta zorunlu, bir kez)**
 
-* Maskotun kartının altından "ABONE OL" düğmesi açılır, basılır, "ABONE OLUNDU" olur, zili sallanır ve geri kapanır. Yaklaşık 2 saniye.
+* Maskotun kartının altından küçük, **kırmızı** "ABONE OL" düğmesi açılır. Beyaz el imleci gelip **tıklar**: düğme çöker, tık çizgileri ve halkalar
+  açılır, düğme **beyaza** dönüp "ABONE OLUNDU" olur, zili sallanır ve geri kapanır. Yaklaşık 2 saniye.
 * **Videonun içinde** çıkar, sonunda değil: ilk üçte birden sonra, son hamleden önce. En iyi yer, izleyicinin sonucu merakla beklediği ve
   tahtada hamle oynanmayan bir andır (Olta Tuzağı'nda "Artık çok geç", mattan hemen önce).
 * Sesli söylenmez, anlatım kesilmez; yalnız hafif bir tık ve zil duyulur. Düğme için sahne ya da duraklama eklenmez, uygun an seçilir.
-* Düğme kırmızı değildir (kırmızı tehdidin ve matın rengidir). O sırada duvarda söz, görsel işaret ya da hamle olmaz; `npm test` denetler.
+* Kırmızısı YouTube kırmızısı gibi canlıdır; koyu kırmızı yalnız matındır. O sırada duvarda söz, görsel işaret ya da hamle olmaz; `npm test` denetler.
 
 **Ekran**
 
