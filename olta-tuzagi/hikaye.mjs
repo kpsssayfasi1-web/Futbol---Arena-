@@ -1,4 +1,5 @@
 // "Olta Tuzağı", stüdyo filmi (30 saniyelik görünüm demosu): hamleler, kurgu, kamera, işaret istekleri. Her şey zamanın saf fonksiyonudur.
+import { renkler } from './deneme.mjs';
 // Bir sahne = bir anlatım cümlesi. Sahne içindeki zamanlar sahnenin başına göredir; bir sahnenin süresi değişince sonrası kendiliğinden kayar.
 // Kural: kamera hiç kesmez ve hep siyahın tarafındadır. Hamle, iki karesi de görünürken oynanır; yakın plan yalnız vuruştan sonradır.
 export const FEN = 'r1bqkb1r/pppp1ppp/2n2n2/1B2p3/4P3/5N2/PPPP1PPP/RNBQ1RK1 b kq - 5 4', FPS = 60, FOV = 26;
@@ -67,7 +68,7 @@ export const HAMLE_AD = MOVES.map((m, i) => ({ at: i ? m.launch - 0.3 : -1, son:
 
 // --- renk: yeni renk, vuruşun olduğu kareden daire biçiminde yayılır
 export const YAYIL = 0.5;
-export const RENKLER = [{ set: 'safran', at: -9, kare: 'e4' }, ...SAHNE.flatMap((c, i) => (c.renk ? [{ set: c.renk[0], at: BAS[i] + c.renk[1], kare: c.hamle[0][3] }] : []))];
+export const RENKLER = renkler([{ set: 'safran', at: -9, kare: 'e4' }, ...SAHNE.flatMap((c, i) => (c.renk ? [{ set: c.renk[0], at: BAS[i] + c.renk[1], kare: c.hamle[0][3] }] : []))]);
 export function renk(t) { const i = RENKLER.findLastIndex((r) => t >= r.at), r = RENKLER[i], o = RENKLER[i - 1], u = clamp((t - r.at) / YAYIL); return o && u < 1 ? { once: o.set, yeni: r.set, g: u ** 1.6, kare: r.kare } : { once: r.set, yeni: r.set, g: 1, kare: r.kare }; }
 
 // --- kamera: tek, kesintisiz yol. [x, y, z, uzaklık, yön, yükseklik açısı, dikey kaydırma]

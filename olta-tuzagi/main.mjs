@@ -5,11 +5,11 @@ import { boya } from './boya.mjs';
 import { GW as W, GH as H, KAT, U, setKur } from './set.mjs';
 const { T, FOV } = Y, RAD = Math.PI / 180, ACI = Math.PI * (3 - Math.sqrt(5));
 await Promise.all(['700 40px Poppins', '800 40px Poppins', '400 40px Anton'].map((f) => document.fonts.load(f, 'AŞĞİış?')));
-const { taslarKur } = await import('./taslar.mjs'), { esyaKur } = await import('./esya.mjs'), { sonKur } = await import('./son.mjs'), { katmanKur, katman } = await import('./katman.mjs'), { okKur } = await import('./ok.mjs'), { ikonKur } = await import('./ikon.mjs');
+const { taslarKur } = await import('./taslar.mjs'), { esyaKur } = await import('./esya.mjs'), { sonKur } = await import('./son.mjs'), { katmanKur, katman } = await import('./katman.mjs'), { okKur } = await import('./ok.mjs'), { donerKur } = await import('./doner.mjs'), { DENEME } = await import('./deneme.mjs'), { ikonKur } = await import('./ikon.mjs');
 ['c', 'gl'].forEach((k) => Object.assign(document.getElementById(k), { width: W, height: H }));
 const ctx = document.getElementById('c').getContext('2d'), logo = await new Promise((ok, ret) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ret(new Error('logo yüklenemedi')); i.src = 'yazi/logo.png'; }), zarf = await fetch('cikti/zarf.json').then((r) => (r.ok ? r.json() : null));
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: false, preserveDrawingBuffer: true }); R.setPixelRatio(1); R.setSize(W, H, false); R.toneMapping = THREE.NoToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
-const sahne = new THREE.Scene(), set = setKur(sahne, R), taslar = taslarKur(sahne), esya = esyaKur(sahne, FOV), ok = okKur(sahne), ikon = ikonKur(sahne, taslar.taslar), son = sonKur(R); katmanKur(ctx);
+const sahne = new THREE.Scene(), set = setKur(sahne, R), taslar = taslarKur(sahne), esya = esyaKur(sahne, FOV), ok = okKur(sahne), doner = DENEME.kare === 2 ? donerKur(sahne) : null, ikon = ikonKur(sahne, taslar.taslar), son = sonKur(R); katmanKur(ctx);
 const aynaRT = new THREE.WebGLRenderTarget(W / 2, H / 2, { type: THREE.HalfFloatType }), aynaCam = new THREE.PerspectiveCamera(); aynaCam.layers.set(1);
 const cam = new THREE.PerspectiveCamera(FOV, W / H, 1.2, 90), goz = new THREE.Vector3(), sag = new THREE.Vector3(), ust = new THREE.Vector3(), yon = new THREE.Vector3(), VP = new THREE.Matrix4();
 function kamera(t, lx, ly, ax, ay) {
@@ -27,7 +27,7 @@ function kare(t, N = 10) {
   if (!gecis) set.renk(c.yeni);
   for (let i = 0; i < N; i++) {
     const r = Math.sqrt((i + 0.5) / N), q = i * ACI, k = (i * 7) % N, r2 = Math.sqrt((k + 0.5) / N), a2 = k * ACI + 1.3, p = kamera(t, r * Math.cos(q), r * Math.sin(q), ((i * 0.618) % 1) - 0.5, ((i * 0.7549) % 1) - 0.5);
-    set.isik(i, N, 0.6 * r2 * Math.cos(a2), 0.6 * r2 * Math.sin(a2), Y.kaleIsigi(t)); taslar.guncelle(t, cam, 0); esya.guncelle(t, p, VP); ok.guncelle(t); ikon.guncelle(t, cam); U.uTit.value.set(0.0016 * r2 * Math.cos(a2 * 2), 0.0016 * r2 * Math.sin(a2 * 2));
+    set.isik(i, N, 0.6 * r2 * Math.cos(a2), 0.6 * r2 * Math.sin(a2), Y.kaleIsigi(t)); taslar.guncelle(t, cam, 0); esya.guncelle(t, p, VP); ok.guncelle(t); doner?.guncelle(t); ikon.guncelle(t, cam); U.uTit.value.set(0.0016 * r2 * Math.cos(a2 * 2), 0.0016 * r2 * Math.sin(a2 * 2));
     const ciz = (daire) => { yansima(); R.setRenderTarget(son.alt); R.setClearColor(0, 1); R.render(sahne, cam); son.ekle(daire); };
     if (!gecis) { ciz(); continue; } V.set(B.x, 0.3, B.z).applyMatrix4(VP); const d = [V.x / 2 + 0.5, V.y / 2 + 0.5, c.g * 1.25]; set.renk(c.once); ciz([...d, -1]); set.renk(c.yeni); ciz([...d, 1]); // iki renk de çizilir, yayılan daire ayırır
   }

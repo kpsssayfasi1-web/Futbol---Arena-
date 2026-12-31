@@ -1,7 +1,8 @@
 // Stüdyo: tek renk fon, lake tahta, ana ışık + yumuşak dolgu
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { SETLER } from './hikaye.mjs';
+import { SETLER, clamp } from './hikaye.mjs';
+import { DENEME } from './deneme.mjs';
 const VURGU = Object.fromEntries(Object.entries({ safran: '#17868f', kirmizi: '#5b0d2a', zumrut: '#35b6cc', kobalt: '#45cfe8', bordo: '#f3e6d6' }).map(([k, h]) => [k, new THREE.Color(h)])); // sıradan hamlenin kare rengi
 export const W = 1080, H = 1920, KAT = +(new URLSearchParams(globalThis.location?.search).get('kat') || 1), GW = Math.round(W * KAT), GH = Math.round(H * KAT); // W, H: tasarım ölçüsü; GW, GH: çizilen piksel
 export const tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -23,6 +24,13 @@ export function isikYamasi(sh, ao) {
 // karelerin boyası. d: [renk (x<0: setin vurgu rengi), ilerleme], e: [yön açısı, saydamlık, halka kalınlığı]. Işığı tahtayla birlikte alır, parlamaz
 const BOYA = `vec3 boyaRenk(vec4 d){ return d.r<0.0?uVurgu:d.rgb; } float boyunca(float a){ vec2 y=vec2(cos(a),sin(a)); return dot(yp,y)/(abs(y.x)+abs(y.y))+0.5; } /* 0: karenin geldiği yandaki ucu, 1: gittiği yandaki */
 void cikis(inout vec3 kare, vec4 d, float aci, float k, inout float boyali){ if(k<=0.001) return; float u=boyunca(aci), w=mix(0.16,0.94,smoothstep(0.08,0.82,u))*smoothstep(0.0,0.25,k*1.25-(1.0-u)*0.25)*k; kare=mix(kare,boyaRenk(d),w); boyali=max(boyali,w); }
+/* a: ilerleme 0..1 */
+void dalga(inout vec3 kare, vec4 d, float aci, float k, float a, inout float boyali){ if(k<=0.001||a<=0.0) return; vec2 y=vec2(cos(aci),sin(aci)); float yan=dot(yp,vec2(-y.y,y.x)), u=boyunca(aci), s=1.0-a, g=1.0-s*s*s; /* renk dalga gibi gidilen yöne akar, kenara çarpıp durulur */
+  float kabarik=0.055*s*sin(yan*9.0+a*9.0)+0.03*s*sin(yan*17.0-a*14.0), on=u-(g*1.35-0.12)+kabarik, dolu=smoothstep(0.012,-0.012,on), kuyruk=mix(1.0,mix(0.10,0.95,smoothstep(0.05,0.85,u)),smoothstep(0.35,1.0,a)), kopuk=smoothstep(0.045,0.0,abs(on+0.02))*s; float w=dolu*kuyruk*k; vec3 r=boyaRenk(d);
+  float bant=0.10*smoothstep(0.30,0.0,abs(fract(u*2.2-g*2.4+kabarik*2.0)-0.5))*s; kare=mix(kare,mix(r,vec3(1.0),0.55*kopuk+bant),max(w,kopuk*dolu*k)); boyali=max(boyali,w); }
+void cukur(inout vec3 kare, vec4 d, float k, float a, inout float boyali){ if(a<=0.0) return; if(a<1.0){ kare=uKoyu*0.10; boyali=1.0; return; } float w=min(0.94,1.2*k); kare=mix(kare,boyaRenk(d),w); boyali=max(boyali,w); }
+void cerceve(inout vec3 kare, vec4 d, float aci, float k, float a, inout float boyali){ if(k<=0.001||a<=0.0) return; float u=boyunca(aci), ke=max(abs(yp.x),abs(yp.y)), cz=smoothstep(0.0,0.6,a), ic2=smoothstep(0.35,1.0,a); /* iki çizgi kenarlardan koşup gidilen yanda birleşir, sonra içi dolar */
+  float h=smoothstep(0.006,-0.006,abs(ke-0.425)-0.042)*smoothstep(0.02,-0.02,u-cz*1.05), ici=smoothstep(0.386,0.378,ke)*mix(0.12,0.74,smoothstep(0.0,1.0,u))*smoothstep(0.0,0.3,ic2*1.3-(1.0-u)*0.3); float w=max(h*0.98,ici)*k; kare=mix(kare,boyaRenk(d),w); boyali=max(boyali,w); }
 void kat(inout vec3 kare, vec4 d, vec4 e, inout float boyali){ if(e.y<=0.001) return; vec3 r=boyaRenk(d);
   if(e.z>0.0){ /* hedef halkası: okun değdiği yerden iki yana açılıp arkada kapanır */ vec2 y=vec2(cos(e.x),sin(e.x)); float uz=length(yp), acik=acos(clamp(dot(yp/max(uz,1e-4),-y),-1.0,1.0))/3.14159, h=smoothstep(0.005,-0.005,abs(uz-0.415)-e.z)*smoothstep(0.01,-0.01,acik-d.a*1.02)*e.y; kare=mix(kare,r,max(h,smoothstep(0.415,0.405,uz)*0.34*e.y*d.a)); boyali=max(boyali,h); return; }
   float uc=d.a*1.16-0.08, u=boyunca(e.x), w=smoothstep(uc+0.05,uc-0.05,u)*e.y; kare=mix(kare,r,w); boyali=max(boyali,w); }`;
@@ -37,7 +45,7 @@ export function setKur(sahne, R) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec3 uAcik,uKoyu,uHat,uVur; uniform float uKis; uniform sampler2D uKare,uAyna; uniform vec2 uTit; uniform vec3 uVurgu; vec2 yp; vec4 kv; float ic,oluk,boyali;`).replace('void main() {', `${BOYA}\nvoid main() {`)
       .replace('#include <color_fragment>', `vec2 g=vDw.xz+4.0, id=clamp(floor(g),0.0,7.0); yp=g-id-0.5; vec2 al=abs(vDw.xz); ic=step(max(al.x,al.y),4.0)*step(-0.004,vDw.y); float ke=max(abs(yp.x),abs(yp.y)); oluk=smoothstep(0.487,0.4955,ke)*ic; kv=texelFetch(uKare,ivec2(id),0);
         vec3 kare=mix(uAcik,uKoyu,mod(id.x+id.y,2.0)); 
-        boyali=0.0; { ivec2 k=ivec2(id); vec4 d=texelFetch(uKare,k+ivec2(0,8),0), e=texelFetch(uKare,k+ivec2(0,16),0); cikis(kare,d,e.x,kv.b,boyali); kat(kare,d,e,boyali); kat(kare,texelFetch(uKare,k+ivec2(0,24),0),texelFetch(uKare,k+ivec2(0,32),0),boyali); }
+        boyali=0.0; { ivec2 k=ivec2(id); vec4 d=texelFetch(uKare,k+ivec2(0,8),0), e=texelFetch(uKare,k+ivec2(0,16),0); ${['cikis(kare,d,e.x,kv.b,boyali)', 'dalga(kare,d,e.x,kv.b,kv.r,boyali)', 'cukur(kare,d,kv.b,kv.r,boyali)', 'cerceve(kare,d,e.x,kv.b,kv.r,boyali)'][DENEME.kare]}; kat(kare,d,e,boyali); kat(kare,texelFetch(uKare,k+ivec2(0,24),0),texelFetch(uKare,k+ivec2(0,32),0),boyali); }
         diffuseColor.rgb=mix(uKoyu*0.80,kare,ic); diffuseColor.rgb*=1.0-0.55*oluk; { float e=max(al.x,al.y), c=smoothstep(4.045,4.052,e)*smoothstep(4.082,4.075,e)*step(-0.004,vDw.y); diffuseColor.rgb=mix(diffuseColor.rgb,uVur,c*0.8); } /* tahtanın çevresinde ince kakma çizgi */`)
       .replace('#include <opaque_fragment>', `{ float u=step(0.9,normalize((vec4(normal,0.0)*viewMatrix).xyz).y); float fr=0.035+0.55*pow(1.0-clamp(normalize(cameraPosition-vDw).y,0.0,1.0),3.6); vec2 q=gl_FragCoord.xy/uOlcu; q.x=1.0-q.x; vec4 ay=texture2D(uAyna,q+uTit); outgoingLight=mix(outgoingLight,ay.rgb/max(ay.a,0.01),ay.a*fr*u);
         float dx=vDw.x+3.5, on=uHat.z>0.5?smoothstep(uHat.x+0.15,uHat.x-0.5,vDw.z):smoothstep(uHat.x-0.15,uHat.x+0.5,vDw.z); outgoingLight+=mix(diffuseColor.rgb,uAcik,0.45)*${KREM}*uHat.y*on*ic*1.35*smoothstep(0.52,0.47,abs(dx))*(1.0-boyali)*(1.0-0.75*smoothstep(0.3,0.8,min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)))); outgoingLight*=1.0-uKis*(1.0-kv.g*ic)*0.52; }\n#include <opaque_fragment>`);
@@ -59,7 +67,7 @@ export function setKur(sahne, R) {
       dolgu.forEach((l, k) => { const j = i * 2 + k, y = Math.sqrt(1 - ((j + 0.5) / (2 * N)) * 0.93), q = Math.sqrt(1 - y * y), b = j * 2.399963 + 0.4; l.position.set(q * Math.cos(b) * 15, y * 15, q * Math.sin(b) * 15); }); },
     kareler(b, adlar, odakta) { // b: boya.mjs
       const yaz = (kat, i, v) => v.forEach((x, j) => { D.image.data[(kat * 64 + i) * 4 + j] = h(x); }), YOK = [0, 0, 0, 0];
-      adlar.forEach((n, i) => { const q = b[n]; yaz(0, i, [0, +odakta(n), q?.cikis ?? 0, 0]); [q?.alt, q?.ust].forEach((k, j) => { if (!k) { yaz(1 + 2 * j, i, YOK); yaz(2 + 2 * j, i, YOK); return; } const c = k.renk ? dogrusal(k.renk) : null; yaz(1 + 2 * j, i, [...(c ? [c.r, c.g, c.b] : [-1, 0, 0]), k.sil]); yaz(2 + 2 * j, i, [Math.atan2(k.yon[1], k.yon[0]), k.dolu, k.halka, 0]); }); }); D.needsUpdate = true;
+      adlar.forEach((n, i) => { const q = b[n]; yaz(0, i, [DENEME.kare === 2 ? q?.don ?? 0 : clamp(((q?.yas ?? 0) - 0.35 * (q?.sure ?? 1)) / 0.85), +odakta(n), q?.cikis ?? 0, 0]); [q?.alt, q?.ust].forEach((k, j) => { if (!k) { yaz(1 + 2 * j, i, YOK); yaz(2 + 2 * j, i, YOK); return; } const c = k.renk ? dogrusal(k.renk) : null; yaz(1 + 2 * j, i, [...(c ? [c.r, c.g, c.b] : [-1, 0, 0]), k.sil]); yaz(2 + 2 * j, i, [Math.atan2(k.yon[1], k.yon[0]), k.dolu, k.halka, 0]); }); }); D.needsUpdate = true;
     },
   };
 }

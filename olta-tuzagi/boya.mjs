@@ -1,6 +1,7 @@
 // Karelerin boyası: zamanın saf fonksiyonu. İki kat vardır: altta son hamle, üstte tehdit / koruma / mat.
 // Son hamle: çıkış karesinin rengi taşın gittiği yöne doğru koyulaşır, varış karesi taşın geldiği yönden dolar. Renk hamlenin değeridir (not.mjs), sıradan hamlede setin vurgu rengi (set.mjs).
 import { MOVES, MATE, SOZLER, XZ, clamp, smooth, buildPieces, FEN, squareAt } from './hikaye.mjs';
+import { donme } from './doner.mjs';
 import { ISARETLER } from './isaretler.mjs';
 import { NOT_RENK, hamleNotu } from './not.mjs';
 export const ISARET_RENK = { tehdit: '#d81f2e', koruma: '#1f6fe0' }, KARE_RENK = { ...NOT_RENK, '#': '#f3e6d6', '??': '#7a0c30' }, OK_CIZ = 0.42, OK_SIL = 0.26;
@@ -12,7 +13,7 @@ export function boya(t) { // {sq: {alt, ust: {renk, sil: dolum ilerlemesi, yon, 
   MOVES.forEach((m, i) => {
     const son = MOVES[i + 1]?.launch ?? 999, k = 1 - smooth(t, son - 0.05, son + 0.2); if (t < m.launch || k <= 0) return;
     const renk = KARE_RENK[hamleNotu(i)] ?? null, d = yon(m.from, m.to), otur = clamp((t - m.land + 0.09) / 0.24), a = al(m.from), b = al(m.to).alt;
-    if (k > 0.5 || !a.cikis) { const eski = 1 - smooth(t, m.launch, m.launch + 0.12); Object.assign(a, { cikis: k * smooth(t, m.launch, m.launch + 0.38) * (1 - 0.2 * smooth(t, m.land + 0.4, m.land + 1.6)), alt: { ...a.alt, renk, yon: d, dolu: a.alt.dolu * eski } }); }
+    if (k > 0.5 || !a.cikis) { const eski = 1 - smooth(t, m.launch, m.launch + 0.12); Object.assign(a, { yas: t - m.launch, sure: m.land - m.launch, don: donme(m, t), cikis: k * smooth(t, m.launch, m.launch + 0.38) * (1 - 0.2 * smooth(t, m.land + 0.4, m.land + 1.6)), alt: { ...a.alt, renk, yon: d, dolu: a.alt.dolu * eski } }); }
     if (otur > 0) Object.assign(b, { renk, yon: d, sil: otur, dolu: k * DOLGU });
   });
   ISARETLER.filter((i) => ISARET_RENK[i.tur] && i.ok.length).forEach((i) => { // ok değince hedef taşın çevresinde halka kapanır
