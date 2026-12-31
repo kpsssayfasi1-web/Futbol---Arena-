@@ -74,7 +74,7 @@ def izleyici_yazi(yazi, sans, siyah):
 def veri():
     n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
     D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''), deger=H.HUKUM.get(q.get('hukum'), ''))      # bar izleyicinin gözünden
-    mat = np.asarray(Image.open(f'{K}/sus/mat-29.png'))[..., 3] > 128; x, y = np.flatnonzero(mat.any(0)), np.flatnonzero(mat.any(1)); json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar_stil=H.BAR_STILI, mat=H.MAT_YAZISI, mat_bas=int(x[0]), mat_en=int(x[-1] - x[0]), mat_y=int(MAT_UST - y[0]), mat_alt=int(MAT_UST + y[-1] - y[0]), kare=n, soz=H.SOZ, kart=H.KART, ham=HAM, rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    mat = np.asarray(Image.open(f'{K}/sus/mat-29.png'))[..., 3] > 128; x, y = np.flatnonzero(mat.any(0)), np.flatnonzero(mat.any(1)); json.dump(dict(fps=H.FPS, taraf=H.TARAF, bar_stil=H.BAR_STILI, mat=H.MAT_YAZISI, mat_bas=int(x[0]), mat_en=int(x[-1] - x[0]), mat_y=int(MAT_UST - y[0]), mat_alt=int(MAT_UST + y[-1] - y[0]), bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, kart=H.KART, ham=HAM, rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':
