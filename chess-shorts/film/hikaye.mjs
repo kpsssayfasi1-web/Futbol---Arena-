@@ -31,8 +31,7 @@ export const MOODS = topla('mood', ([a, m], t0) => [t0 + a, m]);
 export const HATLAR = SAHNE.flatMap((c, i) => (c.isik ? [{ at: BAS[i] + c.isik[1], git: BAS[i] + c.isik[2], son: BAS[i] + c.isik[3], bit: BAS[i] + c.isik[4], ...XZ(c.isik[0]) }] : []));
 export const ODAK = topla('odak', ([a, b, k], t0) => ({ at: t0 + a, son: t0 + b, kare: k }));
 export const SIMGELER = topla('simge', ([k, sag, on, y, a, b, c, d, olcek], t0) => ({ kare: k, sag, on, y, at: t0 + a, in_: t0 + b, cek: t0 + c, bit: t0 + d, olcek }));
-// animasyonlu ABONE OL: bas, düğmeye basılan an
-export const ABONE_STIL = +(globalThis.process?.env?.ABONE || new URLSearchParams(globalThis.location?.search).get('abone') || 0), ABONE = ABONE_STIL ? SAHNE.flatMap((c, i) => (c.abone ? [{ at: BAS[i] + c.abone[0], bas: kare(BAS[i] + c.abone[1]), bit: BAS[i] + c.abone[2] }] : [])) : [];
+export const ABONE = SAHNE.flatMap((c, i) => (c.abone ? [{ at: BAS[i] + c.abone[0], bas: kare(BAS[i] + c.abone[1]), bit: BAS[i] + c.abone[2] }] : [])); // animasyonlu ABONE OL; bas: düğmeye basılan an
 export const ISTEK = topla('isaret', ([a, b, tur, k, ek = null], t0) => ({ at: +(t0 + a).toFixed(3), son: +(t0 + b).toFixed(3), tur, kare: k, ek, n: MOVES.filter((m) => m.land <= t0 + a).length }));
 // üstteki küçük hap: kim, hangi hamle
 const TUR = { N: 'AT', Q: 'VEZİR', B: 'FİL', R: 'KALE', K: 'ŞAH' };

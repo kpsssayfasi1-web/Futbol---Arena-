@@ -1,7 +1,7 @@
 // 2B katman: hamle çizgisi, tek satır konuşma balonu, maskot, logo
 import { HAMLE_AD, MOVES, SETLER, MOODS, LINES, SEN, clamp, lerp } from './hikaye.mjs';
 import { W } from './set.mjs';
-import { aboneKatman } from './abone.mjs';
+import { aboneAni, aboneCiz } from './abone.mjs';
 import { CUBUK, FARK_ESIK, cubukYeri, ustunluk } from './not.mjs';
 const CS = window.CS, M = { x: 834, y: 92, k: 200 }, BALON = { x: 48, y: 122, h: 128, en: 756 }, PUNTO = 62, ARA = 17; let OBEK = null;
 Object.assign(CS, { lerp, clamp, hexA: (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(',')},${a})`, roundRect: (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, Math.min(r, w / 2, h / 2)); }, ease: { outCubic: (p) => 1 - (1 - p) ** 3 }, LAYOUT: { mascot: { x: 0, y: 0, w: 252, h: 252 } } });
@@ -15,7 +15,7 @@ function balon(g, t, set) {
 }
 function maskot(g, t, zarf) {
   let i = 0; MOODS.forEach((m, k) => { if (m[0] <= t) i = k; }); const cur = MOODS[i], prev = MOODS[Math.max(0, i - 1)], l = LINES.find((q) => t >= q.at && t <= q.at + q.src[2]), yas = t - cur[0];
-  g.save(); g.translate(M.x, M.y); g.scale(M.k / 252, M.k / 252); CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 }; CS.drawMascot(g, { t, mood: cur[1], prevMood: prev[1], moodP: clamp(yas / 0.3), speaking: !!l, envelope: zarf ? clamp((zarf[Math.floor(t * 60)] || 0) * 1.5) : null, look: yas < 1 ? [-5, 6] : null, pop: 0 }, 'CHESSLAB', '#f4efe6'); g.restore();
+  g.save(); g.translate(M.x, M.y); g.scale(M.k / 252, M.k / 252); CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 }; CS.drawMascot(g, { t, mood: cur[1], prevMood: prev[1], moodP: clamp(yas / 0.3), speaking: !!l, envelope: zarf ? clamp((zarf[Math.floor(t * 60)] || 0) * 1.5) : null, look: aboneAni(t) ? [-4, 9] : yas < 1 ? [-5, 6] : null, pop: 0 }, 'CHESSLAB', '#f4efe6'); g.restore();
 }
 const FILDISI = '#f6efe2', KARA = '#0c0c0f';
 // hamle hapı: kim, hangi hamle. Rengi o tarafın taş rengidir
@@ -34,5 +34,5 @@ function cubuk(g, t) {
 }
 export function katman(g, t, no, set, logo, zarf) {
   const n = MOVES.length, x0 = 48, en = W - 96, b = 8, w = (en - b * (n - 1)) / n; for (let i = 0; i < n; i++) { g.fillStyle = i < no ? '#fff6e8' : 'rgba(255,246,232,0.28)'; g.beginPath(); g.roundRect(x0 + i * (w + b), 46, w, 8, 4); g.fill(); }
-  aboneKatman(g, t); hap(g, t); balon(g, t, set); cubuk(g, t); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
+  aboneCiz(g, t, SETLER[set][1]); hap(g, t); balon(g, t, set); cubuk(g, t); maskot(g, t, zarf); g.save(); g.globalAlpha = 0.6; const h = 46, lw = h * logo.width / logo.height; g.drawImage(logo, 48, 66, lw, h); g.fillStyle = '#fff6e8'; g.font = '700 21px Poppins'; g.letterSpacing = '3px'; g.textBaseline = 'middle'; g.fillText('CHESSLAB', 48 + lw + 10, 92); g.restore();
 }

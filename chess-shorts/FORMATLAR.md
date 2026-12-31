@@ -741,8 +741,8 @@ Kanalın tek anlatım dili `SENARYO-VE-KURGU.md` **bölüm 1A**'dadır (30 Aral�
     (yalnızca konunun tarihî bir yanı varsa).
 11. **Vurgudan önce sessizlik:** asıl andan (feda, köprü, terfi, mat) önce yaklaşık 0,5 sn sessizlik olur. Sahnenin
     `"pause"` alanı süreyi sahnenin **sonuna** ekler, bu yüzden vurgu sahnesinden **önceki** sahneye `"pause": 0.5` yazılır.
-12. **Doruk anında biter:** mat, terfi ya da sonuç anı videonun sonudur. Özet cümlesi ve sesli "abone ol" yok; kanal adı
-    ya da abone çağrısı en fazla 1,5 sn'lik bir yazıyla geçer. Son cümle, video başa döndüğünde ilk cümleye bağlanacak
+12. **Doruk anında biter:** mat, terfi ya da sonuç anı videonun sonudur. Özet cümlesi ve sesli "abone ol" yok; abone
+    çağrısı videonun içindeki sessiz, animasyonlu düğmedir (31 Aralık 2026, `SHORTS-STANDARDI.md` bölüm 1). Son cümle, video başa döndüğünde ilk cümleye bağlanacak
     şekilde yazılır (döngü).
 
 **Program bu kuralları kendisi uygular (2026-12-14'ten beri, `src/narration.js`):**

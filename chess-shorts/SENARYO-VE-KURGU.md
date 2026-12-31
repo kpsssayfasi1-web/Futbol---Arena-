@@ -355,6 +355,7 @@ bu kalıp o düzene uyar.
 - [ ] Çıkarma testinden geçmeyen cümle kalmadı
 - [ ] Son cümle ilk cümledeki nesneye bağlanıyor; mattan sonra açıklama yok
 - [ ] Görsel işaret seçildi: konudan çıkıyor, daha önce kullanılmadı, ilk yarıda ve sonda yeri var (`SHORTS-STANDARDI.md` bölüm 1)
+- [ ] ABONE OL düğmesinin yeri seçildi: hamle yok, gerilim sürüyor, son hamleden önce; anlatımda sözü geçmiyor
 
 **Uzun video**
 

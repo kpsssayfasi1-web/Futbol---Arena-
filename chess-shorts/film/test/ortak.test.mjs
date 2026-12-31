@@ -1,6 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { execFileSync } from 'node:child_process'; import { Chess } from 'chess.js'; import * as THREE from 'three';
 import { existsSync, readFileSync } from 'node:fs'; import { AD, videodan } from '../video.mjs';
-import * as Y from '../hikaye.mjs'; import { NOTLAR, NOT_RENK, DEGERLER, CUBUK, cubukYeri, ustunluk } from '../not.mjs'; import { boya, ISARETLER, KARE_RENK, ISARET_RENK, OK_CIZ } from '../boya.mjs';
+import * as Y from '../hikaye.mjs'; import { NOTLAR, NOT_RENK, DEGERLER, CUBUK, cubukYeri, ustunluk } from '../not.mjs'; import { DUGME } from '../abone.mjs'; import { boya, ISARETLER, KARE_RENK, ISARET_RENK, OK_CIZ } from '../boya.mjs';
 // Her filmin uyduğu kurallar. VIDEO=<ad> node --test test/ortak.test.mjs; hepsi birden: chess-shorts içinde npm test
 const S = await videodan('senaryo');
 const YAZI_ALTI = 575, SON = Y.T - 1e-3, TUR = { p: 'PİYON', n: 'AT', b: 'FİL', r: 'KALE', q: 'VEZİR', k: 'ŞAH' };
@@ -57,8 +57,15 @@ test('görsel işaret: baştaki fikirde ve sonda görünür, hamleleri örtmez',
   assert.ok(L[0].at < Y.T / 2, 'ilk yarıda tanıtılır'); assert.ok(L.at(-1).at >= Y.SON_HAMLE.land, 'sonda, son hamleden sonra döner');
   L.forEach((q) => { assert.ok(q.in_ - q.at >= 0.4 && q.cek - q.in_ >= 0.5, `${q.at.toFixed(1)}: çok hızlı`); Y.MOVES.forEach((m) => assert.ok(m.land <= q.at + 1e-6 || m.launch >= q.bit - 1e-6, `${m.san} oynanırken ekranda`)); });
 });
+test('ABONE OL: videoda bir kez, sonuçtan önce; hamleyi, yazıyı ve taşları örtmez, sesli söylenmez', () => {
+  assert.equal(Y.ABONE.length, 1, 'bir sahnede abone: [başla, bas, bit] olmalı'); const [a] = Y.ABONE, ilk = Y.MOVES.findIndex((m) => m.launch >= a.at);
+  assert.ok(a.at >= Y.T / 3 && a.bit <= Y.SON_HAMLE.launch, 'ilk üçte birden sonra, son hamleden önce'); assert.ok(a.bas - a.at >= 0.7 && a.bit - a.bas >= 1.1 && a.bit - a.at <= 2.6, 'okunacak kadar uzun, bekletmeyecek kadar kısa');
+  Y.MOVES.forEach((m) => assert.ok(m.land <= a.at || m.launch >= a.bit - 1e-6, `${m.san} oynanırken ekranda`)); Y.SOZLER.forEach((w) => assert.ok(w.son <= a.at + 1e-6 || w.at >= a.bit - 1e-6, `${w.soz} ile çakışıyor`)); Y.SIMGELER.forEach((q) => assert.ok(q.bit <= a.at || q.at >= a.bit, 'görsel işaretle çakışıyor'));
+  assert.ok(Y.HAMLE_AD[ilk - 1].yazi.length <= 9, 'hamle hapı uzun, düğmeye değer'); assert.ok(!Y.LINES.some((l) => /abone/i.test(l.words.map((k) => k[0]).join(' '))));
+  const L = Y.buildPieces(Y.FEN); for (let t = a.at; t < a.bit; t += 0.1) { const f = bak(t); L.filter((p) => Y.tahtada(p, t)).forEach((p) => { const q = Y.pose(p, t), [x, y] = f(q.x, Y.heightOf(p), q.z); assert.ok(x < DUGME.sag - DUGME.w - 40 || x > 1080 || y > DUGME.y + DUGME.h + 10, `${p.type} düğmenin altında kalıyor`); }); }
+});
 test('ekran 4 saniyeden uzun durgun kalmaz', () => {
-  const an = [0, ...Y.MOVES.flatMap((m) => [m.launch, m.land]), ...Y.SOZLER.map((q) => q.at), ...ISARETLER.map((q) => q.at), ...Y.SIMGELER.flatMap((q) => [q.at, q.cek]), ...Y.HATLAR.map((q) => q.at), ...Y.RENKLER.map((q) => q.at), Y.T].filter((q) => q >= 0 && q <= Y.T).sort((a, b) => a - b);
+  const an = [0, ...Y.MOVES.flatMap((m) => [m.launch, m.land]), ...Y.SOZLER.map((q) => q.at), ...ISARETLER.map((q) => q.at), ...Y.SIMGELER.flatMap((q) => [q.at, q.cek]), ...Y.ABONE.map((q) => q.at), ...Y.HATLAR.map((q) => q.at), ...Y.RENKLER.map((q) => q.at), Y.T].filter((q) => q >= 0 && q <= Y.T).sort((a, b) => a - b);
   an.forEach((q, i) => i && assert.ok(q - an[i - 1] <= 4, `${an[i - 1].toFixed(1)}–${q.toFixed(1)} sn`));
 });
 test('film, doğrulanmış senaryoyla (scripts/<ad>.json) aynı oyunu ve aynı metni anlatır', (c) => {

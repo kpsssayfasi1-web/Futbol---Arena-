@@ -17,7 +17,7 @@ içindir. Yayınlanmış videolar değiştirilmez.
 
 **Renk**
 
-* Her bölüm ayrı renktedir: safran, mor, zümrüt, kobalt. Sırası ve sayısı hikâyeye göre değişir; 20 saniyeden uzun Short'ta
+* Bir videoda birden fazla renk geçişi olur; her bölüm ayrı renktedir: safran, mor, zümrüt, kobalt. Sırası ve sayısı hikâyeye göre değişir; 20 saniyeden uzun Short'ta
   mat dahil en az 4 renk olur. Yeni renk, o anki hamlenin indiği kareden daire biçiminde yayılır.
 * **Koyu kırmızı yalnızca matta gelir.** Matla bitmeyen Short'ta koyu kırmızı hiç kullanılmaz, son bölüm başka bir renk alır.
 
@@ -51,6 +51,14 @@ içindir. Yayınlanmış videolar değiştirilmez.
 * Hamle ikonları (`!!`, `!`, `!?`, `?`, `??`, `#`) yalnız önemli hamlelerdedir, her hamlede değil. Değeri Stockfish verir. "HATA" yazısı da yalnız
   Stockfish'in `??` verdiği hamlede çıkar.
 * Karelerin içine harf ya da sayı yazılmaz, sarı kare ve parlama olmaz.
+
+**Abone ol (31 Aralık 2026, kanal sahibinin seçimi; her Short'ta zorunlu, bir kez)**
+
+* Maskotun kartının altından "ABONE OL" düğmesi açılır, basılır, "ABONE OLUNDU" olur, zili sallanır ve geri kapanır. Yaklaşık 2 saniye.
+* **Videonun içinde** çıkar, sonunda değil: ilk üçte birden sonra, son hamleden önce. En iyi yer, izleyicinin sonucu merakla beklediği ve
+  tahtada hamle oynanmayan bir andır (Olta Tuzağı'nda "Artık çok geç", mattan hemen önce).
+* Sesli söylenmez, anlatım kesilmez; yalnız hafif bir tık ve zil duyulur. Düğme için sahne ya da duraklama eklenmez, uygun an seçilir.
+* Düğme kırmızı değildir (kırmızı tehdidin ve matın rengidir). O sırada duvarda söz, görsel işaret ya da hamle olmaz; `npm test` denetler.
 
 **Ekran**
 

@@ -26,7 +26,7 @@ export const SAHNE = [
     hamle: [[7, 'Qh4', 'd8', 'h4', 0.45, 1.25]], soz: [[1.8, 4.1, 'MAT TEHDİDİ']], renk: ['kobalt', 1.25], isaret: [[1.9, 3.8, 'tehdit', 'h1', 'b']] },
   { sure: 3.2, mood: [[0.2, 'shock'], [1.8, 'smug']],
     ses: ['15', 2.82, [['Rakip', 0, 0.48], ['bir', 0.48, 0.68], ['atını', 0.68, 1.0], ['daha', 1.0, 1.18], ['alıyor.', 1.18, 1.6], ['Artık', 1.78, 2.16], ['çok', 2.16, 2.36], ['geç.', 2.36, 2.62]]],
-    hamle: [[8, 'Bxc6', 'b5', 'c6', 0.5, 1.08, { takes: 'c6', ruzgar: 'f6' }]], soz: globalThis.process?.env?.ABONE || new URLSearchParams(globalThis.location?.search).get('abone') > 0 ? [] : [[1.78, 3.4, 'ÇOK GEÇ']], abone: [1.12, 1.95, 3.17] },
+    hamle: [[8, 'Bxc6', 'b5', 'c6', 0.5, 1.08, { takes: 'c6', ruzgar: 'f6' }]], abone: [1.12, 1.95, 3.17] },
   { sure: 6.2, mood: [[0.2, 'excited'], [1.8, 'smug'], [4.0, 'excited']],
     ses: ['16', 4.92, [['Vezirin', 0, 0.52], ['köşeye', 0.52, 0.92], ['iniyor.', 0.92, 1.4], ['Arkasında', 1.48, 2.12], ['o', 2.12, 2.44], ['hiç', 2.44, 2.74], ['oynamayan', 2.74, 3.22], ['kale', 3.22, 3.48], ['var.', 3.48, 3.8], ['Şah', 4.08, 4.42], ['mat.', 4.42, 4.76]]],
     hamle: [[8, 'Qh1#', 'h4', 'h1', 0.4, 1.35, { ikon: 'ust' }]], soz: [[2.2, 3.95, 'KALE'], [4.08, 99, 'ŞAH MAT']], renk: ['bordo', 1.35],

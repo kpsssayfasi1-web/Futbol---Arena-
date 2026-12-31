@@ -44,6 +44,7 @@ Gerekenler: `npm install`, ffmpeg, Playwright, Stockfish, python3 (`numpy`, `che
 | `renk` | `[renk, başla]`: `safran`, `mor`, `zumrut`, `kobalt`, matta `bordo`. Sahnenin ilk hamlesinin karesinden yayılır; üçüncü değer başka kare |
 | `isaret` | `[başla, bitiş, tür, kare, ek]`: `tehdit` (kareye kim saldırıyor), `koruma`, `kapali` (matta şahın çevresi). `ek`: boş kareye bakan taraf |
 | `simge` | görsel işaret: `[kare, sağ, ön, yükseklik, başla, in, çekil, bit, ölçek]` |
+| `abone` | animasyonlu ABONE OL: `[başla, bas, bit]`, videoda yalnız bir sahnede. `bas`: düğmeye basılan an (açılıştan 0,8 sn sonra), bütünü 2 sn |
 | `isik` | açık hat: `[taşın karesi, başla, git, son, bit]`; hat, taştan ileri doğru aydınlanır |
 | `odak` | `[başla, bitiş, kareler]`: öbür kareler hafif kararır |
 | `mood` | maskot: `[başla, 'smile' \| 'smug' \| 'worried' \| 'shock' \| 'excited' \| 'neutral']` |
@@ -59,7 +60,7 @@ Rok, geçerken alma ve terfi doğru oynanır. **Sınır:** bir filmde tek başla
 
 - `hikaye.mjs`: zaman, kamera, taşların yolu, renkler. Her şey zamanın saf fonksiyonudur, aynı kare her zaman aynı çizilir.
 - `set.mjs`, `taslar.mjs`, `alis.mjs`: stüdyo ve tahta, taşlar, taş alışı; `boya.mjs`, `ok.mjs`: kareler, oklar; `ikon.mjs`, `not.mjs`: hamle ikonları, çubuk
-- `esya.mjs`: duvardaki sözler, görsel işaretin gelişi ve gidişi; `katman.mjs`, `maskot.js`: balon, hamle hapı, çubuk, maskot
+- `esya.mjs`: duvardaki sözler, görsel işaretin gelişi ve gidişi; `katman.mjs`, `maskot.js`: balon, hamle hapı, çubuk, maskot; `abone.mjs`: ABONE OL düğmesi
 - `main.mjs`, `son.mjs`, `ciz.cjs`: kare çizimi, son renk, video; `ses.py`: ses kurgusu ("Ses C" `chesslab-video/audio/sfx.py`'den, müzik `muzik/`den)
 - `model/taslar.py`: taş takımını üretir (bpy, numpy, scipy, scikit-image)
 - Denetim: `chess-shorts` içinde `npm test`; tek video `cd film && VIDEO=<ad> node --test test/ortak.test.mjs`

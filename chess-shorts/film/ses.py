@@ -3,7 +3,7 @@ VIDEO=<ad> python3 ses.py → cikti/<ad>/ses.wav (-14 LUFS, stereo) ve cikti/<ad
 import json, os, re, subprocess, sys, wave
 import numpy as np
 SR, KOK, AD = 48000, os.path.dirname(os.path.abspath(__file__)), os.environ['VIDEO']; CIKTI = os.path.join(KOK, 'cikti', AD); os.makedirs(CIKTI, exist_ok=True)
-Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs'),n=await import('./not.mjs'),b=await import('./boya.mjs');console.log(JSON.stringify({OK_CIZ:b.OK_CIZ,NOTLAR:n.NOTLAR,T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,SIMGELER:s.SIMGELER,SIMGE:s.SIMGE,ABONE:s.ABONE,ABONE_STIL:s.ABONE_STIL,MUZIK:s.MUZIK,SEN:s.SEN,x:Object.fromEntries(s.SQUARES.map((q)=>[q,s.XZ(q).x])),SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
+Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs'),n=await import('./not.mjs'),b=await import('./boya.mjs');console.log(JSON.stringify({OK_CIZ:b.OK_CIZ,NOTLAR:n.NOTLAR,T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,SIMGELER:s.SIMGELER,SIMGE:s.SIMGE,ABONE:s.ABONE,MUZIK:s.MUZIK,SEN:s.SEN,x:Object.fromEntries(s.SQUARES.map((q)=>[q,s.XZ(q).x])),SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
 DEPO = os.path.join(KOK, '..', '..'); sys.path[:0] = [os.path.join(DEPO, 'muzik'), os.path.join(DEPO, 'chesslab-video', 'audio')]
 from bestele import bestele  # kanalın bestecisi
 from sfx import thud_c  # kanalın onaylı hamle sesi (Ses C)
@@ -60,13 +60,9 @@ for q in Y['NOTLAR']:
 # görsel işaretin sesi (senaryoda SIMGE.ses): 'misina' makara tıkırtısıyla iner, 'metal' kısık bir hava sesiyle; ikisi de yerine oturunca ince metal çınlar
 INIS = {'misina': lambda d: makara(d, 0.4), 'metal': lambda d: akis(d, 300, 1800, 0.22, 0.8)}
 for q in Y['SIMGELER']: ekle(fx, INIS[Y['SIMGE']['ses']](q['in_'] - q['at']), q['at']); ekle(fx, yanki(tini([(1318.5, 0.5), (2637, 0.35), (4186, 0.2), (5919, 0.08)], 1.4, 3.4, 0.2), 0.3), q['in_'] - 0.05)
-for q in Y['ABONE']:  # ABONE OL: gelişi kısık, basılınca iki notalı zil
-    if Y['ABONE_STIL'] == 2: ekle(fx, INIS[Y['SIMGE']['ses']](0.5), q['at']); ekle(fx, akis(0.55, 300, 1800, 0.25), q['bas'])
-    else: ekle(fx, akis(0.4, 300, 1800, 0.22, 0.7), q['at'])
-    if Y['ABONE_STIL'] == 1: ekle(tok, thud_c(1.0, 0.0), q['bas'], 1.3)
-    else: ekle(fx, yumusat(bant(gurultu(0.05), 900, 4200) * np.exp(-sn(0.05) * 90) * 0.5, 0.001, 0.01), q['bas'])
-    z = q['bas'] + (0.45 if Y['ABONE_STIL'] == 2 else 0.06)
-    for i, f in enumerate((880, 1318.5)): ekle(fx, yanki(tini([(f, 0.6), (2 * f, 0.25), (3.01 * f, 0.1)], 1.0, 4.5, 0.22), 0.3), z + 0.12 * i)
+for q in Y['ABONE']:  # ABONE OL: kısık bir hava sesiyle açılır, basılınca tık, ardından iki notalı zil
+    ekle(fx, akis(0.4, 300, 1800, 0.22, 0.7), q['at']); ekle(fx, yumusat(bant(gurultu(0.05), 900, 4200) * np.exp(-sn(0.05) * 90) * 0.5, 0.001, 0.01), q['bas'])
+    for i, f in enumerate((880, 1318.5)): ekle(fx, yanki(tini([(f, 0.6), (2 * f, 0.25), (3.01 * f, 0.1)], 1.0, 4.5, 0.22), 0.3), q['bas'] + 0.06 + 0.12 * i)
 for h in Y['HATLAR']:  # hat kare kare aydınlanır: kısık, giderek yükselen cam sesi
     for i in range(8): ekle(fx, yanki(tini([(440 * 2 ** (i * 2 / 12), 0.4), (880 * 2 ** (i * 2 / 12), 0.15)], 0.5, 7, 0.16), 0.3), h['git'] + (h['son'] - h['git']) * (i + 0.5) / 8, 1, float(np.clip(h['x'] * 0.057, -0.2, 0.2)))
 if Y['SIMGE']['ses'] == 'misina':

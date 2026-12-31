@@ -15,7 +15,7 @@ const ozel = path.join(klasor, 'ozel.test.mjs');
 calis('node', ['--test', '--test-reporter=dot', 'test/ortak.test.mjs', ...(fs.existsSync(ozel) ? [ozel] : [])]);
 calis('python3', ['ses.py']);
 if (HAZIRLA) {
-  const Y = await import('./hikaye.mjs'), an = [...Y.MOVES.flatMap((m) => [(m.launch + m.land) / 2, m.land + 0.45]), ...Y.SIMGELER.map((q) => (q.in_ + Math.min(q.cek, Y.T)) / 2), Y.T - 0.1].sort((a, b) => a - b).map((t) => t.toFixed(2));
+  const Y = await import('./hikaye.mjs'), an = [...Y.MOVES.flatMap((m) => [(m.launch + m.land) / 2, m.land + 0.45]), ...Y.SIMGELER.map((q) => (q.in_ + Math.min(q.cek, Y.T)) / 2), ...Y.ABONE.flatMap((q) => [q.bas - 0.1, q.bas + 0.7]), Y.T - 0.1].sort((a, b) => a - b).map((t) => t.toFixed(2));
   calis('node', ['ciz.cjs', '--kare', an.join(','), '--n', '3', '--w', '300', '--sutun', '6']); console.log(`\nKontrol kareleri: film/cikti/${ad}/kontrol.png (her hamlenin ortası ve sonrası, görsel işaret, son kare)`); process.exit(0);
 }
 // senaryo ya da motor değiştiyse eski kareler kullanılmaz
