@@ -54,6 +54,7 @@ Gerekenler: `npm install`, ffmpeg, Playwright, Stockfish, python3 (`numpy`, `che
 | `mood` | maskot: `[başla, 'smile' \| 'smug' \| 'worried' \| 'shock' \| 'excited' \| 'neutral']` |
 
 * `YOL`: kamera, `[sahne, saniye, [x, y, z, uzaklık, yön, yükseklik açısı, dikey kaydırma]]`. x sağa, z izleyiciye doğru artar, tahtanın ortası 0.
+  Kamera kuralı ve ölçüleri: `../SHORTS-STANDARDI.md` bölüm 1, "Ekran"; `VIDEO=<ad> node film/test/kamera-olcu.mjs` eksikleri söyler.
   Bütün tahta: `[0, 0, 0, 38, ±3, 47, 0.165]`. Bir kanat: `[±1.72, 0, 0, 26, ±7, 48, 0.25]`. Yakın plan: uzaklık 9–14, açı 12–24.
 * `KISALTMA`: film, `scripts/<ad>.json`'daki oyunun kısaltılmış halidir. Yeni videoda kullanılmaz; film ile doğrulanmış senaryo aynı olmalıdır.
 
