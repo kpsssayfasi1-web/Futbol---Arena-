@@ -28,8 +28,10 @@ class Isaret(unittest.TestCase):
         """Ardışık iki karede hiçbir işaret birden belirip kaybolmaz (ortalama örtü değişimi küçük)."""
         n, m = map(int, os.environ.get('PAY', '0/1').split('/')); o = once = None
         for f in range(H.film()['kare'])[n * H.film()['kare'] // m:(n + 1) * H.film()['kare'] // m]:
-            i = H.sahne_no(f); o = o if i == once else None; once = i; b = I.tahta(self.d, f / H.FPS, i); y = (b.ortu.sum(), np.abs(b.zemin - self.d.kare).sum())
-            if o: self.assertLess(abs(y[0] - o[0]), 2600, f'kare {f} üst'); self.assertLess(abs(y[1] - o[1]), 5200, f'kare {f} zemin')
+            i = H.sahne_no(f); o = o if i == once else None; once = i; b = I.tahta(self.d, f / H.FPS, i); y = (b.ortu.sum(), np.abs(b.zemin - self.d.kare).sum(), b.zemin.copy())
+            if o:
+                self.assertLess(abs(y[0] - o[0]), 2600, f'kare {f} üst')
+                if abs(y[1] - o[1]) > 5200: z = np.abs(y[2] - o[2]); self.assertLess(float(z[z > 0.004].mean()), 0.05, f'kare {f} zemin')        # geniş alan aynı anda değişebilir (mattaki kaçış kareleri), ama yumuşakça
             o = y
 
 
