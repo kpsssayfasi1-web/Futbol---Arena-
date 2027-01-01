@@ -1,0 +1,1 @@
+{ "name": "parca-parca", "private": true, "type": "module", "scripts": { "test": "node --test saat/test/*.test.mjs" }, "dependencies": { "three": "0.188.0" } }

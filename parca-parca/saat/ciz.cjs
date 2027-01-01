@@ -1,0 +1,20 @@
+// node saat/ciz.cjs --kare 0.5,3,7 [--w 540] [--n 4]   → cikti/kontrol.png
+// node saat/ciz.cjs --video [--w 1080] [--n 12] [--isci 2] [--cikis saat] → cikti/<cikis>.mp4 (yarıda kalırsa sürer)
+const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process'), { chromium } = require('playwright');
+const KOK = path.join(__dirname, '..'), CIKTI = path.join(KOK, 'cikti'), FPS = 30, KARE = 450; fs.mkdirSync(CIKTI, { recursive: true });
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; }, video = process.argv.includes('--video'), W = +arg('w', video ? 1080 : 540), N = +arg('n', video ? 12 : 4), ISCI = +arg('isci', 2), AD = arg('cikis', video ? 'saat' : 'kontrol');
+const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript' };
+async function ac() {
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 400, height: 700 } }); let hata = null; p.on('pageerror', (e) => { hata = e; console.error('HATA', e.message); }); let say = 0; p.on('console', (m) => { if (say < 3 && ['error', 'warning'].includes(m.type()) && !/404|GPU stall|ReadPixels/.test(m.text())) (say++, console.error(m.text().slice(0, 900))); });
+  await p.route('http://yerel.test/**', (r) => { const f = path.join(KOK, decodeURIComponent(new URL(r.request().url()).pathname)); if (!f.startsWith(KOK + path.sep) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: '' }); r.fulfill({ status: 200, contentType: TUR[path.extname(f)] || 'application/octet-stream', body: fs.readFileSync(f) }); });
+  await p.goto(`http://yerel.test/saat/index.html?w=${W}`); await p.waitForFunction(() => window.FILM, null, { timeout: 60000 }).catch((e) => { throw hata || e; }); return { b, p };
+}
+const ff = (a) => { if (spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }).status) throw new Error('ffmpeg'); };
+(async () => {
+  const dir = path.join(CIKTI, 'kareler-' + AD); fs.mkdirSync(dir, { recursive: true }); const ts = video ? Array.from({ length: KARE }, (_, i) => i / FPS) : arg('kare').split(',').map((b) => +b * 60 / 128), ad = (i) => path.join(dir, String(i).padStart(4, '0') + '.jpg'), is = ts.map((_, i) => i).filter((i) => !video || !fs.existsSync(ad(i))); let s = 0; const t0 = Date.now();
+  await Promise.all(Array.from({ length: Math.min(ISCI, is.length) }, async (_, w) => { const { b, p } = await ac(); if (!w) fs.writeFileSync(path.join(CIKTI, 'parcalar.json'), JSON.stringify(await p.evaluate(() => window.FILM.parcalar)));
+    while (s < is.length) { const i = is[s++], f = ad(i); fs.writeFileSync(f + '.tmp', Buffer.from(await p.evaluate(([t, n]) => window.FILM.kare(t, n), [ts[i], N]), 'base64')); fs.renameSync(f + '.tmp', f); if (video && s % 30 === 0) console.log(s, '/', is.length, ((Date.now() - t0) / 1000 / s).toFixed(2), 'sn/kare'); } await b.close(); }));
+  console.log(ts.length, 'kare', ((Date.now() - t0) / 1000).toFixed(1), 'sn');
+  if (!video) { const n = ts.length, st = Math.min(n, +arg('sutun', 4)); ff([...ts.flatMap((_, i) => ['-i', ad(i)]), '-filter_complex', ts.map((_, i) => `[${i}]scale=${arg('k', 460)}:-2[s${i}]`).join(';') + ';' + ts.map((_, i) => `[s${i}]`).join('') + (n > 1 ? `xstack=inputs=${n}:fill=black:layout=${ts.map((_, i) => `${Array(i % st).fill('w0').join('+') || 0}_${Array(Math.floor(i / st)).fill('h0').join('+') || 0}`).join('|')}` : 'null'), path.join(CIKTI, AD + '.png')]); return; }
+  const ses = path.join(CIKTI, 'ses.wav'); ff(['-framerate', String(FPS), '-i', path.join(dir, '%04d.jpg'), ...(fs.existsSync(ses) ? ['-i', ses, '-c:a', 'aac', '-b:a', '256k'] : []), '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-t', '15', '-movflags', '+faststart', path.join(CIKTI, AD + '.mp4')]); console.log('Hazır: cikti/' + AD + '.mp4');
+})().catch((e) => { console.error(e.message); process.exit(1); });
