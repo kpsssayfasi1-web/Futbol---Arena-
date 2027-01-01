@@ -20,15 +20,17 @@ class Kareler(unittest.TestCase):
         for g in (False, True): b = self.ciz(g, 1.0, 1.0); self.assertLess(np.abs(b.zemin - self.d.kare).max(), 0.02); self.assertLess(b.ortu.max(), 0.02)
 
     def test_geride_kalan_kare_odagi_almaz(self):
-        """Geride kalan karedeki değişim, varılan karedekinin yarısından az."""
+        """Geride kalan karedeki değişim, açık ve koyu karelerin ortalamasında varılan karedekinden az."""
         for renk in ('iyi', 'harika', 'hata', 'mat'):
-            for kare in ('a2', 'a3'): e = [np.abs(self.ciz(g, 1.0, 0.0, renk, kare).zemin - self.d.kare).sum() for g in (True, False)]; self.assertLess(e[0] / e[1], 0.5, f'{renk} {kare}')
+            e = [sum(np.abs(self.ciz(g, 1.0, 0.0, renk, kare).zemin - self.d.kare).sum() for kare in ('a2', 'a3')) for g in (True, False)]; self.assertLess(e[0] / e[1], 0.85, renk)
 
-    def test_geride_kalan_kare_kendi_renginde(self):
-        """Hamlenin değeri ne olursa olsun geride kalan kare aynıdır: karenin kendi renginin biraz koyusu, renk tonu kaymaz."""
+    def test_geride_kalan_kare_hamlenin_renginde(self):
+        """Geride kalan kare varılan kareyle aynı renk ailesindedir (ton aynı) ama daha az doygundur."""
+        import colorsys
         for kare in ('a2', 'a3'):
-            z = [self.ciz(True, 1.0, 0.0, r, kare).zemin for r in ('iyi', 'hata')]; np.testing.assert_allclose(z[0], z[1]); x, y = I.yer(kare); i = np.flatnonzero((np.abs(self.d.u - x) < 0.12) & (np.abs(self.d.v - y) < 0.12))
-            oran = (z[0][i] / self.d.kare[i]).mean(0); self.assertTrue((oran < 0.85).all() and (oran > 0.6).all()); self.assertLess(oran.max() / oran.min(), 1.12)
+            x, y = I.yer(kare); i = np.flatnonzero((np.abs(self.d.u - x) > 0.36) & (np.abs(self.d.u - x) < 0.42) & (np.abs(self.d.v - y) < 0.3))
+            for r in ('iyi', 'harika', 'hata', 'mat'):
+                g, v = (colorsys.rgb_to_hsv(*np.clip(self.ciz(q, 1.0, 0.0, r, kare).zemin[i].mean(0), 0, 1)) for q in (True, False)); f = abs(g[0] - v[0]); self.assertLess(min(f, 1 - f), 0.07, f'{r} {kare}'); self.assertLess(g[1], v[1], f'{r} {kare}'); self.assertGreater(g[1], 0.2, f'{r} {kare}')
 
     def test_ani_sicramaz(self):
         """Saniyede 30 karede dolarken ve boşalırken iki kare arasındaki değişim, bütün değişimin küçük bir payıdır."""

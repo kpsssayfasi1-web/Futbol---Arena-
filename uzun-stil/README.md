@@ -4,9 +4,9 @@ Kullanıcının seçtikleri (2026-12-31): porselen taş takımı, pirinç kakma 
 
 **ABONE OL kartı** (`abone.js`, `abone_ses.py`; veri `hikaye.ABONE`): hamle listesinin altında yaklaşık 2,5 sn; Shorts'taki onaylı düğme, tık ve zil. Demoda bir kez. Tam videoda birkaç yerde: ilk tuzak bittiğinde, ortada ve son tuzaktan önce; hep tahtada hamle oynanmayan merak anında, her birinde sözü farklı. Sesli söylenmez.
 
-**Kazanma şeridi** küçüktür (73x375): uçlarında yalnız küçük RAKİP ve SEN yazısı ile o tarafın şahı durur. Ortadaki pirinç çentik denkliktir, mattan sonra kutuda MAT yazar.
+**Kazanma şeridi** küçüktür (73x375): uçlarında küçük RAKİP ve SEN kartları, içlerinde o tarafın şahı durur. Ortadaki pirinç çentik denkliktir, mattan sonra kutuda MAT yazar.
 
-**Geride kalan kare** kendi renginin koyu tonunda kalır, hamlenin rengini almaz.
+**Geride kalan kare** varılan karenin renginin yumuşak tonunu alır: renkli ama geride.
 
 Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 fps. Tahta ve taşlar Blender Cycles ile (bpy) çizilir. Uzun videoların three.js kuralının dışındadır; standart değişmedi.
 
@@ -34,5 +34,6 @@ Hareketi hızlı denemek için: `python uret.py kareler --yalniz 6.6,6.9 --ornek
 
 ## Müzik denemesi (`muzik/`, seçim bekliyor)
 
-Dört özgün parça, nota nota elle yazıldı: `kurnaz` (caz), `cay_molasi` (lo-fi), `kivrak` (Anadolu funk), `hesap` (zekâ oyunu). Notaları fluidsynth gerçek çalgı kayıtlarıyla çalar (MuseScore General, MIT lisanslı tek tek notalar). Hazır parça, döngü ve yapay zekâ müziği yoktur.
-Kurulum: `apt install fluidsynth musescore-general-soundfont`, `pip install mido numpy pillow`. `python muzik/parcalar.py` çalar, `python muzik/test_parcalar.py` nota çatışması, boşluk ve ses dengesini denetler, `muzik/ornek.py` örnek videosunu yapar.
+Kullanıcı caz, lo-fi, funk ve zekâ oyunu havasını beğenmedi; mücadele, heyecan, intikam istedi. Dört özgün parça, nota nota elle yazıldı: `meydan` (mücadele, ağır gitar), `intikam` (karanlık piyano ve 808 bas), `baskin` (heyecan, kovalamaca), `akin` (Anadolu rock).
+`cal.py` notaları gerçek çalgı kayıtlarıyla çalar (MuseScore General, MIT lisanslı tek tek notalar); gitarın temiz sesini kendi amfisinden geçirir. `elektronik.py` doğası gereği elektronik sesleri hesaplar. Hazır parça, döngü ve yapay zekâ müziği yoktur.
+Kurulum: `apt install fluidsynth musescore-general-soundfont`, `pip install mido numpy pillow`. `python muzik/parcalar.py <ad>` çalar (ikiden fazlasını aynı anda çalıştırma, bellek yetmez), `python muzik/test_parcalar.py` denetler, `python muzik/ornek.py <ad>` seslendirmesiz tanıtım videosunu yapar.
