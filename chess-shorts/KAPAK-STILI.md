@@ -1,8 +1,9 @@
 # Chesslab kapak stili (15 Aralık 2026'dan beri)
 
-Bütün uzun video ve Shorts kapakları bu stille yapılır. Kanal sahibi kapakları ChatGPT'de üretir; Claude her
-videoda bu dosyadaki şablonla bir İngilizce prompt yazar (kapaktaki yazı Türkçe). Her videoda 2 kapak
-(YouTube "Test ve karşılaştır"), ikisi de bu stilde, farkları ifade, renk ya da sahne.
+**Kapakları Claude üretir (1 Ocak 2027, kanal sahibinin kararı).** Kanal sahibine prompt verilmez, iki bitmiş kapak gönderilir; bölüm 4'teki
+prompt şablonu yalnız kanal sahibi kendisi üretmek isterse kullanılır. Film tarzındaki Shorts'un kapağı **bölüm 3.2**'dedir ve çelişen yerde
+o geçerlidir; uzun videolar ve eski tarz Shorts bölüm 1–3.1'deki stille sürer. Her videoda 2 kapak (YouTube "Test ve karşılaştır"),
+farkları ifade, renk ya da sahne.
 
 * **Referans kapak:** `branding/kapak-referans.jpg` ("7 MAT DESENİ DAHA #2", kanal sahibinin seçtiği örnek)
 * **Logo dosyası:** `branding/kapak-logo.png` (beyaz, lacivert konturlu, saydam zeminli yatay logo; at | CHESSLAB, altında taçlı çizgi)
@@ -192,17 +193,18 @@ hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, th
 At most these three main elements.
 ```
 
-## 3.2 Film tarzı Shorts kapağı (1 Ocak 2027, örnek; kanal sahibinin onayı bekleniyor)
+## 3.2 Film tarzı Shorts kapağı (1 Ocak 2027, kanal sahibinin kararı)
 
-Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar ve eski tarz Shorts 1–3.1'deki stille sürer.
+Film tarzındaki bütün Shorts'larda 3.1'in yerine geçer. **İki kapağı da Claude üretir, bitmiş dosya olarak gönderir, prompt vermez.**
 
+* **Yazılar hep sığar:** yazı ve logo, 1080x1920 kapağın ortasındaki 780x1320 alandadır (yanlardan 150, üstten ve alttan 300 piksel boşluk).
+  Taşan kapağı araç üretmez. Kapak telefondaki küçük hâliyle ve 4:5 kırpılmış hâliyle de kontrol edilir.
 * **Zemin** videonun renklerinden biri, düz stüdyo duvarı; lacivert zemin ve ışık patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
 * **Yazı** Anton, dik, büyük; son satır sarı (#ffd02e), öbürü krem. En fazla 3 kelime. Kontur ve kabartma yok, yalnız yumuşak gölge.
-* **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
-  ChatGPT ile üretilen kapakta **göğüsten yukarı, yüzü büyük (saçıyla birlikte genişliğin yaklaşık %40'ı), iki eli yüzünün yanında kadrajda** durur ve konuya uyan bir hareket yapar (taşı gösterir, gözlüğünü iter, elini
-  gözüne siper eder); hareket her kapakta değişir, eller yazıyı, logoyu ve taşları örtmez. `kapak.cjs`'nin maskotu elsizdir, tek pozu vardır.
-* **Yüz ifadesi konuya göre değişir (1 Ocak 2027, kanal sahibinin kararı; her kapakta).** Hareketle aynı duyguyu anlatır; A ve B'nin ifadesi ayrıdır, son
-  kapağın ifadesi tekrarlanmaz. Prompt'ta "Do not copy the facial expression of image 1" yazılır, yoksa ChatGPT referanstaki gülüşü kopyalar.
+* **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda.
+* **Maskot** solda altta, önde: **yüzü büyük** (saçıyla birlikte genişliğin yaklaşık %40'ı), göğüsten yukarı, **elleri ve kolları görünür**. Kimliği (saç,
+  gözlük, yeşil kapüşonlu, at arması) değişmez. Yazıyı, logoyu, taşları ve görsel işareti örtmez; eller gözleri ve ağzı kapatmaz.
+* **Yüz ifadesi ve hareket konuya göre değişir,** ikisi aynı duyguyu anlatır. A ve B'nin ifadesi ayrıdır, son kapağın ifadesi tekrarlanmaz.
 
 | Konu | Yüz | Hareket |
 |---|---|---|
@@ -213,11 +215,16 @@ Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar v
 | Gizem, tarih, hikâye | meraklı, gözleri kısık | eli çenesinde ya da gözüne siper |
 | Ders, fikir | sıcak, kendinden emin gülüş | parmağıyla kareyi gösterir |
 | Kıl payı, gerilim | endişeli, kaşlar yukarıda | tırnağını ısırır |
-* **Üretim:** `VIDEO=<ad> node film/kapak.cjs` (`film/README.md`). Yazı ya da logo güvenli alandan taşarsa kapak üretilmez.
+
+**Üretim sırası:**
+1. Maskotun iki pozu, onaylı maskot (`branding/kapak-maskot.png`) referans verilerek saydam zeminli çizilir (vidIQ `vidiq_image_generate`,
+   `background: "transparent"`; iki poz tek resimde 12 kredi). Kimlik referansla yan yana karşılaştırılır, parmaklar sayılır, bozuksa kullanılmaz.
+2. Pozlar `film/videolar/<ad>/kapak/maskot-a.png` ve `maskot-b.png` olarak konur; depoda kaldıkları için kapak kredi harcamadan yeniden çizilir.
+3. `a.mjs` ve `b.mjs` yazılır, `VIDEO=<ad> node film/kapak.cjs` iki kapağı çizer (`film/README.md`). Yazıyı ve logoyu araç koyar, yapay zekâ yazmaz.
+4. Son kontrol gözle: Türkçe harfler, eller, yüzün küçük hâlde okunması, hiçbir öğenin öbürünü örtmemesi.
+
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
-* **Kanal sahibi kendisi üretecekse (ChatGPT):** ChatGPT dikey resmi genelde 2:3 verir, 9:16'ya kırpılınca yanlar gider ve yazı kesilir. Bu yüzden
-  referans `VIDEO=<ad> node film/kapak.cjs --referans` ile 2:3 çizilir ve prompt'ta boş kenarlar yüzdeyle söylenir (yanlar %20, üst ve alt %12).
-  Prompt kalıbı: `yayin/sapkasini-aldi.md`. Gelen resim ortadan 9:16'ya kırpılıp yazıların sığdığı gözle kontrol edilir.
+* Kanal sahibi kendisi üretmek isterse: `node film/kapak.cjs --referans` ChatGPT için 2:3 örnek çizer; prompt'ta yazı ve logo için yanlardan %20, üst ve alttan %12 boşluk istenir.
 
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 

@@ -18,14 +18,15 @@ async function sahne(tarayici, ad) {
   await p.goto(`http://yerel.test/film/index.html?kat=${KAT}&video=${VIDEO}`); await p.waitForFunction(() => window.FILM, null, { timeout: 45000 });
   const veri = await p.evaluate(([t, n]) => { window.FILM.kare(t, n); return document.getElementById('gl').toDataURL('image/png'); }, [AN, ALT_KARE]); await p.close(); return veri;
 }
-const sayfa = (arka, { yazi, maskot = 530, logo = { x: GUVENLI.x, y: 790 } }) => `<!DOCTYPE html><meta charset="utf-8"><style>
+const maskotDosyasi = (ad) => [path.join(KLASOR, `maskot-${ad}.png`), path.join(KOK, 'branding/kapak-maskot.png')].find((f) => fs.existsSync(f)); // kapağın kendi pozu yoksa onaylı maskot
+const sayfa = (arka, { yazi, maskot = 530, maskotX = 0, maskotY = 0, logo = { x: GUVENLI.x, y: 790 } }, ad) => `<!DOCTYPE html><meta charset="utf-8"><style>
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0000-00FF, U+2000-206F; }
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-ext-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0100-02FF; }
   body { margin: 0; width: 1080px; height: 1920px; position: relative; overflow: hidden; background: url(${arka}) 0 0 / 1080px 1920px; }
   .satir { position: absolute; font-family: Anton; white-space: nowrap; line-height: 1; transform-origin: 0 0; filter: drop-shadow(0 10px 14px rgba(0,0,0,.38)); }
   .krem { color: #fbf3e4; } .sari { color: #ffd02e; }
-  #maskot { position: absolute; left: 0; bottom: 0; width: ${maskot}px; filter: drop-shadow(0 12px 34px rgba(0,0,0,.45)); } #logo { position: absolute; left: ${logo.x}px; top: ${logo.y}px; width: 300px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
-</style><img id="maskot" src="${veriUrl(path.join(KOK, 'branding/kapak-maskot.png'), 'image/png')}"><img id="logo" src="${veriUrl(path.join(KOK, 'branding/kapak-logo.png'), 'image/png')}">${yazi.map(([s, renk]) => `<div class="satir ${renk}">${s}</div>`).join('')}`;
+  #maskot { position: absolute; left: ${maskotX}px; bottom: ${-maskotY}px; width: ${maskot}px; filter: drop-shadow(0 12px 34px rgba(0,0,0,.45)); } #logo { position: absolute; left: ${logo.x}px; top: ${logo.y}px; width: 300px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
+</style><img id="maskot" src="${veriUrl(maskotDosyasi(ad), 'image/png')}"><img id="logo" src="${veriUrl(path.join(KOK, 'branding/kapak-logo.png'), 'image/png')}">${yazi.map(([s, renk]) => `<div class="satir ${renk}">${s}</div>`).join('')}`;
 // satırlar güvenli alanın genişliğine göre büyür; harflerin gerçek sınırı ölçülür (İ'nin noktası dahil)
 const yerlestir = ({ G, enBuyuk }) => {
   const g = document.createElement('canvas').getContext('2d'); let y = G.y; return [...document.querySelectorAll('.satir')].map((d) => {
@@ -35,7 +36,7 @@ const yerlestir = ({ G, enBuyuk }) => {
 };
 async function kapak(tarayici, ad) {
   const { KAPAK } = await import(pathToFileURL(path.join(KLASOR, `${ad}.mjs`))), arka = await sahne(tarayici, ad), p = await tarayici.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.setContent(sayfa(arka, KAPAK)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G: GUVENLI, enBuyuk: (KAPAK.enBuyuk ?? 330) * (GUVENLI.w / 780) });
+  await p.setContent(sayfa(arka, KAPAK, ad)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G: GUVENLI, enBuyuk: (KAPAK.enBuyuk ?? 330) * (GUVENLI.w / 780) });
   kutular.push(await p.evaluate(() => { const r = document.getElementById('logo').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
   const tasan = kutular.filter((k) => k.x < GUVENLI.x - 1 || k.y < GUVENLI.y - 1 || k.x + k.w > GUVENLI.x + GUVENLI.w + 1 || k.y + k.h > GUVENLI.y + GUVENLI.h + 1); if (tasan.length) throw new Error(`kapak ${ad}: yazı ya da logo güvenli alandan taşıyor ${JSON.stringify(tasan)}`);
   const L = kutular.at(-1); if (kutular.slice(0, -1).some((k) => L.x < k.x + k.w && k.x < L.x + L.w && L.y < k.y + k.h + 20 && k.y < L.y + L.h)) throw new Error(`kapak ${ad}: logo yazıya değiyor`);
