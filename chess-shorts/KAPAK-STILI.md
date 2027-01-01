@@ -199,7 +199,7 @@ Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar v
 * **Zemin** videonun renklerinden biri, düz stüdyo duvarı; lacivert zemin ve ışık patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
 * **Yazı** Anton, dik, büyük; son satır sarı (#ffd02e), öbürü krem. En fazla 3 kelime. Kontur ve kabartma yok, yalnız yumuşak gölge.
 * **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
-  ChatGPT ile üretilen kapakta **belden yukarı, elleri ve kolları görünür** ve konuya uyan bir hareket yapar (taşı gösterir, gözlüğünü iter, elini
+  ChatGPT ile üretilen kapakta **göğüsten yukarı, yüzü büyük (saçıyla birlikte genişliğin yaklaşık %40'ı), iki eli yüzünün yanında kadrajda** durur ve konuya uyan bir hareket yapar (taşı gösterir, gözlüğünü iter, elini
   gözüne siper eder); hareket her kapakta değişir, eller yazıyı, logoyu ve taşları örtmez. `kapak.cjs`'nin maskotu elsizdir, tek pozu vardır.
 * **Yüz ifadesi konuya göre değişir (1 Ocak 2027, kanal sahibinin kararı; her kapakta).** Hareketle aynı duyguyu anlatır; A ve B'nin ifadesi ayrıdır, son
   kapağın ifadesi tekrarlanmaz. Prompt'ta "Do not copy the facial expression of image 1" yazılır, yoksa ChatGPT referanstaki gülüşü kopyalar.
