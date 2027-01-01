@@ -201,6 +201,18 @@ Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar v
 * **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
   ChatGPT ile üretilen kapakta **belden yukarı, elleri ve kolları görünür** ve konuya uyan bir hareket yapar (taşı gösterir, gözlüğünü iter, elini
   gözüne siper eder); hareket her kapakta değişir, eller yazıyı, logoyu ve taşları örtmez. `kapak.cjs`'nin maskotu elsizdir, tek pozu vardır.
+* **Yüz ifadesi konuya göre değişir (1 Ocak 2027, kanal sahibinin kararı; her kapakta).** Hareketle aynı duyguyu anlatır; A ve B'nin ifadesi ayrıdır, son
+  kapağın ifadesi tekrarlanmaz. Prompt'ta "Do not copy the facial expression of image 1" yazılır, yoksa ChatGPT referanstaki gülüşü kopyalar.
+
+| Konu | Yüz | Hareket |
+|---|---|---|
+| Tuzak, yem | bilmiş yarım gülüş, tek kaş kalkık | parmağı dudağında, sus işareti |
+| Feda, şaşırtan hamle | gözler kocaman, ağız açık | bir eli gözlüğünde, öbürü taşı gösterir |
+| Büyük hata | yüzünü buruşturmuş, dişlerini sıkmış | iki eli başında |
+| Mat, zafer | geniş, gururlu gülüş | yumruğu havada |
+| Gizem, tarih, hikâye | meraklı, gözleri kısık | eli çenesinde ya da gözüne siper |
+| Ders, fikir | sıcak, kendinden emin gülüş | parmağıyla kareyi gösterir |
+| Kıl payı, gerilim | endişeli, kaşlar yukarıda | tırnağını ısırır |
 * **Üretim:** `VIDEO=<ad> node film/kapak.cjs` (`film/README.md`). Yazı ya da logo güvenli alandan taşarsa kapak üretilmez.
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
 * **Kanal sahibi kendisi üretecekse (ChatGPT):** ChatGPT dikey resmi genelde 2:3 verir, 9:16'ya kırpılınca yanlar gider ve yazı kesilir. Bu yüzden
