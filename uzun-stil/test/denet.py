@@ -11,7 +11,7 @@ from sahne import Sahne
 
 def main():
     h = H.film()['hamle'][N]; s = Sahne(ornek=16); s.bak(**H.GENIS); F = B.Film(); C = []; d = H.CIKTI
-    s.diz(h['once']); o = s.taslar[h['nereden']]; assert not h['alma'], 'almasız bir hamle seçin'; U.bulanik(s, [o], K, lambda q: setattr(o, 'location', U.konum(h, h['t0'] + q / H.FPS))); s.ciz(f'{d}/denet-a.exr'); U.temizle(s, [o])
+    U.ornek(s, 40); s.diz(h['once']); o = s.taslar[h['nereden']]; assert not h['alma'], 'almasız bir hamle seçin'; U.bulanik(s, [o], K, lambda q: setattr(o, 'location', U.konum(h, h['t0'] + q / H.FPS))); s.ciz(f'{d}/denet-a.exr'); U.temizle(s, [o])
     U.ornek(s, 40); s.diz(h['sonra']); s.ciz(f'{d}/denet-b.exr')
     for ad, film, tam in (('havada', F.hamle_karesi(h, K)[0][0], 'denet-a'), ('sonra', F.levha(h['sahne'], h['sira'] + 1)[0][0], 'denet-b')):
         a, b = (ekrana(q).astype(np.float32) for q in (film, ham_kare(f'{d}/{tam}.exr')[0])); f = np.abs(a - b).max(-1); print(f"{h['san']} {ad}: fark ortalama {f.mean():.2f}, %99,9 {np.percentile(f, 99.9):.1f}, 12 üstü {int((f > 12).sum())} piksel, 30 üstü {int((f > 30).sum())} (0-255)")
