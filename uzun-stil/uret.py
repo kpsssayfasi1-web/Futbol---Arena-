@@ -2,14 +2,14 @@
 
 Her şey içeriğine göre saklanır (cikti/c/<anahtar>): aynı konum, aynı hamle ve aynı mat bir kez çizilir.
   levha   bir sahnenin ilk konumu, tam kare
-  hamle   o.exr: taş kalktıktan sonra boşalan kare; NNN.exr: taşın ve gölgesinin o anki penceresi; v.exr: taş yeni karesinde
+  hamle   o: taşsız tahta, NNN: o karede değişen yerler, v: hamleden sonrası (maske, pencereler, çizimler; bkz. pencere.py)
   mat     yakın çekimin ilk yarısı (ikinci yarı aynası); aradaki yavaş kareleri ara.py hesaplar"""
 import hashlib, json, math, os, sys, time
 import numpy as np
 import hikaye as H, pencere as P
 from sahne_renk import yer
 
-C = f'{H.CIKTI}/c'; SURUM = 1
+C = f'{H.CIKTI}/c'; SURUM = 3
 arg = lambda n, d: sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
 anahtar = lambda *v: hashlib.sha1(json.dumps([SURUM, *v], sort_keys=True).encode()).hexdigest()[:14]
 levha_adi = lambda diz: f'{C}/levha-{anahtar(diz)}.exr'
@@ -23,15 +23,6 @@ def yon(h):
 
 
 def konum(h, t): (x0, y0), (dx, dy, l) = yer(h['nereden']), yon(h); yol, z = H.tas_yeri(h, t); return x0 + dx * l * yol, y0 + dy * l * yol, z
-
-
-def pencereler(h, k, izdus):
-    """Hamlenin k. karesinde (ya da 'o', 'v') çizilecek dikdörtgenler."""
-    boy = H.BOY[h['tas'][1]]; son = H.BOY[h['sonra'][h['nereye']][1]]; kurban = []
-    if h['alma'] and k != 'o': x, y = yer(h['nereye']); dx, dy, _ = yon(h); b = H.BOY[h['once'][h['nereye']][1]]; a, g = P.tas(izdus, x, y, 0, b); kurban = [(P.birlestir(a, P.dikdortgen(izdus, [(x + dx * 1.2 + p, y + dy * 1.2 + q, z) for p in (-.5, .5) for q in (-.5, .5) for z in (0, b)])), g)]
-    if k == 'o': return P.topla([P.tas(izdus, *yer(h['nereden']), 0, boy)])
-    if k == 'v' or k >= h['n']: return P.topla([P.tas(izdus, *yer(h['nereye']), 0, max(boy, son))] + kurban)
-    return P.topla([P.tas(izdus, *konum(h, h['t0'] + k / H.FPS), boy)] + kurban)
 
 
 def bulanik(s, nesneler, f, koy):
@@ -52,9 +43,8 @@ def ornek(s, n): s.s.cycles.samples = int(arg('ornek', n))
 
 def parcali(s, yol, kutular):
     """Pencereleri tek tek çizer: yol-0.exr, yol-1.exr."""
-    for i, k in enumerate(kutular):
-        ad = f'{yol}-{i}.exr'
-        if not os.path.exists(ad): s.pencere(k); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
+    for i, k in enumerate(kutular): s.pencere(k); s.ciz(f'{yol}-{i}.exr')
+    s.pencere(None)
 
 
 def levha(s, diz):
@@ -63,24 +53,46 @@ def levha(s, diz):
     ornek(s, 40); s.pencere(None); s.bak(**H.GENIS); s.diz(diz); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
 
 
+def olc(s):
+    """Sahnenin 1/5 boyda bütün çizimi: yalnız neyin değiştiğini bulmak için."""
+    import OpenEXR
+    r = s.s.render; n, y = s.s.cycles.samples, r.resolution_percentage; s.s.cycles.samples, r.resolution_percentage = 8, 100 // P.KUCUK; s.pencere(None); ad = f'{C}/olcum-{os.getpid()}.exr'; s.ciz(ad); s.s.cycles.samples, r.resolution_percentage = n, y
+    p = {q.name().split('.', 1)[1]: q for q in OpenEXR.File(ad).parts}['Combined'].channels; return (next(iter(p.values())).pixels if len(p) == 1 else np.stack([k.pixels for k in p.values()], -1))[..., :3].astype(np.float32)
+
+
+def yama(s, d, k, bos):
+    """O anki sahnenin taşsız tahtadan (bos: küçük çizim) farklı yerlerini tam kalitede çizer: k.npy maske, k.json pencereler, k-i.exr."""
+    if os.path.exists(f'{d}/{k}.json'): return
+    m = P.maske(olc(s), bos); L = P.kutular(m); np.save(f'{d}/{k}.npy', np.packbits(m, axis=1)); parcali(s, f'{d}/{k}', L); json.dump(L, open(f'{d}/{k}.json', 'w'))
+
+
 def hamle(s, h):
+    """Taban: hareket eden (ve alınan) taşın olmadığı tahta. o: taban, hamleden önceki tahtaya göre; NNN: o kare, v: hamleden sonrası, ikisi de tabana göre."""
     d = hamle_adi(h)
     if os.path.exists(f'{d}/tamam'): return
-    os.makedirs(d, exist_ok=True); s.pencere(None); s.bak(**H.GENIS); son = h['n'] + h['kuyruk']; kutu = {str(k): pencereler(h, k, s.nokta) for k in ['o', 'v', *range(1, son)]}; json.dump(kutu, open(f'{d}/kutu.json', 'w'))
-    s.diz(h['once']); o = s.taslar[h['nereden']]; ornek(s, 40); o.hide_render = True; parcali(s, f'{d}/o', kutu['o']); o.hide_render = False; ornek(s, 16); yeni = None
-    if h['alma']: s.toz_kur(s.taslar[h['nereye']], yon(h)[:2], int(anahtar(h['san']), 16) % 9999)
+    os.makedirs(d, exist_ok=True); s.pencere(None); s.bak(**H.GENIS); son = h['n'] + h['kuyruk']; s.diz(h['once']); o = s.taslar[h['nereden']]; kurban = s.taslar[h['nereye']] if h['alma'] else None
+    ornek(s, 40); once = olc(s); o.hide_render = True
+    if kurban: kurban.hide_render = True
+    bos = olc(s); yama(s, d, 'o', once); o.hide_render = False; ornek(s, 16); yeni = None
+    if kurban: kurban.hide_render = False; s.toz_kur(kurban, yon(h)[:2], int(anahtar(h['san']), 16) % 9999)
     b = [h['t0'] + (h['t1'] + H.YERLES - h['t0']) * i / 400 for i in range(401)]; c = [H.toz(h, q)[0] for q in b]
     for k in range(1, son):
-        if all(os.path.exists(f'{d}/{k:03d}-{i}.exr') for i in range(len(kutu[str(k)]))): continue
+        if os.path.exists(f'{d}/{k:03d}.json'): continue
         an = h['t0'] + k / H.FPS
-        if h['alma']: s.toz_kare(H.toz(h, an)[0], lambda pay: (an - np.interp(pay, c, b)) / H.toz_sure(h))
+        if kurban: s.toz_kare(H.toz(h, an)[0], lambda pay: (an - np.interp(pay, c, b)) / H.toz_sure(h))
         if k >= h['n'] and h['terfi']:
             if yeni is None: o.hide_render = True; yeni = s.tas(h['sonra'][h['nereye']], h['nereye'])
             yeni.scale = (H.dogus(k - h['n']),) * 3
-        bulanik(s, [o], k, lambda q: setattr(o, 'location', konum(h, h['t0'] + q / H.FPS))); parcali(s, f'{d}/{k:03d}', kutu[str(k)]); temizle(s, [o])
+        bulanik(s, [o], k, lambda q: setattr(o, 'location', konum(h, h['t0'] + q / H.FPS))); yama(s, d, f'{k:03d}', bos); temizle(s, [o])
     s.toz_bitir()
     if yeni: import bpy; bpy.data.objects.remove(yeni, do_unlink=True)
-    ornek(s, 40); s.diz(h['sonra']); parcali(s, f'{d}/v', kutu['v']); open(f'{d}/tamam', 'w').close()
+    ornek(s, 40); s.diz(h['sonra']); yama(s, d, 'v', bos); open(f'{d}/tamam', 'w').close()
+
+
+def yama_oku(d, k):
+    """(pencereler, çizimleri, örtü): pencere.koy'un girdisi."""
+    from renk import ham_kare
+    L = json.load(open(f'{d}/{k}.json')); return L, [ham_kare(f'{d}/{k}-{i}.exr') for i in range(len(L))], P.ortu(np.unpackbits(np.load(f'{d}/{k}.npy'), axis=1, count=P.W // P.KUCUK).astype(bool))
 
 
 def mat(s, h):

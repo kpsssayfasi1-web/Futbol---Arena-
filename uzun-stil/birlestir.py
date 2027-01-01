@@ -24,8 +24,7 @@ class Film:
         if s.konum[0] != i or s.konum[1] > adim: s.konum = (i, 0); s.ham = [q.copy() for q in ham_kare(U.levha_adi(f['sahne'][i]['diz'][0]))]
         ham = H.sahne_hamleleri(i)
         while s.konum[1] < adim:
-            n = s.konum[1]; d = U.hamle_adi(ham[n // 2]); ad = 'ov'[n % 2]
-            for q, k in enumerate(json.load(open(f'{d}/kutu.json'))[ad]): P.koy(s.ham, k, ham_kare(f'{d}/{ad}-{q}.exr'))
+            n = s.konum[1]; P.koy(s.ham, *U.yama_oku(U.hamle_adi(ham[n // 2]), 'ov'[n % 2]))
             s.konum = (i, n + 1)
         return s.ham
 
@@ -36,9 +35,9 @@ class Film:
         return s.durgun[1:]
 
     def hamle_karesi(s, h, k):
-        """(ham katmanlar, ekran görüntüsü): taşın penceresi boş levhanın üstünde."""
-        from renk import ekrana, ham_kare
-        d = U.hamle_adi(h); ham, _, g = s.levha(h['sahne'], h['sira'], True); c = [q.copy() for q in ham]; g = g.copy(); kes = [P.koy(c, kutu, ham_kare(f'{d}/{k:03d}-{q}.exr')) for q, kutu in enumerate(json.load(open(f'{d}/kutu.json'))[str(k)])]
+        """(ham katmanlar, ekran görüntüsü): değişen yerler taşsız tahtanın üstünde."""
+        from renk import ekrana
+        ham, _, g = s.levha(h['sahne'], h['sira'], True); c = [q.copy() for q in ham]; g = g.copy(); kes = P.koy(c, *U.yama_oku(U.hamle_adi(h), f'{k:03d}'))
         m = marka.koy(c[0], c, H.GENIS)
         for q in kes: g[q] = ekrana(m[q])
         return c, g

@@ -178,7 +178,7 @@ class Sahne:
     def pencere(self, kutu):
         """kutu: (x0, y0, x1, y1) piksel ya da None; yalnız o bölge çizilir."""
         r = self.s.render; r.use_border = r.use_crop_to_border = kutu is not None
-        if kutu: W, H = r.resolution_x, r.resolution_y; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = kutu[0] / W, kutu[2] / W, 1 - kutu[3] / H, 1 - kutu[1] / H
+        if kutu: W, H = r.resolution_x, r.resolution_y; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (kutu[0] + 0.25) / W, (kutu[2] + 0.25) / W, (H - kutu[3] + 0.25) / H, (H - kutu[1] + 0.25) / H        # çeyrek piksel: Blender aşağı yuvarlarken bir satır kaydırmasın
 
     @contextlib.contextmanager
     def derinlik_kipi(self):
