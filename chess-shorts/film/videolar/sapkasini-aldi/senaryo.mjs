@@ -28,7 +28,7 @@ export const SAHNE = [
   { sure: son('10', 0.35), ses: ['10'], mood: [[0.2, 'excited'], [k('10', 4), 'smug']], hamle: [[25, 'Rxh7+', 'g7', 'h7', 0.35, 1.0, { takes: 'h7', ruzgar: 'h5' }]], renk: ['safran', 0.75],
     soz: [[k('10', 4), son('10', 0.25), '4 KEZ YEM']], odak: [[k('10', 4), son('10', 0.1), ['e7', 'f7', 'g7', 'h7']]] },
   { sure: son('11', 0.5), ses: ['11'], mood: [[0.2, 'smug']], soz: [[0.1, son('11', 0.3), 'ÇARE YOK']], isaret: [[0.15, son('11', 0.3), 'tehdit', 'h8', 'w']] },
-  { sure: SURE['12'], ses: ['12'], mood: [[0.2, 'shock'], [k('12', 5), 'neutral']], renk: ['mor', 0.05, 'h8'], soz: [[k('12', 3), k('12', 5) - 0.05, 'KALKTI'], [k('12', 5), SURE['12'] - 0.05, 'SÜRE BİTTİ']],
+  { sure: SURE['12'], ses: ['12'], mood: [[0.2, 'shock'], [k('12', 5), 'neutral']], renk: ['mor', 0.05, 'h8'], soz: [[k('12', 3), k('12', 5) - 0.05, 'KALKTI'], [k('12', 5), SURE['12'] - 0.05, 'KAYIP']],
     simge: [['h8', 0, 0, 2.06, 0.2, 0.9, SURE['12'] + k('13', 4) + 0.15, SURE['12'] + k('13', 6) + 0.25, 1]] },
   { sure: son('13', 0.9), ses: ['13'], mood: [[0.1, 'neutral'], [k('13', 4), 'smile']], soz: [[0.05, k('13', 2) - 0.02, 'NE MAT'], [k('13', 2), k('13', 4) - 0.05, 'NE PES'], [k('13', 5), 99, 'GİTTİ']] },
 ];

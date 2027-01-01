@@ -10,6 +10,7 @@ node src/verify.js scripts/<ad>.json         # 1. senaryo doğrulanır, seslendi
 cp -r film/videolar/ornek-kafes film/videolar/<ad>   # 2. sahneler (senaryo.mjs) ve görsel işaret (simge.mjs) yazılır; MOTOR_ORNEGI silinir
 node film/uret.mjs <ad> --hazirla            # 3. doğrulama, oklar, hamle değerleri, kurallar, ses, kontrol kareleri (1-2 dakika)
 node film/uret.mjs <ad>                      # 4. output/<ad>.mp4
+node film/uret.mjs <ad> --4k                 #    ya da 4K: output/<ad>-4k.mp4 ve ondan küçültülmüş 1080p output/<ad>.mp4 (1 dakikalık video yaklaşık 2 saat)
 ```
 
 30 saniyelik video 4 çekirdekte yaklaşık 35 dakika sürer, 60 saniyelik yaklaşık 70 dakika; arka planda çalıştırılır. Yarıda kalırsa aynı
