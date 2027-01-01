@@ -7,7 +7,7 @@ buna girer. FORMATLAR.md ve eski notlarla çelişen yerde bu dosya geçerlidir.
 * **Motor:** `film/` (three.js). Alanların anlamı ve komutlar: `film/README.md`
 * **Referans video:** `film/videolar/olta-tuzagi/`; kareleri `branding/shorts-film-referans.jpg`
 * **İkinci örnek (beyazın tarafı, kafes işareti):** `film/videolar/ornek-kafes/`
-* **Referans kapak promptları:** `KAPAK-STILI.md`, bölüm 3.1
+* **Kapak:** Claude üretir, `KAPAK-STILI.md` bölüm 3.2
 * Senaryo, cümle ve sahne sırası: `SENARYO-VE-KURGU.md`. Bu dosya görünümü, sesi, zamanlamayı ve teslimi anlatır.
 
 **Eski stil silinmez (31 Aralık 2026, kanal sahibinin kararı).** Bu tarzdaki ilk Short yayınlanınca kanal sahibi iki stili YouTube'da
@@ -86,6 +86,10 @@ oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu bell
   pozisyonu başta gösterilmez, başa sarılmaz. Son cümle ilk cümledeki nesneye bağlanır. Ayrıntı ve dört kalıp:
   `SENARYO-VE-KURGU.md` bölüm 3.
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önce 0,5 sn sessizlik.
+* **Video durağan olmaz (1 Ocak 2027, kanal sahibinin kararı; "Şapkasını Aldı"da taşlar 18 saniye durmuştu):** tahtada 6 saniyeden uzun hamlesiz
+  bölüm kalmaz, en geç 15 saniyede bir yakın plan gelir, kamera dura kalka değil kesintisiz akar. `npm test` ilk ikisini denetler. Senaryo yazılırken bakılır:
+  arka arkaya iki cümleden fazlası hamlesiz kalıyorsa cümle kısalır ya da sıradaki hamle öne alınır. "Alsa ne olur" yalnız okla uzun uzun
+  anlatılmaz; gerekiyorsa önce motora, taşın oynayıp geri döndüğü deneme hamlesi eklenir (şu an yok).
 * **Arka plan müziği her Short'ta var (29 Aralık 2026, kanal sahibinin kararı):** konuya göre Claude seçer, orkestra ve
   opera havası olmaz. Seçim tablosu, üretim ve telif: `../muzik/README.md`.
 * **Deney videolarında** maçlar gerçekten oynatılır ve bir kez oynanır: kayıtlar `maclar/<ad>-*.json`, ayarlar
@@ -130,6 +134,6 @@ oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu bell
 * Görsel işaretin ne olduğu ve neden seçildiği tek cümleyle söylenir.
 * Video `output/<id>.mp4` ve `yayin/<id>.md` kanal sahibine dosya olarak gönderilir.
 * `yayin/<id>.md`: 3 başlık, açıklama ("Videoda" listesinde yalnızca gösterilenler), hashtag'ler (`#short`/`#shorts` yok), etiketler
-  ("satranç nasıl oynanır" her zaman var), açıklamada piyon emojisi ve font satırı yok, sabit yorum (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve **iki kapak promptu
-  (A ve B), `KAPAK-STILI.md` bölüm 3.1'deki referans promptların yapısıyla**.
+  ("satranç nasıl oynanır" her zaman var), açıklamada piyon emojisi ve font satırı yok, sabit yorum (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve kapakların dosya adları.
+* **İki bitmiş kapak (A ve B)** dosya olarak gönderilir, prompt verilmez (1 Ocak 2027, kanal sahibinin kararı): `KAPAK-STILI.md` bölüm 3.2. Yazı ve logo güvenli alandadır.
 * `GECMIS.md`'ye satır, commit, `main`.

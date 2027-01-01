@@ -1,0 +1,211 @@
+{
+  "id": "sapkasini-aldi",
+  "title": "NE MAT NE PES",
+  "subtitle": "Satranç Hikâyesi",
+  "fen": "r1r5/pp1qnk1p/4Npp1/3p4/6Q1/8/PP3PPP/2R1R1K1 w - - 0 21",
+  "orientation": "white",
+  "board": "ceviz",
+  "pieces": "klasik",
+  "keywords": [
+    "kale",
+    "şapkasını"
+  ],
+  "verify": {
+    "historical": true,
+    "kahraman": "w"
+  },
+  "source": "Steinitz – von Bardeleben, Hastings 1895, 10. tur, 1-0. Kayıt: pgn/steinitz-bardeleben-1895.pgn (Wikipedia, 'Hastings 1895 chess tournament'). Bardeleben 25.Kxh7+ sonrası terk etmeden salondan çıktı ve süresi doldu (Wikipedia; Edward Winter, chesshistory.com, 'Steinitz v von Bardeleben'). 'Şapkasını alıp gitti' deyimdir, şapka kaydı yoktur. Stockfish 16, derinlik 24-30: 22.Kxe7+ +5,1; 22...Şxe7 23.Vb4+ +5,3 (vezir gider); 22...Vxe7 23.Kxc8+ +5,1; 22...Şf8 sonrası 23.Kxd7?? ya da 23.Vxd7?? Kxc1+ ile 2 hamlede mat; 24...Şxg7 25.Vxd7+; 25.Kxh7+ sonrası her cevapta beyaz +5,8. Steinitz'in seyircilere gösterdiği 35. hamlede mat zorunlu değildir: 26...Vxg7 uzatır, bu yüzden videoda söylenmez.",
+  "scenes": [
+    {
+      "say": "Rakip mat olmuyor, pes de etmiyor. Peki bu oyun nasıl bitiyor?",
+      "moves": [
+        "Ng5+",
+        "Ke8"
+      ],
+      "movesAt": [
+        0.3,
+        2.4
+      ],
+      "duygu": "curious",
+      "duyguAt": 2
+    },
+    {
+      "say": "Kalenle atını götürüyorsun. Ama kalen şimdi hem şahın hem vezirin ağzında.",
+      "move": "Rxe7+",
+      "movesAt": [
+        0.5
+      ]
+    },
+    {
+      "say": "Şahıyla alsa vezirinden oluyor, veziriyle alsa kalesinden.",
+      "arrows": [
+        [
+          "e8",
+          "e7",
+          "red"
+        ],
+        [
+          "d7",
+          "e7",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.3,
+        1.9
+      ]
+    },
+    {
+      "say": "O da hiç bulaşmıyor, kenara kaçıyor.",
+      "move": "Kf8",
+      "movesAt": [
+        1.2
+      ]
+    },
+    {
+      "say": "Yıl 1895, Steinitz'in yerindesin. Karşında da Bardeleben oturuyor.",
+      "tts": "Yıl bin sekiz yüz doksan beş, Ştaynits'in yerindesin. Karşında da Bardeleben oturuyor.",
+      "rings": [
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        2.5
+      ]
+    },
+    {
+      "say": "Bak, veziri bedava duruyor. Elin gidiyor, değil mi?",
+      "arrows": [
+        [
+          "e7",
+          "d7",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        0.4
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2
+    },
+    {
+      "say": "Sakın alma, çünkü onun kalesi de seninkini alıyor. İki hamlede mat olan sen oluyorsun.",
+      "arrows": [
+        [
+          "c8",
+          "c1",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        1.5
+      ],
+      "duygu": "serious"
+    },
+    {
+      "say": "O yüzden şahına nefes aldırmıyorsun. Kalen yana kayıyor, yine yem, yine alan yok.",
+      "moves": [
+        "Rf7+",
+        "Kg8"
+      ],
+      "movesAt": [
+        2.2,
+        4.2
+      ]
+    },
+    {
+      "say": "Bir adım daha. Burnunun dibinde, ama şahıyla alsa veziri gidiyor.",
+      "moves": [
+        "Rg7+",
+        "Kh8"
+      ],
+      "movesAt": [
+        0.4,
+        3.4
+      ]
+    },
+    {
+      "say": "Kenardaki piyonu da götürüyorsun. Dört hamlede dört kez uzattın kaleni, bir kez bile alamadı.",
+      "move": "Rxh7+",
+      "movesAt": [
+        0.5
+      ],
+      "duygu": "warmly",
+      "duyguAt": 2
+    },
+    {
+      "say": "Artık kaçsa da kaybediyor, alsa da.",
+      "arrows": [
+        [
+          "h7",
+          "h8",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        0.4
+      ]
+    },
+    {
+      "say": "Rakip masadan kalkıyor, salondan çıkıyor. Saati bitene kadar da dönmüyor.",
+      "rings": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.4
+      ]
+    },
+    {
+      "say": "Ne mat ne pes. Şapkasını alıp gitti.",
+      "rings": [
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.5
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2
+    }
+  ],
+  "youtube": {
+    "titles": [
+      "Ne mat ne pes: 1895'teki bu satranç oyunu nasıl bitti?",
+      "Bu kale dört kez yem oldu, kimse alamadı",
+      "Bedava veziri alsan iki hamlede mat olan sensin"
+    ],
+    "description": "Rakip mat olmuyor, pes de etmiyor. Steinitz ile Bardeleben'in 1895 Hastings oyunu satranç tarihinin en garip sonlarından biriyle bitiyor. Bir kale dört hamlede dört kez yem oluyor ve hiç alınamıyor.\n\nVideoda:\n• 21.Ag5+: at çekilir, vezir vezire bakar\n• 22.Kxe7+: kale şahın ve vezirin önünde\n• 22...Şf8: vezir bedava görünür ama 23.Kxd7 Kxc1+ ile mat olan beyazdır\n• 23.Kf7+ ve 24.Kg7+: kale her hamlede şah çeker\n• 25.Kxh7+: Bardeleben masadan kalkar, süresi dolar\n\nNot: Oyun Hastings 1895 turnuvasının 10. turunda oynandı (1-0). Bardeleben'in terk etmeden salondan ayrıldığı ve süresinin dolduğu kaynaklarda yazar; \"şapkasını alıp gitti\" bir deyimdir. Steinitz'in sonradan gösterdiği mat yolu zorunlu değildir, Stockfish siyah için daha uzun bir savunma buluyor; konum yine de kayıptır. Hamleler Stockfish ile doğrulandı.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#steinitz",
+      "#satrançtarihi",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "satranç",
+      "satranç nasıl oynanır",
+      "steinitz",
+      "bardeleben",
+      "steinitz bardeleben",
+      "hastings 1895",
+      "satranç tarihi",
+      "ünlü satranç oyunları",
+      "kale fedası",
+      "satranç taktikleri",
+      "steinitz von bardeleben",
+      "chess history"
+    ],
+    "pinnedComment": "Kaleyi şahla almak veziri, vezirle almak c8'deki kaleyi kaybettiriyor. f7 ve h7'de şah zaten alamıyor, çünkü g5'teki at koruyor.",
+    "relatedVideo": "Morphy vezirini verdi: Opera Oyunu (1858)"
+  }
+}

@@ -68,6 +68,11 @@ test('ekran 4 saniyeden uzun durgun kalmaz', () => {
   const an = [0, ...Y.MOVES.flatMap((m) => [m.launch, m.land]), ...Y.SOZLER.map((q) => q.at), ...ISARETLER.map((q) => q.at), ...Y.SIMGELER.flatMap((q) => [q.at, q.cek]), ...Y.ABONE.map((q) => q.at), ...Y.HATLAR.map((q) => q.at), ...Y.RENKLER.map((q) => q.at), Y.T].filter((q) => q >= 0 && q <= Y.T).sort((a, b) => a - b);
   an.forEach((q, i) => i && assert.ok(q - an[i - 1] <= 4, `${an[i - 1].toFixed(1)}–${q.toFixed(1)} sn`));
 });
+const TEMPO_ONCESI = ['sapkasini-aldi']; // kuraldan önce teslim edildi
+test('taşlar 6 saniyeden uzun durmaz, 15 saniyede bir yakın plan gelir', { skip: TEMPO_ONCESI.includes(AD) || S.MOTOR_ORNEGI }, () => {
+  const u = [0, ...Y.MOVES.flatMap((m) => [m.launch, m.land]), Y.T]; for (let i = 0; i < u.length; i += 2) assert.ok(u[i + 1] - u[i] <= 6, `${u[i].toFixed(1)}–${u[i + 1].toFixed(1)} sn: hamle yok`);
+  let son = 0; for (let t = 0; t < Y.T; t += 0.05) { if (Y.kamera(t).d < 20) son = t; assert.ok(t - son <= 15, `${son.toFixed(1)}–${t.toFixed(1)} sn: kamera hep uzakta`); }
+});
 test('film, doğrulanmış senaryoyla (scripts/<ad>.json) aynı oyunu ve aynı metni anlatır', (c) => {
   const f = new URL(`../../scripts/${AD}.json`, import.meta.url); if (S.KISALTMA || S.MOTOR_ORNEGI) return c.skip('kısaltılmış ya da örnek'); assert.ok(existsSync(f), `scripts/${AD}.json yok: önce senaryo doğrulanır`);
   const j = JSON.parse(readFileSync(f, 'utf8')), duz = (s) => s.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();

@@ -88,7 +88,7 @@ Kanal sahibi, on demoda adım adım düzelttirdiği **"Budapeşte Tuzağı" demo
   * hashtag'ler (`#short`/`#shorts` yok)
   * etiketler ("satranç nasıl oynanır" her videoda var)
   * sabit yorum (düz cümle, soru değil)
-  * `KAPAK-STILI.md` şablonuyla iki ChatGPT kapak promptu (A/B)
+  * iki bitmiş kapak (A/B), `KAPAK-STILI.md` stilinde; Claude üretip dosya olarak gönderir, prompt verilmez (1 Ocak 2027)
 * `GECMIS.md`'ye satır eklenir; değişiklikler commit edilip `main`'e gönderilir.
 * Uzun videodan Short kesilecekse uzun videonun sesi kullanılır, görüntü film tarzında yeniden çizilir
   (`SHORTS-STANDARDI.md`, 31 Aralık 2026).

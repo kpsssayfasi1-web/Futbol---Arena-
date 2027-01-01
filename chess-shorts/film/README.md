@@ -10,7 +10,11 @@ node src/verify.js scripts/<ad>.json         # 1. senaryo doğrulanır, seslendi
 cp -r film/videolar/ornek-kafes film/videolar/<ad>   # 2. sahneler (senaryo.mjs) ve görsel işaret (simge.mjs) yazılır; MOTOR_ORNEGI silinir
 node film/uret.mjs <ad> --hazirla            # 3. doğrulama, oklar, hamle değerleri, kurallar, ses, kontrol kareleri (1-2 dakika)
 node film/uret.mjs <ad>                      # 4. output/<ad>.mp4
+node film/uret.mjs <ad> --4k                 #    ya da 4K: output/<ad>-4k.mp4 ve ondan küçültülmüş 1080p output/<ad>.mp4 (1 dakikalık video yaklaşık 2 saat)
 ```
+
+Kapak: `videolar/<ad>/kapak/a.mjs` ve `b.mjs` yazılır (biçimi `sapkasini-aldi/kapak/`), sonra `VIDEO=<ad> node film/kapak.cjs [--taslak]` →
+`output/<ad>-kapak-a.jpg`, `-b.jpg` ve güvenli alanı gösteren `film/cikti/<ad>/kapak-kontrol.png` (1–2 dakika). `--referans`: ChatGPT için 2:3 örnek (`-referans.jpg`). Maskotun pozu `kapak/maskot-a.png` ve `maskot-b.png`'den alınır.
 
 30 saniyelik video 4 çekirdekte yaklaşık 35 dakika sürer, 60 saniyelik yaklaşık 70 dakika; arka planda çalıştırılır. Yarıda kalırsa aynı
 komut kaldığı yerden sürer. Senaryo ya da motor değiştiyse eski kareler kendiliğinden atılır.
@@ -32,7 +36,7 @@ Gerekenler: `npm install`, ffmpeg, Playwright, Stockfish, python3 (`numpy`, `che
 
 * `FEN`, `SEN` (`'w'` ya da `'b'`: izleyicinin tarafı, kamera oradan bakar), `ACILIS_RENGI`
 * `SIMGE = { ad, neden, ses }`: `ses` `'misina'` ya da `'metal'`. `ad` başka videoda kullanılmamış olmalı.
-* `MUZIK = { hava }`: `../../muzik/README.md`'deki havalardan biri
+* `MUZIK = { hava }`: `../../muzik/README.md`'deki havalardan biri. `MUZIK = null`: müziksiz video, yalnız kanal sahibi isterse
 * `SAHNE`: her öğe bir cümle. Zamanlar sahnenin başından saniyedir; bir sahnenin süresi değişince sonrası kendiliğinden kayar.
 
 | Alan | Biçim |
