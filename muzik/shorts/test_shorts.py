@@ -21,9 +21,9 @@ class Parcalar(unittest.TestCase):
                 self.assertIn(len(s[-1]), (8, 16), f"{p} {c}")
                 for satir in s[-1]:
                     for a, notalar, u, v in oku(satir):
-                        self.assertTrue(0 <= a < 16 and u > 0 and 0 < v <= 1 and all(20 < m < 100 for m in notalar), f"{p} {c} {satir}")
+                        self.assertTrue(0 <= a < 16 and u > 0 and 0 < v <= 1 and all(20 < m < 100 and abs(k) <= 12 for m, k in notalar), f"{p} {c} {satir}")
             for c, s in P["davul"].items():
-                self.assertTrue(all(len(k) == 16 for k in s[-1]), f"{p} {c}")
+                self.assertTrue(all(len(k) in (16, 32, 48) for k in s[-1]), f"{p} {c}")
                 C.davul(c)
             self.assertTrue(set(P["son"]) <= set(P["ezgi"]), p)
 
@@ -52,11 +52,11 @@ class Parcalar(unittest.TestCase):
             self.assertLess(db(x[-480:]), -45)
 
     def test_ayni_video_ayni_muzik(self):
-        a, b = (kur("merak", 10, "bir", [6.0]) for _ in range(2))
+        a, b = (kur("rovans", 10, "bir", [6.0]) for _ in range(2))
         self.assertTrue(np.array_equal(a, b))
 
     def test_an_olmadan_da_calar(self):
-        self.assertEqual(len(kur("pusu", 12, "deneme")), 12 * SR)
+        self.assertEqual(len(kur("arena", 12, "deneme")), 12 * SR)
 
 
 if __name__ == "__main__":

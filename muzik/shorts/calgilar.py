@@ -46,11 +46,20 @@ def bitir(y, guc, atak=0.001, birak=0.02):
     return (y * guc / (np.abs(y).max() + 1e-9)).astype(np.float32)
 
 
+def boz(x, kazanc, egik=0.0):
+    """Amfi bozulması. Dört kat sık örnekte yapılır, bu yüzden dijital cızırtı çıkarmaz."""
+    n = 1 << int(np.ceil(np.log2(len(x) + 512)))
+    F = np.fft.rfft(x, n)
+    G = np.zeros(2 * n + 1, complex)
+    G[:len(F)] = F
+    y = np.tanh(kazanc * (np.fft.irfft(G, 4 * n) * 4 + egik))
+    F = np.fft.rfft(y - y.mean())[:n // 2 + 1]
+    return (np.fft.irfft(F, n) / 4)[:len(x)].astype(np.float32)
+
+
 # ---------------- telli çalgılar ----------------
 GOVDE = dict(
-    kontrbas=[(30, -10), (60, 0), (100, 4), (180, 1), (300, 2), (600, -1), (900, 1), (1800, -7), (4000, -20), (9000, -40)],
-    piyano=[(40, -6), (110, 1), (250, 2), (500, 0), (1000, -1), (2200, -4), (4500, -12), (9000, -30)],
-    gitar=[(80, -8), (160, 0), (400, 3), (800, 1), (1600, 0), (3000, -5), (6000, -18), (10000, -36)])
+    piyano=[(40, -6), (110, 1), (250, 2), (500, 0), (1000, -1), (2200, -4), (4500, -12), (9000, -30)])
 
 
 def _tel(f, sn, vurus, B, sonum, parlak, govde, ciftler, r):
@@ -73,22 +82,6 @@ def _tel(f, sn, vurus, B, sonum, parlak, govde, ciftler, r):
 
 
 @lru_cache(4096)
-def kontrbas(midi, sn, guc=1.0, cesit=0):
-    """Parmakla çekilen kontrbas: tok başlangıç, odunsu gövde, perdeye hafifçe alttan oturur."""
-    r, f = zar("kb", midi, cesit), hz(midi)
-    boy = min(sn + 0.10, 1.9)
-    y = _tel(f, boy, 0.17 + r.uniform(-0.02, 0.02), 6e-5, (1.5, 3.6), 7 + 9 * guc, "kontrbas", ((1, 0.75, 1.0), (1.0006, 0.35, 0.45)), r)
-    t = sure(boy)
-    y = y / np.abs(y).max()
-    parmak = bant(r.standard_normal(len(t)).astype(np.float32), 500, 2600) * np.exp(-t * 170)
-    tok = np.sin(PI2 * 118 * t) * np.exp(-t * 48)
-    y = np.tanh(1.5 * (y + 0.10 * parmak + 0.16 * tok)) / 1.5
-    kes = int(sn * SR)
-    y[kes:] *= np.exp(-np.arange(len(y) - kes) / SR * 42)
-    return bitir(y, guc, 0.0015, 0.03)
-
-
-@lru_cache(4096)
 def piyano(midi, sn, guc=1.0, cesit=0):
     """Keçeli piyano: tokmak yumuşak, üç tel birbirine çok yakın akortlu, mekanizmanın hafif tıkırtısı var."""
     r, f = zar("py", midi, cesit), hz(midi)
@@ -104,73 +97,6 @@ def piyano(midi, sn, guc=1.0, cesit=0):
     return bitir(y, guc, 0.003, 0.05)
 
 
-@lru_cache(4096)
-def gitar(midi, sn, guc=1.0, cesit=0):
-    """Avuçla susturulmuş elektro gitar: kısa, kuru, ritim için."""
-    r, f = zar("gt", midi, cesit), hz(midi)
-    boy = min(sn, 0.28) + 0.05
-    y = _tel(f, boy, 0.09, 4e-5, (13, 9), 8 + 8 * guc, "gitar", ((1, 1, 1),), r)
-    t = sure(boy)
-    y = y / np.abs(y).max() + 0.12 * bant(r.standard_normal(len(t)).astype(np.float32), 900, 4200) * np.exp(-t * 220)
-    return bitir(np.tanh(1.8 * y), guc, 0.0008, 0.05)
-
-
-# ---------------- tuşlular ve çubuklar ----------------
-@lru_cache(4096)
-def elektro(midi, sn, guc=1.0, cesit=0):
-    """Elektro piyano (çatal ve manyetik): yumuşak basınca yuvarlak, sert basınca hırıltılı."""
-    r, f = zar("ep", midi, cesit), hz(midi)
-    boy = min(sn + 0.14, 4.0)
-    t = sure(boy)
-    son = 0.75 + max(0, midi - 52) * 0.035
-    x = np.sin(PI2 * f * t) * (0.25 * np.exp(-t * 9) + 0.75 * np.exp(-t * son))
-    catal = 0.10 * np.sin(PI2 * f * 7.03 * t) * np.exp(-t * 16) + 0.05 * np.sin(PI2 * f * 2.005 * t) * np.exp(-t * 3)
-    s = 0.55 + 1.0 * guc
-    y = np.tanh(s * (x + 0.38)) + 0.28 * np.tanh(2.2 * s * x) ** 2 + catal * guc     # manyetiğin eğriliği
-    y = y - np.tanh(s * 0.38)
-    y = y + 0.02 * bant(r.standard_normal(len(t)).astype(np.float32), 300, 1500) * np.exp(-t * 90)
-    kes = int(sn * SR)
-    y[kes:] *= np.exp(-np.arange(len(y) - kes) / SR * 30)
-    return bitir(bant(y, 90, 5200, 12), guc, 0.002, 0.04)
-
-
-def _cubuk(f, sn, oranlar, tokmak, r):
-    t, y = sure(sn), 0
-    for oran, g, d in oranlar:
-        if f * oran < 12000:
-            y = y + g * np.sin(PI2 * f * oran * t + r.uniform(0, 0.3)) * np.exp(-d * t)
-    return y + tokmak * bant(r.standard_normal(len(t)).astype(np.float32), 300, 2400) * np.exp(-t * 130)
-
-
-@lru_cache(4096)
-def vibrafon(midi, sn, guc=1.0, cesit=0):
-    """Vibrafon: metal çubuk, yavaş dalgalanan uzun tını."""
-    r, f = zar("vb", midi, cesit), hz(midi)
-    boy = min(sn + 0.5, 3.6)
-    y = _cubuk(f, boy, ((1, 1, 1.1), (1.0012, 0.25, 0.9), (3.98, 0.22 * guc, 4.5), (9.9, 0.06 * guc, 14)), 0.05, r)
-    t = sure(boy)
-    y *= 1 - 0.20 * (0.5 + 0.5 * np.sin(PI2 * 4.6 * t + r.uniform(0, 1)))
-    kes = int(sn * SR)
-    if kes < len(y):
-        y[kes:] *= np.exp(-np.arange(len(y) - kes) / SR * 8)
-    return bitir(y, guc, 0.0015, 0.08)
-
-
-@lru_cache(4096)
-def marimba(midi, sn, guc=1.0, cesit=0):
-    """Marimba: ahşap çubuk, sıcak ve kısa."""
-    r, f = zar("mr", midi, cesit), hz(midi)
-    d = 4.2 * 2 ** ((midi - 60) / 20)
-    return bitir(_cubuk(f, 1.1, ((1, 1, d), (3.93, 0.20 * guc + 0.05, d * 3.4), (9.3, 0.07 * guc, d * 8)), 0.14, r), guc, 0.001, 0.1)
-
-
-@lru_cache(4096)
-def cam(midi, sn, guc=1.0, cesit=0):
-    """Cam gibi ince pırıltı: ezginin arkasında, nadiren."""
-    r, f = zar("cm", midi, cesit), hz(midi)
-    return bitir(_cubuk(f, 2.2, ((1, 1, 2.0), (2.0, 0.3, 2.6), (3.01, 0.16, 4), (5.4, 0.08, 7)), 0.02, r), guc, 0.003, 0.3)
-
-
 # ---------------- analog synth ----------------
 def _suzgec(f, fc, rez):
     """Dört kutuplu analog süzgecin büyüklüğü."""
@@ -179,7 +105,7 @@ def _suzgec(f, fc, rez):
 
 
 @lru_cache(4096)
-def analog(midi, sn, guc=1.0, cesit=0, dalga="testere", ac=1800, kapa=400, hiz=9.0, rez=1.2, kat=3, acik=9, atak=0.004, birak=0.09, tut=0.8, yan=0):
+def analog(midi, sn, guc=1.0, cesit=0, dalga="testere", ac=1800, kapa=400, hiz=9.0, rez=1.2, kat=3, acik=9, atak=0.004, birak=0.09, tut=0.8, yan=0, kay=0, titre=0.0):
     """Analog synth: süzgeç zarfla açılıp kapanır. Bant dışı ses hiç üretilmez, bu yüzden dijital cızırtı olmaz."""
     r, f = zar("an", midi, cesit, yan, dalga), hz(midi)
     boy = sn + birak
@@ -188,7 +114,9 @@ def analog(midi, sn, guc=1.0, cesit=0, dalga="testere", ac=1800, kapa=400, hiz=9
     fc = kapa + (ac * (0.55 + 0.45 * guc) - kapa) * np.exp(-hiz * tk) * np.minimum(1, tk / max(atak, 1e-3) + 0.02)
     N = int(min(44, 9000 / f, 6 * max(ac, kapa) / f + 3))
     sapma = np.linspace(-acik, acik, kat) if kat > 1 else np.zeros(1)
-    faz = [(PI2 * f * 2 ** (c / 1200) * t, r.uniform(0, PI2)) for c in sapma + r.uniform(-1, 1, len(sapma))]
+    yol = kay * np.clip((t - 0.45 * sn) / (0.35 * sn), 0, 1) + titre * np.sin(PI2 * 5.4 * t) * np.clip((t - 0.18) / 0.25, 0, 1)
+    ana = (PI2 * f * np.cumsum(2.0 ** (yol / 12)) / SR).astype(np.float64)
+    faz = [(ana * 2 ** (c / 1200), r.uniform(0, PI2)) for c in sapma + r.uniform(-1, 1, len(sapma))]
     y, ti = np.zeros(len(t), np.float32), np.arange(len(t)) / 256
     for h in range(1, N + 1):
         if dalga == "kare" and h % 2 == 0:
@@ -203,32 +131,88 @@ def analog(midi, sn, guc=1.0, cesit=0, dalga="testere", ac=1800, kapa=400, hiz=9
     return bitir(np.tanh(1.1 * y / np.abs(y).max() * 1.2) * zarf, guc, 0.001, 0.01)
 
 
-def sentbas(midi, sn, guc=1.0, cesit=0):
-    """Tok synth bas: altta sinüs gövde, üstte süzgeçli testere (telefonda da duyulsun diye)."""
-    ust = analog(midi, sn, guc, cesit, "testere", 1100, 220, 13, 1.6, 2, 5, 0.003, 0.05, 0.85)
-    t = np.arange(len(ust), dtype=np.float32) / SR
-    zarf = np.minimum(1, t / 0.004) * np.where(t < sn, 1, np.exp(-np.maximum(0, t - sn) * 70))
-    return bitir(0.65 * np.sin(PI2 * hz(midi) * t) * zarf + 0.6 * ust / guc, guc, 0.002, 0.01)
+def _govde(midi, boy, sn, kay=0, birak=70):
+    t = sure(boy)[:int(boy * SR)]
+    yol = kay * np.clip((t - 0.45 * sn) / (0.35 * sn), 0, 1)
+    return np.sin(PI2 * hz(midi) * np.cumsum(2.0 ** (yol / 12)) / SR) * np.minimum(1, t / 0.004) * np.exp(-np.maximum(0, t - sn) * birak)
 
 
-def nabiz(midi, sn, guc=1.0, cesit=0):
-    """Gerilim nabzı: kısa, kapalı, koyu kare dalga."""
-    return analog(midi, min(sn, 0.16), guc, cesit, "kare", 900, 180, 20, 2.4, 2, 6, 0.003, 0.07, 0.7)
+@lru_cache(4096)
+def kosan(midi, sn, guc=1.0, cesit=0):
+    """Koşan bas: sert, kısa, at nalı gibi."""
+    u = analog(midi, min(sn, 0.17), guc, cesit, "testere", 2300, 260, 22, 2.2, 2, 7, 0.002, 0.04, 0.9)
+    return bitir(0.55 * boz(u / guc, 2.6, 0.1) + 0.55 * _govde(midi, len(u) / SR, min(sn, 0.17)), guc, 0.0015, 0.01)
+
+
+@lru_cache(4096)
+def fuzz(midi, sn, guc=1.0, cesit=0):
+    """Bozulmuş bas: hırlayan orta sesler, altında temiz gövde. Telefonda da sert duyulur."""
+    u = analog(midi, sn, guc, cesit, "testere", 3200, 300, 8, 3.2, 3, 14, 0.002, 0.05, 1.0)
+    k = analog(midi + 12, sn, guc, cesit, "kare", 2200, 350, 11, 2.0, 2, 9, 0.002, 0.05, 0.9)
+    y = boz(u / guc + 0.45 * k / guc, 7.0, 0.12)
+    y = suz(y, [(60, -24), (110, -6), (200, 0), (700, 2), (1500, 1), (3200, -3), (5500, -14), (9000, -34)])
+    return bitir(y / np.abs(y).max() * 0.75 + 0.6 * _govde(midi, len(u) / SR, sn), guc, 0.001, 0.01)
+
+
+@lru_cache(4096)
+def hiddet(midi, sn, guc=1.0, cesit=0):
+    """Uzun, akortları birbirini döven karanlık bas: içeriden kaynayan öfke."""
+    u = analog(midi, sn, guc, cesit, "testere", 1100, 700, 0.9, 0.8, 4, 24, 0.02, 0.10, 1.0)
+    return bitir(suz(boz(u / guc, 3.0, 0.1), [(50, -20), (100, -3), (200, 0), (900, 0), (2500, -8), (6000, -30)]), guc, 0.01, 0.03)
+
+
+@lru_cache(4096)
+def sekiz(midi, sn, guc=1.0, cesit=0, kay=0):
+    """808: uzun, kalın bas davul; notadan notaya kayar."""
+    boy = sn + 0.05
+    t = sure(boy)
+    yol = kay * np.clip((t - 0.5 * sn) / (0.28 * sn), 0, 1) + 14 * np.exp(-t * 60)
+    y = np.sin(PI2 * hz(midi) * np.cumsum(2.0 ** (yol / 12)) / SR) * np.exp(-t * 1.5) * np.exp(-np.maximum(0, t - sn) * 90)
+    return bitir(np.tanh(2.6 * (y + 0.12)) - np.tanh(2.6 * 0.12) + 0.10 * np.sin(PI2 * hz(midi + 12) * t) * np.exp(-t * 4), guc, 0.001, 0.02)
+
+
+@lru_cache(4096)
+def rakip_a(midi, sn, guc=1.0, cesit=0, kay=0):
+    """Düellonun birinci sesi: keskin kare dalga."""
+    u = analog(midi, sn, guc, cesit, "kare", 4200, 1300, 5, 1.0, 2, 7, 0.004, 0.08, 0.85, 0, kay, 0.18)
+    return bitir(boz(u / guc, 1.8, 0.15), guc, 0.002, 0.02)
+
+
+@lru_cache(4096)
+def rakip_b(midi, sn, guc=1.0, cesit=0, kay=0):
+    """Düellonun ikinci sesi: geniş, yırtıcı testere."""
+    u = analog(midi, sn, guc, cesit, "testere", 4600, 1500, 5, 0.7, 5, 17, 0.004, 0.08, 0.85, 0, kay, 0.15)
+    return bitir(boz(u / guc, 1.6), guc, 0.002, 0.02)
+
+
+@lru_cache(4096)
+def sizi(midi, sn, guc=1.0, cesit=0, kay=0):
+    """Uzun, yakıcı ezgi: bozulmuş testere, geç gelen titretme."""
+    u = analog(midi, sn, guc, cesit, "testere", 3000, 1500, 2.5, 1.2, 3, 12, 0.02, 0.16, 0.95, 0, kay, 0.28)
+    return bitir(suz(boz(u / guc, 4.0, 0.1), [(120, -12), (300, 0), (1500, 1), (3500, -2), (7000, -16), (12000, -34)]), guc, 0.01, 0.04)
+
+
+def ates(midi, sn, guc=1.0, cesit=0):
+    """Kısa, sinirli synth: durmadan dönen onaltılıklar."""
+    return analog(midi, min(sn, 0.12), guc, cesit, "testere", 3400, 420, 26, 1.6, 2, 8, 0.002, 0.06, 0.6)
 
 
 def vurgu(midi, sn, guc=1.0, cesit=0):
-    """Sıcak akor vuruşu: çabuk kapanan süzgeç."""
-    return analog(midi, sn, guc, cesit, "testere", 2600, 420, 11, 0.9, 3, 11, 0.004, 0.12, 0.7)
-
-
-def pluk(midi, sn, guc=1.0, cesit=0):
-    """Kısa parlak synth: ezgi için."""
-    return analog(midi, min(sn, 0.2), guc, cesit, "kare", 3000, 500, 17, 0.8, 2, 6, 0.002, 0.14, 0.4)
+    """Sert akor vuruşu."""
+    return analog(midi, sn, guc, cesit, "testere", 3800, 600, 8, 0.9, 4, 15, 0.003, 0.10, 0.85)
 
 
 def ortu(midi, sn, guc=1.0, cesit=0, yan=0):
-    """Geniş ve yumuşak zemin."""
-    return analog(midi, sn, guc, cesit, "testere", 900, 480, 0.8, 0.3, 3, 10, min(0.5, sn * 0.3), min(0.9, sn * 0.5), 1.0, yan)
+    """Geniş, koyu zemin."""
+    return analog(midi, sn, guc, cesit, "testere", 1100, 650, 0.6, 0.3, 4, 14, min(0.2, sn * 0.2), min(0.5, sn * 0.4), 1.0, yan)
+
+
+@lru_cache(4096)
+def kampana(midi, sn, guc=1.0, cesit=0):
+    """Davul makinesinin metal çanı: soğuk, inatçı."""
+    t, f = sure(0.42), hz(midi)
+    y = np.sin(PI2 * f * t) + 0.6 * np.sin(PI2 * 1.481 * f * t) + sum(np.sin(PI2 * k * q * f * t) * g / k for k in (3, 5) for q, g in ((1, 0.9), (1.481, 0.6)) if k * q * f < 9000)
+    return bitir(boz((y * (0.6 * np.exp(-t * 30) + 0.4 * np.exp(-t * 9))).astype(np.float32), 1.2), guc, 0.001, 0.1)
 
 
 # ---------------- davullar ----------------
@@ -248,52 +232,70 @@ def _tekme(r, sn, ust, alt, hizli, sonum, tik, guc):
 def davul(ad, guc=1.0, cesit=0):
     r = zar("dv", ad, cesit)
     u = r.uniform
-    if ad == "kece":                                              # yumuşak tokmaklı büyük davul
-        return _tekme(r, 0.36, 130, 52, 34, 12 + u(-1, 1), 0.05, guc)
-    if ad == "tekme":                                             # elektronik, sıkı
-        return _tekme(r, 0.34, 240, 49, 42, 10 + u(-0.5, 0.5), 0.16, guc)
-    if ad == "derin":                                             # gerilimin ağır vuruşu
-        return _tekme(r, 0.8, 110, 40, 22, 5, 0.05, guc)
-    if ad == "siklatma":                                          # parmak şıklatma: iki çok yakın çarpma
-        t = sure(0.16)
-        g = _gurultu(r, t)
-        e = np.exp(-t * 120) + 0.8 * np.where(t > 0.011, np.exp(-(t - 0.011) * 62), 0)
-        y = (bant(g, 1500 + u(-80, 80), 2700) + 0.45 * bant(g, 3200, 6000)) * e + 0.25 * np.sin(PI2 * (1950 + u(-60, 60)) * t) * np.exp(-t * 95)
-        return bitir(y, guc, 0.0006, 0.03)
-    if ad == "alkis":
-        t = sure(0.3)
-        e = sum(np.where(t > d, np.exp(-(t - d) * 190), 0) for d in (0, 0.010 + u(0, 0.002), 0.021)) + np.where(t > 0.03, 0.7 * np.exp(-(t - 0.03) * 24), 0)
-        return bitir(bant(_gurultu(r, t), 850, 4200) * e, guc, 0.0008, 0.04)
-    if ad == "kenar":                                             # trampetin kenarı: kuru tahta
-        t = sure(0.12)
-        y = sum(g * np.sin(PI2 * f * (1 + u(-0.01, 0.01)) * t) * np.exp(-t * d) for f, g, d in ((430, 0.7, 55), (1120, 0.8, 75), (1730, 1, 95), (2650, 0.5, 120)))
-        return bitir(y + 0.35 * bant(_gurultu(r, t), 1500, 6000) * np.exp(-t * 200), guc, 0.0004, 0.03)
-    if ad == "firca":                                             # fırçayla trampet
-        t = sure(0.22)
-        y = bant(_gurultu(r, t), 1100, 7500) * np.minimum(1, t / 0.012) * np.exp(-t * 20)
-        return bitir(y + 0.25 * np.sin(PI2 * 205 * t) * np.exp(-t * 34), guc, 0.002, 0.05)
-    if ad in ("zil", "zilac"):                                    # kapalı ve açık zil: uyumsuz metal tınılar ve hava
-        t = sure(0.07 if ad == "zil" else 0.34)
-        d = 75 + u(-8, 8) if ad == "zil" else 11
+    if ad == "tekme":                                             # sıkı, göğse vuran
+        return bitir(boz(_tekme(r, 0.36, 290, 50, 40, 9 + u(-0.4, 0.4), 0.30, 1.0), 1.7), guc, 0.0008, 0.05)
+    if ad == "derin":                                             # ağır vuruş, uzun kuyruk
+        return bitir(boz(_tekme(r, 0.9, 170, 43, 24, 4.2, 0.22, 1.0), 1.6), guc, 0.0008, 0.1)
+    if ad == "ayak":                                              # tribünde yere vuran ayaklar
+        t, y = sure(0.45), 0
+        for _ in range(7):
+            d, f = u(0, 0.022), u(62, 96)
+            y = y + np.where(t > d, np.sin(PI2 * f * (t - d) + 2.2 * (1 - np.exp(-np.maximum(0, t - d) * 50))) * np.exp(-np.maximum(0, t - d) * u(13, 19)), 0)
+        g = bant(_gurultu(r, t), 120, 900) * np.exp(-t * 26) + 0.3 * bant(_gurultu(r, t), 900, 4000) * np.exp(-t * 70)
+        return bitir(np.tanh(0.8 * y + 1.1 * g), guc, 0.001, 0.08)
+    if ad == "tokat":                                             # trampet: tok gövde, çatlayan üst
+        t = sure(0.30)
+        f = 196 * (1 + 0.5 * np.exp(-t * 90))
+        y = 0.9 * np.sin(PI2 * np.cumsum(f) / SR) * np.exp(-t * 24) + 0.4 * np.sin(PI2 * 331 * t) * np.exp(-t * 32)
+        y = y + (0.9 * bant(_gurultu(r, t), 1500, 9000) * np.exp(-t * 19) + 0.5 * bant(_gurultu(r, t), 3000, 12000) * np.exp(-t * 160))
+        return bitir(np.tanh(1.9 * y), guc, 0.0006, 0.06)
+    if ad == "dev":                                               # kocaman trampet: yankısı birden kesilir
+        t = sure(0.42)
+        y = 1.0 * np.sin(PI2 * np.cumsum(165 * (1 + 0.6 * np.exp(-t * 60))) / SR) * np.exp(-t * 15) + 1.0 * bant(_gurultu(r, t), 700, 8000) * np.exp(-t * 11)
+        kapi = np.where(t < 0.27, 1, np.exp(-(t - 0.27) * 60))
+        return bitir(np.tanh(2.2 * y) * kapi, guc, 0.0008, 0.04)
+    if ad == "alkis":                                             # kalabalık alkış
+        t = sure(0.34)
+        e = sum(np.where(t > d, np.exp(-np.maximum(0, t - d) * 170), 0) for d in (0, 0.009 + u(0, 0.003), 0.019, 0.027)) + np.where(t > 0.03, 0.8 * np.exp(-np.maximum(0, t - 0.03) * 19), 0)
+        return bitir(np.tanh(1.6 * bant(_gurultu(r, t), 800, 5200) * e), guc, 0.0008, 0.05)
+    if ad == "celik":                                             # demire vuran demir
+        t = sure(0.6)
+        y = sum(g * np.sin(PI2 * f * (1 + u(-0.004, 0.004)) * t + u(0, 6)) * np.exp(-t * d) for f, g, d in ((412, 1, 9), (655, 0.9, 11), (1093, 0.9, 13), (1607, 0.7, 17), (2390, 0.6, 22), (3710, 0.5, 30), (5230, 0.3, 40)))
+        return bitir(np.tanh(1.5 * y) + 0.5 * bant(_gurultu(r, t), 1500, 8000) * np.exp(-t * 90), guc, 0.0005, 0.1)
+    if ad in ("zil", "zilac", "carpma"):                          # kapalı zil, açık zil, çarpma zili
+        t = sure(dict(zil=0.07, zilac=0.30, carpma=2.2)[ad])
+        d = dict(zil=78 + u(-8, 8), zilac=12, carpma=2.1)[ad]
         m = sum(np.sign(np.sin(PI2 * f * (1 + u(-0.004, 0.004)) * t + u(0, 6))) for f in (2050, 3040, 3690, 5220, 5400, 8000))
-        y = (suz(m.astype(np.float32), [(3000, -60), (7000, -3), (9000, 0), (13000, -4), (20000, -24)]) * 0.35 + bant(_gurultu(r, t), 7000, 13000)) * np.exp(-t * d)
+        alt = 3500 if ad == "carpma" else 7000
+        y = (suz(m.astype(np.float32), [(alt / 2.4, -60), (alt, -3), (9000, 0), (13000, -4), (20000, -24)]) * 0.35 + bant(_gurultu(r, t), alt, 13000)) * np.exp(-t * d)
         return bitir(y, guc, 0.0008, 0.015)
-    if ad == "cay":                                               # yumurta marakas
-        t = sure(0.09)
-        tepe = 0.022 + u(-0.004, 0.004)
-        return bitir(bant(_gurultu(r, t), 5000, 11000) * np.where(t < tepe, (t / tepe) ** 2, np.exp(-(t - tepe) * 70)), guc, 0.002, 0.02)
-    if ad in ("tik", "tak"):                                      # saat: iki farklı küçük tahta
-        t, f = sure(0.07), 2380 if ad == "tik" else 1820
-        y = np.sin(PI2 * f * (1 + u(-0.003, 0.003)) * t) * np.exp(-t * 140) + 0.5 * np.sin(PI2 * f * 1.62 * t) * np.exp(-t * 190)
-        return bitir(y + 0.3 * bant(_gurultu(r, t), 2500, 7000) * np.exp(-t * 400), guc, 0.0004, 0.02)
+    if ad == "tik":                                               # kuru tik: geri sayan
+        t = sure(0.06)
+        return bitir(np.sin(PI2 * 2380 * t) * np.exp(-t * 150) + 0.4 * bant(_gurultu(r, t), 2500, 8000) * np.exp(-t * 350), guc, 0.0004, 0.02)
     if ad in ("tom", "altom"):
-        return _tekme(r, 0.5, 190 if ad == "tom" else 140, 98 if ad == "tom" else 70, 16, 9, 0.06, guc)
-    if ad == "parmak":                                            # bongo benzeri, parmakla
-        t, f = sure(0.16), 310 + u(-6, 6)
-        y = np.sin(PI2 * np.cumsum(f * (1 + 0.25 * np.exp(-t * 90))) / SR) * np.exp(-t * 30)
-        return bitir(y + 0.2 * bant(_gurultu(r, t), 900, 4000) * np.exp(-t * 180), guc, 0.0006, 0.04)
+        y = _tekme(r, 0.55, 210 if ad == "tom" else 150, 104 if ad == "tom" else 72, 15, 8, 0.14, 1.0)
+        return bitir(boz(y, 1.5), guc, 0.0008, 0.08)
     raise KeyError(ad)
 
 
-CALGI = dict(kontrbas=kontrbas, piyano=piyano, gitar=gitar, elektro=elektro, vibrafon=vibrafon, marimba=marimba, cam=cam, sentbas=sentbas,
-             nabiz=nabiz, vurgu=vurgu, pluk=pluk, ortu=ortu)
+@lru_cache(64)
+def yukselis(sn):
+    """Vuruştan önce kabaran hava: gittikçe tizleşir ve birden kesilir."""
+    r, t = zar("yukselis"), sure(sn)
+    k = t / sn
+    g = _gurultu(r, t)
+    y = sum(bant(g, 300 * 2 ** q, 600 * 2 ** q) * np.exp(-((k * 5 - q) ** 2) / 1.3) for q in range(5))
+    ton = np.sin(PI2 * np.cumsum(180 * 2 ** (2.2 * k)) / SR) * 0.25
+    return bitir((y / np.abs(y).max() + ton) * k ** 2.2, 1.0, 0.01, 0.012)
+
+
+@lru_cache(8)
+def carpis():
+    """Dönüşün ve matın vuruşu: derin düşen gövde ve çarpma zili."""
+    t = sure(2.2)
+    y = np.sin(PI2 * np.cumsum(32 + 90 * np.exp(-t * 9)) / SR) * np.exp(-t * 2.6)
+    return bitir(boz(y.astype(np.float32), 1.8) + 0.16 * davul("carpma")[:len(t)], 1.0, 0.001, 0.2)
+
+
+CALGI = dict(piyano=piyano, kosan=kosan, fuzz=fuzz, hiddet=hiddet, sekiz=sekiz, rakip_a=rakip_a, rakip_b=rakip_b, sizi=sizi, ates=ates, vurgu=vurgu,
+             ortu=ortu, kampana=kampana)

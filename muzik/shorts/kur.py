@@ -16,11 +16,13 @@ import calgilar as C                                                     # noqa:
 from parcalar import PARCALAR                                            # noqa: E402
 
 SR, DUZEY = C.SR, 0.12
-SUS = 0.42                 # dönüşten ve mattan önceki en kısa sessizlik (sn)
+SUS = 0.36                 # dönüşten ve mattan önceki en kısa sessizlik (sn)
 TEMPO_PAYI = 0.05          # parça en çok bu kadar hızlı ya da yavaş çalınır
 BITIS = 1.7                # son akorun çınlaması için en az süre (sn)
+BASLAR = ("kosan", "fuzz", "hiddet", "sekiz")
+VURAN = ("tekme", "derin", "ayak")
 PERDE = (-2, -1, 0, 1, 2)  # aynı parça başka videoda başka tondan çalınır
-HEDEF = ((40, 80, -9), (80, 160, -6), (160, 320, -6.5), (320, 640, -6), (640, 1250, -9), (1250, 2500, -13), (2500, 5000, -17), (5000, 10000, -20), (10000, 18000, -26))
+HEDEF = ((40, 80, -6.5), (80, 160, -5.5), (160, 320, -7.5), (320, 640, -7.5), (640, 1250, -9.5), (1250, 2500, -12), (2500, 5000, -14.5), (5000, 10000, -17), (10000, 18000, -21))
 NOTA = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 
 
@@ -29,12 +31,18 @@ def midi(ad):
     return NOTA[h] + {"#": 1, "b": -1, "": 0}[isaret] + 12 * (int(okt) + 1)
 
 
+def perdeler(ad):
+    """'C2' → (36, 0); 'C2>Eb2' → (36, 3): nota çalarken üç yarım ses kayar."""
+    a, _, b = ad.partition(">")
+    return midi(a), midi(b) - midi(a) if b else 0
+
+
 def oku(satir):
-    """'0 D2 3 9; ...' → [(adım, [midi], uzunluk, şiddet 0-1)]"""
+    """'0 D2 3 9; ...' → [(adım, [(midi, kayma)], uzunluk, şiddet 0-1)]"""
     out = []
     for p in filter(None, (s.strip() for s in satir.split(";"))):
         a, n, u, v = p.split()
-        out.append((int(a), [midi(x) for x in n.split("+")], int(u), int(v) / 9))
+        out.append((int(a), [perdeler(x) for x in n.split("+")], int(u), int(v) / 9))
     return out
 
 
@@ -83,49 +91,67 @@ def koy(iz, y, t, g=1.0):
         iz[i:i + len(y)] += y * g
 
 
+def nota(c, m, kay, boy, v, cesit, q):
+    if c == "ortu":
+        return C.ortu(m, boy, v, 0, q)
+    return C.CALGI[c](m, boy, v, cesit, kay) if kay else C.CALGI[c](m, boy, v, cesit)
+
+
+def ezgi_cal(P, c, el, perde, bpm, olculer, son_akor, anlar, n):
+    gir, satirlar = P["ezgi"][c][0], P["ezgi"][c][-1]
+    kanal, adim, notalar = 2 if c == "ortu" else 1, 15 / bpm, [oku(s) for s in satirlar]
+    iz = np.zeros((kanal, n), np.float32)
+    for t, sinir, no, d in olculer:
+        for a, ms, u, v in notalar[no % len(notalar)] if d >= gir else ():
+            at = t + (a + (P["salla"] if a % 2 else 0)) * adim
+            if at > sinir - 0.03:
+                continue
+            boy = round(min(u * adim * 0.97, sinir - at), 3)
+            v = round(float(np.clip(v * el.uniform(0.95, 1.04), 0.1, 1)), 1)
+            oyna = el.uniform(-0.002, 0.003)
+            for m, kay in ms:
+                for q in range(kanal):
+                    koy(iz[q], nota(c, m + perde, kay, boy, v, int(el.integers(3)), q), at + oyna, v ** 0.5 / len(ms) ** 0.5)
+    if c in P["son"]:                                                 # matın ve kapanışın akoru
+        akor = [perdeler(x)[0] for x in P["son"][c].split("+")]
+        for t in [*anlar[-1:], son_akor]:
+            for m in akor:
+                for q in range(kanal):
+                    koy(iz[q], nota(c, m + perde, 0, min(1.6, n / SR - t), 1.0, 1, q), t, 1 / len(akor) ** 0.5)
+    return iz
+
+
+def davul_cal(P, c, el, bpm, olculer, anlar, n, vur):
+    gir, kalip = P["davul"][c][0], P["davul"][c][-1]
+    iz = np.zeros((1, n), np.float32)
+    for t, sinir, no, d in olculer:
+        if d < gir or t in anlar[-1:]:                                # matta yalnız akor çınlar, ritim bir ölçü sonra döner
+            continue
+        k = kalip[no % len(kalip)]
+        for a, h in enumerate(k):
+            at = t + (a + (P["salla"] if len(k) == 16 and a % 2 else 0)) * 240 / bpm / len(k)
+            if h == "." or at > sinir - 0.03:
+                continue
+            v = int(h) / 9 * el.uniform(0.94, 1.0)
+            koy(iz[0], C.davul(c, 1.0, int(el.integers(6))), at + (el.uniform(-0.0015, 0.002) if c not in VURAN else 0), v ** 1.4)
+            if c in VURAN:
+                vur.append(at)
+    return iz
+
+
 def cal(P, ad, perde, bpm, olculer, son_akor, anlar, dur):
-    n, adim, izler, vur = int(dur * SR), 15 / bpm, {}, []
-    el = C.zar("el", ad)
-    an_ = lambda t, a: t + (a + (P["salla"] if a % 2 else 0)) * adim
-    for c, (gir, *_, satirlar) in P["ezgi"].items():
-        kanal = 2 if c == "ortu" else 1
-        iz, notalar = np.zeros((kanal, n), np.float32), [oku(s) for s in satirlar]
-        for t, sinir, no, d in olculer:
-            if d < gir:
-                continue
-            for a, ms, u, v in notalar[no % len(notalar)]:
-                at = an_(t, a)
-                if at > sinir - 0.03:
-                    continue
-                boy = round(min(u * adim * 0.96, sinir - at), 3)
-                v = round(float(np.clip(v * el.uniform(0.93, 1.05), 0.1, 1)), 1)
-                kay = el.uniform(-0.004, 0.006) + (0.004 if "bas" in c else 0)
-                for j, m in enumerate(ms):
-                    for q in range(kanal):
-                        y = C.ortu(m + perde, boy, v, 0, q) if c == "ortu" else C.CALGI[c](m + perde, boy, v, int(el.integers(3)))
-                        koy(iz[q], y, at + kay + 0.005 * j * (c != "vurgu"), 1 / len(ms) ** 0.5)
-        if c in P["son"]:
-            for t in [*anlar[-1:], son_akor]:
-                for j, m in enumerate([midi(x) for x in P["son"][c].split("+")]):
-                    for q in range(kanal):
-                        boy = min(2.0, dur - t)
-                        y = C.ortu(m + perde, boy, 0.7, 0, q) if c == "ortu" else C.CALGI[c](m + perde, boy, 0.9, 1)
-                        koy(iz[q], y, t + 0.012 * j, 1 / len(P["son"][c].split("+")) ** 0.5)
-        izler[c] = iz
-    for c, (gir, *_, kalip) in P["davul"].items():
-        iz = np.zeros((1, n), np.float32)
-        for t, sinir, no, d in olculer:
-            if d < gir or len(olculer) and t in anlar[-1:]:             # matta yalnız akor çınlar, ritim bir ölçü sonra döner
-                continue
-            for a, h in enumerate(kalip[no % len(kalip)]):
-                at = an_(t, a)
-                if h == "." or at > sinir - 0.03:
-                    continue
-                v = round(int(h) / 9 * el.uniform(0.92, 1.0), 2)
-                koy(iz[0], C.davul(c, 1.0, int(el.integers(6))), at + el.uniform(-0.002, 0.003) * (c not in ("kece", "tekme", "derin")), v ** 1.3)
-                if c in ("kece", "tekme"):
-                    vur.append(at)
-        izler[c] = iz
+    n, izler, vur, el = int(dur * SR), {}, [], C.zar("el", ad)
+    for c in P["ezgi"]:
+        izler[c] = ezgi_cal(P, c, el, perde, bpm, olculer, son_akor, anlar, n)
+    for c in P["davul"]:
+        izler[c] = davul_cal(P, c, el, bpm, olculer, anlar, n, vur)
+    gecis = np.zeros((1, n), np.float32)                              # vuruştan önce kabaran hava, vuruşta çarpma
+    koy(gecis[0], C.carpis(), 0.0, 0.55)                              # ilk saniyede dikkat çeker
+    for an in anlar:
+        sinir, boy = max(o[1] for o in olculer if o[0] < an - 0.01), round(min(480 / bpm, 3.2), 2)
+        koy(gecis[0], C.yukselis(boy), sinir - boy, 0.35)
+        koy(gecis[0], C.carpis(), an, 1.0)
+    izler["gecis"] = gecis
     return izler, vur
 
 
@@ -198,7 +224,16 @@ def tini_dengesi(x):
     return C.suz(x.T, [((a * b) ** 0.5, float(np.clip(0.75 * q, -5, 5))) for (a, b, _), q in zip(HEDEF, fark)]).T
 
 
-def karistir(P, izler, vur, bpm, dur):
+def acilis(x, n, ilk):
+    """Giriş kapalı ve boğuk başlar, ilk dönüşe doğru açılır: dönüşte bütün sesler birden önüne gelir."""
+    if not ilk:
+        return x
+    boguk = C.suz(x.T, [(20, 0), (700, 0), (1400, -7), (3000, -18), (8000, -34)]).T
+    k = np.interp(np.arange(n) / SR, [0, 0.75 * ilk, ilk - 0.5], [0.50, 0.85, 1.0]).astype(np.float32)
+    return boguk * (1 - k) + x * k
+
+
+def karistir(P, izler, vur, bpm, dur, ilk):
     n = int(dur * SR)
     kisma = np.ones(n, np.float32)
     b = int(0.24 * SR)
@@ -207,6 +242,7 @@ def karistir(P, izler, vur, bpm, dur):
         i = int(t * SR)
         kisma[i:i + b] = np.minimum(kisma[i:i + b], egri[:max(0, n - i)])
     kuru, oda, salon, yank = (np.zeros((2, n), np.float32) for _ in range(4))
+    P = {**P, "davul": {**P["davul"], "gecis": (1, -3, 0, 0.05, 0.12, None)}}
     for grup in ("ezgi", "davul"):
         for c, s in P[grup].items():
             iz = izler[c]
@@ -219,7 +255,7 @@ def karistir(P, izler, vur, bpm, dur):
             x = x * np.array([[np.cos((pan + 1) * np.pi / 4)], [np.sin((pan + 1) * np.pi / 4)]], np.float32) * 1.414
             if grup == "ezgi":
                 x = x * kisma
-                if "bas" not in c:                                     # basa yer açılır
+                if c not in BASLAR:                                     # basa yer açılır
                     x = C.suz(x.T, [(40, -36), (110, -12), (190, 0), (20000, 0)]).T
             kuru += x
             oda += x * o
@@ -228,10 +264,12 @@ def karistir(P, izler, vur, bpm, dur):
                 yank += yanki(x.mean(0), 45 / bpm) * yn
     islak = C.suz((evris(oda, oda_yap(0.45, 0.7, 0.002, 1)) * 1.3 + evris(salon + 0.3 * yank, oda_yap(1.7, 0.45, 0.018, 2)) * 1.3).T, [(60, -40), (220, -3), (350, 0), (6000, 0), (12000, -9)]).T
     x = kuru + islak + yank
+    x = acilis(x, n, ilk)
     x = sikistir(x / np.sqrt((x ** 2).mean()) * 0.16)
     x = C.suz(x.T, [(24, -40), (38, -4), (60, 0), (250, -1), (600, 1), (1500, 0.5), (2600, -1.5), (4000, -1), (7000, 1), (12000, 1), (17000, -12)]).T
     x = tini_dengesi(x)
-    return np.tanh(1.15 * x / np.percentile(np.abs(x), 99.9) * 0.8)
+    x = P["sert"] * x / np.percentile(np.abs(x), 99.9)
+    return np.stack([C.boz(k, 0.9) for k in x])
 
 
 def kur(parca, dur, ad="", anlar=(), ayrinti=False):
@@ -246,7 +284,7 @@ def kur(parca, dur, ad="", anlar=(), ayrinti=False):
     perde = int(C.zar("perde", ad).choice(PERDE))
     olculer, son_akor = duzen(bpm, dur, anlar)
     izler, vur = cal(P, f"{parca}-{ad}", perde, bpm, olculer, son_akor, anlar, dur)
-    x = karistir(P, izler, vur, bpm, dur).T.astype(np.float32)
+    x = karistir(P, izler, vur, bpm, dur, anlar[0] if anlar else 0).T.astype(np.float32)
     f = int(0.5 * SR)
     x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
     x[:96] *= np.linspace(0, 1, 96, dtype=np.float32)[:, None]
