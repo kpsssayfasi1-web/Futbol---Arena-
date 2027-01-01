@@ -16,7 +16,7 @@ export const SAHNE = [
   { sure: SURE['03'], ses: ['03'], mood: [[0.2, 'smug']],
     soz: [[0.15, k('03', 4) - 0.05, 'VEZİR GİDER'], [k('03', 4), SURE['03'], 'KALE GİDER']], isaret: [[0.2, k('03', 4) - 0.05, 'tehdit', 'd7'], [k('03', 4), SURE['03'], 'tehdit', 'c8']] },
   { sure: Math.max(son('04', 0.3), k('04', 4) + 1.1), ses: ['04'], mood: [[0.2, 'neutral'], [k('04', 4), 'smile']], hamle: [[22, 'Kf8', 'e8', 'f8', k('04', 4) - 0.1, k('04', 4) + 0.45]] },
-  { sure: son('05', 0.35), ses: ['05'], mood: [[0.2, 'smile'], [k('05', 4), 'neutral']], renk: ['zumrut', 0.05, 'f8'], soz: [[0.1, k('05', 4) - 0.1, 'HASTINGS 1895'], [k('05', 4), son('05', 0.1), 'RAKİP']],
+  { sure: son('05', 0.35), ses: ['05'], mood: [[0.2, 'smile'], [k('05', 4), 'neutral']], renk: ['zumrut', 0.05, 'f8'], soz: [[0.1, k('05', 3) - 0.1, 'HASTINGS 1895'], [k('05', 4), son('05', 0.1), 'RAKİP']],
     simge: [['f8', 0, 0, 2.06, k('05', 3), k('05', 3) + 0.65, son('05', -0.2), son('05', 0.3), 1]] },
   { sure: Math.max(son('06', 0.45), s('06', 3) + 2.4), ses: ['06'], mood: [[0.2, 'excited'], [k('06', 4), 'smug']], soz: [[0.1, s('06', 3) + 0.05, 'BEDAVA VEZİR']], isaret: [[0.3, s('06', 3) + 0.2, 'tehdit', 'd7', 'w']], abone: [s('06', 3) + 0.15, s('06', 3) + 0.95, s('06', 3) + 2.2] },
   { sure: son('07', 0.35), ses: ['07'], mood: [[0.1, 'shock'], [k('07', 8), 'worried']], renk: ['kobalt', 0.05, 'd7'], soz: [[0.1, k('07', 2), 'DOKUNMA'], [k('07', 8), son('07', 0.25), 'MAT OLURSUN']],

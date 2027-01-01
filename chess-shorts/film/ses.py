@@ -69,7 +69,7 @@ if Y['SIMGE']['ses'] == 'misina':
     for q in [q for q in Y['SOZLER'] if q['soz'] == 'HATA'][:1]: ekle(fx, tel(110, 1.0, 0.5), q['at'])  # yem yutulunca misina gerilir
 t = np.arange(N) / SR
 e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= max(np.percentile(e, 97), 1e-9); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
-rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.03, 0, 1)
+rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; top = np.concatenate([[0], np.cumsum(np.abs(ses[0]))]); son_ = np.arange(1, N + 1) + (w - 1) // 2; konus = np.clip((top[np.clip(son_, 0, N)] - top[np.clip(son_ - w, 0, N)]) / w / 0.03, 0, 1)  # kayan ortalama
 # Düzeyler, konuşmanın düzeyine göre (LU): müzik her yerde aynı düzeyde ve çok geride, efektler onun önünde, taş sesi en önde. İlk alıştan ve son hamleden hemen önce müzik susar
 VUR = sorted({*([ILK['land'] - ILK['temas']] if ILK else []), SON}); mz = np.zeros((2, N))
 if Y['MUZIK']:  # senaryoda MUZIK = null: müziksiz video (yalnız kanal sahibi isterse)
