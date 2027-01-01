@@ -31,3 +31,8 @@ python birlestir.py --veri && node katman.cjs && python birlestir.py --video    
 ```
 
 Hareketi hızlı denemek için: `python uret.py kareler --yalniz 6.6,6.9 --ornek 6 --yuzde 50` (sonra `cikti/kare` silinir).
+
+## Müzik denemesi (`muzik/`, seçim bekliyor)
+
+Dört özgün parça, nota nota elle yazıldı: `kurnaz` (caz), `cay_molasi` (lo-fi), `kivrak` (Anadolu funk), `hesap` (zekâ oyunu). Notaları fluidsynth gerçek çalgı kayıtlarıyla çalar (MuseScore General, MIT lisanslı tek tek notalar). Hazır parça, döngü ve yapay zekâ müziği yoktur.
+Kurulum: `apt install fluidsynth musescore-general-soundfont`, `pip install mido numpy pillow`. `python muzik/parcalar.py` çalar, `python muzik/test_parcalar.py` nota çatışması, boşluk ve ses dengesini denetler, `muzik/ornek.py` örnek videosunu yapar.
