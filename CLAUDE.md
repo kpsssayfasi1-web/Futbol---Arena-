@@ -70,7 +70,7 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    üretilir: `chess-shorts/film/` motoru, referans `film/videolar/olta-tuzagi/`. Her bölüm ayrı renk, koyu kırmızı yalnız matta;
    tek satır balon, kelimeye oturan hamleler. **Her Short'un konudan çıkan, daha önce kullanılmamış bir görsel işareti olur**
    (Olta Tuzağı'nda olta iğnesi). Videonun içinde bir kez, maskotun kartından açılan sessiz, animasyonlu ABONE OL düğmesi çıkar. Eski krem masalı görünüm **silinmez** (31 Aralık 2026, kanal sahibinin kararı): iki stil
-   izleyicilere oylatılacak, sonuca göre geri dönülebilir (`SHORTS-STANDARDI-ESKI.md`); o zamana kadar yalnız kanal sahibi isterse kullanılır. Kapaklar: `KAPAK-STILI.md` bölüm 3.1.
+   izleyicilere oylatılacak, sonuca göre geri dönülebilir (`SHORTS-STANDARDI-ESKI.md`); o zamana kadar yalnız kanal sahibi isterse kullanılır. Kapaklar: `KAPAK-STILI.md` bölüm 3.2.
    **Senaryoyu ve kurguyu `chess-shorts/SENARYO-VE-KURGU.md`'ye göre yaz (29 Aralık 2026, kanal sahibinin kararı):** Shorts
    ve uzun videonun anlatım sırası, kalıpları ve sesten önceki kontrol listesi oradadır; bu konuda çelişen yerde o geçerlidir.
    **Anlatım dili (30 Aralık 2026, kanal sahibinin kararı, Shorts ve uzun video; kanalın tek anlatım dili):** tek anlatıcı
@@ -92,7 +92,9 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    haftanın konusundan olsun ve `youtube.relatedVideo` alanına o haftanın uzun videosu yazılsın.
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
-   Kapak `chess-shorts/KAPAK-STILI.md` stilindedir: `yayin/<id>.md`'ye o dosyadaki şablonla iki İngilizce kapak prompt'u (A/B) yazılır.
+   **Kapakları Claude üretir (1 Ocak 2027, kanal sahibinin kararı):** her videoda iki bitmiş kapak (A/B) özenle hazırlanıp dosya olarak gönderilir;
+   kanal sahibine kapak prompt'u verilmez, yalnız kendisi isterse verilir. Shorts kapağı: `chess-shorts/KAPAK-STILI.md` bölüm 3.2. Yazı ve logo
+   güvenli alandadır (kenarlara yakın değil); maskotun yüzü büyük, elleri görünür, yüz ifadesi ve hareketi konuya göre değişir.
    `GECMIS.md`'ye satır ekle (ekran başlığı ve 3 YouTube başlığıyla), `npm test` çalıştır, commit edip `main`'e gönder.
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.

@@ -32,12 +32,12 @@ Bu not, claude.ai sohbetinde verilen kararları Claude Code'a taşımak içindir
 - Short: günde EN FAZLA 1. Uzun video günlerinde o videodan kesit + "İlgili video" bağlantısı.
 
 ## Kapak kuralları
-- **15 Aralık'tan beri bütün kapaklar `KAPAK-STILI.md` stilinde** (referans: `branding/kapak-referans.jpg`; maskotun ve başlığın yeri değişebilir, logo maskotun olmadığı alt köşeye konur). Prompt şablonu o dosyada.
+- **15 Aralık'tan beri bütün kapaklar `KAPAK-STILI.md` stilinde** (referans: `branding/kapak-referans.jpg`; maskotun ve başlığın yeri değişebilir, logo maskotun olmadığı alt köşeye konur). 1 Ocak 2027'den beri kapakları Claude üretir.
 - Maskot: kıvırcık koyu saç, yuvarlak gözlük, at logolu yeşil kapüşonlu. Lacivert + altın renkler.
 - En fazla 3 öğe (maskot, tek kahraman nesne/sahne, yazı), en fazla 4 kelime, bir soru ya da iddia.
 - Maskotun yüz ifadesi her kapakta farklı. Kapak videoda olmayan bir şey vaat etmemeli.
 - Her yeni videoda YouTube "Test ve karşılaştırma" ile 2 kapak.
-- Prompt'lar İngilizce yazılır, yazı Türkçe; kanal sahibi ChatGPT'de üretir.
+- Kapaktaki yazı Türkçe. Kanal sahibine prompt verilmez, iki bitmiş kapak gönderilir.
 
 ## 4 haftalık takvim (14 Aralık 2026 – 10 Ocak 2027)
 
