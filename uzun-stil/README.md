@@ -2,7 +2,7 @@
 
 Kullanıcının seçtikleri (2026-12-31): porselen taş takımı, pirinç kakma, onlu kazanma şeridi, solda hamle listesi, ŞAH MAT yayın bandı, hepsi büyük harf bölüm başlığı, her taş adı bir kez ve kısa. Klasik ahşap, figür ve siluet takımları denendi, seçilmedi (geçmişte: 24a5e1d). Kanal sahibi 10. demoyu 1 Ocak 2027'de onayladı; kurallar `../chess-shorts/UZUN-VIDEO-STANDARDI.md`'dedir, bu dosya motorun nasıl kullanıldığını anlatır.
 
-**ABONE OL kartı** (`abone.js`, `abone_ses.py`; veri `hikaye.ABONE`): hamle listesinin altında yaklaşık 2,5 sn; Shorts'taki onaylı düğme, tık ve zil. Demoda bir kez. Tam videoda birkaç yerde: ilk tuzak bittiğinde, ortada ve son tuzaktan önce; hep tahtada hamle oynanmayan merak anında, her birinde sözü farklı. Sesli söylenmez.
+**ABONE OL kartı** (`abone.js`, `abone_ses.py`; veri senaryodaki `{abone söz}`): hamle listesinin altında yaklaşık 2,5 sn; Shorts'taki onaylı düğme, tık ve zil. Demoda bir kez. Tam videoda birkaç yerde: ilk tuzak bittiğinde, ortada ve son tuzaktan önce; hep tahtada hamle oynanmayan merak anında, her birinde sözü farklı. Sesli söylenmez.
 
 **Kazanma şeridi** küçüktür (73x375): uçlarında küçük RAKİP ve SEN kartları, içlerinde o tarafın şahı durur. Ortadaki pirinç çentik denkliktir, mattan sonra kutuda MAT yazar.
 
@@ -12,30 +12,31 @@ Referans demo: Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 
 
 Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel sonradan boyanır. Bu yüzden renk, ok ya da zaman değişince **yeniden çizim gerekmez**: yalnız son satır çalıştırılır (birkaç dakika). Yeniden çizim yalnız taş hareketi, diziliş, ışık veya kamera değişince gerekir.
 
-- `hikaye.py`: hamleler, sözler, kamera, taş hareketi, tozlaşma ve `OLAY` listesi (tehdit, niyet, sah, kapali, engel, red, bag).
+- `filmler/<ad>.py`: filmin senaryosu, işaretli metin olarak (hamle, ok, taş adı, kart, bant, abone; işaretler dosyanın başında anlatılır). `ses/<ad>.mp3` seslendirme, `ses/<ad>.words.json` Whisper kelime zamanları.
+- `kurgu.py`: senaryo ve kelime zamanlarından filmin zaman çizelgesi (`cikti/film.json`): sahneler, hamleler, olaylar, balonlar, sese eklenecek susmalar. Hamle söze yetişmiyorsa `GEÇ KALDI` yazar.
+- `hikaye.py`: çizelgeyi okur; kameranın, taşın ve tozun hareket kuralları.
+- `pencere.py`: bir karenin yalnız değişen yerlerini bulur. Kare önce 1/5 boyda bütünüyle çizilir, taşsız tahtadan farkı ölçülür; gölge, yansıma ve öteki taşların parlak yerleri de böylece hesaba girer. Aynı konumdaki aynı hamle bir kez çizilir.
+- `karistir.py`: seslendirme, taş sesi, abone tıkı ve müzik tek dosyada (-14 LUFS).
 - `ara.py`: kamera yavaş kayarken aradaki kareleri iki çizilmiş kareden derinlikle hesaplar (hızlı karelerin hepsi çizilir). Demoda mat sahnesinin çizilen kamera karesi 121'den 58'e indi; hesaplanan kareler gerçekleriyle karşılaştırıldı (ortalama fark 255'te 0,6-0,7).
 - `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
 - `takim.py`: satranç takımı (`model/takim.npz`). Her taşın tek bakışta tanınan bir işareti var: kalede burç, atta yandan profil, filde pirinç yarık, vezirde boncuklu taç, şahta haç, piyonda sade top.
 - `sus.py`: hamle rozetleri, kazanma şeridi, listedeki küçük taşlar (`sus/*.png`, bir kez).
 - `marka.py`: tahtanın sağ çerçevesindeki CHESSLAB. `kareler.py`: hamle karelerinin pirinç kakması; geride kalan karenin rengi `SOLUK` ile ayarlanır.
-- ŞAH MAT yazısı yayın bandıdır (`katman.html` `matBant`; alt satırı açılışın adı ve hamle sayısı). Bölüm başlığı hepsi büyük harf (`BASLIK`). `AD`: taş adı etiketleri; her taş türü bölümde bir kez, söz onu ilk andığında, en çok 2,5 saniye.
+- ŞAH MAT yazısı yayın bandıdır (`katman.html` `matBant`; alt satırı açılışın adı ve hamle sayısı). Bölüm başlığı hepsi büyük harf. Taş adı etiketleri (`{ad kare AD yer}`): her taş türü bölümde bir kez, söz onu ilk andığında, en çok 2,5 saniye.
 - `katman.html`, `katman.cjs`: yazılar, bar, rozetler, maskot. `birlestir.py`: video. `sfx.py`: onaylı tok ses (Ses C).
-- `degerle.py`: Stockfish değerleri ve hamle hükümleri (`deger.json`). "Harika hamle" (!!): motorun birinci tercihi ve gerçekten taş yemliyor.
+- `degerle.py`: Stockfish değerleri ve hamle hükümleri (`filmler/<ad>.deger.json`). "Harika hamle" (!!): motorun birinci tercihi ve gerçekten taş yemliyor.
 
 ```
-pip install bpy numpy pillow scipy python-chess opencolorio OpenEXR pyoidn; apt-get install stockfish
-for t in hikaye isaret kareler kamera bar ad; do python test/test_$t.py; done; node test/test_serit.cjs
-python degerle.py                                      # yalnız hamleler değişirse
-python uret.py levha && python uret.py kareler && python uret.py derinlik         # yarıda kalırsa kaldığı yerden sürer
-python takim.py && python sus.py                       # yalnız taş ya da rozet değişirse (ardından bütün kareler yeniden çizilir)
-python birlestir.py --veri && node katman.cjs && python birlestir.py --video     # cikti/uzun-stil-demo.mp4
+pip install bpy numpy pillow scipy python-chess opencolorio OpenEXR pyoidn numba; apt-get install stockfish
+python kurgu.py <ad> && python degerle.py                 # zaman çizelgesi ve Stockfish değerleri (--isci 0/4 … 3/4: dört süreç)
+for t in hikaye ad pencere isaret kareler ara kamera bar; do python test/test_$t.py; done; node test/test_serit.cjs
+python uret.py                                            # Blender çizimi, uzun sürer; yarıda kalırsa kaldığı yerden sürer. --isler: ne kadarı bitti
+python test/denet.py 8                                    # kalite: bir hamleyi baştan, bütünüyle çizip filmdekiyle karşılaştırır
+python karistir.py && python birlestir.py --veri && node katman.cjs && python birlestir.py --video        # cikti/<ad>.mp4
+python takim.py && python sus.py                          # yalnız taş ya da rozet değişirse (taş değişirse bütün kareler yeniden çizilir)
 ```
 
-Hareketi hızlı denemek için: `python uret.py kareler --yalniz 6.6,6.9 --ornek 6 --yuzde 50` (sonra `cikti/kare` silinir).
-
-## Yeni bölüm
-
-`hikaye.py` bir bölümün tamamıdır: açılış (`ONCE`), hamleler ve iniş anları (`HAMLE`), sözler (`SOZ`), tahtadaki olaylar (`OLAY`), taş adları (`AD`), abone kartı (`ABONE`), mat bandı ve kamera. Motor şimdilik tek bölüm çizer; çok bölümlü ilk videoda bu dosya bölüm başına ayrılır ve geçiş eklenir.
+Kısa deneme: `node katman.cjs 36-55 && python birlestir.py --video --ara 36,55 --cikis cikti/deneme.mp4`. Bölüm geçişi, tahtayı soldan sağa geçen ince ışık çizgisidir (`birlestir.gecir`).
 
 ## Müzik (`muzik/`, 1 Ocak 2027'de onaylandı)
 
