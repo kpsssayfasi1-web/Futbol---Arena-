@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri: beyaz-hile
 
-Video: `uzun-stil/cikti/beyaz_hile.mp4` (5:26, yatay 1920x1080) · Yayın: 2 Ocak 2027 Cumartesi, 13:00 · Kapak: A/B, Claude üretti (aşağıda)
+Video: `chess-shorts/output/beyaz-hile.mp4` (5:26, yatay 1920x1080) · Yayın: 2 Ocak 2027 Cumartesi, 13:00 · Kapak: **A** (aşağıda)
 
 **Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya, hafif duygu etiketleriyle).
 

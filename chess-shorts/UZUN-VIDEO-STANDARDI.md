@@ -73,7 +73,7 @@ Kanal sahibi, on demoda adım adım düzelttirdiği **"Budapeşte Tuzağı" demo
   çizgisidir; geçiş değişirse önce kısa demo gösterilir.
 * **Kaliteden ödün verilmez (1 Ocak 2027, kanal sahibinin kararı, iki kez söyledi):** süre yalnız değişmeyen yeri yeniden çizmeyerek kısalır; örnek sayısı,
   çözünürlük ve ışık düşürülmez. Hızlandırma değişirse `test/denet.py` ile tam çizime karşı sınanır: duran tahtada 30'u (255'te) aşan fark kalmaz.
-* **Çizim uzundur:** ölçüm (1 Ocak 2027, 4 çekirdek): bir hamle yaklaşık 4 dakika, mat yakın çekimi yaklaşık 27 dakika. Süreyi en çok mat yakın çekimlerinin sayısı belirler;
+* **Çizim uzundur:** ölçüm (1 Ocak 2027, 4 çekirdek): bir hamle ortalama 2 dakika, mat yakın çekimi ortalama 14 dakika; 5:26'lık filmin birleştirilmesi 24 dakika. Süreyi en çok mat yakın çekimlerinin sayısı belirler;
   senaryo ve ses kesinleşmeden çizime başlanmaz. Yarıda kalırsa kaldığı yerden sürer.
 * Çizimden önce `uzun-stil/test/` ve `uzun-stil/muzik/test_parcalar.py` geçer; en kalabalık anların kareleri gözle incelenir: kartlar
   taşlara binmiyor, balon tek satır, mat bandı ve hamle listesi çakışmıyor.
