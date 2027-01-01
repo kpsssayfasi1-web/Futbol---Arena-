@@ -81,8 +81,11 @@ LOGO: copy image 2 exactly, small (about 28% of the image width), on the left ri
 area. "CHESSLAB" is one word. Do not redraw or recolor it.
 
 CHARACTER: the same young man as in image 1 (big curly dark brown hair, thick round black glasses, green hoodie with
-white strings and a white chess-knight emblem), bottom-left, head and shoulders, less than half of the image width.
-Expression: wide-eyed disbelief, mouth open in a small "o", looking at the white rook.
+white strings and a white chess-knight emblem), bottom-left, shown from the waist up with both arms and hands
+visible (unlike image 1), less than half of the image width. Natural hands with five fingers, never covering his eyes, the
+title, the logo or the chess pieces.
+Expression and pose: wide-eyed disbelief, mouth open in a small "o", looking at the white rook; one hand pushes his glasses
+up, the other points at the rook.
 
 SCENE: on the right, below the title: a large white rook stands directly in front of the black king. A black 1890s top hat
 with a thin chrome brim floats just above the king.
@@ -115,8 +118,11 @@ LOGO: copy image 2 exactly, small (about 28% of the image width), on the left ri
 area. "CHESSLAB" is one word. Do not redraw or recolor it.
 
 CHARACTER: the same young man as in image 1 (big curly dark brown hair, thick round black glasses, green hoodie with
-white strings and a white chess-knight emblem), bottom-left, head and shoulders, less than half of the image width.
-Expression: one eyebrow raised, curious half-smile, eyes looking up at the top hat.
+white strings and a white chess-knight emblem), bottom-left, shown from the waist up with both arms and hands
+visible (unlike image 1), less than half of the image width. Natural hands with five fingers, never covering his eyes, the
+title, the logo or the chess pieces.
+Expression and pose: one eyebrow raised, curious half-smile, looking up at the top hat; one hand shades his eyes from above as
+if searching for someone, the other rests on his hip.
 
 SCENE: on the right, below the title: a black king stands in the far corner of the board, a white rook right next to him. A black
 1890s top hat with a thin chrome brim floats above the king, rising away.

@@ -199,6 +199,8 @@ Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar v
 * **Zemin** videonun renklerinden biri, düz stüdyo duvarı; lacivert zemin ve ışık patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
 * **Yazı** Anton, dik, büyük; son satır sarı (#ffd02e), öbürü krem. En fazla 3 kelime. Kontur ve kabartma yok, yalnız yumuşak gölge.
 * **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
+  ChatGPT ile üretilen kapakta **belden yukarı, elleri ve kolları görünür** ve konuya uyan bir hareket yapar (taşı gösterir, gözlüğünü iter, elini
+  gözüne siper eder); hareket her kapakta değişir, eller yazıyı, logoyu ve taşları örtmez. `kapak.cjs`'nin maskotu elsizdir, tek pozu vardır.
 * **Üretim:** `VIDEO=<ad> node film/kapak.cjs` (`film/README.md`). Yazı ya da logo güvenli alandan taşarsa kapak üretilmez.
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
 * **Kanal sahibi kendisi üretecekse (ChatGPT):** ChatGPT dikey resmi genelde 2:3 verir, 9:16'ya kırpılınca yanlar gider ve yazı kesilir. Bu yüzden
