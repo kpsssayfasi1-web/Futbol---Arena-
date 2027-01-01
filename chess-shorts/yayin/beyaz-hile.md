@@ -1,6 +1,6 @@
 # YouTube yükleme bilgileri: beyaz-hile
 
-Video: `uzun-stil/cikti/beyaz_hile.mp4` (5:26, yatay 1920x1080) · Yayın: 2 Ocak 2027 Cumartesi, 13:00 · Kapak: ChatGPT ile, aşağıdaki A/B prompt'larıyla
+Video: `uzun-stil/cikti/beyaz_hile.mp4` (5:26, yatay 1920x1080) · Yayın: 2 Ocak 2027 Cumartesi, 13:00 · Kapak: A/B, Claude üretti (aşağıda)
 
 **Ses:** kanal sahibinin ElevenLabs kaydı (tek dosya, hafif duygu etiketleriyle).
 
@@ -55,83 +55,17 @@ chesslab, satranç, satranç nasıl oynanır, beyaz avantajı, satrançta ilk ha
 Aynı güçte oynanan 16 maçın sonucu: beyaz 6, siyah 3, berabere 7. Tam güçteki dört maçın dördü de berabere bitti.
 ```
 
-## Kapak prompt'ları
+## Kapaklar
 
-ChatGPT'ye `branding/kapak-referans.jpg` (görsel 1) ve `branding/kapak-logo.png` (görsel 2) ile birlikte verilir.
+İkisini de Claude üretti (1 Ocak 2027, kanal sahibinin isteği): `chess-shorts/output/beyaz-hile-kapak-a.jpg` ve `-b.jpg` (1920x1080, 2 MB altı).
+YouTube'da "Test ve karşılaştır" ile ikisi birden yüklenir.
 
-### A: "SUÇ KİMDE?" (sorgu ışığında piyon)
+* **A (yeni stil):** "SUÇ / KİMDE?" Düz kobalt zemin, Anton yazı, videonun kendi tahtası ve taşları.
+* **B (eski stil):** aynı yazı, aynı sahne; lacivert zemin, altın ışık patlaması, kabartmalı yazı, yeşil-krem tahta.
 
-```
-Create a YouTube thumbnail, 16:9, 1280x720, in exactly the same style as the attached
-reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
-light burst behind the title, high contrast, saturated colors.
+Yazı, poz ve sahne bilerek aynı: fark yalnız stilden gelir. Maskot elindeki beyaz piyona şüpheli gibi bakar, arkada mat olmuş siyah şah kırmızı karede durur.
+Maskot onaylı kapak referansından kesildi, yüzü yeniden çizilmedi. **Yılbaşı şapkası yalnız bu videoya özeldir (1 Ocak), başka kapakta kullanılmaz.**
 
-MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
-brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
-hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
-40% of the frame, chest-up, cut off by the bottom edge.
-Expression and pose: suspicious detective look, one eyebrow raised, eyes narrowed and looking sideways at the white pawn,
-one hand holding a magnifying glass near his face, the other hand out of frame.
+Yeniden üretmek için: `uzun-stil/kapak/uret.sh` (kredi harcamaz).
 
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
-line 1: "SUÇ"  line 2: "KİMDE?"
-Position: top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
-Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
-"SUÇ" is the biggest line, in a golden yellow gradient; the other line is white.
-No other text anywhere except the title and the logo.
-
-HERO SCENE (bottom right, opposite the mascot): a glossy chessboard with royal blue and cream squares in a dark navy
-frame with a thin brass edge, seen from a low side angle, front edge slightly blurred (depth of field). One single glossy white
-porcelain pawn with a thin gold ring stands alone two squares ahead, lit from above by a bright interrogation spotlight, like a
-suspect. Behind it, in the shadow, a tall glossy black king with a gold cross towers over the pawn. Only these two pieces are on
-the board. Both stand upright. Golden rim light behind the king.
-Real 8x8 board, correct square colors. The title and the mascot must not cover the hero pieces.
-
-LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
-vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
-recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
-
-Keep the lighting and look of the reference. Layout for this thumbnail: mascot left, title top center-right,
-hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, the hero pieces or the logo.
-At most these three main elements.
-```
-
-### B: "KAÇ HAMLE YETER?" (beyaz ordu önde)
-
-```
-Create a YouTube thumbnail, 16:9, 1280x720, in exactly the same style as the attached
-reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, red-orange
-light burst behind the title, high contrast, saturated colors.
-
-MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
-brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
-hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the RIGHT, about
-40% of the frame, chest-up, cut off by the bottom edge.
-Expression and pose: shocked, eyes wide, mouth open, both hands on his cheeks, looking at the white pieces coming toward him.
-Hands hold nothing.
-
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
-line 1: "KAÇ HAMLE"  line 2: "YETER?"
-Position: top center-left, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
-Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
-"YETER?" is the biggest line, in a red-to-orange gradient; the other line is white.
-No other text anywhere except the title and the logo.
-
-HERO SCENE (bottom left, opposite the mascot): a glossy chessboard with royal blue and cream squares in a dark navy
-frame with a thin brass edge, seen from a low three-quarter angle, front edge slightly blurred (depth of field). Two glossy white
-porcelain pawns with thin gold rings stand side by side in the middle of the board and two large white knights stand right behind
-them, all leaning into the light as if charging. Facing them, one lonely glossy black king with a gold cross stands upright on a
-softly glowing red square near the front edge. Only these five pieces are on the board. Golden rim light behind the knights.
-Real 8x8 board, correct square colors. The title and the mascot must not cover the hero pieces.
-
-LOGO: Put the attached logo (image 2) in the bottom-left corner exactly as it is: white knight icon, thin
-vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
-recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
-
-Keep the lighting and look of the reference. Layout for this thumbnail: mascot right, title top center-left,
-hero scene bottom left, logo bottom-left. Nothing covers the mascot's face, the hero pieces or the logo.
-At most these three main elements.
-```
-
-Kapak yazıları: takvimdeki "BEYAZ HİLE Mİ?" başlığın aynısını söylediği için değişti (kapak başlığı tekrar etmez, onu tamamlar). A videonun ilk sorusu,
-B ikinci yarının sorusu; B'deki iki piyon ve iki at, videodaki dört hamlelik avansın kendisidir.
+Takvimdeki "BEYAZ HİLE Mİ?" yazısı başlığın aynısını söylediği için değişti (kapak başlığı tekrar etmez, onu tamamlar).

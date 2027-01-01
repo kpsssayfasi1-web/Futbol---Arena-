@@ -226,6 +226,17 @@ Film tarzındaki bütün Shorts'larda 3.1'in yerine geçer. **İki kapağı da C
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
 * Kanal sahibi kendisi üretmek isterse: `node film/kapak.cjs --referans` ChatGPT için 2:3 örnek çizer; prompt'ta yazı ve logo için yanlardan %20, üst ve alttan %12 boşluk istenir.
 
+## 3.3 Uzun video kapağı: yeni stil denemesi (1 Ocak 2027, kanal sahibinin kararı)
+
+Uzun videoların görünümü değiştiği için kapakta da yeni stil deneniyor. İlk 2–3 uzun videoda **A yeni stil, B eski stil** (bölüm 1–2) olur; yazı, maskot pozu ve
+sahne ikisinde aynıdır, yoksa farkın stilden geldiği anlaşılmaz. Sonuca göre tek stile geçilir. İkisini de Claude üretir, prompt verilmez.
+
+* **Zemin:** düz, canlı tek renk stüdyo; ışık patlaması yok. **Yazı:** Anton, ilk satır krem, son satır sarı, en fazla 3 kelime, yalnız yumuşak gölge.
+* **Sahne:** videonun Blender tahtası ve taşları, sağ altta; tek kahraman taş. **Maskot:** solda, yüzü büyük, elinde konuyla ilgili taş; yazıya ve logoya değmez.
+* **Maskotun yüzü yeniden çizilmez:** onaylı görselden kesilir, eşya (taş, şapka) Blender'da modellenip üstüne konur. Kredi harcanmaz.
+* **Araç ve örnek:** `uzun-stil/kapak/` (`uret.sh`), ilk örnek `beyaz-hile`. Yılbaşı şapkası yalnız o videoya özeldi.
+* Son kontrol 336 ve 168 piksel genişlikte yapılır: yazı okunmalı, yüz seçilmeli.
+
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 
 ChatGPT'ye üç şey verilir: `branding/kapak-referans.jpg` (stil), `branding/kapak-logo.png` (logo) ve aşağıdaki

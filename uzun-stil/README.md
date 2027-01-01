@@ -38,6 +38,11 @@ python takim.py && python sus.py                          # yalnız taş ya da r
 
 Kısa deneme: `node katman.cjs 36-55 && python birlestir.py --video --ara 36,55 --cikis cikti/deneme.mp4`. Bölüm geçişi, tahtayı soldan sağa geçen ince ışık çizgisidir (`birlestir.gecir`).
 
+## Kapak (`kapak/`)
+
+`PY=<python> sh kapak/uret.sh` iki kapağı baştan çizer (`chess-shorts/output/`). `maskot.py` onaylı maskotu eliyle keser (sonucu `parca/`'da), `sapka.py` kumaş benzetimi ve
+kürkle şapkayı, `tahta.py` videonun tahtasını ve eldeki piyonu, `baslik.py` eski stilin kabartmalı yazısını çizer, `birlestir.py` hepsini birleştirir. Kurallar: `chess-shorts/KAPAK-STILI.md` bölüm 3.3.
+
 ## Müzik (`muzik/`, 1 Ocak 2027'de onaylandı)
 
 `baskin` (heyecan, kovalamaca; en beğenilen), `meydan` (mücadele, ağır gitar), `intikam` (karanlık piyano ve 808 bas). Nota nota elle yazıldı. Dördüncü parça `akin` seçilmedi (geçmişte: 7f44ac4). Nerede hangisi: `../muzik/README.md`.
