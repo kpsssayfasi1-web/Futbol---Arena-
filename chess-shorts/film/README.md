@@ -14,7 +14,7 @@ node film/uret.mjs <ad> --4k                 #    ya da 4K: output/<ad>-4k.mp4 v
 ```
 
 Kapak: `videolar/<ad>/kapak/a.mjs` ve `b.mjs` yazılır (biçimi `sapkasini-aldi/kapak/`), sonra `VIDEO=<ad> node film/kapak.cjs [--taslak]` →
-`output/<ad>-kapak-a.jpg`, `-b.jpg` ve güvenli alanı gösteren `film/cikti/<ad>/kapak-kontrol.png` (1–2 dakika).
+`output/<ad>-kapak-a.jpg`, `-b.jpg` ve güvenli alanı gösteren `film/cikti/<ad>/kapak-kontrol.png` (1–2 dakika). `--referans`: ChatGPT için 2:3 örnek (`-referans.jpg`).
 
 30 saniyelik video 4 çekirdekte yaklaşık 35 dakika sürer, 60 saniyelik yaklaşık 70 dakika; arka planda çalıştırılır. Yarıda kalırsa aynı
 komut kaldığı yerden sürer. Senaryo ya da motor değiştiyse eski kareler kendiliğinden atılır.

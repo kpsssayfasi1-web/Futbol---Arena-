@@ -57,66 +57,72 @@ Kapak yazısı A: **KALEYİ ALAN / KAYBEDİYOR** (kobalt) · B: **RAKİP / NERED
 
 ## Kapak promptları
 
-ChatGPT'ye iki resim eklenir: 1. hazır örnek kapak (A ya da B), 2. `branding/kapak-logo.png`
+ChatGPT'ye prompt'la birlikte iki resim eklenir: 1. `sapkasini-aldi-kapak-a-referans.jpg` (B için `-b-referans.jpg`), 2. `branding/kapak-logo.png`
 
 **A:**
 
 ```
-Create a vertical YouTube Shorts cover, 9:16, 1080x1920. Match the attached sample cover (image 1): same layout, same
-clean studio look, same font style. Glossy 3D render, soft studio light, high contrast.
+Create a vertical cover image in 2:3 portrait format. Image 1 is the reference: keep its layout, its clean studio
+look, its lettering, its chess pieces and its character. Image 2 is the logo.
 
-SAFE AREA (most important rule): every letter of the title and the whole logo must stay inside the central 780x1320 area:
-at least 150 px away from the left and right edges and at least 300 px away from the top and bottom edges. YouTube
-crops the edges. Only the mascot, the board and the background may reach the edges.
+MOST IMPORTANT RULE, EMPTY MARGINS: this image will be cropped on all sides later. Keep the left 20%, the right 20%,
+the top 12% and the bottom 12% of the image completely free of text and logo. Every letter of the title and the whole
+logo must fit inside the remaining middle area. The title is at most 60% of the image width. If a word does not fit,
+make the letters smaller; never let text come close to an edge. Only the background, the board and the character may
+reach the edges.
 
-BACKGROUND: one plain cobalt blue studio wall, slightly darker at the corners. No rays, no pattern, no props.
+TITLE (Turkish, all caps, exactly these letters, dotted İ):
+line 1: KALEYİ ALAN   (warm cream white)
+line 2: KAYBEDİYOR   (bright yellow #FFD02E)
+Two lines, one under the other, left-aligned, in the upper third. Tall, heavy, condensed sans-serif letters, upright,
+with a soft shadow. No outline, no 3D extrusion. No other text anywhere except the logo.
 
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ):
-line 1: "KALEYİ ALAN" in warm cream white   line 2: "KAYBEDİYOR" in bright yellow (#FFD02E)
-Very tall, heavy condensed sans-serif (Anton look), upright, left-aligned, two lines right under each other, starting
-300 px from the top and ending above 760 px. Soft shadow only, no outline, no 3D extrusion. No other text except the logo.
+LOGO: copy image 2 exactly, small (about 28% of the image width), on the left right below the title, inside the middle
+area. "CHESSLAB" is one word. Do not redraw or recolor it.
 
-MASCOT (same character as in image 1, do not change his identity): a cartoon young man with big curly dark brown hair,
-thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, forest-green hoodie with white drawstrings
-and a small white chess-knight emblem on the chest. Bottom-left, chest-up, cut off by the bottom edge, at most half of
-the width. Expression: wide-eyed disbelief, mouth open in a small "o", one hand pushing his glasses up, looking at the white rook.
+CHARACTER: the same young man as in image 1 (big curly dark brown hair, thick round black glasses, green hoodie with
+white strings and a white chess-knight emblem), bottom-left, head and shoulders, less than half of the image width.
+Expression: wide-eyed disbelief, mouth open in a small "o", looking at the white rook.
 
-HERO SCENE (right side, below the title): one large white rook stands directly in front of the black king, close enough to be taken. A black 1890s
-top hat with a thin chrome brim floats just above the king.
-The board has light and dark cobalt blue squares, correct 8x8 colors. Pieces are black lacquer and white porcelain,
-fluted, with thin chrome rings, standing upright. The title never covers the hat or the pieces.
+SCENE: on the right, below the title: a large white rook stands directly in front of the black king. A black 1890s top hat
+with a thin chrome brim floats just above the king.
+Pieces stand upright, black lacquer and white porcelain with fluted bodies and thin chrome rings, on a board with light
+and dark cobalt blue squares. Nothing overlaps the title or the logo.
 
-LOGO: place the attached logo (image 2) exactly as it is, 300 px wide, on the left, just below the title and inside the
-safe area. Do not redraw, recolor or misspell it: "CHESSLAB" is one word.
+BACKGROUND: one plain cobalt blue studio wall, slightly darker in the corners. No light rays, no patterns, no props.
+Glossy high-quality 3D render, soft studio light, high contrast, sharp details.
 ```
 
 **B:**
 
 ```
-Create a vertical YouTube Shorts cover, 9:16, 1080x1920. Match the attached sample cover (image 1): same layout, same
-clean studio look, same font style. Glossy 3D render, soft studio light, high contrast.
+Create a vertical cover image in 2:3 portrait format. Image 1 is the reference: keep its layout, its clean studio
+look, its lettering, its chess pieces and its character. Image 2 is the logo.
 
-SAFE AREA (most important rule): every letter of the title and the whole logo must stay inside the central 780x1320 area:
-at least 150 px away from the left and right edges and at least 300 px away from the top and bottom edges. YouTube
-crops the edges. Only the mascot, the board and the background may reach the edges.
+MOST IMPORTANT RULE, EMPTY MARGINS: this image will be cropped on all sides later. Keep the left 20%, the right 20%,
+the top 12% and the bottom 12% of the image completely free of text and logo. Every letter of the title and the whole
+logo must fit inside the remaining middle area. The title is at most 60% of the image width. If a word does not fit,
+make the letters smaller; never let text come close to an edge. Only the background, the board and the character may
+reach the edges.
 
-BACKGROUND: one plain deep purple studio wall, slightly darker at the corners. No rays, no pattern, no props.
+TITLE (Turkish, all caps, exactly these letters, dotted İ):
+line 1: RAKİP   (warm cream white)
+line 2: NEREDE?   (bright yellow #FFD02E)
+Two lines, one under the other, left-aligned, in the upper third. Tall, heavy, condensed sans-serif letters, upright,
+with a soft shadow. No outline, no 3D extrusion. No other text anywhere except the logo.
 
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ):
-line 1: "RAKİP" in warm cream white   line 2: "NEREDE?" in bright yellow (#FFD02E)
-Very tall, heavy condensed sans-serif (Anton look), upright, left-aligned, two lines right under each other, starting
-300 px from the top and ending above 760 px. Soft shadow only, no outline, no 3D extrusion. No other text except the logo.
+LOGO: copy image 2 exactly, small (about 28% of the image width), on the left right below the title, inside the middle
+area. "CHESSLAB" is one word. Do not redraw or recolor it.
 
-MASCOT (same character as in image 1, do not change his identity): a cartoon young man with big curly dark brown hair,
-thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, forest-green hoodie with white drawstrings
-and a small white chess-knight emblem on the chest. Bottom-left, chest-up, cut off by the bottom edge, at most half of
-the width. Expression: one eyebrow raised, a curious half-smile, eyes looking up at the top hat.
+CHARACTER: the same young man as in image 1 (big curly dark brown hair, thick round black glasses, green hoodie with
+white strings and a white chess-knight emblem), bottom-left, head and shoulders, less than half of the image width.
+Expression: one eyebrow raised, curious half-smile, eyes looking up at the top hat.
 
-HERO SCENE (right side, below the title): a black king stands in the far corner of the board with a white rook right next to him. A black 1890s
-top hat with a thin chrome brim floats above the king, rising away.
-The board has light and dark deep purple squares, correct 8x8 colors. Pieces are black lacquer and white porcelain,
-fluted, with thin chrome rings, standing upright. The title never covers the hat or the pieces.
+SCENE: on the right, below the title: a black king stands in the far corner of the board, a white rook right next to him. A black
+1890s top hat with a thin chrome brim floats above the king, rising away.
+Pieces stand upright, black lacquer and white porcelain with fluted bodies and thin chrome rings, on a board with light
+and dark deep purple squares. Nothing overlaps the title or the logo.
 
-LOGO: place the attached logo (image 2) exactly as it is, 300 px wide, on the left, just below the title and inside the
-safe area. Do not redraw, recolor or misspell it: "CHESSLAB" is one word.
+BACKGROUND: one plain deep purple studio wall, slightly darker in the corners. No light rays, no patterns, no props.
+Glossy high-quality 3D render, soft studio light, high contrast, sharp details.
 ```

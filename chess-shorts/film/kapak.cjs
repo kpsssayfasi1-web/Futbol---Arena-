@@ -1,10 +1,12 @@
-// Shorts kapağı: VIDEO=<ad> node kapak.cjs [--taslak] → output/<ad>-kapak-<a|b>.jpg (1080x1920, YouTube sınırı 2 MB) ve cikti/<ad>/kapak-kontrol.png (güvenli alan, küçük hâli)
+// Shorts kapağı: VIDEO=<ad> node kapak.cjs [--taslak] [--referans] → output/<ad>-kapak-<a|b>.jpg (1080x1920, YouTube sınırı 2 MB) ve cikti/<ad>/kapak-kontrol.png (güvenli alan, küçük hâli)
 // Her kapak bir dosyadır: videolar/<ad>/kapak/<a|b>.mjs. Sahne senaryo.mjs biçimindedir (FEN, YOL, simge), kare 1. saniyeden alınır; KAPAK yazıyı verir
 const fs = require('fs'), path = require('path'), { pathToFileURL } = require('url'), { chromium } = require('playwright');
 const VIDEO = process.env.VIDEO, KOK = path.join(__dirname, '..'), KLASOR = path.join(__dirname, 'videolar', VIDEO || '-', 'kapak'), CIKTI = path.join(__dirname, 'cikti', VIDEO || '-'), OUTPUT = path.join(KOK, 'output');
 if (!fs.existsSync(KLASOR)) { console.error('hangi video? VIDEO=<ad>; kapak sahneleri videolar/<ad>/kapak/*.mjs'); process.exit(1); }
 const TASLAK = process.argv.includes('--taslak'), KAT = TASLAK ? 1 : 2, ALT_KARE = TASLAK ? 6 : 24, AN = 1;
-const GUVENLI = { x: 150, y: 300, w: 780, h: 1320 }; // yazı ve logo yalnız bu alanda: YouTube kapağı 4:5'e kadar kırpsa da okunur
+// --referans: ChatGPT'ye verilecek örnek. 2:3 (1080x1620) çizilir, çünkü ChatGPT dikey resmi genelde 2:3 verir; 9:16'ya kırpılınca yanlardan 84'er piksel gider
+const REFERANS = process.argv.includes('--referans'), KADRAJ = REFERANS ? { x: 0, y: 150, width: 1080, height: 1620 } : { x: 0, y: 0, width: 1080, height: 1920 };
+const GUVENLI = REFERANS ? { x: 216, y: 340, w: 648, h: 1190 } : { x: 150, y: 300, w: 780, h: 1320 }; // yazı ve logo yalnız bu alanda: YouTube kapağı 4:5'e kadar kırpsa da okunur
 const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json' };
 const veriUrl = (f, tur) => `data:${tur};base64,${fs.readFileSync(f).toString('base64')}`;
 async function sahne(tarayici, ad) {
@@ -16,7 +18,7 @@ async function sahne(tarayici, ad) {
   await p.goto(`http://yerel.test/film/index.html?kat=${KAT}&video=${VIDEO}`); await p.waitForFunction(() => window.FILM, null, { timeout: 45000 });
   const veri = await p.evaluate(([t, n]) => { window.FILM.kare(t, n); return document.getElementById('gl').toDataURL('image/png'); }, [AN, ALT_KARE]); await p.close(); return veri;
 }
-const sayfa = (arka, { yazi, maskot = 530, logo = { x: 150, y: 790 } }) => `<!DOCTYPE html><meta charset="utf-8"><style>
+const sayfa = (arka, { yazi, maskot = 530, logo = { x: GUVENLI.x, y: 790 } }) => `<!DOCTYPE html><meta charset="utf-8"><style>
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0000-00FF, U+2000-206F; }
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-ext-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0100-02FF; }
   body { margin: 0; width: 1080px; height: 1920px; position: relative; overflow: hidden; background: url(${arka}) 0 0 / 1080px 1920px; }
@@ -33,11 +35,11 @@ const yerlestir = ({ G, enBuyuk }) => {
 };
 async function kapak(tarayici, ad) {
   const { KAPAK } = await import(pathToFileURL(path.join(KLASOR, `${ad}.mjs`))), arka = await sahne(tarayici, ad), p = await tarayici.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.setContent(sayfa(arka, KAPAK)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G: GUVENLI, enBuyuk: KAPAK.enBuyuk ?? 330 });
+  await p.setContent(sayfa(arka, KAPAK)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G: GUVENLI, enBuyuk: (KAPAK.enBuyuk ?? 330) * (GUVENLI.w / 780) });
   kutular.push(await p.evaluate(() => { const r = document.getElementById('logo').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
   const tasan = kutular.filter((k) => k.x < GUVENLI.x - 1 || k.y < GUVENLI.y - 1 || k.x + k.w > GUVENLI.x + GUVENLI.w + 1 || k.y + k.h > GUVENLI.y + GUVENLI.h + 1); if (tasan.length) throw new Error(`kapak ${ad}: yazı ya da logo güvenli alandan taşıyor ${JSON.stringify(tasan)}`);
   const L = kutular.at(-1); if (kutular.slice(0, -1).some((k) => L.x < k.x + k.w && k.x < L.x + L.w && L.y < k.y + k.h + 20 && k.y < L.y + L.h)) throw new Error(`kapak ${ad}: logo yazıya değiyor`);
-  const resim = await p.screenshot({ type: 'jpeg', quality: 94 }); if (resim.length > 2e6) throw new Error(`kapak ${ad}: 2 MB sınırını aşıyor`); fs.writeFileSync(path.join(OUTPUT, `${VIDEO}-kapak-${ad}.jpg`), resim); await p.close(); return resim.toString('base64');
+  const resim = await p.screenshot({ type: 'jpeg', quality: 94, clip: KADRAJ }); if (resim.length > 2e6) throw new Error(`kapak ${ad}: 2 MB sınırını aşıyor`); fs.writeFileSync(path.join(OUTPUT, `${VIDEO}-kapak-${ad}${REFERANS ? '-referans' : ''}.jpg`), resim); await p.close(); return resim.toString('base64');
 }
 async function kontrol(tarayici, resimler) { // solda güvenli alan, sağda YouTube'daki küçük hâli ve 4:5 kırpılmışı
   const p = await tarayici.newPage({ viewport: { width: 830 * resimler.length, height: 960 } }), { x, y, w, h } = GUVENLI;
@@ -46,5 +48,5 @@ async function kontrol(tarayici, resimler) { // solda güvenli alan, sağda YouT
 }
 (async () => {
   [CIKTI, OUTPUT].forEach((d) => fs.mkdirSync(d, { recursive: true })); const b = await chromium.launch(), adlar = fs.readdirSync(KLASOR).filter((f) => f.endsWith('.mjs')).map((f) => f.slice(0, -4)).sort();
-  await kontrol(b, await Promise.all(adlar.map((ad) => kapak(b, ad)))); await b.close(); console.log('Hazır:', adlar.map((a) => `output/${VIDEO}-kapak-${a}.jpg`).join(', '));
+  const resimler = await Promise.all(adlar.map((ad) => kapak(b, ad))); if (!REFERANS) await kontrol(b, resimler); await b.close(); console.log('Hazır:', adlar.map((a) => `output/${VIDEO}-kapak-${a}${REFERANS ? '-referans' : ''}.jpg`).join(', '));
 })().catch((e) => { console.error(e.message); process.exit(1); });

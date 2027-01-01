@@ -201,6 +201,9 @@ Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar v
 * **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
 * **Üretim:** `VIDEO=<ad> node film/kapak.cjs` (`film/README.md`). Yazı ya da logo güvenli alandan taşarsa kapak üretilmez.
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
+* **Kanal sahibi kendisi üretecekse (ChatGPT):** ChatGPT dikey resmi genelde 2:3 verir, 9:16'ya kırpılınca yanlar gider ve yazı kesilir. Bu yüzden
+  referans `VIDEO=<ad> node film/kapak.cjs --referans` ile 2:3 çizilir ve prompt'ta boş kenarlar yüzdeyle söylenir (yanlar %20, üst ve alt %12).
+  Prompt kalıbı: `yayin/sapkasini-aldi.md`. Gelen resim ortadan 9:16'ya kırpılıp yazıların sığdığı gözle kontrol edilir.
 
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 
