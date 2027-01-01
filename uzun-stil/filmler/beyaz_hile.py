@@ -162,7 +162,7 @@ neutral|Motor ona şimdiden
 neutral|*bir* *piyonluk* üstünlük yazıyor.
 neutral|{>fazladan-2@44w}Kırk dört hamle sonra {Ke4}elinde
 neutral|gerçekten bir piyon {Ra4+}*fazlası* var.
-smug|{Kf3}Ama {ad a4 KALE on}kalen {Rf4+}*yakasını* bırakmıyor,
+smug|{Kf3}Ama kalen {Rf4+}*yakasını* bırakmıyor,
 smug|{Kg3}rakip bir {Rd4}adım {Kf3}*ilerleyemiyor.*
 neutral|{Rf4+}Yine {bant BERABERE|İKİ HAMLE AVANS · 50. HAMLE}*berabere.*
 neutral|{kart avans 1 2}İki hamle de
@@ -218,8 +218,8 @@ worried|beraberinde götürüyor.
 worried|Yerine hemen *öteki* {Nxe4}at geliyor.
 neutral|{>fazladan-4@22b}Ortada {Rc8+0.3}*felaket* yok.
 neutral|Şahın evinde, eksiğin *bir* piyon.
-worried|Derken {ad e4 AT on}atı gelip
-worried|evinin {Nd6}*salonuna* yerleşiyor.
+worried|Derken atı gelip
+worried|evinin {Nd6}*salonuna* {ad d6 AT on}yerleşiyor.
 worried|{olay odak d6}Onu kovacak *piyonun* yok,
 worried|filin de az önce *gitti.*
 neutral|{>fazladan-4@33w}Sen onunla {Bxd5+0.45}uğraşırken
