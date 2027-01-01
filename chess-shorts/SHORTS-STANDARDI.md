@@ -72,7 +72,18 @@ oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu bell
 * Sağ üstte maskot kartı, yanında **tek satır** konuşma balonu; altında kimin hangi hamleyi oynadığı.
 * Duvarda büyük, kısa sözler (1–2 kelime: YEM, TEHDİT, FEDA). Taşlara değmez. Matta son söz "ŞAH MAT".
 * Arka plan sahnesi, dekor ya da düz siyah fon yok.
-* Kamera hep izleyicinin tarafında ve orta hareketlidir; süzülür, kesmez. Her hamle, iki karesi de görünürken oynanır.
+* Kamera hep izleyicinin tarafındadır; süzülür, kesmez. Her hamle, iki karesi de görünürken oynanır.
+* **Kamera önemli yerlerde yaklaşır ve açı değiştirir (1 Ocak 2027, kanal sahibinin kararı; her yeni Short'ta). Örnek: `olta-tuzagi`.** "Şapkasını Aldı"
+  baştan sona uzaktan ve tepeden görünüyordu.
+  * Yakın plan **önemli ana** konur: fikir, feda, tehdit, şah, alınan taş, dönüş, final. Önemsiz anda yaklaşılmaz; yakın planın her birinde açı biraz değişir.
+  * Ölçüler Olta'dan: ilk yakın plan en geç 5. saniyede, iki yakın plan arası en çok 11 saniye, her biri en az 1 saniye; hamlelerin en az yarısı
+    ve son hamle yakından; uzak plan videonun en çok %40'ı ve en çok 50° yukarıdan.
+  * **Tahta hâkimiyeti bozulmaz:** yakın planlar arasında tahtanın tamamına ya da bir kanadına dönülür, izleyici taşların yerini hep bilir. Aynı anda
+    hem büyük açı hem büyük yakınlık değişimi yapılmaz, hızlı savrulma yok; okunan söz ve hamle yarıda kadraj dışına çıkmaz.
+  * Kamera yazılırken `VIDEO=<ad> node film/test/kamera-olcu.mjs` eksikleri söyler, film testi aynı sınırlarla denetler. Yakın planların
+    kontrol kareleri gözle de bakılır: taş kesilmez, yazıya değmez, görüntü bulanık ya da boş kalmaz.
+* **Kalite önce gelir (aynı gün):** önce 4K (`--4k`) denenir. Çizim çok uzar ya da sorun çıkarırsa 1080p yapılır; süreyi kısaltmak için ışık, doku, kare hızı ya da
+  kenar yumuşatma düşürülmez, kamera hareketi azaltılmaz.
 * Video matta ya da doruk anında biter: başa sarma, özet ve kapanış yazısı yok.
 
 ## 2. Kurgu ve anlatım
@@ -87,7 +98,7 @@ oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu bell
   `SENARYO-VE-KURGU.md` bölüm 3.
 * **Kıvrım ~%60'ta** ("Ama piyonları bir kare daha ilerlet.") ve vurgudan önce 0,5 sn sessizlik.
 * **Video durağan olmaz (1 Ocak 2027, kanal sahibinin kararı; "Şapkasını Aldı"da taşlar 18 saniye durmuştu):** tahtada 6 saniyeden uzun hamlesiz
-  bölüm kalmaz, en geç 15 saniyede bir yakın plan gelir, kamera dura kalka değil kesintisiz akar. `npm test` ilk ikisini denetler. Senaryo yazılırken bakılır:
+  bölüm kalmaz (film testi denetler), kamera dura kalka değil kesintisiz akar (yakın planlar: bölüm 1, Ekran). Senaryo yazılırken bakılır:
   arka arkaya iki cümleden fazlası hamlesiz kalıyorsa cümle kısalır ya da sıradaki hamle öne alınır. "Alsa ne olur" yalnız okla uzun uzun
   anlatılmaz; gerekiyorsa önce motora, taşın oynayıp geri döndüğü deneme hamlesi eklenir (şu an yok).
 * **Arka plan müziği her Short'ta var (29 Aralık 2026, kanal sahibinin kararı):** konuya göre Claude seçer, orkestra ve
