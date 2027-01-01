@@ -66,7 +66,7 @@ Kanal sahibi, on demoda adım adım düzelttirdiği **"Budapeşte Tuzağı" demo
 * Komutlar `uzun-stil/README.md`'dedir. Taşlar ve ışık bir kez çizilir; renk, ok, yazı ya da bar değişince yeniden çizim gerekmez.
 * **Motor şimdilik tek bölüm çizer** (`hikaye.py`). İlk tam videoda her bölüme ayrı bir hikâye dosyası verilir, bölümler arası geçiş
   eklenir ve geçiş kanal sahibine kısa bir demoyla gösterilir.
-* **Çizim uzundur:** yaklaşık bir dakikalık bölüm için 2 saat kadar beklenir (4 çekirdek, tahmin). Sekiz bölümlük video bir geceyi bulabilir;
+* **Çizim uzundur:** ölçüm (1 Ocak 2027, 4 çekirdek): bir hamle yaklaşık 4 dakika, mat yakın çekimi yaklaşık 27 dakika. Süreyi en çok mat yakın çekimlerinin sayısı belirler;
   senaryo ve ses kesinleşmeden çizime başlanmaz. Yarıda kalırsa kaldığı yerden sürer.
 * Çizimden önce `uzun-stil/test/` ve `uzun-stil/muzik/test_parcalar.py` geçer; en kalabalık anların kareleri gözle incelenir: kartlar
   taşlara binmiyor, balon tek satır, mat bandı ve hamle listesi çakışmıyor.

@@ -14,7 +14,7 @@ DIZ, HAM, _ = H.konumlar(); BOY = dict(P=0.88, N=1.42, B=1.40, R=1.14, Q=1.55, K
 
 
 class Film:
-    def __init__(s): s.pen = json.load(open(f'{C}/pencere.json')); s.durgun = (None,); s.genis = I.Duzlem(H.GENIS)
+    def __init__(s): s.pen = json.load(open(f'{C}/pencere.json')); s.durgun = (None,); s.uclar = {}; s.genis = I.Duzlem(H.GENIS)
 
     def levha(s, i):
         from renk import Isik, ekrana, ham_kare
@@ -30,11 +30,21 @@ class Film:
         for g, q in zip(s.levha(i)[0], r): g = g.copy(); m = a[..., None] if g.ndim == 3 else a; g[kes] = g[kes] * (1 - m) + q * m; c.append(g)
         c[0] = marka.koy(c[0], c, H.GENIS); return tuple(c), kes
 
+    def kamera_karesi(s, f):
+        """Çizilmiş kare ya da iki komşusundan hesaplanan ara kare."""
+        import ara
+        from renk import ham_kare
+        ad = lambda q, z='': f'{C}/kare/{z}{q:05d}.exr'
+        if os.path.exists(ad(f)): return ham_kare(ad(f))
+        var = sorted(int(q[:5]) for q in os.listdir(f'{C}/kare') if q[0] != 'z' and H.parca(int(q[:5]) / H.FPS)[0] == 'kamera'); uc = ara.komsu(f, var)
+        if uc not in s.uclar: s.uclar = {uc: [q for g in uc for q in (ham_kare(ad(g)), ara.derinlik(ad(g, 'z'), g))]}
+        ka, za, kb, zb = s.uclar[uc]; return ara.hesapla(f, *uc, ka, kb, za, zb, ara.derinlik(ad(f, 'z'), f))
+
     def tahta(s, f):
-        from renk import Isik, ekrana, ham_kare
+        from renk import Isik, ekrana
         t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.exr'
         if tur == 'kamera':
-            h = ham_kare(ad); g = h[0].copy(); a = [t + q / H.FPS for q in ((-0.18, 0, 0.18) if H.kamera(t - 0.01) != H.kamera(t + 0.01) else (0,))]; top = np.zeros_like(g)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
+            h = s.kamera_karesi(f); g = h[0].copy(); a = [t + q / H.FPS for q in ((-0.18, 0, 0.18) if H.kamera(t - 0.01) != H.kamera(t + 0.01) else (0,))]; top = np.zeros_like(g)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
             for q in a: d = I.Duzlem(H.kamera(q)); y, r = Isik(h, d).boya(I.tahta(d, t)); k = g.reshape(-1, 3).copy(); k[y] = r; top += k.reshape(g.shape) / len(a)
             return ekrana(marka.koy(top, h, H.kamera(t)))
         if tur == 'hamle': h, kes = s.pencere(i, ad); g = s.levha(i)[2].copy(); g[kes] = ekrana(h[0][kes]); isik = Isik(h, s.genis)

@@ -104,10 +104,10 @@ TOZ_SURE = 0.40    # bir toz tanesinin ömrü
 
 
 def parca(t):
-    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no). Mat inişinden kameranın dönüşüne kadar bütün ekran canlı çizilir."""
+    """t anında: ('dur', diziliş no) | ('hamle', hamle no) | ('kamera', diziliş no). Kamera yerinden oynamadıkça durağan levha kullanılır."""
     if not hasattr(parca, 'o'): parca.o = konumlar()
     ham = parca.o[1]
-    if ham[-1]['t1'] <= t < YAKLAS[3]: return 'kamera', len(ham)
+    if YAKLAS[0] < t < YAKLAS[3]: return 'kamera', len(ham)
     for i, h in enumerate(ham):
         if h['t0'] < t < h['t1'] + YERLES: return 'hamle', i
     return 'dur', sum(t >= h['t1'] for h in ham)

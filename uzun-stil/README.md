@@ -13,6 +13,7 @@ Referans demo: Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 
 Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel sonradan boyanır. Bu yüzden renk, ok ya da zaman değişince **yeniden çizim gerekmez**: yalnız son satır çalıştırılır (birkaç dakika). Yeniden çizim yalnız taş hareketi, diziliş, ışık veya kamera değişince gerekir.
 
 - `hikaye.py`: hamleler, sözler, kamera, taş hareketi, tozlaşma ve `OLAY` listesi (tehdit, niyet, sah, kapali, engel, red, bag).
+- `ara.py`: kamera yavaş kayarken aradaki kareleri iki çizilmiş kareden derinlikle hesaplar (hızlı karelerin hepsi çizilir). Demoda mat sahnesinin çizilen kamera karesi 121'den 58'e indi; hesaplanan kareler gerçekleriyle karşılaştırıldı (ortalama fark 255'te 0,6-0,7).
 - `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
 - `takim.py`: satranç takımı (`model/takim.npz`). Her taşın tek bakışta tanınan bir işareti var: kalede burç, atta yandan profil, filde pirinç yarık, vezirde boncuklu taç, şahta haç, piyonda sade top.
 - `sus.py`: hamle rozetleri, kazanma şeridi, listedeki küçük taşlar (`sus/*.png`, bir kez).
@@ -25,7 +26,7 @@ Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel
 pip install bpy numpy pillow scipy python-chess opencolorio OpenEXR pyoidn; apt-get install stockfish
 for t in hikaye isaret kareler kamera bar ad; do python test/test_$t.py; done; node test/test_serit.cjs
 python degerle.py                                      # yalnız hamleler değişirse
-python uret.py levha && python uret.py kareler         # yarıda kalırsa kaldığı yerden sürer
+python uret.py levha && python uret.py kareler && python uret.py derinlik         # yarıda kalırsa kaldığı yerden sürer
 python takim.py && python sus.py                       # yalnız taş ya da rozet değişirse (ardından bütün kareler yeniden çizilir)
 python birlestir.py --veri && node katman.cjs && python birlestir.py --video     # cikti/uzun-stil-demo.mp4
 ```

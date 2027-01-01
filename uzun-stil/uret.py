@@ -1,4 +1,4 @@
-"""Cycles kareleri: python uret.py levha|kareler [--isci i/n] [--cekirdek k] [--yalniz t1,t2] [--takim ad] [--diz 1,2]. Var olan kare yeniden çizilmez."""
+"""Cycles kareleri: python uret.py levha|kareler|derinlik [--isci i/n] [--cekirdek k] [--yalniz t1,t2] [--takim ad] [--diz 1,2]. Var olan kare yeniden çizilmez."""
 import json, math, os, sys, time
 import hikaye as H
 import numpy as np
@@ -52,6 +52,25 @@ def levhalar(s):
         s.diz(DIZ[i]); t = time.time(); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad); print(ad[-12:], round(time.time() - t), 'sn', flush=True)
 
 
+def kamera_kareleri():
+    """Kameranın kaydığı bütün kareler ve bunlardan gerçekten çizilecek olanlar; ötekiler ara.py'de hesaplanır."""
+    import ara
+    t = [f for f in range(int(H.SURE * H.FPS)) if H.parca(f / H.FPS)[0] == 'kamera']; return t, ara.anahtarlar(t[0], t[-1]) if t else []
+
+
+def derinlikler(s):
+    """Ara karesi hesaplanacak bölümlerin keskin derinliği: tek örnek, ışık ve bulanıklık yok."""
+    c, r, v = s.s.cycles, s.s.render, s.s.view_layers[0]; c.samples = 1; c.use_denoising = c.use_adaptive_sampling = v.cycles.denoising_store_passes = r.use_motion_blur = False; c.max_bounces = 0; c.pixel_filter_type = 'BOX'; c.filter_width = 0.01
+    v.use_pass_z = True; v.use_pass_diffuse_color = v.use_pass_diffuse_direct = v.use_pass_diffuse_indirect = False; import bpy; v.material_override = bpy.data.materials.new('duz')
+    hepsi, cizilen = kamera_kareleri(); kurulu = None
+    for f in hepsi:
+        ad = f'{C}/kare/z{f:05d}.exr'
+        if os.path.exists(ad) or (f in cizilen and not {f - 1, f + 1} & set(hepsi) - set(cizilen)): continue
+        i = H.parca(f / H.FPS)[1]
+        if kurulu != i: s.diz(DIZ[i]); kurulu = i
+        s.bak(**{**H.kamera(f / H.FPS), 'aciklik': 0}); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
+
+
 def kareler(s, liste):
     kurulu = None
     for f in liste:
@@ -75,6 +94,7 @@ if __name__ == '__main__':
     k = int(arg('cekirdek', 4)); y = arg('yalniz', None); an = [round(float(q) * H.FPS) for q in y.split(',')] if y else None
     kur = lambda ornek: (lambda s: (setattr(s.s.render, 'resolution_percentage', int(arg('yuzde', 100))), s)[1])(Sahne(takim=TAKIM, ornek=int(arg('ornek', ornek)), cekirdek=k))      # --yuzde 40: hızlı deneme
     if sys.argv[1] == 'levha': levhalar(kur(40))
+    elif sys.argv[1] == 'derinlik': derinlikler(kur(1))
     else:
         i, n = map(int, arg('isci', '0/1').split('/'))
-        kareler(kur(16), [f for f in an or range(int(H.SURE * H.FPS)) if H.parca(f / H.FPS)[0] != 'dur'][i::n])
+        atla = set.difference(*map(set, kamera_kareleri())); kareler(kur(16), [f for f in an or range(int(H.SURE * H.FPS)) if H.parca(f / H.FPS)[0] != 'dur' and (an or f not in atla)][i::n])
