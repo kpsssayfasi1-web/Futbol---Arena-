@@ -38,6 +38,22 @@ hesaplar. Yalnız `numpy` gerekir. Bir dakikalık müzik yaklaşık 8 saniyede �
 * **Düzey (30 Aralık 2026):** müzik konuşurken sesin yaklaşık **24 dB altındadır**, cümle aralarında 18 dB altında. Short'ta
   `chess-shorts/src/music.js`, uzun videoda `finish_gf.py` ayarlar. Konuşma her zaman öndedir.
 
+## Shorts parçaları (1 Ocak 2027, **deneme: kanal sahibinin seçimi bekleniyor**)
+
+Film tarzındaki Shorts için dört parça, nota nota elle yazıldı (`shorts/parcalar.py`). Seçim yapılana kadar videolarda yukarıdaki havalar geçerlidir.
+
+| Parça | Hava | Nerede |
+|---|---|---|
+| `pusu` | Sinsi, kendinden emin: kontrbas, parmak şıklatma, elektro piyano, vibrafon | Açılış tuzağı, yem, av |
+| `saat` (Geri Sayım) | Gergin: saat tıkırtısı, adım adım inen bas, keçeli piyano | Mat tehdidi, son an, büyük hata |
+| `atak` | Enerjik, parlak: elektronik vuruş, yürüyen bas, kısa akorlar | Hücum, feda, kim kazanır, deney |
+| `merak` | Hafif, zeki: marimba, kontrbas, soru soran vibrafon | Etüt, ilginç bilgi, bulmaca |
+
+* **Kullanım:** `senaryo.mjs`'de `MUZIK = { parca: 'pusu' }`. Videoyu bozmadan denemek: `VIDEO=<ad> PARCA=saat python3 ses.py` → `ses-saat.wav`.
+* **Videoya uyar (`shorts/kur.py`):** tempo esnetilmez. Az çalgıyla başlar, dönüşten ve mattan önce tam vuruşta kesilir, vurduğu anda ölçü başından
+  girer, son akorla kapanır. Aynı parça başka videoda başka tondan ve biraz başka tempodan çalınır.
+* **Çalgılar (`shorts/calgilar.py`):** hepsi matematikle üretilir, kayıt yoktur. Test: `python3 muzik/shorts/test_shorts.py`
+
 ## Profesyonel duyulması için (besteci bunları kendisi yapar, bozma)
 
 * **İnsan eli:** notaların zamanı ve şiddeti çok az oynar, davulların dört çeşidi vardır; hiçbir vuruş ötekinin kopyası değildir.

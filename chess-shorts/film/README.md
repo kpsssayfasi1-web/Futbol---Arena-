@@ -32,7 +32,7 @@ Gerekenler: `npm install`, ffmpeg, Playwright, Stockfish, python3 (`numpy`, `che
 
 * `FEN`, `SEN` (`'w'` ya da `'b'`: izleyicinin tarafı, kamera oradan bakar), `ACILIS_RENGI`
 * `SIMGE = { ad, neden, ses }`: `ses` `'misina'` ya da `'metal'`. `ad` başka videoda kullanılmamış olmalı.
-* `MUZIK = { hava }`: `../../muzik/README.md`'deki havalardan biri
+* `MUZIK = { hava }`: `../../muzik/README.md`'deki havalardan biri (ya da `{ parca }`: Shorts parçaları, seçim bekleniyor)
 * `SAHNE`: her öğe bir cümle. Zamanlar sahnenin başından saniyedir; bir sahnenin süresi değişince sonrası kendiliğinden kayar.
 
 | Alan | Biçim |

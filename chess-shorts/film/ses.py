@@ -5,12 +5,15 @@ import numpy as np
 SR, KOK, AD = 48000, os.path.dirname(os.path.abspath(__file__)), os.environ['VIDEO']; CIKTI = os.path.join(KOK, 'cikti', AD); os.makedirs(CIKTI, exist_ok=True)
 Y = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', "const s=await import('./hikaye.mjs'),n=await import('./not.mjs'),b=await import('./boya.mjs');console.log(JSON.stringify({OK_CIZ:b.OK_CIZ,NOTLAR:n.NOTLAR,T:s.T,MOVES:s.MOVES,LINES:s.LINES,HATLAR:s.HATLAR,SIMGELER:s.SIMGELER,SIMGE:s.SIMGE,ABONE:s.ABONE,MUZIK:s.MUZIK,SEN:s.SEN,x:Object.fromEntries(s.SQUARES.map((q)=>[q,s.XZ(q).x])),SOZLER:s.SOZLER,ISTEK:s.ISTEK,RENKLER:s.RENKLER}))"], cwd=KOK))
 DEPO = os.path.join(KOK, '..', '..'); sys.path[:0] = [os.path.join(DEPO, 'muzik'), os.path.join(DEPO, 'chesslab-video', 'audio')]
-from bestele import bestele  # kanalın bestecisi
+from bestele import bestele  # eski havalar
+from shorts.kur import kur  # Shorts'un dört parçası (muzik/README.md)
 from sfx import thud_c  # kanalın onaylı hamle sesi (Ses C)
+DENEME = os.environ.get('PARCA', '')  # PARCA=saat: videonun sesini başka parçayla ses-saat.wav olarak dener, asıl sese dokunmaz
 T, N, r = Y['T'], int(round(Y['T'] * SR)), np.random.default_rng(12)
 sn = lambda d: np.arange(int(d * SR)) / SR
 gurultu = lambda d: r.standard_normal(int(d * SR))
 def alt(x, fc): f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(np.fft.rfft(x) / np.sqrt(1 + (f / fc) ** 6), len(x))
+def ortalama(x, w): c = np.concatenate([np.zeros(w), np.cumsum(x), np.full(w, x.sum())]); i = np.arange(len(x)) + w + (w - 1) // 2; return (c[i] - c[i - w]) / w  # np.convolve(..., 'same') ile aynı, çok daha hızlı
 def bant(x, a, b): return alt(x, b) - alt(x, a)
 def yumusat(x, a=0.004, b=0.03):
     n, m = max(1, int(a * SR)), max(1, int(b * SR)); x = x.copy(); x[:n] *= np.linspace(0, 1, n); x[-m:] *= np.linspace(1, 0, m); return x
@@ -69,13 +72,13 @@ if Y['SIMGE']['ses'] == 'misina':
     for q in [q for q in Y['SOZLER'] if q['soz'] == 'HATA'][:1]: ekle(fx, tel(110, 1.0, 0.5), q['at'])  # yem yutulunca misina gerilir
 t = np.arange(N) / SR
 e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= max(np.percentile(e, 97), 1e-9); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
-rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.03, 0, 1)
+rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(ortalama(np.abs(ses[0]), w) / 0.03, 0, 1)
 # Düzeyler, konuşmanın düzeyine göre (LU): müzik her yerde aynı düzeyde ve çok geride, efektler onun önünde, taş sesi en önde. İlk alıştan ve son hamleden hemen önce müzik susar
-VUR = sorted({*([ILK['land'] - ILK['temas']] if ILK else []), SON}); mz = np.zeros((2, N)); x = bestele(Y['MUZIK']['hava'], T, Y['MUZIK'].get('ad', AD), VUR).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
+VUR = sorted({*([ILK['land'] - ILK['temas']] if ILK else []), SON}); mz = np.zeros((2, N)); M = {**Y['MUZIK'], **({'parca': DENEME} if DENEME else {})}; x = (kur(M['parca'], T, M.get('ad', AD), VUR) if 'parca' in M else bestele(M['hava'], T, M.get('ad', AD), VUR)).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
 for v in VUR: mz *= np.interp(t, [v - 0.55, v - 0.35, v - 0.02, v], [1, 0.04, 0.04, 1])
 def yaz(p, x):
     with wave.open(p, 'wb') as d_: d_.setnchannels(2); d_.setsampwidth(2); d_.setframerate(SR); d_.writeframes((np.clip(x.T, -1, 1) * 32767).astype('<i2').tobytes())
-ham, son = os.path.join(CIKTI, 'ham.wav'), os.path.join(CIKTI, 'ses.wav')
+DENEME_EKI = f'-{DENEME}' if DENEME else ''; ham, son = os.path.join(CIKTI, f'ham{DENEME_EKI}.wav'), os.path.join(CIKTI, f'ses{DENEME_EKI}.wav')
 olc = lambda p: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
 def duzey(x, lufs):  # katmanı istenen ses yüksekliğine getirir
     yaz(ham, x / np.abs(x).max() * 0.5); return x / np.abs(x).max() * 0.5 * 10 ** ((lufs - olc(ham)) / 20)
