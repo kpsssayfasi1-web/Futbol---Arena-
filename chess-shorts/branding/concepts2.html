@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chess Lab — logo konseptleri 2</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; src: url(../assets/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(../assets/fonts/Poppins-ExtraBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 900; src: url(../assets/fonts/Poppins-Black.ttf); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="sheet" width="2400" height="1720"></canvas>
+<script>
+// Second round of six Chess Lab logo directions, in styles unlike the first round:
+// premium crest, negative space, low-poly, isometric, retro stamp, gradient app icon.
+// Rendered by branding/render-concepts.js (pass "2").
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+function tile() { const c = document.createElement('canvas'); c.width = c.height = 800; return c; }
+// Piece silhouette filled with any fillStyle (colour or gradient).
+function silhouette(img, size, fill) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.drawImage(img, 0, 0, size, size);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = fill; x.fillRect(0, 0, size, size); return c;
+}
+function rng(seed) { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+const EYE = [0.30, 0.37]; // cburnett knight eye, as a fraction of the piece size
+
+// 1) Gold crest: black shield, gold knight, ribbon.
+function shieldPath(ctx) {
+  ctx.beginPath(); ctx.moveTo(190, 150); ctx.quadraticCurveTo(400, 96, 610, 150); ctx.lineTo(610, 390);
+  ctx.bezierCurveTo(610, 560, 500, 640, 400, 694); ctx.bezierCurveTo(300, 640, 190, 560, 190, 390); ctx.closePath();
+}
+function conceptCrest(ctx, P) {
+  const bg = ctx.createRadialGradient(400, 380, 40, 400, 400, 560); bg.addColorStop(0, '#2a2a2a'); bg.addColorStop(1, '#050505');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 800, 800);
+  const gold = ctx.createLinearGradient(0, 120, 0, 700);
+  gold.addColorStop(0, '#fff1b8'); gold.addColorStop(0.45, '#d9a640'); gold.addColorStop(0.7, '#f6d67c'); gold.addColorStop(1, '#a8741f');
+  shieldPath(ctx); const sf = ctx.createLinearGradient(0, 100, 0, 700); sf.addColorStop(0, '#1c1c1c'); sf.addColorStop(1, '#0a0a0a');
+  ctx.fillStyle = sf; ctx.fill(); ctx.lineWidth = 22; ctx.strokeStyle = gold; ctx.lineJoin = 'round'; ctx.stroke();
+  const k = silhouette(P.wN, 320, gold); ctx.drawImage(k, 240, 190);
+  ctx.fillStyle = '#121212'; ctx.beginPath(); ctx.arc(240 + 320 * EYE[0], 190 + 320 * EYE[1], 11, 0, Math.PI * 2); ctx.fill();
+  // ribbon
+  ctx.fillStyle = '#8a5d17';
+  [[110, 1], [690, -1]].forEach(([x, d]) => { ctx.beginPath(); ctx.moveTo(x, 560); ctx.lineTo(x + d * 90, 560); ctx.lineTo(x + d * 90, 640); ctx.lineTo(x, 640); ctx.lineTo(x + d * 36, 600); ctx.closePath(); ctx.fill(); });
+  ctx.fillStyle = gold; ctx.fillRect(170, 545, 460, 80);
+  ctx.font = '900 62px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#141414';
+  ctx.fillText('CHESS LAB', 400, 588);
+}
+
+// 2) Negative space: one knight across a black/white split.
+function conceptSplit(ctx, P) {
+  ctx.fillStyle = '#f5f3ee'; ctx.fillRect(0, 0, 800, 800);
+  ctx.fillStyle = '#111111'; ctx.fillRect(0, 0, 400, 800);
+  const size = 520, x = 140, y = 130;
+  const w = silhouette(P.wN, size, '#f5f3ee'), b = silhouette(P.wN, size, '#111111');
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 400, 800); ctx.clip(); ctx.drawImage(w, x, y); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(400, 0, 400, 800); ctx.clip(); ctx.drawImage(b, x, y); ctx.restore();
+  ctx.fillStyle = '#ffb000'; ctx.beginPath(); ctx.arc(x + size * EYE[0], y + size * EYE[1], 16, 0, Math.PI * 2); ctx.fill();
+}
+
+// 3) Low-poly knight: a faceted gradient pattern masked by the knight.
+function conceptLowPoly(ctx, P) {
+  ctx.fillStyle = '#0b0d1c'; ctx.fillRect(0, 0, 800, 800);
+  const pat = tile(), p = pat.getContext('2d'), r = rng(7), step = 70, pts = [];
+  for (let j = -1; j <= 13; j++) { pts.push([]); for (let i = -1; i <= 13; i++) pts[j + 1].push([i * step + (r() - 0.5) * 40, j * step + (r() - 0.5) * 40]); }
+  const col = (x, y, l) => { const t = Math.min(1, Math.max(0, (x + y) / 1300)); const h = 200 + t * 120; return `hsl(${h}, 85%, ${l}%)`; };
+  for (let j = 0; j < pts.length - 1; j++) for (let i = 0; i < pts[j].length - 1; i++) {
+    const a = pts[j][i], b = pts[j][i + 1], c = pts[j + 1][i], d = pts[j + 1][i + 1];
+    [[a, b, d], [a, d, c]].forEach((tri) => {
+      const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      p.beginPath(); p.moveTo(...tri[0]); p.lineTo(...tri[1]); p.lineTo(...tri[2]); p.closePath();
+      p.fillStyle = col(cx, cy, 45 + r() * 22); p.fill(); p.strokeStyle = 'rgba(255,255,255,0.12)'; p.lineWidth = 2; p.stroke();
+    });
+  }
+  const mask = tile(), m = mask.getContext('2d');
+  m.drawImage(P.wN, 110, 90, 580, 580); m.globalCompositeOperation = 'source-in'; m.drawImage(pat, 0, 0);
+  ctx.save(); ctx.shadowColor = 'rgba(120,90,255,0.6)'; ctx.shadowBlur = 60; ctx.drawImage(mask, 0, 0); ctx.restore();
+  ctx.fillStyle = '#0b0d1c'; ctx.beginPath(); ctx.arc(110 + 580 * EYE[0], 90 + 580 * EYE[1], 16, 0, Math.PI * 2); ctx.fill();
+}
+
+// 4) Isometric block: a 4x4 board cube with a knight standing on it.
+function conceptIso(ctx, P) {
+  const g = ctx.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ffb36b'); g.addColorStop(1, '#ff6f61');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 800);
+  const s = 64, a = s * Math.cos(Math.PI / 6), b = s / 2, cx = 400, top = 320, h = 110, n = 4;
+  const pt = (i, j) => [cx + (i - j) * a, top + (i + j) * b];
+  const poly = (ps, fill) => { ctx.beginPath(); ctx.moveTo(...ps[0]); ps.slice(1).forEach((q) => ctx.lineTo(...q)); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); };
+  const down = ([x, y]) => [x, y + h];
+  poly([pt(0, n), pt(n, n), down(pt(n, n)), down(pt(0, n))], '#3a2f5b');
+  poly([pt(n, 0), pt(n, n), down(pt(n, n)), down(pt(n, 0))], '#2a2145');
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) poly([pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)], (i + j) % 2 ? '#8b6fd6' : '#efe9ff');
+  const [kx, ky] = pt(2, 2);
+  ctx.fillStyle = 'rgba(30,20,60,0.35)'; ctx.beginPath(); ctx.ellipse(kx, ky + 6, 92, 40, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.drawImage(P.wN, kx - 150, ky - 270, 300, 300);
+}
+
+// 5) Retro stamp: text around a ring, knight in the middle.
+function ringText(ctx, text, r, cx, cy) {
+  const widths = [...text].map((ch) => ctx.measureText(ch).width);
+  const total = widths.reduce((s, w) => s + w, 0), extra = (2 * Math.PI * r - total) / text.length;
+  let ang = -Math.PI / 2 - (widths[0] + extra) / (2 * r);
+  [...text].forEach((ch, i) => {
+    const w = widths[i] + extra; ang += w / (2 * r);
+    ctx.save(); ctx.translate(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); ctx.rotate(ang + Math.PI / 2); ctx.fillText(ch, 0, 0); ctx.restore();
+    ang += w / (2 * r);
+  });
+}
+function conceptStamp(ctx, P) {
+  ctx.fillStyle = '#efe4cc'; ctx.fillRect(0, 0, 800, 800);
+  ctx.fillStyle = '#183a37'; ctx.beginPath(); ctx.arc(400, 400, 372, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#efe4cc'; ctx.beginPath(); ctx.arc(400, 400, 250, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#183a37'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(400, 400, 232, 0, Math.PI * 2); ctx.stroke();
+  ctx.font = '900 54px Poppins'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#efe4cc';
+  ringText(ctx, 'CHESS LAB ★ SATRANÇ DERSLERİ ★ ', 312, 400, 400);
+  ctx.drawImage(silhouette(P.wN, 300, '#183a37'), 250, 226);
+  ctx.fillStyle = '#efe4cc'; ctx.beginPath(); ctx.arc(250 + 300 * EYE[0], 226 + 300 * EYE[1], 10, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#d9541e'; ctx.fillRect(300, 540, 200, 14);
+}
+
+// 6) Gradient app icon: white knight on a vivid gradient, with a spark.
+function sparkle(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 - Math.PI / 2, rr = i % 2 ? r * 0.28 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+  ctx.closePath(); ctx.fill();
+}
+function conceptGradient(ctx, P) {
+  const g = ctx.createLinearGradient(0, 0, 800, 800); g.addColorStop(0, '#6a3dff'); g.addColorStop(0.55, '#ff3d8b'); g.addColorStop(1, '#ffa53d');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 800);
+  ctx.save(); ctx.shadowColor = 'rgba(40,0,60,0.35)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+  ctx.drawImage(silhouette(P.wN, 470, '#ffffff'), 150, 150); ctx.restore();
+  ctx.fillStyle = '#6a3dff'; ctx.beginPath(); ctx.arc(150 + 470 * EYE[0], 150 + 470 * EYE[1], 15, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffffff'; sparkle(ctx, 590, 210, 62); sparkle(ctx, 660, 320, 30);
+}
+
+window.renderConcepts = async function () {
+  await document.fonts.load('900 62px Poppins'); await document.fonts.load('800 44px Poppins');
+  const P = { wN: await loadImg('../assets/pieces/cburnett/wN.svg') };
+  const list = [
+    ['7 · ALTIN ARMA', conceptCrest], ['8 · SİYAH-BEYAZ AT', conceptSplit], ['9 · LOW-POLY AT', conceptLowPoly],
+    ['10 · İZOMETRİK KÜP', conceptIso], ['11 · RETRO MÜHÜR', conceptStamp], ['12 · GRADYAN İKON', conceptGradient],
+  ];
+  const sheet = document.getElementById('sheet').getContext('2d');
+  sheet.fillStyle = '#2a2d36'; sheet.fillRect(0, 0, 2400, 1720);
+  list.forEach(([label, fn], i) => {
+    const t = tile(); fn(t.getContext('2d'), P);
+    const col = i % 3, row = Math.floor(i / 3), size = 640, x = 80 + col * 780, y = 60 + row * 840;
+    sheet.save(); sheet.beginPath(); sheet.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2); sheet.clip();
+    sheet.drawImage(t, x, y, size, size); sheet.restore();
+    sheet.font = '800 44px Poppins'; sheet.textAlign = 'center'; sheet.fillStyle = '#ffffff';
+    sheet.fillText(label, x + size / 2, y + size + 70);
+  });
+  return true;
+};
+</script>
+</body>
+</html>

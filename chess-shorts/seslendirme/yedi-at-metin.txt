@@ -1,0 +1,14 @@
+Atların rakibi mat ediyor. Oysa rakip bu maça iki vezirle başladı.
+Önce üç vezirle deneyelim. Sende yalnızca yedi at var, ilk hamle de senin.
+İki tarafı da Stockfish tam güçle oynuyor. Üçüncü hamlede iki atın gitmiş oluyor.
+Rakip bir vezirini bilerek veriyor. Çünkü elinde iki tane daha var.
+On beşinci hamlede mat oluyorsun. Yedi attan geriye tek bir at kalıyor.
+Şimdi rakipten tek bir vezir eksilt. Atların aynı, ilk hamle yine senin.
+Rakip yine köşedeki atını kapıyor. Ama atların bu kez dağılmıyor.
+Atların birbirini koruyor ve şahın çevresine bir çember kuruyor.
+Vezir üst üste şah çekiyor. Şahın atların arasında saklanıyor.
+Bir atın şah çekiyor. Rakip onu veziriyle alıyor, şahın da o veziri.
+Çember daralıyor. Rakip son vezirini de bir ata karşılık veriyor.
+Vezir kalmadı. Dört atın, yalnız kalan şahın peşinde.
+Bir at şah çekiyor ve şah köşeye sıkışıyor.
+Son sıçrayışla çember kapanıyor. Şah mat.

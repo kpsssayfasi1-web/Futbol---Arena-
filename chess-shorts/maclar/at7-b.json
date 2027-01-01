@@ -1,0 +1,120 @@
+{
+ "name": "at7-b",
+ "playedAt": "2026-12-27T11:49:34.874Z",
+ "startFen": "1q1qk1q1/8/8/8/8/8/8/NNNNKNNN b - - 0 1",
+ "settings": {
+  "both": "Stockfish 16+, derinlik 18, tam güç"
+ },
+ "moves": [
+  "Qxg1",
+  "Nd2",
+  "Qe5+",
+  "Ne2",
+  "Qd3",
+  "Nc3",
+  "Qee3",
+  "Nab3",
+  "Qxc3",
+  "Ng3",
+  "Qcd3",
+  "Kd1",
+  "Qexe2+",
+  "Kc1",
+  "Qc3+",
+  "Kb1",
+  "Qe1+",
+  "Nc1",
+  "Qexc1+",
+  "Ka2",
+  "Q1a1#"
+ ],
+ "evals": [
+  {
+   "cp": -1103,
+   "mate": null
+  },
+  {
+   "cp": -1349,
+   "mate": null
+  },
+  {
+   "cp": -1454,
+   "mate": null
+  },
+  {
+   "cp": -1291,
+   "mate": null
+  },
+  {
+   "cp": -1198,
+   "mate": null
+  },
+  {
+   "cp": -1256,
+   "mate": null
+  },
+  {
+   "cp": -1248,
+   "mate": null
+  },
+  {
+   "cp": -1264,
+   "mate": null
+  },
+  {
+   "cp": -1251,
+   "mate": null
+  },
+  {
+   "cp": -1174,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": -5
+  },
+  {
+   "cp": null,
+   "mate": -5
+  },
+  {
+   "cp": null,
+   "mate": -4
+  },
+  {
+   "cp": null,
+   "mate": -4
+  },
+  {
+   "cp": null,
+   "mate": -3
+  },
+  {
+   "cp": null,
+   "mate": -3
+  },
+  {
+   "cp": null,
+   "mate": -2
+  },
+  {
+   "cp": null,
+   "mate": -2
+  },
+  {
+   "cp": null,
+   "mate": -1
+  },
+  {
+   "cp": null,
+   "mate": -1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "0-1",
+ "reason": "mat",
+ "finalFen": "4k3/8/8/8/8/2q3N1/K2N4/q4Nq1 w - - 2 12"
+}

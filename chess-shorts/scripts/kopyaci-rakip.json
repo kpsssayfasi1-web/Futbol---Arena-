@@ -1,0 +1,566 @@
+{
+  "id": "kopyaci-rakip",
+  "title": "KOPYACI RAKİP",
+  "subtitle": "Açılış Tuzağı",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "kopya",
+    "kopyasını"
+  ],
+  "source": "Dört At Açılışı, İspanyol simetrik yol. Hamleler gerçekçilik ölçümünden geçti: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 11...Fxf3 oyuncuların yaklaşık %66'sının, 12...gxf6 %91'inin seçimi (Maia-2, 1100-1900). 20.Vxf6+ yerine 20.Kg1 kazancı büyütür (Stockfish derinlik 20: +5,4 ve +1,4).",
+  "muzik": "gizem",
+  "youtube": {
+    "titles": [
+      "Rakip bütün hamlelerini kopyaladı, 22 hamlede mat oldu",
+      "Hamlelerini kopyalayan rakibi nasıl yenersin?",
+      "Kopyacı rakip bu hamleyi kopyalayamıyor: 22 hamlede mat"
+    ],
+    "description": "Hamlelerini aynen kopyalayan rakibi nasıl yenersin? Dört At Açılışı'nda on hamle boyunca ayna gibi oynanan bir oyun, sessiz bir vezir hamlesi ve 22. hamlede mat.\n\nVideoda:\n• 10...Ad4: tahtanın iki yarısı birbirinin aynısı\n• 11.Vd2: sessiz hamle, vezir h6'ya bakıyor\n• 11...Fxf3: kopya bozuluyor\n• 13.Vh6: vezir şahın dibinde\n• 18...Kg8: rakip yine kopyalıyor\n• 20.Kg1: kopyalanamayan hamle\n• 22.Vxg7#: mat\n\nNot: \"Üç kişiden ikisi\" oranı, insan hamlelerini tahmin eden Maia-2 modelinin sonucudur (1100-1900 puan arası, 11...Fxf3 yaklaşık %66). Ölçüm değil, tahmindir. Hamleler Stockfish ile doğrulandı.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançtuzağı",
+      "#açılış",
+      "#dörtataçılışı",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "satranç",
+      "satranç nasıl oynanır",
+      "kopyacı rakip",
+      "hamleleri kopyalayan rakip",
+      "simetrik oyun",
+      "dört at açılışı",
+      "açılış tuzağı",
+      "satranç tuzakları",
+      "satranç açılışları",
+      "mat",
+      "satranç taktikleri",
+      "four knights game",
+      "copycat chess"
+    ],
+    "pinnedComment": "Kopyacıyı bozan hamle 11.Vd2. Kopyayı bitiren hamle ise 20.Kg1, çünkü o karede rakibin kendi veziri oturuyor.",
+    "relatedVideo": "En Acımasız 8 Açılış Tuzağı: Bedava Fil ve Mat (31 Aralık 13:00'te yayında; Short ondan sonra yüklenir)"
+  },
+  "scenes": [
+    {
+      "say": "Rakip bütün hamlelerini kopyalıyor. Peki kendi kopyanı nasıl yeneceksin?",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "Nc6"
+      ],
+      "duygu": "curious",
+      "duyguAt": 2,
+      "movesAt": [
+        0.2,
+        0.95,
+        1.7,
+        2.45,
+        3.2,
+        3.9
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 5.2,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Hiç bozma, bırak çeksin kopyasını.",
+      "moves": [
+        "Bb5",
+        "Bb4",
+        "d3",
+        "d6"
+      ],
+      "movesAt": [
+        0.1,
+        0.85,
+        1.6,
+        2.3
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 3.6,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rok atıyorsun, o da atıyor. Filinle atını sıkıştırıyorsun, o da seninkini.",
+      "moves": [
+        "O-O",
+        "O-O",
+        "Bg5",
+        "Bg4"
+      ],
+      "glyph": "?!",
+      "tag": "Ayna",
+      "movesAt": [
+        0.2,
+        1.15,
+        2.5,
+        3.75
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 5.2,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Atın ortaya zıplıyor. Onunki de, hiç utanmadan.",
+      "moves": [
+        "Nd5",
+        "Nd4"
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2,
+      "movesAt": [
+        0.4,
+        1.7
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 4,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Filini alıyorsun, o da seninkini alıyor. Dönüyorsun, dönüyor. İnsanın kâğıdını koluyla kapatası geliyor.",
+      "moves": [
+        "Nxb4",
+        "Nxb5",
+        "Nd5",
+        "Nd4"
+      ],
+      "movesAt": [
+        0.3,
+        1.5,
+        2.6,
+        3.55
+      ],
+      "rings": [
+        [
+          "d5",
+          "yellow"
+        ],
+        [
+          "d4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        4.7,
+        4.9
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 6.8,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Elin hemen atı yemeye gidiyor, ama sen vezirini bir adım ileri alıyorsun. Öylesine bir hamle gibi.",
+      "move": "Qd2",
+      "tag": "Sessiz hamle",
+      "arrows": [
+        [
+          "g5",
+          "f6",
+          "yellow"
+        ],
+        [
+          "d2",
+          "h6",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        0.7,
+        4.4
+      ],
+      "movesAt": [
+        2.4
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 6.2,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Rakip kopyayı bırakıp atını yiyor. İlk kez kendi aklına uydu, keşke uymasaydı.",
+      "move": "Bxf3",
+      "glyph": "?",
+      "tag": "Ayna çatlıyor",
+      "movesAt": [
+        1.3
+      ],
+      "rings": [
+        [
+          "f3",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        4.0
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 5.7,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Ayıplamak yok: tahminimize göre üç kişiden ikisi burada aynısını yapıyor.",
+      "rings": [
+        [
+          "g8",
+          "red"
+        ],
+        [
+          "f3",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        1.2,
+        3.0
+      ],
+      "duygu": "warmly",
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 4.9,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Sen de onun atını alıyorsun. Piyonuyla geri alıyor, ama şahının kapısı açık kaldı.",
+      "moves": [
+        "Bxf6",
+        "gxf6"
+      ],
+      "movesAt": [
+        0.7,
+        1.9
+      ],
+      "rings": [
+        [
+          "g7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.6
+      ]
+    },
+    {
+      "say": "Hani şu öylesine oynadığın vezir vardı ya? Soluğu şahın dibinde alıyor.",
+      "move": "Qh6",
+      "focus": {
+        "squares": [
+          "h6",
+          "g8"
+        ],
+        "at": 2.6,
+        "hold": 2.4,
+        "zoom": 1.2
+      },
+      "movesAt": [
+        2.9
+      ],
+      "arrows": [
+        [
+          "d2",
+          "h6",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        0.7
+      ]
+    },
+    {
+      "say": "Rakip panikle şah çekiyor.",
+      "move": "Ne2+",
+      "glyph": "?",
+      "tag": "Son çare",
+      "movesAt": [
+        0.45
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 2.4,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Filini veriyor bir şah, atını veriyor bir şah daha. İkisi de cebe.",
+      "moves": [
+        "Kh1",
+        "Bxg2+",
+        "Kxg2",
+        "Nf4+",
+        "Nxf4",
+        "exf4"
+      ],
+      "movesAt": [
+        0.05,
+        0.8,
+        1.55,
+        2.3,
+        3.05,
+        3.8
+      ],
+      "focus": {
+        "squares": [
+          "e4",
+          "g5"
+        ],
+        "at": -0.2,
+        "hold": 5.1,
+        "zoom": 0.95,
+        "wide": true
+      }
+    },
+    {
+      "say": "Şahını köşeye çekiyorsun. Bil bakalım rakip ne yapıyor? Kaleni getiriyorsun, onunki de hazır.",
+      "moves": [
+        "Kh1",
+        "Kh8",
+        "Rg1",
+        "Rg8"
+      ],
+      "tag": "Yine kopya",
+      "lintOk": [
+        "tense"
+      ],
+      "movesAt": [
+        0.4,
+        2.2,
+        3.3,
+        4.5
+      ]
+    },
+    {
+      "say": "Huylu huyundan vazgeçmez.",
+      "rings": [
+        [
+          "h1",
+          "yellow"
+        ],
+        [
+          "h8",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.2,
+        0.5
+      ],
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Kaleler gidiyor. Bedava piyonu sakın alma, çünkü rakip vezirini araya koyup işi uzatabilir.",
+      "moves": [
+        "Rxg8+",
+        "Qxg8"
+      ],
+      "arrows": [
+        [
+          "h6",
+          "f6",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        1.7
+      ],
+      "rings": [
+        [
+          "g7",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        3.9
+      ],
+      "lintOk": [
+        "tense"
+      ],
+      "duygu": "serious",
+      "duyguAt": 2,
+      "movesAt": [
+        0.2,
+        1.1
+      ]
+    },
+    {
+      "say": "Önce son bir soru.",
+      "pause": 0.5,
+      "rings": [
+        [
+          "f6",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.1
+      ]
+    },
+    {
+      "say": "Öbür kaleni de getiriyorsun. Buyursun, bunu da çeksin.",
+      "move": "Rg1",
+      "glyph": "!!",
+      "beams": [
+        [
+          "g1",
+          "g8",
+          "blue"
+        ]
+      ],
+      "beamsAt": [
+        1.3
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2,
+      "movesAt": [
+        0.6
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 3.7,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Çekemiyor, çünkü kalesinin geleceği yerde kendi veziri oturuyor.",
+      "rings": [
+        [
+          "a8",
+          "yellow"
+        ],
+        [
+          "g8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        1.2,
+        2.5
+      ],
+      "focus": {
+        "squares": [
+          "d4",
+          "e5"
+        ],
+        "at": -0.2,
+        "hold": 4.4,
+        "zoom": 0.9,
+        "wide": true
+      }
+    },
+    {
+      "say": "Vezirini kaçırıyor.",
+      "move": "Qf8",
+      "glyph": "??",
+      "movesAt": [
+        0.3
+      ]
+    },
+    {
+      "say": "O piyonu şimdi alabilirsin, hem de şah çekerek.",
+      "move": "Qxf6+",
+      "movesAt": [
+        0.8
+      ]
+    },
+    {
+      "say": "Vezirini araya koyuyor, ama artık arkanda kalen var. Onu da alıyorsun, şah mat.",
+      "moves": [
+        "Qg7",
+        "Qxg7#"
+      ],
+      "movesAt": [
+        0.6,
+        3.6
+      ]
+    },
+    {
+      "say": "Kopya çekmek iyi hoş da, arada soruyu da okuyacaksın.",
+      "rings": [
+        [
+          "h8",
+          "red"
+        ]
+      ],
+      "ringsAt": [
+        0.2
+      ],
+      "duygu": "warmly"
+    }
+  ],
+  "verify": {
+    "tolerance": 100
+  }
+}

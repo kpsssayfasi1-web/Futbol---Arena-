@@ -6,9 +6,8 @@ Code review ensures quality, security, and maintainability before code is merged
 
 ## When to Review
 
-**MANDATORY review triggers:**
+**Review triggers:**
 
-- After writing or modifying code
 - Before any commit to shared branches
 - When security-sensitive code is changed (auth, payments, user data)
 - When architectural changes are made
@@ -59,16 +58,16 @@ Before marking code complete:
 
 ## Agent Usage
 
-Use these agents for code review:
+When the user asks for a review by an agent, use these. Security reviews follow the triggers above without being asked:
 
 | Agent | Purpose |
 |-------|---------|
-| **code-reviewer** | General code quality, patterns, best practices |
+| **ecc:code-reviewer** | General code quality, patterns, best practices |
 | **security-reviewer** | Security vulnerabilities, OWASP Top 10 |
-| **typescript-reviewer** | TypeScript/JavaScript specific issues |
-| **python-reviewer** | Python specific issues |
-| **go-reviewer** | Go specific issues |
-| **rust-reviewer** | Rust specific issues |
+| **ecc:typescript-reviewer** | TypeScript/JavaScript specific issues |
+| **ecc:python-reviewer** | Python specific issues |
+| **ecc:go-reviewer** | Go specific issues |
+| **ecc:rust-reviewer** | Rust specific issues |
 
 ## Review Workflow
 
@@ -78,7 +77,6 @@ Use these agents for code review:
 3. Review code quality checklist
 4. Run relevant tests
 5. Verify coverage >= 80%
-6. Use appropriate agent for detailed review
 ```
 
 ## Common Issues to Catch
@@ -91,22 +89,6 @@ Use these agents for code review:
 - Path traversal (unsanitized file paths)
 - CSRF protection missing
 - Authentication bypasses
-
-### Code Quality
-
-- Large functions (>50 lines) - split into smaller
-- Large files (>800 lines) - extract modules
-- Deep nesting (>4 levels) - use early returns
-- Missing error handling - handle explicitly
-- Mutation patterns - prefer immutable operations
-- Missing tests - add test coverage
-
-### Performance
-
-- N+1 queries - use JOINs or batching
-- Missing pagination - add LIMIT to queries
-- Unbounded queries - add constraints
-- Missing caching - cache expensive operations
 
 ## Approval Criteria
 

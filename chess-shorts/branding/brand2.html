@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Chess Lab — kanal görselleri v2</title>
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; src: url(../assets/fonts/Poppins-SemiBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 800; src: url(../assets/fonts/Poppins-ExtraBold.ttf); }
+  @font-face { font-family: Poppins; font-weight: 900; src: url(../assets/fonts/Poppins-Black.ttf); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="logoA" width="800" height="800"></canvas>
+<canvas id="bannerA" width="2560" height="1440"></canvas>
+<canvas id="logoB" width="800" height="800"></canvas>
+<canvas id="bannerB" width="2560" height="1440"></canvas>
+<script src="../renderer/util.js"></script>
+<script src="../renderer/board.js"></script>
+<script src="../renderer/mascot.js"></script>
+<script src="../renderer/overlay.js"></script>
+<script>
+// Two alternative Chess Lab identities, rendered by branding/render2.js.
+//  A "Atom at": solid knight silhouette inside atom orbits, deep violet.
+//  B "L hamlesi": the L of LAB drawn as a knight's L-move arrow, light banner.
+const C = { violet: '#2b1a63', ink: '#0b0b22', navy: '#10183a', amber: '#ffc145', mint: '#7cf2c2', teal: '#17b39a', cream: '#f6f1e7', white: '#ffffff' };
+const SAFE = { x: 507, y: 508, w: 1546, h: 423 };
+const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+
+// Solid-colour silhouette of a piece image (keeps the alpha, replaces the colours).
+function silhouette(img, size, color) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d');
+  x.drawImage(img, 0, 0, size, size);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, size, size);
+  return c;
+}
+// Piece silhouette with a thick outline, for legibility on busy backgrounds.
+function outlinedPiece(ctx, img, x, y, size, fill, stroke, width) {
+  const s = silhouette(img, size, stroke), f = silhouette(img, size, fill);
+  for (let a = 0; a < Math.PI * 2; a += Math.PI / 12) ctx.drawImage(s, x + Math.cos(a) * width, y + Math.sin(a) * width);
+  ctx.drawImage(f, x, y);
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function checker(ctx, x0, y0, w, h, sq, color) {
+  ctx.save(); ctx.fillStyle = color;
+  for (let y = 0; y * sq < h; y++) for (let x = 0; x * sq < w; x++) if ((x + y) % 2 === 0) ctx.fillRect(x0 + x * sq, y0 + y * sq, sq, sq);
+  ctx.restore();
+}
+
+/* ---------------- A: atom knight ---------------- */
+function orbit(ctx, cx, cy, rx, ry, rot, color, width, half) {
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  ctx.beginPath();
+  if (half === 'back') ctx.ellipse(0, 0, rx, ry, 0, Math.PI, Math.PI * 2);
+  else if (half === 'front') ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+  else ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+function electron(ctx, cx, cy, rx, ry, rot, ang, r, color) {
+  const ex = Math.cos(ang) * rx, ey = Math.sin(ang) * ry;
+  const x = cx + ex * Math.cos(rot) - ey * Math.sin(rot), y = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
+  ctx.save(); ctx.shadowColor = color; ctx.shadowBlur = r * 1.6;
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+}
+function drawAtomKnight(ctx, knight, cx, cy, scale) {
+  const rx = 330 * scale, ry = 118 * scale, w = 15 * scale;
+  const rots = [-0.5, 0.55, Math.PI / 2];
+  rots.forEach((r) => orbit(ctx, cx, cy, rx, ry, r, C.mint, w));
+  const ks = 430 * scale;
+  outlinedPiece(ctx, knight, cx - ks / 2, cy - ks / 2 - 6 * scale, ks, C.amber, C.ink, 11 * scale);
+  // eye of the knight (cburnett knight eye ~ (9.5,25.5) of 45, mirrored? knight faces left)
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(cx - ks / 2 + ks * 0.30, cy - ks / 2 - 6 * scale + ks * 0.37, 14 * scale, 0, Math.PI * 2); ctx.fill();
+  electron(ctx, cx, cy, rx, ry, rots[0], 0.55, 22 * scale, C.white);
+  electron(ctx, cx, cy, rx, ry, rots[1], 2.3, 22 * scale, C.amber);
+  electron(ctx, cx, cy, rx, ry, rots[2], 4.0, 22 * scale, C.mint);
+}
+function logoA(ctx, knight) {
+  const g = ctx.createRadialGradient(400, 380, 30, 400, 400, 560);
+  g.addColorStop(0, '#4a2fa3'); g.addColorStop(0.55, C.violet); g.addColorStop(1, C.ink);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 800);
+  drawAtomKnight(ctx, knight, 400, 410, 1);
+}
+function bannerA(ctx, knight, pieces) {
+  const W = 2560, H = 1440;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#311d73'); g.addColorStop(0.5, '#1a1244'); g.addColorStop(1, C.ink);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // lab grid
+  ctx.strokeStyle = 'rgba(124,242,194,0.07)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  const glow = (x, y, r, c) => { const rg = ctx.createRadialGradient(x, y, 10, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); };
+  glow(820, 720, 520, 'rgba(124,242,194,0.20)');
+  glow(1700, 700, 700, 'rgba(255,193,69,0.08)');
+
+  // layout inside the safe area
+  const atom = 400;
+  ctx.font = '900 196px Poppins';
+  const wC = ctx.measureText('CHESS').width, wL = ctx.measureText('LAB').width;
+  const textW = wC + 40 + wL + 60;
+  let x = SAFE.x + (SAFE.w - (atom + 40 + textW)) / 2;
+  const cy = SAFE.y + SAFE.h / 2;
+  drawAtomKnight(ctx, knight, x + atom / 2, cy, atom / 760);
+  x += atom + 40;
+  ctx.textBaseline = 'alphabetic';
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = C.white; ctx.fillText('CHESS', x, cy + 36);
+  // LAB on an amber "label" like a lab tag
+  const lx = x + wC + 40;
+  roundRect(ctx, lx - 10, cy - 150, wL + 60, 216, 30); ctx.fillStyle = C.amber; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = C.ink; ctx.fillText('LAB', lx + 20, cy + 36);
+  // tagline + topic chips
+  ctx.font = '800 54px Poppins'; ctx.fillStyle = C.mint;
+  ctx.fillText('SATRANCI ADIM ADIM ÖĞREN', x + 6, cy + 136);
+  ctx.font = '600 38px Poppins'; ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.fillText('MAT DESENLERİ  ·  TAKTİKLER  ·  ÖZGÜN POZİSYONLAR', x + 8, cy - 176);
+
+  // mini board with a mating arrow on the right (desktop strip only)
+  const bx = 2140, by = 560, sq = 80;
+  ctx.save(); ctx.translate(bx + 160, by + 160); ctx.rotate(0.08); ctx.translate(-160, -160);
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 30;
+  roundRect(ctx, -14, -14, 4 * sq + 28, 4 * sq + 28, 20); ctx.fillStyle = '#3a2a7a'; ctx.fill(); ctx.shadowColor = 'transparent';
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { ctx.fillStyle = (r + c) % 2 ? '#7f6cc9' : '#d8d1f2'; ctx.fillRect(c * sq, r * sq, sq, sq); }
+  ctx.fillStyle = 'rgba(250,70,60,0.75)'; ctx.fillRect(3 * sq, 0, sq, sq);
+  ctx.drawImage(pieces.bK, 3 * sq + 6, 6, sq - 12, sq - 12);
+  ctx.drawImage(pieces.bP, 2 * sq + 6, sq + 6, sq - 12, sq - 12);
+  ctx.drawImage(pieces.bP, 3 * sq + 6, sq + 6, sq - 12, sq - 12);
+  ctx.drawImage(pieces.wQ, 0 + 6, 3 * sq + 6, sq - 12, sq - 12);
+  ctx.globalAlpha = 0.45; ctx.drawImage(pieces.wN, 2 * sq + 6, 3 * sq + 6, sq - 12, sq - 12); ctx.globalAlpha = 1;
+  ctx.drawImage(pieces.wN, 1 * sq + 6, 1 * sq + 6, sq - 12, sq - 12);
+  ctx.strokeStyle = C.mint; ctx.lineWidth = 8; roundRect(ctx, sq + 4, sq + 4, sq - 8, sq - 8, 10); ctx.stroke();
+  lArrow(ctx, 2.5 * sq, 3.3 * sq, -1.8 * sq, -0.62 * sq, 'rgba(124,242,194,0.95)', 14);
+  ctx.restore();
+}
+
+/* ---------------- B: knight's L-move monogram ---------------- */
+// L-shaped knight-move arrow: a vertical leg of `down` px, then a horizontal leg ending
+// in an arrow tip at (x + right, y + down). Negative values go up / left.
+function lArrow(ctx, x, y, down, right, color, width) {
+  const tipX = x + right, tipY = y + down, dir = Math.sign(right) || 1, head = width * 1.05;
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, tipY); ctx.lineTo(tipX - dir * head, tipY); ctx.stroke();
+  ctx.fillStyle = color; ctx.beginPath();
+  ctx.moveTo(tipX, tipY); ctx.lineTo(tipX - dir * head * 1.5, tipY - head); ctx.lineTo(tipX - dir * head * 1.5, tipY + head); ctx.closePath(); ctx.fill();
+}
+function logoBArt(ctx, knight, { bg = true } = {}) {
+  if (bg) {
+    const g = ctx.createLinearGradient(0, 0, 800, 800);
+    g.addColorStop(0, '#9af7d6'); g.addColorStop(1, C.teal);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 800);
+  }
+  // 3x3 board ghost, the knight's world
+  const sq = 150, ox = 175, oy = 175;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) if ((r + c) % 2 === 0) { ctx.fillStyle = 'rgba(11,11,34,0.10)'; ctx.fillRect(ox + c * sq, oy + r * sq, sq, sq); }
+  // knight on the start square, L arrow to the target square
+  const ks = 170;
+  outlinedPiece(ctx, knight, ox + (sq - ks) / 2, oy + (sq - ks) / 2 - 4, ks, C.white, C.ink, 7);
+  ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(ox + (sq - ks) / 2 + ks * 0.30, oy + (sq - ks) / 2 - 4 + ks * 0.37, 6, 0, Math.PI * 2); ctx.fill();
+  // target square, then the L arrow landing in it
+  ctx.fillStyle = C.amber; roundRect(ctx, ox + sq + 12, oy + 2 * sq + 12, sq - 24, sq - 24, 22); ctx.fill();
+  lArrow(ctx, ox + sq / 2, oy + sq + 4, 1.5 * sq - 4, sq - 6, C.ink, 34);
+}
+function logoB(ctx, knight) { logoBArt(ctx, knight); }
+function bannerB(ctx, knight, pieces) {
+  const W = 2560, H = 1440;
+  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
+  checker(ctx, 0, 0, W, H, 160, 'rgba(16,24,58,0.035)');
+  // big diagonal mint band behind the right side
+  ctx.save(); ctx.beginPath(); ctx.moveTo(1880, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(1500, H); ctx.closePath();
+  const g = ctx.createLinearGradient(1500, 0, W, H); g.addColorStop(0, '#9af7d6'); g.addColorStop(1, C.teal);
+  ctx.fillStyle = g; ctx.fill(); ctx.restore();
+
+  const badge = 340;
+  ctx.font = '900 200px Poppins';
+  const wChess = ctx.measureText('CHESS ').width, wAB = ctx.measureText('AB').width;
+  const Lw = 132;
+  const total = badge + 60 + wChess + Lw + wAB;
+  let x = SAFE.x + (SAFE.w - total) / 2 - 40;
+  const cy = SAFE.y + SAFE.h / 2;
+  // badge = logo B in a rounded square
+  ctx.save();
+  ctx.shadowColor = 'rgba(16,24,58,0.3)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+  roundRect(ctx, x, cy - badge / 2, badge, badge, 70); ctx.fillStyle = C.teal; ctx.fill();
+  ctx.restore();
+  ctx.save(); roundRect(ctx, x, cy - badge / 2, badge, badge, 70); ctx.clip();
+  ctx.translate(x, cy - badge / 2); ctx.scale(badge / 800, badge / 800); logoBArt(ctx, knight); ctx.restore();
+  x += badge + 60;
+  // wordmark: CHESS + (L as knight-move arrow) + AB
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = C.navy; ctx.fillText('CHESS ', x, cy + 40);
+  const lx = x + wChess + 26;
+  lArrow(ctx, lx + 20, cy - 78, 98, 98, C.teal, 40);
+  ctx.fillStyle = C.navy; ctx.fillText('AB', lx + Lw, cy + 40);
+  ctx.font = '800 54px Poppins'; ctx.fillStyle = C.teal;
+  ctx.fillText('SATRANCI ADIM ADIM ÖĞREN', x + 6, cy + 132);
+  ctx.font = '600 38px Poppins'; ctx.fillStyle = 'rgba(16,24,58,0.65)';
+  ctx.fillText('Mat desenleri  ·  Taktikler  ·  Özgün pozisyonlar', x + 8, cy - 168);
+
+  // mascot on the mint band (desktop strip)
+  CS.LAYOUT.mascot = { x: 0, y: 0, w: 252, h: 252 };
+  ctx.save(); ctx.translate(2135, SAFE.y + 20); ctx.scale(1.42, 1.42);
+  CS.drawMascot(ctx, { t: 0.4, mood: 'smile', prevMood: 'smile', moodP: 1, speaking: false, look: null, pop: 0 }, 'CHESS LAB', C.amber);
+  ctx.restore();
+  // a few pieces in the TV-only margins
+  [['bQ', 230, 230, 200, -0.18], ['wR', 420, 1210, 170, 0.12], ['bP', 1260, 1250, 140, 0.1], ['wB', 1180, 170, 160, -0.1]].forEach(([p, px, py, s, r]) => {
+    ctx.save(); ctx.globalAlpha = 0.13; ctx.translate(px, py); ctx.rotate(r); ctx.drawImage(pieces[p], -s / 2, -s / 2, s, s); ctx.restore();
+  });
+}
+
+window.renderBrand = async function () {
+  await document.fonts.load('900 200px Poppins'); await document.fonts.load('800 54px Poppins'); await document.fonts.load('600 38px Poppins');
+  const pieces = {};
+  for (const n of ['wN', 'bN', 'bK', 'bP', 'wQ', 'bQ', 'wR', 'wB']) pieces[n] = await loadImg('../assets/pieces/cburnett/' + n + '.svg');
+  const get = (id) => document.getElementById(id).getContext('2d');
+  logoA(get('logoA'), pieces.bN); bannerA(get('bannerA'), pieces.bN, pieces);
+  logoB(get('logoB'), pieces.wN); bannerB(get('bannerB'), pieces.wN, pieces);
+  return true;
+};
+</script>
+</body>
+</html>

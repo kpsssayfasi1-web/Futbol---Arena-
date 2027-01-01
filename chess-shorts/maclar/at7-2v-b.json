@@ -1,0 +1,170 @@
+{
+ "name": "at7-2v-b",
+ "playedAt": "2026-12-27T11:51:30.065Z",
+ "startFen": "3qk1q1/8/8/8/8/8/8/NNNNKNNN b - - 0 1",
+ "settings": {
+  "both": "Stockfish 16+, derinlik 18, tam güç"
+ },
+ "moves": [
+  "Qxg1",
+  "Ng3",
+  "Qb8",
+  "Nce2",
+  "Qga7",
+  "Nbc3",
+  "Qxa1",
+  "Kf2",
+  "Qc7",
+  "Kf3",
+  "Kd8",
+  "Nfe3",
+  "Qf7+",
+  "Nf4",
+  "Kc7",
+  "Ncd5+",
+  "Kb7",
+  "N1c3",
+  "Qh7",
+  "Nf6",
+  "Qh8",
+  "Ncd5",
+  "Qhxf6",
+  "Nxf6",
+  "Qxf6",
+  "Ne4",
+  "Qxf4+",
+  "Kxf4",
+  "Kc6",
+  "Nc5",
+  "Kxc5"
+ ],
+ "evals": [
+  {
+   "cp": -105,
+   "mate": null
+  },
+  {
+   "cp": -98,
+   "mate": null
+  },
+  {
+   "cp": -88,
+   "mate": null
+  },
+  {
+   "cp": -72,
+   "mate": null
+  },
+  {
+   "cp": -82,
+   "mate": null
+  },
+  {
+   "cp": -68,
+   "mate": null
+  },
+  {
+   "cp": -72,
+   "mate": null
+  },
+  {
+   "cp": -72,
+   "mate": null
+  },
+  {
+   "cp": -74,
+   "mate": null
+  },
+  {
+   "cp": -68,
+   "mate": null
+  },
+  {
+   "cp": -67,
+   "mate": null
+  },
+  {
+   "cp": -71,
+   "mate": null
+  },
+  {
+   "cp": -66,
+   "mate": null
+  },
+  {
+   "cp": -77,
+   "mate": null
+  },
+  {
+   "cp": -60,
+   "mate": null
+  },
+  {
+   "cp": -64,
+   "mate": null
+  },
+  {
+   "cp": -77,
+   "mate": null
+  },
+  {
+   "cp": -60,
+   "mate": null
+  },
+  {
+   "cp": -55,
+   "mate": null
+  },
+  {
+   "cp": -65,
+   "mate": null
+  },
+  {
+   "cp": -71,
+   "mate": null
+  },
+  {
+   "cp": -70,
+   "mate": null
+  },
+  {
+   "cp": 8,
+   "mate": null
+  },
+  {
+   "cp": 8,
+   "mate": null
+  },
+  {
+   "cp": 2,
+   "mate": null
+  },
+  {
+   "cp": -86,
+   "mate": null
+  },
+  {
+   "cp": -86,
+   "mate": null
+  },
+  {
+   "cp": -81,
+   "mate": null
+  },
+  {
+   "cp": -80,
+   "mate": null
+  },
+  {
+   "cp": -44,
+   "mate": null
+  },
+  {
+   "cp": -31,
+   "mate": null
+  }
+ ],
+ "result": "1/2-1/2",
+ "reason": "yetersiz taş",
+ "finalFen": "8/8/8/2k5/5K2/4N3/8/8 w - - 0 17"
+}

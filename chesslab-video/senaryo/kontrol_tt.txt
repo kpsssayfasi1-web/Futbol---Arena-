@@ -1,0 +1,10 @@
+Toplam süre: 8.1 dk (483 sn), kelime: 1130, zamanlama: ses
+  00 giris        0.4 →    36.2 sn  (36 sn)
+  01 biri        36.3 →   101.5 sn  (65 sn)
+  02 iki        101.6 →   163.0 sn  (61 sn)
+  03 uc         163.1 →   230.2 sn  (67 sn)
+  04 vezirsiz   230.3 →   291.4 sn  (61 sn)
+  05 kirilma    291.5 →   357.6 sn  (66 sn)
+  06 dip        357.7 →   408.2 sn  (51 sn)
+  07 tek        408.3 →   481.1 sn  (73 sn)
+Hata yok

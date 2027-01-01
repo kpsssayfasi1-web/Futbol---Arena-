@@ -1,0 +1,894 @@
+{
+  "id": "yedi-mat-daha",
+  "layout": "landscape",
+  "renderer": "long",
+  "look": "lab",
+  "title": "7 MAT DESENİ DAHA",
+  "subtitle": "Uzun Ders (yatay)",
+  "fen": "q2rkr2/pp2b1pp/8/3P4/8/7Q/PPP2PPP/4R1K1 w - - 0 1",
+  "orientation": "white",
+  "theme": "royal",
+  "pieceSet": "celtic",
+  "source": "Yedi pozisyon bu video için kurgulandı; Legal matı pozisyonu 1.e4 e5 2.Af3 d6 3.Fc4 Fg4 4.Ac3 a6 5.h3 Fh5 hamleleriyle oluşuyor. Her ana varyant Stockfish ile derinlik 24'te doğrulandı: saldıran taraf en hızlı ve tek matı, savunan taraf en uzun direnişi oynuyor. Desen adları ve tanımları: Wikipedia, Checkmate pattern.",
+  "cover": {
+    "scene": 66,
+    "lines": [
+      "7 YENİ",
+      "*MAT DESENİ*"
+    ],
+    "chip": "Uzun Ders (yatay)",
+    "highlights": [
+      [
+        "e7",
+        "red"
+      ],
+      [
+        "d8",
+        "yellow"
+      ],
+      [
+        "f8",
+        "yellow"
+      ]
+    ],
+    "arrows": [
+      [
+        "d5",
+        "e6",
+        "green"
+      ]
+    ],
+    "sticker": {
+      "text": "MAT!",
+      "color": "red"
+    },
+    "mascot": {
+      "mood": "smug"
+    },
+    "badge": false,
+    "lastMove": []
+  },
+  "youtube": {
+    "titles": [
+      "Damiano'dan Kırlangıç Kuyruğuna: 7 Mat Deseni Daha ♟️",
+      "Bilmen gereken 7 mat deseni daha | Satranç dersi",
+      "Legal, Greco, Morphy: adı olan 7 satranç matı | ChessLab"
+    ],
+    "description": "Satrançta adı olan yedi mat deseni daha: Damiano, Lolli, Legal, Greco, Morphy, Pillsbury ve kırlangıç kuyruğu. Her desen kendi pozisyonunda, hamle hamle mata kadar oynanıyor.\n\nBu derste öğrenecekler:\n• Damiano ve Lolli: piyon destekli vezir matları ve h8'deki kale fedası\n• Legal matı: veziri bırakıp iki at ve bir fille mat\n• Greco matı: uzaktaki fil ve h dosyası\n• Morphy ve Pillsbury: aynı vezir fedası, iki farklı bitiş\n• Kırlangıç kuyruğu: şahı kendi kaleleri hapsediyor\n\nPozisyonlar bu video için kurgulandı. Her çözüm Stockfish ile doğrulandı; rakip her pozisyonda en uzun savunmayı oynuyor. İlk yedi desen (merdiven, koridor, öpücük, boğulmuş, Arap, Anastasya, Boden) kanaldaki \"7 temel mat deseni\" videosunda.\n\n♟️ ChessLab: satrancı adım adım öğren. Yeni dersler için abone ol!",
+    "chapterIntro": "Giriş",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançdersi",
+      "#matdesenleri",
+      "#satrançöğren",
+      "#checkmate"
+    ],
+    "tags": [
+      "chess lab",
+      "satranç",
+      "satranç dersi",
+      "mat desenleri",
+      "satranç öğren",
+      "damiano matı",
+      "lolli matı",
+      "legal matı",
+      "legal tuzağı",
+      "greco matı",
+      "morphy matı",
+      "pillsbury matı",
+      "kırlangıç kuyruğu matı",
+      "satranç taktikleri",
+      "chess",
+      "checkmate patterns",
+      "damiano's mate",
+      "legal's mate",
+      "greco's mate",
+      "morphy's mate",
+      "pillsbury's mate",
+      "swallow's tail mate"
+    ],
+    "pinnedComment": "Yedi desenin sırası: Damiano, Lolli, Legal, Greco, Morphy, Pillsbury, kırlangıç kuyruğu. Bölümler açıklamada; istediğin desene doğrudan atlayabilirsin. ♟️"
+  },
+  "scenes": [
+    {
+      "say": "İki hamle sonra bu şah, kendi iki kalesinin arasında mat oluyor. Bu matı videonun sonunda göreceksin.",
+      "caption": "KENDİ KALELERİ *ARASINDA*",
+      "mood": "think",
+      "highlights": [
+        [
+          "e8",
+          "red"
+        ],
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "say": "Bu videoda yedi yeni mat deseni var. İlk videodaki yedi desenin hiçbiri burada yok. Her desenin bir adı ve bir hikâyesi var. Damiano'dan başlıyoruz, kırlangıç kuyruğuyla bitiriyoruz. Her pozisyonda rakip, Stockfish'in en uzun savunmasını oynuyor.",
+      "caption": "7 YENİ DESEN, *7 BÖLÜM*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Damiano matı",
+      "fen": "1rb2rk1/p2n1p2/2p3P1/4pN2/4P3/q6R/PPP5/1K1RQ3 w - - 0 1",
+      "say": "İlk desen beş yüz yıllık. Adını, bin beş yüz on ikide satranç kitabı yayımlayan Portekizli Damiano'dan alıyor. Fikir basit: bir piyon vezire destek oluyor, vezir şahın hemen yanında mat ediyor.",
+      "caption": "DAMİANO MATI: *PİYON + VEZİR*",
+      "mood": "smile"
+    },
+    {
+      "say": "Bu deseni şu durumda ara. Rakip kısa rok yapmış, g piyonu da h piyonu da gitmiş. Senin piyonun g6'ya ulaşmış. g6'daki piyonun h7 karesini koruyor. Vezirin h7'ye ulaşırsa şah onu alamıyor.",
+      "caption": "HEDEF KARE: *h7*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ],
+        [
+          "g6",
+          "green"
+        ]
+      ],
+      "arrows": [
+        [
+          "g6",
+          "h7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "say": "Ama acele etmen gerekiyor. Rakibin veziri b2'deki piyonuna bakıyor ve orada mat tehdidi var. Bu yüzden her hamlen şah olmalı.",
+      "caption": "RAKİBİN TEHDİDİ: *b2*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "a3",
+          "b2",
+          "red"
+        ],
+        [
+          "b8",
+          "b2",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "b2",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rh8+",
+      "glyph": "!!",
+      "say": "Kalen h8'e gidiyor ve şah çekiyor. Kendini feda ediyor. Amaç, rakibin şahını köşeye çekmek.",
+      "caption": "Kh8+!! *KALE FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Kxh8",
+      "say": "Rakip kaleyi almak zorunda. Şahı artık h8 köşesinde.",
+      "caption": "Şxh8: *ŞAH KÖŞEDE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh4+",
+      "glyph": "!",
+      "say": "Vezirin h4'e geliyor ve h dosyasından şah çekiyor. g7 karesini f5'teki atın tutuyor.",
+      "caption": "Vh4+ *h DOSYASINDAN ŞAH*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "f5",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Kg8",
+      "say": "Şahın gidebileceği tek kare g8.",
+      "caption": "Şg8: *TEK KARE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh7#",
+      "glyph": "!",
+      "say": "Vezirin h7'ye giriyor. g6'daki piyonun onu koruyor, şah veziri alamıyor. f7'de kendi piyonu, f8'de kendi kalesi var. Damiano matı.",
+      "caption": "Vh7# *DAMİANO MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "g6",
+          "h7",
+          "green"
+        ]
+      ],
+      "highlights": [
+        [
+          "f7",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Sıradaki desende aynı kale fedası var. Ama vezir bu kez başka bir kareye iniyor.",
+      "caption": "SIRADAKİ: *AYNI FEDA*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Lolli matı",
+      "fen": "r4rk1/pp3p2/2p2Pp1/8/8/1Pq1Q1P1/P5K1/7R w - - 0 1",
+      "say": "İkinci desen Lolli matı. Adını on sekizinci yüzyılın İtalyan ustası Lolli'den alıyor. Damiano matının yakın akrabası.",
+      "caption": "LOLLİ MATI: *PİYON + VEZİR*",
+      "mood": "smile"
+    },
+    {
+      "say": "Bu kez destek veren piyon f6'da, hedef kare g7. Bu deseni şu durumda ara: rakip filini g7'den çekmiş, senin piyonun f6'ya yerleşmiş.",
+      "caption": "HEDEF KARE: *g7*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "g7",
+          "red"
+        ],
+        [
+          "f6",
+          "green"
+        ]
+      ],
+      "arrows": [
+        [
+          "f6",
+          "g7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "say": "Rakibin veziri c3'te. Hem senin vezirine hem f6'daki piyonuna saldırıyor. Vezirin hemen h6'ya giderse, rakip vezirle durmadan şah çekiyor. Oyun beraberliğe gidiyor.",
+      "caption": "İKİ HEDEF: *VEZİR VE PİYON*",
+      "mood": "worried",
+      "arrows": [
+        [
+          "c3",
+          "e3",
+          "red"
+        ],
+        [
+          "c3",
+          "f6",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rh8+",
+      "glyph": "!!",
+      "say": "Çözüm yine bir kale fedası. Kalen h8'de şah çekiyor.",
+      "caption": "Kh8+!! *KALE FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Kxh8",
+      "say": "Rakip kaleyi almak zorunda.",
+      "caption": "Şxh8",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh6+",
+      "glyph": "!",
+      "say": "Vezirin h6'ya bu kez şahla geliyor. Rakibin şah çekecek zamanı yok.",
+      "caption": "Vh6+ *ŞAHLA GELİYOR*",
+      "mood": "smug"
+    },
+    {
+      "move": "Kg8",
+      "say": "Şah g8'e dönüyor.",
+      "caption": "Şg8",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qg7#",
+      "glyph": "!",
+      "say": "Vezirin g7'ye giriyor. f6'daki piyonun onu koruyor. Şahın h7 ve h8 karelerini de vezir tutuyor. Lolli matı.",
+      "caption": "Vg7# *LOLLİ MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "f6",
+          "g7",
+          "green"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Şimdi bir açılış tuzağına geçiyoruz. Orada vezirini bile bile rakibe bırakıyorsun.",
+      "caption": "SIRADAKİ: *VEZİRİ BIRAK*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Legal matı",
+      "fen": "rn1qkbnr/1pp2ppp/p2p4/4p2b/2B1P3/2N2N1P/PPPP1PP1/R1BQK2R w KQkq - 1 6",
+      "say": "Üçüncü desen Legal matı. Adını on sekizinci yüzyılda Paris'te oynayan Fransız usta Legal'den alıyor. Burada mat eden taşlar iki at ve bir fil.",
+      "caption": "LEGAL MATI: *İKİ AT + FİL*",
+      "mood": "smile",
+      "tts": "Üçüncü desen Lögal matı. Adını on sekizinci yüzyılda Paris'te oynayan Fransız usta Lögal'den alıyor. Burada mat eden taşlar iki at ve bir fil."
+    },
+    {
+      "say": "Bu deseni açılışta ara: rakip şahını ortada bırakmış, filiyle atını vezirine karşı açmaza almış.",
+      "caption": "AÇMAZ: *AT VE VEZİR*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "h5",
+          "d1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "f3",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "say": "Ama bu açmaz sahte. Atın yerinden çıkarsa vezirin korumasız kalıyor. Yine de sorun değil.",
+      "caption": "SAHTE *AÇMAZ*",
+      "mood": "think"
+    },
+    {
+      "move": "Nxe5",
+      "glyph": "!",
+      "mark": "legal",
+      "say": "Atın e5'teki piyonu alıyor. Vezirin artık rakibin filinin önünde, korumasız.",
+      "caption": "Axe5! *VEZİR AÇIKTA*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "h5",
+          "d1",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Bxd1",
+      "glyph": "??",
+      "say": "Rakip veziri alıyor. Bu hamle oyunu kaybettiriyor.",
+      "caption": "Fxd1?? *VEZİR GİTTİ*",
+      "mood": "shock"
+    },
+    {
+      "move": "Bxf7+",
+      "glyph": "!",
+      "say": "Filin f7'deki piyonu alıp şah çekiyor. Fili e5'teki atın koruyor.",
+      "caption": "Fxf7+ *ŞAH*",
+      "mood": "smug",
+      "arrows": [
+        [
+          "e5",
+          "f7",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Ke7",
+      "say": "Şahın gidebileceği tek kare e7.",
+      "caption": "Şe7: *TEK KARE*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Nd5#",
+      "glyph": "!",
+      "say": "Diğer atın d5'e sıçrıyor ve şah çekiyor. Şahın çevresindeki her kareyi ya üç taşın tutuyor ya da rakibin kendi taşları kapatıyor. Legal matı.",
+      "caption": "Ad5# *LEGAL MATI!*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "d6",
+          "yellow"
+        ],
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ],
+      "tts": "Diğer atın de beşe sıçrıyor ve şah çekiyor. Şahın çevresindeki her kareyi ya üç taşın tutuyor ya da rakibin kendi taşları kapatıyor. Lögal matı."
+    },
+    {
+      "goto": "legal",
+      "move": "Nd7",
+      "say": "Peki rakip veziri almazsa? O zaman atını d7'ye getirip senin atına saldırıyor.",
+      "caption": "Ad7: *VEZİR ALINMADI*",
+      "mood": "think"
+    },
+    {
+      "moves": [
+        "Qxh5",
+        "Nxe5"
+      ],
+      "say": "Vezirin h5'teki fili alıyor, rakip de atını alıyor. Mat yok ama bir piyon öndesin.",
+      "caption": "Vxh5: *BİR PİYON ÖNDE*",
+      "mood": "smile"
+    },
+    {
+      "say": "Yani bu tuzak tek bir şeye bağlı: rakibin veziri alması. Bu tür desenleri sevdiysen ChessLab'e abone ol.",
+      "caption": "CHESSLAB: *ABONE OL*",
+      "mood": "smile"
+    },
+    {
+      "say": "Sıradaki desende de bir fil var. Ama bu kez şahı uzaktan, tahtanın öbür ucundan kilitliyor.",
+      "caption": "SIRADAKİ: *UZAKTAN FİL*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Greco matı",
+      "fen": "r1q2r1k/pb1n2pp/1p1p4/2p5/2B2N2/2PQ4/PP3PPP/4R1K1 w - - 0 1",
+      "say": "Dördüncü desen Greco matı. Adını on yedinci yüzyılın İtalyan ustası Greco'dan alıyor. Onun oyunları, satrançta en çok okunan ilk örnekler arasında.",
+      "caption": "GRECO MATI: *FİL + VEZİR*",
+      "mood": "smile"
+    },
+    {
+      "say": "Rakibin şahı h8 köşesinde. g7'deki kendi piyonu bir kaçış karesini kapatıyor. Geriye boş kare olarak yalnızca g8 kalıyor.",
+      "caption": "ŞAH *KÖŞEDE*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "h8",
+          "red"
+        ],
+        [
+          "g7",
+          "yellow"
+        ],
+        [
+          "g8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "say": "g8'i de c4'teki filin tutuyor. Bu deseni şu durumda ara: filin bu çapraza yerleşmiş, rakibin f piyonu yok.",
+      "caption": "c4 FİLİ: *g8 KAPALI*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "c4",
+          "g8",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Eksik olan tek şey h dosyasından gelecek bir şah. Ama h7'de rakibin piyonu duruyor.",
+      "caption": "ENGEL: *h7 PİYONU*",
+      "mood": "think",
+      "highlights": [
+        [
+          "h7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Ng6+",
+      "glyph": "!!",
+      "say": "Atın g6'ya sıçrıyor ve şah çekiyor. Kendini feda ediyor.",
+      "caption": "Ag6+!! *AT FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "hxg6",
+      "say": "Rakip atı h piyonuyla almak zorunda. Böylece h dosyası açılıyor.",
+      "caption": "hxg6: *DOSYA AÇILDI*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Qh3#",
+      "glyph": "!",
+      "say": "Vezirin h3'e geçiyor ve h dosyasından şah çekiyor. g8'i fil, g7'yi rakibin kendi piyonu kapatıyor. Greco matı.",
+      "caption": "Vh3# *GRECO MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "c4",
+          "g8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Şimdi bir desen ailesi geliyor. İki usta, aynı başlangıç, iki farklı son.",
+      "caption": "SIRADAKİ: *DESEN AİLESİ*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Morphy matı",
+      "fen": "rq3rk1/pb3ppp/1p1p1n2/8/8/2QR4/PBP2PPP/6K1 w - - 0 1",
+      "say": "Beşinci desen Morphy matı. Adını on dokuzuncu yüzyılın Amerikalı ustası Paul Morphy'den alıyor. Bu desende mat eden taş fil. Kale ise g dosyasını kapatıyor.",
+      "caption": "MORPHY MATI: *FİL + KALE*",
+      "mood": "smile"
+    },
+    {
+      "say": "Vezirin ve filin aynı uzun çaprazda duruyor. Vezir önde, fil arkada. Çaprazın ucunda rakibin şahı var.",
+      "caption": "UZUN *ÇAPRAZ*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "c3",
+          "f6",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "b2",
+          "green"
+        ],
+        [
+          "c3",
+          "green"
+        ]
+      ]
+    },
+    {
+      "say": "Bu çaprazı kapatan tek taş f6'daki at. Bu deseni şu durumda ara. Rakip kısa rok yapmış, çaprazı tek bir taş tutuyor.",
+      "caption": "TEK ENGEL: *f6 ATI*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "f6",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Qxf6",
+      "glyph": "!!",
+      "say": "Vezirin f6'daki atı alıyor. Rakip veziri alırsa iki yol açılıyor. Almazsa g7'de mat var.",
+      "caption": "Vxf6!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ],
+      "arrows": [
+        [
+          "f6",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "gxf6",
+      "say": "Rakip veziri alıyor. Ama g dosyası açıldı ve filinin çaprazı boşaldı.",
+      "caption": "gxf6: *İKİ YOL AÇILDI*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "b2",
+          "f6",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "Rg3+",
+      "glyph": "!",
+      "say": "Kalen g3'e geliyor ve şah çekiyor.",
+      "caption": "Kg3+ *g DOSYASI*",
+      "mood": "smug"
+    },
+    {
+      "move": "Kh8",
+      "say": "Şah köşeye kaçıyor.",
+      "caption": "Şh8",
+      "mood": "neutral"
+    },
+    {
+      "move": "Bxf6#",
+      "glyph": "!",
+      "say": "Filin f6'daki piyonu alıyor ve uzun çaprazdan şah çekiyor. Kalen g8'i tutuyor, h7'yi rakibin kendi piyonu kapatıyor. Morphy matı.",
+      "caption": "Fxf6# *MORPHY MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "g3",
+          "g8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Sıradaki desen neredeyse aynı fedayla başlıyor. Ama bu kez mat eden taş kale.",
+      "caption": "SIRADAKİ: *KALE VURUYOR*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Pillsbury matı",
+      "fen": "rq3rk1/p4ppp/1pbp1n1B/8/7Q/3R4/PPP2PPP/6K1 w - - 0 1",
+      "say": "Altıncı desen Pillsbury matı. Adını Amerikalı usta Pillsbury'den alıyor. Pillsbury, bin sekiz yüz doksan beşte Hastings turnuvasını kazanmıştı.",
+      "caption": "PİLLSBURY MATI: *KALE + FİL*",
+      "mood": "smile",
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Morphy matında fil mat ediyordu, kale yolu kesiyordu. Burada roller değişiyor: kale mat ediyor, fil kaçış karelerini kesiyor.",
+      "caption": "ROLLER *DEĞİŞİYOR*",
+      "mood": "neutral"
+    },
+    {
+      "say": "Filin h6'da, vezirin h4'te. Vezir yine f6'daki ata bakıyor.",
+      "caption": "HEDEF: *f6 ATI*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "h4",
+          "f6",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "h6",
+          "green"
+        ]
+      ]
+    },
+    {
+      "move": "Qxf6",
+      "glyph": "!!",
+      "say": "Vezirin f6'daki atı alıyor. Tehdit g7'de mat.",
+      "caption": "Vxf6!! *VEZİR FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ],
+      "arrows": [
+        [
+          "f6",
+          "g7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "move": "gxf6",
+      "say": "Rakip veziri alıyor ve g dosyası açılıyor.",
+      "caption": "gxf6: *DOSYA AÇILDI*",
+      "mood": "neutral"
+    },
+    {
+      "move": "Rg3+",
+      "glyph": "!",
+      "say": "Kalen g3'ten şah çekiyor.",
+      "caption": "Kg3+ *ŞAH*",
+      "mood": "smug"
+    },
+    {
+      "move": "Kh8",
+      "say": "Şah köşeye gidiyor.",
+      "caption": "Şh8",
+      "mood": "neutral"
+    },
+    {
+      "move": "Bg7+",
+      "glyph": "!",
+      "say": "Filin g7'ye geçip şah çekiyor. Şah g8'e dönmek zorunda.",
+      "caption": "Fg7+ *ŞAH*",
+      "mood": "smug"
+    },
+    {
+      "move": "Kg8",
+      "say": "Şah g8'e dönüyor.",
+      "caption": "Şg8",
+      "mood": "neutral"
+    },
+    {
+      "move": "Bxf6#",
+      "glyph": "!",
+      "say": "Filin f6'daki piyonu alıyor ve g dosyasını açıyor. Kalen g3'ten şah çekiyor. Fil de g7 ve h8 karelerini kesiyor. Pillsbury matı.",
+      "caption": "Fxf6# *PİLLSBURY MATI!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "g3",
+          "g8",
+          "red"
+        ],
+        [
+          "f6",
+          "h8",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Son desende rakibin şahını kendi kaleleri hapsediyor. Videonun başındaki pozisyon bu.",
+      "caption": "SIRADAKİ: *SON DESEN*",
+      "mood": "smile"
+    },
+    {
+      "chapter": "Kırlangıç kuyruğu",
+      "fen": "q2rkr2/pp2b1pp/8/3P4/8/7Q/PPP2PPP/4R1K1 w - - 0 1",
+      "say": "Son desen kırlangıç kuyruğu. Fransızlar ona küçük bir masanın adını veriyor: guéridon matı.",
+      "caption": "KIRLANGIÇ *KUYRUĞU*",
+      "mood": "smile",
+      "tts": "Son desen kırlangıç kuyruğu. Fransızlar ona küçük bir masanın adını veriyor: geridon matı."
+    },
+    {
+      "say": "Rakibin şahı ortada, iki kalesinin arasında. Şah bir kare öne çıkarsa, kaleleri arkasında bir kuyruk gibi kalıyor.",
+      "caption": "İKİ KALE: *KUYRUK*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ],
+        [
+          "e7",
+          "red"
+        ]
+      ]
+    },
+    {
+      "say": "Bu deseni şu durumda ara. Şah merkezde kalmış, önündeki kareyi senin taşın koruyor. d5'teki piyonun e6 karesini koruyor. Vezirin oraya inecek.",
+      "caption": "İNİŞ KARESİ: *e6*",
+      "mood": "neutral",
+      "arrows": [
+        [
+          "d5",
+          "e6",
+          "green"
+        ],
+        [
+          "h3",
+          "e6",
+          "blue"
+        ]
+      ]
+    },
+    {
+      "move": "Rxe7+",
+      "glyph": "!!",
+      "say": "Kalen e7'deki fili alıp şah çekiyor. Kendini feda ediyor.",
+      "caption": "Kxe7+!! *KALE FEDASI*",
+      "mood": "excited",
+      "fx": [
+        "flash"
+      ]
+    },
+    {
+      "move": "Kxe7",
+      "say": "Rakip kaleyi almak zorunda. Şah bir kare öne çıktı. Kaleleri şimdi arkasında.",
+      "caption": "Şxe7: *KUYRUK HAZIR*",
+      "mood": "neutral",
+      "highlights": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "move": "Qe6#",
+      "glyph": "!",
+      "say": "Vezirin e6'ya iniyor. Piyonun onu koruyor. Şahın geri çekileceği iki kareyi kendi kaleleri kapatıyor. Kırlangıç kuyruğu.",
+      "caption": "Ve6# *KIRLANGIÇ KUYRUĞU!*",
+      "mood": "excited",
+      "arrows": [
+        [
+          "d5",
+          "e6",
+          "green"
+        ]
+      ],
+      "highlights": [
+        [
+          "d8",
+          "yellow"
+        ],
+        [
+          "f8",
+          "yellow"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "chaptersDone": true,
+      "cta": true,
+      "say": "İlk yedi desen, kanaldaki yedi temel mat deseni videosunda. Daha fazlası için ChessLab'e abone ol. Perşembe günkü videoda tek bir vezir, sekiz piyona karşı oynuyor.",
+      "caption": "DAHA FAZLASI: *ABONE OL*",
+      "mood": "smile"
+    }
+  ]
+}

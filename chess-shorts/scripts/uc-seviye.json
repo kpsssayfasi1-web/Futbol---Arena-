@@ -1,0 +1,188 @@
+{
+  "id": "uc-seviye",
+  "title": "ÜÇ OYUNCU, ÜÇ HAMLE",
+  "subtitle": "Acemi, Orta, Usta",
+  "fen": "6k1/ppp2ppp/2b1r3/8/Q3n3/2P2Pq1/PP4PP/R3R2K b - - 0 1",
+  "orientation": "white",
+  "theme": "coral",
+  "pieceSet": "mpchess",
+  "source": "Özgün, kurgulanmış pozisyon. Stockfish derinlik 24: 1...Kh6!! 2.h3 Kxh3+ 3.gxh3 Af2# ile 3 hamlede mat (ikinci en iyi 1...Af2+ 4 hamlede mat). 1...Vxh2+?? 2.Şxh2 -1,7. 1...Fxa4 2.hxg3 +4,3 (siyah önde kalır).",
+  "scenes": [
+    {
+      "say": "Aynı pozisyon, üç farklı oyuncu. Sıra siyahta. Siyahın veziri g3'te, h2'deki piyonun saldırısı altında.",
+      "caption": "SIRA SİYAHTA: *ÜÇ SEVİYE*",
+      "mood": "think",
+      "mark": "start",
+      "threat": [
+        "g3"
+      ],
+      "threatAt": 3.2
+    },
+    {
+      "move": "Qxh2+",
+      "glyph": "??",
+      "say": "Acemi şah çekmek ister. Vezir h2'deki piyonu alıyor.",
+      "caption": "ACEMİ: *Vxh2+??*",
+      "mood": "think"
+    },
+    {
+      "move": "Kxh2",
+      "say": "Ama şah veziri alıyor. Siyah veziri boşa verdi.",
+      "caption": "Şxh2 *VEZİR GİTTİ*",
+      "mood": "sad"
+    },
+    {
+      "goto": "start",
+      "move": "Bxa4",
+      "good": true,
+      "say": "Orta seviye daha iyisini görür. Fil a4'teki veziri alıyor. Beyaz da g3'teki veziri alacak ama siyah önde kalıyor.",
+      "caption": "ORTA: *Fxa4*",
+      "mood": "smile"
+    },
+    {
+      "goto": "start",
+      "move": "Rh6",
+      "glyph": "!!",
+      "say": "Usta ise hiçbir şey almıyor. Kale h6'ya geçiyor.",
+      "caption": "USTA: *Kh6!!*",
+      "mood": "shock"
+    },
+    {
+      "say": "Artık h2'deki piyon veziri alamaz: alırsa h dosyası açılır ve kale şah çeker. Vezir dokunulmaz oldu.",
+      "caption": "VEZİR *DOKUNULMAZ*",
+      "mood": "smile",
+      "arrows": [
+        [
+          "h6",
+          "h1",
+          "red"
+        ]
+      ],
+      "highlights": [
+        [
+          "g3",
+          "green"
+        ],
+        [
+          "h2",
+          "yellow"
+        ]
+      ]
+    },
+    {
+      "moves": [
+        "h3",
+        "Rxh3+"
+      ],
+      "say": "Beyaz h3 ile nefes almaya çalışıyor. Kale h3'teki piyonu alıp şah çekiyor.",
+      "caption": "Kxh3+ *h DOSYASI AÇIK*",
+      "mood": "neutral"
+    },
+    {
+      "moves": [
+        "gxh3",
+        "Nf2#"
+      ],
+      "say": "Piyon kaleyi alıyor ve at f2'den şah çekiyor. Kaçış karelerini vezir tutuyor. Bu mat.",
+      "caption": "Af2# *MAT*",
+      "mood": "excited",
+      "highlights": [
+        [
+          "g1",
+          "red"
+        ],
+        [
+          "g2",
+          "red"
+        ],
+        [
+          "h2",
+          "red"
+        ]
+      ],
+      "banner": {
+        "text": "MAT!",
+        "color": "gold"
+      },
+      "fx": [
+        "confetti"
+      ]
+    },
+    {
+      "say": "Acemi şah çeker, orta seviye taş alır, usta önce rakibin hamlesini elinden alır. Daha fazlası için abone ol.",
+      "caption": "DAHA FAZLASI: *ABONE OL!*",
+      "mood": "smile",
+      "cta": true
+    }
+  ],
+  "cover": {
+    "scene": 5,
+    "lines": [
+      "ACEMİ, ORTA,",
+      "*USTA!*"
+    ],
+    "chip": "Acemi, Orta, Usta",
+    "highlights": [
+      [
+        "g3",
+        "green"
+      ]
+    ],
+    "arrows": [
+      [
+        "h6",
+        "h1",
+        "red"
+      ]
+    ],
+    "sticker": {
+      "text": "USTA HAMLESİ",
+      "color": "teal",
+      "side": "left",
+      "x": 330,
+      "y": 1560
+    },
+    "mascot": {
+      "mood": "think",
+      "side": "right",
+      "dy": 235
+    }
+  },
+  "youtube": {
+    "titles": [
+      "Acemi, orta, usta: aynı pozisyonda üç hamle ♟️",
+      "Usta veziri dokunulmaz yaptı: Kh6!! | ChessLab",
+      "Acemi şah çeker, usta mat eder | Satranç"
+    ],
+    "description": "Aynı pozisyon, üç oyuncu. Siyahın veziri g3'te tehdit altında. Acemi Vxh2+?? ile veziri boşa verir. Orta seviye Fxa4 ile vezirleri değiştirip önde kalır. Usta ise hiçbir şey almaz: Kh6!! ile h2 piyonunu bağlar, vezir dokunulmaz olur ve üç hamlede mat gelir. Hamlelerin farkını Stockfish değerlendirmesi gösteriyor.\n\nVideoda:\n• Acemi: Vxh2+?? neden kaybettirir\n• Orta: Fxa4 ile güvenli üstünlük\n• Usta: Kh6!! ve Af2# ile mat\n\n♟️ ChessLab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#shorts",
+      "#chess",
+      "#chesslab",
+      "#acemiortausta",
+      "#şahmat",
+      "#satranctaktik",
+      "#stockfish"
+    ],
+    "tags": [
+      "chess lab",
+      "chesslab",
+      "satranç",
+      "satranç shorts",
+      "acemi orta usta",
+      "satranç seviyeleri",
+      "kale hamlesi",
+      "bağlama",
+      "3 hamlede mat",
+      "mat kombinasyonu",
+      "satranç taktikleri",
+      "chess",
+      "chess shorts",
+      "beginner vs master",
+      "chess levels"
+    ],
+    "pinnedComment": "Usta önce rakibin hamlesini elinden alır: Kh6!! ile h2 piyonu kıpırdayamaz ♟️",
+    "relatedVideo": "Kolaydan imkânsıza 10 mat bulmacası: sonuncusu çok zor"
+  }
+}
