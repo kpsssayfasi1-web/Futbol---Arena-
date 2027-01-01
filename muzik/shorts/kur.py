@@ -19,7 +19,10 @@ SR, DUZEY = C.SR, 0.12
 SUS = 0.36                 # dönüşten ve mattan önceki en kısa sessizlik (sn)
 TEMPO_PAYI = 0.05          # parça en çok bu kadar hızlı ya da yavaş çalınır
 BITIS = 1.7                # son akorun çınlaması için en az süre (sn)
-BASLAR = ("kosan", "fuzz", "hiddet", "sekiz")
+BASLAR = ("kosan", "fuzz", "hiddet")
+CIFT = ("ortu", "ates", "vurgu", "yildirim", "sizi")   # sağda ve solda iki ayrı çalış: ses odayı doldurur
+GUC = {1: -7.0, 2: -4.5, 3: -2.5, 4: 0.0}             # düzeylerin gücü (dB): patlama gerçekten patlar
+PARLAK = (2200, 2700, 3300, 4200, 2600, 3200, 4000, 5400)  # dönen synth sekiz ölçüde açılır
 VURAN = ("tekme", "derin", "ayak")
 PERDE = (-2, -1, 0, 1, 2)  # aynı parça başka videoda başka tondan çalınır
 HEDEF = ((40, 80, -6.5), (80, 160, -5.5), (160, 320, -7.5), (320, 640, -7.5), (640, 1250, -9.5), (1250, 2500, -12), (2500, 5000, -14.5), (5000, 10000, -17), (10000, 18000, -21))
@@ -79,7 +82,7 @@ def duzen(bpm, dur, anlar):
                 d = 2
             else:
                 d = 2 if n > 9 and i in (n // 2, n // 2 + 1) else 4
-            out.append((t0 + i * bar, dur_, (8 * k if not sonuncu else 0) + i, d))
+            out.append((t0 + i * bar, dur_, i, d))
     return out, son_akor
 
 
@@ -91,7 +94,11 @@ def koy(iz, y, t, g=1.0):
         iz[i:i + len(y)] += y * g
 
 
-def nota(c, m, kay, boy, v, cesit, q):
+def nota(c, m, kay, boy, v, cesit, q, no=0):
+    if c == "ates":
+        return C.ates(m, boy, v, cesit + 3 * q, PARLAK[no % 8])
+    if c in CIFT and c != "ortu":
+        cesit += 3 * q
     if c == "ortu":
         return C.ortu(m, boy, v, 0, q)
     return C.CALGI[c](m, boy, v, cesit, kay) if kay else C.CALGI[c](m, boy, v, cesit)
@@ -99,7 +106,7 @@ def nota(c, m, kay, boy, v, cesit, q):
 
 def ezgi_cal(P, c, el, perde, bpm, olculer, son_akor, anlar, n):
     gir, satirlar = P["ezgi"][c][0], P["ezgi"][c][-1]
-    kanal, adim, notalar = 2 if c == "ortu" else 1, 15 / bpm, [oku(s) for s in satirlar]
+    kanal, adim, notalar = 2 if c in CIFT else 1, 15 / bpm, [oku(s) for s in satirlar]
     iz = np.zeros((kanal, n), np.float32)
     for t, sinir, no, d in olculer:
         for a, ms, u, v in notalar[no % len(notalar)] if d >= gir else ():
@@ -109,9 +116,10 @@ def ezgi_cal(P, c, el, perde, bpm, olculer, son_akor, anlar, n):
             boy = round(min(u * adim * 0.97, sinir - at), 3)
             v = round(float(np.clip(v * el.uniform(0.95, 1.04), 0.1, 1)), 1)
             oyna = el.uniform(-0.002, 0.003)
+            cesit = int(el.integers(3))
             for m, kay in ms:
                 for q in range(kanal):
-                    koy(iz[q], nota(c, m + perde, kay, boy, v, int(el.integers(3)), q), at + oyna, v ** 0.5 / len(ms) ** 0.5)
+                    koy(iz[q], nota(c, m + perde, kay, boy, v, cesit, q, no), at + oyna + 0.007 * q * (c in CIFT), v ** 0.5 / len(ms) ** 0.5)
     if c in P["son"]:                                                 # matın ve kapanışın akoru
         akor = [perdeler(x)[0] for x in P["son"][c].split("+")]
         for t in [*anlar[-1:], son_akor]:
@@ -151,6 +159,10 @@ def cal(P, ad, perde, bpm, olculer, son_akor, anlar, dur):
         sinir, boy = max(o[1] for o in olculer if o[0] < an - 0.01), round(min(480 / bpm, 3.2), 2)
         koy(gecis[0], C.yukselis(boy), sinir - boy, 0.35)
         koy(gecis[0], C.carpis(), an, 1.0)
+    for (t, _, _, d0), (t1, _, no, d1) in zip(olculer, olculer[1:]):   # yeni düzeye ve yeni sekizliğe geçiş
+        if t1 not in anlar and (d1 > d0 or no % 8 == 0):
+            koy(gecis[0], C.ters(1.1), t1 - 1.1, 0.22)
+            koy(gecis[0], C.davul("carpma"), t1, 0.20 if d1 > 2 else 0.10)
     izler["gecis"] = gecis
     return izler, vur
 
@@ -233,10 +245,30 @@ def acilis(x, n, ilk):
     return boguk * (1 - k) + x * k
 
 
-def karistir(P, izler, vur, bpm, dur, ilk):
+def guc_egrisi(olculer, son_akor, n, kontrast):
+    """Giriş geride durur, her düzeyde biraz öne gelir, dönüşte bütün gücüyle vurur."""
+    t, g = zip(*[(o[0], kontrast * GUC[o[3]]) for o in olculer], (son_akor, -1.0))
+    i = np.clip(np.searchsorted(np.array(t) - 0.01, np.arange(n) / SR, side="right") - 1, 0, len(g) - 1)
+    k = int(0.02 * SR)
+    c = np.concatenate([np.zeros(1), np.cumsum(np.pad(np.array(g)[i], (k, 0), mode="edge"))])
+    return (10 ** ((c[k:-1] - c[:-k - 1]) / k / 20)).astype(np.float32)
+
+
+def bant_dur(x, sinir, boy=0.34):
+    """Dönüşten hemen önce bant yavaşlayıp durur gibi: ses kalınlaşarak düşer."""
+    a, b = int((sinir - boy) * SR), int(sinir * SR)
+    k = np.linspace(0, 1, b - a)
+    yer = a + (b - a) * (k - 0.5 * k ** 2)
+    y = x.copy()
+    for q in range(2):
+        y[q, a:b] = np.interp(yer, np.arange(a, b), x[q, a:b]) * (1 - k ** 3)
+    return y
+
+
+def karistir(P, izler, vur, bpm, dur, ilk, olculer, son_akor, kontrast):
     n = int(dur * SR)
     kisma = np.ones(n, np.float32)
-    b = int(0.24 * SR)
+    b = int(0.20 * SR)
     egri = 1 - P["pompa"] * np.linspace(1, 0, b, dtype=np.float32) ** 1.6
     for t in vur:
         i = int(t * SR)
@@ -265,15 +297,19 @@ def karistir(P, izler, vur, bpm, dur, ilk):
     islak = C.suz((evris(oda, oda_yap(0.45, 0.7, 0.002, 1)) * 1.3 + evris(salon + 0.3 * yank, oda_yap(1.7, 0.45, 0.018, 2)) * 1.3).T, [(60, -40), (220, -3), (350, 0), (6000, 0), (12000, -9)]).T
     x = kuru + islak + yank
     x = acilis(x, n, ilk)
+    if ilk:
+        x = bant_dur(x, max(o[1] for o in olculer if o[0] < ilk - 0.01))
     x = sikistir(x / np.sqrt((x ** 2).mean()) * 0.16)
     x = C.suz(x.T, [(24, -40), (38, -4), (60, 0), (250, -1), (600, 1), (1500, 0.5), (2600, -1.5), (4000, -1), (7000, 1), (12000, 1), (17000, -12)]).T
     x = tini_dengesi(x)
+    x = x * guc_egrisi(olculer, son_akor, n, kontrast)
     x = P["sert"] * x / np.percentile(np.abs(x), 99.9)
     return np.stack([C.boz(k, 0.9) for k in x])
 
 
-def kur(parca, dur, ad="", anlar=(), ayrinti=False):
-    """(n, 2) float32. anlar: dönüş ve matın saniyesi; sonuncusu kapanışı başlatır."""
+def kur(parca, dur, ad="", anlar=(), ayrinti=False, kontrast=1.0):
+    """(n, 2) float32. anlar: dönüş ve matın saniyesi; sonuncusu kapanışı başlatır. kontrast: giriş ile patlama arasındaki güç farkı,
+    konuşma altında 0,5 yeter (giriş duyulmaz olmasın)."""
     P = PARCALAR[parca]
     if dur < 6:
         raise ValueError("müzik en az 6 sn olmalı")
@@ -284,7 +320,7 @@ def kur(parca, dur, ad="", anlar=(), ayrinti=False):
     perde = int(C.zar("perde", ad).choice(PERDE))
     olculer, son_akor = duzen(bpm, dur, anlar)
     izler, vur = cal(P, f"{parca}-{ad}", perde, bpm, olculer, son_akor, anlar, dur)
-    x = karistir(P, izler, vur, bpm, dur, anlar[0] if anlar else 0).T.astype(np.float32)
+    x = karistir(P, izler, vur, bpm, dur, anlar[0] if anlar else 0, olculer, son_akor, kontrast).T.astype(np.float32)
     f = int(0.5 * SR)
     x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]
     x[:96] *= np.linspace(0, 1, 96, dtype=np.float32)[:, None]

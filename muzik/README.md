@@ -38,22 +38,24 @@ hesaplar. Yalnız `numpy` gerekir. Bir dakikalık müzik yaklaşık 8 saniyede �
 * **Düzey (30 Aralık 2026):** müzik konuşurken sesin yaklaşık **24 dB altındadır**, cümle aralarında 18 dB altında. Short'ta
   `chess-shorts/src/music.js`, uzun videoda `finish_gf.py` ayarlar. Konuşma her zaman öndedir.
 
-## Shorts parçaları (1 Ocak 2027, **ikinci deneme: kanal sahibinin seçimi bekleniyor**)
+## Shorts parçaları (1 Ocak 2027: kanal sahibi üçünü beğendi, geliştirilmiş hâlleri onay bekliyor)
 
-Kanal sahibi caz ve ahşap çalgılı ilk dört denemeyi beğenmedi; **rekabet, mücadele, intikam, hırs** duygusu taşıyan müzik istedi. Denemeler
-**seslendirmesiz** dinletilir ki seçebilsin. Dört parça nota nota elle yazıldı (`shorts/parcalar.py`). Seçim yapılana kadar videolarda
-yukarıdaki havalar geçerlidir.
+Kanal sahibi caz ve ahşap çalgılı ilk dört denemeyi beğenmedi; **rekabet, mücadele, intikam, hırs** duygusu taşıyan müzik istedi. İkinci dörtlüden
+Düello, Arena ve Zirve'yi beğendi ("geliştirilmesi gerekiyor"); intikam parçası Rövanş çıkarıldı. Denemeler **seslendirmesiz** dinletilir ki
+seçebilsin. Onaya kadar videolarda yukarıdaki havalar geçerlidir.
 
 | Parça | Duygu ve fikir | Nerede |
 |---|---|---|
 | `duello` | Rekabet: iki synth sağdan soldan atışır, at nalı ritminde bas, hızlı | Kim kazanır, maç anlatımı, hücum yarışı |
-| `arena` | Mücadele: ağır davul, bozulmuş hırlayan bas | Savunma ve karşı saldırı, zor kurtuluş, feda |
-| `rovans` | İntikam: soğuk piyano, sonra 808 ile patlama | Tuzağın ters dönmesi, hatanın cezası, mat avı |
-| `zirve` | Hırs: bas her ölçüde bir basamak tırmanır, ayak ve alkış | Geri dönüş, yükseliş, şampiyon |
+| `arena` | Mücadele: ağır davul, bozulmuş hırlayan bas | Tuzak, savunma ve karşı saldırı, feda |
+| `zirve` | Hırs: bas her ölçüde bir basamak tırmanır, ayak ve alkış; son akor majör | Geri dönüş, yükseliş, şampiyon |
 
-* **Kullanım:** `senaryo.mjs`'de `MUZIK = { parca: 'arena' }`. Videoyu bozmadan denemek: `VIDEO=<ad> PARCA=arena python3 ses.py` → `ses-arena.wav`.
-* **Videoya uyar (`shorts/kur.py`):** tempo esnetilmez. Az çalgıyla ve biraz boğuk başlar, dönüşten ve mattan önce kabarıp tam vuruşta kesilir,
-  vurduğu anda ölçü başından bütün güçle girer, son akorla kapanır. Aynı parça başka videoda başka tondan ve biraz başka tempodan çalınır.
+* **Kullanım:** `senaryo.mjs`'de `MUZIK = { parca: 'arena' }`. Videoyu bozmadan denemek: `VIDEO=<ad> PARCA=arena python3 ses.py` → `ses-arena.wav`;
+  `PARCA=yok` müziksiz sesi verir.
+* **Videoya uyar (`shorts/kur.py`):** tempo esnetilmez. Az çalgıyla, geride ve biraz boğuk başlar; dönüşten önce bant durur gibi kesilir, vurduğu anda
+  ölçü başından bütün güçle girer, mattan önce yine susar, son akorla kapanır. Ezgi ikinci sekiz ölçüde değişir. Aynı parça başka videoda
+  başka tondan ve biraz başka tempodan çalınır.
+* **Düzey:** konuşmanın 24 dB altında; giriş ile patlama arasındaki fark konuşma altında yarıya iner (`kontrast=0.5`).
 * **Çalgılar (`shorts/calgilar.py`):** hepsi matematikle üretilir, kayıt yoktur. Test: `python3 muzik/shorts/test_shorts.py`
 
 ## Profesyonel duyulması için (besteci bunları kendisi yapar, bozma)

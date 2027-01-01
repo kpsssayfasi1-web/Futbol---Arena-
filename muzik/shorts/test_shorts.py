@@ -48,11 +48,11 @@ class Parcalar(unittest.TestCase):
             self.assertTrue(np.isfinite(x).all() and np.abs(x).max() < 1, p)
             for s in range(0, 22):
                 self.assertGreater(db(x[s * SR:(s + 1) * SR]), -45, f"{p} {s}. saniye sessiz")
-            self.assertGreater(db(x[9 * SR:12 * SR]), db(x[0:3 * SR]) + 0.5, f"{p} dönüşten sonra dolmuyor")
+            self.assertGreater(db(x[9 * SR:12 * SR]), db(x[0:3 * SR]) + 2.5, f"{p} dönüşten sonra dolmuyor")
             self.assertLess(db(x[-480:]), -45)
 
     def test_ayni_video_ayni_muzik(self):
-        a, b = (kur("rovans", 10, "bir", [6.0]) for _ in range(2))
+        a, b = (kur("zirve", 10, "bir", [6.0]) for _ in range(2))
         self.assertTrue(np.array_equal(a, b))
 
     def test_an_olmadan_da_calar(self):
