@@ -71,8 +71,10 @@ t = np.arange(N) / SR
 e = np.sqrt((ses[0][: N // 800 * 800].reshape(-1, 800) ** 2).mean(1)); e /= max(np.percentile(e, 97), 1e-9); json.dump([round(float(min(1, v)), 3) for v in e], open(os.path.join(CIKTI, 'zarf.json'), 'w'))
 rms = lambda x: np.sqrt((x[np.abs(x) > 0.01] ** 2).mean()); w = SR // 4; konus = np.clip(np.convolve(np.abs(ses[0]), np.ones(w) / w, 'same') / 0.03, 0, 1)
 # Düzeyler, konuşmanın düzeyine göre (LU): müzik her yerde aynı düzeyde ve çok geride, efektler onun önünde, taş sesi en önde. İlk alıştan ve son hamleden hemen önce müzik susar
-VUR = sorted({*([ILK['land'] - ILK['temas']] if ILK else []), SON}); mz = np.zeros((2, N)); x = bestele(Y['MUZIK']['hava'], T, Y['MUZIK'].get('ad', AD), VUR).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
-for v in VUR: mz *= np.interp(t, [v - 0.55, v - 0.35, v - 0.02, v], [1, 0.04, 0.04, 1])
+VUR = sorted({*([ILK['land'] - ILK['temas']] if ILK else []), SON}); mz = np.zeros((2, N))
+if Y['MUZIK']:  # senaryoda MUZIK = null: müziksiz video (yalnız kanal sahibi isterse)
+    x = bestele(Y['MUZIK']['hava'], T, Y['MUZIK'].get('ad', AD), VUR).T[:, :N]; mz[:, :x.shape[1]] = x; mz /= np.sqrt((mz ** 2).mean())
+    for v in VUR: mz *= np.interp(t, [v - 0.55, v - 0.35, v - 0.02, v], [1, 0.04, 0.04, 1])
 def yaz(p, x):
     with wave.open(p, 'wb') as d_: d_.setnchannels(2); d_.setsampwidth(2); d_.setframerate(SR); d_.writeframes((np.clip(x.T, -1, 1) * 32767).astype('<i2').tobytes())
 ham, son = os.path.join(CIKTI, 'ham.wav'), os.path.join(CIKTI, 'ses.wav')
@@ -80,7 +82,7 @@ olc = lambda p: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpe
 def duzey(x, lufs):  # katmanı istenen ses yüksekliğine getirir
     yaz(ham, x / np.abs(x).max() * 0.5); return x / np.abs(x).max() * 0.5 * 10 ** ((lufs - olc(ham)) / 20)
 KONUSMA, MUZIK, EFEKT, TAS = -20, -27, -17, -13
-mix = (duzey(ses, KONUSMA) if Y['LINES'] else ses) + duzey(mz, KONUSMA + MUZIK) + duzey(fx, KONUSMA + EFEKT) * (1 - 0.3 * konus) + duzey(tok, KONUSMA + TAS); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
+mix = (duzey(ses, KONUSMA) if Y['LINES'] else ses) + (duzey(mz, KONUSMA + MUZIK) if Y['MUZIK'] else mz) + duzey(fx, KONUSMA + EFEKT) * (1 - 0.3 * konus) + duzey(tok, KONUSMA + TAS); mix[:, -int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))
 yaz(ham, mix * min(1, 0.95 / np.abs(mix).max()))
 db = -14 - olc(ham)
 for _ in range(3): subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-i', ham, '-af', f'volume={db}dB,alimiter=limit=0.8:level=false:latency=true', '-ar', str(SR), son]); db += -14 - olc(son)
