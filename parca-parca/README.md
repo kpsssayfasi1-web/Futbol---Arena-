@@ -23,3 +23,17 @@ node saat/ciz.cjs --video --n 16 --isci 4                          # tam kalite
 ```
 
 Gerçekte sadeleştirilenler: saat hızlandırılmıştır (sarkaç 128 vuruş/dk), parçaların takılış sırası gösteri içindir, sarkaç açısı büyütülmüştür.
+
+**`kaan/`: "Makinenin kalbi" denemesi, 30 sn, 120 vuruş/dk (60 vuruş).** Kanal sahibi saat yerine referans videolardaki (F-22, uçak gemisi) havayı istedi:
+gri stüdyo, dev makine, içten dışa kurulum, kesintisiz kamera, alevli final. Bize özgü olan: uçak, vuruşla atan kor bir **kalbin** etrafına kurulur;
+her parça takılınca kızarıp soğur; son kapak kalbi örtünce ses susar, ışık panel aralarından yayılır ve motorlar ateşlenir. 763 gerçek parça.
+
+| Dosya | Görevi |
+|---|---|
+| `zaman.mjs` | Zaman çizelgesi, kalp atışı, kamera (test edilir) |
+| `govde.mjs` | Gövde, kanat, kuyruk yüzeyleri, gerçek ölçülerle (20,3 x 13,4 x 5 m; test edilir) |
+| `depo.mjs`, `model.mjs` | Parça üretici ve bütün parçalar |
+| `malzeme.mjs`, `sahne.mjs` | Yüzeyler, ışık, kalp, alev, pist |
+| `ses.py`, `ciz.cjs` | Müzik ve vuruşlar; kontrol karesi ve video (`saat/` ile aynı seçenekler) |
+
+Gövde, açık kaynaktaki ölçülerle ve genel görünüşe göre elle modellendi; iç parçalar temsilidir, gerçek iç düzen değildir.
