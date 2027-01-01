@@ -9,7 +9,7 @@ from sahne_renk import GORUNUM, srgb, yer
 W, HH = 1920, 1080
 R = {k: np.array(srgb(v)[:3], np.float32) for k, v in dict(
     tehdit='#ee2408', krem='#fff1dc', niyet='#00a08c', erik='#6d2f96', altin='#ee9410', kapali='#8e1a14', koyu_yazi='#14264a',
-    iyi='#128374', harika='#0683b0', hata='#cf2c12', mat='#0f8f52').items()}
+    iyi='#128374', harika='#0683b0', hata='#cf2c12', yanlis='#d4601c', eh='#b98312', mat='#0f8f52').items()}
 yum = lambda x: (lambda p: p * p * (3 - 2 * p))(np.clip(x, 0, 1))
 cik = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
 
@@ -111,9 +111,9 @@ def _yon(a, b): (x0, y0), (x1, y1) = yer(a), yer(b); l = math.hypot(x1 - x0, y1 
 def nabiz(t, sure=1.7): return 0.5 - 0.5 * math.cos(2 * math.pi * t / sure)
 
 
-def hamle_izi(b, t):
+def hamle_izi(b, t, sahne):
     """Geride kalan kare, varılan karenin renginin yumuşak tonunu alır; varılan kare köşelerle bekler, taş inince tam renk dolar, rengi hamlenin değeridir. Sıradaki hamle kalkarken ikisi de hamle yönüne çekilip kaybolur."""
-    ham = H.konumlar()[1]
+    ham = H.sahne_hamleleri(sahne)
     for i, h in enumerate(ham):
         if t <= h['t0']: break
         son = ham[i + 1]['t0'] if i + 1 < len(ham) else 1e9; bos = float(yum((t - son) / 0.42)); s = h['t1'] - h['t0']; r = R[h['deger']]; yon = _yon(h['nereden'], h['nereye']); q = t - h['t0'] - 0.12
@@ -125,7 +125,8 @@ def hamle_izi(b, t):
         if q > 0: kareler.kakma(b, h['nereye'], r, yon, float(yum(q / 0.42)), bos)
 
 
-def olay(b, t, tur, k, t0, t1):
+def olay(b, t, o):
+    tur, k, t0, t1 = o['tur'], o['k'], o['t0'], o['t1']
     if not t0 < t < t1: return
     q = t - t0; son = 0.55 if tur == 'kapali' else 0.32; cek = float(yum((t - t1 + son) / son))        # beş koyu kare birden söner, daha ağır çekilir
     a = 1 - cek; isik = ((q - 0.9) / 1.7) % 1 if q > 0.9 else None; uz, dolu = cik(q / 0.42), float(yum((q - 0.08) / 0.58))
@@ -137,9 +138,11 @@ def olay(b, t, tur, k, t0, t1):
         b.ok(k, R['niyet'], uz, dolu, a, cek, 0.30, isik); b.kose(k[-1], R['niyet'], min(g * 1.6, 1) * a, 0.43 + 0.16 * (1 - g) + 0.012 * nabiz(q))
     elif tur == 'sah':           # ok koşar, şahın karesi dolar, köşeler şahı kilitler; ok_son'dan sonra yalnız kilit kalır
         yon = _yon(k[-2], k[-1]); g = cik((q - 0.55) / 0.30); vur = max(0, 1 - abs(q - 0.95) / 0.14); b.kare(k[-1], R['tehdit'], float(yum((q - 0.42) / 0.38)), yon, (0.78 + 0.14 * nabiz(q, 2.1)) * a, (0.86 + 0.14 * nabiz(q, 2.1)) * a)
-        c = float(yum((t - H.SAH_OKU_BITER) / 0.32)); b.ok(k, R['tehdit'], uz, dolu, a * (1 - c), max(cek, c), 0.50, isik); b.kose(k[-1], R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.28 * (1 - g) - 0.03 * vur, 0.030, 0.20, False)
+        c = float(yum((t - o['ok_son']) / 0.32)); b.ok(k, R['tehdit'], uz, dolu, a * (1 - c), max(cek, c), 0.50, isik); b.kose(k[-1], R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.28 * (1 - g) - 0.03 * vur, 0.030, 0.20, False)
     elif tur == 'kapali':        # şahın kaçabileceği kareler sırayla kapanır
-        for n, x in enumerate(k): g = float(yum((q - 0.16 * n) / 0.24)); b.kare(x, R['kapali'], g, _yon(x, 'e1'), 0.93 * a, 0.86 * a); b.kose(x, R['tehdit'], g * a, 0.43 + 0.12 * (1 - g), 0.020, 0.15)
+        for n, x in enumerate(k): g = float(yum((q - 0.16 * n) / 0.24)); b.kare(x, R['kapali'], g, _yon(x, o['sah']), 0.93 * a, 0.86 * a); b.kose(x, R['tehdit'], g * a, 0.43 + 0.12 * (1 - g), 0.020, 0.15)
+    elif tur == 'odak':          # sözün andığı taşlar: karesi yumuşak altınla dolar, köşeler kilitler
+        for n, x in enumerate(k): g = cik((q - 0.10 * n) / 0.34); b.kare(x, R['altin'], float(yum((q - 0.10 * n) / 0.30)), None, (0.50 + 0.14 * nabiz(q)) * a, (0.50 + 0.14 * nabiz(q)) * a); b.kose(x, R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.20 * (1 - g), 0.026, 0.18, False)
     elif tur == 'engel':         # k: almak isteyen taş, almak istediği taş, araya giren. Yol taşların arkasında kaldığı için karelerle anlatılır
         yon = _yon(k[0], k[1]); b.kare(k[0], R['erik'], float(yum(q / 0.35)), yon, 0.62 * a, 0.90 * a); g = cik((q - 0.35) / 0.40); b.kare(k[1], R['erik'], float(yum((q - 0.35) / 0.35)), yon, 0.70 * a, 0.88 * a); b.halka(k[1], R['krem'], min(g * 2, 1) * a, 0.405 + 0.05 * (1 - g), yon=yon, acik=g)
         g = cik((q - 0.95) / 0.38); b.kare(k[2], R['altin'], float(yum((q - 0.90) / 0.30)), (-yon[0], -yon[1]), 0.92 * a, 0.97 * a); b.kose(k[2], R['krem'], min(g * 1.6, 1) * a, 0.425 + 0.26 * (1 - g), 0.030, 0.20, False)
@@ -150,7 +153,8 @@ def olay(b, t, tur, k, t0, t1):
         b.ok(k[:2], R['altin'], cik(q / 0.55), float(yum((q - 0.1) / 0.6)), a, cek, 0.49, isik); b.halka(k[1], R['altin'], min(g * 2, 1) * a, 0.415 + 0.05 * (1 - g), yon=yon, acik=g, uyum=True)
 
 
-def tahta(d, t):
-    b = Boya(d); hamle_izi(b, t)
-    for o in H.OLAY: olay(b, t, *o)
+def tahta(d, t, sahne):
+    b = Boya(d); hamle_izi(b, t, sahne); f = H.film()
+    for o in f['olay']:
+        if o['sahne'] == sahne: olay(b, t, o)
     return b

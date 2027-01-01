@@ -8,12 +8,15 @@ import isaret as I
 
 
 class Ara(unittest.TestCase):
-    ilk, son = int(H.YAKLAS[0] * H.FPS) + 1, int(H.YAKLAS[3] * H.FPS) - 1
+    ilk, son = 1, H.KAMERA // 2
+
+    @classmethod
+    def setUpClass(c): c.yakin = next(h['yakin'] for h in H.film()['hamle'] if h['mat']); ara.sec(c.yakin)
 
     def test_kamera_isaretlerinkiyle_ayni(self):
         for f in (self.ilk, (self.ilk + self.son) // 2, self.son):
             for p in ((0, 0, 0), (-3.5, 2.5, 1.2)):
-                x, y, _ = ara.izdus(ara.kamera(f), np.array(p, float)); u, v = I.izdusum(H.kamera(f / H.FPS), p); self.assertLess(abs(x - u) + abs(y - v), 0.05)
+                x, y, _ = ara.izdus(ara.kamera(f), np.array(p, float)); u, v = I.izdusum(H.kamera_k(self.yakin, f), p); self.assertLess(abs(x - u) + abs(y - v), 0.05)
 
     def test_hizli_kareler_cizilir(self):
         k = ara.anahtarlar(self.ilk, self.son); self.assertEqual((k[0], k[-1]), (self.ilk, self.son))

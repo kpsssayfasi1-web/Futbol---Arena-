@@ -1,5 +1,5 @@
 """Ekran süsleri, tahtayla aynı malzemeden: hamle rozetleri (dönerek açılan mine madalya), kazanma şeridi ve listedeki küçük taşlar. python sus.py [rozet lamel tas] -> sus/*.png (bir kez)"""
-import math, os
+import math, os, sys
 import bpy
 import numpy as np
 from mathutils import Vector
@@ -7,7 +7,7 @@ from sahne import KOK, GORUNUM, _malzeme, srgb
 
 C = f'{KOK}/sus'; G = GORUNUM['porselen']; ADIM = 14
 KUTU, ADIM_Y = 0.43, 0.50      # kazanma şeridi: bir kutunun boyu ve kutu aralığı (100 piksel = 1 birim); katman.html ile aynı
-ROZET = {'iyi': ('ok', '#2f8f86'), 'harika': ('!!', '#0f93b8'), 'hata': ('??', '#c22c17'), 'mat': ('#', '#1b9159')}
+ROZET = {'iyi': ('ok', '#2f8f86'), 'harika': ('!!', '#0f93b8'), 'hata': ('??', '#c22c17'), 'yanlis': ('?', '#d4601c'), 'eh': ('?!', '#c48a1e'), 'mat': ('#', '#1b9159')}
 
 
 def kur(en, boy, olcek):
@@ -37,13 +37,14 @@ def yuvarlak(en, boy, r, n=10):
 
 def rozetler():
     for ad, (im, renk) in ROZET.items():
+        if os.path.exists(f'{C}/rozet-{ad}-{ADIM - 1:02d}.png') and '--yeniden' not in sys.argv: continue
         s = kur(200, 200, 2.5); pir = _malzeme('p', G['metal'], 0.2, metal=1.0, benek=0.05); mine = _malzeme('m', renk, 0.3, kat=0.9, benek=0.05); por = _malzeme('w', '#ffffff', 0.3, kat=0.5); b = por.node_tree.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = srgb('#fffaf0'); b.inputs['Emission Strength'].default_value = 0.55
         kok = bpy.data.objects.new('kok', None); s.collection.objects.link(kok); parca = []
         for r, h, z, m, pah in ((1.10, 0.10, 0, pir, 0.05), (0.96, 0.10, 0.045, mine, 0.02)):
             bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=r, depth=2 * h, location=(0, 0, z)); o = bpy.context.object; o.data.materials.append(m); b = o.modifiers.new('b', 'BEVEL'); b.width = pah; b.segments = 5; bpy.ops.object.shade_smooth_by_angle(angle=0.6); parca.append(o)
         if im == 'ok': o = egri([(-0.50, -0.02), (-0.14, -0.40), (0.54, 0.42)], por, 0, 0, 0.17, False, 0.125); o.data.use_fill_caps = True; parca.append(o)
         else:
-            c = bpy.data.curves.new('y', 'FONT'); c.body = im; c.font = bpy.data.fonts.load(f'{KOK}/yazi/Poppins-ExtraBold.ttf'); c.size = {'!!': 1.95, '??': 1.62, '#': 2.35}[im]; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.space_character = 0.94; c.extrude = 0.05; c.bevel_depth = 0.02; c.bevel_resolution = 3
+            c = bpy.data.curves.new('y', 'FONT'); c.body = im; c.font = bpy.data.fonts.load(f'{KOK}/yazi/Poppins-ExtraBold.ttf'); c.size = {'!!': 1.95, '??': 1.62, '?': 1.95, '?!': 1.75, '#': 2.35}[im]; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.space_character = 0.94; c.extrude = 0.05; c.bevel_depth = 0.02; c.bevel_resolution = 3
             o = bpy.data.objects.new('y', c); o.data.materials.append(por); s.collection.objects.link(o); bpy.context.view_layer.update(); k = [o.matrix_world @ Vector(q) for q in o.bound_box]; o.location = (-(min(q.x for q in k) + max(q.x for q in k)) / 2, -(min(q.y for q in k) + max(q.y for q in k)) / 2, 0.17); parca.append(o)
         for o in parca: o.parent = kok
         for i in range(ADIM):
@@ -77,5 +78,5 @@ def taslar():
 
 
 if __name__ == '__main__':
-    import sys; os.makedirs(C, exist_ok=True); IS = dict(rozet=rozetler, lamel=lamel, tas=taslar)
-    for ad in sys.argv[1:] or IS: IS[ad]()
+    os.makedirs(C, exist_ok=True); IS = dict(rozet=rozetler, lamel=lamel, tas=taslar)
+    for ad in [q for q in sys.argv[1:] if q in IS] or IS: IS[ad]()

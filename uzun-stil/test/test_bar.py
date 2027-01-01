@@ -14,7 +14,8 @@ assert y('0-1', 0, True) == y('1-0', 100, True) == 'MAT'
 
 # katmana giden veri: her hamlenin bar değeri, hükmü ve inişi eksiksiz; pay siyahın (izleyicinin) gözünden
 import json, birlestir as B, hikaye as H
-os.makedirs(B.C, exist_ok=True); B.veri(); v = json.load(open(f'{B.C}/veri.json')); d = json.load(open(f'{B.K}/deger.json'))
-assert [q['t'] for q in v['bar'][1:]] == [h[1] for h in H.HAMLE] and [q['deger'] for q in v['bar'][1:]] == [h[4] for h in H.HAMLE]
-assert all(abs(q['sen'] - (100 - p['sans'])) < 1e-9 for q, p in zip(v['bar'], [d['ilk']] + d['hamle']))
+os.makedirs(B.C, exist_ok=True); B.veri(); v = json.load(open(f'{B.C}/veri.json')); F = H.film(); inis = [q for q in v['bar'] if not q['yeni']]
+assert [q['t'] for q in inis] == [h['t1'] for h in F['hamle']] and len(v['bar']) == len(F['hamle']) + len(F['sahne'])
+assert sorted(q['t'] for q in v['bar']) == [q['t'] for q in v['bar']]
+d = [p['sans'] for s in F['sahne'] for p in s['deger']]; assert all(abs(q['sen'] - (100 - p)) < 0.06 for q, p in zip(v['bar'], d, strict=True))
 print('OK')

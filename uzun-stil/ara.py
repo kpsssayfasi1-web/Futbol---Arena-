@@ -15,9 +15,20 @@ Y, X = np.mgrid[0:HH, 0:W].astype(np.float64) + 0.5
 SINAMA = np.array([(x, y, z) for x in (-4, 0, 4) for y in (-4, -2, 0, 2, 4) for z in (0, 1.6)], float)
 
 
+_yakin = None
+
+
+def sec(yakin):
+    """Hangi yakın çekimin kareleri hesaplanacak (hikaye.yakin)."""
+    global _yakin; _yakin = yakin
+
+
+def durum(k): return H.kamera_k(_yakin, k)
+
+
 def kamera(f):
     """(konum, eksenler [sağ, üst, ileri], kaydırma); sahne.Sahne.bak ile aynı kamera."""
-    q = H.kamera(f / H.FPS); e, a = math.radians(q['egim']), math.radians(q['yan']); s = 1 if H.TARAF == 'b' else -1
+    q = durum(f); e, a = math.radians(q['egim']), math.radians(q['yan']); s = 1 if H.TARAF == 'b' else -1
     g = np.array((math.sin(a) * math.cos(e), s * math.cos(a) * math.cos(e), math.sin(e))); sag = np.cross(-g, (0, 0, 1.0)); sag /= np.linalg.norm(sag)
     return np.array(q['hedef']) + g * q['uzak'], np.stack([sag, np.cross(sag, -g), -g]), q['kay']
 
@@ -79,7 +90,7 @@ def ornekle(k, x, y):
 
 def derinlik(yol, f):
     """Blender'ın keskin derinlik karesi -> kameraya uzaklık; öndeki taşın bulanık kenarı kadar dışarı taşırılır, kenar lekesi taşıyla birlikte kayar."""
-    z = next(next(iter(p.channels.values())).pixels for p in OpenEXR.File(yol).parts if 'Depth' in p.name()); k = kamera(f); q = H.kamera(f / H.FPS)
+    z = next(next(iter(p.channels.values())).pixels for p in OpenEXR.File(yol).parts if 'Depth' in p.name()); k = kamera(f); q = durum(f)
     z = (np.minimum(z, UZAK) * np.linalg.norm(isinlar(k), axis=-1)).astype(np.float32)
     x, y, _ = izdus(kamera(f + 1), noktalar(k, z.astype(np.float64))); cap = MERCEK / q['aciklik'] if q.get('aciklik') else 0
     r = 0.5 * cap * np.abs(z - q['uzak']) / z * ODAK / q['uzak'] + 0.25 * np.hypot(x - X, y - Y) + 1.5; o = z.copy()

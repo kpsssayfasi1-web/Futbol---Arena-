@@ -1,100 +1,124 @@
-"""Cycles kareleri: python uret.py levha|kareler|derinlik [--isci i/n] [--cekirdek k] [--yalniz t1,t2] [--takim ad] [--diz 1,2]. Var olan kare yeniden çizilmez."""
-import json, math, os, sys, time
-import hikaye as H
+"""Cycles kareleri: python uret.py [--isler] [--sahne 1,3] [--ilk 2,3] [--ornek n --yuzde p]. Var olan kare yeniden çizilmez; yarıda kalırsa kaldığı yerden sürer.
+
+Her şey içeriğine göre saklanır (cikti/c/<anahtar>): aynı konum, aynı hamle ve aynı mat bir kez çizilir.
+  levha   bir sahnenin ilk konumu, tam kare
+  hamle   o.exr: taş kalktıktan sonra boşalan kare; NNN.exr: taşın ve gölgesinin o anki penceresi; v.exr: taş yeni karesinde
+  mat     yakın çekimin ilk yarısı (ikinci yarı aynası); aradaki yavaş kareleri ara.py hesaplar"""
+import hashlib, json, math, os, sys, time
 import numpy as np
-from sahne import Sahne, yer
+import hikaye as H, pencere as P
+from sahne_renk import yer
 
+C = f'{H.CIKTI}/c'; SURUM = 1
 arg = lambda n, d: sys.argv[sys.argv.index('--' + n) + 1] if '--' + n in sys.argv else d
-TAKIM = arg('takim', H.TAKIM); C = H.cikti(TAKIM); W, HH = 1920, 1080
-DIZ, HAM, _ = H.konumlar()
-
-
-def pencere_kutusu(s, i):
-    """Hamlenin iki karesi, taş boyu, gölge ve savrulan toz payıyla."""
-    h = HAM[i]; dx, dy, _ = yon(h); k = [yer(h['nereden']), yer(h['nereye'])] + ([(yer(h['nereye'])[0] + dx * 1.2, yer(h['nereye'])[1] + dy * 1.2)] if h['alma'] else [])
-    p = [s.nokta(x + a, y + b, z) for x, y in k for a in (-1.0, 1.0) for b in (-0.8, 1.2) for z in (0, 1.6)] + [s.nokta(x + a, y, 2.8) for x, y in k[:2] for a in (-0.5, 0.5)]
-    x, y = [q[0] for q in p], [q[1] for q in p]; return max(0, int(min(x))), max(0, int(min(y))), min(W, int(max(x))), min(HH, int(max(y)))
+anahtar = lambda *v: hashlib.sha1(json.dumps([SURUM, *v], sort_keys=True).encode()).hexdigest()[:14]
+levha_adi = lambda diz: f'{C}/levha-{anahtar(diz)}.exr'
+hamle_adi = lambda h: f"{C}/hamle-{anahtar(h['once'], h['san'], h['n'], h['kuyruk'])}"
+mat_adi = lambda h: f"{C}/mat-{anahtar(h['sonra'], h['yakin'])}"
+YARI = H.KAMERA // 2
 
 
 def yon(h):
     (x0, y0), (x1, y1) = yer(h['nereden']), yer(h['nereye']); l = math.hypot(x1 - x0, y1 - y0); return (x1 - x0) / l, (y1 - y0) / l, l
 
 
-def durus(o, h, t):
-    (x0, y0), (dx, dy, l) = yer(h['nereden']), yon(h); yol, z = H.tas_yeri(h, t); o.location = (x0 + dx * l * yol, y0 + dy * l * yol, z)
+def konum(h, t): (x0, y0), (dx, dy, l) = yer(h['nereden']), yon(h); yol, z = H.tas_yeri(h, t); return x0 + dx * l * yol, y0 + dy * l * yol, z
 
 
-def tozla(s, h, t):
-    """Tane, cephe kendi yerinden geçince kopar; kopuş anı cephe eğrisinin tersinden bulunur."""
-    b = [h['t0'] + (h['t1'] + H.YERLES - h['t0']) * i / 400 for i in range(401)]; c = [H.toz(h, q)[0] for q in b]
-    s.toz_kare(H.toz(h, t)[0], lambda pay: (t - np.interp(pay, c, b)) / H.TOZ_SURE)
+def pencereler(h, k, izdus):
+    """Hamlenin k. karesinde (ya da 'o', 'v') çizilecek dikdörtgenler."""
+    boy = H.BOY[h['tas'][1]]; son = H.BOY[h['sonra'][h['nereye']][1]]; kurban = []
+    if h['alma'] and k != 'o': x, y = yer(h['nereye']); dx, dy, _ = yon(h); b = H.BOY[h['once'][h['nereye']][1]]; a, g = P.tas(izdus, x, y, 0, b); kurban = [(P.birlestir(a, P.dikdortgen(izdus, [(x + dx * 1.2 + p, y + dy * 1.2 + q, z) for p in (-.5, .5) for q in (-.5, .5) for z in (0, b)])), g)]
+    if k == 'o': return P.topla([P.tas(izdus, *yer(h['nereden']), 0, boy)])
+    if k == 'v' or k >= h['n']: return P.topla([P.tas(izdus, *yer(h['nereye']), 0, max(boy, son))] + kurban)
+    return P.topla([P.tas(izdus, *konum(h, h['t0'] + k / H.FPS), boy)] + kurban)
 
 
 def bulanik(s, nesneler, f, koy):
     """Kısa pozlama: önceki ve sonraki yarım karenin konumu da verilir."""
     for d in (-1, 0, 1):
-        koy((f + d) / H.FPS)
+        koy(f + d)
         for o in nesneler: o.keyframe_insert('location', frame=f + d); o.keyframe_insert('rotation_euler', frame=f + d)
     s.s.render.use_motion_blur = True; s.s.render.motion_blur_shutter = 0.45; s.s.frame_set(f)
 
 
-def temizle(nesneler):
+def temizle(s, nesneler):
     for o in nesneler: o.animation_data_clear()
+    s.s.render.use_motion_blur = False
 
 
-def levhalar(s):
-    s.bak(**H.GENIS); json.dump([s.nokta(x, y) for x, y in ((-4, -4), (4, -4), (4, 4), (-4, 4))], open(f'{C}/duzlem.json', 'w'))
-    json.dump([pencere_kutusu(s, i) for i in range(len(HAM))], open(f'{C}/pencere.json', 'w'))
-    is_, n = map(int, arg('isci', '0/1').split('/')); sec = [int(q) for q in arg('diz', '').split(',') if q] or range(len(DIZ))
-    for i in list(sec)[is_::n]:
-        ad = f'{C}/levha-{i}.exr'
-        if os.path.exists(ad): continue
-        s.diz(DIZ[i]); t = time.time(); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad); print(ad[-12:], round(time.time() - t), 'sn', flush=True)
+def ornek(s, n): s.s.cycles.samples = int(arg('ornek', n))
 
 
-def kamera_kareleri():
-    """Kameranın kaydığı bütün kareler ve bunlardan gerçekten çizilecek olanlar; ötekiler ara.py'de hesaplanır."""
+def parcali(s, yol, kutular):
+    """Pencereleri tek tek çizer: yol-0.exr, yol-1.exr."""
+    for i, k in enumerate(kutular):
+        ad = f'{yol}-{i}.exr'
+        if not os.path.exists(ad): s.pencere(k); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
+
+
+def levha(s, diz):
+    ad = levha_adi(diz)
+    if os.path.exists(ad): return
+    ornek(s, 40); s.pencere(None); s.bak(**H.GENIS); s.diz(diz); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
+
+
+def hamle(s, h):
+    d = hamle_adi(h)
+    if os.path.exists(f'{d}/tamam'): return
+    os.makedirs(d, exist_ok=True); s.pencere(None); s.bak(**H.GENIS); son = h['n'] + h['kuyruk']; kutu = {str(k): pencereler(h, k, s.nokta) for k in ['o', 'v', *range(1, son)]}; json.dump(kutu, open(f'{d}/kutu.json', 'w'))
+    s.diz(h['once']); o = s.taslar[h['nereden']]; ornek(s, 40); o.hide_render = True; parcali(s, f'{d}/o', kutu['o']); o.hide_render = False; ornek(s, 16); yeni = None
+    if h['alma']: s.toz_kur(s.taslar[h['nereye']], yon(h)[:2], int(anahtar(h['san']), 16) % 9999)
+    b = [h['t0'] + (h['t1'] + H.YERLES - h['t0']) * i / 400 for i in range(401)]; c = [H.toz(h, q)[0] for q in b]
+    for k in range(1, son):
+        if all(os.path.exists(f'{d}/{k:03d}-{i}.exr') for i in range(len(kutu[str(k)]))): continue
+        an = h['t0'] + k / H.FPS
+        if h['alma']: s.toz_kare(H.toz(h, an)[0], lambda pay: (an - np.interp(pay, c, b)) / H.toz_sure(h))
+        if k >= h['n'] and h['terfi']:
+            if yeni is None: o.hide_render = True; yeni = s.tas(h['sonra'][h['nereye']], h['nereye'])
+            yeni.scale = (H.dogus(k - h['n']),) * 3
+        bulanik(s, [o], k, lambda q: setattr(o, 'location', konum(h, h['t0'] + q / H.FPS))); parcali(s, f'{d}/{k:03d}', kutu[str(k)]); temizle(s, [o])
+    s.toz_bitir()
+    if yeni: import bpy; bpy.data.objects.remove(yeni, do_unlink=True)
+    ornek(s, 40); s.diz(h['sonra']); parcali(s, f'{d}/v', kutu['v']); open(f'{d}/tamam', 'w').close()
+
+
+def mat(s, h):
+    """Gidişin anahtar kareleri ve ara karelerin keskin derinliği."""
     import ara
-    t = [f for f in range(int(H.SURE * H.FPS)) if H.parca(f / H.FPS)[0] == 'kamera']; return t, ara.anahtarlar(t[0], t[-1]) if t else []
+    d = mat_adi(h)
+    if os.path.exists(f'{d}/tamam'): return
+    os.makedirs(d, exist_ok=True); ara.sec(h['yakin']); cizilen = ara.anahtarlar(1, YARI); json.dump(cizilen, open(f'{d}/anahtar.json', 'w')); s.pencere(None); s.diz(h['sonra']); ornek(s, 16)
+    for k in cizilen:
+        ad = f'{d}/{k:03d}.exr'
+        if os.path.exists(ad): continue
+        bulanik(s, [s.kam], k, lambda q: s.bak(**H.kamera_k(h['yakin'], q))); s.bak(**H.kamera_k(h['yakin'], k)); s.ciz(ad + '.exr'); temizle(s, [s.kam]); os.replace(ad + '.exr', ad)
+    with s.derinlik_kipi():
+        for k in range(1, YARI + 1):
+            ad = f'{d}/z{k:03d}.exr'
+            if os.path.exists(ad) or (k in cizilen and not {k - 1, k + 1} - set(cizilen)): continue
+            s.bak(**{**H.kamera_k(h['yakin'], k), 'aciklik': 0}); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
+    open(f'{d}/tamam', 'w').close()
 
 
-def derinlikler(s):
-    """Ara karesi hesaplanacak bölümlerin keskin derinliği: tek örnek, ışık ve bulanıklık yok."""
-    c, r, v = s.s.cycles, s.s.render, s.s.view_layers[0]; c.samples = 1; c.use_denoising = c.use_adaptive_sampling = v.cycles.denoising_store_passes = r.use_motion_blur = False; c.max_bounces = 0; c.pixel_filter_type = 'BOX'; c.filter_width = 0.01
-    v.use_pass_z = True; v.use_pass_diffuse_color = v.use_pass_diffuse_direct = v.use_pass_diffuse_indirect = False; import bpy; v.material_override = bpy.data.materials.new('duz')
-    hepsi, cizilen = kamera_kareleri(); kurulu = None
-    for f in hepsi:
-        ad = f'{C}/kare/z{f:05d}.exr'
-        if os.path.exists(ad) or (f in cizilen and not {f - 1, f + 1} & set(hepsi) - set(cizilen)): continue
-        i = H.parca(f / H.FPS)[1]
-        if kurulu != i: s.diz(DIZ[i]); kurulu = i
-        s.bak(**{**H.kamera(f / H.FPS), 'aciklik': 0}); s.ciz(ad + '.exr'); os.replace(ad + '.exr', ad)
-
-
-def kareler(s, liste):
-    kurulu = None
-    for f in liste:
-        t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.exr'
-        if tur == 'dur' or os.path.exists(ad): continue
-        b = time.time()
-        if kurulu != (tur, i):
-            s.toz_bitir(); s.pencere(None); s.bak(**H.GENIS); s.diz(DIZ[i]); kurulu = (tur, i)
-            if tur == 'hamle' and HAM[i]['alma']: s.toz_kur(s.taslar[HAM[i]['nereye']], yon(HAM[i])[:2], i)
-        if tur == 'hamle':
-            h = HAM[i]; o = s.taslar[h['nereden']]; s.pencere(pencere_kutusu(s, i)); bulanik(s, [o], f, lambda z: durus(o, h, z))
-            if s.toz: tozla(s, h, t)
-            s.ciz(ad + '.exr'); temizle([o])
-        else:
-            bulanik(s, [s.kam], f, lambda z: s.bak(**H.kamera(z))); s.bak(**H.kamera(t)); s.ciz(ad + '.exr'); temizle([s.kam])
-        os.replace(ad + '.exr', ad); print(f, tur, round(time.time() - b, 1), 'sn', flush=True)
+def isler():
+    """Filmin çizim işleri, sırayla ve tekrarsız: (ad, işlev, veri)."""
+    f = H.film(); oncelik = [int(q) for q in arg('ilk', '').split(',') if q]; yalniz = [int(q) for q in arg('sahne', '').split(',') if q]; no = [i for i in oncelik + [i for i in range(len(f['sahne'])) if i not in oncelik] if not yalniz or i in yalniz]; c, var = [], set()
+    for i in no:
+        L = [(levha_adi(f['sahne'][i]['diz'][0]), levha, f['sahne'][i]['diz'][0])]
+        for h in H.sahne_hamleleri(i): L += [(hamle_adi(h), hamle, h)] + ([(mat_adi(h), mat, h)] if h['mat'] else [])
+        for ad, g, v in L:
+            if ad not in var: var.add(ad); c.append((ad, g, v, i))
+    return c
 
 
 if __name__ == '__main__':
-    os.makedirs(f'{C}/kare', exist_ok=True)
-    k = int(arg('cekirdek', 4)); y = arg('yalniz', None); an = [round(float(q) * H.FPS) for q in y.split(',')] if y else None
-    kur = lambda ornek: (lambda s: (setattr(s.s.render, 'resolution_percentage', int(arg('yuzde', 100))), s)[1])(Sahne(takim=TAKIM, ornek=int(arg('ornek', ornek)), cekirdek=k))      # --yuzde 40: hızlı deneme
-    if sys.argv[1] == 'levha': levhalar(kur(40))
-    elif sys.argv[1] == 'derinlik': derinlikler(kur(1))
-    else:
-        i, n = map(int, arg('isci', '0/1').split('/'))
-        atla = set.difference(*map(set, kamera_kareleri())); kareler(kur(16), [f for f in an or range(int(H.SURE * H.FPS)) if H.parca(f / H.FPS)[0] != 'dur' and (an or f not in atla)][i::n])
+    L = isler(); biten = lambda ad: os.path.exists(ad) if ad.endswith('.exr') else os.path.exists(ad + '/tamam')
+    if '--isler' in sys.argv:
+        for g in (levha, hamle, mat): q = [a for a, b, *_ in L if b is g]; print(g.__name__, sum(map(biten, q)), '/', len(q))
+        sys.exit()
+    os.makedirs(C, exist_ok=True); from sahne import Sahne
+    s = Sahne(ornek=16, cekirdek=int(arg('cekirdek', 4))); s.s.render.resolution_percentage = int(arg('yuzde', 100))
+    for n, (ad, g, v, i) in enumerate(L):
+        if biten(ad): continue
+        b = time.time(); g(s, v); print(f"{n + 1}/{len(L)} {g.__name__} sahne {i} {v.get('san', '') if g is not levha else ''} {time.time() - b:.0f} sn", flush=True)

@@ -1,5 +1,5 @@
 """Uzun video görünümü: tahta, taşlar, ışık ve kamera (Blender Cycles, bpy)."""
-import math, os
+import contextlib, math, os
 import bpy, numpy as np
 from mathutils import Matrix, Vector
 from sahne_renk import GORUNUM, TAKIM, srgb, yer
@@ -179,6 +179,15 @@ class Sahne:
         """kutu: (x0, y0, x1, y1) piksel ya da None; yalnız o bölge çizilir."""
         r = self.s.render; r.use_border = r.use_crop_to_border = kutu is not None
         if kutu: W, H = r.resolution_x, r.resolution_y; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = kutu[0] / W, kutu[2] / W, 1 - kutu[3] / H, 1 - kutu[1] / H
+
+    @contextlib.contextmanager
+    def derinlik_kipi(self):
+        """Ara kareler için keskin derinlik: tek örnek, ışık ve bulanıklık yok. Çıkınca eski ayarlar geri gelir."""
+        c, r, v = self.s.cycles, self.s.render, self.s.view_layers[0]; yeni = [(c, 'samples', 1), (c, 'use_denoising', False), (c, 'use_adaptive_sampling', False), (c, 'max_bounces', 0), (c, 'pixel_filter_type', 'BOX'), (c, 'filter_width', 0.01), (v.cycles, 'denoising_store_passes', False), (r, 'use_motion_blur', False),
+            (v, 'use_pass_z', True), (v, 'use_pass_diffuse_color', False), (v, 'use_pass_diffuse_direct', False), (v, 'use_pass_diffuse_indirect', False), (v, 'material_override', bpy.data.materials.get('duz') or bpy.data.materials.new('duz'))]
+        eski = [(o, n, getattr(o, n)) for o, n, _ in yeni]; [setattr(*q) for q in yeni]
+        try: yield
+        finally: [setattr(*q) for q in reversed(eski)]
 
     def ciz(self, dosya):
         self.s.render.filepath = dosya; bpy.ops.render.render(write_still=True)

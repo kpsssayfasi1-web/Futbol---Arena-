@@ -8,9 +8,9 @@ from sahne import Sahne
 class Kamera(unittest.TestCase):
     def test_aci_atlamaz(self):
         s = Sahne(en=192, boy=108, ornek=1); s.bak(**H.GENIS); once = s.kam.rotation_euler.copy()
-        for f in range(int(H.YAKLAS[0] * 60) - 4, int(H.YAKLAS[3] * 60) + 4):
-            s.bak(**H.kamera(f / 60)); simdi = s.kam.rotation_euler.copy()
-            self.assertLess(max(abs(a - b) for a, b in zip(simdi, once)), 0.2, f'an {f / 60:.2f}'); once = simdi
+        for h, f in [(h, f) for h in H.film()['hamle'] if h['mat'] for f in range(0, 2 * H.KAMERA + 1)]:
+            s.bak(**H.kamera_k(h['yakin'], f / 2)); simdi = s.kam.rotation_euler.copy()
+            self.assertLess(max(abs(a - b) for a, b in zip(simdi, once)), 0.2, (h['san'], f / 2)); once = simdi
 
 
 if __name__ == '__main__': unittest.main()

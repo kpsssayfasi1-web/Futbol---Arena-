@@ -1,0 +1,1208 @@
+{
+ "acemi-1@20b": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Qd6",
+   "hukum": "",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "-7.0"
+  }
+ ],
+ "acemi-1@20w Kh4 Rxg5 Qf7+ Kh8 Qf8+ Qxf8 Rxf8#": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Qxg6",
+   "hukum": "",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "-5.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qd6",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "-6.8"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf7+",
+   "hukum": "Büyük hata",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh8",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf8+",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qxf8",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rxf8#",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "hukum": "Şah mat",
+   "sans": 100.0,
+   "yazi": "1-0"
+  }
+ ],
+ "acemi-1@ilk e4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "e4",
+   "hukum": "",
+   "sans": 51.5,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e5",
+   "hukum": "En iyi hamle",
+   "sans": 51.8,
+   "tek": false,
+   "yazi": "+0.4"
+  }
+ ],
+ "bas e4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "e4",
+   "hukum": "",
+   "sans": 51.1,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 50.7,
+   "tek": false,
+   "yazi": "+0.2"
+  }
+ ],
+ "bas e4 d4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "d4",
+   "hukum": "",
+   "sans": 50.9,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e5",
+   "hukum": "İyi hamle",
+   "sans": 50.7,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 70.3,
+   "tek": false,
+   "yazi": "+0.9"
+  }
+ ],
+ "bas e4 d4 Nf3": [
+  {
+   "derinlik": 24,
+   "en_iyi": "e4",
+   "hukum": "",
+   "sans": 51.4,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 51.4,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 70.3,
+   "tek": false,
+   "yazi": "+0.9"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "d6",
+   "hukum": "İyi hamle",
+   "sans": 93.4,
+   "tek": false,
+   "yazi": "+1.3"
+  }
+ ],
+ "bas e4 d4 Nf3 Nc3 Bc4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "e4",
+   "hukum": "",
+   "sans": 50.9,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e5",
+   "hukum": "İyi hamle",
+   "sans": 50.9,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "g6",
+   "hukum": "İyi hamle",
+   "sans": 79.2,
+   "tek": false,
+   "yazi": "+1.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e6",
+   "hukum": "İyi hamle",
+   "sans": 92.4,
+   "tek": false,
+   "yazi": "+1.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "d6",
+   "hukum": "İyi hamle",
+   "sans": 98.5,
+   "tek": false,
+   "yazi": "+1.6"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e6",
+   "hukum": "İyi hamle",
+   "sans": 99.6,
+   "tek": false,
+   "yazi": "+1.8"
+  }
+ ],
+ "bas e4 d4 Nf3 Nc3 d6": [
+  {
+   "derinlik": 24,
+   "en_iyi": "e4",
+   "hukum": "",
+   "sans": 51.2,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "e5",
+   "hukum": "İyi hamle",
+   "sans": 50.8,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 71.7,
+   "tek": false,
+   "yazi": "+0.9"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "c6",
+   "hukum": "İyi hamle",
+   "sans": 94.8,
+   "tek": false,
+   "yazi": "+1.4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "d6",
+   "hukum": "İyi hamle",
+   "sans": 99.1,
+   "tek": false,
+   "yazi": "+1.7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Bd3",
+   "hukum": "İyi hamle",
+   "sans": 99.2,
+   "tek": false,
+   "yazi": "+1.7"
+  }
+ ],
+ "fazladan-2@44w Ke4 Ra4+ Kf3 Rf4+ Kg3 Rd4 Kf3 Rf4+": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Nd3",
+   "hukum": "",
+   "sans": 51.4,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Ra4+",
+   "hukum": "İyi hamle",
+   "sans": 51.1,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf3",
+   "hukum": "En iyi hamle",
+   "sans": 50.5,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Ra3+",
+   "hukum": "En iyi hamle",
+   "sans": 51.0,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg3",
+   "hukum": "İyi hamle",
+   "sans": 50.9,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rb4",
+   "hukum": "En iyi hamle",
+   "sans": 50.8,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nf3",
+   "hukum": "İyi hamle",
+   "sans": 51.2,
+   "tek": false,
+   "yazi": "+0.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rf4+",
+   "hukum": "İyi hamle",
+   "sans": 50.8,
+   "tek": false,
+   "yazi": "+0.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg3",
+   "hukum": "En iyi hamle",
+   "sans": 50.5,
+   "tek": false,
+   "yazi": "+0.2"
+  }
+ ],
+ "fazladan-3@86w Ke3 Rxa4 Rh5+ Kc4 Rh4+ Nd4 Rxd4+ Kb5 Rxa4 Kxa4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Ke3",
+   "hukum": "",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nd4",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rh5+",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kc4",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rh1",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nd4",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rxd4+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kb5",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rd5+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kxa4",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "en_iyi": null,
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  }
+ ],
+ "fazladan-4@16b d4 Nce4 Qa5 Qd2 Qxd2 Rxd2 Bxe4 Nxe4": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Rd7",
+   "hukum": "",
+   "sans": 99.3,
+   "tek": false,
+   "yazi": "+1.7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nce4",
+   "hukum": "İyi hamle",
+   "sans": 99.1,
+   "tek": false,
+   "yazi": "+1.7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qe7",
+   "hukum": "En iyi hamle",
+   "sans": 99.1,
+   "tek": false,
+   "yazi": "+1.7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qd2",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qxd2",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rxd2",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nd5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nxe4",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nd5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.6"
+  }
+ ],
+ "fazladan-4@22b Rc8 Nd6": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Ne3",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.6"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Be2",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rc5",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+2.9"
+  }
+ ],
+ "fazladan-4@33w Bxd5 exd5 Rxd5": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Bxd5",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+4.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "exd5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+4.4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rxd5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+4.6"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rc6",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+4.5"
+  }
+ ],
+ "fazladan-4@60w g7 Kc6 Rf6+ Kd5 g8=Q+ Ke5 Qe6+ Kd4 Rf5 Kd3 Rd5+ Kc2 Qc6#": [
+  {
+   "derinlik": 24,
+   "en_iyi": "g7",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M6"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kc5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "g8=Q",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd5",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "g8=Q+",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Ke5",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qe6+",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd4",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rf5",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd3",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rd5+",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kc2",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qc6#",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "hukum": "Şah mat",
+   "sans": 100.0,
+   "yazi": "1-0"
+  }
+ ],
+ "fazladan-5@46w Qxb7+ Kf6 Qf7+ Qxf7 exf7": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Qxb7+",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+39.3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh8",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "+45.5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf7+",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M14"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qxf7",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M13"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "exf7",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M12"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Ke7",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M10"
+  }
+ ],
+ "fazladan-5@55w Qf3+ Ke1 Bc4 Kd2 Qe2#": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf3+",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd2",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Bc4",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd2",
+   "hukum": "En iyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qe2#",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "hukum": "Şah mat",
+   "sans": 100.0,
+   "yazi": "1-0"
+  }
+ ],
+ "kulup-1@76w Kh2 Qxa4 Kg1 Qa2 Kh1 Be4+ Kg1 Qb1+ Kh2 Qh1#": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh2",
+   "hukum": "",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "h3",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg1",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qg4+",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh1",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Be4+",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg1",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": true,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qg2#",
+   "hukum": "Tek hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh2",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": true,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qh1#",
+   "hukum": "Tek hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "hukum": "Şah mat",
+   "sans": 0.0,
+   "yazi": "0-1"
+  }
+ ],
+ "kulup-2@59w Rg6+ Kh7 Nb2 Kh8 Nd3 Kh7 Nb2 Kh8 Nd3 Kh7": [
+  {
+   "derinlik": 24,
+   "en_iyi": "b8=Q",
+   "hukum": "",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf8",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg4",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh8",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "b8=Q+",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh7",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg4",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh8",
+   "hukum": "İyi hamle",
+   "sans": 100.0,
+   "tek": true,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "b8=Q+",
+   "hukum": "Tek hamle",
+   "sans": 100.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh7",
+   "hukum": "Büyük hata",
+   "sans": 50.0,
+   "tek": true,
+   "yazi": "+0.0"
+  },
+  {
+   "en_iyi": null,
+   "hukum": "Tek hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  }
+ ],
+ "tam-1@32w Bd6 Qg3+ Kd1 Qg4+ Be2 Qg1+ Kd2 Qd4+ Bd3 Qf2+ Kd1 Qg1+ Kd2 Qf2+ Kd1 Qg1+ Kd2 Qf2+": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Bd6",
+   "hukum": "",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qc3+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd1",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Rh7",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Be2",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qg1+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd2",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qd4+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kc1",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Bd7",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd1",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qg1+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd2",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf2+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Be2",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qg1+",
+   "hukum": "İyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kd2",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Qf2+",
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  },
+  {
+   "en_iyi": null,
+   "hukum": "En iyi hamle",
+   "sans": 50.0,
+   "tek": false,
+   "yazi": "+0.0"
+  }
+ ],
+ "usta-1@75w Kg1 Kf3 Nb1 Ne4 Nd2+ Nxd2 Kh1 Ne4 Kg1 h2+ Kh1 Nf2#": [
+  {
+   "derinlik": 24,
+   "en_iyi": "Ne2",
+   "hukum": "",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "-37.5"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf3",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M10"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf1",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M9"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Ne4",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M7"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf1",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M6"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nxd2",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M4"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kh1",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": true,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nf1",
+   "hukum": "Tek hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M3"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kg1",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": true,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "h2+",
+   "hukum": "Tek hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M2"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Kf1",
+   "hukum": "En iyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "derinlik": 24,
+   "en_iyi": "Nf2#",
+   "hukum": "İyi hamle",
+   "sans": 0.0,
+   "tek": false,
+   "yazi": "M1"
+  },
+  {
+   "hukum": "Şah mat",
+   "sans": 0.0,
+   "yazi": "0-1"
+  }
+ ]
+}

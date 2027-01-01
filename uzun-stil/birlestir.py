@@ -1,61 +1,92 @@
 """Ham kareler + tahta olayları (isaret.py) + yazı katmanı -> video.
-python birlestir.py --veri | --kare 5,12 | --video"""
-import functools, json, math, multiprocessing, os, subprocess, sys
+python birlestir.py --veri | --kare 5,12 | --video [--ara 43,56]   (--ara: filmin yalnız o bölümü)"""
+import json, math, multiprocessing, os, subprocess, sys
 import numpy as np
 from PIL import Image
 import hikaye as H
 import isaret as I
-import abone_ses
 import marka
+import pencere as P
+import uret as U
 from sahne_renk import yer
 
-K = os.path.dirname(os.path.abspath(__file__)); C = f'{K}/cikti'; W, HH = 1920, 1080
-DIZ, HAM, _ = H.konumlar(); BOY = dict(P=0.88, N=1.42, B=1.40, R=1.14, Q=1.55, K=2.05)
+K, C = H.K, H.CIKTI; W, HH = 1920, 1080
 
 
 class Film:
-    def __init__(s): s.pen = json.load(open(f'{C}/pencere.json')); s.durgun = (None,); s.uclar = {}; s.genis = I.Duzlem(H.GENIS)
+    def __init__(s): s.genis = I.Duzlem(H.GENIS); s.konum = (None, None); s.durgun = (None,); s.mat = {}
 
-    def levha(s, i):
-        from renk import Isik, ekrana, ham_kare
-        if s.durgun[0] != i: h = ham_kare(f'{C}/levha-{i}.exr'); s.durgun = (i, h, Isik(h, s.genis), ekrana(marka.koy(h[0], h, H.GENIS)))
+    # ---- durağan tahta: sahnenin ilk levhası, üstüne her hamlenin boşalan ve dolan kareleri
+    def taban(s, i, j, bos=False):
+        """i. sahnede j hamleden sonraki ham katmanlar; bos: j. hamlenin taşı kalkmış hâli. Dönen diziler değiştirilmez."""
+        from renk import ham_kare
+        adim = 2 * j + bos; f = H.film()
+        if s.konum[0] != i or s.konum[1] > adim: s.konum = (i, 0); s.ham = [q.copy() for q in ham_kare(U.levha_adi(f['sahne'][i]['diz'][0]))]
+        ham = H.sahne_hamleleri(i)
+        while s.konum[1] < adim:
+            n = s.konum[1]; d = U.hamle_adi(ham[n // 2]); ad = 'ov'[n % 2]
+            for q, k in enumerate(json.load(open(f'{d}/kutu.json'))[ad]): P.koy(s.ham, k, ham_kare(f'{d}/{ad}-{q}.exr'))
+            s.konum = (i, n + 1)
+        return s.ham
+
+    def levha(s, i, j, bos=False):
+        """(ham katmanlar, boyanmaya hazır ışık, ekran görüntüsü)"""
+        from renk import Isik, ekrana
+        if s.durgun[0] != (i, j, bos): h = tuple(q.copy() for q in s.taban(i, j, bos)); s.durgun = ((i, j, bos), h, Isik(h, s.genis), ekrana(marka.koy(h[0], h, H.GENIS)))
         return s.durgun[1:]
 
-    def pencere(s, i, ad):
-        """Çizilen pencereyi durağan levhanın ham ışığına koyar; kenarı yumuşak karışır, dikiş görünmez. Blender yuvarlarken üstten satır eksiltir, alt kenar sabittir."""
-        from renk import ham_kare
-        x0, _, _, y1 = s.pen[i]; r = ham_kare(ad); h, w = r[2].shape; y0 = y1 - h; n = 26; kes = (slice(y0, y1), slice(x0, x0 + w))
-        u = np.minimum(np.arange(w) + (n if x0 == 0 else 0), np.arange(w)[::-1] + (n if x0 + w == W else 0)) / n; v = np.minimum(np.arange(h) + (n if y0 == 0 else 0), np.arange(h)[::-1] + (n if y1 == HH else 0)) / n
-        a = np.clip(np.minimum(*np.meshgrid(u, v)), 0, 1).astype(np.float32); c = []
-        for g, q in zip(s.levha(i)[0], r): g = g.copy(); m = a[..., None] if g.ndim == 3 else a; g[kes] = g[kes] * (1 - m) + q * m; c.append(g)
-        c[0] = marka.koy(c[0], c, H.GENIS); return tuple(c), kes
+    def hamle_karesi(s, h, k):
+        """(ham katmanlar, ekran görüntüsü): taşın penceresi boş levhanın üstünde."""
+        from renk import ekrana, ham_kare
+        d = U.hamle_adi(h); ham, _, g = s.levha(h['sahne'], h['sira'], True); c = [q.copy() for q in ham]; g = g.copy(); kes = [P.koy(c, kutu, ham_kare(f'{d}/{k:03d}-{q}.exr')) for q, kutu in enumerate(json.load(open(f'{d}/kutu.json'))[str(k)])]
+        m = marka.koy(c[0], c, H.GENIS)
+        for q in kes: g[q] = ekrana(m[q])
+        return c, g
 
-    def kamera_karesi(s, f):
-        """Çizilmiş kare ya da iki komşusundan hesaplanan ara kare."""
+    def mat_karesi(s, h, k):
+        """Çizilmiş kare ya da iki komşusundan hesaplanan ara kare; ikinci yarı birincinin aynasıdır."""
         import ara
         from renk import ham_kare
-        ad = lambda q, z='': f'{C}/kare/{z}{q:05d}.exr'
-        if os.path.exists(ad(f)): return ham_kare(ad(f))
-        var = sorted(int(q[:5]) for q in os.listdir(f'{C}/kare') if q[0] != 'z' and H.parca(int(q[:5]) / H.FPS)[0] == 'kamera'); uc = ara.komsu(f, var)
-        if uc not in s.uclar: s.uclar = {uc: [q for g in uc for q in (ham_kare(ad(g)), ara.derinlik(ad(g, 'z'), g))]}
-        ka, za, kb, zb = s.uclar[uc]; return ara.hesapla(f, *uc, ka, kb, za, zb, ara.derinlik(ad(f, 'z'), f))
+        d = U.mat_adi(h); k = min(k, H.KAMERA - k); var = json.load(open(f'{d}/anahtar.json')); ad = lambda q, z='': f'{d}/{z}{q:03d}.exr'
+        if k in var: return ham_kare(ad(k))
+        ara.sec(h['yakin']); uc = ara.komsu(k, var)
+        if (d, uc) not in s.mat: s.mat = {(d, uc): [q for g in uc for q in (ham_kare(ad(g)), ara.derinlik(ad(g, 'z'), g))]}
+        ka, za, kb, zb = s.mat[d, uc]; return ara.hesapla(k, *uc, ka, kb, za, zb, ara.derinlik(ad(k, 'z'), k))
 
-    def tahta(s, f):
+    def tahta(s, f, bas=None):
+        """Karenin yazısız görüntüsü (ekran rengi)."""
         from renk import Isik, ekrana
-        t = f / H.FPS; tur, i = H.parca(t); ad = f'{C}/kare/{f:05d}.exr'
+        t = f / H.FPS; tur, a, k = H.parca(f) if bas is None else bas
         if tur == 'kamera':
-            h = s.kamera_karesi(f); g = h[0].copy(); a = [t + q / H.FPS for q in ((-0.18, 0, 0.18) if H.kamera(t - 0.01) != H.kamera(t + 0.01) else (0,))]; top = np.zeros_like(g)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
-            for q in a: d = I.Duzlem(H.kamera(q)); y, r = Isik(h, d).boya(I.tahta(d, t)); k = g.reshape(-1, 3).copy(); k[y] = r; top += k.reshape(g.shape) / len(a)
-            return ekrana(marka.koy(top, h, H.kamera(t)))
-        if tur == 'hamle': h, kes = s.pencere(i, ad); g = s.levha(i)[2].copy(); g[kes] = ekrana(h[0][kes]); isik = Isik(h, s.genis)
-        else: _, isik, g = s.levha(i); g = g.copy()
-        y, r = isik.boya(I.tahta(s.genis, t)); g = g.reshape(-1, 3)
+            h = s.mat_karesi(a, k); g = h[0].copy(); top = np.zeros_like(g); an = (-0.18, 0, 0.18)        # kamera kayarken işaretler de tahtayla aynı bulanıklıkta
+            for q in an: d = I.Duzlem(H.kamera_k(a['yakin'], k + q)); y, r = Isik(h, d).boya(I.tahta(d, t, a['sahne'])); e = g.reshape(-1, 3).copy(); e[y] = r; top += e.reshape(g.shape) / len(an)
+            return ekrana(marka.koy(top, h, H.kamera_k(a['yakin'], k)))
+        if tur == 'hamle': sahne = a['sahne']; ham, g = s.hamle_karesi(a, k); isik = Isik(ham, s.genis)
+        else: sahne = a; _, isik, g = s.levha(a, k); g = g.copy()
+        y, r = isik.boya(I.tahta(s.genis, t, sahne)); g = g.reshape(-1, 3)
         if len(y): g[y] = ekrana(r[None])[0]
         return g.reshape(HH, W, 3)
 
+    def goruntu(s, f):
+        u = H.gecis(f)
+        if u is None: return s.tahta(f)
+        i = H.sahne_no(f)
+        if getattr(s, 'eski', (None,))[0] != i: s.eski = (i, s.tahta(f, ('dur', i - 1, len(H.sahne_hamleleri(i - 1)))))       # eski konum bir kez hesaplanır, donuk durur
+        return gecir(s.eski[1], s.tahta(f), u)
+
     def kare(s, f):
-        g = s.tahta(f); k = np.asarray(Image.open(f'{C}/yazi/{f:05d}.png').convert('RGBA'), np.float32); a = k[..., 3:] / 255; g = g * (1 - a) + k[..., :3] * a
+        g = s.goruntu(f); k = np.asarray(Image.open(f'{C}/yazi/{f:05d}.png').convert('RGBA'), np.float32); a = k[..., 3:] / 255; g = g * (1 - a) + k[..., :3] * a
         return np.clip(g + 0.5, 0, 255).astype(np.uint8)
+
+
+EGIM = (np.arange(W)[None] + 0.42 * np.arange(HH)[:, None]).astype(np.float32); EGIM = (EGIM - 430) / (1560 + 0.42 * HH - 430)        # çizgi tahtanın solundan girer, sağından çıkar
+PIRINC = np.array((255, 214, 140), np.float32)
+
+
+def gecir(eski, yeni, u):
+    """Bir konumdan ötekine: eğik, pirinç renkli ince bir ışık çizgisi tahtayı soldan sağa geçer, arkasında yeni konum kalır."""
+    x = -0.06 + 1.12 * (u * u * (3 - 2 * u) * 0.6 + u * 0.4); d = EGIM - x; a = np.clip(0.5 - d / 0.010, 0, 1)[..., None]; g = yeni * a + eski * (1 - a); guc = min(1, u / 0.12, (1 - u) / 0.12)
+    isik = (np.exp(-(d / 0.0028) ** 2) * 0.95 + np.exp(-np.abs(d) / 0.020) * 0.34 + np.where(d < 0, np.exp(d / 0.10), 0) * 0.10)[..., None] * guc; return g + (255 - g) * np.minimum(isik, 1) * (PIRINC / 255)
 
 
 def _isci(f):
@@ -65,11 +96,11 @@ def _isci(f):
 
 def rozetler(f):
     """O karede taşın üstünde duran hamle rozeti: iner inmez döner, sıradaki hamle kalkarken kaybolur. Yakın çekimde taşla birlikte büyür."""
-    t = f / H.FPS; c = []
-    for i, h in enumerate(HAM):
-        a, b = h['t1'] + 0.10, HAM[i + 1]['t0'] if i + 1 < len(HAM) else 1e9
+    t = f / H.FPS; c = []; i = H.sahne_no(f); ham = H.sahne_hamleleri(i); son = H.film()['sahne'][i]['k1'] / H.FPS
+    for n, h in enumerate(ham):
+        a, b = h['t1'] + 0.10, ham[n + 1]['t0'] if n + 1 < len(ham) else son - 0.05
         if not a < t < b + 0.15: continue
-        x, y = yer(h['nereye']); boy = BOY[DIZ[i + 1][h['nereye']][1]]; k = H.kamera(t); p, q = I.izdusum(k, (x, y, boy * 0.86)), I.izdusum(k, (x, y, 0)); yan = I.izdusum(k, (x - 0.5, y, 0)), I.izdusum(k, (x + 0.5, y, 0)); br = math.dist(*yan)
+        x, y = yer(h['nereye']); boy = H.BOY[h['sonra'][h['nereye']][1]]; k = H.kamera(t); p = I.izdusum(k, (x, y, boy * 0.86)); yan = I.izdusum(k, (x - 0.5, y, 0)), I.izdusum(k, (x + 0.5, y, 0)); br = math.dist(*yan)
         c.append(dict(ad=h['deger'], x=p[0] + 0.40 * br, y=p[1] - 0.10 * br, r=0.30 * br, don=min((t - a) / 0.38, 1), a=min(1, (t - a) / 0.08, max(0, (b + 0.15 - t) / 0.15))))
     return c
 
@@ -77,9 +108,10 @@ def rozetler(f):
 def adlar(f):
     """O karede görünen taş adları ve ekrandaki yerleri."""
     t = f / H.FPS; c = []; yon = 1 if H.TARAF == 'b' else -1; k = H.kamera(t)
-    for kare, ad, siyah, yeri, a, b in H.AD:
+    for q in H.film()['adlar']:
+        a, b = q['t0'], q['t1']
         if not a < t < b: continue
-        x, y = yer(kare); boy = BOY[next(d[kare][1] for d in reversed(DIZ) if kare in d and (d[kare][0] == 'b') == siyah)]; p = I.izdusum(k, {'on': (x, y + yon * 0.44, 0), 'sag': (x - yon * 0.92, y + yon * 0.25, 0), 'ust': (x, y, boy + 0.66)}[yeri]); c.append(dict(ad=ad, siyah=siyah, x=p[0], y=p[1], a=min(1, (t - a) / 0.30, (b - t) / 0.20)))
+        x, y = yer(q['kare']); p = I.izdusum(k, {'on': (x, y + yon * 0.44, 0), 'sag': (x - yon * 0.92, y + yon * 0.25, 0), 'ust': (x, y, H.BOY[q['tas'][1]] + 0.66)}[q['yer']]); c.append(dict(ad=q['ad'], siyah=q['siyah'], x=p[0], y=p[1], a=min(1, (t - a) / 0.30, (b - t) / 0.20)))
     return c
 
 
@@ -92,18 +124,25 @@ def izleyici_yazi(yazi, sans, siyah):
 
 
 def veri():
-    n = int(H.SURE * H.FPS); u = lambda t: (H.GENIS['uzak'] - H.kamera(t)['uzak']) / (H.GENIS['uzak'] - H.YAKIN['uzak'])
-    D = json.load(open(f'{K}/deger.json')); siyah = H.TARAF == 'b'; sen = lambda q: dict(sen=100 - q['sans'] if siyah else q['sans'], yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), hukum=q.get('hukum', ''), deger=H.HUKUM.get(q.get('hukum'), ''))      # bar izleyicinin gözünden
-    json.dump(dict(fps=H.FPS, taraf=H.TARAF, baslik=H.BASLIK, mat=H.MAT_YAZISI, mat_alt=f'{H.AD_ACILIS} · {HAM[-1]["no"]} HAMLE', ad=[adlar(f) for f in range(n)], bar=[dict(sen(D['ilk']), t=-1)] + [dict(sen(q), t=h['t1']) for q, h in zip(D['hamle'], HAM)], kare=n, soz=H.SOZ, abone=H.ABONE, ham=[dict(h, hukum=q.get('hukum', ''), tas=h['renk'] + DIZ[i][h['nereden']][1].lower()) for i, (h, q) in enumerate(zip(HAM, D['hamle']))], rozet=[rozetler(f) for f in range(n)], yakin=[u(i / H.FPS) for i in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+    f = H.film(); n = f['kare']; siyah = H.TARAF == 'b'; bar = []; sen = lambda q, t, yeni: dict(sen=round(100 - q['sans'] if siyah else q['sans'], 1), yazi=izleyici_yazi(q['yazi'], q['sans'], siyah), t=t, yeni=yeni)      # bar izleyicinin gözünden
+    for i, s in enumerate(f['sahne']):
+        bar.append(sen(s['deger'][0], s['k0'] / H.FPS + 0.25 if i else -1, True)); bar += [sen(q, h['t1'], False) for q, h in zip(s['deger'][1:], H.sahne_hamleleri(i))]
+    ham = [dict(sahne=h['sahne'], t0=h['t0'], t1=h['t1'], tr=h['tr'], hukum=h['hukum'], deger=h['deger'], no=h['no'], tas=h['renk'] + h['tas'][1].lower()) for h in f['hamle']]; u = lambda q: H.yakinlik(q * H.FPS - H.kamera_basi(h)) if (h := H.mat_ani(q)) else 0
+    json.dump(dict(fps=H.FPS, taraf=H.TARAF, kare=n, bolum=f['bolum'], sahne=[dict(t0=s['k0'] / H.FPS + (s['gecis'] / H.FPS) * 0.4, t1=s['k1'] / H.FPS) for s in f['sahne']], bar=bar, ham=ham, soz=f['soz'], kart=f['kart'], bant=f['bant'], abone=f['abone'], sonuc=f['sonuc'], ad=[adlar(q) for q in range(n)], rozet=[rozetler(q) for q in range(n)], yakin=[u(q / H.FPS) for q in range(n + 1)]), open(f'{C}/veri.json', 'w'), ensure_ascii=False)
+
+
+def video(cikis, ilk, son, ses=None, isci=3):
+    """Kareleri hesaplayıp yazar; ses: karışmış ses dosyası (film zamanında)."""
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(H.FPS), '-i', '-', *(['-ss', str(ilk / H.FPS), '-i', ses, '-c:a', 'aac', '-b:a', '256k', '-shortest'] if ses else []), '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', cikis], stdin=subprocess.PIPE)
+    with multiprocessing.Pool(isci) as h:
+        for b in h.imap(_isci, range(ilk, son), chunksize=30): p.stdin.write(b)
+    p.stdin.close(); return p.wait()
 
 
 if __name__ == '__main__':
+    arg = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
     if '--veri' in sys.argv: veri()
     elif '--kare' in sys.argv:
-        F = Film(); [Image.fromarray(F.kare(round(float(t) * H.FPS))).save(f'{C}/son-{t}.png') for t in sys.argv[-1].split(',')]
+        F = Film(); [Image.fromarray(F.kare(round(float(t) * H.FPS))).save(f'{C}/son-{t}.png') for t in arg('--kare').split(',')]
     else:
-        json.dump(dict(dur=H.SURE, events=[dict(t=h['t1'], v=1.0, heavy=0.8 if h['deger'] == 'mat' else 0.6 if h['alma'] else 0, pan=0) for h in HAM]), open(f'{C}/olay.json', 'w')); subprocess.run([sys.executable, f'{K}/sfx.py', f'{C}/olay.json', f'{C}/ses.wav'], check=True); abone_ses.ekle(f'{C}/ses.wav', [q[1] for q in H.ABONE])
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{HH}', '-r', str(H.FPS), '-i', '-', '-i', f'{C}/ses.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{C}/uzun-stil-demo.mp4'], stdin=subprocess.PIPE)
-        with multiprocessing.Pool(3) as h:
-            for b in h.imap(_isci, range(int(H.SURE * H.FPS)), chunksize=13): p.stdin.write(b)
-        p.stdin.close(); sys.exit(p.wait())
+        a, b = (round(float(q) * H.FPS) for q in arg('--ara').split(',')) if arg('--ara') else (0, H.film()['kare']); ses = f'{C}/karisim.wav'; sys.exit(video(arg('--cikis') or f"{C}/{H.film()['ad']}.mp4", a, b, ses if os.path.exists(ses) else None, int(arg('--isci') or 3)))
