@@ -4,7 +4,9 @@ Kullanıcının seçtikleri (2026-12-31): porselen taş takımı, pirinç kakma 
 
 **ABONE OL kartı** (`abone.js`, `abone_ses.py`; veri `hikaye.ABONE`): hamle listesinin altında yaklaşık 2,5 sn; Shorts'taki onaylı düğme, tık ve zil. Demoda bir kez. Tam videoda birkaç yerde: ilk tuzak bittiğinde, ortada ve son tuzaktan önce; hep tahtada hamle oynanmayan merak anında, her birinde sözü farklı. Sesli söylenmez.
 
-**Kazanma şeridi künyeleri**: üstte RAKİP, altta SEN; her biri kendi şahı ve taş rengiyle. %8'den fazla ayrılınca önde olanda ÖNDE, matta KAZANDI yazar. Ortadaki pirinç çentik denkliktir.
+**Kazanma şeridi** küçüktür (73x375): uçlarında yalnız küçük RAKİP ve SEN yazısı ile o tarafın şahı durur. Ortadaki pirinç çentik denkliktir, mattan sonra kutuda MAT yazar.
+
+**Geride kalan kare** kendi renginin koyu tonunda kalır, hamlenin rengini almaz.
 
 Budapeşte Tuzağı'nın son dört hamlesi, 26 sn, 1920x1080, 30 fps. Tahta ve taşlar Blender Cycles ile (bpy) çizilir. Uzun videoların three.js kuralının dışındadır; standart değişmedi.
 

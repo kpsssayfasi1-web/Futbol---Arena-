@@ -31,14 +31,13 @@ def _aci(u, v, yon): return np.arccos(np.clip(-(u * yon[0] + v * yon[1]) / np.ma
 def _cizgi(b, i, d, renk, a, kal=0.0085): b.koy(i, np.abs(d) - kal, renk, np.asarray(a, np.float32), kabart=0, golge=0.22)
 
 
-SOLUK = 0.42        # geride kalan karenin renk payı: göz varılan karede kalsın
+GERIDE, GERIDE_YILDIZ = (np.array(x, np.float32) for x in ((0.95, 0.94, 0.92), (0.74, 0.72, 0.68)))        # geride kalan kare: kendi renginin biraz koyusu, yıldızın içi daha koyu. Hamlenin rengi karışmaz, göze batmaz
 
 
 def kakma(b, k, renk, yon, dolu, bos, geride=False):
-    """Pirinç kakma: iç içe geçen iki kareden sekiz köşeli yıldız. Varılan kare tam renk dolar; geride kalan kare kendi renginde kalır, yalnız yıldızın içi hafifçe boyanır."""
+    """Pirinç kakma: iç içe geçen iki kareden sekiz köşeli yıldız. Varılan kare tam renk dolar; geride kalan kare kendi renginin koyu tonunda kalır."""
     i, u, v, p = yerel(b, k, yon); acik, koyu = tonlar(renk); sd = kutu(u, v, 0.476, 0.476, 0.03); s2 = math.sqrt(0.5); e, f = (u + v) * s2, (u - v) * s2; k1, k2 = kutu(u, v, 0.272, 0.272, 0.004), kutu(e, f, 0.272, 0.272, 0.004); yildiz, ic = np.minimum(k1, k2), np.maximum(k1, k2); c = cephe(p, dolu, bos)
     g = yum(p)[:, None]; ton = (acik * (1 - g) + koyu * g) * 0.92; ton = np.where((yildiz < 0)[:, None], ton * 0.66, ton); ton = np.where((ic < 0)[:, None], acik * 1.04, ton)
-    if geride:      # renk karenin mavisiyle değil, onun parlaklığındaki griyle karışır: kırmızı mora kaçmaz
-        zemin = b.d.kare[i]; gri = zemin.mean(1, keepdims=True); ton = np.where((yildiz < 0)[:, None], gri * (1 - SOLUK) + renk / max(renk.max(), 1e-3) * gri * 1.5 * SOLUK, zemin * 0.90)
-    _boya(b, i, ton, c, sd); ciz = yum((dolu * 1.25 - 0.12 - _aci(u, v, yon)) / 0.12) * (1 - yum((bos * 1.35 - p) / 0.35)) * (0.62 if geride else 1)
+    if geride: ton = b.d.kare[i] * np.where((yildiz < 0)[:, None], GERIDE_YILDIZ, GERIDE)
+    _boya(b, i, ton, c, sd); ciz = yum((dolu * 1.25 - 0.12 - _aci(u, v, yon)) / 0.12) * (1 - yum((bos * 1.35 - p) / 0.35)) * (0.45 if geride else 1)
     for d in (k1, k2) if geride else (k1, k2, kutu(u, v, 0.425, 0.425, 0.012)): _cizgi(b, i, d, PIRINC, 0.96 * ciz)

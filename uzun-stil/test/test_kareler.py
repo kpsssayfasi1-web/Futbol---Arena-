@@ -24,8 +24,11 @@ class Kareler(unittest.TestCase):
         for renk in ('iyi', 'harika', 'hata', 'mat'):
             for kare in ('a2', 'a3'): e = [np.abs(self.ciz(g, 1.0, 0.0, renk, kare).zemin - self.d.kare).sum() for g in (True, False)]; self.assertLess(e[0] / e[1], 0.5, f'{renk} {kare}')
 
-    def test_kirmizi_mavi_karede_mora_kacmaz(self):
-        b = self.ciz(True, 1.0, 0.0, 'hata', 'a3'); x, y = I.yer('a3'); i = np.flatnonzero((np.abs(self.d.u - x) < 0.12) & (np.abs(self.d.v - y) < 0.12)); r = b.zemin[i].mean(0); self.assertGreater(r[0], 1.3 * r[2])
+    def test_geride_kalan_kare_kendi_renginde(self):
+        """Hamlenin değeri ne olursa olsun geride kalan kare aynıdır: karenin kendi renginin biraz koyusu, renk tonu kaymaz."""
+        for kare in ('a2', 'a3'):
+            z = [self.ciz(True, 1.0, 0.0, r, kare).zemin for r in ('iyi', 'hata')]; np.testing.assert_allclose(z[0], z[1]); x, y = I.yer(kare); i = np.flatnonzero((np.abs(self.d.u - x) < 0.12) & (np.abs(self.d.v - y) < 0.12))
+            oran = (z[0][i] / self.d.kare[i]).mean(0); self.assertTrue((oran < 0.85).all() and (oran > 0.6).all()); self.assertLess(oran.max() / oran.min(), 1.12)
 
     def test_ani_sicramaz(self):
         """Saniyede 30 karede dolarken ve boşalırken iki kare arasındaki değişim, bütün değişimin küçük bir payıdır."""

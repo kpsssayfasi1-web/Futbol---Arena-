@@ -112,7 +112,7 @@ def nabiz(t, sure=1.7): return 0.5 - 0.5 * math.cos(2 * math.pi * t / sure)
 
 
 def hamle_izi(b, t):
-    """Geride kalan karede soluk pirinç yıldız kalır; varılan kare köşelerle bekler, taş inince tam renk dolar. Rengi hamlenin değeridir. Sıradaki hamle kalkarken ikisi de hamle yönüne çekilip kaybolur."""
+    """Geride kalan karede, karenin kendi renginin koyu tonunda bir yıldız kalır; varılan kare köşelerle bekler, taş inince tam renk dolar, rengi hamlenin değeridir. Sıradaki hamle kalkarken ikisi de hamle yönüne çekilip kaybolur."""
     ham = H.konumlar()[1]
     for i, h in enumerate(ham):
         if t <= h['t0']: break
