@@ -155,7 +155,7 @@ emblem exactly as in the reference.
 Position: RIGHT side, about 42% of the width, chest-up, close to the camera, cut off by the bottom edge. His face is large: about 48% of the
 picture height including hair.
 Expression: stunned disbelief with a hint of fun: eyes wide open, both eyebrows high, mouth open in a round "o", looking left at the white
-pieces marching forward.
+pieces.
 Hands: both visible. One hand pushes up his glasses with two fingers, the other hand points with the index finger at the white pieces.
 
 HAT (one-time New Year detail, must look premium, not childish): he wears a classic Santa hat made of deep crimson velvet with soft,
@@ -164,11 +164,11 @@ faux fur with visible fine strands. The hat sits snugly on his head, slightly ti
 on both sides, and the hat casts a soft shadow on the hair and forehead. No snowflakes, no Christmas tree, no gifts, no candy canes, no
 string lights, no bells. The hat is the only festive element in the picture.
 
-HERO SCENE (bottom left, large): the chessboard from IMAGE 2, royal blue and cream squares, dark navy frame, thin brass lines, low dramatic
-angle from behind the black king's side. Exactly five pieces: in front and large, two glossy white porcelain pawns side by side in the centre
-of the board and, just behind them, two white knights, all with thin gold rings, moving as one group toward the viewer, warm rim light on
-their edges. Opposite them, one single glossy black king with a gold cross, upright, alone on a glowing red square. Clear empty space between
-the white group and the king. Real 8x8 board with correct alternating squares.
+HERO SCENE (bottom left, large): the chessboard from IMAGE 2, royal blue and cream squares, dark navy frame, thin brass lines, seen from the
+side at a low three-quarter angle. Exactly five pieces. On the left, large and close: two glossy white porcelain pawns side by side, and
+right behind them two white knights facing right, all with thin gold rings, like a small army that has already marched forward. On the right,
+next to the character's pointing hand: one single glossy black king with a gold cross, upright, alone on a glowing red square. Two or three
+empty squares between the white group and the king. Warm rim light on all edges. Real 8x8 board with correct alternating squares.
 
 BACKGROUND: deep navy blue, darker at the edges, with one warm golden-orange light burst that starts behind the title. Rays are soft and
 blurred, never brighter than the title.
