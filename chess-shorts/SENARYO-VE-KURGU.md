@@ -67,6 +67,8 @@ Onaylı metnin tamamı: `chesslab-video/senaryo/sekiz_tuzak_metin.md`. Yeni sena
 18. **Yüksek sesle oku.** Arkadaşına söylemeyeceğin cümle yeniden yazılır.
 
 **Ses:** rahat ve gülümseyen bir ton, ölçülü duygu. Satır başına en çok bir hafif etiket; bağırma, fısıltı, kahkaha yok.
+Seslendirme metni kanal sahibine hafif duygu etiketleriyle verilir; referans metinler `UZUN-VIDEO-STANDARDI.md` bölüm 4'te
+(1 Ocak 2027, kanal sahibinin kararı).
 Ayarlar: Short'ta `FORMATLAR.md` ev kuralı 3, uzun videoda `UZUN-VIDEO-STANDARDI.md` bölüm 4.
 
 **Elenenler (yeniden önerilmez):** hamle hamle tarif, tahtayı mahalleye benzetmek, oyunu bir taşın anlatması, yalnız

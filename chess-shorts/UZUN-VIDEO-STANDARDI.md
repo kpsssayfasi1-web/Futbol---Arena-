@@ -56,6 +56,11 @@ Kanal sahibi, on demoda adım adım düzelttirdiği **"Budapeşte Tuzağı" demo
    **Küçük duygular (30 Aralık 2026, kanal sahibinin isteği, sesi bozmayacak ölçüde):** satıra `duygu` yazılır; yalnız
    `warmly`, `curious`, `serious`, `slightly amused`; bölüm başına en çok 3. Kahkaha, iç çekme, fısıltı ve heyecan yok.
    Önce tek bölüm üretilip dinlenir; ses bozulursa metin etiketsiz kullanılır.
+   **Seslendirme metni her zaman hafif duygulu verilir (1 Ocak 2027, kanal sahibinin kararı):** etiketler konurken iki metin
+   referans alınır: `uzun-stil/senaryo/beyaz_hile_ses.txt` ve `chesslab-video/senaryo/seslendirme_st.md` (Sekiz Tuzak).
+   Yoğunluk onlarınki gibidir: her bölümde 2–3 etiket, satırların çoğu etiketsiz. Soruya `curious`, espriye `slightly amused`,
+   dönüş anına `serious`, samimi söze `warmly`. Aşırı duygu yok: bağırma, coşku, ağlamaklı ya da dramatik ton, kahkaha, fısıltı.
+   Etiketsiz metin yalnız kanal sahibi isterse verilir.
 3. Seslendirme metni kanal sahibine verilir. Ses Batuhan Altınova – Warm, model `eleven_v4`. Kanal sahibi sesi tek
    dosya olarak gönderir.
 4. Ses Whisper ile cümlelere ve kelimelere ayrılır (`src/align.js`, `src/splitvo.js`). Kesim yalnız gerçek sessizlikten yapılır; cümleler arasına

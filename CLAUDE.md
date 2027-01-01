@@ -148,6 +148,8 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
   kendi sesini klonlayana kadar değişmez), model `eleven_v4`, sahne başına tek üretim,
   **minimal duygu** (senaryoya `style` yazma; varsayılan `minimal`): satır başına en fazla bir hafif etiket,
   fısıltı ve aşırı heyecan yok. `node src/tts.js scripts/<id>.json --generate`.
+  **Seslendirme metni hafif duygulu verilir (1 Ocak 2027, kanal sahibinin kararı):** `[curious]`, `[slightly amused]`, `[serious]`,
+  `[warmly]`; aşırı duygu yok. Referans: `uzun-stil/senaryo/beyaz_hile_ses.txt` ve `chesslab-video/senaryo/seslendirme_st.md`.
   API "402 / Free users cannot use library voices" verirse (ücretsiz plan) aynı ses ve modelle ElevenLabs bağlayıcısının
   `creative_generate_speech` aracı kullanılır (sahne başına bir üretim, metin `node src/tts.js scripts/<id>.json` çıktısından),
   sesler `vo/<id>/NN.mp3` olarak indirilir.
