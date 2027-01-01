@@ -102,41 +102,7 @@ def baskin():
     p.cal('bas', 32, 0, 1.5, 'A1', 104); p.dize('acL acR', 32, 'A2 - - - - - - - . . . . . . . .', 112, GUC); ritim(p, 32, 'X...............', 'X...............', 112); p.cal('tom', 32, 0, 1, 45, 118); p.cal('carp', 32, 0, 1, 36, 112); p.cal('davul', 32, 0, 2, 49, 115); return p
 
 
-def akin():
-    """Kavga, bizden. Davul zorunu rock davuluyla, sazı bozuk tonlu gitarla birleştiren Anadolu rock. Re hicaz."""
-    p = Parca('akin', 128, 29, oda=1.1, hedef=ROCK, kanallar=dict(gitarlar(29, -1.0), **davullar(17, 0.0), bas=Kanal(34, db=0.5, alt=42, ust=4500, yanki=0.0, oynama=0.003, sert=8, in_db=2.5), dum=Kanal(116, db=0.5, alt=42, ust=5000, yanki=0.2, oynama=0.006, sert=8), tek=Kanal(0, davul=True, pan=0.35, db=-5, alt=300, ust=12000, yanki=0.16, oynama=0.005), saz=Kanal(25, banka=8, pan=-0.1, db=1.0, alt=180, ust=9000, yanki=0.2, oynama=0.005), solo=Kanal(27, pan=0.1, db=0.5, amfi=26, alt=220, ust=6500, yanki=0.28, eko=(0.3516, 0.25))))
-    RIF = ['D3 . D3 Eb3 . D3 F#3 . G3 . F#3 Eb3 D3 - . .', 'A3 . A3 Bb3 . A3 G3 . F#3 . G3 F#3 Eb3 - D3 -']; DUS = lambda s: s.replace('3', '2')
-    EZGI = ['A4 - - - Bb4 - A4 - G4 - F#4 - G4 - A4 -', 'F#4 - - - G4 - F#4 - Eb4 - D4 - Eb4 - F#4 -', 'G4 - - - A4 - Bb4 - C5 - Bb4 - A4 - G4 -', 'F#4 - - - Eb4 - - - D4 - - - - - - -', 'D5 - - - C5 - Bb4 - A4 - Bb4 - C5 - D5 -', 'C5 - - - Bb4 - A4 - G4 - F#4 - G4 - A4 -', 'Bb4 - - - A4 - G4 - F#4 - G4 - F#4 - Eb4 -', 'F#4 - - - Eb4 - - - D4 - - - - - - -']
-    AC = ['D2 - - D2 - - D2 - D2 - - D2 - - D2 -', 'D2 - - D2 - - D2 - Eb2 - - Eb2 - - Eb2 -', 'G2 - - G2 - - G2 - C3 - - C3 - - C3 -', 'Eb2 - - - Eb2 - - - D2 - - D2 - - D2 -', 'G2 - - G2 - - G2 - G2 - - G2 - - G2 -', 'C3 - - C3 - - C3 - C3 - - C3 - - C3 -', 'G2 - - G2 - - G2 - Eb2 - - Eb2 - - Eb2 -', 'Eb2 - - - Eb2 - - - D2 - - D2 - - D2 -']
-    def tezene(o, s, g=92):                                   # uzun sesler saz gibi tezeneyle tazelenir
-        b = s.split(); son = None
-        for i, c in enumerate(b):
-            if c not in '-.': son, g2 = c, g
-            elif c == '-' and son: g2 = g * 0.68
-            else: son = None; continue
-            p.cal('saz', o, i / 4, 0.24, son, g2)
-    for o in range(28):
-        r, m = o % 2, (o - 12) % 8; kopru = 20 <= o < 24; nakarat = 12 <= o < 20 or o >= 24
-        for i, c in enumerate('D..t..D.D...t.t.' if o >= 4 else 'D..t..D.D...t...'):
-            if c == 'D': p.cal('dum', o, i / 4, 0.4, 40, 112 if i == 0 else 96); p.cal('tek', o, i / 4, 0.2, 64, 74)
-            if c == 't': p.cal('tek', o, i / 4, 0.2, 62, 92); p.cal('tek', o, i / 4, 0.2, 54, 64)
-        p.vur('tek', o, 54, '..o...o...o...o.', 70)
-        if not nakarat: tezene(o, RIF[r], 96)
-        if o == 2: p.cal('cik', o, 0, 8, 60, 100)
-        if 4 <= o < 12:
-            p.dize('pmL pmR' if o < 8 else 'acL acR', o, DUS(RIF[r]), 102, (0,) if o < 8 else (0, 12)); p.dize('bas', o, DUS(RIF[r]), 98); ritim(p, o, 'X.x...x.X...x...', '....X.......X...', 102); p.vur('davul', o, 42 if o < 8 else 51, 'X.x.X.x.X.x.X.x.', 74)
-        if nakarat:
-            tezene(o, EZGI[m if o < 20 else o - 24], 94); a = AC[m if o < 20 else o - 24]; p.dize('solo', o, EZGI[m if o < 20 else o - 24], 98); p.dize('acL acR', o, a, 102, GUC); p.dize('bas', o, a, 100); ritim(p, o, 'X..x..x.X..x..x.', '....X..o....X...', 106); p.vur('davul', o, 51, 'X.x.X.x.X.x.X.x.', 78)
-        if kopru:
-            p.dize('bas', o, 'D2 - - - - - - - . . . . . . . .', 100); p.vur('kick', o, 36, 'X.....x.X.......', 96); p.vur('davul', o, 41, 'X.xxX.xxX.xxXxxx' if o > 21 else 'X...X...X.x.X...', 84)
-            if o == 22: p.cal('cik', o, 0, 8, 60, 115)
-            if o == 23: p.vur('davul', o, 38, '........xxxxXXXX', 90); p.vur('trampet', o, 38, '........x.x.xxxx', 84)
-        if o in (7, 11, 19): dolgu(p, o)
-        if o in (4, 8, 12, 16, 24): p.cal('davul', o, 0, 1, 49, 112); p.cal('carp', o, 0, 1, 36, 100)
-    p.dize('acL acR', 28, 'D2 - - - - - - - . . . . . . . .', 112, GUC); p.cal('saz', 28, 0, 2, ['D3', 'A3', 'D4'], 104); p.cal('bas', 28, 0, 2, 'D2', 110); p.cal('dum', 28, 0, 1, 40, 118); ritim(p, 28, 'X...............', 'X...............', 112); p.cal('davul', 28, 0, 2, 49, 116); p.cal('carp', 28, 0, 1, 36, 108); return p
-
-
-PARCALAR = dict(meydan=meydan, intikam=intikam, baskin=baskin, akin=akin)
+PARCALAR = dict(meydan=meydan, intikam=intikam, baskin=baskin)
 if __name__ == '__main__':
     import os, sys
     from cal import calistir, yaz

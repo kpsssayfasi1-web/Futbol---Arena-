@@ -7,7 +7,7 @@ from cal import SR, _wav
 
 K = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); C = f'{K}/cikti'; FPS, W, H = 30, 1920, 1080
 ZEM, KREM, PIR, KIR = '#14264a', '#fffaf0', '#d9ab57', '#d8432b'
-OR = dict(meydan=('MEYDAN', 'MÜCADELE', 'Ağır gitar riffi, sert davul'), intikam=('İNTİKAM', 'İNTİKAM', 'Karanlık piyano, derin bas, sonra gitar'), baskin=('BASKIN', 'HEYECAN', 'Koşan davul, hiç durmayan bas, kovalamaca'), akin=('AKIN', 'KAVGA, BİZDEN', 'Saz, davul ve bozuk tonlu gitar'))
+OR = dict(meydan=('MEYDAN', 'MÜCADELE', 'Ağır gitar riffi, sert davul'), intikam=('İNTİKAM', 'İNTİKAM', 'Karanlık piyano, derin bas, sonra gitar'), baskin=('BASKIN', 'HEYECAN', 'Koşan davul, hiç durmayan bas, kovalamaca'))
 yazi = lambda k, b: ImageFont.truetype(f'{K}/yazi/Poppins-{k}.ttf', b)
 
 

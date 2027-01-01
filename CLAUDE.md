@@ -2,7 +2,7 @@
 
 | Kanal | Klasör | Önce okunacak |
 |---|---|---|
-| Chesslab (satranç) | `chess-shorts/`, `chesslab-video/` | Bu dosya |
+| Chesslab (satranç) | `chess-shorts/`, `uzun-stil/`, `chesslab-video/` | Bu dosya |
 | **Tarih Tahtası** (tarih ve coğrafya, krem tahtaya çizim) | `tarih-tahtasi/` | **`tarih-tahtasi/CLAUDE.md`** |
 
 İki kanal birbirinden ayrıdır. Tarih Tahtası işinde bu dosyadan yalnız "YouTube becerileri" bölümü geçerlidir; satranç formatları, takvim,
@@ -11,7 +11,7 @@ motor ve süre kuralları geçmez. Chesslab işinde `tarih-tahtasi/` kullanılma
 # Chesslab: YouTube satranç kanalı
 
 Buradan aşağısı, "YouTube becerileri" bölümü dışında, yalnız Chesslab içindir. Shorts `chess-shorts/`, uzun videolar
-`chesslab-video/` klasöründe. Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
+`uzun-stil/` klasöründe (eski stil: `chesslab-video/`). Kanal sahibiyle Türkçe, sade bir dille konuş; teknik ayrıntı yerine neyin hazır olduğunu söyle.
 
 ## YouTube becerileri: kesin kural (25 Aralık 2026, kanal sahibinin kararı)
 
@@ -83,7 +83,7 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
    **Her videonun (Shorts ve uzun) arka planında konuya göre seçilmiş müzik olur (29 Aralık 2026, kanal sahibinin kararı):**
    `muzik/README.md`. Müziği biz besteleriz (`muzik/bestele.py`), hazır parça ve yapay zekâ müzik modeli kullanılmaz.
    Müzik profesyonel duyulur, sahnenin duygusuna uyar ve en alt ses düzeyinde kalır (30 Aralık 2026, kanal sahibinin kararı).
-   Orkestra ve opera havası yok; havayı sen seç, sorma.
+   Orkestra ve opera havası yok; havayı sen seç, sorma. Uzun videoda onaylı üç parça kullanılır: Meydan, İntikam, Baskın (1 Ocak 2027).
 1. `chess-shorts/FORMATLAR.md` (format havuzu, seçim kuralları, ev kuralları), `chess-shorts/GECMIS.md` ve
    `chess-shorts/YAYIN-PLANI.md` (takvim, hafta konusu, kredi bütçesi) dosyalarını oku.
 2. Havuzdan bir format ve konu seç. **%20 ders, %80 normal video:** ardışık her 5 Shorts'tan en fazla 1'i ders
@@ -98,8 +98,9 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
 
 Kullanıcı **"Chesslab için uzun video yapalım."** yazınca önce `chess-shorts/UZUN-VIDEO-STANDARDI.md`'yi oku
-(17 Aralık 2026, kanal sahibinin kararı: bütün uzun videolar GPT-6.3 – Fable 5.2 videosunun görsel stiliyle,
-`chesslab-video/` 3B motoruyla yapılır; farklı pozisyon/taktiklere geçişte temalı tahta geçişi). Sonra aynı şekilde başla, ama uzun video formatlarından
+(1 Ocak 2027, kanal sahibinin kararı: bütün uzun videolar onaylı "Budapeşte Tuzağı" demosunun görsel stiliyle, `uzun-stil/`
+motoruyla yapılır). Eski lacivert 3B stil **silinmez** (`UZUN-VIDEO-STANDARDI-ESKI.md`, `chesslab-video/`): birkaç video sonra iki stil
+izleyicilere oylatılabilir; kanal sahibi söyleyene kadar durur, yalnız o isterse kullanılır. Sonra aynı şekilde başla, ama uzun video formatlarından
 (6, 29–42) seç, FORMATLAR.md'deki "Uzun videolar" kurallarına ve senaryoda `chess-shorts/SENARYO-VE-KURGU.md` bölüm 4–5'e uy:
 selamlama ve yöntem anlatan giriş yok, sıralamada ilk madde 12. saniyeden önce, her bölümde bir dönüş, sonda özet yok.
 
@@ -110,9 +111,8 @@ ama süreyi tutturmak için cümle, sahne ya da bölüm eklenmez. 7 dakikanın a
 
 ## Kısa kurallar (ayrıntısı FORMATLAR.md'de)
 
-- **Motor: three.js (19 Aralık 2026, kanal sahibinin kararı, kesin kural):** Shorts ve uzun videoların hepsi three.js ile
-  çizilir. Shorts, uzun videodan kesilenler dahil, `chess-shorts/film/` ile (31 Aralık 2026); uzun videolar
-  `chesslab-video/` three.js motoru (`src/engine3.js`, varsayılan; eski WebGL2 motoru yalnızca `--engine old` ile eski bir
+- **Motor:** Shorts, uzun videodan kesilenler dahil, three.js ile `chess-shorts/film/`'de (31 Aralık 2026); uzun videolar Blender ile
+  `uzun-stil/`'de çizilir (1 Ocak 2027, kanal sahibinin kararı). Eski uzun video stili `chesslab-video/` three.js motorudur (`src/engine3.js`, varsayılan; eski WebGL2 motoru yalnızca `--engine old` ile eski bir
   videoyu yeniden üretmek için). Yeni videoda 2B ya da eski WebGL2 motoru kullanılmaz.
 - Varsayılan olarak her seferinde tek video; kullanıcı tek mesajda birden fazla isterse hepsini yap; toplu üretimde her
   video farklı formattan olur.

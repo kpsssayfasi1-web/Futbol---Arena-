@@ -5,7 +5,7 @@ rakip analizi ve genel araştırmadan sonra bu kalıbı istedi.
 
 * **Kapsam:** ilk cümle, sahne sırası, cümle yapısı, tempo, sessizlik ve bitiş. Senaryo yazmadan önce okunur.
 * **Kapsam dışı:** tahta, taş, renk, ışık, kamera açısı, yazı stili ve kapak. Onlar `SHORTS-STANDARDI.md`,
-  `UZUN-VIDEO-STANDARDI.md` ve `KAPAK-STILI.md`'dedir. Shorts'un görsel stili 31 Aralık 2026'da seçildi (film tarzı).
+  `UZUN-VIDEO-STANDARDI.md` ve `KAPAK-STILI.md`'dedir. Shorts'un görsel stili 31 Aralık 2026'da seçildi (film tarzı), uzun videonunki 1 Ocak 2027'de (porselen takım).
 * **Öncelik:** senaryo ve kurguda diğer dosyalarla çelişen yerde bu dosya geçerlidir.
 * Yayınlanmış videolar değiştirilmez. Kurallar bundan sonra yazılan senaryolar içindir.
 

@@ -6,6 +6,20 @@ sorulmaz; teslimde hangi havanın neden seçildiği bir satırla söylenir.
 **30 Aralık 2026, kanal sahibinin kararı:** müziği biz üretiriz, ama **basit, ucuz duyulan müzik istenmez; profesyonel arka
 plan müziği** istenir. Müzik sahnenin duygusuna göre seçilir, öne çıkmaz ve en alt ses düzeyinde durur.
 
+## Uzun videonun onaylı müzikleri (1 Ocak 2027, kanal sahibinin kararı)
+
+Kanal sahibi caz, lo-fi, funk ve zekâ oyunu havasını beğenmedi; **mücadele, heyecan, intikam** duygusu taşıyan kavgacı müzik istedi ve
+`uzun-stil/muzik/` parçalarından üçünü onayladı. Yeni stildeki uzun videolarda bunlar kullanılır:
+
+| Parça | Duygu | Nerede |
+|---|---|---|
+| `baskin` (en beğenilen) | Heyecan, kovalamaca | Hızlı hamle dizileri, saldırı, son tuzak |
+| `meydan` | Mücadele, meydan okuma | Karşılıklı çekişme, büyük feda |
+| `intikam` | Karanlık, hesap sorma | Tuzak kurulurken, cezalandırma |
+
+Art arda iki bölüm aynı parçayı almaz. Düzey, susma anları ve telif kuralları aşağıdaki gibidir; `bestele.py` havaları eski stil ve Shorts
+içindir. Yeni parça gerekirse aynı yolla (elle yazılmış nota, gerçek çalgı kaydı) yazılır ve **seslendirmesiz** dinletilir.
+
 ## Seçim
 
 * **Orkestra, koro ve opera havası yok.** Kanal sahibi ilk örnekleri "hep opera müziği gibi" buldu; daha dramatik ve

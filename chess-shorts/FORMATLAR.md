@@ -543,9 +543,8 @@ ve onun tutmadığı tek bir pozisyon.
 
 ## Uzun videolar (yatay)
 
-> **Uzun video görsel standardı (17 Aralık 2026):** her yeni uzun video `UZUN-VIDEO-STANDARDI.md`'deki görünümle
-> (`chesslab-video/` 3B motoru, referans: GPT-6.3 – Fable 5.2 videosu) üretilir. Tek oyunda tek tahta teması; farklı
-> pozisyon ya da taktiklere geçişte temalı tahta geçişi. Format 6'daki eski 2B düzenin yerine geçer; çelişen yerde o dosya geçerlidir.
+> **Uzun video görsel standardı (1 Ocak 2027):** her yeni uzun video `UZUN-VIDEO-STANDARDI.md`'deki görünümle
+> (`uzun-stil/`, referans: "Budapeşte Tuzağı" demosu) üretilir. Eski stil `UZUN-VIDEO-STANDARDI-ESKI.md`'de korunur. Format 6'daki eski 2B düzenin yerine geçer; çelişen yerde o dosya geçerlidir.
 
 Kullanıcı **"Chesslab için uzun video yapalım."** yazınca Claude soru sormadan uzun video formatlarından (6, 29–42)
 birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düzen format 6'daki gibidir
@@ -575,8 +574,8 @@ birini ve konusunu seçer, tek cümleyle söyler ve üretime geçer. Teknik düz
    sessizlik, aynı pozisyonda bir dakikadan uzun bekleme yoktur.
 5. **Bölümler:** 4–8 bölüm. Açıklamaya kendiliğinden eklenir (YouTube kuralı: ilki 0:00, en az 3 bölüm, her biri en
    az 10 sn). Bölüm adları merak uyandırır ama yanıltmaz.
-6. **Abone çağrısı:** sesli çağrı yok; videonun ortasında bir kez sessiz "CHESSLAB · ABONE OL" etiketi çıkabilir
-   (`UZUN-VIDEO-STANDARDI.md`).
+6. **Abone çağrısı:** sesli çağrı yok; animasyonlu ABONE OL kartı videonun birkaç yerinde çıkar
+   (`UZUN-VIDEO-STANDARDI.md` bölüm 4).
 7. **Kapanış:** video son bölümün doruğuyla ve en çok bir cümleyle biter. Özet ve veda yoktur, video soruyla bitmez. İlgili videoya
    YouTube'un bitiş ekranı öğeleriyle yönlendirilir; bunlar Studio'da eklenir, videoya çizilmez.
 8. **Başlık:** en fazla 60 karakter, merak + aranan kelime ("satranç", oyuncu ya da açılış adı). 3 başlık önerilir.
