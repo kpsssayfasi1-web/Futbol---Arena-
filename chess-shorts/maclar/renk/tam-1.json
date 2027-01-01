@@ -1,0 +1,412 @@
+{
+ "ad": "tam-1",
+ "guc": "tam",
+ "ayar": "Stockfish, beceri 20, derinlik 20, iki tarafta aynı",
+ "beyaz": [
+  "e4"
+ ],
+ "oynandi": "2027-01-01T05:06:14.172Z",
+ "startFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+ "moves": [
+  "e6",
+  "d4",
+  "d5",
+  "Nc3",
+  "Nf6",
+  "e5",
+  "Nfd7",
+  "f4",
+  "c5",
+  "Nf3",
+  "Nc6",
+  "Be3",
+  "a6",
+  "Qd2",
+  "b5",
+  "h4",
+  "Qa5",
+  "g4",
+  "h6",
+  "Rh3",
+  "Be7",
+  "h5",
+  "Rb8",
+  "Bg2",
+  "b4",
+  "Ne2",
+  "Qc7",
+  "g5",
+  "hxg5",
+  "Nxg5",
+  "a5",
+  "dxc5",
+  "a4",
+  "Nd4",
+  "Nxc5",
+  "Bf1",
+  "f6",
+  "Ngf3",
+  "a3",
+  "Qg2",
+  "axb2",
+  "Rb1",
+  "Nxd4",
+  "Bxd4",
+  "Ne4",
+  "Rxb2",
+  "f5",
+  "Qg6+",
+  "Kd7",
+  "Ng5",
+  "Nxg5",
+  "fxg5",
+  "Qa5",
+  "Rc3",
+  "Qa4",
+  "Rc5",
+  "Bxc5",
+  "Bxc5",
+  "Qa3",
+  "Qxg7+",
+  "Kc6",
+  "Bd6",
+  "Qg3+",
+  "Kd1",
+  "Qg4+",
+  "Be2",
+  "Qg1+",
+  "Kd2",
+  "Qd4+",
+  "Bd3",
+  "Qf2+",
+  "Kd1",
+  "Qg1+",
+  "Kd2",
+  "Qf2+",
+  "Kd1",
+  "Qg1+",
+  "Kd2",
+  "Qf2+"
+ ],
+ "evals": [
+  {
+   "cp": 33,
+   "mate": null
+  },
+  {
+   "cp": 37,
+   "mate": null
+  },
+  {
+   "cp": 43,
+   "mate": null
+  },
+  {
+   "cp": 30,
+   "mate": null
+  },
+  {
+   "cp": 41,
+   "mate": null
+  },
+  {
+   "cp": 27,
+   "mate": null
+  },
+  {
+   "cp": 40,
+   "mate": null
+  },
+  {
+   "cp": 26,
+   "mate": null
+  },
+  {
+   "cp": 39,
+   "mate": null
+  },
+  {
+   "cp": 39,
+   "mate": null
+  },
+  {
+   "cp": 37,
+   "mate": null
+  },
+  {
+   "cp": 24,
+   "mate": null
+  },
+  {
+   "cp": 50,
+   "mate": null
+  },
+  {
+   "cp": 45,
+   "mate": null
+  },
+  {
+   "cp": 45,
+   "mate": null
+  },
+  {
+   "cp": 41,
+   "mate": null
+  },
+  {
+   "cp": 36,
+   "mate": null
+  },
+  {
+   "cp": 33,
+   "mate": null
+  },
+  {
+   "cp": 36,
+   "mate": null
+  },
+  {
+   "cp": 35,
+   "mate": null
+  },
+  {
+   "cp": 33,
+   "mate": null
+  },
+  {
+   "cp": 36,
+   "mate": null
+  },
+  {
+   "cp": 28,
+   "mate": null
+  },
+  {
+   "cp": 29,
+   "mate": null
+  },
+  {
+   "cp": 21,
+   "mate": null
+  },
+  {
+   "cp": 20,
+   "mate": null
+  },
+  {
+   "cp": 35,
+   "mate": null
+  },
+  {
+   "cp": 21,
+   "mate": null
+  },
+  {
+   "cp": 26,
+   "mate": null
+  },
+  {
+   "cp": 28,
+   "mate": null
+  },
+  {
+   "cp": 32,
+   "mate": null
+  },
+  {
+   "cp": 14,
+   "mate": null
+  },
+  {
+   "cp": 2,
+   "mate": null
+  },
+  {
+   "cp": 15,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": -1,
+   "mate": null
+  },
+  {
+   "cp": -14,
+   "mate": null
+  },
+  {
+   "cp": 17,
+   "mate": null
+  },
+  {
+   "cp": 30,
+   "mate": null
+  },
+  {
+   "cp": 4,
+   "mate": null
+  },
+  {
+   "cp": 14,
+   "mate": null
+  },
+  {
+   "cp": 9,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 5,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 10,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 28,
+   "mate": null
+  },
+  {
+   "cp": -27,
+   "mate": null
+  },
+  {
+   "cp": -34,
+   "mate": null
+  },
+  {
+   "cp": -27,
+   "mate": null
+  },
+  {
+   "cp": -28,
+   "mate": null
+  },
+  {
+   "cp": -63,
+   "mate": null
+  },
+  {
+   "cp": -32,
+   "mate": null
+  },
+  {
+   "cp": -10,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": -19,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  }
+ ],
+ "result": "1/2-1/2",
+ "reason": "üç kez tekrar",
+ "finalFen": "1rb4r/6Q1/2kBp3/3pPpPP/1p6/3B4/PRPK1q2/8 w - - 19 41"
+}

@@ -1,0 +1,377 @@
+{
+ "ad": "acemi-4",
+ "guc": "acemi",
+ "ayar": "Stockfish, beceri 0, derinlik 1, iki tarafta aynı",
+ "beyaz": [
+  "Nf3"
+ ],
+ "oynandi": "2027-01-01T05:05:10.805Z",
+ "startFen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+ "moves": [
+  "e6",
+  "d3",
+  "h6",
+  "e3",
+  "Nf6",
+  "c4",
+  "d5",
+  "cxd5",
+  "exd5",
+  "h3",
+  "Be7",
+  "Be2",
+  "Bd6",
+  "Qc2",
+  "Bb4+",
+  "Nc3",
+  "c5",
+  "O-O",
+  "O-O",
+  "e4",
+  "Re8",
+  "e5",
+  "Nh7",
+  "Rd1",
+  "Nc6",
+  "Bf4",
+  "Ng5",
+  "a3",
+  "Nxf3+",
+  "Bxf3",
+  "Be6",
+  "axb4",
+  "cxb4",
+  "Ne2",
+  "g5",
+  "Bg3",
+  "a5",
+  "Qd2",
+  "d4",
+  "Rf1",
+  "Bd5",
+  "Bxd5",
+  "Qxd5",
+  "Rfe1",
+  "Rxe5",
+  "Bxe5",
+  "Re8",
+  "Bh2",
+  "b3",
+  "f3",
+  "g4",
+  "Nf4",
+  "Rxe1+",
+  "Rxe1",
+  "Qd8",
+  "fxg4",
+  "b5",
+  "Qe2",
+  "Nb4",
+  "Qe4",
+  "a4",
+  "Qe5",
+  "Qb6",
+  "Bg3",
+  "Nc6",
+  "Qe8+",
+  "Kg7",
+  "Kh2",
+  "Qc5",
+  "Nh5+",
+  "Kg6",
+  "Qg8#"
+ ],
+ "evals": [
+  {
+   "cp": 33,
+   "mate": null
+  },
+  {
+   "cp": 7,
+   "mate": null
+  },
+  {
+   "cp": 26,
+   "mate": null
+  },
+  {
+   "cp": -1,
+   "mate": null
+  },
+  {
+   "cp": 12,
+   "mate": null
+  },
+  {
+   "cp": -5,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": -32,
+   "mate": null
+  },
+  {
+   "cp": -18,
+   "mate": null
+  },
+  {
+   "cp": -34,
+   "mate": null
+  },
+  {
+   "cp": -28,
+   "mate": null
+  },
+  {
+   "cp": -36,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": -38,
+   "mate": null
+  },
+  {
+   "cp": 30,
+   "mate": null
+  },
+  {
+   "cp": 30,
+   "mate": null
+  },
+  {
+   "cp": 37,
+   "mate": null
+  },
+  {
+   "cp": 52,
+   "mate": null
+  },
+  {
+   "cp": 45,
+   "mate": null
+  },
+  {
+   "cp": 10,
+   "mate": null
+  },
+  {
+   "cp": 14,
+   "mate": null
+  },
+  {
+   "cp": 13,
+   "mate": null
+  },
+  {
+   "cp": 59,
+   "mate": null
+  },
+  {
+   "cp": -8,
+   "mate": null
+  },
+  {
+   "cp": 0,
+   "mate": null
+  },
+  {
+   "cp": -47,
+   "mate": null
+  },
+  {
+   "cp": -22,
+   "mate": null
+  },
+  {
+   "cp": -244,
+   "mate": null
+  },
+  {
+   "cp": -263,
+   "mate": null
+  },
+  {
+   "cp": -261,
+   "mate": null
+  },
+  {
+   "cp": 245,
+   "mate": null
+  },
+  {
+   "cp": 265,
+   "mate": null
+  },
+  {
+   "cp": 417,
+   "mate": null
+  },
+  {
+   "cp": 403,
+   "mate": null
+  },
+  {
+   "cp": 371,
+   "mate": null
+  },
+  {
+   "cp": 390,
+   "mate": null
+  },
+  {
+   "cp": 386,
+   "mate": null
+  },
+  {
+   "cp": 379,
+   "mate": null
+  },
+  {
+   "cp": 383,
+   "mate": null
+  },
+  {
+   "cp": 416,
+   "mate": null
+  },
+  {
+   "cp": 452,
+   "mate": null
+  },
+  {
+   "cp": 473,
+   "mate": null
+  },
+  {
+   "cp": 475,
+   "mate": null
+  },
+  {
+   "cp": 340,
+   "mate": null
+  },
+  {
+   "cp": 487,
+   "mate": null
+  },
+  {
+   "cp": 484,
+   "mate": null
+  },
+  {
+   "cp": 596,
+   "mate": null
+  },
+  {
+   "cp": 589,
+   "mate": null
+  },
+  {
+   "cp": 587,
+   "mate": null
+  },
+  {
+   "cp": 528,
+   "mate": null
+  },
+  {
+   "cp": 674,
+   "mate": null
+  },
+  {
+   "cp": 712,
+   "mate": null
+  },
+  {
+   "cp": 700,
+   "mate": null
+  },
+  {
+   "cp": 693,
+   "mate": null
+  },
+  {
+   "cp": 722,
+   "mate": null
+  },
+  {
+   "cp": 742,
+   "mate": null
+  },
+  {
+   "cp": 761,
+   "mate": null
+  },
+  {
+   "cp": 752,
+   "mate": null
+  },
+  {
+   "cp": 866,
+   "mate": null
+  },
+  {
+   "cp": 747,
+   "mate": null
+  },
+  {
+   "cp": 866,
+   "mate": null
+  },
+  {
+   "cp": 879,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 4
+  },
+  {
+   "cp": 1039,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 4
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 6
+  },
+  {
+   "cp": null,
+   "mate": 7
+  },
+  {
+   "cp": null,
+   "mate": 6
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "1-0",
+ "reason": "mat",
+ "finalFen": "6Q1/5p2/2n3kp/1pq4N/p2p2P1/1p1P2BP/1P4PK/4R3 b - - 11 37"
+}

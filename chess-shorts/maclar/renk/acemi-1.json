@@ -1,0 +1,237 @@
+{
+ "ad": "acemi-1",
+ "guc": "acemi",
+ "ayar": "Stockfish, beceri 0, derinlik 1, iki tarafta aynı",
+ "beyaz": [
+  "e4"
+ ],
+ "oynandi": "2027-01-01T05:03:28.353Z",
+ "startFen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+ "moves": [
+  "e5",
+  "Bc4",
+  "Nf6",
+  "Nc3",
+  "c6",
+  "f4",
+  "exf4",
+  "Bb3",
+  "Na6",
+  "Nh3",
+  "Nc5",
+  "Nxf4",
+  "Nxb3",
+  "cxb3",
+  "Bc5",
+  "d4",
+  "Bb6",
+  "e5",
+  "Nd5",
+  "Ne4",
+  "Ba5+",
+  "Kf2",
+  "O-O",
+  "Qh5",
+  "f6",
+  "Kg3",
+  "Bc7",
+  "Rf1",
+  "d6",
+  "h3",
+  "dxe5",
+  "Nxd5",
+  "cxd5",
+  "Nxf6+",
+  "Rxf6",
+  "Bg5",
+  "Rg6",
+  "Kh4",
+  "Rxg5",
+  "Qf7+",
+  "Kh8",
+  "Qf8+",
+  "Qxf8",
+  "Rxf8#"
+ ],
+ "evals": [
+  {
+   "cp": 46,
+   "mate": null
+  },
+  {
+   "cp": 2,
+   "mate": null
+  },
+  {
+   "cp": 7,
+   "mate": null
+  },
+  {
+   "cp": 4,
+   "mate": null
+  },
+  {
+   "cp": 54,
+   "mate": null
+  },
+  {
+   "cp": -28,
+   "mate": null
+  },
+  {
+   "cp": -37,
+   "mate": null
+  },
+  {
+   "cp": -57,
+   "mate": null
+  },
+  {
+   "cp": 41,
+   "mate": null
+  },
+  {
+   "cp": -109,
+   "mate": null
+  },
+  {
+   "cp": 39,
+   "mate": null
+  },
+  {
+   "cp": -64,
+   "mate": null
+  },
+  {
+   "cp": -46,
+   "mate": null
+  },
+  {
+   "cp": -114,
+   "mate": null
+  },
+  {
+   "cp": 99,
+   "mate": null
+  },
+  {
+   "cp": 64,
+   "mate": null
+  },
+  {
+   "cp": 162,
+   "mate": null
+  },
+  {
+   "cp": 96,
+   "mate": null
+  },
+  {
+   "cp": 195,
+   "mate": null
+  },
+  {
+   "cp": 55,
+   "mate": null
+  },
+  {
+   "cp": 117,
+   "mate": null
+  },
+  {
+   "cp": -19,
+   "mate": null
+  },
+  {
+   "cp": 36,
+   "mate": null
+  },
+  {
+   "cp": -144,
+   "mate": null
+  },
+  {
+   "cp": -174,
+   "mate": null
+  },
+  {
+   "cp": -146,
+   "mate": null
+  },
+  {
+   "cp": -46,
+   "mate": null
+  },
+  {
+   "cp": -138,
+   "mate": null
+  },
+  {
+   "cp": -74,
+   "mate": null
+  },
+  {
+   "cp": -377,
+   "mate": null
+  },
+  {
+   "cp": -410,
+   "mate": null
+  },
+  {
+   "cp": -481,
+   "mate": null
+  },
+  {
+   "cp": -522,
+   "mate": null
+  },
+  {
+   "cp": -516,
+   "mate": null
+  },
+  {
+   "cp": -536,
+   "mate": null
+  },
+  {
+   "cp": -536,
+   "mate": null
+  },
+  {
+   "cp": -468,
+   "mate": null
+  },
+  {
+   "cp": -627,
+   "mate": null
+  },
+  {
+   "cp": null,
+   "mate": 3
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 2
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 1
+  },
+  {
+   "cp": null,
+   "mate": 0
+  }
+ ],
+ "result": "1-0",
+ "reason": "mat",
+ "finalFen": "r1b2R1k/ppb3pp/8/3pp1r1/3P3K/1P5P/PP4P1/R7 b - - 0 23"
+}
