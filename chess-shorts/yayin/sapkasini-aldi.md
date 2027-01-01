@@ -49,84 +49,74 @@ Kaleyi şahla almak veziri, vezirle almak c8'deki kaleyi kaybettiriyor. f7 ve h7
 
 Yüklerken **İlgili video** alanına ekle: Morphy vezirini verdi: Opera Oyunu (1858)
 
-## Kapak promptları (KAPAK-STILI.md şablonu; ChatGPT'ye branding/kapak-referans.jpg ve branding/kapak-logo.png ile birlikte)
+## Kapaklar (film tarzı, KAPAK-STILI.md bölüm 3.2)
 
-Kapak yazısı A: **KALEYİ ALAN / KAYBEDİYOR** (vurgu "KAYBEDİYOR", kırmızı-turuncu) · B: **RAKİP / NEREDE?** (vurgu "NEREDE?", altın-sarı)
+Hazır dosyalar: `output/sapkasini-aldi-kapak-a.jpg`, `output/sapkasini-aldi-kapak-b.jpg`
+
+Kapak yazısı A: **KALEYİ ALAN / KAYBEDİYOR** (kobalt) · B: **RAKİP / NEREDE?** (mor). Son satır sarı.
+
+## Kapak promptları
+
+ChatGPT'ye iki resim eklenir: 1. hazır örnek kapak (A ya da B), 2. `branding/kapak-logo.png`
 
 **A:**
 
 ```
-Create a YouTube thumbnail, 9:16, 1080x1920, in exactly the same style as the attached
-reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
-light burst behind the title, high contrast, saturated colors.
-Vertical layout: title in the top third, mascot in the middle-RIGHT, chessboard and hero piece at the
-bottom on the other side, logo in the bottom corner without the mascot, raised about 10% above the bottom edge,
-logo width about 34% of the image.
+Create a vertical YouTube Shorts cover, 9:16, 1080x1920. Match the attached sample cover (image 1): same layout, same
+clean studio look, same font style. Glossy 3D render, soft studio light, high contrast.
 
-MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
-brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
-hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the RIGHT, about
-40% of the frame, chest-up, cut off by the bottom edge.
-Expression and pose: wide-eyed disbelief, mouth open in a small "o", one hand pushing his glasses up, leaning back slightly.
-He holds a black queen between thumb and index finger near his shoulder, looking at it as if it could not help him.
+SAFE AREA (most important rule): every letter of the title and the whole logo must stay inside the central 780x1320 area:
+at least 150 px away from the left and right edges and at least 300 px away from the top and bottom edges. YouTube
+crops the edges. Only the mascot, the board and the background may reach the edges.
 
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
-line 1: "KALEYİ ALAN"  line 2: "KAYBEDİYOR"
-Position: top center-left, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
-Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
-"KAYBEDİYOR" is the biggest line, in a red-to-orange gradient; the other lines are white.
-No other text anywhere except the title and the logo.
+BACKGROUND: one plain cobalt blue studio wall, slightly darker at the corners. No rays, no pattern, no props.
 
-HERO SCENE (bottom left, opposite the mascot): a glossy chessboard with light and dark emerald green squares in a dark frame,
-seen from a low side angle, front edge slightly blurred (depth of field). Pieces are black lacquer and white porcelain with thin chrome rings. One large white rook stands on a
-glowing square directly in front of the black king, close enough to be taken; the king stands upright. A matte black 1890s top hat
-with a chrome band floats just above the king. Golden rim light behind the rook. Real 8x8 board, correct square colors.
-The title and the mascot must not cover the hero piece.
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ):
+line 1: "KALEYİ ALAN" in warm cream white   line 2: "KAYBEDİYOR" in bright yellow (#FFD02E)
+Very tall, heavy condensed sans-serif (Anton look), upright, left-aligned, two lines right under each other, starting
+300 px from the top and ending above 760 px. Soft shadow only, no outline, no 3D extrusion. No other text except the logo.
 
-LOGO: Put the attached logo (image 2) in the bottom-left corner exactly as it is: white knight icon, thin
-vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
-recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+MASCOT (same character as in image 1, do not change his identity): a cartoon young man with big curly dark brown hair,
+thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, forest-green hoodie with white drawstrings
+and a small white chess-knight emblem on the chest. Bottom-left, chest-up, cut off by the bottom edge, at most half of
+the width. Expression: wide-eyed disbelief, mouth open in a small "o", one hand pushing his glasses up, looking at the white rook.
 
-Keep the lighting and look of the reference. Layout for this thumbnail: mascot right, title top center-left,
-hero scene bottom left, logo bottom-left. Nothing covers the mascot's face, the hero piece or the logo.
-At most these three main elements.
+HERO SCENE (right side, below the title): one large white rook stands directly in front of the black king, close enough to be taken. A black 1890s
+top hat with a thin chrome brim floats just above the king.
+The board has light and dark cobalt blue squares, correct 8x8 colors. Pieces are black lacquer and white porcelain,
+fluted, with thin chrome rings, standing upright. The title never covers the hat or the pieces.
+
+LOGO: place the attached logo (image 2) exactly as it is, 300 px wide, on the left, just below the title and inside the
+safe area. Do not redraw, recolor or misspell it: "CHESSLAB" is one word.
 ```
 
 **B:**
 
 ```
-Create a YouTube thumbnail, 9:16, 1080x1920, in exactly the same style as the attached
-reference thumbnail (image 1). Keep its look: glossy 3D Pixar-style render, deep navy background, warm golden
-light burst behind the title, high contrast, saturated colors.
-Vertical layout: title in the top third, mascot in the middle-LEFT, chessboard and hero piece at the
-bottom on the other side, logo in the bottom corner without the mascot, raised about 10% above the bottom edge,
-logo width about 34% of the image.
+Create a vertical YouTube Shorts cover, 9:16, 1080x1920. Match the attached sample cover (image 1): same layout, same
+clean studio look, same font style. Glossy 3D render, soft studio light, high contrast.
 
-MASCOT (same character as the reference, do not change his identity): a cartoon young man with big curly dark
-brown hair, thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, wearing a forest-green
-hoodie with white drawstrings and a small white chess-knight emblem on the chest. Place him on the LEFT, about
-40% of the frame, chest-up, cut off by the bottom edge.
-Expression and pose: one eyebrow raised, curious half-smile, arms crossed, eyes looking sideways at the top hat.
-Hands empty.
+SAFE AREA (most important rule): every letter of the title and the whole logo must stay inside the central 780x1320 area:
+at least 150 px away from the left and right edges and at least 300 px away from the top and bottom edges. YouTube
+crops the edges. Only the mascot, the board and the background may reach the edges.
 
-TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ and Turkish letters):
-line 1: "RAKİP"  line 2: "NEREDE?"
-Position: top center-right, stacked and centered, tilted slightly upward (about 4 degrees counter-clockwise).
-Extra-bold rounded geometric sans-serif letters with a thick dark navy outline, 3D extrusion and drop shadow.
-"NEREDE?" is the widest, most prominent line, in a golden yellow gradient; the other line is white.
-No other text anywhere except the title and the logo.
+BACKGROUND: one plain deep purple studio wall, slightly darker at the corners. No rays, no pattern, no props.
 
-HERO SCENE (bottom right, opposite the mascot): a glossy chessboard with light and dark emerald green squares in a dark frame,
-seen from a low side angle, front edge slightly blurred (depth of field). Pieces are black lacquer and white porcelain with thin chrome rings. A black king stands alone and upright in the
-far corner of the board; a large matte black 1890s top hat with a chrome band floats above him, rising away. A white rook stands right
-next to him. Golden rim light behind the hat.
-Real 8x8 board, correct square colors. The title and the mascot must not cover the hero piece.
+TITLE (Turkish, all caps, spelled exactly like this, keep the dotted İ):
+line 1: "RAKİP" in warm cream white   line 2: "NEREDE?" in bright yellow (#FFD02E)
+Very tall, heavy condensed sans-serif (Anton look), upright, left-aligned, two lines right under each other, starting
+300 px from the top and ending above 760 px. Soft shadow only, no outline, no 3D extrusion. No other text except the logo.
 
-LOGO: Put the attached logo (image 2) in the bottom-right corner exactly as it is: white knight icon, thin
-vertical white line, the word "CHESSLAB" as one word, a small crown with thin lines under it. Do not redraw,
-recolor, restyle or misspell it. Width about 21% of the thumbnail, small margin from the edges.
+MASCOT (same character as in image 1, do not change his identity): a cartoon young man with big curly dark brown hair,
+thick black round glasses, big brown eyes, thick dark eyebrows, rosy cheeks, forest-green hoodie with white drawstrings
+and a small white chess-knight emblem on the chest. Bottom-left, chest-up, cut off by the bottom edge, at most half of
+the width. Expression: one eyebrow raised, a curious half-smile, eyes looking up at the top hat.
 
-Keep the lighting and look of the reference. Layout for this thumbnail: mascot left, title top center-right,
-hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, the hero piece or the logo.
-At most these three main elements.
+HERO SCENE (right side, below the title): a black king stands in the far corner of the board with a white rook right next to him. A black 1890s
+top hat with a thin chrome brim floats above the king, rising away.
+The board has light and dark deep purple squares, correct 8x8 colors. Pieces are black lacquer and white porcelain,
+fluted, with thin chrome rings, standing upright. The title never covers the hat or the pieces.
+
+LOGO: place the attached logo (image 2) exactly as it is, 300 px wide, on the left, just below the title and inside the
+safe area. Do not redraw, recolor or misspell it: "CHESSLAB" is one word.
 ```

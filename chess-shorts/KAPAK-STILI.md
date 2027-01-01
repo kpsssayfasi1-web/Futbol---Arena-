@@ -82,6 +82,10 @@ değişir. Bir şey sabit listede yoksa değişkendir.
 ## 3. Shorts (9:16) yerleşimi
 
 Aynı stil, dikey yerleşim:
+* **Güvenli alan (1 Ocak 2027, kanal sahibinin kararı; her Shorts kapağında):** bütün yazılar ve logo, 1080x1920'nin ortasındaki **780x1320** alanda kalır:
+  soldan ve sağdan 150, üstten ve alttan 300 piksel boş. YouTube kapağı bazı yerlerde kırpıyor, kenardaki yazı eksik görünüyor. Maskot ve
+  tahta kenara taşabilir, yazı taşamaz. Logo bu yüzden alt köşeye değil, bu alanın içinde boş bir yere konur. Bu madde aşağıdakilerden ve
+  3.1'deki eski promptlardan önce gelir.
 * **Başlık** genelde üst %30'da, 2–3 satır; arkasında ışık patlaması. Yeri değişebilir.
 * **Maskot** ortada solda ya da sağda, göğüsten yukarı; **tahta ve kahraman taş** maskotun karşı tarafında, altta.
 * **Logo maskotun olmadığı alt köşede**, ama alt kenardan yüksekliğin %10'u kadar yukarıda (Shorts arayüzü alt şeridi kapatır);
@@ -187,6 +191,16 @@ Keep the lighting and look of the reference. Layout for this thumbnail: mascot l
 hero scene bottom right, logo bottom-right. Nothing covers the mascot's face, the hero piece or the logo.
 At most these three main elements.
 ```
+
+## 3.2 Film tarzı Shorts kapağı (1 Ocak 2027, örnek; kanal sahibinin onayı bekleniyor)
+
+Onaylanırsa film tarzındaki Shorts'larda 3.1'in yerine geçer; uzun videolar ve eski tarz Shorts 1–3.1'deki stille sürer.
+
+* **Zemin** videonun renklerinden biri, düz stüdyo duvarı; lacivert zemin ve ışık patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
+* **Yazı** Anton, dik, büyük; son satır sarı (#ffd02e), öbürü krem. En fazla 3 kelime. Kontur ve kabartma yok, yalnız yumuşak gölge.
+* **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. **Maskot** solda altta, onaylı kapaktaki hâliyle (`branding/kapak-maskot.png`).
+* **Üretim:** `VIDEO=<ad> node film/kapak.cjs` (`film/README.md`). Yazı ya da logo güvenli alandan taşarsa kapak üretilmez.
+* Örnek: `film/videolar/sapkasini-aldi/kapak/`
 
 ## 4. Prompt şablonu (ChatGPT, İngilizce)
 
