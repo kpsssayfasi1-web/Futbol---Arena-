@@ -226,10 +226,11 @@ Film tarzındaki bütün Shorts'larda 3.1'in yerine geçer. **İki kapağı da C
 * Örnek: `film/videolar/sapkasini-aldi/kapak/`
 * Kanal sahibi kendisi üretmek isterse: `node film/kapak.cjs --referans` ChatGPT için 2:3 örnek çizer; prompt'ta yazı ve logo için yanlardan %20, üst ve alttan %12 boşluk istenir.
 
-## 3.3 Uzun video kapağı: yeni stil denemesi (1 Ocak 2027, kanal sahibinin kararı)
+## 3.3 Uzun video kapağı: yeni stil (1 Ocak 2027, kanal sahibinin kararı)
 
-Uzun videoların görünümü değiştiği için kapakta da yeni stil deneniyor. İlk 2–3 uzun videoda **A yeni stil, B eski stil** (bölüm 1–2) olur; yazı, maskot pozu ve
-sahne ikisinde aynıdır, yoksa farkın stilden geldiği anlaşılmaz. Sonuca göre tek stile geçilir. İkisini de Claude üretir, prompt verilmez.
+Kanal sahibi `beyaz-hile` için iki stilden **A'yı, yeni stili** seçti: "şimdilik bu iyi ama diğer videolarda daha da geliştirmemiz gerekiyor". Uzun videolarda bundan sonra bu
+stil kullanılır ve **her yeni kapak bir öncekinden gözle görülür biçimde daha iyi olur**: maskot için konuya özel yeni poz ve ifade, daha güçlü sahne, daha etkili
+yazı yerleşimi. Aynı poz ikinci kez kullanılmaz. Kanal sahibine bitmiş kapak gönderilir; isterse ayrıca ayrıntılı ChatGPT prompt'u verilir (örnek: `yayin/beyaz-hile.md`).
 
 * **Zemin:** düz, canlı tek renk stüdyo; ışık patlaması yok. **Yazı:** Anton, ilk satır krem, son satır sarı, en fazla 3 kelime, yalnız yumuşak gölge.
 * **Sahne:** videonun Blender tahtası ve taşları, sağ altta; tek kahraman taş. **Maskot:** solda, yüzü büyük, elinde konuyla ilgili taş; yazıya ve logoya değmez.

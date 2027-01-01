@@ -58,7 +58,7 @@ Aynı güçte oynanan 16 maçın sonucu: beyaz 6, siyah 3, berabere 7. Tam güç
 ## Kapaklar
 
 İkisini de Claude üretti (1 Ocak 2027, kanal sahibinin isteği): `chess-shorts/output/beyaz-hile-kapak-a.jpg` ve `-b.jpg` (1920x1080, 2 MB altı).
-YouTube'da "Test ve karşılaştır" ile ikisi birden yüklenir.
+**Seçilen kapak: A** (kanal sahibi, 1 Ocak 2027). B yedekte durur.
 
 * **A (yeni stil):** "SUÇ / KİMDE?" Düz kobalt zemin, Anton yazı, videonun kendi tahtası ve taşları.
 * **B (eski stil):** aynı yazı, aynı sahne; lacivert zemin, altın ışık patlaması, kabartmalı yazı, yeşil-krem tahta.
