@@ -3,7 +3,7 @@
 Her şey içeriğine göre saklanır (cikti/c/<anahtar>): aynı konum, aynı hamle ve aynı mat bir kez çizilir.
   levha   bir sahnenin ilk konumu, tam kare
   hamle   o: taşsız tahta, NNN: o karede değişen yerler, v: hamleden sonrası (maske, pencereler, çizimler; bkz. pencere.py)
-  mat     yakın çekimin ilk yarısı (ikinci yarı aynası); aradaki yavaş kareleri ara.py hesaplar"""
+  mat     yakın çekimin ilk yarısı (ikinci yarı aynası); bütün kareler çizilir"""
 import hashlib, json, math, os, sys, time
 import numpy as np
 import hikaye as H, pencere as P
@@ -96,11 +96,11 @@ def yama_oku(d, k):
 
 
 def mat(s, h):
-    """Gidişin anahtar kareleri ve ara karelerin keskin derinliği."""
+    """Gidişin bütün kareleri. --ara: yavaş kayan karelerin bir kısmı çizilmez, ara.py hesaplar (daha hızlı; kenarlarda küçük fark, yalnız deneme için)."""
     import ara
     d = mat_adi(h)
     if os.path.exists(f'{d}/tamam'): return
-    os.makedirs(d, exist_ok=True); ara.sec(h['yakin']); cizilen = ara.anahtarlar(1, YARI); json.dump(cizilen, open(f'{d}/anahtar.json', 'w')); s.pencere(None); s.diz(h['sonra']); ornek(s, 16)
+    os.makedirs(d, exist_ok=True); ara.sec(h['yakin']); cizilen = ara.anahtarlar(1, YARI) if '--ara' in sys.argv else list(range(1, YARI + 1)); json.dump(cizilen, open(f'{d}/anahtar.json', 'w')); s.pencere(None); s.diz(h['sonra']); ornek(s, 16)
     for k in cizilen:
         ad = f'{d}/{k:03d}.exr'
         if os.path.exists(ad): continue

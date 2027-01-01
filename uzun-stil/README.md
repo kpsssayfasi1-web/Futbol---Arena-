@@ -17,7 +17,7 @@ Taşlar ve ışık bir kez çizilir; kare renkleri, oklar, tehdit, şah ve engel
 - `hikaye.py`: çizelgeyi okur; kameranın, taşın ve tozun hareket kuralları.
 - `pencere.py`: bir karenin yalnız değişen yerlerini bulur. Kare önce 1/5 boyda bütünüyle çizilir, taşsız tahtadan farkı ölçülür; gölge, yansıma ve öteki taşların parlak yerleri de böylece hesaba girer. Aynı konumdaki aynı hamle bir kez çizilir.
 - `karistir.py`: seslendirme, taş sesi, abone tıkı ve müzik tek dosyada (-14 LUFS).
-- `ara.py`: kamera yavaş kayarken aradaki kareleri iki çizilmiş kareden derinlikle hesaplar (hızlı karelerin hepsi çizilir). Demoda mat sahnesinin çizilen kamera karesi 121'den 58'e indi; hesaplanan kareler gerçekleriyle karşılaştırıldı (ortalama fark 255'te 0,6-0,7).
+- `ara.py`: yalnız deneme için (`uret.py --ara`): kamera yavaş kayarken aradaki kareleri iki çizilmiş kareden hesaplar. Filmde kullanılmaz; mat yakın çekiminin bütün kareleri çizilir (kalite kararı, 1 Ocak 2027).
 - `sahne.py`, `uret.py`: tahta, taşlar, ışık ve ham kareler (EXR). `renk.py`: ham kareyi ekrana çevirir, tahtayı boyar. `isaret.py`: tahtadaki bütün animasyonlar.
 - `takim.py`: satranç takımı (`model/takim.npz`). Her taşın tek bakışta tanınan bir işareti var: kalede burç, atta yandan profil, filde pirinç yarık, vezirde boncuklu taç, şahta haç, piyonda sade top.
 - `sus.py`: hamle rozetleri, kazanma şeridi, listedeki küçük taşlar (`sus/*.png`, bir kez).
