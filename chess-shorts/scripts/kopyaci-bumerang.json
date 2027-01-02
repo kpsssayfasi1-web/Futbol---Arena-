@@ -1,0 +1,269 @@
+{
+  "id": "kopyaci-bumerang",
+  "title": "KOPYACI GERİ DÖNDÜ",
+  "subtitle": "Tek Hata",
+  "orientation": "white",
+  "board": "adacayi",
+  "pieces": "klasik",
+  "keywords": [
+    "kopyacı",
+    "piyon"
+  ],
+  "muzik": "rekabet",
+  "source": "Petrov (Rus) Savunması, 3...Axe4 4.Ve2 Ve7. Oranlar: 1 milyon Lichess maçı (Temmuz 2014, CC0) ve Maia-2 insan modeli. 4...Ve7: 423 maçın bir puan diliminde %40'ı. 9...Vxe5: Maia-2 tahmini %28 (1100), %37 (1500), %52 (1900). Stockfish 16: 9...O-O-O +0,3; 9...Vxe5 10.Fxc6 +4,9 (derinlik 20); 10.Vxe5+ Axe5 +0,2; 5...Vxe5 6.Vxe5+ veziri kaybeder.",
+  "scenes": [
+    {
+      "say": "Kopyacı geri döndü. Peki bu sefer nereye kadar kopyalayacak?",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6"
+      ],
+      "movesAt": [
+        0.2,
+        1.1,
+        2.0,
+        2.9
+      ],
+      "duygu": "curious",
+      "duyguAt": 2
+    },
+    {
+      "say": "Piyonunu yiyorsun, o da seninkini yiyor. Utanma da yok.",
+      "moves": [
+        "Nxe5",
+        "Nxe4"
+      ],
+      "movesAt": [
+        0.4,
+        1.7
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2
+    },
+    {
+      "say": "Vezirini atının karşısına dikiyorsun. Tabii ki o da dikiyor.",
+      "moves": [
+        "Qe2",
+        "Qe7"
+      ],
+      "movesAt": [
+        0.5,
+        2.6
+      ]
+    },
+    {
+      "say": "Atını götürüyorsun. Bunu kopyalayamaz, çünkü senin atını vezirin koruyor.",
+      "move": "Qxe4",
+      "movesAt": [
+        0.4
+      ],
+      "arrows": [
+        [
+          "e4",
+          "e5",
+          "blue"
+        ]
+      ],
+      "arrowsAt": [
+        3.0
+      ],
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Kopya bitti, kaldı kendi aklına. Piyonla atını sıkıştırıyor.",
+      "moves": [
+        "d6",
+        "d4"
+      ],
+      "movesAt": [
+        1.9,
+        3.1
+      ]
+    },
+    {
+      "say": "Atını geri alıyor, ama sen bir piyon öndesin.",
+      "moves": [
+        "dxe5",
+        "dxe5"
+      ],
+      "movesAt": [
+        0.4,
+        1.7
+      ]
+    },
+    {
+      "say": "Şimdi gözü o piyonda. Atını getiriyor, sen de filinle o atı bağlıyorsun.",
+      "moves": [
+        "Nc6",
+        "Bb5"
+      ],
+      "movesAt": [
+        1.6,
+        3.2
+      ],
+      "arrows": [
+        [
+          "c6",
+          "e5",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.4
+      ]
+    },
+    {
+      "say": "Filini araya sokuyor. Artık piyonuna iki taş birden bakıyor.",
+      "move": "Bd7",
+      "movesAt": [
+        0.4
+      ],
+      "arrows": [
+        [
+          "e7",
+          "e5",
+          "red"
+        ],
+        [
+          "c6",
+          "e5",
+          "red"
+        ]
+      ],
+      "arrowsAt": [
+        2.0,
+        2.3
+      ]
+    },
+    {
+      "say": "Normalde korursun. Sen hiç oralı olmuyorsun, öbür atını çıkarıyorsun.",
+      "move": "Nc3",
+      "movesAt": [
+        2.9
+      ],
+      "duygu": "slightly amused",
+      "duyguAt": 2,
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Almazsa da canın sağ olsun, zaten bir piyon öndesin.",
+      "rings": [
+        [
+          "e5",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.3
+      ],
+      "duygu": "warmly"
+    },
+    {
+      "say": "Ama dayanamıyor, piyonu veziriyle alıyor.",
+      "move": "Qxe5",
+      "movesAt": [
+        1.5
+      ],
+      "glyph": "??"
+    },
+    {
+      "say": "Vezirler değişince hesap kapanır sanıyor. Onun vezirini alırsan haklı da çıkar.",
+      "arrows": [
+        [
+          "e4",
+          "e5",
+          "yellow"
+        ]
+      ],
+      "arrowsAt": [
+        2.6
+      ],
+      "pause": 0.5,
+      "duygu": "serious",
+      "duyguAt": 2,
+      "lintOk": [
+        "tense"
+      ]
+    },
+    {
+      "say": "Sen vezirini ortada bırakıp filinle atı alıyorsun.",
+      "move": "Bxc6",
+      "movesAt": [
+        1.6
+      ]
+    },
+    {
+      "say": "Onun vezirini koruyan at gitti. Son çare senin vezirini alıyor, üstelik şah çekerek.",
+      "move": "Qxe4+",
+      "movesAt": [
+        2.9
+      ],
+      "tag": "Son çare"
+    },
+    {
+      "say": "Filin de bumerang gibi dönüp onun vezirini topluyor.",
+      "move": "Bxe4",
+      "movesAt": [
+        1.6
+      ],
+      "pause": 0.4
+    },
+    {
+      "say": "Meğer geri dönen bir tek kopyacı değilmiş.",
+      "rings": [
+        [
+          "e4",
+          "yellow"
+        ]
+      ],
+      "ringsAt": [
+        0.3
+      ],
+      "duygu": "slightly amused"
+    }
+  ],
+  "verify": {
+    "mode": "result",
+    "tolerance": 100
+  },
+  "youtube": {
+    "titles": [
+      "Kopyacı rakip geri döndü: bu sefer tek hatası yetti",
+      "Bu piyonu veziriyle alan pişman oluyor",
+      "Rakip hamlelerini kopyalarsa bu piyonu yem yap"
+    ],
+    "description": "Hamlelerini kopyalayan rakip geri döndü. Petrov Savunması'nda dört hamle boyunca aynı şeyleri oynuyor, sonra bir piyonu veziriyle geri alıyor ve bir taş kaybediyor.\n\nVideoda:\n• 3...Axe4 ve 4...Ve7: rakip her hamleyi kopyalıyor\n• 5.Vxe4: kopyalanamayan hamle\n• 9.Ac3: piyon yem olarak bırakılıyor\n• 9...Vxe5: doğal görünen hata\n• 10.Fxc6: vezir ortada, fil atı alıyor\n• 11.Fxe4: fil geri dönüyor, beyaz bir taş önde\n\nNot: Rakip piyonu almayıp uzun rok yaparsa oyun dengeye yakın sürer, piyon beyazda kalır. Hamleler Stockfish ile doğrulandı, iki tarafın hamleleri gerçek maç sayımı ve Maia-2 insan modeliyle ölçüldü.\n\nChesslab: satrancın en ilginç anları. Abone ol!",
+    "hashtags": [
+      "#satranç",
+      "#chess",
+      "#chesslab",
+      "#satrançtuzağı",
+      "#açılış",
+      "#petrovsavunması",
+      "#satrançtaktikleri"
+    ],
+    "tags": [
+      "chesslab",
+      "satranç",
+      "satranç nasıl oynanır",
+      "kopyacı rakip",
+      "hamleleri kopyalayan rakip",
+      "petrov savunması",
+      "rus savunması",
+      "açılış tuzağı",
+      "satranç tuzakları",
+      "satranç açılışları",
+      "satranç taktikleri",
+      "petrov defense",
+      "copycat chess"
+    ],
+    "pinnedComment": "Rakip piyonu atıyla alsaydı 10.Ad5 gelirdi ve vezir yine rahat edemezdi. En sağlamı 9...O-O-O, yani piyonu hiç almamak.",
+    "relatedVideo": "EN ACIMASIZ 8 Açılış Tuzağı!"
+  }
+}
