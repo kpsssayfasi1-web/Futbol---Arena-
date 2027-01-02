@@ -7,6 +7,8 @@ const TASLAK = process.argv.includes('--taslak'), KAT = TASLAK ? 1 : 2, ALT_KARE
 // --referans: ChatGPT'ye verilecek örnek. 2:3 (1080x1620) çizilir, çünkü ChatGPT dikey resmi genelde 2:3 verir; 9:16'ya kırpılınca yanlardan 84'er piksel gider
 const REFERANS = process.argv.includes('--referans'), KADRAJ = REFERANS ? { x: 0, y: 150, width: 1080, height: 1620 } : { x: 0, y: 0, width: 1080, height: 1920 };
 const GUVENLI = REFERANS ? { x: 216, y: 340, w: 648, h: 1190 } : { x: 150, y: 300, w: 780, h: 1320 }; // yazı ve logo yalnız bu alanda: YouTube kapağı 4:5'e kadar kırpsa da okunur
+// Düzen 2 (2 Ocak 2027): telefondaki Shorts rafı ölçülerek kuruldu. Raf kapağı 3:5 kırpar (y 60-1860) ve y 1480'den sonra videonun başlığını basar: yazı, logo ve yüz bunun üstünde kalır
+const GUVENLI2 = { x: 100, y: 200, w: 880, h: 1280 }, alan = (k) => (k.duzen === 2 && !REFERANS ? GUVENLI2 : GUVENLI);
 const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.json': 'application/json' };
 const veriUrl = (f, tur) => `data:${tur};base64,${fs.readFileSync(f).toString('base64')}`;
 async function sahne(tarayici, ad) {
@@ -19,26 +21,27 @@ async function sahne(tarayici, ad) {
   const veri = await p.evaluate(([t, n]) => { window.FILM.kare(t, n); return document.getElementById('gl').toDataURL('image/png'); }, [AN, ALT_KARE]); await p.close(); return veri;
 }
 const maskotDosyasi = (ad) => [path.join(KLASOR, `maskot-${ad}.png`), path.join(KOK, 'branding/kapak-maskot.png')].find((f) => fs.existsSync(f)); // kapağın kendi pozu yoksa onaylı maskot
-const sayfa = (arka, { yazi, maskot = 530, maskotX = 0, maskotY = 0, logo = { x: GUVENLI.x, y: 790 } }, ad) => `<!DOCTYPE html><meta charset="utf-8"><style>
+const isik = ({ isik: [x, y, renk, r = 560], alt }) => `<div style="position:absolute;inset:0;background:radial-gradient(circle ${r}px at ${x}px ${y}px, ${renk}, transparent);mix-blend-mode:screen"></div>|<div style="position:absolute;left:0;right:0;bottom:0;height:500px;background:linear-gradient(transparent, ${alt}d9 62%, ${alt})"></div>`.split('|'); // düzen 2: maskotun arkasında ışık, altta başlığın okunması için koyulaşma
+const sayfa = (arka, { yazi, maskot = 530, maskotX = 0, maskotY = 0, logo = { x: GUVENLI.x, y: 790 }, duzen, ...k }, ad) => `<!DOCTYPE html><meta charset="utf-8"><style>
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0000-00FF, U+2000-206F; }
   @font-face { font-family: Anton; src: url(${veriUrl(path.join(__dirname, 'yazi/anton-latin-ext-400-normal.woff2'), 'font/woff2')}); unicode-range: U+0100-02FF; }
   body { margin: 0; width: 1080px; height: 1920px; position: relative; overflow: hidden; background: url(${arka}) 0 0 / 1080px 1920px; }
   .satir { position: absolute; font-family: Anton; white-space: nowrap; line-height: 1; transform-origin: 0 0; filter: drop-shadow(0 10px 14px rgba(0,0,0,.38)); }
   .krem { color: #fbf3e4; } .sari { color: #ffd02e; }
-  #maskot { position: absolute; left: ${maskotX}px; bottom: ${-maskotY}px; width: ${maskot}px; filter: drop-shadow(0 12px 34px rgba(0,0,0,.45)); } #logo { position: absolute; left: ${logo.x}px; top: ${logo.y}px; width: 300px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
-</style><img id="maskot" src="${veriUrl(maskotDosyasi(ad), 'image/png')}"><img id="logo" src="${veriUrl(path.join(KOK, 'branding/kapak-logo.png'), 'image/png')}">${yazi.map(([s, renk]) => `<div class="satir ${renk}">${s}</div>`).join('')}`;
+  #maskot { position: absolute; left: ${maskotX}px; bottom: ${-maskotY}px; width: ${maskot}px; filter: drop-shadow(0 12px 34px rgba(0,0,0,.45)); } #logo { position: absolute; left: ${logo.x}px; top: ${logo.y}px; width: ${logo.en ?? 300}px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.5)); }
+</style>${duzen === 2 ? isik(k)[0] : ''}<img id="maskot" src="${veriUrl(maskotDosyasi(ad), 'image/png')}">${duzen === 2 ? isik(k)[1] : ''}<img id="logo" src="${veriUrl(path.join(KOK, 'branding/kapak-logo.png'), 'image/png')}">${yazi.map(([s, renk, punto = '']) => `<div class="satir ${renk}" data-punto="${punto}">${s}</div>`).join('')}`;
 // satırlar güvenli alanın genişliğine göre büyür; harflerin gerçek sınırı ölçülür (İ'nin noktası dahil)
-const yerlestir = ({ G, enBuyuk }) => {
-  const g = document.createElement('canvas').getContext('2d'); let y = G.y; return [...document.querySelectorAll('.satir')].map((d) => {
-    g.font = '400 100px Anton'; const m = g.measureText(d.textContent), en = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, p = Math.min(enBuyuk, (G.w / en) * 100), k = p / 100, ust = m.actualBoundingBoxAscent * k, boy = ust + m.actualBoundingBoxDescent * k;
+const yerlestir = ({ G, enBuyuk, bas }) => {
+  const g = document.createElement('canvas').getContext('2d'); let y = bas ?? G.y; return [...document.querySelectorAll('.satir')].map((d) => {
+    g.font = '400 100px Anton'; const m = g.measureText(d.textContent), en = m.actualBoundingBoxRight + m.actualBoundingBoxLeft, p = Math.min(+d.dataset.punto || enBuyuk, (G.w / en) * 100), k = p / 100, ust = m.actualBoundingBoxAscent * k, boy = ust + m.actualBoundingBoxDescent * k;
     d.style.fontSize = `${p}px`; const taban = (m.fontBoundingBoxAscent + (100 - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2) * k; d.style.left = `${G.x + m.actualBoundingBoxLeft * k}px`; d.style.top = `${y + ust - taban}px`; const kutu = { x: G.x, y, w: en * k, h: boy }; y += boy + 26; return kutu;
   });
 };
 async function kapak(tarayici, ad) {
-  const { KAPAK } = await import(pathToFileURL(path.join(KLASOR, `${ad}.mjs`))), arka = await sahne(tarayici, ad), p = await tarayici.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.setContent(sayfa(arka, KAPAK, ad)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G: GUVENLI, enBuyuk: (KAPAK.enBuyuk ?? 330) * (GUVENLI.w / 780) });
+  const { KAPAK } = await import(pathToFileURL(path.join(KLASOR, `${ad}.mjs`))), G = alan(KAPAK), arka = await sahne(tarayici, ad), p = await tarayici.newPage({ viewport: { width: 1080, height: 1920 } });
+  await p.setContent(sayfa(arka, KAPAK, ad)); await p.evaluate(() => document.fonts.load('400 100px Anton', 'AŞĞİ')); const kutular = await p.evaluate(yerlestir, { G, bas: KAPAK.yaziY, enBuyuk: (KAPAK.enBuyuk ?? 330) * (GUVENLI.w / 780) });
   kutular.push(await p.evaluate(() => { const r = document.getElementById('logo').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
-  const tasan = kutular.filter((k) => k.x < GUVENLI.x - 1 || k.y < GUVENLI.y - 1 || k.x + k.w > GUVENLI.x + GUVENLI.w + 1 || k.y + k.h > GUVENLI.y + GUVENLI.h + 1); if (tasan.length) throw new Error(`kapak ${ad}: yazı ya da logo güvenli alandan taşıyor ${JSON.stringify(tasan)}`);
+  const tasan = kutular.filter((k) => k.x < G.x - 1 || k.y < G.y - 1 || k.x + k.w > G.x + G.w + 1 || k.y + k.h > G.y + G.h + 1); if (tasan.length) throw new Error(`kapak ${ad}: yazı ya da logo güvenli alandan taşıyor ${JSON.stringify(tasan)}`);
   const L = kutular.at(-1); if (kutular.slice(0, -1).some((k) => L.x < k.x + k.w && k.x < L.x + L.w && L.y < k.y + k.h + 20 && k.y < L.y + L.h)) throw new Error(`kapak ${ad}: logo yazıya değiyor`);
   const resim = await p.screenshot({ type: 'jpeg', quality: 94, clip: KADRAJ }); if (resim.length > 2e6) throw new Error(`kapak ${ad}: 2 MB sınırını aşıyor`); fs.writeFileSync(path.join(OUTPUT, `${VIDEO}-kapak-${ad}${REFERANS ? '-referans' : ''}.jpg`), resim); await p.close(); return resim.toString('base64');
 }
