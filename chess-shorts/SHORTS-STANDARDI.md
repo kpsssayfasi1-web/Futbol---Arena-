@@ -146,5 +146,5 @@ oylatacak; izleyiciler eskisini isterse Shorts onunla sürer. Oylama sonucu bell
 * Video `output/<id>.mp4` ve `yayin/<id>.md` kanal sahibine dosya olarak gönderilir.
 * `yayin/<id>.md`: 3 başlık, açıklama ("Videoda" listesinde yalnızca gösterilenler), hashtag'ler (`#short`/`#shorts` yok), etiketler
   ("satranç nasıl oynanır" her zaman var), açıklamada piyon emojisi ve font satırı yok, sabit yorum (soru değil, düz cümle), **İlgili video** (yalnızca yayında olan, konuya en yakın uzun video) ve kapakların dosya adları.
-* **İki bitmiş kapak (A ve B)** dosya olarak gönderilir, prompt verilmez (1 Ocak 2027, kanal sahibinin kararı): `KAPAK-STILI.md` bölüm 3.2. Yazı ve logo güvenli alandadır.
+* **İki bitmiş kapak (A ve B)** dosya olarak gönderilir, prompt verilmez (1 Ocak 2027, kanal sahibinin kararı): `KAPAK-STILI.md` bölüm 3.2. Yazı, logo ve maskotun yüzü, YouTube'un rafta bastığı başlığın üstünde kalır (2 Ocak 2027).
 * `GECMIS.md`'ye satır, commit, `main`.

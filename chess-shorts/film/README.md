@@ -13,8 +13,8 @@ node film/uret.mjs <ad>                      # 4. output/<ad>.mp4
 node film/uret.mjs <ad> --4k                 #    ya da 4K: output/<ad>-4k.mp4 ve ondan küçültülmüş 1080p output/<ad>.mp4 (1 dakikalık video yaklaşık 2 saat)
 ```
 
-Kapak: `videolar/<ad>/kapak/a.mjs` ve `b.mjs` yazılır (biçimi `sapkasini-aldi/kapak/`), sonra `VIDEO=<ad> node film/kapak.cjs [--taslak]` →
-`output/<ad>-kapak-a.jpg`, `-b.jpg` ve güvenli alanı gösteren `film/cikti/<ad>/kapak-kontrol.png` (1–2 dakika). `--referans`: ChatGPT için 2:3 örnek (`-referans.jpg`). Maskotun pozu `kapak/maskot-a.png` ve `maskot-b.png`'den alınır.
+Kapak: `videolar/<ad>/kapak/a.mjs` ve `b.mjs` yazılır (biçimi `kopyaci-bumerang/kapak/`, yerleşim `KAPAK-STILI.md` bölüm 3.2), sonra `VIDEO=<ad> node film/kapak.cjs [--taslak]` →
+`output/<ad>-kapak-a.jpg`, `-b.jpg` ve güvenli alanı ve telefondaki raf hâlini gösteren `film/cikti/<ad>/kapak-kontrol.png` (1–2 dakika). `--referans`: ChatGPT için 2:3 örnek (`-referans.jpg`). Maskotun pozu `kapak/maskot-a.png` ve `maskot-b.png`'den alınır.
 
 30 saniyelik video 4 çekirdekte yaklaşık 35 dakika sürer, 60 saniyelik yaklaşık 70 dakika; arka planda çalıştırılır. Yarıda kalırsa aynı
 komut kaldığı yerden sürer. Senaryo ya da motor değiştiyse eski kareler kendiliğinden atılır.

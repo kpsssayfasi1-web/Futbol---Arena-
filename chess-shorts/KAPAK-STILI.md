@@ -197,13 +197,20 @@ At most these three main elements.
 
 Film tarzındaki bütün Shorts'larda 3.1'in yerine geçer. **İki kapağı da Claude üretir, bitmiş dosya olarak gönderir, prompt vermez.**
 
-* **Yazılar hep sığar:** yazı ve logo, 1080x1920 kapağın ortasındaki 780x1320 alandadır (yanlardan 150, üstten ve alttan 300 piksel boşluk).
-  Taşan kapağı araç üretmez. Kapak telefondaki küçük hâliyle ve 4:5 kırpılmış hâliyle de kontrol edilir.
-* **Zemin** videonun renklerinden biri, düz stüdyo duvarı; lacivert zemin ve ışık patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
-* **Yazı** Anton, dik, büyük; son satır sarı (#ffd02e), öbürü krem. En fazla 3 kelime. Kontur ve kabartma yok, yalnız yumuşak gölge.
-* **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda.
-* **Maskot** solda altta, önde: **yüzü büyük** (saçıyla birlikte genişliğin yaklaşık %40'ı), göğüsten yukarı, **elleri ve kolları görünür**. Kimliği (saç,
-  gözlük, yeşil kapüşonlu, at arması) değişmez. Yazıyı, logoyu, taşları ve görsel işareti örtmez; eller gözleri ve ağzı kapatmaz.
+**Yerleşim (2 Ocak 2027, kanal sahibinin kararı, kalıcı):** ilk film kapakları telefondaki Shorts rafında eski kapakların yanında sönük kaldı: yazı
+küçüktü, ortası boştu, YouTube'un bastığı başlık maskotun yüzüne geliyordu. Bütün Shorts kapakları artık bu düzendedir (araçta varsayılan, `duzen: 2`).
+
+* **Rafın ölçüsü (1080x1920 kapakta):** raf kapağı 3:5 kırpar (y 60–1860 görünür), y 1480'den aşağıya videonun başlığını ve izlenme sayısını
+  basar, sağ üste (x 963–1040, y 137–193) üç nokta koyar. **Yazı, logo ve yüz y 1480'in üstünde kalır;** altta yalnız gövde, tahta ve öne uzanan el olabilir.
+* **Yazı ve logo** x 100–980, y 200–1480 alanındadır; taşan kapağı araç üretmez. Logo sol üstte küçük (genişlik 250, y 200), yazı hemen altında
+  (y 312). Yazı 4:5 kırpılmış hâlde de tam görünür.
+* **Yazı çok büyük:** Anton, dik; iki satır alanın enini doldurur, kısa satırın yanındaki boşluğa görsel işaret konabilir. Son satır sarı
+  (#ffd02e), öbürü krem. En fazla 3 kelime, **videonun başlığını tekrar etmez.** Kontur ve kabartma yok, yalnız yumuşak gölge.
+* **Zemin** videonun renklerinden biri; maskotun arkasında aynı rengin açığından **yumuşak ışık** (`isik`), altta aynı rengin koyusu (`alt`), başlık okunsun
+  diye. Lacivert zemin ve ışın patlaması yok. A ve B ayrı renktedir. Koyu kırmızı yalnız matla biten videoda.
+* **Sahne** filmin kendisinden çizilir: 1–2 taş ve videonun görsel işareti, sağda. Yazı işareti örtmez, ışık taşların rengini soldurmaz.
+* **Maskot** ortada ya da solda, önde ve **çok büyük:** resmi kapağın eninin %80–100'ü, yüzü yazının hemen altında, **elleri ve kolları görünür**, eli kenardan
+  kesilmez. Kimliği (saç, gözlük, yeşil kapüşonlu, at arması) değişmez. Yazıyı ve görsel işareti örtmez; eller gözleri ve ağzı kapatmaz.
 * **Yüz ifadesi ve hareket konuya göre değişir,** ikisi aynı duyguyu anlatır. A ve B'nin ifadesi ayrıdır, son kapağın ifadesi tekrarlanmaz.
 
 | Konu | Yüz | Hareket |
@@ -221,10 +228,11 @@ Film tarzındaki bütün Shorts'larda 3.1'in yerine geçer. **İki kapağı da C
    `background: "transparent"`; iki poz tek resimde 12 kredi). Kimlik referansla yan yana karşılaştırılır, parmaklar sayılır, bozuksa kullanılmaz.
 2. Pozlar `film/videolar/<ad>/kapak/maskot-a.png` ve `maskot-b.png` olarak konur; depoda kaldıkları için kapak kredi harcamadan yeniden çizilir.
 3. `a.mjs` ve `b.mjs` yazılır, `VIDEO=<ad> node film/kapak.cjs` iki kapağı çizer (`film/README.md`). Yazıyı ve logoyu araç koyar, yapay zekâ yazmaz.
-4. Son kontrol gözle: Türkçe harfler, eller, yüzün küçük hâlde okunması, hiçbir öğenin öbürünü örtmemesi.
+4. Son kontrol gözle, `film/cikti/<ad>/kapak-kontrol.png`'de: telefondaki raf hâlinde yüz başlığın üstünde mi, yazı okunuyor mu; Türkçe harfler, eller,
+   hiçbir öğenin öbürünü örtmemesi.
 
-* Örnek: `film/videolar/sapkasini-aldi/kapak/`
-* Kanal sahibi kendisi üretmek isterse: `node film/kapak.cjs --referans` ChatGPT için 2:3 örnek çizer; prompt'ta yazı ve logo için yanlardan %20, üst ve alttan %12 boşluk istenir.
+* Örnek (referans): `film/videolar/kopyaci-bumerang/kapak/`. Eski yerleşim yalnız yayınlanmış kapakta durur: `sapkasini-aldi/kapak/` (`duzen: 1`).
+* Kanal sahibi kendisi üretmek isterse: `node film/kapak.cjs --referans` ChatGPT için 2:3 örnek çizer; bu örnek eski yerleşimle (`duzen: 1`) çizilir; prompt'ta yazı ve logo için yanlardan %20, üst ve alttan %12 boşluk istenir.
 
 ## 3.3 Uzun video kapağı: yeni stil (1 Ocak 2027, kanal sahibinin kararı)
 

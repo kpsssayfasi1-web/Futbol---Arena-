@@ -93,8 +93,9 @@ Kullanıcı **"Chesslab için shorts videosu yapalım."** (ya da benzeri) yazın
 3. Seçtiğin formatı ve konuyu tek cümleyle söyle, onay beklemeden üretime geç.
 4. Teslim: doğrulama raporu (`dogrulama/<id>.md`, hatasız), video, kapak, YouTube bilgileri (3 başlık, açıklama, hashtag'ler, etiketler, sabit yorum).
    **Kapakları Claude üretir (1 Ocak 2027, kanal sahibinin kararı):** her videoda iki bitmiş kapak (A/B) özenle hazırlanıp dosya olarak gönderilir;
-   kanal sahibine kapak prompt'u verilmez, yalnız kendisi isterse verilir. Shorts kapağı: `chess-shorts/KAPAK-STILI.md` bölüm 3.2. Yazı ve logo
-   güvenli alandadır (kenarlara yakın değil); maskotun yüzü büyük, elleri görünür, yüz ifadesi ve hareketi konuya göre değişir.
+   kanal sahibine kapak prompt'u verilmez, yalnız kendisi isterse verilir. Shorts kapağı: `chess-shorts/KAPAK-STILI.md` bölüm 3.2. **Yerleşim (2 Ocak 2027,
+   kanal sahibinin kararı, kalıcı):** yazı çok büyük, maskot çok büyük ve arkasında yumuşak ışık; yazı, logo ve yüz, YouTube'un rafta bastığı başlığın üstünde
+   kalır (1080x1920 kapakta y 1480'in üstü); kapak yazısı videonun başlığını tekrar etmez. Elleri görünür, yüz ifadesi ve hareketi konuya göre değişir.
    `GECMIS.md`'ye satır ekle (ekran başlığı ve 3 YouTube başlığıyla), `npm test` çalıştır, commit edip `main`'e gönder.
 
 Kullanıcı formatı ya da konuyu söylerse onu kullan.
